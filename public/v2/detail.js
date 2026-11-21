@@ -93,6 +93,8 @@ function evidence(host,record){
  para(box,record.provenance||"This content is a reviewed public-source preview, not a final investigative or judicial finding.");
  para(box,"Research edition: "+record.asOf+". Claims, proposals and decisions may change; original materials must be rechecked for a current answer.");
  s.append(box);
+ para(s,"Found a missing public document or a possible error? You can suggest a correction. Ordinary email is not confidential and no automatic investigation is promised.");
+ const correction=elem("a","Suggest a public-source correction");correction.href="../participate.html";s.append(correction);
 }
 function renderIssue(root,issue,all){
  document.title=issue.title+" — Q Pueblo";
