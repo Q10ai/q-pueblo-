@@ -34,6 +34,22 @@ const renderCard=(item,index)=>{
   line(lead,"Some plans are still being discussed. Others are moving toward a decision. Each story explains what is known, who is involved, how it may affect Pueblo, and what to watch next.");
   line(lead,"Editorial importance ranking, not measured popularity. Read about the factors behind the selection; all research remains available.","micro");
   line(lead,"Research edition: "+data.asOf+" · Subsequent changes require source rechecking.","eyeline");
+  const method=node("details",null,"key-points");
+  method.append(node("summary","How the Top 10 was selected"));
+  line(method,"These are editorial priorities for Pueblo's near-term public decisions, not the most-clicked or most popular articles. A lower placement does not mean a topic is less important to an affected person.");
+  const criteria=node("ul");
+  for(const factor of data.featureMethod?.factors||[])criteria.append(node("li",factor));
+  method.append(criteria);
+  line(method,"Limit: "+(data.featureMethod?.limitations||"Popularity and impact scores have not been established."),"micro");
+  lead.append(method);
+  const libraryShortcut=node("p",null,"guide-status");
+  libraryShortcut.append(node("span","Need another investigation? "));
+  for(const [label,url] of [["Browse historical issue records","../issues.html"],["Living research library","../living-research.html"]]){
+    if(libraryShortcut.querySelector("a"))libraryShortcut.append(node("span"," · "));
+    const a=node("a",label);a.href=url;libraryShortcut.append(a);
+  }
+  lead.append(libraryShortcut);
+
   const grid=node("div",null,"change-grid");
   data.items.forEach((item,index)=>grid.append(renderCard(item,index)));
   lead.append(grid);root.append(lead);
