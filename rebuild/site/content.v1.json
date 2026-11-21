@@ -25,7 +25,9 @@
         "Public trust, fair treatment and ethics",
         "Lawsuits and disputed public decisions",
         "2027 leadership transitions",
-        "Contract and conflict-of-interest disclosures"
+        "Contract and conflict-of-interest disclosures",
+        "Economic-development responsibilities and public contracts",
+        "City–County–Pueblo West transition and coordination"
       ],
       "related": [
         "money",
@@ -44,14 +46,17 @@
       "artIndex": 11,
       "entry": "KOS",
       "publicationState": "unpublished_pending_independent_source_verification",
-      "overview": "AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is wrong.",
+      "overview": "AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is wrong. KOS also examines fragmented old records, incorrect or duplicated information, learning new systems, accessibility, adoption barriers, the cost of running old and new workflows simultaneously, ongoing maintenance and the right to question AI outputs. These issues apply across all 25 subjects, not only technology.",
       "subtopics": [
         "AI in jobs and services",
         "Real capabilities and limitations",
         "Digital access",
         "AI and public institutions",
         "Skills and careers",
-        "Long-term possibilities"
+        "Long-term possibilities",
+        "Fragmented information and source verification",
+        "Old-to-new transitions, training and lifetime costs",
+        "AI-era trust and understandable public accountability"
       ],
       "related": [
         "ai-rights",
@@ -78,7 +83,9 @@
         "Contracts and procurement",
         "Actual spending and debt",
         "Delivered results",
-        "Claims, settlements, audit findings and legal costs"
+        "Claims, settlements, audit findings and legal costs",
+        "Economic development incentives and verified job outcomes",
+        "Training, migration, ongoing costs and future obligations"
       ],
       "related": [
         "governance",
@@ -169,26 +176,38 @@
       "id": "qp:subject:economy",
       "slug": "economy",
       "title": "Jobs, Business & Industry",
-      "description": "Employers, wages, manufacturing, investment and the local economy",
+      "description": "Major employers, regional recruitment, workforce, incentives and real job outcomes",
       "displayOrder": 7,
       "route": "/subjects/economy/",
       "artIndex": 2,
       "entry": "KOS",
       "publicationState": "unpublished_pending_independent_source_verification",
-      "overview": "Pueblo's economy includes employers, small businesses, manufacturing, workers, public investments and regional trade. The important distinction is between announced plans, actual jobs, operating businesses and results that have been measured.",
+      "overview": "Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership ended, a contractual dispute followed, and different institutions continue outreach. KOS explains how prospects become real investments, which decisions are legally approved, what infrastructure and training cost, who benefits, and why political disputes cannot automatically be blamed for a business decision.",
       "subtopics": [
         "Jobs, wages and benefits",
         "Manufacturing and steel",
         "Business development",
         "Small businesses",
         "Workforce and unions",
-        "Investment outcomes"
+        "Investment outcomes",
+        "Regional investment and business-attraction coordination",
+        "Site-readiness, utilities and permitting",
+        "Public incentives, business agreements and actual results",
+        "Business retention and expansion",
+        "Disagreements, lawsuits and transition costs",
+        "Who recruits, approves, funds and delivers projects"
       ],
       "related": [
         "money",
         "agriculture",
         "education",
-        "infrastructure"
+        "infrastructure",
+        "governance",
+        "water",
+        "energy",
+        "housing",
+        "law",
+        "solutions"
       ]
     },
     {
@@ -368,7 +387,9 @@
         "Public buildings",
         "Water, sewer and drainage",
         "Broadband and communications",
-        "Maintenance and lifecycle costs"
+        "Maintenance and lifecycle costs",
+        "Development sites, business readiness and capacity",
+        "Who pays for enabling roads, water, power and repairs"
       ],
       "related": [
         "water",
@@ -654,7 +675,9 @@
         "People and organization links",
         "History and Legacy Learning",
         "Options and outcomes",
-        "Corrections and review"
+        "Corrections and review",
+        "Fragmentation, transition burdens and real lifecycle costs",
+        "Transparent cost stages, source gaps and decision tradeoffs"
       ],
       "related": [
         "media",
@@ -665,6 +688,16 @@
     }
   ],
   "sourceHighlights": [
+    {
+      "slug": "economy",
+      "title": "Who is responsible for bringing employers to Pueblo?",
+      "summary": "The City runs Advance Pueblo, PEDCO continues independent attraction work and Pueblo County has described its own recruitment campaign. Their distinct roles, a documented contractual lawsuit and long-term project results warrant a connected investigation.",
+      "publisher": "City of Pueblo; Pueblo County; PEDCO; KKTV",
+      "url": "https://www.pueblo.us/3078/Advance-Pueblo",
+      "checked": "2026-11-21",
+      "kind": "Multiple public sources and contested institutional positions",
+      "relatedIssueKey": "regional-jobs-coordination-2027"
+    },
     {
       "slug": "governance",
       "title": "Public trust, lawsuits and the 2027 transition",
@@ -721,7 +754,8 @@
       "breadth of residents or organizations affected",
       "public funds and financial materiality",
       "credible safety or continuity risk",
-      "strength and freshness of original-source evidence"
+      "strength and freshness of original-source evidence",
+      "credible current business attraction and implementation impact: verified jobs, workforce, infrastructure, costs and accountability"
     ],
     "excludeAsAutomaticLead": [
       "routine department announcements",
@@ -736,5 +770,35 @@
     "legalStandard": "rebuild/contracts/legal-claims-and-allegations.v1.json",
     "treatment": "Every filed case and agency complaint retains its procedural status, original source, responses, dates and outcomes; no claims of guilt from accusations, association or settlement.",
     "notPersonalProfiles": true
+  },
+  "regionalEconomicCoordination": {
+    "issueKey": "regional-jobs-coordination-2027",
+    "subjectId": "qp:subject:economy",
+    "separateAuthorityPrinciple": "No single recruitment organization authorizes public money, utility capacity, legal permits and private employer investment",
+    "pipeline": [
+      "inquiry",
+      "site-feasibility",
+      "utility-and-workforce-validation",
+      "incentive-eligibility",
+      "lawful-approval",
+      "executed-contract",
+      "site-construction",
+      "jobs-actually-hired",
+      "retention-and-public-benefits"
+    ],
+    "sourceStages": [
+      "proposal",
+      "request",
+      "approval",
+      "commitment",
+      "contract",
+      "invoice",
+      "payment",
+      "completed-asset",
+      "operating-employer",
+      "verified-job"
+    ],
+    "evidenceRule": "Workforce and public effects must be source-verified; do not infer that an employer left Pueblo because officials disagreed.",
+    "model": "rebuild/src/kos/transition-impact.mjs"
   }
 }
