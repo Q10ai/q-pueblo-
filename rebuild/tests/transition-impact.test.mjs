@@ -74,7 +74,7 @@ test("invalid or absent decision weights do not create an AI truth ranking",()=>
  assert.equal(invalid.weighting.status,"INVALID_REJECTED");
  const valid=analyzeTransition(core(),{weights:[
   {category:"trust",weight:60,rationale:"The public needs a documented way to check decisions.",owner:"Fictional project board."},
-  {category:"training",weight:40,rationale:"Staff need the time to learn new workflows.",owner:"Fictional project board."}
+  {category:"learning-time",weight:40,rationale:"Staff need the time to learn new workflows.",owner:"Fictional project board."}
  ]});
  assert.equal(valid.weighting.status,"DECLARED_PREFERENCES_NOT_FACTS");
  assert.equal(valid.weighting.weights.length,2);
