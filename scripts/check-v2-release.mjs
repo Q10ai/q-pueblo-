@@ -14,7 +14,7 @@ assert.equal(watch.items.length,10);
 assert.equal(issues.length,11);
 assert.equal(watch.featuredCount,10);
 assert.equal(watch.secondaryItems.length,1);
-assert.equal(new Set(watch.items.map(x=>x.slug)).size,8);
+assert.equal(new Set(watch.items.map(x=>x.slug)).size,watch.featuredCount);
 assert.deepEqual(catalog.subjects.slice(0,4).map(x=>x.slug),["governance","ai","money","water"]);
 assert.deepEqual(watch.featuredIssueIds,watch.items.map(x=>x.id));
 for(const s of catalog.subjects){
