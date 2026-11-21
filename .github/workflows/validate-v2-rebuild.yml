@@ -41,3 +41,11 @@ jobs:
         run: node scripts/check-v2-content-integrity.mjs
       - name: Legacy and v2 route inventory
         run: node scripts/check-site-inventory.mjs
+      - name: Preserve reviewed structure and source review reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q-pueblo-v2-release-audit
+          path: release-audit/v2-*.json
+          if-no-files-found: ignore
+          retention-days: 14
