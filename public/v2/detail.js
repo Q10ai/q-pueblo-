@@ -50,7 +50,8 @@ const section=(host,name)=>{
  heading(s,name);host.append(s);return s;
 };
 const focusRequestedSection=()=>{
- let key;\n try{key=decodeURIComponent(location.hash.slice(1));}catch{return;}
+ let key;
+ try{key=decodeURIComponent(location.hash.slice(1));}catch{return;}
  if(!/^[a-z][a-z-]{1,40}$/.test(key))return;
  requestAnimationFrame(()=>{
   const s=document.getElementById(key);
