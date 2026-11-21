@@ -92,7 +92,7 @@ try{
       }
     }
     if(r.name==="now"){
-      if(await page.locator(".change-card").count()!==8)issues.push("now-feature-count");
+      if(await page.locator(".change-card").count()!==10)issues.push("now-feature-count");
       if(!await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues");
     }
     if(r.name==="economy"){
