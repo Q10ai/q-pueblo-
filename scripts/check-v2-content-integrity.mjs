@@ -16,7 +16,8 @@ assert.equal(subjects.length,25);
 assert.equal(visible.size,25);
 assert.equal(stories.length,25);
 assert.equal(issues.length,11);
-assert.equal(watch.items.length,8);
+assert.equal(watch.items.length,10);
+assert.equal(watch.secondaryItems.length,1);
 assert.equal(selected.length,25);
 assert.equal(new Set(selected).size,25);
 assert.deepEqual(new Set(selected),visible);
@@ -55,7 +56,7 @@ queue.sort((a,b)=>a.reviewDue.localeCompare(b.reviewDue)||a.slug.localeCompare(b
 const overdue=queue.filter(x=>x.status==="review_overdue").length;
 const report={
  schema:"qp.v2.release-readiness.v1",asOf:latest,
- architecture:{entrances:25,groups:levels.groups.length,subjects:25,featured:8,otherIssues:issues.length-8,linkedSourceURLs:sourceURLs.size,structuralCrosswalks:"PASS",illustrationProvenance:"DECLARED"},
+ architecture:{entrances:25,groups:levels.groups.length,subjects:25,featured:watch.items.length,otherIssues:issues.length-watch.items.length,linkedSourceURLs:sourceURLs.size,structuralCrosswalks:"PASS",illustrationProvenance:"DECLARED"},
  editorial:{sourceVerification:"NOT_INDEPENDENTLY_VERIFIED",legalAndFairnessReview:"REQUIRES_HUMAN",correctionsAndArchive:"REQUIRES_EDITORIAL_OPERATION",sourceReviewOverdue:overdue},
  operations:{liveRetrieval:"NOT_OPERATIONAL",autoPublication:"DISABLED",externalExpertReview:"NOT_OPERATIONAL",cloudDeploy:"NOT_VERIFIED_BY_THIS_SCRIPT",browserAccessibility:"CHECK_ACTIONS_RUN"},
  verdict:"BUILD_CANDIDATE_ONLY",
