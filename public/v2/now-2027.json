@@ -28,9 +28,190 @@
   "refreshPolicy": "All reviewed dates are metadata, not a promise of automatic checking. Records must be rechecked against the original before being relabeled current, enacted or resolved. Preserve previous editions and source versions.",
   "items": [
     {
+      "id": "qp:change:public-trust-transition-2027",
+      "slug": "public-trust-transition-2027",
+      "priority": 1,
+      "category": "Government, courts & accountability",
+      "jurisdiction": "Pueblo region; county, city, districts and state/federal oversight",
+      "state": "DOCUMENTED_DISPUTES_AND_OPEN_REVIEW",
+      "stateLabel": "Oversight questions · claims require proof",
+      "asOf": "2026-11-21",
+      "effectiveAt": "2027",
+      "decisionAt": null,
+      "reviewDue": "2026-12-01",
+      "subjects": [
+        "governance",
+        "law",
+        "money",
+        "state-federal",
+        "safety",
+        "housing",
+        "help",
+        "infrastructure",
+        "media",
+        "solutions"
+      ],
+      "title": "Can residents trust Pueblo's government decisions and spending?",
+      "lead": "Financial reporting, disputed funding, lawsuits, complaints and incoming officials deserve close scrutiny. A public concern or filed allegation is not proof of wrongdoing.",
+      "whoDecides": "Different officials, courts, auditors, ethics bodies and regulators have separate powers. Boards and commissioners control some decisions; judges or oversight agencies decide specific legal claims. Incoming roles must be checked against officially certified election results and appointment records.",
+      "timeline": "The 2026 election-to-2027 transition coincides with county budget rebuilding, a road-fund accounting dispute and community-services funding changes. Lawsuits and formal complaints require their own filing dates, venues, evidence and outcomes.",
+      "sources": [
+        {
+          "publisher": "Pueblo County",
+          "title": "Board report on accounting support, financial audits and 2027 budget preparation",
+          "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working"
+        },
+        {
+          "publisher": "Pueblo West Metropolitan District",
+          "title": "Road-funding transparency and intergovernmental accounting concerns",
+          "url": "https://pueblowestmetro.us/1838/Pueblo-West-Road-Funding-Transparency"
+        },
+        {
+          "publisher": "City of Pueblo",
+          "title": "City statement on 2027 CSAC funding disagreement",
+          "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5027"
+        },
+        {
+          "publisher": "Pueblo County Elections",
+          "title": "2026 official election-results information and certification updates",
+          "url": "https://pueblocounty.gov/clerk-and-recorder-department/election-results-november-2026"
+        },
+        {
+          "publisher": "Colorado Judicial Branch",
+          "title": "Guide to public state-court case records and access limits",
+          "url": "https://www.coloradojudicial.gov/access-guide-public-records?language=en"
+        },
+        {
+          "publisher": "U.S. Courts",
+          "title": "PACER federal court case search and dockets",
+          "url": "https://www.uscourts.gov/court-records/find-a-case-pacer"
+        },
+        {
+          "publisher": "Colorado Secretary of State",
+          "title": "TRACER campaign-finance contributions, expenditures and formal complaints",
+          "url": "https://tracer.sos.colorado.gov/PublicSite/Search.aspx"
+        }
+      ],
+      "story": [
+        "Trust is not built by automatically defending government or automatically accepting every accusation against it. People need to see what officials were required to do, what they actually decided, where public money was committed, what services residents received, and whether the same rules were applied to different people and organizations.",
+        "There are concrete reasons to examine Pueblo's oversight practices. Pueblo County says it hired the accounting firm Eide Bailly for budget development and financial-management support and describes work toward its outstanding annual financial reporting. Pueblo West Metropolitan District has published differences it identified between road-funding reports and County budget or audit information and requested further accounting. The City separately published its position about changes to a joint nonprofit funding process. Those records establish specific governance and accounting questions. They do not, on their own, establish theft, favoritism or an illegal diversion of funds.",
+        "Lawsuits of many types can add essential evidence, but their stages matter. A civil complaint states what a party alleges; a response may dispute it; motions and hearings can narrow questions; courts may dismiss, rule or enter a judgment; settlements may resolve a dispute without an admission of wrongdoing. Criminal accusations and administrative or ethics complaints use different procedures and legal standards. KOS must track the proper case number, court or oversight agency, filing dates, original documents, official outcome and appeal status before describing any finding.",
+        "Residents may also ask whether contracts, jobs, permits, grants, benefits or other decisions favored personal relationships or political interests. An association, campaign donation, shared employer or family connection is not proof of improper treatment. The responsible test is whether law or policy required disclosure, recusal, competitive treatment or another safeguard; what the source records show; whether the decision-maker complied; and whether an authorized body reached a finding.",
+        "New and continuing officeholders entering 2027 will inherit decisions, programs, obligations, contracts and unresolved disputes. KOS should follow certified election outcomes, actual swearing-in dates, appointments, statutory authority and documented changes without presuming what any incoming official will do. The point is to help people see what can be corrected, what remedies are lawful, and what results can be measured over time."
+      ],
+      "impact": [
+        [
+          "Federal",
+          "Federal courts, grants and law may apply to particular claims, contracts or agencies; identify the actual governing source.",
+          "TO_MONITOR"
+        ],
+        [
+          "Colorado",
+          "State courts, ethics and campaign-finance agencies, auditors and legal requirements govern specific review pathways.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "Regional",
+          "County, municipalities and special districts can share services, costs or disputed agreements while retaining distinct authority.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "City & county",
+          "Follow each budget, award, hiring policy, elected office and decision to the responsible public body and dated record.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "Neighborhood",
+          "Check whether an actual contract, project or service change reaches a specific community before claiming local effects.",
+          "TO_MONITOR"
+        ],
+        [
+          "Household",
+          "Pay, benefits, costs and access to services matter, but no individual household outcome should be inferred from a broad allegation.",
+          "TO_MONITOR"
+        ]
+      ],
+      "follow": [
+        "Track certified 2026 results, actual 2027 office transitions, appointments, conflicts disclosures and votes.",
+        "Compare 2027 adopted budgets and underlying audits with departmental contracts, payments and delivered services.",
+        "Follow public lawsuits, administrative complaints, ethics and procurement challenges by verified court/agency record, response, stage, resolution and cost.",
+        "Crosswalk documented campaign contributions or professional relationships to decisions only when supported; never label association as corruption.",
+        "Record independent explanations, corrections, due-process rights and measurable fixes."
+      ],
+      "risks": [
+        "Spreading allegations without describing their procedural status can harm reputations and public trust.",
+        "A settlement or filing alone does not establish guilt, fraud or misappropriation.",
+        "Aggregate spending discrepancies may have accounting explanations that require original documents.",
+        "Private victims, children, patients, nonpublic witnesses and protected case details must not be exposed."
+      ],
+      "provenance": "Official budget and financial-practices statements, published District concerns, City funding statement, official election portal and court/campaign record access guides. Case-specific verdicts are not asserted.",
+      "relatedWatchKeys": [
+        "county-budget-2027",
+        "sheriff-staffing-2027",
+        "csac-2027",
+        "pueblo-west-infrastructure-2027",
+        "city-budget-2027"
+      ],
+      "legalCrosswalk": {
+        "scope": "All law-related disputes with material public interest: civil, administrative, ethics, campaign finance, labor, contract, government, civil-rights, environmental, land/water and criminal allegations within lawful public-record limits.",
+        "sourcesNotFindings": true,
+        "caseSpecificReviewRequired": true,
+        "statusDistinctions": [
+          "allegation",
+          "formal filing",
+          "response",
+          "motions/hearings",
+          "judgment",
+          "settlement",
+          "dismissal",
+          "appeal",
+          "closed"
+        ],
+        "respectRestrictedRecords": true,
+        "trackingContract": "rebuild/contracts/legal-claims-and-allegations.v1.json"
+      },
+      "leap": {
+        "schema": "qp.kos.leap-feature.v1",
+        "epistemicStatus": "ANALYTICAL_POSSIBILITIES_NOT_OFFICIAL_PROPOSALS",
+        "purpose": "Possible accountability improvements, not assertions that misconduct was found or predictions of officeholder behavior.",
+        "possiblePaths": [
+          {
+            "optionKey": "trust-2027-path-1",
+            "title": "Publish a consistent spending and decision trail",
+            "mechanism": "Officials could connect board decisions and authorized funds with contracts, invoices, actual payments, deliverables and independent audits.",
+            "potentialBenefit": "Residents and public staff could more readily identify whether money and decisions match legal purposes.",
+            "potentialDownside": "Records preparation, accessibility and audit work require staff time and financial resources.",
+            "risk": "Inconsistent classifications could appear to show wrongdoing if accounting context is omitted.",
+            "needs": "Original ledgers, adopted budgets, restricted fund rules, procurement files, independent audit conclusions and corrections.",
+            "decisionAuthority": "Relevant city/county/district boards and authorized auditors, subject to public records and privacy law.",
+            "sourceBound": "Existing accounting and dispute records identify issues worth testing, not a verified case against a named person."
+          },
+          {
+            "optionKey": "trust-2027-path-2",
+            "title": "Create a transparent transition and dispute-status record",
+            "mechanism": "Each affected office could document authority, effective appointments, unresolved contracts, formal complaints and publicly releasable case milestones.",
+            "potentialBenefit": "Shows what incoming officials inherited and how a lawful problem-resolution process progresses.",
+            "potentialDownside": "Some negotiations, legal proceedings and protected records cannot be public during an active matter.",
+            "risk": "Publishing unreviewed accusations as if proven could cause significant legal and personal harm.",
+            "needs": "Certified election results, official appointment/oath records, court docket identifiers, legal review, party responses, privacy gates and public corrections.",
+            "decisionAuthority": "Relevant offices, courts, ethics bodies and authorized records custodians.",
+            "sourceBound": "The governance transition motivates transparent recordkeeping; it does not imply an official was found to have committed misconduct."
+          }
+        ],
+        "nextVerification": [
+          "Confirm official filing and outcome for any case promoted into the public feature.",
+          "Recheck financial reports and independent audit decisions after publication.",
+          "Compare 2027 leadership commitments with adopted action and real service outcomes."
+        ],
+        "crossSystem": "Public money, service delivery, affected residents, justice, labor, contracts and public trust.",
+        "historyAndLearning": "Preserve historical claims, corrections, later decisions and audited outcomes without rewriting the prior record.",
+        "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      }
+    },
+    {
       "id": "qp:change:county-budget-2027",
       "slug": "county-budget-2027",
-      "priority": 1,
+      "priority": 2,
       "category": "Government & money",
       "jurisdiction": "Pueblo County",
       "state": "PROPOSED_UNDER_REVIEW",
@@ -157,7 +338,7 @@
     {
       "id": "qp:change:sheriff-staffing-2027",
       "slug": "sheriff-staffing-2027",
-      "priority": 2,
+      "priority": 3,
       "category": "Public safety and workforce",
       "jurisdiction": "Pueblo County",
       "state": "REPORTED_PROPOSED_CUTS",
@@ -288,7 +469,7 @@
     {
       "id": "qp:change:medicaid-2027",
       "slug": "medicaid-2027",
-      "priority": 3,
+      "priority": 4,
       "category": "Health & benefits",
       "jurisdiction": "Federal → Colorado",
       "state": "ENACTED_UPCOMING",
@@ -418,7 +599,7 @@
     {
       "id": "qp:change:energy-rate-2027",
       "slug": "energy-rate-2027",
-      "priority": 4,
+      "priority": 5,
       "category": "Energy & affordability",
       "jurisdiction": "Colorado PUC / Southern Colorado",
       "state": "REGULATORY_PROPOSAL",
@@ -543,7 +724,7 @@
     {
       "id": "qp:change:city-budget-2027",
       "slug": "city-budget-2027",
-      "priority": 5,
+      "priority": 6,
       "category": "Government & money",
       "jurisdiction": "City of Pueblo",
       "state": "PROPOSED_UNDER_REVIEW",
@@ -664,7 +845,7 @@
     {
       "id": "qp:change:csac-2027",
       "slug": "csac-2027",
-      "priority": 6,
+      "priority": 7,
       "category": "Community services",
       "jurisdiction": "City of Pueblo / Pueblo County",
       "state": "ANNOUNCED_DISPUTED_PROCESS",
@@ -791,7 +972,7 @@
     {
       "id": "qp:change:pueblo-west-infrastructure-2027",
       "slug": "pueblo-west-infrastructure-2027",
-      "priority": 7,
+      "priority": 8,
       "category": "Water, roads and local finance",
       "jurisdiction": "Pueblo West Metropolitan District",
       "state": "MULTIPLE_PROJECT_STATES",
@@ -914,7 +1095,31 @@
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       }
-    },
+    }
+  ],
+  "featuredCount": 8,
+  "featuredIssueIds": [
+    "qp:change:public-trust-transition-2027",
+    "qp:change:county-budget-2027",
+    "qp:change:sheriff-staffing-2027",
+    "qp:change:medicaid-2027",
+    "qp:change:energy-rate-2027",
+    "qp:change:city-budget-2027",
+    "qp:change:csac-2027",
+    "qp:change:pueblo-west-infrastructure-2027"
+  ],
+  "featureDesign": {
+    "alwaysFeature": 8,
+    "notMoreThan": 8,
+    "relatedViaSubjectIds": true,
+    "product": "Context first, links to original sources and connected subjects",
+    "leap": "LEAP is a KOS-wide evidence-based next-step lens; each issue has context-specific options, triggers, positive/negative effects, risks, needs and monitoring.",
+    "showStateSeparately": true,
+    "neverInventCurrentStatus": true,
+    "updatePolicy": "Source/review dates must be rechecked before newer status; no automatic publish.",
+    "rankingContext": "Public trust, transition and official accountability lead; cases require distinct procedural statuses; all 8 interlink via relatedWatchKeys."
+  },
+  "secondaryItems": [
     {
       "id": "qp:change:ag-overtime-2027",
       "slug": "ag-overtime-2027",
@@ -1033,28 +1238,10 @@
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
-      }
+      },
+      "featurePriority": null,
+      "publicationPosition": "RELATED_AGRICULTURE_AND_WORK",
+      "explanation": "Retained as active source-linked 2027 issue under agriculture, law and workforce; not one of the eight highest-ranked homepage features."
     }
-  ],
-  "featuredCount": 8,
-  "featuredIssueIds": [
-    "qp:change:county-budget-2027",
-    "qp:change:sheriff-staffing-2027",
-    "qp:change:medicaid-2027",
-    "qp:change:energy-rate-2027",
-    "qp:change:city-budget-2027",
-    "qp:change:csac-2027",
-    "qp:change:pueblo-west-infrastructure-2027",
-    "qp:change:ag-overtime-2027"
-  ],
-  "featureDesign": {
-    "alwaysFeature": 8,
-    "notMoreThan": 8,
-    "relatedViaSubjectIds": true,
-    "product": "Context first, links to original sources and connected subjects",
-    "leap": "LEAP is a KOS-wide evidence-based next-step lens; each issue has context-specific options, triggers, positive/negative effects, risks, needs and monitoring.",
-    "showStateSeparately": true,
-    "neverInventCurrentStatus": true,
-    "updatePolicy": "Source/review dates must be rechecked before newer status; no automatic publish."
-  }
+  ]
 }
