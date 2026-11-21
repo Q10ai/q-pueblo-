@@ -13,3 +13,10 @@ footer.site-footer{border-top:1px solid #8c6b9c;background:#1b1637;padding:2.4re
 @media(max-width:420px){.change-grid,.subject-grid{grid-template-columns:1fr}.subject-tile{min-height:210px}.art{aspect-ratio:3/.9}.hero h1{font-size:2.23rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.subject-tile{transition:none}.subject-tile:hover{transform:none}}
 @media print{body{background:#fff;color:#111}.header,.search,.nav-links,.hero:before,.site-footer{display:none}.change-card,.impact-list li,.source-card{background:#fff;color:#111;border-color:#444}a{color:#124c65}.story-copy{max-width:none}}
+
+/* Entry architecture: 25 tiles including Now. Existing scenic art and accessible responsive grid remain. */
+.card-follow{border-left:3px solid var(--gold);padding-left:.75rem;color:var(--ink)!important;font-weight:650}
+.change-card .micro{font-size:.8rem;color:var(--teal);font-weight:700}
+#now-root section{margin-bottom:2.2rem}
+#now-root .change-grid{margin-top:1.2rem}
+@media(max-width:690px){#now-root .change-card h2{font-size:1.26rem}}
