@@ -65,6 +65,31 @@ try{
       if(countVisible<1||countVisible>=25)issues.push("search-filter-failed");
       await search.fill("");
       if(await page.locator("[data-entry-card]:visible").count()!==25)issues.push("search-clear-failed");
+      await search.fill("watre");
+      if(await page.locator("[data-entry-card]:visible").count()<1)issues.push("typo-recovery-failed");
+      await search.fill("");
+      await page.waitForFunction(()=>document.querySelector("#guided-explorer")?.dataset.ready==="true",{timeout:12000});
+      const area=page.locator("#guide-areas .guide-option").filter({hasText:"Government, rights & money"}).first();
+      await area.click();
+      if(!(await page.locator("#guide-level-2").isVisible()))issues.push("guided-level-two-hidden");
+      const subjectChoice=page.locator("#guide-subjects .guide-option").filter({hasText:"Public Money & Finance"}).first();
+      await subjectChoice.click();
+      if(!(await page.locator("#guide-level-3").isVisible()))issues.push("guided-level-three-hidden");
+      const topicChoice=page.locator("#guide-topics .guide-option").filter({hasText:"Actual spending and debt"}).first();
+      await topicChoice.click();
+      if(!(await page.locator("#guide-level-4").isVisible()))issues.push("guided-level-four-hidden");
+      const deep=page.locator("#guide-views a.guide-link").filter({hasText:"Start with the story"}).first();
+      const href=await deep.getAttribute("href");
+      if(!href||!href.includes("subject=money")||!href.includes("topic=Actual%20spending%20and%20debt")||!href.endsWith("#story"))
+       issues.push("guided-topic-deep-link-broken");
+      if(!(await page.locator("#guide-level-4 > summary").evaluate(el=>el===document.activeElement)))
+       issues.push("guided-keyboard-focus");
+      if(href){
+       const url=new URL(href,base+"/v2/index.html");
+       await page.goto(url.href,{waitUntil:"networkidle",timeout:20000});
+       if(!(await page.getByRole("heading",{name:"You chose: Actual spending and debt"}).count()))issues.push("guided-topic-not-explained");
+       if(!(await page.locator("#story").count()))issues.push("guided-story-anchor-missing");
+      }
     }
     if(r.name==="now"){
       if(await page.locator(".change-card").count()!==8)issues.push("now-feature-count");
