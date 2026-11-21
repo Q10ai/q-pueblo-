@@ -44,6 +44,11 @@
       "allowAction": false
     },
     {
+      "id": "transition-impact",
+      "contract": "Evaluate source-grounded barriers, fragmented records, named authority and institutional handoffs, legal/technical gates, training and full lifecycle costs as separate proposed, actual, quoted and scenario values; no inferred personal motives, false score or unverified total",
+      "allowAction": false
+    },
+    {
       "id": "rx",
       "contract": "rights, conflicts, benefits, downsides, risks, needs, gaps, responsible parties and legal options",
       "allowAction": false
@@ -116,6 +121,10 @@
     "Expert-panel role planning never claims a real expert or external LLM was consulted without a separate authenticated receipt",
     "Correlated agents or shared LLM providers do not count as independent corroboration; source-check against original evidence",
     "External AI review requires explicit provider-specific authorization and a minimum public-data-only disclosure capsule",
-    "Panel disagreements and novel links create human-reviewed source leads or correction candidates, not automatic fact promotion"
+    "Panel disagreements and novel links create human-reviewed source leads or correction candidates, not automatic fact promotion",
+    "Business attraction outcomes distinguish site inquiries, announcements, approved incentives, actual project construction, workers hired, long-term retention and verified public benefits",
+    "Different City, County, Pueblo West, utility, state, recruiter and private-employer responsibilities remain separate with exact responsible authorities",
+    "AI-era changes and institutional transitions include source migration, record fragmentation, training, dual operation, legal and accessibility review, maintenance and future liabilities",
+    "Costs retain currency/unit/year/evidence stage, and missing data are never treated as zero, verified job results, corruption or confirmed caused delays"
   ]
 }
