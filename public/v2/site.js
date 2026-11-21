@@ -5,7 +5,7 @@
  if(!input)return;
  const message=document.getElementById("subject-search-message");
  const cards=[...document.querySelectorAll("[data-entry-card]")];
- const clean=s=>String(s||"").normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const clean=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const filler=new Set(["a","an","are","be","can","could","do","does","for","from","how","i","in","is","it","my","of","on","our","the","their","there","to","we","what","when","where","which","who","why","will","with","you"]);
  const alternatives=[
   ["jobs","job","work","employers","employment","hiring","business","economy","industry"],
