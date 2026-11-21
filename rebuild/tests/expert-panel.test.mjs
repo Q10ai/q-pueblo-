@@ -33,7 +33,7 @@ test("each of 25 Pueblo subject families has distinct relevant disciplinary revi
  }
  assert.deepEqual(register.subjectDomainRoles.water.slice(0,3),["hydrology","engineering","environment"]);
  assert.deepEqual(register.subjectDomainRoles.money.slice(0,2),["finance","governance"]);
- assert.equal(register.externalProviderState,"NOT_CONNECTED");
+ assert.equal(register.standards.externalProviderState,"NOT_CONNECTED");
 });
 test("KOS routes expert panel privately: planned roles are not claims of consultation",()=>{
  const context=createKOSContext(fixture);
