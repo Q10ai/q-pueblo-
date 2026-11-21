@@ -151,7 +151,8 @@
         "csac-2027",
         "pueblo-west-infrastructure-2027",
         "city-budget-2027",
-        "regional-jobs-coordination-2027"
+        "regional-jobs-coordination-2027",
+        "ai-records-transition-2027"
       ],
       "legalCrosswalk": {
         "scope": "All law-related disputes with material public interest: civil, administrative, ethics, campaign finance, labor, contract, government, civil-rights, environmental, land/water and criminal allegations within lawful public-record limits.",
@@ -207,6 +208,82 @@
         "crossSystem": "Public money, service delivery, affected residents, justice, labor, contracts and public trust.",
         "historyAndLearning": "Preserve historical claims, corrections, later decisions and audited outcomes without rewriting the prior record.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "fragmentationAndTransition": {
+        "observed": [
+          "The County describes financial-reporting and management work, while Pueblo West publicly disputes specified road-funding accounting.",
+          "The City and County have publicly disagreed over the CSAC nonprofit-funding process.",
+          "Multiple authorities separately hold contracts, appointments, official records and review powers."
+        ],
+        "possibleNotProven": [
+          "Relationships or donors may receive preferential treatment; no finding is established without a decision-specific policy comparison and evidence.",
+          "Public institutions may resist disclosure or correction, but delay, disagreement or missing data alone does not establish intentional concealment.",
+          "Fragmented legal, budget and meeting records can obscure the public decision trail or lead readers to overstate discrepancies."
+        ],
+        "transitionCosts": [
+          "Completing and reconciling audited financial statements and restricted-fund reporting",
+          "Legacy contracts, decision records and identity crosswalks across changing 2027 officeholders",
+          "Records digitization, redaction, accessibility, legal reviews and ongoing correction rights",
+          "Training and continuity of public-service staff during leadership handoffs",
+          "Independent audits, open-meetings compliance and dispute resolution",
+          "Duplicate data migration, parallel record systems, security, maintenance and public explanation"
+        ],
+        "costBoundary": "The linked sources do not establish one comprehensive regional cost or a quantified pattern of favoritism. Distinguish actual, proposed and scenario costs, and publish gaps as unknown rather than zero.",
+        "dataNeed": "For each consequential decision: statutory authority, identity of officeholder at decision date, meeting vote, required conflict disclosure, procurement rules, contract terms, payment stage, dated source and independent response."
+      },
+      "whoDoesWhat": [
+        {
+          "actor": "County commissioners and financial offices",
+          "function": "Approve county appropriations and administer responsibilities within county law.",
+          "boundary": "An adopted budget is not proof of payment or an audit finding."
+        },
+        {
+          "actor": "City mayor, council and finance/procurement offices",
+          "function": "Make and implement municipal decisions within separately defined authorities.",
+          "boundary": "City and County governing powers and contracts must not be conflated."
+        },
+        {
+          "actor": "Pueblo West and other districts",
+          "function": "Manage district services and account for intergovernmental transfers and restricted uses.",
+          "boundary": "Published discrepancies are questions pending original-document reconciliation."
+        },
+        {
+          "actor": "Independent auditors",
+          "function": "Test financial statements and controls under applicable professional standards.",
+          "boundary": "An audit opinion does not certify every transaction or motive."
+        },
+        {
+          "actor": "Courts, regulators and ethics agencies",
+          "function": "Determine matters within their jurisdiction through formal legal procedures.",
+          "boundary": "An allegation or filed case is not a judgment."
+        },
+        {
+          "actor": "Incoming and continuing officeholders",
+          "function": "Inherit legal duties, commitments, records and unresolved issues.",
+          "boundary": "Verify certified results, actual oaths, authority and effective dates."
+        },
+        {
+          "actor": "Community, workers, journalists and businesses",
+          "function": "Examine public records and submit evidence-based questions or proposals.",
+          "boundary": "No private individual must prove an unverified accusation publicly."
+        }
+      ],
+      "learning": {
+        "historic": "Build a dated 2025–2027 decision timeline from adopted budgets, certified election results, agency meeting records, contracts, audited expenditures and corrected public statements.",
+        "quilt": [
+          "Trace each disputed sum through fund restriction, authorization, allocation, ledger, actual payment and delivered service.",
+          "Cross-check the person or organization responsible at each date against legally applicable disclosure, recusal and procurement requirements.",
+          "Connect potential household effects to actual service changes rather than inferring harm from a public accusation."
+        ],
+        "exercises": [
+          "Compare a proposed budget, an adopted budget and an audited expenditure—what does each actually prove?",
+          "Read a court filing, response and ruling and identify allegation versus established finding."
+        ],
+        "verification": [
+          "Dated audits and fund reconciliations",
+          "Confirmed case numbers, filings, replies, decisions and appeals",
+          "Official 2027 officeholder, appointment and vote records"
+        ]
       }
     },
     {
@@ -237,8 +314,13 @@
       "title": "How can Pueblo attract major employers without losing opportunities to fragmentation?",
       "lead": "The City, County, PEDCO and other partners are pursuing economic growth amid changed contracts, a legal dispute and separate recruitment plans. Who coordinates each step, and what actually reaches local workers?",
       "whoDecides": "Private employers ultimately decide whether and where to invest. City Council, County Commissioners and District boards decide matters within their legal authority; City, County and state economic-development offices and independent partner organizations recruit, advise or coordinate without automatically controlling public incentives.",
-      "timeline": "The City ended its PEDCO services contract at the end of 2025; PEDCO filed a lawsuit in March 2026. County officials described a proposed investment campaign in October 2026, and a City economic-development partner procurement was advertised in November. Later contracts, lawsuit outcomes and 2027 job results must be checked.",
+      "timeline": "The City ended its PEDCO services contract at the end of 2025; PEDCO filed a lawsuit in March 2026. County officials described a proposed investment campaign in October 2026, and a City economic-development partner procurement was advertised in November. Later contracts, lawsuit outcomes and 2027 job results must be checked. A new City Economic Development Partner procurement, RFP 26-054, was released November 18, 2026 with proposals due December 23, 2026; its award status must be checked separately.",
       "sources": [
+        {
+          "publisher": "City of Pueblo — official procurement portal",
+          "title": "Economic Development Partner RFP 26-054, published November 18, 2026",
+          "url": "https://procurement.opengov.com/portal/embed/pueblo/project-list?departmentId=all&limit=300&status=open"
+        },
         {
           "publisher": "City of Pueblo",
           "title": "Advance Pueblo economic development hub",
@@ -283,6 +365,7 @@
       "story": [
         "Residents looking for better wages, reliable jobs and more employers need more than announcements about possible companies. A business must find a suitable site, confirm land-use permission, water and power capacity, transport, skilled workers, financing and workable costs. Different local institutions control different pieces. No single recruiter can promise an employer that every condition will be ready.",
         "Pueblo's coordination structure changed. The City ended its long-standing economic-development services contract with the Pueblo Economic Development Corporation, or PEDCO, effective at the end of 2025. PEDCO filed suit in March 2026, alleging a contract violation; City leaders stated concerns about reporting and use of funds, while PEDCO defended its compliance. The original legal documents, later motions and final outcome must be checked before deciding whether either side proved its claims. Meanwhile, the City promotes Advance Pueblo and PEDCO continues independent recruitment efforts.",
+        "On November 18, 2026, the City publicly posted RFP 26-054 for an economic-development partner to assist with business attraction, workforce development, targeted marketing and business retention. The notice lists a December 23, 2026 proposal deadline. It is an advertised procurement opportunity, not an awarded contract or evidence that a new partner has started work. The RFP adds a concrete transition to follow: scope, bidding, evaluation, award if any, handoffs, contract cost and performance obligations.",
         "The County is pursuing its own property and investor outreach, including land near Interstate 25, PuebloPlex and industrial property in Pueblo West. Pueblo West's district institutions and Pueblo County have distinct responsibilities. Colorado economic-development programs can sometimes provide state incentives, but a state opportunity does not remove requirements for local approval, water and infrastructure assessment or real employer commitments.",
         "A strong regional approach would make responsibilities visible: who first contacts a company, who validates sites and infrastructure, who can legally offer an incentive, who provides workforce training, who checks costs and public benefits, and who confirms jobs existed after the project opened. Some disagreements may reflect legitimate public concerns about competition, transparency, environmental burdens or use of restricted tax funds; describing every objection as obstruction would be unfair.",
         "The costs extend beyond tax incentives. Residents ultimately live with water demand, road improvements, permitting backlogs, job training, wages, environmental safeguards, housing pressure, long-term repairs and any failed project. KOS should compare public investment with verified jobs and benefits, trace promised amounts to actual payments and completed work, and track proposals that stalled without guessing why a business made its decision."
@@ -372,6 +455,7 @@
         ]
       ],
       "follow": [
+        "Follow City procurement RFP 26-054: December 8 question deadline, December 23 proposal deadline, addenda, evaluation, governing authorization, any eventual award, contract terms and start date; do not call a notice an award.",
         "Verify the legal and contractual status of City–PEDCO arrangements and the City's next economic-development partner selection.",
         "Inventory actual recruitment entities, active officially disclosed sites, readiness, utility and workforce constraints with assigned responsible offices.",
         "Trace proposed incentives and infrastructure funds from authorization to final contracts, payments, employer obligations and delivered outcomes.",
@@ -390,12 +474,14 @@
         "observed": [
           "The City–PEDCO contract ended and the parties filed conflicting legal claims.",
           "The City and County publish separate current business-attraction approaches.",
-          "Economic development requires several institutions for recruitment, sites, utilities, permits and training."
+          "Economic development requires several institutions for recruitment, sites, utilities, permits and training.",
+          "The City publicly posted a November 2026 partner solicitation; a procurement notice is not a selection or a contract."
         ],
         "possibleNotProven": [
           "Businesses may need duplicate inquiries, competing site packages or repeated approvals when coordination is weak.",
           "Different land, finance, job and incentive databases may contain incompatible versions or counts.",
-          "Staff training and institutional handoffs can add time or costs during a new partnership transition."
+          "Staff training and institutional handoffs can add time or costs during a new partnership transition.",
+          "A change in partners may generate handoff gaps, parallel recruitment contacts or loss of institutional context; project-specific evidence is needed."
         ],
         "transitionCosts": [
           "Source and site inventory",
@@ -406,9 +492,11 @@
           "Parallel systems and duplicated work",
           "Site engineering and roads/water investments",
           "Contract/incentive monitoring",
-          "Long-term maintenance and clawback enforcement"
+          "Long-term maintenance and clawback enforcement",
+          "Procurement bids and vendor-evaluation effort; contract transition, overlapping retainers or service gaps if documented",
+          "Outreach continuity, lead ownership and verification of project-specific reasons for prospective employers' decisions"
         ],
-        "costBoundary": "No statewide or Pueblo-specific transition dollar total is established by the cited source list; record separately when original figures are available.",
+        "costBoundary": "No statewide or Pueblo-specific transition dollar total is established by the cited source list; record separately when original figures are available. Differences between municipal institutions do not prove that any employer rejected Pueblo because of those differences.",
         "dataNeed": "one clearly versioned project identity and milestones, named custodians, source provenance, classification of actual/proposed/estimated costs, permissions, conflicts and historical corrections"
       },
       "relatedWatchKeys": [
@@ -417,7 +505,8 @@
         "city-budget-2027",
         "pueblo-west-infrastructure-2027",
         "energy-rate-2027",
-        "csac-2027"
+        "csac-2027",
+        "ai-records-transition-2027"
       ],
       "leap": {
         "schema": "qp.kos.leap-feature.v1",
@@ -459,6 +548,7 @@
           }
         ],
         "nextVerification": [
+          "Check the official City RFP 26-054 status and any final award independently; no award is established by the notice.",
           "Check City economic-development partner selection and court case status.",
           "Confirm site readiness, published project stage and County site recruitment commitments.",
           "Compare adopted incentives with audited, paid amounts, operating jobs and future liabilities."
@@ -468,7 +558,24 @@
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
       "provenance": "Dated 2025–2026 City, County and PEDCO information and March 2026 dispute reporting. Site-specific performance, final lawsuit outcome and 2027 economic effect are not established.",
-      "priority": 2
+      "priority": 2,
+      "learning": {
+        "historic": "Reconstruct the 2025–2027 economic-development partnership timeline from dated original contracts, budgets, RFPs, court records and appointment decisions; preserve superseded terms.",
+        "quilt": [
+          "Connect recruiter claims to site availability, infrastructure, permitting, utilities and workforce capacity.",
+          "Crosswalk municipal budgets, incentive decisions and employment outcomes, without counting an announced prospect as a permanent job.",
+          "Compare regional coordination practices and documented business outcomes before asserting causation."
+        ],
+        "exercises": [
+          "Open the official RFP and find what the City is buying; distinguish solicitation, proposal, approval, executed agreement and measured results.",
+          "Take one publicly documented employer project and trace responsible institutions through site, infrastructure, hiring and long-term operation."
+        ],
+        "verification": [
+          "An executed contract or award notice, if issued",
+          "A verified project-specific employer explanation, not an inferred motive",
+          "Actual incentive expenditures, delivered jobs and five-year retention data where available"
+        ]
+      }
     },
     {
       "id": "qp:change:county-budget-2027",
@@ -1256,7 +1363,8 @@
     "neverInventCurrentStatus": true,
     "updatePolicy": "Source/review dates must be rechecked before newer status; no automatic publish.",
     "rankingContext": "Public trust, transition and official accountability lead; cases require distinct procedural statuses; all 8 interlink via relatedWatchKeys.",
-    "regionalEconomy": "One of eight lead issues, preserving the infrastructure issue as linked secondary coverage; separate sourced job outcomes from project announcements"
+    "regionalEconomy": "One of eight lead issues, preserving the infrastructure issue as linked secondary coverage; separate sourced job outcomes from project announcements",
+    "transitionCoverage": "A dedicated linked AI-era information-transition issue covers fragmentation, data quality, legacy migration, trust and lifecycle costs without displacing the eight dated front-page features."
   },
   "secondaryItems": [
     {
@@ -1511,6 +1619,191 @@
       "featurePriority": null,
       "publicationPosition": "RELATED_INFRASTRUCTURE_AND_PUEBLO_WEST",
       "explanation": "Retained with all source links and LEAP research; linked to regional business attraction, energy and budget features."
+    },
+    {
+      "id": "qp:change:ai-records-transition-2027",
+      "slug": "ai-records-transition-2027",
+      "priority": 9,
+      "category": "AI-era information, transparency & transition costs",
+      "jurisdiction": "Pueblo and Southern Colorado; local, district, state and federal interfaces",
+      "state": "STRUCTURAL_TRANSITION_RISKS_AND_SOURCE_BOUND_RESEARCH",
+      "stateLabel": "Transition analysis · local costs not yet quantified",
+      "asOf": "2026-11-21",
+      "effectiveAt": "2027",
+      "decisionAt": null,
+      "reviewDue": "2026-12-15",
+      "subjects": [
+        "ai",
+        "governance",
+        "money",
+        "media",
+        "economy",
+        "education",
+        "ai-rights",
+        "kos",
+        "solutions",
+        "state-federal"
+      ],
+      "title": "The hidden cost of public information: can Pueblo move into the AI era without losing truth or access?",
+      "lead": "Paper records, disconnected databases and new automated tools must coexist during transition. Faster software does not automatically mean lower cost, reliable evidence, public trust or equal access.",
+      "whoDecides": "Each record-owning government body and contractor determines its lawful systems and budgets. Elected boards approve certain appropriations, custodians handle records access, technical staff test correctness, and independent reviewers and residents can challenge public claims; none is a substitute for the others.",
+      "timeline": "This 2026–2027 issue is a cross-agency research framework, not an assertion that a particular migration or obstruction has occurred. Any implementation requires a named organization, scope, date, budget, controls and source.",
+      "sources": [
+        {
+          "publisher": "National Institute of Standards and Technology",
+          "title": "AI Risk Management Framework and documented governance requirements",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "publisher": "City of Pueblo",
+          "title": "Official procurement listings, showing one current organizational transition",
+          "url": "https://procurement.opengov.com/portal/embed/pueblo/project-list?departmentId=all&limit=300&status=open"
+        },
+        {
+          "publisher": "Pueblo County",
+          "title": "County board summary of financial reporting and management work",
+          "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working"
+        },
+        {
+          "publisher": "Colorado Judicial Branch",
+          "title": "Public records access guide and limitations",
+          "url": "https://www.coloradojudicial.gov/access-guide-public-records?language=en"
+        }
+      ],
+      "story": [
+        "Modern public information often sits in old PDFs, office files, contractor systems, incompatible spreadsheets and datasets built for different purposes. A machine may retrieve or summarize them quickly while still reproducing old mistakes. Verifiable identity, version, authority, date, provenance and corrections must survive every migration.",
+        "When a public body adopts new software, it can incur more work before it gains efficiency: records inventory, extraction, data matching, duplicate removal, testing, procurement, licensing, security, accessibility, training, parallel operation, exception handling and long-term maintenance. Savings depend on what is actually retired; buying tools without removing old obligations can raise total cost.",
+        "Resistance to a change is not necessarily resistance to transparency. Staff may have legitimate concerns about errors, legal exposure, records retention, loss of job knowledge, vendor control or an inaccessible interface. Conversely, deliberate concealment, preferential access or destruction of records are serious questions only when decision-specific evidence establishes the conduct and applicable rules.",
+        "KOS should distinguish three different layers: the facts recorded in original sources, their interpreted meaning, and the policy choices people make after learning them. Specialist analyses and AI consensus cannot vote a claim into truth. Every consequential public claim needs a source lineage, a challenge and correction pathway, and a human publication decision.",
+        "A regional information handoff must keep people able to participate without AI literacy, smartphone access or a vendor account. Efficiency is not measured only in machine latency: resident time, staff attention, correction burden, energy, accessibility, trust, displaced work and future maintenance all count. Unknown costs remain unknown, never silently zero."
+      ],
+      "impact": [
+        [
+          "Federal",
+          "Federal technology, procurement and records standards may apply to programs and funding; requirements vary by agency.",
+          "TO_MONITOR"
+        ],
+        [
+          "Colorado",
+          "State information-access requirements, privacy duties and digital services create applicable controls; check the governing program.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "Regional",
+          "City, County, Pueblo West, schools and workforce organizations maintain separate records and responsibilities.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "City & county",
+          "Retiring legacy workflows requires data ownership, accessible records, identity reconciliation, cyber controls and legal retention.",
+          "TO_MONITOR"
+        ],
+        [
+          "Neighborhood",
+          "Check practical access to multilingual, disability-accessible and offline information rather than treating online publication as equal access.",
+          "TO_MONITOR"
+        ],
+        [
+          "Household",
+          "Residents may save time when sources are navigable, or face delays, confusion, exclusion and correction costs when they are not.",
+          "TO_MONITOR"
+        ]
+      ],
+      "follow": [
+        "Identify public-record custodians, system owners, legal retention obligations, data formats and versioned canonical IDs before migrating or linking records.",
+        "Separate transition costs by ACTUAL, PROPOSED, QUOTED and SCENARIO, with USD, staff hours, days and kWh kept distinct and overlap identified.",
+        "Review documented data errors and correction requests without assigning malicious motive from delay or disagreement alone.",
+        "Compare old-to-new handoff costs, accessibility, source availability and time to answer a resident question using actual observations.",
+        "Track 2027 leadership and procurement transitions for continuity of legal responsibilities, audit trails and human override."
+      ],
+      "risks": [
+        "An authoritative-sounding generated answer can amplify incorrect or outdated originals.",
+        "Apparent disclosure gaps may reflect record restrictions or system limitations, not wrongdoing.",
+        "Poorly scoped automation can expose private information or make appeal and correction difficult.",
+        "Unverified cost savings and hidden maintenance assumptions can distort procurement decisions."
+      ],
+      "provenance": "Primary-source government disclosures document selected Pueblo records and procurement transitions; NIST supplies a general framework, not an audit of local conduct. Pueblo-specific technology spending and intent are not established.",
+      "relatedWatchKeys": [
+        "public-trust-transition-2027",
+        "regional-jobs-coordination-2027",
+        "county-budget-2027",
+        "city-budget-2027"
+      ],
+      "fragmentationAndTransition": {
+        "observed": [
+          "The publicly documented governance and recruitment matters are recorded by different organizations and on different portals.",
+          "The November 2026 City partner solicitation creates a specific procurement record to track.",
+          "Existing separate court, budget and election resources illustrate why a single public answer requires source crosschecking."
+        ],
+        "possibleNotProven": [
+          "A specific Pueblo agency may have inaccurate migration records or an avoidable duplicate system; independent evidence is needed.",
+          "Institutional resistance may be driven by control, fear, confidentiality, resources or legitimate safety objections; motivations must not be imputed."
+        ],
+        "transitionCosts": [
+          "Records inventory, source rights, accessibility and public-facing context",
+          "Data extraction, de-duplication, identity matching and error correction",
+          "Procurement, integration, training, change management and temporary parallel operations",
+          "Security, privacy, human legal review, independent audit and incident response",
+          "Compute, electricity, software licenses, maintenance and future vendor exit",
+          "Opportunity cost, staff attention, downstream public service and trust effects"
+        ],
+        "costBoundary": "No numeric Pueblo-wide transition cost, budget savings or intentional misconduct is established. Keep stages, measurement units, source status and duplicated obligations separate.",
+        "dataNeed": "Owner, affected records, legal authority, affected people, transition milestone, baseline, unit, stage, date, source, uncertainty, independent challenge and rollback owner."
+      },
+      "learning": {
+        "historic": "Preserve earlier versions of public information and the reasons for corrections, including the legacy workflow that a new tool replaces.",
+        "quilt": [
+          "Crosswalk procurement, public records, technology policy, economic development, training, resident access and budget outcomes.",
+          "Compare source date, event date and effective date so changed policy is not applied retroactively.",
+          "Link a correction to every dependent report without deleting the original record."
+        ],
+        "exercises": [
+          "Follow one public spending claim back to its original board authorization and audited payment; list where knowledge was lost.",
+          "Compare the old and proposed new workflows by total staff and resident effort, not software price alone."
+        ],
+        "verification": [
+          "Actual agency migration plan or contract",
+          "Measured old/new staff time, costs and accessibility outcomes",
+          "Documented data-quality audit, correction pathway and retirement plan"
+        ]
+      },
+      "leap": {
+        "schema": "qp.kos.leap-feature.v1",
+        "epistemicStatus": "ANALYTICAL_POSSIBILITIES_NOT_OFFICIAL_PROPOSALS",
+        "purpose": "Bounded design alternatives for publicly reviewable information infrastructure.",
+        "possiblePaths": [
+          {
+            "optionKey": "ai-info-path-1",
+            "title": "Versioned public record and decision map",
+            "mechanism": "Preserve canonical identities, original attachments and dated changes across agencies with clear record owners.",
+            "potentialBenefit": "Faster public understanding and easier detection of unsupported claims.",
+            "potentialDownside": "Ongoing custodianship, data hygiene, accessibility, security and personnel training cost money.",
+            "risk": "Linking names or incomplete records can imply wrongdoing without cause.",
+            "needs": "Agency-approved releases, source checks, retention rules, independent review and reversibility.",
+            "decisionAuthority": "Each responsible records custodian and public body under applicable law.",
+            "sourceBound": "An architecture option, not a documented regional program."
+          },
+          {
+            "optionKey": "ai-info-path-2",
+            "title": "Costed phased migration with human override",
+            "mechanism": "Pilot high-value datasets, measure correction rates and total costs, keep the old access path until quality and continuity thresholds pass.",
+            "potentialBenefit": "Reduces disruption while testing accessibility and actual benefits.",
+            "potentialDownside": "Dual-running increases short-term costs and delays decommissioning.",
+            "risk": "Poor exit planning can create vendor lock-in or orphan legacy records.",
+            "needs": "Staff-time baselines, measured service outcomes, cost stages, funded exit plan and independent audits.",
+            "decisionAuthority": "Authorized institutions and human governance.",
+            "sourceBound": "A scenario requiring project-specific business cases."
+          }
+        ],
+        "nextVerification": [
+          "Identify a real participating entity and baseline rather than inventing an active project.",
+          "Document cost stages, responsible authority, accessible information and actual measured effects.",
+          "Publish source-cited changes only after human editorial review."
+        ],
+        "crossSystem": "Governance, economics, procurement, public rights, education, energy and institutions.",
+        "historyAndLearning": "Legacy Learning must retain old records and version history while Quilt links corrected facts across subjects.",
+        "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      }
     }
   ]
 }
