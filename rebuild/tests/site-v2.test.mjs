@@ -5,12 +5,17 @@ const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
 const data=p=>JSON.parse(read(p));
 const watch=data("../../public/v2/now-2027.json");
 const subject=data("../../public/v2/subjects.v1.json");
-test("eight visible features include regional jobs and public trust, preserving linked other issues",()=>{
- assert.equal(watch.items.length,8);
- assert.equal(new Set(watch.items.map(i=>i.slug)).size,8);
+test("Top 10 editorial features retain all 11 issues and linked investigations",()=>{
+ assert.equal(watch.items.length,10);
+ assert.equal(new Set(watch.items.map(i=>i.slug)).size,10);
+ assert.equal(watch.secondaryItems.length,1);
+ assert.equal(watch.items.length+watch.secondaryItems.length,11);
+ assert.match(watch.ordering,/not measured popularity/i);
  assert.equal(watch.items[0].slug,"public-trust-transition-2027");
  assert.equal(watch.items[1].slug,"regional-jobs-coordination-2027");
- assert(watch.secondaryItems.some(i=>i.slug==="pueblo-west-infrastructure-2027"));
+ assert(watch.items.some(i=>i.slug==="pueblo-west-infrastructure-2027"));
+ assert(watch.items.some(i=>i.slug==="ai-records-transition-2027"));
+ assert(watch.secondaryItems.some(i=>i.slug==="ag-overtime-2027"));
  assert(watch.items.every(i=>i.leap?.possiblePaths?.length>=2));
 });
 test("regional jobs issue explains jurisdictions, lifecycle cost gaps, credible evidence, and positive/negative effects",()=>{
@@ -26,7 +31,7 @@ test("regional jobs issue explains jurisdictions, lifecycle cost gaps, credible 
  assert(x.relatedWatchKeys.includes("public-trust-transition-2027"));
  assert(!x.story.join(" ").includes("confirmed corruption"));
 });
-test("eight issue impact links distinguish regional scopes and local effects",()=>{
+test("ten featured issue impact links distinguish regional scopes and local effects",()=>{
  const accepted=new Set(["CONFIRMED_RULE","CONFIRMED_SCOPE","PROPOSAL","TO_MONITOR"]);
  for(const x of watch.items){
   assert.equal(x.impact.length,6);
@@ -41,7 +46,7 @@ test("exactly 25 direct subject guides are available, with governance AI money w
  assert.deepEqual(subject.subjects.slice(0,4).map(s=>s.slug),["governance","ai","money","water"]);
  assert(subject.subjects.find(x=>x.slug==="economy").subtopics.some(x=>/coordination/i.test(x)));
 });
-test("review preview includes eight real links and all 25 visible entrances",()=>{
+test("review preview includes ten featured reports and all 25 visible entrances",()=>{
  const home=read("../../public/v2/index.html");
  assert.equal((home.match(/class="change-card"/g)||[]).length,0);
  assert(home.includes('href="./now.html"'));
@@ -50,7 +55,7 @@ test("review preview includes eight real links and all 25 visible entrances",()=
  assert.equal((home.match(/data-entry-card/g)||[]).length,25);
  assert.equal((home.match(/data-subject-card/g)||[]).length,24);
  assert(watch.items.some(i=>i.slug==="regional-jobs-coordination-2027"));
- assert(watch.secondaryItems.some(i=>i.slug==="ai-records-transition-2027"));
+ assert(watch.items.some(i=>i.slug==="ai-records-transition-2027"));
  assert(home.includes("subject=economy"));
  const detail=read("../../public/v2/detail.js");
  assert(detail.includes("whoDoesWhat"));
