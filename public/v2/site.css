@@ -27,3 +27,47 @@ footer.site-footer{border-top:1px solid #8c6b9c;background:#1b1637;padding:2.4re
 .support-card h3{margin-top:0}
 .support-card p{max-width:65ch}
 @media(max-width:690px){.support-grid{grid-template-columns:1fr}}
+
+/* Pueblo-first editorial redesign: imagery is local or subject-specific, never random stock.
+   Existing /assets/pueblo-entry-art.webp uses the original Q-Pueblo visual language.
+   Illustrations are not presented as photographic evidence or location verification. */
+body{background:radial-gradient(ellipse 94% 850px at 50% 0%,#302254 0%,#101b3b 58%,#09132d 100%) fixed}
+header.site{background:linear-gradient(100deg,#08152d,#25204a 53%,#503065);box-shadow:0 2px 24px #020a1c88}
+header.site .brand{color:#ffdc8a;text-shadow:0 1px 12px #9f551f77}
+.hero{background:#0a1634;border-bottom:1px solid #e2aa60}
+.hero:before{display:none}
+.hero-banner{width:100%;background:#101a3b;overflow:hidden}
+.hero-banner img{width:100%;height:auto;display:block;object-fit:contain;max-width:1920px;margin:auto}
+.hero .wrap.hero-intro{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.35rem 0 1.6rem}
+.hero-intro>div{max-width:780px}
+.hero-intro .eyebrow{color:#eed4b8;font-size:.72rem}
+.hero-intro h1{font-size:clamp(1.85rem,3vw,2.8rem);line-height:1.15;margin:.1rem 0 .45rem;color:#ffdfa0}
+.hero-intro p{font-size:1.02rem;line-height:1.57;margin:.25rem 0;color:#f0e9f5;max-width:70ch}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;padding:.75rem 1rem;border:1px solid #ffd789;border-radius:10px;color:#ffe9b6;background:linear-gradient(135deg,#513367,#1d3859);font-weight:800;text-decoration:none;text-align:center;white-space:nowrap;min-height:48px}
+.hero-cta:hover{background:#684281;color:#fff}
+#explore{padding-top:2rem}
+#explore>.section-head h2{margin-bottom:.3rem}
+#explore>.section-head p{font-size:1rem;color:#f1e6f3}
+.subject-grid{gap:.85rem}
+.story-entry{border:1px solid #c39cba;border-top:3px solid var(--tile-accent,#f7cf82);min-height:286px;background:linear-gradient(165deg,#292349,#151f3d);box-shadow:0 3px 12px #050a1c44}
+.story-entry .art{aspect-ratio:3/1.05;filter:saturate(1.08);position:relative;background-color:#1b284b}
+.story-entry .art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#101a3877,transparent 46%)}
+.story-entry .tile-body{padding:1rem 1.02rem;gap:.4rem}
+.story-entry .tile-title{font-size:1.13rem;color:#ffe4a8}
+.story-entry .tile-question{display:block;color:#b8f2ee;font-size:.97rem;font-weight:800;line-height:1.34}
+.story-entry .tile-description{color:#f6e9f3;font-size:.87rem;line-height:1.55}
+.story-entry .tile-link{font-size:.88rem;color:#ffe0a1}
+.story-entry .tile-order{font-size:.66rem;color:#edcbf6}
+.story-entry:hover,.story-entry:focus-visible{border-color:#ffe3a1;box-shadow:0 8px 23px #070d25}
+.story-entry:focus-visible{outline:3px solid #fff0ba;outline-offset:3px}
+.story-entry-lead{background:linear-gradient(130deg,#273456,#3b284e);border-left:4px solid #efbd6c;border-radius:0 13px 13px 0;padding:1.25rem 1.4rem;margin:1.2rem 0 1.8rem;max-width:76ch}
+.story-entry-lead h2{font-size:clamp(1.3rem,2.4vw,1.8rem);color:#b8f7ed;margin:0 0 .55rem}
+.story-entry-lead .story-intro{font-size:1.08rem;line-height:1.6;margin:0}
+.story-entry-lead .micro{display:block;margin-top:.7rem}
+.search{background:linear-gradient(110deg,#262957,#3b2653);border:1px solid #ebc17b}
+.support-card{background:linear-gradient(145deg,#2a2b50,#1c2143);border-color:#8e86af}
+#now-root .change-card{background:linear-gradient(145deg,#283052,#2e234b)}
+#now-root .change-card h2{font-size:1.25rem}
+@media(max-width:980px){.hero .wrap.hero-intro{flex-direction:column;align-items:start;gap:.75rem}.hero-cta{align-self:start}}
+@media(max-width:690px){.hero .wrap.hero-intro{padding:1.1rem 0 1.3rem}.subject-grid{gap:.7rem}.story-entry{min-height:250px}.story-entry .tile-body{padding:.9rem}.story-entry .tile-title{font-size:1.08rem}.story-entry .tile-question{font-size:.93rem}.story-entry .tile-description{font-size:.85rem}}
+@media(max-width:420px){.story-entry{min-height:0}.story-entry .art{aspect-ratio:3/.95}.hero-intro h1{font-size:1.75rem}}
