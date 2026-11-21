@@ -54,7 +54,8 @@ for(const p of pages){
  }
 }
 const home=read("v2/index.html");
-assert.equal((home.match(/data-subject-card\b/g)||[]).length,25);
+assert.equal((home.match(/data-entry-card\b/g)||[]).length,25);
+assert.equal((home.match(/data-subject-card\b/g)||[]).length,24);
 assert(!home.includes('id="now"'),"Now must not be a separate homepage section");
 assert(read("v2/now.html").includes('id="now-root"'),"Now tile needs its own detail page");
 assert(read("v2/now.js").includes("now-2027.json"),"Now must use the dated source dataset");
@@ -64,7 +65,7 @@ for(const s of catalog.subjects)assert(home.includes("subject="+s.slug),"Missing
 for(const m of read("v2/site.css").matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)){
  assert(fs.existsSync(path.join(root,m[1].slice(1))),"Missing CSS asset "+m[1]);assetRefs.push(m[1]);
 }
-const scripts=read("v2/detail.js")+"\n"+read("v2/site.js");
+const scripts=read("v2/detail.js")+"\n"+read("v2/site.js")+"\n"+read("v2/now.js");
 assert(!/\b(?:localStorage|sessionStorage|document\.cookie|sendBeacon)\b/.test(scripts),"No private tracking or local persistence");
 assert(!/\.innerHTML\b/.test(scripts),"No unsafe dynamic HTML");
 assert(!/sk-[a-z0-9]{15,}/i.test(scripts),"No obvious API credentials");
