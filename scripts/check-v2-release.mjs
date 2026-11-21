@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+const root=path.resolve("public"),v2=path.join(root,"v2");
+const read=file=>fs.readFileSync(path.join(root,file),"utf8");
+const json=file=>JSON.parse(read(file));
+const watch=json("v2/now-2027.json"),catalog=json("v2/subjects.v1.json");
+const subjects=new Set((catalog.subjects||[]).map(x=>x.slug));
+const issues=[...(watch.items||[]),...(watch.secondaryItems||[])];
+const ids=new Set(issues.map(x=>x.slug));
+const urls=new Map();
+assert.equal(subjects.size,25);
+assert.equal(watch.items.length,8);
+assert.equal(new Set(watch.items.map(x=>x.slug)).size,8);
+assert.deepEqual(catalog.subjects.slice(0,4).map(x=>x.slug),["governance","ai","money","water"]);
+assert.deepEqual(watch.featuredIssueIds,watch.items.map(x=>x.id));
+for(const s of catalog.subjects){
+ assert(s.title&&s.description&&s.overview&&s.subtopics?.length>=4,"Incomplete subject "+s.slug);
+ assert(s.related?.every(x=>subjects.has(x)),"Broken subject crosswalk "+s.slug);
+}
+for(const it of issues){
+ assert(it.title&&it.lead&&it.stateLabel&&it.asOf,"Issue context "+it.slug);
+ assert(it.story?.length>=3&&it.impact?.length===6,"Incomplete issue story "+it.slug);
+ assert(it.subjects?.every(x=>subjects.has(x)),"Issue subject links "+it.slug);
+ assert(it.relatedWatchKeys?.every(x=>ids.has(x)),"Issue crosslinks "+it.slug);
+ assert(it.leap?.possiblePaths?.length>=2&&it.leap.possiblePaths.every(x=>
+  x.title&&x.mechanism&&x.potentialBenefit&&x.potentialDownside&&x.risk&&x.needs),"LEAP options "+it.slug);
+ assert(it.sources?.length>0,"Source links "+it.slug);
+ for(const s of it.sources){
+  assert(s.title&&s.publisher&&s.url?.startsWith("https://"),"Unusable source in "+it.slug);
+  const u=new URL(s.url);
+  assert(u.hostname.includes(".")&&!u.username&&!u.password&&u.protocol==="https:","Unsafe source URL");
+  const item=urls.get(s.url)||{url:s.url,title:s.title,publisher:s.publisher,issues:[]};
+  item.issues.push(it.slug);urls.set(s.url,item);
+ }
+}
+const pages=["v2/index.html","v2/issue.html","v2/subject.html","v2/legal.html"];
+const pageIds=new Map(pages.map(p=>[p,new Set([...read(p).matchAll(/\bid=["']([^"']+)["']/g)].map(x=>x[1]))]));
+const assetRefs=[];
+for(const p of pages){
+ const html=read(p);
+ assert(/<!doctype html>/i.test(html)&&/<html lang="en">/i.test(html),"Document "+p);
+ assert(html.includes('href="./site.css"')&&html.includes('href="#main"')&&html.includes('id="main"'),"Accessibility shell "+p);
+ assert(!/\b(?:onclick|onload|onsubmit)=/i.test(html),"Inline event handlers "+p);
+ for(const m of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)){
+  const href=m[1];
+  if(/^(https:\/\/|mailto:|tel:)/.test(href))continue;
+  if(href.startsWith("#")){assert(pageIds.get(p).has(href.slice(1)),"Missing hash "+p+href);continue;}
+  const url=new URL(href,"https://example.org/"+p);
+  const dest=decodeURIComponent(url.pathname).slice(1);
+  assert(!dest.includes("..")&&fs.existsSync(path.join(root,dest)),"Missing local route "+p+" "+href);
+  if(url.hash&&pageIds.has(dest))assert(pageIds.get(dest).has(url.hash.slice(1)),"Missing anchored route "+href);
+  if(href.includes("/assets/"))assetRefs.push(href);
+ }
+}
+const home=read("v2/index.html");
+assert.equal((home.match(/data-subject-card\b/g)||[]).length,25);
+assert.equal((home.match(/class="change-card"/g)||[]).length,8);
+for(const it of watch.items)assert(home.includes("issue="+it.slug),"Missing feature "+it.slug);
+for(const s of catalog.subjects)assert(home.includes("subject="+s.slug),"Missing subject "+s.slug);
+for(const m of read("v2/site.css").matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)){
+ assert(fs.existsSync(path.join(root,m[1].slice(1))),"Missing CSS asset "+m[1]);assetRefs.push(m[1]);
+}
+const scripts=read("v2/detail.js")+"\n"+read("v2/site.js");
+assert(!/\b(?:localStorage|sessionStorage|document\.cookie|sendBeacon)\b/.test(scripts),"No private tracking or local persistence");
+assert(!/\.innerHTML\b/.test(scripts),"No unsafe dynamic HTML");
+assert(!/sk-[a-z0-9]{15,}/i.test(scripts),"No obvious API credentials");
+const report={schema:"qp.v2.static-audit.v1",asOf:watch.asOf,
+ featureCount:watch.items.length,otherIssues:issues.length-watch.items.length,
+ subjectCount:subjects.size,pageRoutes:pages.length,originalSourceURLs:urls.size,
+ checkedAssets:assetRefs.length,liveResearchEngine:false,
+ externallyVerified:false,published:false};
+fs.mkdirSync("release-audit",{recursive:true});
+fs.writeFileSync("release-audit/v2-structure.json",JSON.stringify(report,null,2)+"\n");
+fs.writeFileSync("release-audit/v2-source-urls.json",JSON.stringify([...urls.values()],null,2)+"\n");
+console.log(JSON.stringify(report,null,2));
