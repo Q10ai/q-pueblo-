@@ -5,6 +5,7 @@ import {compileTwinShadow} from "./twin-shadow.mjs";
 import {stageLearning} from "./learning-loop.mjs";
 import {planExpertPanel,reconcileExpertReports} from "./expert-panel.mjs";
 import {compileLEAP} from "./leap.mjs";
+import {analyzeTransition} from "./transition-impact.mjs";
 // Two complementary builds share the same IDs, source version and authority.
 export function createKOSContext(packet,limits={}){
  const breakdown=createBreakdown(packet,limits);
@@ -18,7 +19,8 @@ export function createKOSContext(packet,limits={}){
    twinShadow:compileTwinShadow(breakdown,packet.twinShadowInputs||{}),
    expertPanel:{plan:expertPlan,reviews:expertReviews},
    learning:stageLearning(breakdown,packet.learningCandidates||[]),
-   leap:compileLEAP(breakdown,packet.leapCandidates||[])
+   leap:compileLEAP(breakdown,packet.leapCandidates||[]),
+   transition:analyzeTransition(breakdown,packet.transitionInputs||{})
  };
  return {breakdown,linear,production,internalOnly,releaseState:"HUMAN_REVIEW_REQUIRED"};
 }
