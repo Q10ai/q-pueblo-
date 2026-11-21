@@ -7,7 +7,7 @@ const {chromium}=require("playwright"),axe=require("axe-core");
 const browser=await chromium.launch({headless:true});
 const base="http://127.0.0.1:8765";
 const routes=[
- {name:"home",path:"/v2/index.html",h1:"Get to know Pueblo."},
+ {name:"home",path:"/v2/index.html",h1:"Know Pueblo. Help shape its future."},
  {name:"now",path:"/v2/now.html",h1:"What’s Happening Now"},
  {name:"trust",path:"/v2/issue.html?issue=public-trust-transition-2027",h1:"Can residents trust Pueblo's government decisions and spending?"},
  {name:"jobs",path:"/v2/issue.html?issue=regional-jobs-coordination-2027",h1:"How can Pueblo attract major employers without losing opportunities to fragmentation?"},
@@ -53,6 +53,10 @@ try{
     if(r.name==="home"){
       const count=await page.locator("[data-entry-card]").count();
       if(count!==25)issues.push("missing-entry-tiles");
+      if(await page.locator(".tile-question").count()!==25)issues.push("missing-plain-story-questions");
+      if(await page.locator(".story-entry .tile-description").count()!==25)issues.push("missing-plain-story-descriptions");
+      const hero=page.locator(".hero-banner img");
+      if(await hero.count()!==1||await hero.evaluate(el=>el.naturalWidth<600))issues.push("pueblo-hero-failed");
       const features=await page.locator(".change-card").count();
       if(features!==0)issues.push("Now-must-be-a-tile-not-home-section");
       const search=page.locator("#subject-search");
@@ -65,6 +69,9 @@ try{
     if(r.name==="now"){
       if(await page.locator(".change-card").count()!==8)issues.push("now-feature-count");
       if(!await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues");
+    }
+    if(r.name==="economy"){
+      if(!await page.getByRole("heading",{name:"What brings good jobs to Pueblo?"}).count())issues.push("plain-story-subject-lead");
     }
     if(r.name==="jobs"){
       for(const heading of ["Who does what?","LEAP: practical options and future choices","How it affects Pueblo — from macro to micro"]){
