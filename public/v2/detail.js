@@ -149,15 +149,21 @@ function renderIssue(root,issue,all){
  }
  related(root,issue,all);evidence(root,issue);
 }
-function renderSubject(root,subject,all){
+function renderSubject(root,subject,all,entry){
  document.title=subject.title+" — Q Pueblo";
  root.replaceChildren();
- para(root,"Pueblo subject guide · Source-based edition November 21, 2026","eyebrow");
+ para(root,"Pueblo subject guide · Dated research edition November 21, 2026","eyebrow");
  root.append(elem("h1",subject.title));
- para(root,subject.description,"story-intro");
- const s=section(root,"Understanding this subject");
+ if(entry){
+  const intro=elem("div",null,"story-entry-lead");
+  heading(intro,entry.question,2);
+  para(intro,entry.story,"story-intro");
+  para(intro,"Keep reading for the fuller story, what is known, and the links to check the record.","micro");
+  root.append(intro);
+ }else para(root,subject.description,"story-intro");
+ const s=section(root,"The story behind the question");
  const story=elem("div",null,"story-copy");para(story,subject.overview);s.append(story);
- const topics=section(root,"What this subject covers");
+ const topics=section(root,"Explore this topic");
  para(topics,"These are ways into the story, not empty reports or a checklist the reader must complete.");
  list(topics,subject.subtopics);
  const items=[...all.items,...(all.secondaryItems||[])].filter(i=>i.subjects?.includes(subject.slug));
@@ -195,11 +201,11 @@ function renderSubject(root,subject,all){
   }else if(subjectRoot){
    const key=qs.get("subject")||"";
    if(!/^[a-z0-9-]{2,90}$/.test(key))return notFound(subjectRoot,"Choose one of the 25 Pueblo subjects.");
-   const [subjects,issues]=await Promise.all([getJSON("subjects.v1.json"),getJSON("now-2027.json")]);
+   const [subjects,issues,stories]=await Promise.all([getJSON("subjects.v1.json"),getJSON("now-2027.json"),getJSON("entry-stories.v1.json").catch(()=>({entries:[]}))]);
    window.__qp_subjects=subjects.subjects||[];
    const subject=(subjects.subjects||[]).find(x=>x.slug===key);
    if(!subject)return notFound(subjectRoot,"That subject is not in the current guide.");
-   renderSubject(subjectRoot,subject,issues);
+   renderSubject(subjectRoot,subject,issues,(stories.entries||[]).find(x=>x.slug===key));
   }
  }catch{
   const root=issueRoot||subjectRoot;
