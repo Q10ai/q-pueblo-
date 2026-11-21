@@ -7,7 +7,8 @@ const {chromium}=require("playwright"),axe=require("axe-core");
 const browser=await chromium.launch({headless:true});
 const base="http://127.0.0.1:8765";
 const routes=[
- {name:"home",path:"/v2/index.html",h1:"Understand what’s changing in Pueblo."},
+ {name:"home",path:"/v2/index.html",h1:"Get to know Pueblo."},
+ {name:"now",path:"/v2/now.html",h1:"What’s Happening Now"},
  {name:"trust",path:"/v2/issue.html?issue=public-trust-transition-2027",h1:"Can residents trust Pueblo's government decisions and spending?"},
  {name:"jobs",path:"/v2/issue.html?issue=regional-jobs-coordination-2027",h1:"How can Pueblo attract major employers without losing opportunities to fragmentation?"},
  {name:"economy",path:"/v2/subject.html?subject=economy",h1:"Jobs, Business & Industry"},
@@ -50,16 +51,20 @@ try{
     if(failedRequests.length)issues.push("failed-local-requests");
     if(violations.some(v=>["critical","serious"].includes(v.severity)))issues.push("serious-axe");
     if(r.name==="home"){
-      const count=await page.locator("[data-subject-card]").count();
-      if(count!==25)issues.push("missing-subject-tiles");
+      const count=await page.locator("[data-entry-card]").count();
+      if(count!==25)issues.push("missing-entry-tiles");
       const features=await page.locator(".change-card").count();
-      if(features!==8)issues.push("missing-featured-issues");
+      if(features!==0)issues.push("Now-must-be-a-tile-not-home-section");
       const search=page.locator("#subject-search");
       await search.fill("grandparents");
-      const countVisible=await page.locator("[data-subject-card]:visible").count();
+      const countVisible=await page.locator("[data-entry-card]:visible").count();
       if(countVisible<1||countVisible>=25)issues.push("search-filter-failed");
       await search.fill("");
-      if(await page.locator("[data-subject-card]:visible").count()!==25)issues.push("search-clear-failed");
+      if(await page.locator("[data-entry-card]:visible").count()!==25)issues.push("search-clear-failed");
+    }
+    if(r.name==="now"){
+      if(await page.locator(".change-card").count()!==8)issues.push("now-feature-count");
+      if(!await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues");
     }
     if(r.name==="jobs"){
       for(const heading of ["Who does what?","LEAP: practical options and future choices","How it affects Pueblo — from macro to micro"]){
