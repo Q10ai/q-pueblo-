@@ -7,6 +7,7 @@ on:
       - "rebuild/**"
       - "public/v2/**"
       - "scripts/check-v2-release.mjs"
+      - "scripts/check-v2-content-integrity.mjs"
       - "scripts/check-site-inventory.mjs"
       - "scripts/browser-audit-v2.mjs"
       - ".github/workflows/validate-v2-rebuild.yml"
@@ -15,6 +16,7 @@ on:
       - "rebuild/**"
       - "public/v2/**"
       - "scripts/check-v2-release.mjs"
+      - "scripts/check-v2-content-integrity.mjs"
       - "scripts/check-site-inventory.mjs"
       - "scripts/browser-audit-v2.mjs"
       - ".github/workflows/validate-v2-rebuild.yml"
@@ -35,5 +37,7 @@ jobs:
         run: node --test rebuild/tests/*.test.mjs
       - name: Static site release integrity
         run: node scripts/check-v2-release.mjs
+      - name: Content hierarchy, source review queue and release gates
+        run: node scripts/check-v2-content-integrity.mjs
       - name: Legacy and v2 route inventory
         run: node scripts/check-site-inventory.mjs
