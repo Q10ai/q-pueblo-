@@ -91,7 +91,7 @@
     out.push(link("Check the original sources","See records and publication dates",issueLink(issue.slug,"sources")));
    }else if(state.subject?.slug==="now"){
     out.push(groupTitle("The whole Now page"));
-    out.push(link("See all 2027 developments","Eight lead stories and other connected changes","./now.html","Start here"));
+    out.push(link("See all 2027 developments","Top 10 featured stories and other connected changes","./now.html","Start here"));
     out.push(link("Browse other Pueblo subjects","Find deeper connections across the region","./index.html#explore"));
    }else{
     const slug=state.subject.slug;
@@ -121,7 +121,7 @@
    if(s.slug==="now"){
     out.push(groupTitle("Start with the big picture"));
     out.push(option("All current developments","See what's being watched across Pueblo",()=>showViews({kind:"now",label:"All current developments"}),"Overview"));
-    out.push(groupTitle("Eight main developments"));
+    out.push(groupTitle("Top 10 important developments"));
     for(const issue of issuesData.items||[])out.push(option(issue.title,issue.stateLabel,()=>showViews({kind:"issue",label:issue.title,item:issue}),"Issue"));
     if(issuesData.secondaryItems?.length){
      out.push(groupTitle("More connected developments"));
