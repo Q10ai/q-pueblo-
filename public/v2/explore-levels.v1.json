@@ -1,0 +1,88 @@
+{
+  "schema": "qp.explore-levels.v1",
+  "asOf": "2026-11-21",
+  "role": "Navigation categories only; not new subject entries",
+  "readingLevel": "average high-school entry questions",
+  "levels": [
+    "Choose an area",
+    "Choose a subject",
+    "Choose a topic or current story",
+    "Choose how deeply to explore"
+  ],
+  "groups": [
+    {
+      "id": "now",
+      "title": "What’s changing now",
+      "description": "Current decisions and 2027 developments",
+      "slugs": [
+        "now"
+      ]
+    },
+    {
+      "id": "civic",
+      "title": "Government, rights & money",
+      "description": "Who decides, how public funds work, and people's rights",
+      "slugs": [
+        "governance",
+        "money",
+        "law",
+        "state-federal"
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Jobs, school & technology",
+      "description": "Work, business, education and AI",
+      "slugs": [
+        "economy",
+        "education",
+        "ai",
+        "ai-rights"
+      ]
+    },
+    {
+      "id": "daily",
+      "title": "Families & everyday life",
+      "description": "Help, housing, care and safety",
+      "slugs": [
+        "help",
+        "housing",
+        "healthcare",
+        "social",
+        "safety"
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "Water, power, land & projects",
+      "description": "Water, energy, farms, environment and infrastructure",
+      "slugs": [
+        "water",
+        "energy",
+        "infrastructure",
+        "agriculture",
+        "environment"
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Places, history & culture",
+      "description": "Pueblo communities, recreation and heritage",
+      "slugs": [
+        "recreation",
+        "culture",
+        "history",
+        "places"
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Information & finding solutions",
+      "description": "Check claims and compare possible choices",
+      "slugs": [
+        "media",
+        "solutions"
+      ]
+    }
+  ]
+}
