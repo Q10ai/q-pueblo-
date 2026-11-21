@@ -20,3 +20,10 @@ footer.site-footer{border-top:1px solid #8c6b9c;background:#1b1637;padding:2.4re
 #now-root section{margin-bottom:2.2rem}
 #now-root .change-grid{margin-top:1.2rem}
 @media(max-width:690px){#now-root .change-card h2{font-size:1.26rem}}
+
+/* Connected experiences below the fixed 25-tile entry grid. */
+.support-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0 1rem}
+.support-card{border:1px solid #b28bbc;background:linear-gradient(145deg,#3b2759,#281c43);padding:1.2rem 1.3rem;border-radius:14px}
+.support-card h3{margin-top:0}
+.support-card p{max-width:65ch}
+@media(max-width:690px){.support-grid{grid-template-columns:1fr}}
