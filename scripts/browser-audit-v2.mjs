@@ -10,7 +10,7 @@ const routes=[
  {name:"home",path:"/v2/index.html",h1:"Understand what’s changing in Pueblo."},
  {name:"trust",path:"/v2/issue.html?issue=public-trust-transition-2027",h1:"Can residents trust Pueblo's government decisions and spending?"},
  {name:"jobs",path:"/v2/issue.html?issue=regional-jobs-coordination-2027",h1:"How can Pueblo attract major employers without losing opportunities to fragmentation?"},
- {name:"economy",path:"/v2/subject.html?subject=economy",h1:"Jobs, Business & Economy"},
+ {name:"economy",path:"/v2/subject.html?subject=economy",h1:"Jobs, Business & Industry"},
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
 ];
 const widths=[390,768,1440],out=[],errors=[];
