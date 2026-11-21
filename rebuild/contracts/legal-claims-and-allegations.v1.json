@@ -1,0 +1,345 @@
+{
+  "schema": "qp.kos.legal-public-interest.v1",
+  "asOf": "2026-11-21",
+  "status": "PROCESS_AND_EVIDENCE_STANDARD_NOT_CASE_DATABASE",
+  "purpose": "Cross-subject public-interest legal research across all forms of lawsuits, complaints, accusations and oversight. No anonymous accusation becomes an official case or finding.",
+  "domains": [
+    {
+      "id": "public-finance",
+      "description": "Government spending, grants, audits, tax and appropriation disputes",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "contract-procurement",
+      "description": "Contracts, bidding, vendors, construction and public procurement",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "employment-benefits",
+      "description": "Wages, labor, termination, pensions, retiree benefits and employment rights",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "civil-rights",
+      "description": "Civil-rights claims, disability access, discrimination and governmental conduct",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "whistleblower",
+      "description": "Reported retaliation and protected-disclosure legal actions",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "ethics-conflicts",
+      "description": "Official ethics, recusal, gifts, conflicts of interest and conduct complaints",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "campaign-elections",
+      "description": "Campaign finance, elections, disclosures, voting-law contests and office eligibility",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "corruption-public-integrity",
+      "description": "Public-integrity accusations, criminal filings, administrative reviews and authorized findings",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "police-detention",
+      "description": "Law enforcement, detention, use of force, custody and government liability",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "environment",
+      "description": "Land, air, contamination, restoration, enforcement and environmental damages",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "water-energy",
+      "description": "Water rights, service, rates, utilities, wastewater and regulated infrastructure",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "housing-property",
+      "description": "Land use, zoning, construction, property rights, eviction and housing access",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "healthcare",
+      "description": "Public health, medical providers, healthcare access, benefits and employment",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "education",
+      "description": "Public schools, student rights, districts, universities and institutional employment",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "business-consumer",
+      "description": "Business, consumer, antitrust, utility-customer and commercial disputes",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "insurance-tort",
+      "description": "Insurance, public liability, property loss, injury, wrongful death and damage claims",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "tax-debt-bankruptcy",
+      "description": "Tax contests, debt, public obligations, insolvency and bankruptcy",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "records-transparency",
+      "description": "Open records, meetings, disclosure, access, agency appeals and transparency",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "administrative-regulatory",
+      "description": "Agency determinations, permits, sanctions, licensing and administrative appeals",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "criminal",
+      "description": "Criminal accusations, charges, pleas, trial verdicts and appeals where public-interest coverage is justified",
+      "publicCoverage": "PUBLIC_INTEREST_CONDITIONAL"
+    },
+    {
+      "id": "family-youth-restricted",
+      "description": "Protected family, dependency, juvenile and victim-related matters; only aggregate policy context, no case-level publication",
+      "publicCoverage": "AGGREGATE_ONLY_NO_INDIVIDUAL_CASES"
+    }
+  ],
+  "processes": [
+    {
+      "id": "STATE_CIVIL",
+      "description": "State civil, county/district, water and appellate courts"
+    },
+    {
+      "id": "FEDERAL_CIVIL",
+      "description": "Federal civil, appellate or bankruptcy court as applicable"
+    },
+    {
+      "id": "STATE_CRIMINAL",
+      "description": "State criminal charging and prosecution process"
+    },
+    {
+      "id": "FEDERAL_CRIMINAL",
+      "description": "Federal criminal charging and prosecution process"
+    },
+    {
+      "id": "ADMINISTRATIVE",
+      "description": "Administrative, licensing and public-program tribunals"
+    },
+    {
+      "id": "ETHICS",
+      "description": "Official ethics complaint and determination process"
+    },
+    {
+      "id": "CAMPAIGN_FINANCE",
+      "description": "Formal election or campaign finance complaint process"
+    },
+    {
+      "id": "REGULATORY",
+      "description": "Utility and sector-specific regulatory proceedings"
+    },
+    {
+      "id": "GOVERNMENT_CLAIM",
+      "description": "Notice of claim, insurer or prefiling governmental claim"
+    },
+    {
+      "id": "ARBITRATION_MEDIATION",
+      "description": "Formal alternative dispute resolution when publicly documented"
+    },
+    {
+      "id": "PUBLIC_ACCUSATION",
+      "description": "Dated public accusation or whistleblower report; not an official legal action by itself"
+    }
+  ],
+  "stages": [
+    {
+      "id": "PUBLIC_CLAIM_ONLY",
+      "description": "Public accusation or statement, no verified official filing"
+    },
+    {
+      "id": "NOTICE_OF_CLAIM",
+      "description": "A prefiling demand or formal notice, where required"
+    },
+    {
+      "id": "FORMAL_COMPLAINT",
+      "description": "Formal complaint submitted to an agency or ethics body"
+    },
+    {
+      "id": "INVESTIGATION_DOCUMENTED",
+      "description": "Verified authorized investigation; not a finding"
+    },
+    {
+      "id": "CIVIL_CASE_FILED",
+      "description": "Filed civil case with verified case identifier"
+    },
+    {
+      "id": "CRIMINAL_CHARGED",
+      "description": "Filed criminal charges; presumption of innocence applies"
+    },
+    {
+      "id": "RESPONSE_FILED",
+      "description": "Response, answer, denial or counterclaim filed"
+    },
+    {
+      "id": "PENDING_REVIEW",
+      "description": "Awaiting investigation, hearings, discovery, motions or trial"
+    },
+    {
+      "id": "INTERIM_ORDER",
+      "description": "Preliminary ruling or injunction, not necessarily final"
+    },
+    {
+      "id": "SETTLEMENT_REPORTED",
+      "description": "Settlement terms documented; not admission unless expressly stated"
+    },
+    {
+      "id": "DISMISSED",
+      "description": "Dismissed; preserve whether procedural, with/without prejudice and possible appeal"
+    },
+    {
+      "id": "JUDGMENT_ISSUED",
+      "description": "Court decision entered; specify findings, relief and appealability"
+    },
+    {
+      "id": "ADMINISTRATIVE_FINDING",
+      "description": "Agency decision or formal finding, with authority and appeals"
+    },
+    {
+      "id": "ACQUITTED",
+      "description": "Not guilty verdict on the charged allegation; do not imply broader factual conclusions"
+    },
+    {
+      "id": "CONVICTED",
+      "description": "Criminal conviction; record date, offense, appeal and finality"
+    },
+    {
+      "id": "APPEAL_PENDING",
+      "description": "Review or appeal underway; finality not assumed"
+    },
+    {
+      "id": "RESOLVED_FINAL",
+      "description": "Final outcome after verifying no remaining relevant appeal or proceeding"
+    },
+    {
+      "id": "WITHDRAWN",
+      "description": "Claim withdrawn; do not infer merits or guilt"
+    }
+  ],
+  "caseRecordContract": {
+    "canonicalId": "qp:case:<issuer-generated-uuid>",
+    "immutableAcrossUpdates": true,
+    "required": [
+      "canonicalId",
+      "processType",
+      "subjectIds",
+      "caseScope",
+      "issuer",
+      "sourceDocuments",
+      "proceduralEvents",
+      "reviewState",
+      "lastVerifiedAt",
+      "visibility",
+      "disclosure"
+    ],
+    "requireVerifiedVenueAndCaseNumberForCourt": "Court filing label is permitted only with verified court, docket or case number and filed date; an agency complaint uses its appropriate agency reference instead.",
+    "agencyAdministrativeProcessSeparate": true,
+    "eventContract": [
+      "eventType",
+      "date",
+      "issuer",
+      "originalDocumentId",
+      "verifiedDocketReference",
+      "legalEffect",
+      "appealOrFurtherProceedingStatus"
+    ],
+    "sourceDocuments": [
+      "original complaint or notice where public",
+      "docket or public official registry",
+      "official responses or defenses where available",
+      "court/agency orders",
+      "settlement or judgment terms when publicly filed",
+      "appeal status",
+      "dated media secondary context explicitly labeled"
+    ],
+    "dateSemantics": [
+      "filingDate",
+      "hearingDate",
+      "decisionDate",
+      "appealDeadlineIfVerified",
+      "sourceIssuedAt",
+      "recordRetrievedAt",
+      "recordCheckedAt",
+      "reviewDueAt"
+    ],
+    "dispositionSemantics": [
+      "allegation does not prove facts",
+      "arrest and charge are not conviction",
+      "civil liability is not criminal guilt",
+      "dismissal may have procedural grounds",
+      "settlement is not necessarily admission",
+      "administrative finding has defined authority and review path",
+      "appeal can change finality"
+    ],
+    "publicInterestScope": "Prioritize institutions, officeholders acting in public capacity and matters affecting public spending, rights or services. Private parties should not be named merely because a searchable court filing exists.",
+    "parties": "Public institutions and role-based actors by verified canonical ID. Protect private names, addresses, family links, children, patients, victims and witnesses.",
+    "sensitive": "Exclude sealed, expunged, suppressed, confidential, juvenile and other legally protected details. Apply additional victim privacy and defamation checks to allegations.",
+    "financialStages": "Distinguish claimed damages, defense spend, court-ordered amounts, settlement authorization, insurer reimbursement, actually paid amounts, legal fees and budget effects.",
+    "casesCanBelongToManyTopics": true,
+    "noAutomaticMisconductLabel": true
+  },
+  "verifiedOfficialResources": [
+    {
+      "title": "Colorado Judicial Branch public-record access guide",
+      "url": "https://www.coloradojudicial.gov/access-guide-public-records?language=en"
+    },
+    {
+      "title": "Pueblo County courts and clerk information",
+      "url": "https://www.coloradojudicial.gov/courts/trial-courts/pueblo-county"
+    },
+    {
+      "title": "Colorado Judicial Branch docket search",
+      "url": "https://www.coloradojudicial.gov/dockets"
+    },
+    {
+      "title": "Colorado Judicial Branch document request",
+      "url": "https://www.coloradojudicial.gov/recorddocument-request-form"
+    },
+    {
+      "title": "U.S. Courts federal PACER search",
+      "url": "https://www.uscourts.gov/court-records/find-a-case-pacer"
+    },
+    {
+      "title": "Colorado Secretary of State campaign-finance and complaint search",
+      "url": "https://tracer.sos.colorado.gov/PublicSite/Search.aspx"
+    },
+    {
+      "title": "Colorado Attorney General CORA and CCJRA access policy",
+      "url": "https://coag.gov/media-center/colorado-open-records-act-cora/"
+    }
+  ],
+  "recordsAccessLimitation": "The Colorado Judicial Branch website does not directly provide all state trial case documents. Source access may require contacting a clerk, a permitted online records service, PACER registration or properly authorized user/entity-provided documents. KOS does not create or compel a records request for anyone.",
+  "publicOutput": {
+    "storyFirst": true,
+    "readableFor": "approximately grade 10",
+    "mustExplain": [
+      "What is publicly claimed and by whom",
+      "Where the matter is procedurally",
+      "Verified evidence, chronological context and material response",
+      "The exact scope of any court or agency decision",
+      "Public money and service effects if substantiated",
+      "Fair treatment and competing explanations",
+      "What happens next and what an independent observer should verify"
+    ],
+    "provenanceRequired": true,
+    "opportunityToRespondForConsequentialAccusation": true,
+    "noUnverifiedRumorPublishing": true,
+    "noProtectedCaseDetails": true,
+    "noPrivateQDisclosure": true,
+    "humanLegalEditorialApproval": true
+  }
+}
