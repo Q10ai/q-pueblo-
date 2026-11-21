@@ -114,6 +114,14 @@ function renderIssue(root,issue,all){
    list(s,x.transitionCosts);}
   if(x.costBoundary)para(s,x.costBoundary,"micro");
  }
+ if(issue.learning){
+  const l=issue.learning;
+  const s=section(root,"Legacy Learning, Quilt and questions to explore");
+  if(l.historic){heading(s,"LL: how this story developed",3);para(s,l.historic);}
+  if(l.quilt?.length){heading(s,"Quilt: what connects across subjects",3);list(s,l.quilt);}
+  if(l.exercises?.length){heading(s,"Explore the evidence yourself",3);list(s,l.exercises);}
+  if(l.verification?.length){heading(s,"Records that could change the assessment",3);list(s,l.verification);}
+ }
  if(issue.leap?.possiblePaths?.length){
   const s=section(root,"LEAP: practical options and future choices");
   para(s,"These are possible approaches to investigate—not official decisions, guaranteed benefits or predictions. Each requires evidence, lawful authority and consideration of who carries the costs.");
@@ -152,6 +160,13 @@ function renderSubject(root,subject,all){
   const matches=section(root,"2027 decisions and stories connected to this subject");
   list(matches,items,(li,i)=>li.append(link(i.title,"./issue.html?issue="+encodeURIComponent(i.slug))));
  }
+ const methods=section(root,"Connect this subject with KOS, LL, Quilt and LEAP");
+ para(methods,"KOS relates dated primary sources, institutional authority, public money, real-world costs and human effects. LL keeps the history and original versions; Quilt crosswalks connected subjects; LEAP compares possible approaches, positive and negative consequences. These are evidence and learning lenses, not proof of any allegation or automatic decisions.");
+ list(methods,[
+  ["Explore the KOS research approach","kos"],
+  ["History and Legacy Learning","history"],
+  ["Conflicts, options and solutions","solutions"]
+ ],(li,item)=>li.append(link(item[0],"./subject.html?subject="+encodeURIComponent(item[1]))));
  const next=section(root,"Other subjects that help explain it");
  const data=window.__qp_subjects||[];
  list(next,subject.related,(li,slug)=>{
