@@ -34,7 +34,7 @@ for(const it of issues){
   item.issues.push(it.slug);urls.set(s.url,item);
  }
 }
-const pages=["v2/index.html","v2/issue.html","v2/subject.html","v2/legal.html"];
+const pages=["v2/index.html","v2/now.html","v2/issue.html","v2/subject.html","v2/legal.html"];
 const pageIds=new Map(pages.map(p=>[p,new Set([...read(p).matchAll(/\bid=["']([^"']+)["']/g)].map(x=>x[1]))]));
 const assetRefs=[];
 for(const p of pages){
@@ -55,9 +55,12 @@ for(const p of pages){
 }
 const home=read("v2/index.html");
 assert.equal((home.match(/data-subject-card\b/g)||[]).length,25);
-assert.equal((home.match(/class="change-card"/g)||[]).length,8);
-for(const it of watch.items)assert(home.includes("issue="+it.slug),"Missing feature "+it.slug);
-for(const s of catalog.subjects)assert(home.includes("subject="+s.slug),"Missing subject "+s.slug);
+assert(!home.includes('id="now"'),"Now must not be a separate homepage section");
+assert(read("v2/now.html").includes('id="now-root"'),"Now tile needs its own detail page");
+assert(read("v2/now.js").includes("now-2027.json"),"Now must use the dated source dataset");
+assert(home.includes('href="./now.html"'),"Missing Now entry tile");
+assert(home.includes("subject=kos"),"KOS/Ask Q must remain accessible beside Explore");
+for(const s of catalog.subjects)assert(home.includes("subject="+s.slug),"Missing subject pathway "+s.slug);
 for(const m of read("v2/site.css").matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)){
  assert(fs.existsSync(path.join(root,m[1].slice(1))),"Missing CSS asset "+m[1]);assetRefs.push(m[1]);
 }
