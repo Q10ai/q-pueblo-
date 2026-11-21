@@ -6,11 +6,17 @@ on:
     paths:
       - "rebuild/**"
       - "public/v2/**"
+      - "scripts/check-v2-release.mjs"
+      - "scripts/check-site-inventory.mjs"
+      - "scripts/browser-audit-v2.mjs"
       - ".github/workflows/validate-v2-rebuild.yml"
   pull_request:
     paths:
       - "rebuild/**"
       - "public/v2/**"
+      - "scripts/check-v2-release.mjs"
+      - "scripts/check-site-inventory.mjs"
+      - "scripts/browser-audit-v2.mjs"
       - ".github/workflows/validate-v2-rebuild.yml"
 permissions:
   contents: read
@@ -27,3 +33,7 @@ jobs:
           for f in rebuild/src/kos/*.mjs rebuild/tests/*.test.mjs public/v2/*.js; do node --check "$f"; done
       - name: All KOS and website regression tests
         run: node --test rebuild/tests/*.test.mjs
+      - name: Static site release integrity
+        run: node scripts/check-v2-release.mjs
+      - name: Legacy and v2 route inventory
+        run: node scripts/check-site-inventory.mjs
