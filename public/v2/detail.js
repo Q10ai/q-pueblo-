@@ -114,12 +114,17 @@ function renderIssue(root,issue,all){
    list(s,x.transitionCosts);}
   if(x.costBoundary)para(s,x.costBoundary,"micro");
  }
- if(issue.learning){
-  const l=issue.learning;
+ {
+  const l=issue.learning||{};
   const s=section(root,"Legacy Learning, Quilt and questions to explore");
-  if(l.historic){heading(s,"LL: how this story developed",3);para(s,l.historic);}
-  if(l.quilt?.length){heading(s,"Quilt: what connects across subjects",3);list(s,l.quilt);}
-  if(l.exercises?.length){heading(s,"Explore the evidence yourself",3);list(s,l.exercises);}
+  heading(s,"LL: how this story developed",3);
+  para(s,l.historic||"Follow the earliest cited records through later proposals, votes, legal stages and results. Preserve original dated editions when a source or conclusion changes.");
+  heading(s,"Quilt: what connects across subjects",3);
+  if(l.quilt?.length)list(s,l.quilt);
+  else para(s,"Cross-check the related subjects, affected institutions, original budgets, rights, public services and any effects that reach people. A crosswalk shows a connection, not automatically causation.");
+  heading(s,"Explore the evidence yourself",3);
+  if(l.exercises?.length)list(s,l.exercises);
+  else para(s,"Compare an original document with the dated brief: identify what is directly supported, what remains proposed, and what evidence could correct the story.");
   if(l.verification?.length){heading(s,"Records that could change the assessment",3);list(s,l.verification);}
  }
  if(issue.leap?.possiblePaths?.length){
