@@ -26,7 +26,7 @@ for(const s of subjects){
  assert(new Set(s.subtopics).size===s.subtopics.length,"Duplicate topics: "+s.slug);
  assert(s.related.every(slug=>subjectIDs.has(slug)),"Broken subject crosswalk: "+s.slug);
 }
-const iso=/^\\d{4}-\\d{2}-\\d{2}$/;
+const iso=/^\d{4}-\d{2}-\d{2}$/;
 const strictDate=text=>iso.test(text) && Number.isFinite(Date.parse(text+"T00:00:00Z"));
 const latest=process.env.QP_REVIEW_DATE||new Date().toISOString().slice(0,10);
 if(!strictDate(latest))throw Error("Invalid QP_REVIEW_DATE");
