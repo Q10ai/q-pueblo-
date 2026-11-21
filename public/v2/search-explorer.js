@@ -66,7 +66,7 @@
   const subjectMap=new Map((subjectsData.subjects||[]).map(s=>[s.slug,s]));
   const teaser=new Map((storiesData.entries||[]).map(s=>[s.slug,s]));
   const nowSubject={slug:"now",title:"What’s Happening Now",description:"Decisions, projects and changes affecting Pueblo",subtopics:[]};
-  titles.set("now",nowSubject.title);subjectMap.set("now",nowSubject);
+  subjectMap.set("now",nowSubject);
   const features=[...(issuesData.items||[]),...(issuesData.secondaryItems||[])];
   const groups=catalog.groups||[];
   const chosen=groups.flatMap(g=>g.slugs||[]);
@@ -150,7 +150,10 @@
    const out=(g.slugs||[]).map(slug=>{
     const s=subjectMap.get(slug);
     const t=teaser.get(slug);
-    return option(s.title,t?.question||s.description,()=>showTopics(s),(s.subtopics?.length||0)+" topics");
+    const connected=features.filter(issue=>sameSubject(issue,s.slug)).length;
+    const count=s.slug==="now"?features.length+" dated developments":
+      s.subtopics.length+" topics"+(connected?" · "+connected+" linked issues":"");
+    return option(s.title,t?.question||s.description,()=>showTopics(s),count);
    });
    reveal(1,out,out.length+" Pueblo "+(out.length===1?"subject":"subjects"));
    status.textContent="You chose "+g.title+". Select a subject to see what's available.";
