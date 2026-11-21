@@ -3,19 +3,19 @@ Edition: November 21, 2026. Status: reviewable draft, not a production authority
 
 ## What exists
 - Exactly 25 illustrated story-first homepage entrances, with What's Happening Now as one of the 25.
-- Seven discovery groups, four expanding guided search levels, forgiving local keyword search, 25 underlying subject records, 11 dated issue records with source links and review dates.
+- Seven discovery groups, four expanding guided search levels, forgiving local keyword search, 25 underlying subject records, 11 dated issue records, of which 10 are editorially featured and 1 remains linked, with source links and review dates.
 - LL/Quilt/LEAP links, macro-to-household issue impacts, original Q Pueblo artwork and access to existing legacy learning, entity, Twin, participation and research-library routes.
 - The KOS methods guide is reachable beside Explore; it is not a 26th homepage tile.
 - Pueblo/Colorado illustrations are artwork, not documentary photographic evidence. Entry writing targets an average high-school reading level.
 
 ## What is NOT operational
-Independently verified live source retrieval, complete automated investigative papers, live AI question answering, real external model review, authenticated professional expert panels, autonomous publication, verified live fiscal ledgers or a fully operating Digital Twin. Simulated reviewers and linked legacy pages do not establish those capabilities.
+Measured audience popularity analytics, independently verified live source retrieval, complete automated investigative papers, live AI question answering, real external model review, authenticated professional expert panels, autonomous publication, verified live fiscal ledgers or a fully operating Digital Twin. Simulated reviewers and linked legacy pages do not establish those capabilities.
 
 ## Data contracts
 - public/v2/entry-stories.v1.json — 25 entry questions, teaser stories, local scene anchors, illustration declarations.
 - public/v2/explore-levels.v1.json — seven groups partitioning the 25 visible entries.
 - public/v2/subjects.v1.json — 25 subject IDs, overviews, subtopics and related subjects; KOS is the method guide.
-- public/v2/now-2027.json — eight primary and three connected dated investigations, sources, official/process status, impacts, crosswalks and review deadlines.
+- public/v2/now-2027.json — ten editorially featured and one additional connected dated investigations, sources, official/process status, impacts, crosswalks and review deadlines.
 - public/v2/search-explorer.js, site.js, detail.js — four-level browser navigation, public keyword search and safe rendered stories.
 - scripts/check-v2-content-integrity.mjs — deterministic source review queue and honest release-gate report.
 
