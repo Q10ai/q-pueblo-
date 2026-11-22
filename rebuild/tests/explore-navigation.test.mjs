@@ -23,7 +23,7 @@ test("seven guided areas partition exactly 26 visible entry points",()=>{
  assert.equal(new Set(levels.groups.map(g=>g.id)).size,7);
  assert.equal(stories.length,26);
  assert.deepEqual(stories.map(s=>s.slug),["now","governance","ai","energy","money",...subjects.map(s=>s.slug).filter(s=>!["governance","ai","energy","money"].includes(s))]);
- assert.equal((html.match(/data-entry-card\b/g)||[]).length,25);
+ assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);
  assert(!html.includes('id="now"'));
 });
 
@@ -70,7 +70,7 @@ test("all related issues and subject topic paths resolve in the saved evidence i
   assert((i.relatedWatchKeys||[]).every(s=>ids.has(s)),"Broken connected issue "+i.slug);
   assert(i.sources?.length>0,"Source records missing for "+i.slug);
  }
- assert(html.includes('href="/v2/read/subject-kos.html"'),"Keep Ask Q outside the 26 main tiles");
+ assert(html.includes('href="/v2/kos/kos.html"'),"Keep the full KOS research guide accessible");
 });
 
 test("local guided search has a safe offline fallback and no local tracking",()=>{

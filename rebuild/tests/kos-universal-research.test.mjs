@@ -102,10 +102,10 @@ test('answer and human-governed static route exist without private content',()=>
 });
 
 
-test('every one of 25 entry paths and 168 topic sections reaches the same Ask KOS engine',()=>{
+test('every one of 26 entry paths and 176 topic sections reaches the same Ask KOS engine',()=>{
  const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
  const subjects=JSON.parse(fs.readFileSync('public/v2/subjects.v1.json','utf8')).subjects;
- assert.equal(entries.length,25);
+ assert.equal(entries.length,26);
  let count=0;
  for(const e of entries){
   const html=fs.readFileSync('public/v2/kos/'+e.slug+'.html','utf8');
@@ -115,5 +115,5 @@ test('every one of 25 entry paths and 168 topic sections reaches the same Ask KO
   assert.equal(matches,sub.length,e.slug+' KOS topic links');
   count+=matches;
  }
- assert.equal(count,168);
+ assert.equal(count,176);
 });
