@@ -30,12 +30,10 @@ function visit(dir){
  }
 }
 visit(root);
-const notice='<div role="note" aria-label="Q Pueblo preview" style="background:#111e3a;color:#ffdb92;padding:.3rem .75rem;font:600 12px/1.35 system-ui,sans-serif;text-align:center;border-bottom:1px solid #b58b52">Q Pueblo preview · Check source dates · <a style="color:#c6ecf0" href="/v2/kos/sources.html">About sources</a></div>';
 for(const full of files){
  let html=fs.readFileSync(full,'utf8');
  if(!/<body\b/i.test(html)||!/<head\b/i.test(html))throw Error('HTML structural gate '+full);
  html=html.replace(/<head\b[^>]*>/i,m=>m+'<meta name="robots" content="noindex,nofollow,noarchive">');
- html=html.replace(/<body\b[^>]*>/i,m=>m+notice);
  fs.writeFileSync(full,html);
 }
 const headers=fs.readFileSync(path.join(root,'_headers'),'utf8');
