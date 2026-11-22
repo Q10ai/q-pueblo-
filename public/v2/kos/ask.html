@@ -8,7 +8,8 @@
 <script defer src="/v2/library-search-core.js"></script>
 <script defer src="/v2/kos-answer-core.js"></script>
 <script defer src="/v2/kos-research-core.js"></script>
-<script defer src="/v2/kos-search-ui.js"></script></head>
+<script defer src="/v2/kos-search-ui.js"></script>
+<script defer src="/v2/kos-paper-ui.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav-inner"><a class="brand" href="/v2/index.html"><img src="/assets/pueblo-mark.webp" width="57" height="48" alt=""> Q Pueblo</a>
 <nav class="nav-links" aria-label="Main navigation"><a href="/v2/index.html">All 25 tiles</a><a href="/v2/kos/index.html">KOS subjects</a><a href="/v2/library.html">Research library</a><a href="/v2/kos/sources.html">Sources &amp; limits</a></nav></div></header>
@@ -33,6 +34,15 @@
 <p><button type="button" id="ask-kos-discover">Search wider public sources</button></p>
 <div id="ask-kos-public-discovery" role="status" aria-live="polite"></div>
 <p class="micro">This request is disabled unless a separately approved, rate-limited server-side connector is configured. It is not a general-purpose web crawler, and metadata results are not verified findings.</p>
+</section>
+<section class="kos-wider" id="ask-kos-reports">
+<h2>Generate a source-linked KOS research report</h2>
+<p>When an independently authorized KOS research service is available, you can request a longer contextual paper with source references, chronology, competing explanations and practical options. The resulting paper is a <strong>provisional research response</strong>, not a public finding or an automatically published report.</p>
+<label class="kos-consent"><input id="ask-kos-paper-consent" type="checkbox"> I agree to send this question and any comparison place to the configured governed research service. This can use an authorized external model; do not enter private or confidential information.</label>
+<p><button id="ask-kos-paper" type="button">Generate a sourced research paper</button></p>
+<div id="ask-kos-paper-status" role="status" aria-live="polite"></div>
+<div id="ask-kos-paper-output"></div>
+<p class="micro">The report service is disabled until real upstream source verification, rate and spending controls, and independent review are approved. KOS never fabricates a paper to simulate a connected service.</p>
 </section>
 <noscript><section><h2>Read without JavaScript</h2><p>The indexed KOS answer view requires JavaScript, but all dated local research remains available as static pages. <a href="/v2/library.html">Read the research library</a>, <a href="/v2/kos/index.html">browse all 25 subjects</a>, or <a href="/v2/kos/sources.html">review source boundaries</a>.</p></section></noscript>
 <section class="kos-about"><h2>What KOS distinguishes</h2><p><strong>Recorded:</strong> a dated source or report exists. <strong>Corroborated:</strong> independent evidence actually supports a specific claim. <strong>Derived:</strong> a transparent calculation or supported comparison explains a consequence. <strong>Hypothetical:</strong> a possible cause, twin-city transfer or simulated future remains unproven until tested.</p>
