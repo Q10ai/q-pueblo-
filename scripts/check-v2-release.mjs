@@ -67,7 +67,18 @@ assert(home.includes("subject-kos.html"),"KOS/Ask Q must remain accessible besid
 assert(home.includes('id="guided-explorer"'),"Missing guided exploration");
 assert(home.includes('id="guide-level-4"'),"Four guided levels required");
 assert((home.match(/class="tile-question"/g)||[]).length===25,"25 plain-language entry questions required");
-for(const s of catalog.subjects)assert(home.includes("subject-"+s.slug+".html"),"Missing subject pathway "+s.slug);
+
+const entrySlugs=["now",...catalog.subjects.filter(s=>s.slug!=="kos").map(s=>s.slug)];
+assert.equal(entrySlugs.length,25);
+for(const slug of entrySlugs){
+ assert(home.includes('href="/v2/kos/'+slug+'.html"'),"Missing direct KOS tile "+slug);
+ const route="v2/kos/"+slug+".html";
+ const page=read(route);
+ assert(page.includes("<h1>")&&page.includes('id="evidence"')&&page.includes('id="methods"'),"Incomplete clean KOS entry "+slug);
+ assert(!/\/(?:twin|issues|report-static|workbench)\.html/.test(page),"Legacy frontend link from KOS page "+slug);
+}
+assert(read("v2/kos/index.html").includes("25 connected KOS entry paths"),"KOS browse index missing");
+
 for(const m of read("v2/site.css").matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)){
  assert(fs.existsSync(path.join(root,m[1].slice(1))),"Missing CSS asset "+m[1]);assetRefs.push(m[1]);
 }
