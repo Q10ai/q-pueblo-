@@ -26,6 +26,8 @@ const read=file=>fs.readFileSync(path.join(out,file),'utf8');
 if(!/^[a-f0-9]{40}$/.test(sha))throw Error('Exact commit required');
 if(fs.existsSync(out)&&fs.readdirSync(out).length)throw Error('Stage output must be an empty directory');
 if(out===process.cwd())throw Error('Output cannot replace checkout');
+if(out===ROOT||out.startsWith(ROOT+path.sep))throw Error('Release output cannot modify public source tree');
+if(!candidate&&execFileSync('git',['status','--porcelain','--untracked-files=all'],{encoding:'utf8'}).trim())throw Error('Approved release requires exact clean source checkout');
 let approval=null;
 if(!candidate){
  const file=arg('--approval');
