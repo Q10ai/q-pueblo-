@@ -31,6 +31,12 @@
 
 **Patch:** retain full signed/reviewed approval as a durable GitHub control-plane file; put only `approvalRecordSha256` into the public package. Add a test staging a **synthetic** approved release and asserting that reviewer/snapshot strings cannot appear in the generated manifest. This limits disclosure; separate review of source approvals and staged assets is still required.
 
+### P1 / public GitHub approval metadata — prevent private research disclosure
+
+**Confirmed:** `Q10ai/q-pueblo-` is a **public** GitHub repository. Committing `rebuild/approvals/*.json` to `main` makes that complete attestation readable by anyone, regardless of the Pages package scrub. The original validator accepted any nonempty source snapshot and receipt strings; these could inadvertently disclose internal document links, signed URLs, case notes, or source-store paths.
+
+**Additional patch:** accept only `sha256:<64-lowercase-hex>` digests for external source snapshots and publication/recovery receipts; restrict reviewer fields to public-safe accountable names, reject arbitrary new properties and private `notes`, and test failure modes. Keep the original dated and substantive evidence in an access-controlled repository/vault, retain approval-to-digest provenance, and publish source URLs for claims separately on the public reading page. A digest proves only a byte identity when separately checked against the source; it is **not** proof of source reliability, a human signature, or confidential evidence access control. Obtain reviewer consent before committing public identities.
+
 ### P1 / ownership controls — evidence not yet sufficient for production
 
 - `rebuild/approvals/approval-template.json` is `PENDING`; no authentic issue-by-issue reviewer/source-snapshot attestation is on `main`. Do not treat the owner's general request to publish as eleven individually documented evidence reviews.
