@@ -10,3 +10,5 @@
 .kos-topic-panel:target{outline:3px solid var(--gold);outline-offset:3px;background:#493264}
 .kos-topic-panel h3{margin-bottom:.3rem}
 .kos-topic-panel details{margin-top:.7rem}
+
+.kos-ask-entry{padding:.7rem 1rem;margin:.85rem 0 1rem;background:rgba(50,39,88,.6);border-left:3px solid var(--gold);border-radius:5px}.kos-ask-subtopic{margin:.4rem 0 .65rem;font-weight:600}
