@@ -193,3 +193,63 @@ header.site .brand{color:#ffdc8a;text-shadow:0 1px 12px #9f551f77}
 @media(max-width:650px){#explore .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#explore .subject-tile.story-entry{min-height:215px}#explore .story-entry .tile-body{padding:1.3rem .56rem .75rem}#explore .story-entry .tile-title{font-size:.96rem}#explore .story-entry .tile-question{font-size:.74rem}}
 @media(max-width:390px){#explore .subject-grid{grid-template-columns:1fr}#explore .subject-tile.story-entry{min-height:258px}}
 @media(prefers-reduced-motion:reduce){#explore .subject-tile.story-entry{transition:none}#explore .story-entry:hover{transform:none}}
+
+/* Q Pueblo visitor-facing tile art: 25 distinct existing subject illustrations */
+#explore .story-entry[data-scene="riverwalk"] .art{background-image:url("/assets/subject-icons/elections.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="courthouse"] .art{background-image:url("/assets/subject-icons/government.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="steel"] .art{background-image:url("/assets/subject-icons/future.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="money"] .art{background-image:url("/assets/subject-icons/budgets.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="reservoir"] .art{background-image:url("/assets/subject-icons/water-energy.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="energy"] .art{background-image:url("/assets/subject-icons/utility-rates.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="help"] .art{background-image:url("/assets/subject-icons/community-action.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="industry"] .art{background-image:url("/assets/subject-icons/economy.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="homes"] .art{background-image:url("/assets/subject-icons/housing.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="health"] .art{background-image:url("/assets/subject-icons/healthcare.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="family"] .art{background-image:url("/assets/subject-icons/winter-housing.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="school"] .art{background-image:url("/assets/subject-icons/education-health.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="safety"] .art{background-image:url("/assets/subject-icons/safety.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="law"] .art{background-image:url("/assets/subject-icons/legal-accountability.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="bridge"] .art{background-image:url("/assets/subject-icons/transport.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="chile"] .art{background-image:url("/assets/subject-icons/agriculture.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="nature"] .art{background-image:url("/assets/subject-icons/wildfire-recovery.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="capitol"] .art{background-image:url("/assets/subject-icons/state-federal.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="recreation"] .art{background-image:url("/assets/subject-icons/learning.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="depot"] .art{background-image:url("/assets/subject-icons/heritage.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="history"] .art{background-image:url("/assets/subject-icons/industrial-investment.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="places"] .art{background-image:url("/assets/subject-icons/passenger-rail.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="news"] .art{background-image:url("/assets/subject-icons/research-tools.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="solutions"] .art{background-image:url("/assets/subject-icons/twin.webp");background-size:cover;background-position:center;}
+#explore .story-entry[data-scene="ai-rights"] .art{background-image:url("/assets/subject-icons/surveillance.webp");background-size:cover;background-position:center;}
+/* Match the supplied continuous picture-tile layout, never thumbnail-plus-link. */
+#explore .story-entry .tile-order{display:none}
+#explore .story-entry .tile-body{padding:1.65rem .55rem .68rem}
+#explore .story-entry .tile-title{font-size:clamp(.94rem,1.4vw,1.15rem)}
+#explore .story-entry .tile-question{font-size:.78rem;line-height:1.22}
+.hero-intro{padding-top:.65rem;padding-bottom:.9rem}
+.hero-intro h1{font-size:clamp(1.45rem,2.2vw,2.15rem);line-height:1.18}
+.hero-intro p:not(.eyebrow){font-size:1rem;line-height:1.5;max-width:58ch}
+.hero-intro .eyebrow{font-size:.72rem;letter-spacing:.08em}
+header.site .nav-inner{min-height:58px}
+header.site .brand{font-size:1.18rem}
+header.site .brand img{width:43px;height:40px}
+@media(max-width:690px){
+ header.site .nav-inner{flex-direction:column;align-items:stretch;gap:.15rem;padding:.35rem 0 .2rem}
+ header.site .brand{font-size:1.05rem;gap:.4rem;min-height:38px}
+ header.site .brand img{width:37px;height:35px}
+ header.site .nav-links{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;align-items:center;gap:.18rem;scrollbar-width:thin}
+ header.site .nav-links a{font-size:.78rem;padding:.28rem .48rem;min-height:34px}
+ .hero-intro{padding:.65rem 0 .8rem;gap:.65rem}
+ .hero-intro h1{font-size:1.48rem}
+ .hero-intro p:not(.eyebrow){font-size:.92rem}
+ #explore .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+ #explore .subject-tile.story-entry{min-height:180px;border-radius:12px}
+ #explore .story-entry .tile-title{font-size:.86rem;line-height:1.1}
+ #explore .story-entry .tile-question{font-size:.68rem}
+ #explore .story-entry .tile-body{padding:1.1rem .4rem .58rem}
+}
+@media(max-width:390px){
+ #explore .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #explore .subject-tile.story-entry{min-height:169px}
+ #explore .story-entry .tile-title{font-size:.82rem}
+ #explore .story-entry .tile-question{font-size:.65rem}
+}
