@@ -73,6 +73,30 @@ for(const file of livePaths){
   if(!available.has(target))issues.push({page:file,href,problem:'LEGACY_OR_MISSING_TARGET'});
  }
 }
+
+// Search results and scripted navigation are part of the published user
+// experience; looking only at HTML would falsely clear legacy dependencies.
+const library=JSON.parse(read('v2/library-index.v1.json'));
+for(const doc of library.documents||[]){
+ if(typeof doc.url!=='string')continue;
+ if(doc.url.startsWith('//')||/^(?:javascript:|data:)/.test(doc.url)){
+  issues.push({page:'v2/library-index.v1.json',href:doc.url,problem:'UNSAFE_SEARCH_TARGET'});
+  continue;
+ }
+ if(!doc.url.startsWith('/'))continue;
+ const target=new URL(doc.url,'https://qpueblo.pages.dev').pathname;
+ if(!available.has(decodeURIComponent(target))){
+  issues.push({page:'v2/library-index.v1.json',href:doc.url,problem:'LEGACY_SEARCH_RESULT_TARGET'});
+ }
+}
+for(const file of fileHashes(out).filter(x=>x.path.startsWith('v2/')&&x.path.endsWith('.js'))){
+ const js=read(file.path);
+ for(const m of js.matchAll(/["'](\/[a-zA-Z0-9/_-]+\.html(?:\?[^"']*)?(?:#[^"']*)?)["']/g)){
+  const target=new URL(m[1],'https://qpueblo.pages.dev').pathname;
+  if(!available.has(decodeURIComponent(target)))
+   issues.push({page:file.path,href:m[1],problem:'LEGACY_SCRIPT_ROUTE'});
+ }
+}
 const unique=[...new Map(issues.map(x=>[x.page+'|'+x.href+'|'+x.problem,x])).values()];
 const status=unique.length===0?'CLEAN_REFERENCE_CLOSURE':'MIGRATION_REVIEW_REQUIRED';
 const migration={schema:'qp.clean-v2.migration-readiness.v1',sourceCommit:sha,
