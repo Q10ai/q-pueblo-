@@ -157,6 +157,7 @@ header.site .brand{color:#ffdc8a;text-shadow:0 1px 12px #9f551f77}
  filter:saturate(1.14) contrast(1.06)
 }
 #explore .story-entry .art::after{display:none}
+#explore .subject-tile.story-entry[hidden]{display:none}
 #explore .story-entry::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(180deg,#0610270a 12%,#06102735 36%,#061027b8 72%,#061027f2 100%)
