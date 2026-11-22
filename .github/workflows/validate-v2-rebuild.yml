@@ -8,6 +8,7 @@ on:
       - "functions/api/kos/discover.js"
       - "functions/api/kos/paper.js"
       - "scripts/prepare-kos-functions.mjs"
+      - "scripts/clean-historical-reader.mjs"
       - "docs/**"
       - "README.md"
       - "DEPLOY-CLOUDFLARE.md"
@@ -73,7 +74,7 @@ jobs:
         run: |
           node --check scripts/prepare-clean-v2-publication.mjs
           node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-clean-candidate"
-          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const root=process.env.RUNNER_TEMP+"/qp-clean-candidate"; const x=JSON.parse(fs.readFileSync(root+"/publication-package.json")); assert.equal(x.cleanRebuild,true); assert.equal(x.publicationApproved,false); assert(x.files.every(f=>f.path.startsWith("v2/")||f.path.startsWith("assets/")||["_headers","index.html","404.html","robots.txt","sitemap.xml","clean-migration-readiness.json","release-manifest.json","deployment-revision.json"].includes(f.path))); const m=JSON.parse(fs.readFileSync(root+"/clean-migration-readiness.json")); assert.equal(m.oldPublicTreeCopied,false); console.log(JSON.stringify({cleanPackageFiles:x.files.length,migrationGaps:m.count,migrationStatus:m.status}));'
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const root=process.env.RUNNER_TEMP+"/qp-clean-candidate"; const x=JSON.parse(fs.readFileSync(root+"/publication-package.json")); assert.equal(x.cleanRebuild,true); assert.equal(x.publicationApproved,false); const h=JSON.parse(fs.readFileSync(root+"/historical-archive-receipt.json")); const allowed=new Set(h.routes.map(x=>x.route.slice(1))); assert.equal(h.legacyJSImported,0); assert.equal(h.legacyCSSImported,0); assert(x.files.every(f=>f.path.startsWith("v2/")||f.path.startsWith("assets/")||allowed.has(f.path)||["_headers","index.html","404.html","robots.txt","sitemap.xml","historical-archive-receipt.json","clean-migration-readiness.json","release-manifest.json","deployment-revision.json"].includes(f.path))); const m=JSON.parse(fs.readFileSync(root+"/clean-migration-readiness.json")); assert.equal(m.oldPublicTreeCopied,false); console.log(JSON.stringify({cleanPackageFiles:x.files.length,migrationGaps:m.count,migrationStatus:m.status}));'
           cp "$RUNNER_TEMP/qp-clean-candidate/clean-migration-readiness.json" release-audit/clean-migration-readiness.json
       - name: Install pinned browser tools without credentials
         run: |
