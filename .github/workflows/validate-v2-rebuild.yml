@@ -5,6 +5,10 @@ on:
       - main
     paths:
       - "rebuild/**"
+      - "functions/api/kos/discover.js"
+      - "functions/api/kos/paper.js"
+      - "scripts/prepare-kos-functions.mjs"
+      - "scripts/clean-historical-reader.mjs"
       - "docs/**"
       - "README.md"
       - "DEPLOY-CLOUDFLARE.md"
@@ -57,8 +61,21 @@ jobs:
         run: node scripts/check-v2-content-integrity.mjs
       - name: Legacy and v2 route inventory
         run: node scripts/check-site-inventory.mjs
+      - name: Check controlled KOS public metadata endpoint and isolated function package
+        run: |
+          node --check functions/api/kos/discover.js
+          node --check functions/api/kos/paper.js
+          node --check scripts/prepare-kos-functions.mjs
+          node scripts/prepare-kos-functions.mjs --out "$RUNNER_TEMP/qp-kos-function-candidate"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const j=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-kos-function-candidate/kos-function-stage.json")); assert.equal(j.defaultOff,true); assert.equal(j.noLegacyFunctionsIncluded,true); assert.deepEqual(j.allowedFunctions,["/api/kos/discover","/api/kos/paper"]);'
       - name: Prepare exact review bundle with the v2 homepage at root
         run: node scripts/prepare-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-v2-candidate"
+      - name: Check isolated clean v2-only package and identify missing migrations
+        run: |
+          node --check scripts/prepare-clean-v2-publication.mjs
+          node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-clean-candidate"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const root=process.env.RUNNER_TEMP+"/qp-clean-candidate"; const x=JSON.parse(fs.readFileSync(root+"/publication-package.json")); assert.equal(x.cleanRebuild,true); assert.equal(x.publicationApproved,false); const h=JSON.parse(fs.readFileSync(root+"/historical-archive-receipt.json")); const d=JSON.parse(fs.readFileSync(root+"/source-data-migration-receipt.json")); const allowed=new Set([...h.routes.map(x=>x.route.slice(1)),...d.files.map(x=>x.route.slice(1))]); assert.equal(h.legacyJSImported,0); assert.equal(h.legacyCSSImported,0); assert(x.files.every(f=>f.path.startsWith("v2/")||f.path.startsWith("assets/")||allowed.has(f.path)||["_headers","index.html","404.html","robots.txt","sitemap.xml","historical-archive-receipt.json","source-data-migration-receipt.json","clean-migration-readiness.json","release-manifest.json","deployment-revision.json"].includes(f.path))); const m=JSON.parse(fs.readFileSync(root+"/clean-migration-readiness.json")); assert.equal(m.oldPublicTreeCopied,false); console.log(JSON.stringify({cleanPackageFiles:x.files.length,migrationGaps:m.count,migrationStatus:m.status}));'
+          cp "$RUNNER_TEMP/qp-clean-candidate/clean-migration-readiness.json" release-audit/clean-migration-readiness.json
       - name: Install pinned browser tools without credentials
         run: |
           npm install --prefix "$RUNNER_TEMP/qp-v2-audit" --no-audit --no-fund --ignore-scripts --save-exact playwright@1.56.1 axe-core@4.10.3

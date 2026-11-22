@@ -19,6 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Reject mirrored publication of unapproved v2 draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d public/v2 ]]; then
+            echo "::error::V2 draft cannot be mirrored by the legacy GitHub Pages job. Use the audited, human-approved Q Pueblo v2 publication channel."
+            exit 1
+          fi
       - name: Check public beta assets and editorial boundaries
         run: |
           node --check public/site.js

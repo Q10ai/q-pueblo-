@@ -179,11 +179,11 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "84fc75f504992a289efadeac696abd3e4e179c1477958b53c5651ec36603015f"
+      "sha256": "b09a58b237eb98671933ca9b96b5e503a3fc170db1cae12d0b98eaed1e11adb9"
     },
     {
       "file": "v2/now.html",
-      "sha256": "553f9e66fc0e2e6fcac47cddcc43843f2adc434bbb7ef92d69e869f578578fa5"
+      "sha256": "15d7a0b0b41cf64c2e8ce13cc6caf4415865735b8eeabff08597f2a4fc8702f1"
     }
   ]
 }

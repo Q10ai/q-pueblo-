@@ -47,6 +47,9 @@ const checkHTML=path.join(out,'release-check.html');
 fs.writeFileSync(checkHTML,fs.readFileSync(checkHTML,'utf8').replaceAll(legacyReleaseId,releaseId));
 fs.writeFileSync(path.join(out,'deployment-revision.json'),JSON.stringify({commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':'HUMAN_APPROVAL_RECORDED'},null,2)+'\n');
 const files=walk(out).map(file=>({path:path.relative(out,file).split(path.sep).join('/'),sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')})).sort((a,b)=>a.path.localeCompare(b.path));
-const manifest={schema:'qp.exact-static-package.v1',commit:sha,releaseId,target:'qpueblo',publicationApproved:!candidate,approvalRecord:approval,files};
+// The package itself is publicly readable. Keep full reviewer attestations
+// in the durable GitHub control revision; publish only a non-reversible digest.
+const approvalRecordSha256=approval?crypto.createHash('sha256').update(JSON.stringify(approval)).digest('hex'):null;
+const manifest={schema:'qp.exact-static-package.v1',commit:sha,releaseId,target:'qpueblo',publicationApproved:!candidate,approvalRecordSha256,files};
 fs.writeFileSync(path.join(out,'publication-package.json'),JSON.stringify(manifest,null,2)+'\n');
 console.log(JSON.stringify({commit:sha,files:files.length,out,publicationApproved:!candidate}));
