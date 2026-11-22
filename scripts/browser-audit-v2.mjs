@@ -9,6 +9,7 @@ const base="http://127.0.0.1:8765";
 const routes=[
  {name:"home",path:"/v2/index.html",h1:"Know Pueblo. Help shape its future."},
  {name:"now",path:"/v2/now.html",h1:"What’s Happening Now"},
+ {name:"ask-kos",path:"/v2/kos/ask.html",h1:"Ask KOS. Start with an answer."},
  {name:"trust",path:"/v2/issue.html?issue=public-trust-transition-2027",h1:"Can residents trust Pueblo's government decisions and spending?"},
  {name:"jobs",path:"/v2/issue.html?issue=regional-jobs-coordination-2027",h1:"How can Pueblo attract major employers without losing opportunities to fragmentation?"},
  {name:"economy",path:"/v2/subject.html?subject=economy",h1:"Jobs, Business & Industry"},
@@ -93,6 +94,20 @@ try{
        if(!(await page.getByText("Actual spending and debt",{exact:true}).count()))issues.push("guided-topic-not-explained");
        if(!(await page.locator("#story").count()))issues.push("guided-story-anchor-missing");
       }
+    }
+    if(r.name==="ask-kos"){
+      const input=page.locator('#ask-kos-query');
+      await input.fill('water');
+      await page.getByRole('button',{name:'Find existing KOS research'}).click();
+      await page.waitForFunction(()=>document.querySelectorAll('#ask-kos-results section').length>=3,{timeout:12000});
+      if(!await page.getByText('The closest existing answer',{exact:true}).count())issues.push('kos-answer-first-missing');
+      if(!await page.getByText('Original public-source leads',{exact:true}).count())issues.push('kos-original-sources-missing');
+      if(!await page.getByText('Research pathways and other possible explanations',{exact:true}).count())issues.push('kos-multi-path-plan-missing');
+      await page.locator('#ask-kos-compare').fill('Comparison city, hypothetical');
+      await page.locator('#ask-kos-compare').dispatchEvent('change');
+      if(!(await page.locator('#ask-kos-results').textContent()).includes('Requested comparison: Comparison city, hypothetical'))
+        issues.push('kos-city-comparison-not-candidate-labelled');
+      if(pageErrors.length)issues.push('kos-runtime-javascript-errors');
     }
     if(r.name==="now"){
       if(await page.locator(".change-card").count()!==10)issues.push("now-feature-count");
