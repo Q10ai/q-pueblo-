@@ -123,7 +123,7 @@
   discover.disabled=true;wide.append(el('p','Requesting bounded public bibliographic and dataset metadata…'));
   try{
    const response=await fetch('/api/kos/discover',{method:'POST',credentials:'omit',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,consent:true})});
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,consent:true,mode:'broad'})});
    if(!response.ok){
     wide.replaceChildren();
     wide.append(el('p','Live public-source discovery is unavailable or not authorized for this deployment (HTTP '+response.status+'). Local search remains available.'));
