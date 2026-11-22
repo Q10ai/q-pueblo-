@@ -1,26 +1,45 @@
-name: Q-Pueblo public source read-only watch
+name: Q-Pueblo KOS public-source incremental watch
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '17 */4 * * *'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: qpueblo-kos-readonly-delta-watch
+  cancel-in-progress: false
 jobs:
   source-watch:
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check official source pages only (no publishing)
-        run: node scripts/civic-source-watch.mjs
-      - name: Preserve source availability receipts for human review
+      - name: Restore the most recent verified source fingerprint baseline
+        uses: actions/cache/restore@v4
+        with:
+          path: watch-state/baseline.json
+          key: qp-kos-source-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            qp-kos-source-baseline-
+      - name: Check public source changes and write human-review queue only
+        run: node scripts/kos-incremental-source-watch.mjs
+      - name: Persist source fingerprints between runs
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: watch-state/baseline.json
+          key: qp-kos-source-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Save dated candidate evidence receipt (no publishing)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: q-pueblo-dated-source-watch
-          path: watch-artifacts/*.json
+          name: q-pueblo-kos-source-delta
+          path: watch-artifacts/kos-source-delta-*.json
           if-no-files-found: warn
-          retention-days: 60
+          retention-days: 30
