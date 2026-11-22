@@ -122,6 +122,7 @@ jobs:
               assert json.load(response)['commit']['sha']==receipt['commit'], 'A newer main revision exists; refusing stale deployment'
           PY
       - name: Deploy only to existing qpueblo Pages project
+        id: publish_legacy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -129,13 +130,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Re-read inside the production concurrency lock. Validation may have
+          # finished before a newer human-approved v2 publication was queued.
+          curl -fsSL --retry 2 --max-time 20 -H 'Cache-Control: no-cache' https://qpueblo.pages.dev/deployment-revision.json -o "$RUNNER_TEMP/qp-current-locked.json"
+          channel=$(python -c 'import json,os; d=json.load(open(os.environ["RUNNER_TEMP"]+"/qp-current-locked.json")); assert d["target"]=="qpueblo"; print("human-v2" if d["releaseId"].startswith("QP-V2-") else "legacy" if d["releaseId"].startswith("QP-PUBLIC-") else "unknown")')
+          if [[ "$channel" == human-v2 ]]; then
+            echo 'deployed=false' >> "$GITHUB_OUTPUT"
+            echo 'Human-approved v2 channel is active; legacy deployment skipped.'
+            exit 0
+          fi
+          [[ "$channel" == legacy ]]
           if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
             echo "::error::Required Cloudflare repository secrets are missing (values never printed)."
             exit 1
           fi
           cd "$RUNNER_TEMP/qpueblo-publish"
           "$RUNNER_TEMP/qpueblo-wrangler/node_modules/.bin/wrangler" pages deploy site --project-name=qpueblo --branch=main --commit-hash="$GITHUB_SHA"
+          echo 'deployed=true' >> "$GITHUB_OUTPUT"
       - name: Confirm exact production revision and new routes
+        if: steps.publish_legacy.outputs.deployed == 'true'
         shell: bash
         run: |
           set -euo pipefail
