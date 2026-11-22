@@ -111,7 +111,7 @@ test('every one of 25 entry paths and 168 topic sections reaches the same Ask KO
   const html=fs.readFileSync('public/v2/kos/'+e.slug+'.html','utf8');
   assert(html.includes('href="/v2/kos/ask.html?q='),e.slug+' lacks KOS search');
   const sub=subjects.find(s=>s.slug===e.slug)?.subtopics||[];
-  const matches=(html.match(/Ask KOS about this subcategory/g)||[]).length;
+  const matches=(html.match(/Search this subject/g)||[]).length;
   assert.equal(matches,sub.length,e.slug+' KOS topic links');
   count+=matches;
  }

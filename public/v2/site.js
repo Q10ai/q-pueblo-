@@ -94,7 +94,7 @@
 
 // The 25 tile routes remain unchanged; Ask KOS is an optional answer gateway.
 (()=>{const link=document.createElement('a');link.href='/v2/kos/ask.html';
- link.textContent='Ask KOS — connected research';
+ link.textContent='Search Pueblo research';
  const nav=document.querySelector('.site .nav-links');
  if(nav)nav.append(link);
 })();

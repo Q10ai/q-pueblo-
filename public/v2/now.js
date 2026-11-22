@@ -18,7 +18,7 @@ const renderCard=(item,index)=>{
  line(card,reader?.story||item.lead);
  if(item.follow?.length)line(card,"What to watch: "+item.follow[0],"card-follow");
  line(card,"How the story connects: "+(item.impact||[]).map(v=>v[0]).join(" → "),"micro");
- line(card,"Source record: "+item.asOf+" · Review due: "+(item.reviewDue||"not set"),"meta");
+ line(card,"Source edition: "+item.asOf,"meta");
  card.append(anchor("Read the full story and check the sources",item.slug));
  return card;
 };
@@ -32,7 +32,7 @@ const renderCard=(item,index)=>{
   const lead=node("section");
   lead.append(node("h2","Top 10 developments to follow in Pueblo"));
   line(lead,"Some plans are still being discussed. Others are moving toward a decision. Each story explains what is known, who is involved, how it may affect Pueblo, and what to watch next.");
-  line(lead,"Editorial importance ranking, not measured popularity. Read about the factors behind the selection; all research remains available.","micro");
+  line(lead,"These ten stories reflect current Pueblo relevance, not website popularity. Browse more research below.","micro");
   line(lead,"Research edition: "+data.asOf+" · Subsequent changes require source rechecking.","eyeline");
   const method=node("details",null,"key-points");
   method.append(node("summary","How the Top 10 was selected"));
