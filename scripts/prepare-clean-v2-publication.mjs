@@ -99,6 +99,18 @@ for(const file of fileHashes(out).filter(x=>x.path.startsWith('v2/')&&x.path.end
 }
 const unique=[...new Map(issues.map(x=>[x.page+'|'+x.href+'|'+x.problem,x])).values()];
 const status=unique.length===0?'CLEAN_REFERENCE_CLOSURE':'MIGRATION_REVIEW_REQUIRED';
+const missingCounts=new Map();
+for(const i of unique){
+ const kind=i.problem;
+ const dest=(i.href||'').split(/[?#]/)[0];
+ const key=kind+' :: '+dest;
+ missingCounts.set(key,(missingCounts.get(key)||0)+1);
+}
+const repeated=[...missingCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,30);
+console.log(JSON.stringify({migrationAuditSample:true,
+ uniqueReferences:unique.length,uniqueDestinations:missingCounts.size,
+ topMissingDestinations:repeated.map(([destination,occurrences])=>({destination,occurrences}))}));
+
 const migration={schema:'qp.clean-v2.migration-readiness.v1',sourceCommit:sha,
  count:unique.length,status,issues:unique,oldPublicTreeCopied:false,originalReleasePreservedSeparately:true};
 write('clean-migration-readiness.json',JSON.stringify(migration,null,2)+'\n');
