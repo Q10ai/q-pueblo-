@@ -15,12 +15,12 @@ test('approved public package publishes an approval digest, never reviewer attes
    publisher:'SYNTHETIC TEST PUBLISHER',editorialReviewer:'SYNTHETIC TEST EDITOR',
    privacyReviewer:'SYNTHETIC TEST PRIVACY REVIEWER',rollbackOwner:'SYNTHETIC TEST ROLLBACK',
    approvedAt:'2026-11-21T00:00:00Z',rollbackCommit:'0'.repeat(40),
-   rollbackReadbackReceipt:'SYNTHETIC TEST RECEIPT',
-   engineeringReceipt:'SYNTHETIC TEST RECEIPT',
-   sourceReviewReceipt:'SYNTHETIC TEST RECEIPT',
+   rollbackReadbackReceipt:'sha256:'+'a'.repeat(64),
+   engineeringReceipt:'sha256:'+'a'.repeat(64),
+   sourceReviewReceipt:'sha256:'+'a'.repeat(64),
    issueReviews:[...watch.items,...watch.secondaryItems].map(i=>({
     id:i.id,decision:'APPROVED',reviewer:'SYNTHETIC TEST ISSUE REVIEWER',
-    sourceSnapshots:['SYNTHETIC TEST INTERNAL SNAPSHOT REFERENCE']
+    sourceSnapshots:['sha256:'+'b'.repeat(64)]
    }))
   };
   const approval=path.join(work,'approval.json'),out=path.join(work,'site');
