@@ -6,6 +6,7 @@ on:
     paths:
       - "rebuild/**"
       - "functions/api/kos/discover.js"
+      - "functions/api/kos/paper.js"
       - "scripts/prepare-kos-functions.mjs"
       - "docs/**"
       - "README.md"
@@ -62,9 +63,10 @@ jobs:
       - name: Check controlled KOS public metadata endpoint and isolated function package
         run: |
           node --check functions/api/kos/discover.js
+          node --check functions/api/kos/paper.js
           node --check scripts/prepare-kos-functions.mjs
           node scripts/prepare-kos-functions.mjs --out "$RUNNER_TEMP/qp-kos-function-candidate"
-          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const j=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-kos-function-candidate/kos-function-stage.json")); assert.equal(j.defaultOff,true); assert.equal(j.noLegacyFunctionsIncluded,true); assert.deepEqual(j.allowedFunctions,["/api/kos/discover"]);'
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const j=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-kos-function-candidate/kos-function-stage.json")); assert.equal(j.defaultOff,true); assert.equal(j.noLegacyFunctionsIncluded,true); assert.deepEqual(j.allowedFunctions,["/api/kos/discover","/api/kos/paper"]);'
       - name: Prepare exact review bundle with the v2 homepage at root
         run: node scripts/prepare-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-v2-candidate"
       - name: Check isolated clean v2-only package and identify missing migrations
