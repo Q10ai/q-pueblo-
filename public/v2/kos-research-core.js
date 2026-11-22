@@ -11,6 +11,7 @@ const safeUri=s=>{
  try{
   const u=new URL(s);
   if(u.protocol!=='https:'||u.username||u.password||u.hash||u.hostname==='localhost'
+     ||/^(?:127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.|\[(?:::1|fc|fd|fe80))/i.test(u.hostname)
      ||/\.(local|internal)$/.test(u.hostname))return false;
   return ![...u.searchParams.keys()].some(x=>/^(?:token|access_token|key|api_key|secret|password|sig|signature)$/i.test(x));
  }catch{return false;}
