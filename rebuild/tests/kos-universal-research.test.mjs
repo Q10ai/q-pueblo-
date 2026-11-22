@@ -92,6 +92,10 @@ test('answer and human-governed static route exist without private content',()=>
  assert(html.includes('id="ask-kos-query"'));
  assert(html.includes('id="ask-kos-compare"'));
  assert(html.includes('id="ask-kos-consent"'));
+ assert(html.includes('id="ask-kos-paper-consent"'));
+ assert(html.includes('/v2/kos-paper-ui.js'));
+ assert(html.includes('Generate a sourced research paper'));
+
  assert(html.includes('/v2/kos-research-core.js'));
  assert(html.includes('/v2/kos-search-ui.js'));
  assert(!html.includes('QP_KOS_RATE_SALT'));
