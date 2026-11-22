@@ -3,10 +3,10 @@
   "asOf": "2026-11-21",
   "note": "Local navigation index from public v2 editorial outlines; suggestion does not verify a finding or run AI.",
   "counts": {
-    "tiles": 25,
+    "tiles": 26,
     "featured": 10,
     "secondary": 1,
-    "subcategories": 168
+    "subcategories": 176
   },
   "records": [
     {
@@ -35,6 +35,14 @@
     },
     {
       "kind": "tile",
+      "title": "Energy & Utility Bills",
+      "description": "Why might your utility bill change?",
+      "terms": "Power, gas, proposed and approved rates, and reliability A utility may ask to raise rates, but regulators review the request. See the proposal, the decision, and possible costs.",
+      "url": "/v2/kos/energy.html",
+      "tile": "energy"
+    },
+    {
+      "kind": "tile",
       "title": "Public Money & Finance",
       "description": "Where does public money go?",
       "terms": "Budgets, taxes, grants, contracts, payments and outcomes A budget shows a plan, not the final bill. Follow approvals, contracts, spending, and what the public actually gets.",
@@ -48,14 +56,6 @@
       "terms": "Supply, rights, rivers, treatment, conservation and drought Homes, farms, and businesses share a complex water system. See how the Arkansas River, Pueblo Reservoir, and water rights connect.",
       "url": "/v2/kos/water.html",
       "tile": "water"
-    },
-    {
-      "kind": "tile",
-      "title": "Energy & Utility Bills",
-      "description": "Why might your utility bill change?",
-      "terms": "Power, gas, proposed and approved rates, and reliability A utility may ask to raise rates, but regulators review the request. See the proposal, the decision, and possible costs.",
-      "url": "/v2/kos/energy.html",
-      "tile": "energy"
     },
     {
       "kind": "tile",
@@ -208,6 +208,14 @@
       "terms": "AI safety, privacy, regulation, oversight and human authority People need privacy, clear answers, and a way to appeal. Learn how human review and safeguards should work.",
       "url": "/v2/kos/ai-rights.html",
       "tile": "ai-rights"
+    },
+    {
+      "kind": "tile",
+      "title": "Ask Q & Connected KOS Research",
+      "description": "How can I research a Pueblo question?",
+      "terms": "Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture. Q Core, crosswalking, Qification, sources and full contextual papers",
+      "url": "/v2/kos/kos.html",
+      "tile": "kos"
     },
     {
       "kind": "subcategory",
@@ -379,6 +387,54 @@
     },
     {
       "kind": "subcategory",
+      "title": "Electricity service and reliability",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-electricity-service-and-reliability",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Gas service and heating",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-gas-service-and-heating",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Utility rates and hearings",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-utility-rates-and-hearings",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Energy projects and supplies",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-energy-projects-and-supplies",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Outages and backups",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-outages-and-backups",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Affordability",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-affordability",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
       "title": "Proposed and adopted budgets",
       "description": "Public Money & Finance",
       "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
@@ -496,54 +552,6 @@
       "terms": "Supply, rights, rivers, treatment, conservation and drought Pueblo's water questions involve the Arkansas River basin, drinking water, water rights, treatment, conservation, agriculture and public costs. These systems affect one another, but a proposed project, a water right and ",
       "url": "/v2/kos/water.html#topic-water-quality-and-wastewater",
       "tile": "water"
-    },
-    {
-      "kind": "subcategory",
-      "title": "Electricity service and reliability",
-      "description": "Energy & Utility Bills",
-      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
-      "url": "/v2/kos/energy.html#topic-electricity-service-and-reliability",
-      "tile": "energy"
-    },
-    {
-      "kind": "subcategory",
-      "title": "Gas service and heating",
-      "description": "Energy & Utility Bills",
-      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
-      "url": "/v2/kos/energy.html#topic-gas-service-and-heating",
-      "tile": "energy"
-    },
-    {
-      "kind": "subcategory",
-      "title": "Utility rates and hearings",
-      "description": "Energy & Utility Bills",
-      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
-      "url": "/v2/kos/energy.html#topic-utility-rates-and-hearings",
-      "tile": "energy"
-    },
-    {
-      "kind": "subcategory",
-      "title": "Energy projects and supplies",
-      "description": "Energy & Utility Bills",
-      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
-      "url": "/v2/kos/energy.html#topic-energy-projects-and-supplies",
-      "tile": "energy"
-    },
-    {
-      "kind": "subcategory",
-      "title": "Outages and backups",
-      "description": "Energy & Utility Bills",
-      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
-      "url": "/v2/kos/energy.html#topic-outages-and-backups",
-      "tile": "energy"
-    },
-    {
-      "kind": "subcategory",
-      "title": "Affordability",
-      "description": "Energy & Utility Bills",
-      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
-      "url": "/v2/kos/energy.html#topic-affordability",
-      "tile": "energy"
     },
     {
       "kind": "subcategory",
@@ -1552,6 +1560,70 @@
       "terms": "AI safety, privacy, regulation, oversight and human authority People must retain control when AI affects consequential decisions. Useful safeguards include clear responsibility, privacy, understandable reasons, human review, correction and ways to stop or reverse harmful automated ",
       "url": "/v2/kos/ai-rights.html#topic-shutdown-and-rollback",
       "tile": "ai-rights"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Understand a subject",
+      "description": "Ask Q & Connected KOS Research",
+      "terms": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved. Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "url": "/v2/kos/kos.html#topic-understand-a-subject",
+      "tile": "kos"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Original sources and provenance",
+      "description": "Ask Q & Connected KOS Research",
+      "terms": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved. Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "url": "/v2/kos/kos.html#topic-original-sources-and-provenance",
+      "tile": "kos"
+    },
+    {
+      "kind": "subcategory",
+      "title": "People and organization links",
+      "description": "Ask Q & Connected KOS Research",
+      "terms": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved. Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "url": "/v2/kos/kos.html#topic-people-and-organization-links",
+      "tile": "kos"
+    },
+    {
+      "kind": "subcategory",
+      "title": "History and Legacy Learning",
+      "description": "Ask Q & Connected KOS Research",
+      "terms": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved. Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "url": "/v2/kos/kos.html#topic-history-and-legacy-learning",
+      "tile": "kos"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Options and outcomes",
+      "description": "Ask Q & Connected KOS Research",
+      "terms": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved. Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "url": "/v2/kos/kos.html#topic-options-and-outcomes",
+      "tile": "kos"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Corrections and review",
+      "description": "Ask Q & Connected KOS Research",
+      "terms": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved. Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "url": "/v2/kos/kos.html#topic-corrections-and-review",
+      "tile": "kos"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Fragmentation, transition burdens and real lifecycle costs",
+      "description": "Ask Q & Connected KOS Research",
+      "terms": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved. Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "url": "/v2/kos/kos.html#topic-fragmentation-transition-burdens-and-real-lifecycle-costs",
+      "tile": "kos"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Transparent cost stages, source gaps and decision tradeoffs",
+      "description": "Ask Q & Connected KOS Research",
+      "terms": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved. Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "url": "/v2/kos/kos.html#topic-transparent-cost-stages-source-gaps-and-decision-tradeoffs",
+      "tile": "kos"
     },
     {
       "kind": "featured",

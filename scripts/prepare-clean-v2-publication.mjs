@@ -38,7 +38,7 @@ if(!candidate){
 }
 fs.mkdirSync(out,{recursive:true});
 fs.cpSync('public/v2',path.join(out,'v2'),{recursive:true,dereference:false});
-const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-entry-art.webp'];
+const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-entry-art.webp','pueblo-report-art.webp'];
 for(const asset of art){
  const from=path.join(ROOT,'assets',asset);
  if(!fs.existsSync(from))throw Error('Required Pueblo artwork absent: '+asset);
@@ -142,8 +142,8 @@ write('source-data-migration-receipt.json',JSON.stringify({
  files:sourceDataFiles,blocked:blockedSourceData,
  privateContentImported:false,executableLegacyFilesImported:false
 },null,2)+'\n');
-// Preserve a real KOS directory landing when old links reference /v2/kos/kos.html.
-write('v2/kos/kos.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>KOS knowledge directory — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main class="wrap story-shell"><h1>Connected KOS subjects</h1><p>This historical route now points to the actual KOS research directory, not a duplicate system.</p><p><a href="/v2/kos/index.html">Explore 25 KOS subjects</a> · <a href="/v2/kos/ask.html">Ask KOS</a></p></main></body></html>');
+// Preserve the complete original KOS subject page, not an abbreviated directory alias.
+if(!fs.existsSync(path.join(out,'v2/kos/kos.html')))throw Error('KOS subject page missing from release');
 // Resolve relative links that previously expected the legacy public root.
 // Leave genuine v2 navigation unchanged.
 for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){

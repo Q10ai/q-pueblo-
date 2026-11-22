@@ -25,8 +25,7 @@
         "qp:change:sheriff-staffing-2027",
         "qp:change:csac-2027",
         "qp:change:pueblo-west-infrastructure-2027",
-        "qp:change:ai-records-transition-2027",
-        "qp:change:ag-overtime-2027"
+        "qp:change:ai-records-transition-2027"
       ]
     },
     {
@@ -68,8 +67,24 @@
       ]
     },
     {
-      "slug": "money",
+      "slug": "energy",
       "order": 4,
+      "publicRoute": "/v2/kos/energy.html",
+      "primaryRecord": "energy",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:energy-rate-2027",
+        "qp:change:pueblo-west-infrastructure-2027"
+      ]
+    },
+    {
+      "slug": "money",
+      "order": 5,
       "publicRoute": "/v2/kos/money.html",
       "primaryRecord": "money",
       "sourceRefs": [
@@ -92,7 +107,7 @@
     },
     {
       "slug": "water",
-      "order": 5,
+      "order": 6,
       "publicRoute": "/v2/kos/water.html",
       "primaryRecord": "water",
       "sourceRefs": [
@@ -102,22 +117,6 @@
       ],
       "linkedIssueIds": [
         "qp:change:regional-jobs-coordination-2027",
-        "qp:change:pueblo-west-infrastructure-2027"
-      ]
-    },
-    {
-      "slug": "energy",
-      "order": 6,
-      "publicRoute": "/v2/kos/energy.html",
-      "primaryRecord": "energy",
-      "sourceRefs": [
-        "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
-      ],
-      "linkedIssueIds": [
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:energy-rate-2027",
         "qp:change:pueblo-west-infrastructure-2027"
       ]
     },
@@ -404,6 +403,20 @@
       "order": 25,
       "publicRoute": "/v2/kos/ai-rights.html",
       "primaryRecord": "ai-rights",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:ai-records-transition-2027"
+      ]
+    },
+    {
+      "slug": "kos",
+      "order": 26,
+      "publicRoute": "/v2/kos/kos.html",
+      "primaryRecord": "kos",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
         "v2/subjects.v1.json",
