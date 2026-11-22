@@ -51,6 +51,8 @@ export function createBreakdown(packet,{maxNodes=80,maxHops=3,maxClaims=100,maxE
    adjacent.get(e.fromId).push(e);adjacent.get(e.toId).push(e);
  }
  const seen=new Set([packet.subjectId]);const pickedEdges=new Map();
+ // Every retained edge must fit within the same claim budget as the evidence ledger.
+ const claimBudget=max(maxClaims,100,220), edgeClaimIds=new Set();
  let frontier=[packet.subjectId];
  for(let hop=0;hop<max(maxHops,3,5)&&frontier.length;hop++){
    const next=[];
@@ -59,14 +61,20 @@ export function createBreakdown(packet,{maxNodes=80,maxHops=3,maxClaims=100,maxE
        if(pickedEdges.size>=max(maxEdges,180,350))break;
        const other=e.fromId===id?e.toId:e.fromId;
        if(!seen.has(other)&&seen.size>=max(maxNodes,80,150))continue;
+       const needed=unique(e.claimIds).filter(id=>!edgeClaimIds.has(id));
+       if(edgeClaimIds.size+needed.length>claimBudget)continue; // fail closed; no unsupported edge
        pickedEdges.set(e.id,e);
+       for(const id of needed)edgeClaimIds.add(id);
        if(!seen.has(other)){seen.add(other);next.push(other);}
      }
    }
    frontier=next;
  }
- const selectedClaims=substantiated.filter(c=>c.nodeIds.some(id=>seen.has(id)))
-    .slice(0,max(maxClaims,100,220));
+ const selectedClaims=[
+  ...substantiated.filter(c=>edgeClaimIds.has(c.id)),
+  ...substantiated.filter(c=>!edgeClaimIds.has(c.id)&&c.nodeIds.some(id=>seen.has(id)))
+    .slice(0,claimBudget-edgeClaimIds.size)
+ ];
  const unresolved=claims.filter(c=>c.state==="CONTESTED"&&c.nodeIds.some(id=>seen.has(id)))
     .slice(0,20).map(c=>({id:c.id,sourceIds:unique(c.sourceIds),text:c.text}));
  const leads=claims.filter(c=>!states.has(c.state)&&c.state!=="CONTESTED"&&c.nodeIds.some(id=>seen.has(id)))
