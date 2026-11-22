@@ -1,0 +1,101 @@
+// Q Pueblo CLEAN v2-only static release builder and migration verifier.
+// Never deploys. Old release remains an independent rollback artifact.
+// Candidate contains NO legacy public HTML, directories or research database.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {validateApproval} from './publication-approval.mjs';
+
+const ROOT=path.resolve('public');
+const arg=key=>{const i=process.argv.indexOf(key);return i<0?null:process.argv[i+1]};
+const candidate=process.argv.includes('--candidate');
+const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const out=path.resolve(arg('--out')||'clean-v2-stage');
+const hash=data=>crypto.createHash('sha256').update(data).digest('hex');
+const fileHashes=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(x=>{
+ const p=path.join(dir,x.name);
+ if(x.isSymbolicLink())throw Error('Symlink prohibited from release');
+ return x.isDirectory()?fileHashes(p):[{path:path.relative(out,p).replaceAll(path.sep,'/'),sha256:hash(fs.readFileSync(p))}];
+});
+const write=(file,data)=>{
+ const p=path.join(out,file);fs.mkdirSync(path.dirname(p),{recursive:true});
+ fs.writeFileSync(p,data);
+};
+const read=file=>fs.readFileSync(path.join(out,file),'utf8');
+if(!/^[a-f0-9]{40}$/.test(sha))throw Error('Exact commit required');
+if(fs.existsSync(out)&&fs.readdirSync(out).length)throw Error('Stage output must be an empty directory');
+if(out===process.cwd())throw Error('Output cannot replace checkout');
+let approval=null;
+if(!candidate){
+ const file=arg('--approval');
+ if(!file)throw Error('Explicit per-issue human approval required');
+ approval=JSON.parse(fs.readFileSync(file,'utf8'));
+ validateApproval(approval,sha,JSON.parse(fs.readFileSync('public/v2/now-2027.json','utf8')));
+}
+fs.mkdirSync(out,{recursive:true});
+fs.cpSync('public/v2',path.join(out,'v2'),{recursive:true,dereference:false});
+const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-entry-art.webp'];
+for(const asset of art){
+ const from=path.join(ROOT,'assets',asset);
+ if(!fs.existsSync(from))throw Error('Required Pueblo artwork absent: '+asset);
+ write('assets/'+asset,fs.readFileSync(from));
+}
+write('_headers',fs.readFileSync('public/_headers'));
+const original=read('v2/index.html');
+const rootHome=original
+ .replace(/(href|src)="\.\/([^"]*)"/g,'$1="/v2/$2"')
+ .replace(/(href|src)="\.\.\/([^"]*)"/g,'$1="/$2"')
+ .replace('https://qpueblo.pages.dev/v2/','https://qpueblo.pages.dev/');
+write('index.html',rootHome);
+write('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research page not yet migrated — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main id="main" class="wrap story-shell"><h1>This research page is being updated</h1><p>The new Q Pueblo site is a separate rebuild. This historical URL is not yet mapped to a verified replacement; the previous edition is preserved separately for recovery.</p><p><a href="/v2/library.html">Search the approved public research library</a> or <a href="/v2/index.html">browse all 25 Pueblo subjects</a>.</p></main></body></html>');
+write('robots.txt','User-agent: *\nAllow: /\n');
+const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+livePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+p+'</loc></url>').join('')+'</urlset>\n');
+const available=new Set(fileHashes(out).map(x=>'/'+x.path));
+const issues=[];
+for(const file of livePaths){
+ const html=read(file);
+ for(const m of html.matchAll(/\b(?:href|src)=["']([^"'<>]+)["']/g)){
+  const href=m[1].replaceAll('&amp;','&');
+  if(href.startsWith('#')||/^(mailto:|tel:|https:\/\/)/.test(href))continue;
+  if(href.startsWith('//')||/^(?:javascript:|data:)/.test(href)){
+   issues.push({page:file,href,problem:'UNSAFE_REFERENCE'});continue;
+  }
+  let link;
+  try{link=new URL(href,'https://qpueblo.pages.dev/'+file)}catch{
+   issues.push({page:file,href,problem:'MALFORMED_REFERENCE'});continue;
+  }
+  const target=decodeURIComponent(link.pathname);
+  if(target==='/'||target==='/index.html')continue;
+  if(!available.has(target))issues.push({page:file,href,problem:'LEGACY_OR_MISSING_TARGET'});
+ }
+}
+const unique=[...new Map(issues.map(x=>[x.page+'|'+x.href+'|'+x.problem,x])).values()];
+const status=unique.length===0?'CLEAN_REFERENCE_CLOSURE':'MIGRATION_REVIEW_REQUIRED';
+const migration={schema:'qp.clean-v2.migration-readiness.v1',sourceCommit:sha,
+ count:unique.length,status,issues:unique,oldPublicTreeCopied:false,originalReleasePreservedSeparately:true};
+write('clean-migration-readiness.json',JSON.stringify(migration,null,2)+'\n');
+if(!candidate&&unique.length)throw Error('Clean site contains '+unique.length+' unresolved links; approval blocked');
+const releaseId='QP-V2-CLEAN-'+sha.slice(0,10);
+write('release-manifest.json',JSON.stringify({
+ schema:'qp.clean-v2.static-release.v1',releaseId,commit:sha,approvalRecorded:!candidate,
+ publicationTarget:'existing qpueblo Cloudflare Pages',homepageTiles:25,featuredIssues:10,
+ secondaryIssues:1,oldFrontendIncluded:false,migrationStatus:status
+},null,2)+'\n');
+write('deployment-revision.json',JSON.stringify({
+ commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':'HUMAN_APPROVAL_RECORDED'
+},null,2)+'\n');
+const files=fileHashes(out).sort((a,b)=>a.path.localeCompare(b.path));
+const approvalRecordSha256=approval?hash(JSON.stringify(approval)):null;
+write('publication-package.json',JSON.stringify({
+ schema:'qp.exact-static-package.v1',commit:sha,releaseId,target:'qpueblo',
+ publicationApproved:!candidate,approvalRecordSha256,cleanRebuild:true,
+ files
+},null,2)+'\n');
+console.log(JSON.stringify({
+ schema:'qp.clean-v2.stage-receipt.v1',releaseId,commit:sha,
+ cleanRebuild:true,legacyFilesCopied:false,migrationStatus:status,
+ unresolvedReferences:unique.length,packageFiles:files.length,
+ publicationApproved:!candidate
+}));
