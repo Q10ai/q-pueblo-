@@ -82,6 +82,17 @@ test("resource ceilings prevent runaway graph expansion",()=>{
  assert.equal(b.claims.length,1);
  assert.equal(b.memoryPointers.length,1);
 });
+test("claim budget never leaves a retained edge without ledger evidence",()=>{
+ const b=createBreakdown(fixture,{maxClaims:1});
+ assert.equal(b.claims.length,1);
+ assert.equal(b.edges.length,1);
+ const known=new Set(b.claims.map(c=>c.id));
+ assert(b.edges.every(e=>e.claimIds.every(id=>known.has(id))));
+ assert.equal(createLinear(b).crosswalkSummary.supportedRelations,1);
+ const noEdges=createBreakdown(fixture,{maxNodes:1,maxClaims:1});
+ assert.equal(noEdges.edges.length,0);
+ assert.equal(noEdges.claims.length,1);
+});
 test("capabilities never grant execution or substitute for original records",()=>{
  const b=createBreakdown(fixture);
  assert.deepEqual(b.capabilities,[{id:"local-graph-traverse",status:"LOCAL_IMPLEMENTED",authority:"READ_ONLY"}]);
