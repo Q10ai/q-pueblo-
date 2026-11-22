@@ -37,3 +37,6 @@
   prepared=QPLibrarySearch.prepare(data.documents);render();
  }).catch(()=>{status.textContent='Search could not load. Browse the complete collections below; no results were invented.';});
 })();
+
+// Optional local guided suggestions; full public-library search remains independent.
+(()=>{const script=document.createElement('script');script.src='/v2/search-guide-ui.js';script.defer=true;document.head.append(script);})();
