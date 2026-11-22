@@ -140,3 +140,55 @@ header.site .brand{color:#ffdc8a;text-shadow:0 1px 12px #9f551f77}
    collection selector or Search research submit button at any viewport. */
 .qp-search-guide-popup{position:relative;top:auto;left:auto;right:auto;z-index:auto;margin-top:.3rem;max-height:min(45vh,350px)}
 .qp-search-guide-wrap{isolation:auto}
+
+
+/* 2026-11-22: Original-image full-surface KOS category tiles; the entire illustration is the link. */
+#explore .subject-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.82rem}
+#explore .subject-tile.story-entry{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;
+ justify-content:flex-end;min-height:254px;overflow:hidden;
+ border:2px solid #f4ce82;border-radius:16px;
+ background:#15243e;box-shadow:inset 0 0 0 1px #ffecc353,0 5px 16px #020a1c80;
+ text-decoration:none;color:#fff;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease
+}
+#explore .story-entry .art{
+ position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;
+ aspect-ratio:auto;border:0;background-size:400% 300%;
+ filter:saturate(1.14) contrast(1.06)
+}
+#explore .story-entry .art::after{display:none}
+#explore .story-entry::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,#0610270a 12%,#06102735 36%,#061027b8 72%,#061027f2 100%)
+}
+#explore .story-entry .tile-body{
+ position:relative;z-index:1;display:flex;flex-direction:column;
+ justify-content:flex-end;flex:0 0 auto;width:100%;margin-top:auto;
+ gap:.29rem;padding:2rem .75rem .9rem;text-align:center;background:transparent
+}
+#explore .story-entry .tile-order{
+ font-size:.63rem;line-height:1.2;letter-spacing:.1em;
+ font-weight:800;color:#fff0cc;text-shadow:0 2px 5px #010714
+}
+#explore .story-entry .tile-title{
+ font:850 clamp(.97rem,1.28vw,1.22rem)/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ text-transform:uppercase;letter-spacing:.015em;color:#fff4d9;
+ text-shadow:0 2px 5px #010714,0 0 13px #010714
+}
+#explore .story-entry .tile-question{
+ display:block;margin-top:.1rem;color:#fff;font-size:.82rem;
+ font-weight:680;line-height:1.35;text-shadow:0 2px 5px #010714
+}
+#explore .story-entry .tile-description,
+#explore .story-entry .tile-link{display:none}
+#explore .story-entry:hover,#explore .story-entry:focus-visible{
+ transform:translateY(-3px);border-color:#fff1b4;
+ box-shadow:inset 0 0 0 1px #fff1b4,0 0 20px #ffd78599,0 11px 25px #03091b9c
+}
+#explore .story-entry:focus-visible{outline:3px solid #fff0a4;outline-offset:3px}
+#explore .guided-explorer{margin-top:1.8rem}
+@media(max-width:1130px){#explore .subject-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:880px){#explore .subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#explore .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#explore .subject-tile.story-entry{min-height:215px}#explore .story-entry .tile-body{padding:1.3rem .56rem .75rem}#explore .story-entry .tile-title{font-size:.96rem}#explore .story-entry .tile-question{font-size:.74rem}}
+@media(max-width:390px){#explore .subject-grid{grid-template-columns:1fr}#explore .subject-tile.story-entry{min-height:258px}}
+@media(prefers-reduced-motion:reduce){#explore .subject-tile.story-entry{transition:none}#explore .story-entry:hover{transform:none}}
