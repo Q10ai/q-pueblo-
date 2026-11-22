@@ -77,7 +77,7 @@ const sourceDataFiles=[],blockedSourceData=[];
 const refs=new Set();
 for(const e of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){
  const body=read(e.path);
- for(const m of body.matchAll(/\\b(?:href|src)=[\"'](\\/data\\/[a-zA-Z0-9._-]+\\.(?:json|csv|txt))[\"']/g))
+ for(const m of body.matchAll(/\b(?:href|src)=[\"'](\/data\/[a-zA-Z0-9._-]+\.(?:json|csv|txt))[\"']/g))
   refs.add(m[1].slice(1));
 }
 for(const name of [...refs].sort()){
@@ -99,14 +99,14 @@ write('source-data-migration-receipt.json',JSON.stringify({
  schema:'qp.clean-v2.public-data-preservation.v1',sourceCommit:sha,
  files:sourceDataFiles,blocked:blockedSourceData,
  privateContentImported:false,executableLegacyFilesImported:false
-},null,2)+'\\n');
+},null,2)+'\n');
 // Preserve a real KOS directory landing when old links reference /v2/kos/kos.html.
 write('v2/kos/kos.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>KOS knowledge directory — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main class="wrap story-shell"><h1>Connected KOS subjects</h1><p>This historical route now points to the actual KOS research directory, not a duplicate system.</p><p><a href="/v2/kos/index.html">Explore 25 KOS subjects</a> · <a href="/v2/kos/ask.html">Ask KOS</a></p></main></body></html>');
 // Resolve relative links that previously expected the legacy public root.
 // Leave genuine v2 navigation unchanged.
 for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){
  const current=read(f.path);
- const patched=current.replace(/href=[\"']\\.\\.\\/([a-zA-Z0-9._-]+\\.html)([?#][^\"']*)?[\"']/g,(full,filename,suffix='')=>{
+ const patched=current.replace(/href=[\"']\.\.\/([a-zA-Z0-9._-]+\.html)([?#][^\"']*)?[\"']/g,(full,filename,suffix='')=>{
   const old=path.join(ROOT,filename);
   const newV2=path.join(ROOT,'v2',filename);
   if(fs.existsSync(old)&&!fs.existsSync(newV2))
