@@ -76,6 +76,9 @@ for(const slug of entrySlugs){
  const page=read(route);
  assert(page.includes("<h1>")&&page.includes('id="evidence"')&&page.includes('id="methods"'),"Incomplete clean KOS entry "+slug);
  assert(!/\/(?:twin|issues|report-static|workbench)\.html/.test(page),"Legacy frontend link from KOS page "+slug);
+ assert(page.includes('href="/v2/kos/ask.html?q='),"KOS search not reachable from "+slug);
+ const expectedTopics=catalog.subjects.find(x=>x.slug===slug)?.subtopics?.length||0;
+ assert.equal((page.match(/Ask KOS about this subcategory/g)||[]).length,expectedTopics,"Subcategory does not reach KOS search from "+slug);
 }
 assert(read("v2/kos/index.html").includes("25 connected KOS entry paths"),"KOS browse index missing");
 assert(read("v2/kos/sources.html").includes("Where Q Pueblo knowledge comes from"),"Public source boundary guide missing");
