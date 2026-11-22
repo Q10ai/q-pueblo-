@@ -68,7 +68,7 @@ for(const name of fs.readdirSync(ROOT).filter(x=>/^[a-z0-9][a-z0-9_.-]+\.html$/.
 // Migrate the one previously public deep research page at its historical URL.
 const oldResearchDir=path.join(ROOT,'research');
 if(fs.existsSync(oldResearchDir)&&fs.statSync(oldResearchDir).isDirectory()){
- for(const name of fs.readdirSync(oldResearchDir).filter(x=>/^[a-z0-9][a-z0-9_.-]+\\.html$/.test(x)).sort()){
+ for(const name of fs.readdirSync(oldResearchDir).filter(x=>/^[a-z0-9][a-z0-9_.-]+\.html$/.test(x)).sort()){
   const oldPath='research/'+name;
   try{
    const original=fs.readFileSync(path.join(oldResearchDir,name),'utf8');
