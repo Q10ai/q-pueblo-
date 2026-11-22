@@ -86,15 +86,15 @@ assert.equal(entryOutlines.length,25);
 assert.equal(guide.counts.tiles,25);
 assert.equal(guide.counts.featured,10);
 assert.equal(guide.counts.secondary,1);
-const safeTopic=t=>String(t).normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
 const topics=catalog.subjects.filter(s=>s.slug!=="kos").flatMap(s=>s.subtopics.map(topic=>({slug:s.slug,topic})));
 assert.equal(guide.counts.subcategories,topics.length);
 assert.equal(guide.records.length,25+topics.length+11);
 for(const item of guide.records){
- assert(/^\\/v2\\/[a-zA-Z0-9/_.,?=&#%+-]+$/.test(item.url),"Uncontrolled suggestion URL "+item.url);
+ assert(/^\/v2\/[a-zA-Z0-9/_.,?=&#%+-]+$/.test(item.url),"Uncontrolled suggestion URL "+item.url);
  assert(!item.url.includes(".."),"Traversal suggestion");
  if(item.kind==="subcategory"){
-  assert(/^\\/v2\\/kos\\/[a-z-]+\\.html#topic-[a-z0-9-]+$/.test(item.url),"Bad subcategory target "+item.url);
+  assert(/^\/v2\/kos\/[a-z-]+\.html#topic-[a-z0-9-]+$/.test(item.url),"Bad subcategory target "+item.url);
   const [route,fragment]=item.url.slice(1).split("#");
   assert(read(route).includes('id="'+fragment+'"'),"Subcategory has no anchored content "+item.url);
  }
