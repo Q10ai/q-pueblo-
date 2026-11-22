@@ -57,19 +57,22 @@ for(const p of pages){
  }
 }
 const home=read("v2/index.html");
-assert.equal((home.match(/data-entry-card\b/g)||[]).length,25);
-assert.equal((home.match(/data-subject-card\b/g)||[]).length,24);
+assert.equal((home.match(/data-entry-card\b/g)||[]).length,26);
+assert.equal((home.match(/data-subject-card\b/g)||[]).length,25);
 assert(!home.includes('id="now"'),"Now must not be a separate homepage section");
 assert(read("v2/now.html").includes('id="now-root"'),"Now tile needs its own detail page");
 assert(read("v2/now.js").includes("now-2027.json"),"Now must use the dated source dataset");
 assert(home.includes('href="/v2/kos/now.html"'),"Missing Now KOS entry tile");
+assert(home.includes('href="/v2/kos/kos.html"'),"Missing KOS subject tile");
+assert(home.indexOf('href="/v2/kos/energy.html"')<home.indexOf('href="/v2/kos/money.html"'),"Energy must appear before Finance");
+assert(!read("v2/kos/now.html").includes("issue-ag-overtime-2027.html"),"Eleventh report must stay under Agriculture");
 assert(home.includes("subject-kos.html"),"KOS/Ask Q must remain accessible beside Explore");
 assert(home.includes('id="guided-explorer"'),"Missing guided exploration");
 assert(home.includes('id="guide-level-4"'),"Four guided levels required");
-assert((home.match(/class="tile-question"/g)||[]).length===25,"25 plain-language entry questions required");
+assert((home.match(/class="tile-question"/g)||[]).length===26,"26 plain-language entry questions required");
 
-const entrySlugs=["now",...catalog.subjects.filter(s=>s.slug!=="kos").map(s=>s.slug)];
-assert.equal(entrySlugs.length,25);
+const entrySlugs=["now",...catalog.subjects.map(s=>s.slug)];
+assert.equal(entrySlugs.length,26);
 for(const slug of entrySlugs){
  assert(home.includes('href="/v2/kos/'+slug+'.html"'),"Missing direct KOS tile "+slug);
  const route="v2/kos/"+slug+".html";
@@ -80,7 +83,7 @@ for(const slug of entrySlugs){
  const expectedTopics=catalog.subjects.find(x=>x.slug===slug)?.subtopics?.length||0;
  assert.equal((page.match(/Search this subject/g)||[]).length,expectedTopics,"Subcategory does not reach KOS search from "+slug);
 }
-assert(read("v2/kos/index.html").includes("25 connected KOS entry paths"),"KOS browse index missing");
+assert(read("v2/kos/index.html").includes("26 connected KOS entry paths"),"KOS browse index missing");
 assert(read("v2/kos/sources.html").includes("Where Q Pueblo knowledge comes from"),"Public source boundary guide missing");
 assert(read("v2/kos/ask.html").includes("Ask KOS. Start with an answer."),"Answer-first KOS route missing");
 assert(read("v2/kos/ask.html").includes("/v2/kos-research-core.js"),"KOS research adapter missing");
@@ -94,14 +97,15 @@ assert(json("v2/kos/source-boundaries.v1.json").sourceFamilies.length>=7,"Source
 const guide=json("v2/kos/search-guide.v1.json");
 assert.equal(guide.schema,"qp.v2.guided-search-index.v1");
 const entryOutlines=json("v2/entry-stories.v1.json").entries;
-assert.equal(entryOutlines.length,25);
-assert.equal(guide.counts.tiles,25);
+assert.equal(entryOutlines.length,26);
+assert.equal(guide.counts.tiles,26);
+assert.equal(guide.counts.subcategories,176);
 assert.equal(guide.counts.featured,10);
 assert.equal(guide.counts.secondary,1);
 
-const topics=catalog.subjects.filter(s=>s.slug!=="kos").flatMap(s=>s.subtopics.map(topic=>({slug:s.slug,topic})));
+const topics=catalog.subjects.flatMap(s=>s.subtopics.map(topic=>({slug:s.slug,topic})));
 assert.equal(guide.counts.subcategories,topics.length);
-assert.equal(guide.records.length,25+topics.length+11);
+assert.equal(guide.records.length,26+topics.length+11);
 for(const item of guide.records){
  assert(/^\/v2\/[a-zA-Z0-9/_.,?=&#%+-]+$/.test(item.url),"Uncontrolled suggestion URL "+item.url);
  assert(!item.url.includes(".."),"Traversal suggestion");

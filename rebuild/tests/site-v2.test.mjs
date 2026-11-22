@@ -46,17 +46,20 @@ test("exactly 25 direct subject guides are available, with governance AI money w
  assert.deepEqual(subject.subjects.slice(0,4).map(s=>s.slug),["governance","ai","money","water"]);
  assert(subject.subjects.find(x=>x.slug==="economy").subtopics.some(x=>/coordination/i.test(x)));
 });
-test("review preview includes ten featured reports and all 25 visible entrances",()=>{
+test("review preview includes ten featured reports and all 26 visible entrances",()=>{
  const home=read("../../public/v2/index.html");
  assert.equal((home.match(/class="change-card"/g)||[]).length,0);
  assert(home.includes('href="/v2/kos/now.html"'));
  assert(read("../../public/v2/now.html").includes('id="now-root"'));
  assert(read("../../public/v2/now.js").includes('"./now-2027.json"'));
- assert.equal((home.match(/data-entry-card/g)||[]).length,25);
- assert.equal((home.match(/data-subject-card/g)||[]).length,24);
+ assert.equal((home.match(/data-entry-card/g)||[]).length,26);
+ assert.equal((home.match(/data-subject-card/g)||[]).length,25);
  assert(watch.items.some(i=>i.slug==="regional-jobs-coordination-2027"));
  assert(watch.items.some(i=>i.slug==="ai-records-transition-2027"));
  assert(home.includes('href="/v2/kos/economy.html"'));
+ assert(home.includes('href="/v2/kos/kos.html"'));
+ assert(home.indexOf('href="/v2/kos/energy.html"')<home.indexOf('href="/v2/kos/money.html"'));
+ assert.equal(subject.subjects.reduce((n,s)=>n+s.subtopics.length,0),176);
  const detail=read("../../public/v2/detail.js");
  assert(detail.includes("whoDoesWhat"));
  assert(detail.includes("LEAP: practical options and future choices"));

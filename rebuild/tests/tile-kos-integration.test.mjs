@@ -6,10 +6,10 @@ const load=x=>JSON.parse(fs.readFileSync('public/v2/'+x,'utf8'));
 const entries=load('entry-stories.v1.json').entries,subjects=load('subjects.v1.json').subjects,watch=load('now-2027.json');
 const input=slug=>({slug,entries,subjects,watch});
 
-test('one distinct clean KOS context exists for each of the 25 authored homepage tiles',()=>{
+test('one distinct clean KOS context exists for each of the 26 authored homepage tiles',()=>{
  const projections=entries.map(e=>buildTileKOSProjection(input(e.slug)));
- assert.equal(projections.length,25);
- assert.equal(new Set(projections.map(p=>p.subjectId)).size,25);
+ assert.equal(projections.length,26);
+ assert.equal(new Set(projections.map(p=>p.subjectId)).size,26);
  for(const p of projections){
   assert.equal(p.researchState,'EDITORIAL_CONTEXT_ONLY_NO_ADMITTED_EVIDENCE');
   assert.equal(p.boundaries.publicPublished,false);
@@ -21,8 +21,9 @@ test('one distinct clean KOS context exists for each of the 25 authored homepage
   assert(p.currentStories.every(i=>i.publicReadingUrl.startsWith('/v2/read/issue-')));
  }
  assert.equal(projections[0].issueCounts.featured,10);
- assert.equal(projections[0].issueCounts.secondary,1);
- assert(!entries.some(e=>e.slug==='kos'));
+ assert.equal(projections[0].issueCounts.secondary,0);
+ assert(entries.some(e=>e.slug==='kos'));
+ assert.equal(projections.find(p=>p.slug==='kos').subtopics.length,8);
 });
 
 test('real optional context requires exact tenant/subject and cannot manufacture evidence',()=>{
@@ -46,14 +47,19 @@ test('clean KOS pages never route back to the legacy site, leak private scopes o
  }
 });
 
-test('all 25 scenic cards are whole-surface anchor tiles; Whats Happening Now is tile one',()=>{
+test('one Now tile and the 25 full-surface subject cards follow mockup order',()=>{
  const html=fs.readFileSync('public/v2/index.html','utf8');
  const start=html.indexOf('<div class="subject-grid"');
  const end=html.indexOf('</div>',start);
  assert(start>=0&&end>start);
  const anchors=[...html.slice(start,end).matchAll(/<a\b[^>]*class="subject-tile story-entry"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
- assert.equal(anchors.length,25,'exactly 25 fully clickable illustrated tiles');
- assert.equal(anchors[0][1],'/v2/kos/now.html','Whats Happening Now must be the first tile, never a detached news panel');
+ assert.equal(anchors.length,25,'exactly 25 fully clickable subject tiles');
+ assert(html.includes('class="current-issue-entry"')&&html.includes('href="/v2/kos/now.html"'),'Separate current-issues tile required');
+ assert.equal(anchors[0][1],'/v2/kos/governance.html');
+ assert.equal(anchors[1][1],'/v2/kos/ai.html');
+ assert.equal(anchors[2][1],'/v2/kos/energy.html');
+ assert.equal(anchors[3][1],'/v2/kos/money.html');
+ assert.equal(anchors[24][1],'/v2/kos/kos.html');
  for(const [,url,body] of anchors){
   assert(body.includes('class="art art-'),'art must be inside the same full-tile anchor as the KOS route');
   assert(body.includes('class="tile-body"'),'tile heading and question must be part of the anchor');

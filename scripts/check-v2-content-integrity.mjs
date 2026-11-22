@@ -10,18 +10,18 @@ const subjects=load("subjects.v1.json").subjects,watch=load("now-2027.json");
 const issues=[...(watch.items||[]),...(watch.secondaryItems||[])];
 const ids=new Set(issues.map(x=>x.slug));
 const subjectIDs=new Set(subjects.map(x=>x.slug));
-const visible=new Set(["now",...subjects.filter(x=>x.slug!=="kos").map(x=>x.slug)]);
+const visible=new Set(["now",...subjects.map(x=>x.slug)]);
 const selected=levels.groups.flatMap(g=>g.slugs);
 assert.equal(subjects.length,25);
-assert.equal(visible.size,25);
-assert.equal(stories.length,25);
+assert.equal(visible.size,26);
+assert.equal(stories.length,26);
 assert.equal(issues.length,11);
 assert.equal(watch.items.length,10);
 assert.equal(watch.secondaryItems.length,1);
-assert.equal(selected.length,25);
-assert.equal(new Set(selected).size,25);
+assert.equal(selected.length,26);
+assert.equal(new Set(selected).size,26);
 assert.deepEqual(new Set(selected),visible);
-assert.deepEqual(stories.map(s=>s.slug),["now",...subjects.filter(s=>s.slug!=="kos").map(s=>s.slug)]);
+assert.deepEqual(stories.map(s=>s.slug),["now","governance","ai","energy","money",...subjects.map(s=>s.slug).filter(s=>!["governance","ai","energy","money"].includes(s))]);
 for(const s of subjects){
  assert(s.title && s.description && s.overview && s.subtopics.length>=4,"Subject guide incomplete: "+s.slug);
  assert(new Set(s.subtopics).size===s.subtopics.length,"Duplicate topics: "+s.slug);
@@ -56,7 +56,7 @@ queue.sort((a,b)=>a.reviewDue.localeCompare(b.reviewDue)||a.slug.localeCompare(b
 const overdue=queue.filter(x=>x.status==="review_overdue").length;
 const report={
  schema:"qp.v2.release-readiness.v1",asOf:latest,
- architecture:{entrances:25,groups:levels.groups.length,subjects:25,featured:watch.items.length,otherIssues:issues.length-watch.items.length,linkedSourceURLs:sourceURLs.size,structuralCrosswalks:"PASS",illustrationProvenance:"DECLARED"},
+ architecture:{entrances:26,groups:levels.groups.length,subjects:25,featured:watch.items.length,otherIssues:issues.length-watch.items.length,linkedSourceURLs:sourceURLs.size,structuralCrosswalks:"PASS",illustrationProvenance:"DECLARED"},
  editorial:{sourceVerification:"NOT_INDEPENDENTLY_VERIFIED",legalAndFairnessReview:"REQUIRES_HUMAN",correctionsAndArchive:"REQUIRES_EDITORIAL_OPERATION",sourceReviewOverdue:overdue},
  operations:{liveRetrieval:"NOT_OPERATIONAL",autoPublication:"DISABLED",externalExpertReview:"NOT_OPERATIONAL",cloudDeploy:"NOT_VERIFIED_BY_THIS_SCRIPT",browserAccessibility:"CHECK_ACTIONS_RUN"},
  verdict:"BUILD_CANDIDATE_ONLY",
@@ -65,4 +65,4 @@ const report={
 fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(path.join(dir,"v2-review-queue.json"),JSON.stringify({schema:"qp.v2.review-queue.v1",asOf:latest,queue},null,2)+"\n");
 fs.writeFileSync(path.join(dir,"v2-readiness.json"),JSON.stringify(report,null,2)+"\n");
-console.log(JSON.stringify({result:report.verdict,entrances:25,issues:11,uniqueSources:sourceURLs.size,overdue,soonestReviewDue:queue[0]?.reviewDue},null,2));
+console.log(JSON.stringify({result:report.verdict,entrances:26,issues:11,uniqueSources:sourceURLs.size,overdue,soonestReviewDue:queue[0]?.reviewDue},null,2));
