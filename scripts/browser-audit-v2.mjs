@@ -107,6 +107,9 @@ try{
       await page.locator('#ask-kos-compare').dispatchEvent('change');
       if(!(await page.locator('#ask-kos-results').textContent()).includes('Requested comparison: Comparison city, hypothetical'))
         issues.push('kos-city-comparison-not-candidate-labelled');
+      if(!await page.locator('#ask-kos-paper-consent').count())issues.push('kos-report-consent-missing');
+      await page.getByRole('button',{name:'Generate a sourced research paper'}).click();
+      if(!(await page.locator('#ask-kos-paper-status').textContent()).includes('Explicit research-service consent is required'))issues.push('kos-paper-sent-without-consent');
       if(pageErrors.length)issues.push('kos-runtime-javascript-errors');
     }
     if(r.name==="now"){
