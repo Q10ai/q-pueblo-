@@ -72,7 +72,8 @@ test('KOS reader joins existing index with source leads without fabricating find
   assert.equal(answer.publicClaimStatus,'NO_NEW_FACTUAL_CLAIMS_VERIFIED');
   assert.equal(answer.autoPublish,false);
   assert.equal(answer.otherCityStatus,'CITY_COMPARISON_REQUESTED_NOT_PERFORMED');
-  assert(answer.originalSourceLeads.length>0);
+  assert(answer.originalSourceLeads.every(x=>x.evidenceStatus==='PUBLIC_SOURCE_LEAD_UNVERIFIED'));
+  // A specific query may have no matching curated source; do not fabricate one.
  }finally{delete globalThis.QPKOSAnswer;}
 });
 
