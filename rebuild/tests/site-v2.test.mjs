@@ -49,14 +49,14 @@ test("exactly 25 direct subject guides are available, with governance AI money w
 test("review preview includes ten featured reports and all 25 visible entrances",()=>{
  const home=read("../../public/v2/index.html");
  assert.equal((home.match(/class="change-card"/g)||[]).length,0);
- assert(home.includes('href="./now.html"'));
+ assert(home.includes('href="/v2/kos/now.html"'));
  assert(read("../../public/v2/now.html").includes('id="now-root"'));
  assert(read("../../public/v2/now.js").includes('"./now-2027.json"'));
  assert.equal((home.match(/data-entry-card/g)||[]).length,25);
  assert.equal((home.match(/data-subject-card/g)||[]).length,24);
  assert(watch.items.some(i=>i.slug==="regional-jobs-coordination-2027"));
  assert(watch.items.some(i=>i.slug==="ai-records-transition-2027"));
- assert(home.includes("/v2/read/subject-economy.html"));
+ assert(home.includes('href="/v2/kos/economy.html"'));
  const detail=read("../../public/v2/detail.js");
  assert(detail.includes("whoDoesWhat"));
  assert(detail.includes("LEAP: practical options and future choices"));
