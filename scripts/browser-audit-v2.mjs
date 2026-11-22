@@ -113,7 +113,8 @@ try{
     }
     if(r.name==="now"){
       if(await page.locator(".change-card").count()!==10)issues.push("now-feature-count");
-      if(!await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues");
+      if(await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues-must-be-under-subject");
+      if(await page.locator('a[href*="issue-ag-overtime-2027.html"]').count())issues.push("agricultural-report-must-not-be-featured");
     }
     if(r.name==="library"){
       const input=page.locator('#library-query');
