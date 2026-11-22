@@ -159,11 +159,11 @@
     },
     {
       "file": "v2/read/subject-kos.html",
-      "sha256": "2fe8a6c04cf1554fac83a582cf93c2c9ee699d53c77afbd8f23229587df36a1c"
+      "sha256": "3abc12e045fae2e6e40ba99b689165c1416b8a81f1079b60bcc00eb61e453aa3"
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "5c4dbe3c9a832942aad752c4fc091aa7b07901aeaffff3a788c271ac0fb83198"
+      "sha256": "650a66e173c31993e394be4242d4761ebd52c59d6f50566572e2a7fcb7cb6d05"
     },
     {
       "file": "v2/library.html",
@@ -179,11 +179,11 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "b09a58b237eb98671933ca9b96b5e503a3fc170db1cae12d0b98eaed1e11adb9"
+      "sha256": "a6be4b66ab32f43977059005ffde2a0acd3fc641ba5492a40fbf16a7a4d2a584"
     },
     {
       "file": "v2/now.html",
-      "sha256": "93665c17815ddb54026fa869cefb1601459db22b80be4987ca861bfac214a217"
+      "sha256": "b1d3c281d40435861b9735d1ac614e3cf26ac17ab5b8bd0d22d7190f7323f5a3"
     }
   ]
 }
