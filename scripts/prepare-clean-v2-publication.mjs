@@ -65,6 +65,19 @@ for(const name of fs.readdirSync(ROOT).filter(x=>/^[a-z0-9][a-z0-9_.-]+\.html$/.
   archiveSkipped.push(name);
  }
 }
+// Keep the former public homepage readable at the documented historical URL.
+try{
+ const oldHome=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+ const homeArchive=cleanHistoricPage('legacy-home.html',oldHome);
+ write('legacy-home.html',homeArchive.html);
+ historical.push({route:'/legacy-home.html',sourceOriginalRoute:'/',
+  originalContentSha256:homeArchive.originalHash,
+  oldByteCount:Buffer.byteLength(oldHome),
+  migratedBodyCharacters:homeArchive.bodyCharacters,
+  externalReferences:homeArchive.externalSourceLinkCount,
+  truncated:homeArchive.truncated,
+  archiveState:'HISTORICAL_PUBLIC_FILE_NOT_CURRENT_VERIFIED'});
+}catch{archiveSkipped.push('old-home-to-legacy-home.html');}
 write('historical-archive-receipt.json',JSON.stringify({
  schema:'qp.clean-v2.historical-public-text-migration.v1',sourceCommit:sha,
  routes:historical,skipped:archiveSkipped,legacyJSImported:0,
