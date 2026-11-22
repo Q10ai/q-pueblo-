@@ -49,7 +49,7 @@ test('clean KOS pages never route back to the legacy site, leak private scopes o
 test('all 25 scenic cards are whole-surface anchor tiles; Whats Happening Now is tile one',()=>{
  const html=fs.readFileSync('public/v2/index.html','utf8');
  const start=html.indexOf('<div class="subject-grid"');
- const end=html.indexOf('</div></section>',start);
+ const end=html.indexOf('</div>',start);
  assert(start>=0&&end>start);
  const anchors=[...html.slice(start,end).matchAll(/<a\b[^>]*class="subject-tile story-entry"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
  assert.equal(anchors.length,25,'exactly 25 fully clickable illustrated tiles');
