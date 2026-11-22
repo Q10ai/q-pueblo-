@@ -85,8 +85,12 @@ jobs:
           done
           node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-library-preview-response.json"));assert.equal(p.sourceCommit,process.env.GITHUB_SHA);'
           for route in / /v2/kos/ask.html /v2/library.html /v2/kos/index.html /report-county-budget-2027.html /research/economic-development-20261119.html; do
-            curl -fsS --max-time 15 "https://library-kos-review.qpueblo.pages.dev$route" -o "$RUNNER_TEMP/qp-page-test.html"
-            grep -q 'Q PUEBLO PUBLIC TEST BUILD' "$RUNNER_TEMP/qp-page-test.html"
+            curl -fsSL --retry 3 --retry-delay 2 --max-time 20 -H 'Cache-Control: no-cache' "https://library-kos-review.qpueblo.pages.dev$route" -o "$RUNNER_TEMP/qp-page-test.html"
+            if ! grep -q 'Q PUEBLO PUBLIC TEST BUILD' "$RUNNER_TEMP/qp-page-test.html"; then
+              echo "::error::Preview banner missing on route $route (possible canonical redirect or stale deployment)"
+              head -c 220 "$RUNNER_TEMP/qp-page-test.html"
+              exit 1
+            fi
           done
           echo 'PUBLIC PREVIEW VERIFIED: https://library-kos-review.qpueblo.pages.dev/'
           echo 'This is NOT a production publication or report approval.'
