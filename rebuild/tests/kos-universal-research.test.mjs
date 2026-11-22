@@ -96,3 +96,20 @@ test('answer and human-governed static route exist without private content',()=>
  assert(html.includes('/v2/kos-search-ui.js'));
  assert(!html.includes('QP_KOS_RATE_SALT'));
 });
+
+
+test('every one of 25 entry paths and 168 topic sections reaches the same Ask KOS engine',()=>{
+ const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
+ const subjects=JSON.parse(fs.readFileSync('public/v2/subjects.v1.json','utf8')).subjects;
+ assert.equal(entries.length,25);
+ let count=0;
+ for(const e of entries){
+  const html=fs.readFileSync('public/v2/kos/'+e.slug+'.html','utf8');
+  assert(html.includes('href="/v2/kos/ask.html?q='),e.slug+' lacks KOS search');
+  const sub=subjects.find(s=>s.slug===e.slug)?.subtopics||[];
+  const matches=(html.match(/Ask KOS about this subcategory/g)||[]).length;
+  assert.equal(matches,sub.length,e.slug+' KOS topic links');
+  count+=matches;
+ }
+ assert.equal(count,168);
+});
