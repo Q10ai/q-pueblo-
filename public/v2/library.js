@@ -44,3 +44,13 @@
 // Existing curated public libraries and original-source directory; separate from
 // local full-text results to prevent external links being misread as site reports.
 (()=>{const script=document.createElement('script');script.src='/v2/public-resource-search.js';script.defer=true;document.head.append(script);})();
+
+
+// Answer-first KOS starts from the existing local index, not a rival catalog.
+// Add a clear option without altering generated library HTML/checksums.
+(()=>{const link=document.createElement('a');link.href='/v2/kos/ask.html';
+ link.textContent='Ask KOS: get connected research and source leads';
+ const p=document.createElement('p');p.append(link);
+ const title=document.querySelector('main#main h1');
+ if(title)title.insertAdjacentElement('afterend',p);
+})();
