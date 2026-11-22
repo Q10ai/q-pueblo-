@@ -22,6 +22,9 @@ test('search finds full public reading text, restricts collections and preserves
  assert(search.search(prepared,'budget','entities').hits.every(h=>h.doc.collections.includes('entities')));
  assert(index.documents.some(d=>d.collections.includes('pages')&&d.text.length>10000),'full reading text retained');
  assert(index.documents.filter(d=>d.collections.includes('entities')).every(d=>d.edition===null));
+ assert(index.documents.some(d=>d.url==='/v2/read/issue-sheriff-staffing-2027.html'&&/unincorporated/i.test(d.text)));
+ assert(search.search(prepared,'unincorporated','current').hits.some(h=>h.doc.url==='/v2/read/issue-sheriff-staffing-2027.html'));
+
 });
 test('new reading pages expose content, sources and gaps without JavaScript',()=>{
  const watch=load('v2/now-2027.json');
