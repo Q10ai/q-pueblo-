@@ -78,6 +78,8 @@ for(const slug of entrySlugs){
  assert(!/\/(?:twin|issues|report-static|workbench)\.html/.test(page),"Legacy frontend link from KOS page "+slug);
 }
 assert(read("v2/kos/index.html").includes("25 connected KOS entry paths"),"KOS browse index missing");
+assert(read("v2/kos/sources.html").includes("Where Q Pueblo knowledge comes from"),"Public source boundary guide missing");
+assert(json("v2/kos/source-boundaries.v1.json").sourceFamilies.length>=7,"Source registry is incomplete");
 
 const guide=json("v2/kos/search-guide.v1.json");
 assert.equal(guide.schema,"qp.v2.guided-search-index.v1");

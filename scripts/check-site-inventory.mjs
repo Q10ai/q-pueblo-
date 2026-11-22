@@ -16,7 +16,7 @@ const k=json('v2/kos/coverage-manifest.v1.json');
 assert.equal(k.schema,'qp.clean-kos-entry-projection.v1');
 assert.equal(k.entries.length,25);
 assert.deepEqual(new Set(k.entries.map(e=>e.slug)).size,25);
-const kRoutes=['kos/index.html',...k.entries.map(e=>'kos/'+e.slug+'.html')];
+const kRoutes=['kos/index.html','kos/sources.html',...k.entries.map(e=>'kos/'+e.slug+'.html')];
 assert.deepEqual(v2Routes,[...new Set(['index.html','issue.html','legal.html','now.html','subject.html',...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
 assert.deepEqual(inv.rows.map(r=>r.route).sort(),actual,'Inventory must cover every HTML route exactly once');
 assert.equal(inv.counts.htmlRoutes,actual.length);

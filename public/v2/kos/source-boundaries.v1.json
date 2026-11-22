@@ -1,0 +1,70 @@
+{
+  "schema": "qp.kos.public-source-boundaries.v1",
+  "asOf": "2026-11-22",
+  "product": "clean-public-v2",
+  "status": "HUMAN_REVIEW_CANDIDATE",
+  "sourceFamilies": [
+    {
+      "id": "local_public_index",
+      "name": "Public civic readings and research index",
+      "sourceMode": "STATIC_INDEX",
+      "liveSearch": false,
+      "availableInCandidate": true,
+      "entry": "/v2/library.html"
+    },
+    {
+      "id": "tile_subjects",
+      "name": "Q Pueblo subjects and 168 subcategories",
+      "sourceMode": "STATIC_GUIDE",
+      "liveSearch": false,
+      "availableInCandidate": true,
+      "entry": "/v2/kos/index.html"
+    },
+    {
+      "id": "issue_sources",
+      "name": "Dated official and other issue citations",
+      "sourceMode": "LINKED_EXTERNAL_RECORDS",
+      "liveSearch": false,
+      "availableInCandidate": true,
+      "entry": "/v2/kos/now.html"
+    },
+    {
+      "id": "historic_register",
+      "name": "Legacy source and historical identity registers",
+      "sourceMode": "RECONCILED_REFERENCE_ONLY",
+      "liveSearch": false,
+      "availableInCandidate": true,
+      "entry": "/v2/reconciliation.html"
+    },
+    {
+      "id": "private_q10",
+      "name": "Q10 private knowledge and archives",
+      "sourceMode": "TENANT_ISOLATED",
+      "liveSearch": false,
+      "availableInCandidate": false,
+      "publicAccess": false
+    },
+    {
+      "id": "external_data",
+      "name": "External databases, academic research and authorized APIs",
+      "sourceMode": "CONNECTOR_REVIEW_REQUIRED",
+      "liveSearch": false,
+      "availableInCandidate": false
+    },
+    {
+      "id": "offline_snapshots",
+      "name": "Allowlisted local and SQLite source snapshots",
+      "sourceMode": "PRIVATE_OFFLINE_TESTED",
+      "liveSearch": false,
+      "availableInCandidate": false
+    }
+  ],
+  "nonclaims": [
+    "No live general database federation",
+    "No live autonomous research",
+    "No private GitHub or Drive source access from public pages",
+    "No external source independently authenticated by this index",
+    "No automatic public publication"
+  ],
+  "humanEditorialGate": true
+}
