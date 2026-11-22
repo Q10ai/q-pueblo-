@@ -6,6 +6,8 @@
  *
  * Fixed, public, read-only provider APIs (not arbitrary user-supplied URLs):
  * Crossref works bibliographic metadata; U.S. Data.gov CKAN catalog.
+ * An independent broad-web search API can be attached only with a paid-provider
+ * key, separate explicit activation, and a trusted cost-budget authorizer.
  * Provider outages create explicit coverage gaps, not fabricated results.
  */
 const make=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{
@@ -16,6 +18,9 @@ const make=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:
 const enabled=env=>env?.QP_KOS_PUBLIC_DISCOVERY==='enabled' &&
  typeof env?.QP_KOS_RATE_LIMITER?.limit==='function' &&
  typeof env?.QP_KOS_RATE_SALT==='string'&&env.QP_KOS_RATE_SALT.length>=24;
+const wideEnabled=env=>env?.QP_KOS_WIDE_WEB_ENABLED==='enabled' &&
+ typeof env?.QP_KOS_BRAVE_SEARCH_TOKEN==='string'&&env.QP_KOS_BRAVE_SEARCH_TOKEN.length>=20 &&
+ typeof env?.QP_KOS_COST_GUARD?.authorize==='function';
 const safeUrl=value=>{
  if(typeof value!=='string'||value.length>1800)return false;
  try{
@@ -29,9 +34,9 @@ const safeUrl=value=>{
  }catch{return false;}
 };
 const clean=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,240);
-async function boundedJson(url,fetcher){
+async function boundedJson(url,fetcher,extraHeaders={}){
  const resp=await fetcher(url,{method:'GET',redirect:'error',cache:'no-store',
-  headers:{'Accept':'application/json'},signal:AbortSignal.timeout(6500)});
+  headers:{'Accept':'application/json',...extraHeaders},signal:AbortSignal.timeout(6500)});
  if(!resp.ok||!(resp.headers.get('Content-Type')||'').includes('json'))
   throw Error('PROVIDER_NOT_READY');
  const reader=resp.body?.getReader();
@@ -87,9 +92,22 @@ function dataGov(data,observedDate){
     ttlClass:'DATA_CATALOG_RECHECK_ON_CHANGE'}];
  });
 }
+function broadWeb(data,observedDate){
+ const source=data?.web?.results;
+ if(!Array.isArray(source))throw Error('PROVIDER_SCHEMA_CHANGED');
+ return source.slice(0,6).flatMap(item=>{
+  const title=clean(item.title),url=item.url;
+  if(!title||!safeUrl(url))return [];
+  return [{provider:'Brave Search',sourceType:'WIDE_PUBLIC_WEB_INDEX',title,url,
+   identifier:clean(item.url),published:null,observedDate,
+   evidenceStatus:'SEARCH_INDEX_LEAD_UNVERIFIED',
+   ttlClass:'GENERAL_WEB_SOURCE_RECHECK_ON_CHANGE'}];
+ });
+}
 export function onRequestGet({env}){
  return make({schema:'qp.kos.public-discovery-status.v1',configured:enabled(env),
-  publicPublication:false,scope:'BOUNDED_SCHOLARLY_AND_DATASET_METADATA_ONLY'});
+  optionalWideWebConfigured:wideEnabled(env),publicPublication:false,
+  scope:'BOUNDED_METADATA_SEARCH; WIDE_WEB_REQUIRES_SEPARATE_COST_AUTHORIZATION'});
 }
 export async function onRequestPost({request,env}){
  if(!enabled(env))return make({error:'PUBLIC_DISCOVERY_NOT_CONFIGURED'},503);
@@ -103,13 +121,14 @@ export async function onRequestPost({request,env}){
   return make({error:'JSON_REQUIRED'},415);
  if(Number(request.headers.get('Content-Length')||0)>650)
   return make({error:'REQUEST_TOO_LARGE'},413);
- let query;
+ let query,requestWide=false;
  try{
   const body=await request.text();
   if(body.length>650)throw Error('REQUEST_TOO_LARGE');
   const parsed=JSON.parse(body);
   if(parsed.consent!==true||typeof parsed.query!=='string')return make({error:'EXPLICIT_CONSENT_REQUIRED'},400);
   query=parsed.query.trim();
+  requestWide=parsed.mode==='broad';
   if(query.length<3||query.length>180||/[\x00-\x1f]/.test(query))
    return make({error:'INVALID_PUBLIC_QUERY'},400);
  }catch{return make({error:'INVALID_JSON'},400);}
@@ -131,19 +150,34 @@ export async function onRequestPost({request,env}){
    encodeURIComponent(query)+'&rows=6',parser:dataGov}
  ];
  const hits=[],providerErrors=[];
+ if(requestWide){
+  if(!wideEnabled(env)){providerErrors.push('WIDE_WEB_NOT_CONFIGURED');}
+  else{
+   try{
+    const budget=await env.QP_KOS_COST_GUARD.authorize({provider:'Brave Search',units:1,key:rateKey});
+    if(budget?.allowed===true){
+     providers.push({id:'Brave Search',
+      url:'https://api.search.brave.com/res/v1/web/search?q='+encodeURIComponent(query)+'&count=6',
+      headers:{'X-Subscription-Token':env.QP_KOS_BRAVE_SEARCH_TOKEN},parser:broadWeb});
+    }else providerErrors.push('WIDE_WEB_BUDGET_NOT_AUTHORIZED');
+   }catch{providerErrors.push('WIDE_WEB_BUDGET_GATE_FAILED');}
+  }
+ }
  // Sequential requests limit concurrent load and make provider failures
  // independently reportable. No request ever fetches an arbitrary input URL.
  for(const provider of providers){
   try{
-   const result=provider.parser(await boundedJson(provider.url,fetch),observedDate);
+   const result=provider.parser(await boundedJson(provider.url,fetch,provider.headers),observedDate);
    for(const source of result){
     if(safeUrl(source.url)&&!hits.some(x=>x.url===source.url))hits.push(source);
    }
   }catch{providerErrors.push(provider.id);}
  }
  return make({schema:'qp.kos.public-discovery.v1',query,
-  sources:hits.slice(0,12),providerErrors,observedDate,
+  sources:hits.slice(0,18),providerErrors,observedDate,
   sourceState:'EXTERNAL_METADATA_ONLY',sourceCount:hits.length,
   claimsVerified:0,publicPublicationAuthorized:false,
-  providerCount:providers.length,liveSearchScope:'Crossref and Data.gov metadata endpoints only; not the whole web'});
+  providerCount:providers.length,liveSearchScope:requestWide&&providers.some(p=>p.id==='Brave Search')
+   ?'Crossref, Data.gov and limited broad-web search index metadata; not the whole web'
+   :'Crossref and Data.gov metadata endpoints only; not the whole web'});
 }
