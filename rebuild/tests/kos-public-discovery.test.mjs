@@ -96,3 +96,71 @@ test('no request may send arbitrary URL to a server-side fetch destination',asyn
   assert.deepEqual(hosts,['api.crossref.org','catalog.data.gov']);
  }finally{globalThis.fetch=original;}
 });
+
+
+test('broad-web request does not touch paid provider without explicit activation',async()=>{
+ const original=globalThis.fetch,urls=[];
+ globalThis.fetch=async url=>{
+  urls.push(url);
+  return new Response(JSON.stringify({message:{items:[]},result:{results:[]},success:true}),
+   {headers:{'Content-Type':'application/json'}});
+ };
+ try{
+  const r=await parse(await onRequestPost({env:ready(),
+   request:req({query:'resilient cities',consent:true,mode:'broad'})}));
+  assert.equal(r.status,200);
+  assert(r.providerErrors.includes('WIDE_WEB_NOT_CONFIGURED'));
+  assert.equal(urls.length,2);
+  assert(!urls.some(url=>String(url).includes('api.search.brave.com')));
+ }finally{globalThis.fetch=original;}
+});
+
+test('paid wider provider executes only with separate service, key and approved budget',async()=>{
+ const original=globalThis.fetch,urls=[];
+ const env={...ready(),QP_KOS_WIDE_WEB_ENABLED:'enabled',
+  QP_KOS_BRAVE_SEARCH_TOKEN:'synthetic-brave-search-token-not-a-real-secret',
+  QP_KOS_COST_GUARD:{authorize:async()=>({allowed:true})}};
+ globalThis.fetch=async (url,opts)=>{
+  urls.push({url,headers:opts.headers});
+  if(url.startsWith('https://api.search.brave.com/')){
+   assert.equal(opts.headers['X-Subscription-Token'],env.QP_KOS_BRAVE_SEARCH_TOKEN);
+   return new Response(JSON.stringify({web:{results:[{
+    title:'Resilient cities comparison paper',
+    url:'https://example.org/synthetic-comparison'}]}}),
+   {headers:{'Content-Type':'application/json'}});
+  }
+  return new Response(JSON.stringify({message:{items:[]},result:{results:[]},success:true}),
+   {headers:{'Content-Type':'application/json'}});
+ };
+ try{
+  const r=await parse(await onRequestPost({env,
+   request:req({query:'comparative city research',consent:true,mode:'broad'})}));
+  assert.equal(r.status,200);
+  assert.equal(urls.length,3);
+  assert(r.sources.some(x=>x.provider==='Brave Search'));
+  assert(r.sources.every(x=>x.evidenceStatus.includes('UNVERIFIED')));
+  assert.equal(r.claimsVerified,0);
+  assert.equal(r.publicPublicationAuthorized,false);
+  assert(!JSON.stringify(r).includes(env.QP_KOS_BRAVE_SEARCH_TOKEN));
+ }finally{globalThis.fetch=original;}
+});
+
+test('paid provider refuses budget and makes no external billable call',async()=>{
+ const original=globalThis.fetch,urls=[];
+ const env={...ready(),QP_KOS_WIDE_WEB_ENABLED:'enabled',
+  QP_KOS_BRAVE_SEARCH_TOKEN:'synthetic-brave-search-token-not-a-real-secret',
+  QP_KOS_COST_GUARD:{authorize:async()=>({allowed:false})}};
+ globalThis.fetch=async (url)=>{
+  urls.push(String(url));
+  return new Response(JSON.stringify({message:{items:[]},result:{results:[]},success:true}),
+   {headers:{'Content-Type':'application/json'}});
+ };
+ try{
+  const r=await parse(await onRequestPost({env,
+   request:req({query:'quantum education',consent:true,mode:'broad'})}));
+  assert.equal(r.status,200);
+  assert(r.providerErrors.includes('WIDE_WEB_BUDGET_NOT_AUTHORIZED'));
+  assert.equal(urls.length,2);
+  assert(!urls.some(url=>url.includes('api.search.brave.com')));
+ }finally{globalThis.fetch=original;}
+});
