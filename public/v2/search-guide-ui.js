@@ -117,7 +117,9 @@
    if(e.key==="Tab")close(c);
   });
  }
- document.addEventListener("pointerdown",e=>{for(const c of configs)if(!c.wrap.contains(e.target))close(c);});
+ // Close AFTER another control has received its click. Closing on pointerdown
+ // moved the expanding panel before pointerup and cancelled form/guide clicks.
+ document.addEventListener("click",e=>{for(const c of configs)if(!c.wrap.contains(e.target))close(c);});
  fetch("/v2/kos/search-guide.v1.json",{credentials:"omit"})
   .then(r=>{if(!r.ok)throw Error("Index unavailable");return r.json();})
   .then(x=>{
