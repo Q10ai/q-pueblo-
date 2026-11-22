@@ -87,3 +87,6 @@
  input.addEventListener("search",filter);
  filter();
 })();
+
+// Optional local suggestion layer; native 25-tile search still works if it cannot load.
+(()=>{const script=document.createElement('script');script.src='/v2/search-guide-ui.js';script.defer=true;document.head.append(script);})();
