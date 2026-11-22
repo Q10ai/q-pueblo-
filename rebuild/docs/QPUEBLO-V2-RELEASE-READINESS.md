@@ -59,3 +59,6 @@ P2: real expert consultations with credentials, conflicts and consent verified, 
 A missing or changed source must become a visible gap, not a generated update. A new officeholder gets a dated new record, not silent overwriting. Conflicts receive procedural stages and relevant responses, not unproved accusations as facts. Missing spending figures remain unknown. A failed plugin or model is isolated; public browse-only pages stay accessible. Harmful or broken deployment is rolled back to the approved commit with a public correction.
 
 Build-ready means readable and testable. Publish-ready additionally requires G0 through G5 with human evidence. Operational KOS activation is a distinct release.
+
+## Publication engineering completion — November 21
+The 36 static readings, full public-library search, explicit reconciliation gaps, exact candidate packager, production hash verifier, tested baseline reconstruction and human-approved publication workflow are documented in `docs/releases/2026-11-21-publication-build/BUILD_REVIEW.md`. This completes the publication engineering path without asserting G0 human editorial approval. The same Actions artifact includes the promoted-root candidate and exact browser/readback receipts. The source baseline is not an operational KOS activation.

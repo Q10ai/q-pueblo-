@@ -63,11 +63,11 @@ assert(!home.includes('id="now"'),"Now must not be a separate homepage section")
 assert(read("v2/now.html").includes('id="now-root"'),"Now tile needs its own detail page");
 assert(read("v2/now.js").includes("now-2027.json"),"Now must use the dated source dataset");
 assert(home.includes('href="./now.html"'),"Missing Now entry tile");
-assert(home.includes("subject=kos"),"KOS/Ask Q must remain accessible beside Explore");
+assert(home.includes("subject-kos.html"),"KOS/Ask Q must remain accessible beside Explore");
 assert(home.includes('id="guided-explorer"'),"Missing guided exploration");
 assert(home.includes('id="guide-level-4"'),"Four guided levels required");
 assert((home.match(/class="tile-question"/g)||[]).length===25,"25 plain-language entry questions required");
-for(const s of catalog.subjects)assert(home.includes("subject="+s.slug),"Missing subject pathway "+s.slug);
+for(const s of catalog.subjects)assert(home.includes("subject-"+s.slug+".html"),"Missing subject pathway "+s.slug);
 for(const m of read("v2/site.css").matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)){
  assert(fs.existsSync(path.join(root,m[1].slice(1))),"Missing CSS asset "+m[1]);assetRefs.push(m[1]);
 }

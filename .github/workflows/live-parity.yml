@@ -10,14 +10,41 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Compare live site to required public release routes
         id: parity
-        run: bash scripts/check-live-parity.sh release-parity-report.txt
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' https://qpueblo.pages.dev/deployment-revision.json -o "$RUNNER_TEMP/live-revision.json"
+          source_sha=$(python -c 'import json,os; d=json.load(open(os.environ["RUNNER_TEMP"]+"/live-revision.json")); print(d["commit"] if d.get("target")=="qpueblo" and d.get("releaseId","").startswith("QP-V2-") else "legacy")')
+          if [[ "$source_sha" == legacy ]]; then
+            bash scripts/check-live-parity.sh release-parity-report.txt
+          else
+            [[ "$source_sha" =~ ^[a-f0-9]{40}$ ]]
+            export QP_LIVE_SHA="$source_sha"
+            approval=$(python - <<'PY'
+          import json,os,pathlib
+          matches=[p.resolve() for p in pathlib.Path('rebuild/approvals').glob('*.json') if (lambda d:d.get('commit')==os.environ['QP_LIVE_SHA'] and d.get('decision')=='APPROVED')(json.loads(p.read_text()))]
+          assert len(matches)==1, 'One durable main-branch approval must match the live revision'
+          print(matches[0])
+          PY
+            )
+            git fetch --no-tags origin "$source_sha"
+            git worktree add --detach "$RUNNER_TEMP/live-source" "$source_sha"
+            (cd "$RUNNER_TEMP/live-source" && node scripts/prepare-v2-publication.mjs --approval "$approval" --out "$RUNNER_TEMP/live-expected")
+            node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/live-expected" --sha "$source_sha" | tee release-parity-report.txt
+          fi
       - name: Preserve readback evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: q-pueblo-live-parity-report
-          path: release-parity-report.txt
+          path: |
+            release-parity-report.txt
+            release-audit/publication-readback.json
           if-no-files-found: error
           retention-days: 30

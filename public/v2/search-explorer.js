@@ -47,12 +47,12 @@
   return a;
  };
  const base=(slug,topic)=>{
-  const url="./subject.html?subject="+encodeURIComponent(slug);
-  return topic ? url+"&topic="+encodeURIComponent(topic) : url;
+  const url="/v2/read/subject-"+encodeURIComponent(slug)+".html";
+  return topic ? url+"?topic="+encodeURIComponent(topic) : url;
  };
- const issueLink=(slug,anchor)=>"./issue.html?issue="+encodeURIComponent(slug)+(anchor?"#"+anchor:"");
+ const issueLink=(slug,anchor)=>"/v2/read/issue-"+encodeURIComponent(slug)+".html"+(anchor?"#"+anchor:"");
  const sameSubject=(issue,slug)=>(issue.subjects||[]).some(x=>x.replaceAll("_","-")===slug);
- const get=(file)=>fetch("./"+file,{cache:"no-store",credentials:"omit"}).then(response=>{
+ const get=(file)=>fetch("/v2/"+file,{cache:"no-store",credentials:"omit"}).then(response=>{
   if(!response.ok)throw Error("Missing reviewed navigation data");
   return response.json();
  });
@@ -91,8 +91,8 @@
     out.push(link("Check the original sources","See records and publication dates",issueLink(issue.slug,"sources")));
    }else if(state.subject?.slug==="now"){
     out.push(groupTitle("The whole Now page"));
-    out.push(link("See all 2027 developments","Top 10 featured stories and other connected changes","./now.html","Start here"));
-    out.push(link("Browse other Pueblo subjects","Find deeper connections across the region","./index.html#explore"));
+    out.push(link("See all 2027 developments","Top 10 featured stories and other connected changes","/v2/now.html","Start here"));
+    out.push(link("Browse other Pueblo subjects","Find deeper connections across the region","/v2/index.html#explore"));
    }else{
     const slug=state.subject.slug;
     const chosenTopic=selection.kind==="topic"?selection.label:null;
@@ -108,8 +108,8 @@
    }
    if(selection.kind!=="issue"){
     out.push(groupTitle("Other connected tools"));
-    out.push(link("Regional organizations and roles","Browse the established entity directory","../governance-entities.html"));
-    out.push(link("Digital Twin overview","Explore system relationships; scenarios are not predictions","../twin.html"));
+    out.push(link("Regional organizations and roles","Browse the established entity directory","/governance-entities.html"));
+    out.push(link("Digital Twin overview","Explore system relationships; scenarios are not predictions","/twin.html"));
    }
    reveal(3,out,out.filter(n=>n.matches?.("a")).length+" ways to explore");
    status.textContent="Your path: "+state.area.title+" → "+state.subject.title+" → "+selection.label+". Choose what you'd like to open.";

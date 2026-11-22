@@ -56,7 +56,7 @@ test("review preview includes ten featured reports and all 25 visible entrances"
  assert.equal((home.match(/data-subject-card/g)||[]).length,24);
  assert(watch.items.some(i=>i.slug==="regional-jobs-coordination-2027"));
  assert(watch.items.some(i=>i.slug==="ai-records-transition-2027"));
- assert(home.includes("subject=economy"));
+ assert(home.includes("/v2/read/subject-economy.html"));
  const detail=read("../../public/v2/detail.js");
  assert(detail.includes("whoDoesWhat"));
  assert(detail.includes("LEAP: practical options and future choices"));

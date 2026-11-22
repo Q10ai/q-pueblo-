@@ -1,0 +1,675 @@
+{
+  "timestamp": "2026-11-22T01:11:00.006Z",
+  "screenshots": 27,
+  "issues": 0,
+  "results": [
+    {
+      "width": 390,
+      "route": "home",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "Know Pueblo. Help shape its future."
+        ],
+        "logo": 385,
+        "links": 52
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-home.png"
+    },
+    {
+      "width": 390,
+      "route": "now",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "What\u2019s Happening Now"
+        ],
+        "logo": 385,
+        "links": 28
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-now.png"
+    },
+    {
+      "width": 390,
+      "route": "trust",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "Can residents trust Pueblo's government decisions and spending?"
+        ],
+        "logo": 385,
+        "links": 35
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-trust.png"
+    },
+    {
+      "width": 390,
+      "route": "jobs",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "How can Pueblo attract major employers without losing opportunities to fragmentation?"
+        ],
+        "logo": 385,
+        "links": 39
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-jobs.png"
+    },
+    {
+      "width": 390,
+      "route": "economy",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "Jobs, Business & Industry"
+        ],
+        "logo": 385,
+        "links": 28
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-economy.png"
+    },
+    {
+      "width": 390,
+      "route": "legal",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "Lawsuits, accusations and public trust"
+        ],
+        "logo": 385,
+        "links": 15
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-legal.png"
+    },
+    {
+      "width": 390,
+      "route": "library",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "Search Pueblo research"
+        ],
+        "logo": 385,
+        "links": 19
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-library.png"
+    },
+    {
+      "width": 390,
+      "route": "reconciliation",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "Research collections and open gaps"
+        ],
+        "logo": 385,
+        "links": 139
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-reconciliation.png"
+    },
+    {
+      "width": 390,
+      "route": "static-budget",
+      "metrics": {
+        "docWidth": 390,
+        "scrollWidth": 390,
+        "main": true,
+        "headings": [
+          "Pueblo County's 2027 budget: what will actually be funded?"
+        ],
+        "logo": 385,
+        "links": 32
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/390-static-budget.png"
+    },
+    {
+      "width": 768,
+      "route": "home",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "Know Pueblo. Help shape its future."
+        ],
+        "logo": 385,
+        "links": 52
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-home.png"
+    },
+    {
+      "width": 768,
+      "route": "now",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "What\u2019s Happening Now"
+        ],
+        "logo": 385,
+        "links": 28
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-now.png"
+    },
+    {
+      "width": 768,
+      "route": "trust",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "Can residents trust Pueblo's government decisions and spending?"
+        ],
+        "logo": 385,
+        "links": 35
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-trust.png"
+    },
+    {
+      "width": 768,
+      "route": "jobs",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "How can Pueblo attract major employers without losing opportunities to fragmentation?"
+        ],
+        "logo": 385,
+        "links": 39
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-jobs.png"
+    },
+    {
+      "width": 768,
+      "route": "economy",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "Jobs, Business & Industry"
+        ],
+        "logo": 385,
+        "links": 28
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-economy.png"
+    },
+    {
+      "width": 768,
+      "route": "legal",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "Lawsuits, accusations and public trust"
+        ],
+        "logo": 385,
+        "links": 15
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-legal.png"
+    },
+    {
+      "width": 768,
+      "route": "library",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "Search Pueblo research"
+        ],
+        "logo": 385,
+        "links": 19
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-library.png"
+    },
+    {
+      "width": 768,
+      "route": "reconciliation",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "Research collections and open gaps"
+        ],
+        "logo": 385,
+        "links": 139
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-reconciliation.png"
+    },
+    {
+      "width": 768,
+      "route": "static-budget",
+      "metrics": {
+        "docWidth": 768,
+        "scrollWidth": 768,
+        "main": true,
+        "headings": [
+          "Pueblo County's 2027 budget: what will actually be funded?"
+        ],
+        "logo": 385,
+        "links": 32
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/768-static-budget.png"
+    },
+    {
+      "width": 1440,
+      "route": "home",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "Know Pueblo. Help shape its future."
+        ],
+        "logo": 385,
+        "links": 52
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-home.png"
+    },
+    {
+      "width": 1440,
+      "route": "now",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "What\u2019s Happening Now"
+        ],
+        "logo": 385,
+        "links": 28
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-now.png"
+    },
+    {
+      "width": 1440,
+      "route": "trust",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "Can residents trust Pueblo's government decisions and spending?"
+        ],
+        "logo": 385,
+        "links": 35
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-trust.png"
+    },
+    {
+      "width": 1440,
+      "route": "jobs",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "How can Pueblo attract major employers without losing opportunities to fragmentation?"
+        ],
+        "logo": 385,
+        "links": 39
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-jobs.png"
+    },
+    {
+      "width": 1440,
+      "route": "economy",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "Jobs, Business & Industry"
+        ],
+        "logo": 385,
+        "links": 28
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-economy.png"
+    },
+    {
+      "width": 1440,
+      "route": "legal",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "Lawsuits, accusations and public trust"
+        ],
+        "logo": 385,
+        "links": 15
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-legal.png"
+    },
+    {
+      "width": 1440,
+      "route": "library",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "Search Pueblo research"
+        ],
+        "logo": 385,
+        "links": 19
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-library.png"
+    },
+    {
+      "width": 1440,
+      "route": "reconciliation",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "Research collections and open gaps"
+        ],
+        "logo": 385,
+        "links": 139
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-reconciliation.png"
+    },
+    {
+      "width": 1440,
+      "route": "static-budget",
+      "metrics": {
+        "docWidth": 1440,
+        "scrollWidth": 1440,
+        "main": true,
+        "headings": [
+          "Pueblo County's 2027 budget: what will actually be funded?"
+        ],
+        "logo": 385,
+        "links": 32
+      },
+      "violations": [],
+      "issues": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "screenshot": "release-audit/screenshots/1440-static-budget.png"
+    }
+  ],
+  "noJavaScript": [
+    {
+      "route": "/v2/read/issue-public-trust-transition-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-regional-jobs-coordination-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-county-budget-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-city-budget-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-energy-rate-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-medicaid-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-sheriff-staffing-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-csac-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-pueblo-west-infrastructure-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-ai-records-transition-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/issue-ag-overtime-2027.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-governance.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-ai.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-money.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-water.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-energy.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-help.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-economy.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-housing.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-healthcare.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-social.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-education.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-safety.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-law.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-infrastructure.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-agriculture.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-environment.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-state-federal.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-recreation.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-culture.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-history.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-places.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-media.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-solutions.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-ai-rights.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/read/subject-kos.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/now.html",
+      "pass": true
+    },
+    {
+      "route": "/v2/library.html",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

@@ -2,31 +2,39 @@ name: Q Pueblo v2 context and site checks
 on:
   push:
     branches:
-      - q-pueblo/clean-rebuild-v2-2026-11-21
+      - main
     paths:
       - "rebuild/**"
-      - "public/v2/**"
+      - "public/**"
       - "scripts/check-v2-release.mjs"
       - "scripts/check-v2-content-integrity.mjs"
       - "scripts/check-site-inventory.mjs"
       - "scripts/browser-audit-v2.mjs"
+      - "scripts/build-v2-publication.mjs"
+      - "scripts/*publication*.mjs"
       - ".github/workflows/validate-v2-rebuild.yml"
   pull_request:
     paths:
       - "rebuild/**"
-      - "public/v2/**"
+      - "public/**"
       - "scripts/check-v2-release.mjs"
       - "scripts/check-v2-content-integrity.mjs"
       - "scripts/check-site-inventory.mjs"
       - "scripts/browser-audit-v2.mjs"
+      - "scripts/build-v2-publication.mjs"
+      - "scripts/*publication*.mjs"
       - ".github/workflows/validate-v2-rebuild.yml"
 permissions:
   contents: read
 jobs:
   v2-quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -35,17 +43,37 @@ jobs:
           for f in rebuild/src/kos/*.mjs rebuild/tests/*.test.mjs public/v2/*.js; do node --check "$f"; done
       - name: All KOS and website regression tests
         run: node --test rebuild/tests/*.test.mjs
+      - name: Reproducible public readings and complete public library search
+        run: node scripts/build-v2-publication.mjs --check
       - name: Static site release integrity
         run: node scripts/check-v2-release.mjs
       - name: Content hierarchy, source review queue and release gates
         run: node scripts/check-v2-content-integrity.mjs
       - name: Legacy and v2 route inventory
         run: node scripts/check-site-inventory.mjs
+      - name: Prepare exact review bundle with the v2 homepage at root
+        run: node scripts/prepare-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-v2-candidate"
+      - name: Install pinned browser tools without credentials
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qp-v2-audit" --no-audit --no-fund --ignore-scripts --save-exact playwright@1.56.1 axe-core@4.10.3
+          "$RUNNER_TEMP/qp-v2-audit/node_modules/.bin/playwright" install chromium
+      - name: Check the promoted root, offline readings and exact package HTTP readback
+        env:
+          AUDIT_TOOLS: ${{ runner.temp }}/qp-v2-audit
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/qp-v2-candidate" > "$RUNNER_TEMP/qp-v2-http.log" 2>&1 &
+          for n in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break || sleep 1; done
+          node scripts/browser-audit-v2.mjs
+          node scripts/browser-audit-publication-root.mjs
+          node scripts/verify-publication.mjs --base http://127.0.0.1:8765 --root "$RUNNER_TEMP/qp-v2-candidate" --sha "$(git rev-parse HEAD)"
       - name: Preserve reviewed structure and source review reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: q-pueblo-v2-release-audit
-          path: release-audit/v2-*.json
+          path: |
+            release-audit/
+            ${{ runner.temp }}/qp-v2-candidate/
           if-no-files-found: ignore
-          retention-days: 14
+          include-hidden-files: true
+          retention-days: 30

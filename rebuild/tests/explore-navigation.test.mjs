@@ -70,7 +70,7 @@ test("all related issues and subject topic paths resolve in the saved evidence i
   assert((i.relatedWatchKeys||[]).every(s=>ids.has(s)),"Broken connected issue "+i.slug);
   assert(i.sources?.length>0,"Source records missing for "+i.slug);
  }
- assert(html.includes('href="./subject.html?subject=kos"'),"Keep Ask Q outside the 25 main tiles");
+ assert(html.includes('href="/v2/read/subject-kos.html"'),"Keep Ask Q outside the 25 main tiles");
 });
 
 test("local guided search has a safe offline fallback and no local tracking",()=>{

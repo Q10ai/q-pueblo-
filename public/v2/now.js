@@ -3,7 +3,7 @@
 const root=document.getElementById("now-root");
 const node=(name,text,cls)=>{const e=document.createElement(name);if(text!=null)e.textContent=String(text);if(cls)e.className=cls;return e;};
 const line=(parent,text,cls)=>parent.append(node("p",text,cls));
-const anchor=(title,slug)=>{const a=node("a",title,"read");a.href="./issue.html?issue="+encodeURIComponent(slug);return a;};
+const anchor=(title,slug)=>{const a=node("a",title,"read");a.href="/v2/read/issue-"+encodeURIComponent(slug)+".html";return a;};
 const importance=item=>{
  const labels={"TO_MONITOR":"Effect requires verification","CONFIRMED_RULE":"Applicable rule","CONFIRMED_SCOPE":"Institutional scope","PROPOSAL":"Proposed, not final"};
  return (item.impact||[]).map(([level,note,code])=>level+": "+(labels[code]||"Under review")).join(" · ");
@@ -75,6 +75,7 @@ const renderCard=(item,index)=>{
   line(help,"Explore the other 24 topics, ask questions about sources, or learn more about the people and places in each story. Live AI research is not yet active.");
   const a=node("a","Browse all 25 entry points");a.href="./index.html#explore";help.append(a);root.append(help);
  }catch{
+  if(root.querySelector(".change-card")){root.prepend(node("p","The dated stories below remain available. The optional refresh could not load; check the recorded edition."));return;}
   root.replaceChildren(node("h2","The dated development record is unavailable"),node("p","No current claims were generated from missing information."));
   const a=node("a","Return to all 25 entry points");a.href="./index.html#explore";root.append(a);
  }

@@ -16,6 +16,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      production_mode: ${{ steps.mode.outputs.production_mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +25,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Preserve the human-approved publication channel once active
+        id: mode
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 20 -H 'Cache-Control: no-cache' https://qpueblo.pages.dev/deployment-revision.json -o "$RUNNER_TEMP/qp-current-revision.json"
+          python - <<'PY'
+          import json,os,re
+          d=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'qp-current-revision.json')))
+          assert d['target']=='qpueblo' and re.fullmatch('[a-f0-9]{40}',d['commit'])
+          rid=d['releaseId']
+          assert rid.startswith('QP-V2-') or rid.startswith('QP-PUBLIC-'), 'Unknown live release channel'
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('production_mode='+('human-v2' if rid.startswith('QP-V2-') else 'legacy')+'\n')
+          PY
       - name: Validate the public static release
         shell: bash
         run: |
@@ -62,7 +80,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   deploy:
-    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.validate.outputs.production_mode == 'legacy'
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 12

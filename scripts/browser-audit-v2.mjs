@@ -13,8 +13,11 @@ const routes=[
  {name:"jobs",path:"/v2/issue.html?issue=regional-jobs-coordination-2027",h1:"How can Pueblo attract major employers without losing opportunities to fragmentation?"},
  {name:"economy",path:"/v2/subject.html?subject=economy",h1:"Jobs, Business & Industry"},
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
+ ,{name:"library",path:"/v2/library.html",h1:"Search Pueblo research"}
+ ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Research collections and open gaps"}
+ ,{name:"static-budget",path:"/v2/read/issue-county-budget-2027.html",h1:"Pueblo County's 2027 budget: what will actually be funded?"}
 ];
-const widths=[390,768,1440],out=[],errors=[];
+const widths=[390,768,1440],out=[],errors=[],offline=[];
 fs.mkdirSync("release-audit/screenshots",{recursive:true});
 try{
  for(const width of widths){
@@ -70,7 +73,7 @@ try{
       await search.fill("");
       await page.waitForFunction(()=>document.querySelector("#guided-explorer")?.dataset.ready==="true",{timeout:12000});
       const area=page.locator("#guide-areas .guide-option").filter({hasText:"Government, rights & money"}).first();
-      await area.click();
+      await area.focus();await page.keyboard.press('Enter');
       if(!(await page.locator("#guide-level-2").isVisible()))issues.push("guided-level-two-hidden");
       const subjectChoice=page.locator("#guide-subjects .guide-option").filter({hasText:"Public Money & Finance"}).first();
       await subjectChoice.click();
@@ -80,20 +83,32 @@ try{
       if(!(await page.locator("#guide-level-4").isVisible()))issues.push("guided-level-four-hidden");
       const deep=page.locator("#guide-views a.guide-link").filter({hasText:"Start with the story"}).first();
       const href=await deep.getAttribute("href");
-      if(!href||!href.includes("subject=money")||!href.includes("topic=Actual%20spending%20and%20debt")||!href.endsWith("#story"))
+      if(!href||!href.includes("subject-money.html")||!href.includes("topic=Actual%20spending%20and%20debt")||!href.endsWith("#story"))
        issues.push("guided-topic-deep-link-broken");
       if(!(await page.locator("#guide-level-4 > summary").evaluate(el=>el===document.activeElement)))
        issues.push("guided-keyboard-focus");
       if(href){
        const url=new URL(href,base+"/v2/index.html");
        await page.goto(url.href,{waitUntil:"networkidle",timeout:20000});
-       if(!(await page.getByRole("heading",{name:"You chose: Actual spending and debt"}).count()))issues.push("guided-topic-not-explained");
+       if(!(await page.getByText("Actual spending and debt",{exact:true}).count()))issues.push("guided-topic-not-explained");
        if(!(await page.locator("#story").count()))issues.push("guided-story-anchor-missing");
       }
     }
     if(r.name==="now"){
       if(await page.locator(".change-card").count()!==10)issues.push("now-feature-count");
       if(!await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues");
+    }
+    if(r.name==="library"){
+      const input=page.locator('#library-query');
+      await input.fill('county budget');
+      await page.locator('#library-collection').selectOption('current');
+      await page.getByRole('button',{name:'Search research',exact:true}).click();
+      await page.waitForFunction(()=>document.querySelector('#library-results a')?.getAttribute('href')?.includes('/v2/read/issue-'));
+      if(!(await page.locator('#library-results a').count()))issues.push('archive-search-no-results');
+      await input.fill('zzzzzzzzzzzzzzzzzz');
+      await page.getByRole('button',{name:'Search research',exact:true}).click();
+      if(await page.locator('#library-results a').count())issues.push('archive-search-fabricated-match');
+      if(!(await page.locator('#library-status').textContent()).includes('No close match'))issues.push('archive-no-match-status');
     }
     if(r.name==="economy"){
       if(!await page.getByRole("heading",{name:"What brings good jobs to Pueblo?"}).count())issues.push("plain-story-subject-lead");
@@ -114,10 +129,25 @@ try{
   }
   await context.close();
  }
+ const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
+ const manifest=JSON.parse(fs.readFileSync('public/v2/publication-build.v1.json','utf8'));
+ const paths=manifest.generatedFiles.filter(x=>x.file.startsWith('v2/read/')&&x.file.endsWith('.html')).map(x=>'/'+x.file);
+ for(const route of [...paths,'/v2/now.html','/v2/library.html']){
+  const page=await nojs.newPage();
+  try{const r=await page.goto(base+route);assert(r?.ok());assert.equal(await page.locator('h1').count(),1);
+   if(route.includes('/read/issue-')){assert(await page.locator('#sources a').count());assert(await page.locator('#story').textContent());
+    const disclosure=page.locator('.reading-detail').first();await disclosure.locator('summary').focus();await page.keyboard.press('Enter');assert(await disclosure.evaluate(d=>d.open));}
+   if(route==='/v2/now.html')assert.equal(await page.locator('.change-card').count(),10);
+   if(route==='/v2/library.html')assert(await page.locator('#collections a').count()>=8);
+   offline.push({route,pass:true});
+  }catch(e){errors.push({route,reason:'no-JavaScript: '+String(e).slice(0,300)});offline.push({route,pass:false});}
+  await page.close();
+ }
+ await nojs.close();
 }finally{await browser.close();}
 fs.writeFileSync("release-audit/v2-browser.json",JSON.stringify({
  timestamp:new Date().toISOString(),screenshots:out.length,
- issues:errors.length,results:out,errors
+ issues:errors.length,results:out,noJavaScript:offline,errors
 },null,2)+"\n");
 console.log("V2_BROWSER_AUDIT "+JSON.stringify({screenshots:out.length,failures:errors.length,
  serious:out.flatMap(x=>x.violations).filter(v=>["serious","critical"].includes(v.severity)).length}));

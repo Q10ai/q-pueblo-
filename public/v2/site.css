@@ -106,3 +106,19 @@ header.site .brand{color:#ffdc8a;text-shadow:0 1px 12px #9f551f77}
 .story-shell section{scroll-margin-top:1.5rem}
 @media(max-width:690px){.guide-steps{grid-template-columns:1fr}.guide-choices{max-height:19rem}.guide-level>summary{min-height:60px}}
 @media(prefers-reduced-motion:reduce){.guide-chevron{transition:none}}
+
+/* Public reading, offline research search and inspectable source inventories. */
+.reading-nav{padding:1rem 0;border-block:1px solid #395477;margin:1.4rem 0;line-height:2}
+.reading-detail{margin:.8rem 0;padding:.9rem 1rem;border:1px solid #526682;border-radius:.6rem}
+.reading-detail summary{cursor:pointer;font-weight:700;line-height:1.6}
+.story-shell section{scroll-margin-top:6rem}
+.story-shell table{width:100%;border-collapse:collapse;margin:1.4rem 0}
+.story-shell th,.story-shell td{text-align:left;padding:.7rem;border-bottom:1px solid #526682;overflow-wrap:anywhere}
+#library-form{display:grid;gap:.7rem;margin:1.5rem 0}
+#library-form input,#library-form select,#library-form button{font:inherit;min-height:48px;padding:.8rem;border:1px solid #526682;border-radius:.5rem;width:100%;max-width:100%;box-sizing:border-box}
+#library-form button{background:#96e1ed;color:#10223d;font-weight:700;cursor:pointer}
+#library-results article{border-bottom:1px solid #526682;padding:1rem 0;overflow-wrap:anywhere}
+#library-results h2{font-size:1.25rem}
+#library-results ol{padding-left:1.5rem}
+.reading-detail:target{outline:2px solid #96e1ed}
+@media print{header.site,.site-footer,.skip,.breadcrumb{display:none}.reading-detail{break-inside:avoid}.story-shell{max-width:none}a{color:#111}}
