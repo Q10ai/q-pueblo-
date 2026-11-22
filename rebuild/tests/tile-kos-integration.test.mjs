@@ -45,3 +45,24 @@ test('clean KOS pages never route back to the legacy site, leak private scopes o
   assert(!/\/(?:admin|private|api\/v1\/agent)\b/.test(html));
  }
 });
+
+test('all 25 scenic cards are whole-surface anchor tiles; Whats Happening Now is tile one',()=>{
+ const html=fs.readFileSync('public/v2/index.html','utf8');
+ const start=html.indexOf('<div class="subject-grid"');
+ const end=html.indexOf('</div></section>',start);
+ assert(start>=0&&end>start);
+ const anchors=[...html.slice(start,end).matchAll(/<a\b[^>]*class="subject-tile story-entry"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+ assert.equal(anchors.length,25,'exactly 25 fully clickable illustrated tiles');
+ assert.equal(anchors[0][1],'/v2/kos/now.html','Whats Happening Now must be the first tile, never a detached news panel');
+ for(const [,url,body] of anchors){
+  assert(body.includes('class="art art-'),'art must be inside the same full-tile anchor as the KOS route');
+  assert(body.includes('class="tile-body"'),'tile heading and question must be part of the anchor');
+  assert(url.startsWith('/v2/kos/')&&url.endsWith('.html'));
+ }
+ assert(html.indexOf('id="subject-search"')<start,'search belongs immediately before the tile grid');
+ assert(html.indexOf('id="guided-explorer"')>end,'optional guided drilldown follows, not interrupts, the visual tile grid');
+ const css=fs.readFileSync('public/v2/site.css','utf8');
+ assert(css.includes('/* 2026-11-22: Original-image full-surface KOS category tiles; the entire illustration is the link. */'));
+ assert(css.includes('#explore .story-entry .art{')&&css.includes('position:absolute;inset:0;z-index:-2'));
+ assert(css.includes('#explore .subject-grid{grid-template-columns:repeat(5'));
+});
