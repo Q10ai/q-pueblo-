@@ -38,8 +38,14 @@ jobs:
           assert d['target']=='qpueblo' and re.fullmatch('[a-f0-9]{40}',d['commit'])
           rid=d['releaseId']
           assert rid.startswith('QP-V2-') or rid.startswith('QP-PUBLIC-'), 'Unknown live release channel'
+          # A merged, unreviewed v2 candidate must never be deployed as a legacy
+          # release. The dedicated human-approved v2 workflow owns that channel.
+          mode='human-v2' if rid.startswith('QP-V2-') else 'legacy'
+          if mode=='legacy' and os.path.isdir('public/v2'):
+              mode='hold-unapproved-v2'
+              print('V2 draft detected on main; automatic legacy deploy held until human-approved v2 publication')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              f.write('production_mode='+('human-v2' if rid.startswith('QP-V2-') else 'legacy')+'\n')
+              f.write('production_mode='+mode+'\n')
           PY
       - name: Validate the public static release
         shell: bash
