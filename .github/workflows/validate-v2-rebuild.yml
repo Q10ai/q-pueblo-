@@ -5,6 +5,9 @@ on:
       - main
     paths:
       - "rebuild/**"
+      - "docs/**"
+      - "README.md"
+      - "DEPLOY-CLOUDFLARE.md"
       - "public/**"
       - "scripts/check-v2-release.mjs"
       - "scripts/check-v2-content-integrity.mjs"
@@ -16,6 +19,9 @@ on:
   pull_request:
     paths:
       - "rebuild/**"
+      - "docs/**"
+      - "README.md"
+      - "DEPLOY-CLOUDFLARE.md"
       - "public/**"
       - "scripts/check-v2-release.mjs"
       - "scripts/check-v2-content-integrity.mjs"

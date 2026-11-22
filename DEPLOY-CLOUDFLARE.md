@@ -1,24 +1,22 @@
-# Publish Q-Pueblo (Cloudflare Pages Git integration)
+# Publish Q Pueblo on the existing Cloudflare Pages project
 
-Repository: https://github.com/Q10ai/q-pueblo-
+Production project: **qpueblo**. Public hostname: **https://qpueblo.pages.dev**.
+Repository: **Q10ai/q-pueblo-**. Keep this project and hostname; do not delete, recreate or attempt to convert the existing direct-upload project to Git integration.
 
-1. Sign into https://dash.cloudflare.com/ and open **Workers & Pages**.
-2. Select **Create application** > **Pages** > **Connect to Git**.
-3. Authorize the **Q10ai** GitHub account and select repository **q-pueblo-**.
-4. Production branch: **main**. Framework: **None**.
-5. Build command: **leave empty**. Build output directory: **public**. Root directory: repository root.
-6. Deploy. Copy the actual Cloudflare *.pages.dev URL once Cloudflare reports success; do not guess a URL.
-7. Verify the homepage, issue cards, search, prompt builder, report outline, RX, Pueblo Challenge, and mobile menu. Test keyboard navigation and external links.
-8. Check **/api/v1/config**. It must return contributions_enabled=false, ai_agents_live=false and review_gate=human_required. Pages Functions works only when deployed through Pages with the functions/ directory.
-9. Do not add database credentials or API keys to Git. Cloudflare authentication and any future secrets belong in protected platform settings.
-10. Require editorial approval and security/privacy testing before accepting private submissions or enabling any live agents.
+## Complete v2 publication
 
-## Reality check
+The v2 publication procedure is in [the publication build review](docs/releases/2026-11-21-publication-build/BUILD_REVIEW.md). The workflow **Publish human-approved Q Pueblo v2** uses existing protected repository credentials, an exact source SHA, five successful CI workflows and a named human approval record. It prepares a static-only package, places the new homepage at `/`, retains legacy routes and verifies every served file against its hash.
 
-This is a working **static-first public beta**, not a completed live Q10 evidence-graph portal. Research issue pages contain dated source-discovery links and verification questions, not certified findings. Users can draft prompts and report outlines, but no AI model is running behind the site. Claimed figures from old visual mockups are intentionally not displayed as live data.
+The approval record must exist on main and refer to the exact source revision. Configure required maintainers on the `qpueblo-production` environment. A JSON record is an attestation, not identity authentication or an automated fact check. Source review of the 11 dated issues, source snapshots, privacy/fairness review and rollback ownership must be completed by accountable people.
 
-**No Cloudflare deployment occurs merely by pushing GitHub files.** The repository owner must authorize the GitHub integration and confirm production deployment.
+## Legacy channel
 
-## Low-cost operating model
+The existing Pages deployment workflow validates PRs and deploys the legacy static tree only while the production revision identifies the legacy release channel. A green PR run can be validation only. Once the human-approved v2 channel is active, the legacy automatic deploy job skips production routing so future main-branch changes do not silently replace the new homepage.
 
-The website runs without external AI calls. When free tiers or AI quotas are exhausted, static pages, source links, client-side search, research prompts, report outlines and quiz remain accessible. Optional paid/online services must be added only after EE spend caps and human release review.
+## Static deployment and recovery boundaries
+
+Deploy only the prepared static directory to the **existing** `qpueblo` Pages project using `--branch=main` and the exact source `--commit-hash`. Do not deploy the repository root, `functions/`, Workers or private research. Static capabilities continue to declare public AI agents and server-side contribution intake inactive. No API key is required for browsing, source links, local search or browser-local tools.
+
+The packager writes `deployment-revision.json` and a full file-hash manifest. Use `scripts/verify-publication.mjs` for production readback and `scripts/prepare-static-rollback.mjs` to reconstruct an approved previous public tree. A rollback needs an authorized operator and a successful post-restore readback. See the build review for the verified baseline and commands.
+
+Do not store credentials in Git. Human editorial approval, exact production readback and documented recovery are distinct from structural CI, source availability checks and simulated KOS tests.

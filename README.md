@@ -17,3 +17,6 @@ Cloudflare Pages: repository `Q10ai/q-pueblo-`, production branch `main`, framew
 
 ## Developer checks
 Run `node scripts/check-launch.mjs`, `node scripts/check-qify.mjs`, `node scripts/check-q-tools.mjs`, `node scripts/check-workbench.mjs` and other checks configured in `.github/workflows/validate.yml`.
+
+## Story-first v2 publication candidate
+The v2 build adds 36 static readings, full public-library text search, explicit identity/source gaps, exact release packaging and a human-approved publication workflow. See [the publication build review](docs/releases/2026-11-21-publication-build/BUILD_REVIEW.md) and [the current Cloudflare deployment procedure](DEPLOY-CLOUDFLARE.md). Run `node scripts/build-v2-publication.mjs --check` to detect stale generated readings/search. The new publication channel promotes its prepared homepage at `/`; copying the repository's unpromoted public tree alone does not perform that promotion. KOS activation remains a separate release.
