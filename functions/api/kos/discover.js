@@ -27,7 +27,7 @@ const safeUrl=value=>{
   const u=new URL(value),h=u.hostname.toLowerCase();
   if(u.protocol!=='https:'||u.username||u.password||u.hash||!h||h==='localhost'||
    /\.(?:local|internal|lan)$/.test(h)||
-   /^(?:127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(h))return false;
+   /^(?:127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.|\[(?:::1|fc|fd|fe80))/i.test(h))return false;
   const secret=new Set(['token','access_token','refresh_token','apikey','api_key','key',
    'secret','password','signature','sig','authorization','x-amz-signature']);
   return [...u.searchParams.keys()].every(k=>!secret.has(k.toLowerCase()));
