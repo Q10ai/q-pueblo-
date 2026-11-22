@@ -38,7 +38,7 @@ const oldManifest=JSON.parse(fs.readFileSync(path.join(out,'release-manifest.jso
 const legacyReleaseId=oldManifest.releaseId;
 oldManifest.previousReleaseId=legacyReleaseId;oldManifest.releaseId=releaseId;
 oldManifest.legacyPresentation=oldManifest.presentation;
-oldManifest.presentation={edition:'story-first-v2',entryways:25,subjectGuides:25,datedIssueStories:11,featuredDevelopments:10,archiveSearch:'full public reading text plus separate registry metadata',humanDecisionAuthority:true,reviewState:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':'HUMAN_APPROVAL_RECORDED'};
+oldManifest.presentation={edition:'story-first-v2',entryways:26,subjectGuides:25,subjectSubcategories:176,datedIssueStories:11,featuredDevelopments:10,archiveSearch:'full public reading text plus separate registry metadata',humanDecisionAuthority:true,reviewState:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':'HUMAN_APPROVAL_RECORDED'};
 oldManifest.presentationUpdated=JSON.parse(fs.readFileSync(path.join(out,'v2/now-2027.json'),'utf8')).asOf;
 fs.writeFileSync(path.join(out,'release-manifest.json'),JSON.stringify(oldManifest,null,2)+'\n');
 const checker=path.join(out,'release-check.js');

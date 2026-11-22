@@ -158,6 +158,9 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  if(patched!==current)write(f.path,patched);
 }
 const original=read('v2/index.html');
+const count=(phrase)=>original.split(phrase).length-1;
+if(count('data-entry-card')!==26||count('data-subject-card')!==25)throw Error('Release tile inventory differs from approved 1 + 25 structure');
+if(!read('v2/kos/agriculture.html').includes('issue-ag-overtime-2027.html')||read('v2/kos/now.html').includes('issue-ag-overtime-2027.html'))throw Error('Eleventh report must remain under Agriculture, not Now');
 const rootHome=original
  .replace(/(href|src)="\.\/([^"]*)"/g,'$1="/v2/$2"')
  .replace(/(href|src)="\.\.\/([^"]*)"/g,'$1="/$2"')
@@ -236,7 +239,7 @@ if(!candidate&&unique.length)throw Error('Clean site contains '+unique.length+' 
 const releaseId='QP-V2-CLEAN-'+sha.slice(0,10);
 write('release-manifest.json',JSON.stringify({
  schema:'qp.clean-v2.static-release.v1',releaseId,commit:sha,approvalRecorded:!candidate,
- publicationTarget:'existing qpueblo Cloudflare Pages',homepageTiles:25,featuredIssues:10,
+ publicationTarget:'existing qpueblo Cloudflare Pages',homepageTiles:26,subjectTiles:25,subjectSubcategories:176,featuredIssues:10,
  secondaryIssues:1,oldFrontendIncluded:false,archivalTextOnlyPages:historical.length,migrationStatus:status
 },null,2)+'\n');
 write('deployment-revision.json',JSON.stringify({
