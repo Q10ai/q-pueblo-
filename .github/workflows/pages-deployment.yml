@@ -4,11 +4,15 @@ on:
     branches: [main]
     paths:
       - 'public/**'
+      - 'scripts/prepare-clean-v2-publication.mjs'
+      - 'scripts/prepare-v2-publication.mjs'
       - '.github/workflows/pages-deployment.yml'
   workflow_dispatch:
   pull_request:
     paths:
       - 'public/**'
+      - 'scripts/prepare-clean-v2-publication.mjs'
+      - 'scripts/prepare-v2-publication.mjs'
       - '.github/workflows/pages-deployment.yml'
 permissions:
   contents: read
