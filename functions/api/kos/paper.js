@@ -13,7 +13,7 @@ const safeUrl=x=>{
  try{
   const u=new URL(x),host=u.hostname.toLowerCase();
   return u.protocol==='https:'&&!u.username&&!u.password&&!u.hash&&
-   !!host&&!/^(?:localhost|127\.|10\.|192\.168\.|169\.254\.)/.test(host)&&
+   !!host&&!/^(?:localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.|\[(?:::1|fc|fd|fe80))/i.test(host)&&
    !host.endsWith('.internal')&&!host.endsWith('.local')&&
    ![...u.searchParams.keys()].some(k=>/^(token|secret|password|key|api_key|access_token|signature|sig)$/i.test(k));
  }catch{return false;}
