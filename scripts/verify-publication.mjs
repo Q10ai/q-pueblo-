@@ -34,6 +34,16 @@ async function worker(){while(cursor<manifest.files.length){
  }catch(e){rows.push({path:file.path,exact:false,error:e.name});}
 }}
 await Promise.all(Array.from({length:5},worker));
+// The package manifest lists other files and cannot hash itself. Verify its
+// exact deployed bytes separately so the public provenance receipt is covered.
+const provenanceURL=new URL('publication-package.json',url.href.replace(/\/?$/,'/'));
+provenanceURL.searchParams.set('release',sha);
+try{
+ const r=await request(provenanceURL);
+ const bytes=Buffer.from(await r.arrayBuffer());
+ rows.push({path:'publication-package.json',status:r.status,finalURL:r.url,
+  exact:r.ok&&hash(bytes)===hash(fs.readFileSync(path.join(dir,'publication-package.json')))});
+}catch(e){rows.push({path:'publication-package.json',exact:false,error:e.name});}
 const failed=rows.filter(r=>!r.exact),report={schema:'qp.exact-production-readback.v1',checkedAt:new Date().toISOString(),commit:sha,base:url.href,files:rows.length,failures:failed.length,results:rows};
 if(url.protocol==='https:'){
  const r=await request(new URL('./',url.href.replace(/\/?$/,'/')));
