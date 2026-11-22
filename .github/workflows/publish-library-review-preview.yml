@@ -1,0 +1,92 @@
+name: Q Pueblo - publish library-review PREVIEW only
+on:
+  push:
+    branches:
+      - q-pueblo/clean-kos-every-tile-2026-11-22
+    paths:
+      - 'public/v2/**'
+      - 'public/data/**'
+      - 'public/research/**'
+      - 'public/*.html'
+      - 'public/_headers'
+      - 'scripts/prepare-clean-v2-publication.mjs'
+      - 'scripts/prepare-library-demo-preview.mjs'
+      - 'scripts/clean-historical-reader.mjs'
+      - 'rebuild/tests/**'
+      - '.github/workflows/publish-library-review-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: qpueblo-library-review-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    name: Compile and deploy nonproduction library meeting preview
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/q-pueblo/clean-kos-every-tile-2026-11-22'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Check out reviewed source head
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node (no model credentials)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test offline KOS/search and historical migration
+        run: |
+          node --test rebuild/tests/kos-universal-research.test.mjs rebuild/tests/kos-public-discovery.test.mjs rebuild/tests/kos-paper-gateway.test.mjs rebuild/tests/kos-comparable-cities.test.mjs rebuild/tests/legacy-archive-migration.test.mjs
+          node scripts/check-v2-release.mjs
+      - name: Build exact-source CLEAN candidate and fail if ANY route is missing
+        run: |
+          node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-library-demo"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict";const j=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-library-demo/clean-migration-readiness.json"));assert.equal(j.sourceCommit,process.env.GITHUB_SHA);assert.equal(j.status,"CLEAN_REFERENCE_CLOSURE");assert.equal(j.count,0);assert.equal(j.oldPublicTreeCopied,false);'
+      - name: Watermark every page as an unreviewed DEMO and block indexing
+        run: |
+          node scripts/prepare-library-demo-preview.mjs --stage "$RUNNER_TEMP/qp-library-demo" --source-sha "$GITHUB_SHA"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict";const r=process.env.RUNNER_TEMP+"/qp-library-demo";const p=JSON.parse(fs.readFileSync(r+"/preview-info.json"));assert.equal(p.sourceCommit,process.env.GITHUB_SHA);assert.equal(p.publicationApproved,false);assert.equal(p.migrationUnresolvedReferences,0);assert.equal(p.enabledModelAPIs,false);assert.equal(p.indexingAllowed,false);assert(!fs.existsSync(r+"/functions"));'
+      - name: Install pinned Cloudflare Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/qp-library-wrangler" --no-audit --no-fund wrangler@4.160.1
+      - name: Deploy only to nonproduction PREVIEW branch of existing Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          curl -fsS --retry 2 --max-time 20 \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/qpueblo" \
+            -o "$RUNNER_TEMP/qp-pages-project.json"
+          python3 - <<'PY'
+          import json,os
+          j=json.load(open(os.environ['RUNNER_TEMP']+'/qp-pages-project.json'))
+          assert j.get('success') is True, 'Cloudflare project verification failed'
+          p=j.get('result') or {}
+          assert p.get('name')=='qpueblo','Existing Pages project identity mismatch'
+          assert p.get('production_branch') != 'library-kos-review', 'Preview branch is configured as production'
+          print('Existing Cloudflare project verified; proposed preview branch is nonproduction')
+          PY
+          cd "$RUNNER_TEMP/qp-library-demo"
+          "$RUNNER_TEMP/qp-library-wrangler/node_modules/.bin/wrangler" pages deploy . --project-name=qpueblo --branch=library-kos-review --commit-hash="$GITHUB_SHA"
+      - name: Verify LIVE preview without treating production as preview
+        run: |
+          set -e
+          for n in $(seq 1 15); do
+            if curl -fsS --max-time 12 -H 'Cache-Control: no-cache' \
+                "https://library-kos-review.qpueblo.pages.dev/preview-info.json?commit=$GITHUB_SHA" \
+                -o "$RUNNER_TEMP/qp-library-preview-response.json"; then
+              if node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const x=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-library-preview-response.json"));assert.equal(x.sourceCommit,process.env.GITHUB_SHA);assert.equal(x.deploymentMode,"BRANCH_PREVIEW_ONLY");assert.equal(x.publicationApproved,false);assert.equal(x.migrationUnresolvedReferences,0);'; then
+                break
+              fi
+            fi
+            sleep 4
+          done
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-library-preview-response.json"));assert.equal(p.sourceCommit,process.env.GITHUB_SHA);'
+          for route in / /v2/kos/ask.html /v2/library.html /v2/kos/index.html /report-county-budget-2027.html /research/economic-development-20261119.html; do
+            curl -fsS --max-time 15 "https://library-kos-review.qpueblo.pages.dev$route" -o "$RUNNER_TEMP/qp-page-test.html"
+            grep -q 'Q PUEBLO PUBLIC TEST BUILD' "$RUNNER_TEMP/qp-page-test.html"
+          done
+          echo 'PUBLIC PREVIEW VERIFIED: https://library-kos-review.qpueblo.pages.dev/'
+          echo 'This is NOT a production publication or report approval.'
