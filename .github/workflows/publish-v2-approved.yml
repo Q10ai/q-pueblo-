@@ -59,7 +59,7 @@ jobs:
           node --test rebuild/tests/*.test.mjs
           node scripts/check-v2-release.mjs
           node scripts/check-site-inventory.mjs
-          node scripts/prepare-v2-publication.mjs --approval "../control/$APPROVAL_RECORD" --out "$RUNNER_TEMP/qp-approved"
+          node scripts/prepare-clean-v2-publication.mjs --approval "../control/$APPROVAL_RECORD" --out "$RUNNER_TEMP/qp-approved"
       - uses: actions/upload-artifact@v4
         with:
           name: qpueblo-approved-v2-static
@@ -93,7 +93,7 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
-          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-approved/publication-package.json")); assert(p.publicationApproved===true && p.commit===process.env.SOURCE_SHA && p.target==="qpueblo");'
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-approved/publication-package.json")); assert(p.publicationApproved===true && p.cleanRebuild===true && p.commit===process.env.SOURCE_SHA && p.target==="qpueblo");'
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/qp-wrangler/node_modules/.bin/wrangler" pages deploy qp-approved --project-name=qpueblo --branch=main --commit-hash="$SOURCE_SHA"
       - name: Verify every production file against the approved artifact
