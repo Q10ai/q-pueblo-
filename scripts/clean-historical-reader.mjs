@@ -39,7 +39,7 @@ function safePublicLink(value){
  }catch{return null;}
 }
 export function cleanHistoricPage(legacyPath,source,{asOf='2026-11-22'}={}){
- if(!/^[a-z0-9][a-z0-9_.-]{1,120}\.html$/.test(legacyPath)||
+ if(!/^(?:research\/)?[a-z0-9][a-z0-9_.-]{1,120}\.html$/.test(legacyPath)||
   ['index.html','404.html'].includes(legacyPath)||
   typeof source!=='string'||source.length>1500000)throw Error('Unapproved bounded public archive page');
  const sourceHash=createHash('sha256').update(source,'utf8').digest('hex');
