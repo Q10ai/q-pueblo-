@@ -65,6 +65,24 @@ for(const name of fs.readdirSync(ROOT).filter(x=>/^[a-z0-9][a-z0-9_.-]+\.html$/.
   archiveSkipped.push(name);
  }
 }
+// Migrate the one previously public deep research page at its historical URL.
+const oldResearchDir=path.join(ROOT,'research');
+if(fs.existsSync(oldResearchDir)&&fs.statSync(oldResearchDir).isDirectory()){
+ for(const name of fs.readdirSync(oldResearchDir).filter(x=>/^[a-z0-9][a-z0-9_.-]+\\.html$/.test(x)).sort()){
+  const oldPath='research/'+name;
+  try{
+   const original=fs.readFileSync(path.join(oldResearchDir,name),'utf8');
+   const archival=cleanHistoricPage(oldPath,original);
+   write(oldPath,archival.html);
+   historical.push({route:'/'+oldPath,originalContentSha256:archival.originalHash,
+    oldByteCount:Buffer.byteLength(original),
+    migratedBodyCharacters:archival.bodyCharacters,
+    externalReferences:archival.externalSourceLinkCount,
+    truncated:archival.truncated,
+    archiveState:'HISTORICAL_PUBLIC_FILE_NOT_CURRENT_VERIFIED'});
+  }catch{archiveSkipped.push(oldPath);}
+ }
+}
 // Keep the former public homepage readable at the documented historical URL.
 try{
  const oldHome=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
