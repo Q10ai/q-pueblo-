@@ -81,7 +81,8 @@
       "description": "Check claims and compare possible choices",
       "slugs": [
         "media",
-        "solutions"
+        "solutions",
+        "kos"
       ]
     }
   ]

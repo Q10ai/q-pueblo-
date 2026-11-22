@@ -253,3 +253,11 @@ header.site .brand img{width:43px;height:40px}
  #explore .story-entry .tile-title{font-size:.82rem}
  #explore .story-entry .tile-question{font-size:.65rem}
 }
+
+/* One current issues tile followed by the complete 5-by-5 subject grid. */
+#explore .current-issue-entry{display:grid;grid-template-columns:minmax(0,1fr);margin:.4rem 0 1.1rem}
+#explore .current-issue-entry .subject-tile.story-entry{min-height:182px}
+#explore .current-issue-entry .story-entry[data-scene="riverwalk"] .art{background-image:url("/assets/pueblo-entry-art.webp");background-position:center;background-size:cover}
+#explore .all-subjects-title{margin:.8rem 0 .8rem;font-size:1.2rem;color:#ffecbd}
+#explore .story-entry[data-scene="kos"] .art{background-image:url("/assets/pueblo-report-art.webp");background-position:center;background-size:cover}
+@media(max-width:650px){#explore .current-issue-entry .subject-tile.story-entry{min-height:174px}}

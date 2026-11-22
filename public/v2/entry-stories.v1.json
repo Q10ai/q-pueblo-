@@ -42,6 +42,16 @@
     },
     {
       "order": 4,
+      "slug": "energy",
+      "question": "Why might your utility bill change?",
+      "story": "A utility may ask to raise rates, but regulators review the request. See the proposal, the decision, and possible costs.",
+      "visualAnchor": "Pueblo power lines and industrial skyline",
+      "scene": "energy",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 5,
       "slug": "money",
       "question": "Where does public money go?",
       "story": "A budget shows a plan, not the final bill. Follow approvals, contracts, spending, and what the public actually gets.",
@@ -51,22 +61,12 @@
       "visualNature": "illustration, not documentary photo"
     },
     {
-      "order": 5,
+      "order": 6,
       "slug": "water",
       "question": "Where does Pueblo's water come from?",
       "story": "Homes, farms, and businesses share a complex water system. See how the Arkansas River, Pueblo Reservoir, and water rights connect.",
       "visualAnchor": "Pueblo Reservoir and Arkansas River basin",
       "scene": "reservoir",
-      "language": "plain-English grade 9 target",
-      "visualNature": "illustration, not documentary photo"
-    },
-    {
-      "order": 6,
-      "slug": "energy",
-      "question": "Why might your utility bill change?",
-      "story": "A utility may ask to raise rates, but regulators review the request. See the proposal, the decision, and possible costs.",
-      "visualAnchor": "Pueblo power lines and industrial skyline",
-      "scene": "energy",
       "language": "plain-English grade 9 target",
       "visualNature": "illustration, not documentary photo"
     },
@@ -257,6 +257,16 @@
       "story": "People need privacy, clear answers, and a way to appeal. Learn how human review and safeguards should work.",
       "visualAnchor": "Pueblo civic records and human oversight",
       "scene": "ai-rights",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 26,
+      "slug": "kos",
+      "question": "How can I research a Pueblo question?",
+      "story": "Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "visualAnchor": "Pueblo public library, records and regional research",
+      "scene": "kos",
       "language": "plain-English grade 9 target",
       "visualNature": "illustration, not documentary photo"
     }
