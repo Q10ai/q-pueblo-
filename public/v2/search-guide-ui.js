@@ -99,6 +99,7 @@
   c.open=true;c.list.hidden=false;c.input.setAttribute("aria-expanded","true");setActive(c,-1);
  }
  for(const c of configs){
+  c.input.closest("form")?.addEventListener("submit",()=>close(c));
   c.input.addEventListener("focus",()=>render(c));
   c.input.addEventListener("input",()=>render(c));
   c.input.addEventListener("keydown",e=>{
