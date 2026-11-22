@@ -5,6 +5,8 @@ on:
       - main
     paths:
       - "rebuild/**"
+      - "functions/api/kos/discover.js"
+      - "scripts/prepare-kos-functions.mjs"
       - "docs/**"
       - "README.md"
       - "DEPLOY-CLOUDFLARE.md"
@@ -57,6 +59,12 @@ jobs:
         run: node scripts/check-v2-content-integrity.mjs
       - name: Legacy and v2 route inventory
         run: node scripts/check-site-inventory.mjs
+      - name: Check controlled KOS public metadata endpoint and isolated function package
+        run: |
+          node --check functions/api/kos/discover.js
+          node --check scripts/prepare-kos-functions.mjs
+          node scripts/prepare-kos-functions.mjs --out "$RUNNER_TEMP/qp-kos-function-candidate"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const j=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-kos-function-candidate/kos-function-stage.json")); assert.equal(j.defaultOff,true); assert.equal(j.noLegacyFunctionsIncluded,true); assert.deepEqual(j.allowedFunctions,["/api/kos/discover"]);'
       - name: Prepare exact review bundle with the v2 homepage at root
         run: node scripts/prepare-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-v2-candidate"
       - name: Check isolated clean v2-only package and identify missing migrations
