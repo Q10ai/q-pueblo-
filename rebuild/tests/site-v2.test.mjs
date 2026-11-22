@@ -74,3 +74,13 @@ test("no old homepage assets or private research engine details are exposed in p
  assert(read("../../public/v2/detail.js").includes("Legacy Learning, Quilt and questions to explore"));
  assert(read("../../public/v2/site.js").includes("data-entry-card"));
 });
+
+test("Agricultural overtime is reached through Agriculture, not the featured Now tile",()=>{
+ const issue=watch.secondaryItems.find(i=>i.slug==="ag-overtime-2027");
+ assert(issue&&issue.subjects.includes("agriculture"));
+ assert(!watch.items.some(i=>i.slug===issue.slug));
+ assert(!read("../../public/v2/now.js").includes("data.secondaryItems?.length"));
+ assert(!read("../../public/v2/kos/now.html").includes("issue-ag-overtime-2027.html"));
+ assert(read("../../public/v2/kos/agriculture.html").includes("/v2/read/issue-ag-overtime-2027.html"));
+ assert(read("../../public/v2/read/subject-agriculture.html").includes("/v2/read/issue-ag-overtime-2027.html"));
+});
