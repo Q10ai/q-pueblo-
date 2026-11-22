@@ -53,13 +53,6 @@ const renderCard=(item,index)=>{
   const grid=node("div",null,"change-grid");
   data.items.forEach((item,index)=>grid.append(renderCard(item,index)));
   lead.append(grid);root.append(lead);
-  if(data.secondaryItems?.length){
-   const more=node("section");more.append(node("h2","Other developments to follow"));
-   line(more,"Additional dated investigations remain available; a story outside the Top 10 is not less deserving of accurate coverage.");
-   const list=node("ul",null,"source-list");
-   for(const item of data.secondaryItems){const li=node("li");li.append(anchor(item.title,item.slug));li.append(node("span"," — "+item.stateLabel));list.append(li);}
-   more.append(list);root.append(more);
-  }
   const archive=node("section");archive.append(node("h2","Explore all Q Pueblo investigations and research"));
   line(archive,"The Top 10 is a short editorial selection, not the whole collection. Q Pueblo also has historical issue records, connected issue records, curated source-linked reports and living investigations. These collections overlap; their counts must not be added together.");
   const resources=node("ul",null,"source-list");
