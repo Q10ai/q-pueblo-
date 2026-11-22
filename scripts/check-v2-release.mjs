@@ -85,6 +85,8 @@ assert(read("v2/kos/sources.html").includes("Where Q Pueblo knowledge comes from
 assert(read("v2/kos/ask.html").includes("Ask KOS. Start with an answer."),"Answer-first KOS route missing");
 assert(read("v2/kos/ask.html").includes("/v2/kos-research-core.js"),"KOS research adapter missing");
 assert(read("v2/kos/ask.html").includes("id=\"ask-kos-consent\""),"Public provider query consent missing");
+assert(read("v2/kos/ask.html").includes("id=\"ask-kos-paper-consent\""),"Missing separate governed-report consent");
+assert(read("v2/kos/ask.html").includes("/v2/kos-paper-ui.js"),"Governed Q report reader not linked");
 assert(json("v2/kos/public-search-categories.v1.json").sourceFamilyCount===61,"Missing existing public source-family coverage");
 assert(json("v2/public-resources.v1.json").indexedResourceCount===35,"Missing existing curated source projection");
 assert(json("v2/kos/source-boundaries.v1.json").sourceFamilies.length>=7,"Source registry is incomplete");
