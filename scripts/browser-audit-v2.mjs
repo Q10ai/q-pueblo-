@@ -56,9 +56,9 @@ try{
     if(violations.some(v=>["critical","serious"].includes(v.severity)))issues.push("serious-axe");
     if(r.name==="home"){
       const count=await page.locator("[data-entry-card]").count();
-      if(count!==25)issues.push("missing-entry-tiles");
-      if(await page.locator(".tile-question").count()!==25)issues.push("missing-plain-story-questions");
-      if(await page.locator(".story-entry .tile-description").count()!==25)issues.push("missing-plain-story-descriptions");
+      if(count!==26)issues.push("missing-entry-tiles");
+      if(await page.locator(".tile-question").count()!==26)issues.push("missing-plain-story-questions");
+      if(await page.locator(".story-entry .tile-description").count()!==26)issues.push("missing-plain-story-descriptions");
       const hero=page.locator(".hero-banner img");
       if(await hero.count()!==1||await hero.evaluate(el=>el.naturalWidth<600))issues.push("pueblo-hero-failed");
       const features=await page.locator(".change-card").count();
@@ -66,9 +66,9 @@ try{
       const search=page.locator("#subject-search");
       await search.fill("grandparents");
       const countVisible=await page.locator("[data-entry-card]:visible").count();
-      if(countVisible<1||countVisible>=25)issues.push("search-filter-failed");
+      if(countVisible<1||countVisible>=26)issues.push("search-filter-failed");
       await search.fill("");
-      if(await page.locator("[data-entry-card]:visible").count()!==25)issues.push("search-clear-failed");
+      if(await page.locator("[data-entry-card]:visible").count()!==26)issues.push("search-clear-failed");
       await search.fill("watre");
       if(await page.locator("[data-entry-card]:visible").count()<1)issues.push("typo-recovery-failed");
       await search.fill("");
@@ -113,7 +113,8 @@ try{
     }
     if(r.name==="now"){
       if(await page.locator(".change-card").count()!==10)issues.push("now-feature-count");
-      if(!await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues");
+      if(await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues-must-be-under-subject");
+      if(await page.locator('a[href*="issue-ag-overtime-2027.html"]').count())issues.push("agricultural-report-must-not-be-featured");
     }
     if(r.name==="library"){
       const input=page.locator('#library-query');

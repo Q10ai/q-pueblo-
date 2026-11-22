@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read=p=>fs.readFileSync(p,'utf8');
-const slugs=["now","governance","ai","money","water","energy","help","economy","housing","healthcare","social","education","safety","law","infrastructure","agriculture","environment","state-federal","recreation","culture","history","places","media","solutions","ai-rights"];
+const slugs=["now","governance","ai","money","water","energy","help","economy","housing","healthcare","social","education","safety","law","infrastructure","agriculture","environment","state-federal","recreation","culture","history","places","media","solutions","ai-rights","kos"];
 test('public KOS subject pages do not expose build labels or internal review deadlines',()=>{
- assert.equal(slugs.length,25);
+ assert.equal(slugs.length,26);
  for(const slug of slugs){
   const page=read('public/v2/kos/'+slug+'.html');
   for(const phrase of ['Clean v2 civic projection','Editorial snapshot','Review due:','not a live AI answer','not certified as a complete independently verified report','No live AI or publication action occurs','Ask KOS to research this question']){

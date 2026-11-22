@@ -46,17 +46,20 @@ test("exactly 25 direct subject guides are available, with governance AI money w
  assert.deepEqual(subject.subjects.slice(0,4).map(s=>s.slug),["governance","ai","money","water"]);
  assert(subject.subjects.find(x=>x.slug==="economy").subtopics.some(x=>/coordination/i.test(x)));
 });
-test("review preview includes ten featured reports and all 25 visible entrances",()=>{
+test("review preview includes ten featured reports and all 26 visible entrances",()=>{
  const home=read("../../public/v2/index.html");
  assert.equal((home.match(/class="change-card"/g)||[]).length,0);
  assert(home.includes('href="/v2/kos/now.html"'));
  assert(read("../../public/v2/now.html").includes('id="now-root"'));
  assert(read("../../public/v2/now.js").includes('"./now-2027.json"'));
- assert.equal((home.match(/data-entry-card/g)||[]).length,25);
- assert.equal((home.match(/data-subject-card/g)||[]).length,24);
+ assert.equal((home.match(/data-entry-card/g)||[]).length,26);
+ assert.equal((home.match(/data-subject-card/g)||[]).length,25);
  assert(watch.items.some(i=>i.slug==="regional-jobs-coordination-2027"));
  assert(watch.items.some(i=>i.slug==="ai-records-transition-2027"));
  assert(home.includes('href="/v2/kos/economy.html"'));
+ assert(home.includes('href="/v2/kos/kos.html"'));
+ assert(home.indexOf('href="/v2/kos/energy.html"')<home.indexOf('href="/v2/kos/money.html"'));
+ assert.equal(subject.subjects.reduce((n,s)=>n+s.subtopics.length,0),176);
  const detail=read("../../public/v2/detail.js");
  assert(detail.includes("whoDoesWhat"));
  assert(detail.includes("LEAP: practical options and future choices"));
@@ -73,4 +76,14 @@ test("no old homepage assets or private research engine details are exposed in p
  assert(read("../../public/v2/subject.html").includes("./detail.js"));
  assert(read("../../public/v2/detail.js").includes("Legacy Learning, Quilt and questions to explore"));
  assert(read("../../public/v2/site.js").includes("data-entry-card"));
+});
+
+test("Agricultural overtime is reached through Agriculture, not the featured Now tile",()=>{
+ const issue=watch.secondaryItems.find(i=>i.slug==="ag-overtime-2027");
+ assert(issue&&issue.subjects.includes("agriculture"));
+ assert(!watch.items.some(i=>i.slug===issue.slug));
+ assert(!read("../../public/v2/now.js").includes("data.secondaryItems?.length"));
+ assert(!read("../../public/v2/kos/now.html").includes("issue-ag-overtime-2027.html"));
+ assert(read("../../public/v2/kos/agriculture.html").includes("/v2/read/issue-ag-overtime-2027.html"));
+ assert(read("../../public/v2/read/subject-agriculture.html").includes("/v2/read/issue-ag-overtime-2027.html"));
 });

@@ -12,18 +12,18 @@ const html=read("index.html");
 const guided=read("search-explorer.js");
 const detail=read("detail.js");
 const subjectsBySlug=new Map(subjects.map(s=>[s.slug,s]));
-const allEntries=new Set(["now",...subjects.filter(s=>s.slug!=="kos").map(s=>s.slug)]);
+const allEntries=new Set(["now",...subjects.map(s=>s.slug)]);
 
-test("seven guided areas partition exactly 25 visible entry points",()=>{
+test("seven guided areas partition exactly 26 visible entry points",()=>{
  assert.equal(levels.groups.length,7);
  const slugs=levels.groups.flatMap(g=>g.slugs);
- assert.equal(slugs.length,25);
+ assert.equal(slugs.length,26);
  assert.deepEqual(new Set(slugs),allEntries);
- assert.equal(new Set(slugs).size,25);
+ assert.equal(new Set(slugs).size,26);
  assert.equal(new Set(levels.groups.map(g=>g.id)).size,7);
- assert.equal(stories.length,25);
- assert.deepEqual(stories.map(s=>s.slug),["now",...subjects.filter(s=>s.slug!=="kos").map(s=>s.slug)]);
- assert.equal((html.match(/data-entry-card\b/g)||[]).length,25);
+ assert.equal(stories.length,26);
+ assert.deepEqual(stories.map(s=>s.slug),["now","governance","ai","energy","money",...subjects.map(s=>s.slug).filter(s=>!["governance","ai","energy","money"].includes(s))]);
+ assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);
  assert(!html.includes('id="now"'));
 });
 
@@ -38,7 +38,7 @@ test("each entry starts with a short question and a Pueblo-grounded story",()=>{
   assert.equal(e.visualNature,"illustration, not documentary photo");
   if(e.slug!=="now")assert(subjectsBySlug.has(e.slug));
  }
- assert.equal((html.match(/class="tile-question"/g)||[]).length,25);
+ assert.equal((html.match(/class="tile-question"/g)||[]).length,26);
  assert(html.includes('src="/assets/pueblo-riverwalk-hero.webp"'));
  assert(html.includes("Search Pueblo stories"));
 });
@@ -70,7 +70,7 @@ test("all related issues and subject topic paths resolve in the saved evidence i
   assert((i.relatedWatchKeys||[]).every(s=>ids.has(s)),"Broken connected issue "+i.slug);
   assert(i.sources?.length>0,"Source records missing for "+i.slug);
  }
- assert(html.includes('href="/v2/read/subject-kos.html"'),"Keep Ask Q outside the 25 main tiles");
+ assert(html.includes('href="/v2/kos/kos.html"'),"Keep the full KOS research guide accessible");
 });
 
 test("local guided search has a safe offline fallback and no local tracking",()=>{

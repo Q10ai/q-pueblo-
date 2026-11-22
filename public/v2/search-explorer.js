@@ -70,8 +70,8 @@
   const features=[...(issuesData.items||[]),...(issuesData.secondaryItems||[])];
   const groups=catalog.groups||[];
   const chosen=groups.flatMap(g=>g.slugs||[]);
-  const expected=new Set(["now",...(subjectsData.subjects||[]).filter(s=>s.slug!=="kos").map(s=>s.slug)]);
-  if(groups.length===0||chosen.length!==25||new Set(chosen).size!==25||chosen.some(s=>!expected.has(s)))throw Error("Entry inventory mismatch");
+  const expected=new Set(["now",...(subjectsData.subjects||[]).map(s=>s.slug)]);
+  if(groups.length===0||chosen.length!==26||new Set(chosen).size!==26||chosen.some(s=>!expected.has(s)))throw Error("Entry inventory mismatch");
 
   const showViews=(selection)=>{
    state.topic=selection;
@@ -91,7 +91,7 @@
     out.push(link("Check the original sources","See records and publication dates",issueLink(issue.slug,"sources")));
    }else if(state.subject?.slug==="now"){
     out.push(groupTitle("The whole Now page"));
-    out.push(link("See all 2027 developments","Top 10 featured stories and other connected changes","/v2/now.html","Start here"));
+    out.push(link("See all 2027 developments","Top 10 featured stories","/v2/now.html","Start here"));
     out.push(link("Browse other Pueblo subjects","Find deeper connections across the region","/v2/index.html#explore"));
    }else{
     const slug=state.subject.slug;
@@ -123,10 +123,6 @@
     out.push(option("All current developments","See what's being watched across Pueblo",()=>showViews({kind:"now",label:"All current developments"}),"Overview"));
     out.push(groupTitle("Top 10 important developments"));
     for(const issue of issuesData.items||[])out.push(option(issue.title,issue.stateLabel,()=>showViews({kind:"issue",label:issue.title,item:issue}),"Issue"));
-    if(issuesData.secondaryItems?.length){
-     out.push(groupTitle("More connected developments"));
-     for(const issue of issuesData.secondaryItems)out.push(option(issue.title,issue.stateLabel,()=>showViews({kind:"issue",label:issue.title,item:issue}),"Connected issue"));
-    }
    }else{
     out.push(groupTitle("Understand the whole subject"));
     out.push(option("Start with the full story",teaser.get(s.slug)?.story||s.description,()=>showViews({kind:"overview",label:"Full subject story"}),"Overview"));
@@ -151,7 +147,7 @@
     const s=subjectMap.get(slug);
     const t=teaser.get(slug);
     const connected=features.filter(issue=>sameSubject(issue,s.slug)).length;
-    const count=s.slug==="now"?features.length+" dated developments":
+    const count=s.slug==="now"?(issuesData.items||[]).length+" dated developments":
       s.subtopics.length+" topics"+(connected?" · "+connected+" linked issues":"");
     return option(s.title,t?.question||s.description,()=>showTopics(s),count);
    });
@@ -164,7 +160,7 @@
   status.textContent="Choose an area to see the Pueblo subjects inside it. You can change any earlier choice.";
   root.dataset.ready="true";
  }).catch(()=>{
-  choices[0].replaceChildren(mk("p","The guided list cannot load right now. You can still use keyword search or the 25 subject tiles below."));
+  choices[0].replaceChildren(mk("p","The guided list cannot load right now. You can still use keyword search or the 26 entry tiles below."));
   status.textContent="Guided browsing is unavailable; no results were created from missing data.";
  });
 })();

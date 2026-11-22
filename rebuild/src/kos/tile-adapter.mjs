@@ -20,7 +20,7 @@ function publicSafeText(s){return typeof s==='string'&&s.length>0&&!/(?:\bsk-[a-
  */
 export function buildTileKOSProjection({slug,entries,subjects,watch,packet=null}){
  assert(pattern.test(slug||''),'A safe v2 tile slug is required');
- assert(Array.isArray(entries)&&entries.length===25,'Exact 25-entry v2 outline required');
+ assert(Array.isArray(entries)&&entries.length===26,'Exact 26-entry v2 outline required');
  assert(Array.isArray(subjects)&&subjects.length===25,'Exact 25 v2 subject identities required');
  assert(entries[0]?.slug==='now'&&unique(entries.map(e=>e.slug)),'Entry identity or order mismatch');
  assert(watch&&Array.isArray(watch.items)&&watch.items.length===10&&
@@ -29,10 +29,10 @@ export function buildTileKOSProjection({slug,entries,subjects,watch,packet=null}
  assert(entry&&publicSafeText(entry.question)&&publicSafeText(entry.story),'Tile has no authored v2 story');
  const subject=subjects.find(s=>s.slug===slug);
  assert(slug==='now'||subject,'Non-Now tile has no v2 subject');
- assert(subjects.some(s=>s.slug==='kos')&&!entries.some(e=>e.slug==='kos'),'KOS cannot become a 26th tile');
+ assert(subjects.some(s=>s.slug==='kos')&&entries.some(e=>e.slug==='kos'),'KOS must be included as the 25th subject tile');
  const all=[...watch.items,...watch.secondaryItems];
  assert(unique(all.map(i=>i.id)),'Duplicate current issue IDs');
- const relevant=slug==='now'?all:all.filter(i=>i.subjects.includes(slug));
+ const relevant=slug==='now'?watch.items:all.filter(i=>i.subjects.includes(slug));
  const featuredSet=new Set(watch.items.map(i=>i.id));
  const links=relevant.map(i=>({
   id:i.id,slug:i.slug,title:i.title,

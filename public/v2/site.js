@@ -68,7 +68,7 @@
   const terms=[...new Set(raw.split(" ").filter(x=>x&&!filler.has(x)))].slice(0,8);
   if(!terms.length){
    for(const record of records)record.card.hidden=false;
-   if(message)message.textContent="All 25 Pueblo stories are available below.";
+   if(message)message.textContent="All 26 Pueblo entries are available below.";
    return;
   }
   const scored=records.map(record=>{
@@ -88,11 +88,11 @@
  filter();
 })();
 
-// Optional local suggestion layer; native 25-tile search still works if it cannot load.
+// Optional local suggestion layer; native 26-tile search still works if it cannot load.
 (()=>{const script=document.createElement('script');script.src='/v2/search-guide-ui.js';script.defer=true;document.head.append(script);})();
 
 
-// The 25 tile routes remain unchanged; Ask KOS is an optional answer gateway.
+// The 26 tile routes stay within the reviewed public subject catalog; Ask KOS is an optional answer gateway.
 (()=>{const link=document.createElement('a');link.href='/v2/kos/ask.html';
  link.textContent='Search Pueblo research';
  const nav=document.querySelector('.site .nav-links');
