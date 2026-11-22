@@ -44,6 +44,17 @@ for(const asset of art){
  if(!fs.existsSync(from))throw Error('Required Pueblo artwork absent: '+asset);
  write('assets/'+asset,fs.readFileSync(from));
 }
+
+const subjectArt=["elections","government","future","budgets","water-energy","utility-rates","community-action","economy","housing","healthcare","winter-housing","education-health","safety","legal-accountability","transport","agriculture","wildfire-recovery","state-federal","learning","heritage","industrial-investment","passenger-rail","research-tools","twin","surveillance"];
+if(new Set(subjectArt).size!==25)throw Error('Twenty-five unique subject art files required');
+for(const id of subjectArt){
+ const relative='subject-icons/'+id+'.webp';
+ const from=path.join(ROOT,'assets',relative);
+ if(!fs.existsSync(from)||fs.statSync(from).size<1000)throw Error('Subject tile art missing: '+relative);
+ write('assets/'+relative,fs.readFileSync(from));
+}
+// These files are already public illustrations; original rights and public-use rules remain unchanged.
+
 write('_headers',fs.readFileSync('public/_headers'));
 // Retain old PUBLIC reference URLs without old scripts, style, forms or data
 // fetches. These newly rendered noindex pages are historical, not current.
