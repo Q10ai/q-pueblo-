@@ -30,7 +30,7 @@ function visit(dir){
  }
 }
 visit(root);
-const notice='<div role="note" aria-label="Q Pueblo public test build" style="background:#fff0bb;color:#1c1b22;padding:.55rem .8rem;font:600 14px/1.45 system-ui,sans-serif;text-align:center;border-bottom:2px solid #61468b;position:relative;z-index:2">Q PUEBLO PUBLIC TEST BUILD · For library technical review · Research is dated and may be unverified · Do not rely on this preview for decisions · <a style="color:#1b4678;text-decoration:underline" href="/v2/kos/sources.html">Source boundaries</a></div>';
+const notice='<div role="note" aria-label="Q Pueblo preview" style="background:#111e3a;color:#ffdb92;padding:.3rem .75rem;font:600 12px/1.35 system-ui,sans-serif;text-align:center;border-bottom:1px solid #b58b52">Q Pueblo preview · Check source dates · <a style="color:#c6ecf0" href="/v2/kos/sources.html">About sources</a></div>';
 for(const full of files){
  let html=fs.readFileSync(full,'utf8');
  if(!/<body\b/i.test(html)||!/<head\b/i.test(html))throw Error('HTML structural gate '+full);
