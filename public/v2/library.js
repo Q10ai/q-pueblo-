@@ -40,3 +40,7 @@
 
 // Optional local guided suggestions; full public-library search remains independent.
 (()=>{const script=document.createElement('script');script.src='/v2/search-guide-ui.js';script.defer=true;document.head.append(script);})();
+
+// Existing curated public libraries and original-source directory; separate from
+// local full-text results to prevent external links being misread as site reports.
+(()=>{const script=document.createElement('script');script.src='/v2/public-resource-search.js';script.defer=true;document.head.append(script);})();
