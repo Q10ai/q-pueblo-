@@ -20,6 +20,8 @@ on:
       - "scripts/build-v2-publication.mjs"
       - "scripts/*publication*.mjs"
       - ".github/workflows/validate-v2-rebuild.yml"
+      - ".github/workflows/browser-audit.yml"
+      - ".github/workflows/pages-deployment.yml"
   pull_request:
     paths:
       - "rebuild/**"
@@ -34,6 +36,8 @@ on:
       - "scripts/build-v2-publication.mjs"
       - "scripts/*publication*.mjs"
       - ".github/workflows/validate-v2-rebuild.yml"
+      - ".github/workflows/browser-audit.yml"
+      - ".github/workflows/pages-deployment.yml"
 permissions:
   contents: read
 jobs:

@@ -5,12 +5,16 @@ on:
     paths:
       - 'public/**'
       - 'scripts/browser-audit.mjs'
+      - 'scripts/prepare-clean-v2-publication.mjs'
+      - 'scripts/prepare-v2-publication.mjs'
       - '.github/workflows/browser-audit.yml'
   push:
     branches: [main]
     paths:
       - 'public/**'
       - 'scripts/browser-audit.mjs'
+      - 'scripts/prepare-clean-v2-publication.mjs'
+      - 'scripts/prepare-v2-publication.mjs'
       - '.github/workflows/browser-audit.yml'
 permissions:
   contents: read
