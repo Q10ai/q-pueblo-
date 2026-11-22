@@ -90,3 +90,11 @@
 
 // Optional local suggestion layer; native 25-tile search still works if it cannot load.
 (()=>{const script=document.createElement('script');script.src='/v2/search-guide-ui.js';script.defer=true;document.head.append(script);})();
+
+
+// The 25 tile routes remain unchanged; Ask KOS is an optional answer gateway.
+(()=>{const link=document.createElement('a');link.href='/v2/kos/ask.html';
+ link.textContent='Ask KOS — connected research';
+ const nav=document.querySelector('.site .nav-links');
+ if(nav)nav.append(link);
+})();
