@@ -36,3 +36,10 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory public > "$RUNNER_TEMP/qp-server.log" 2>&1 &
           for n in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break || sleep 1; done
           node scripts/browser-audit.mjs
+      - name: Enforce the 25-tile and 10-featured-plus-secondary v2 contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f public/v2/now-2027.json ]]; then
+            node scripts/check-v2-release.mjs
+          fi

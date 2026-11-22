@@ -16,6 +16,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      production_mode: ${{ steps.mode.outputs.production_mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +25,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Preserve the human-approved publication channel once active
+        id: mode
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 20 -H 'Cache-Control: no-cache' https://qpueblo.pages.dev/deployment-revision.json -o "$RUNNER_TEMP/qp-current-revision.json"
+          python - <<'PY'
+          import json,os,re
+          d=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'qp-current-revision.json')))
+          assert d['target']=='qpueblo' and re.fullmatch('[a-f0-9]{40}',d['commit'])
+          rid=d['releaseId']
+          assert rid.startswith('QP-V2-') or rid.startswith('QP-PUBLIC-'), 'Unknown live release channel'
+          # A merged, unreviewed v2 candidate must never be deployed as a legacy
+          # release. The dedicated human-approved v2 workflow owns that channel.
+          mode='human-v2' if rid.startswith('QP-V2-') else 'legacy'
+          if mode=='legacy' and os.path.isdir('public/v2'):
+              mode='hold-unapproved-v2'
+              print('V2 draft detected on main; automatic legacy deploy held until human-approved v2 publication')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('production_mode='+mode+'\n')
+          PY
       - name: Validate the public static release
         shell: bash
         run: |
@@ -62,7 +86,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   deploy:
-    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.validate.outputs.production_mode == 'legacy'
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -104,6 +128,7 @@ jobs:
               assert json.load(response)['commit']['sha']==receipt['commit'], 'A newer main revision exists; refusing stale deployment'
           PY
       - name: Deploy only to existing qpueblo Pages project
+        id: publish_legacy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -111,13 +136,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Re-read inside the production concurrency lock. Validation may have
+          # finished before a newer human-approved v2 publication was queued.
+          curl -fsSL --retry 2 --max-time 20 -H 'Cache-Control: no-cache' https://qpueblo.pages.dev/deployment-revision.json -o "$RUNNER_TEMP/qp-current-locked.json"
+          channel=$(python -c 'import json,os; d=json.load(open(os.environ["RUNNER_TEMP"]+"/qp-current-locked.json")); assert d["target"]=="qpueblo"; print("human-v2" if d["releaseId"].startswith("QP-V2-") else "legacy" if d["releaseId"].startswith("QP-PUBLIC-") else "unknown")')
+          if [[ "$channel" == human-v2 ]]; then
+            echo 'deployed=false' >> "$GITHUB_OUTPUT"
+            echo 'Human-approved v2 channel is active; legacy deployment skipped.'
+            exit 0
+          fi
+          [[ "$channel" == legacy ]]
           if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
             echo "::error::Required Cloudflare repository secrets are missing (values never printed)."
             exit 1
           fi
           cd "$RUNNER_TEMP/qpueblo-publish"
           "$RUNNER_TEMP/qpueblo-wrangler/node_modules/.bin/wrangler" pages deploy site --project-name=qpueblo --branch=main --commit-hash="$GITHUB_SHA"
+          echo 'deployed=true' >> "$GITHUB_OUTPUT"
       - name: Confirm exact production revision and new routes
+        if: steps.publish_legacy.outputs.deployed == 'true'
         shell: bash
         run: |
           set -euo pipefail

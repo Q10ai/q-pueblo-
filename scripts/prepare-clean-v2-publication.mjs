@@ -1,0 +1,258 @@
+// Q Pueblo CLEAN v2-only static release builder and migration verifier.
+// Never deploys. Old release remains an independent rollback artifact.
+// Candidate contains NO legacy public HTML, directories or research database.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {validateApproval} from './publication-approval.mjs';
+import {cleanHistoricPage} from './clean-historical-reader.mjs';
+
+const ROOT=path.resolve('public');
+const arg=key=>{const i=process.argv.indexOf(key);return i<0?null:process.argv[i+1]};
+const candidate=process.argv.includes('--candidate');
+const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const out=path.resolve(arg('--out')||'clean-v2-stage');
+const hash=data=>crypto.createHash('sha256').update(data).digest('hex');
+const fileHashes=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(x=>{
+ const p=path.join(dir,x.name);
+ if(x.isSymbolicLink())throw Error('Symlink prohibited from release');
+ return x.isDirectory()?fileHashes(p):[{path:path.relative(out,p).replaceAll(path.sep,'/'),sha256:hash(fs.readFileSync(p))}];
+});
+const write=(file,data)=>{
+ const p=path.join(out,file);fs.mkdirSync(path.dirname(p),{recursive:true});
+ fs.writeFileSync(p,data);
+};
+const read=file=>fs.readFileSync(path.join(out,file),'utf8');
+if(!/^[a-f0-9]{40}$/.test(sha))throw Error('Exact commit required');
+if(fs.existsSync(out)&&fs.readdirSync(out).length)throw Error('Stage output must be an empty directory');
+if(out===process.cwd())throw Error('Output cannot replace checkout');
+if(out===ROOT||out.startsWith(ROOT+path.sep))throw Error('Release output cannot modify public source tree');
+if(!candidate&&execFileSync('git',['status','--porcelain','--untracked-files=all'],{encoding:'utf8'}).trim())throw Error('Approved release requires exact clean source checkout');
+let approval=null;
+if(!candidate){
+ const file=arg('--approval');
+ if(!file)throw Error('Explicit per-issue human approval required');
+ approval=JSON.parse(fs.readFileSync(file,'utf8'));
+ validateApproval(approval,sha,JSON.parse(fs.readFileSync('public/v2/now-2027.json','utf8')));
+}
+fs.mkdirSync(out,{recursive:true});
+fs.cpSync('public/v2',path.join(out,'v2'),{recursive:true,dereference:false});
+const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-entry-art.webp'];
+for(const asset of art){
+ const from=path.join(ROOT,'assets',asset);
+ if(!fs.existsSync(from))throw Error('Required Pueblo artwork absent: '+asset);
+ write('assets/'+asset,fs.readFileSync(from));
+}
+
+const subjectArt=["elections","government","future","budgets","water-energy","utility-rates","community-action","economy","housing","healthcare","winter-housing","education-health","safety","legal-accountability","transport","agriculture","wildfire-recovery","state-federal","learning","heritage","industrial-investment","passenger-rail","research-tools","twin","surveillance"];
+if(new Set(subjectArt).size!==25)throw Error('Twenty-five unique subject art files required');
+for(const id of subjectArt){
+ const relative='subject-icons/'+id+'.webp';
+ const from=path.join(ROOT,'assets',relative);
+ if(!fs.existsSync(from)||fs.statSync(from).size<1000)throw Error('Subject tile art missing: '+relative);
+ write('assets/'+relative,fs.readFileSync(from));
+}
+// These files are already public illustrations; original rights and public-use rules remain unchanged.
+
+write('_headers',fs.readFileSync('public/_headers'));
+// Retain old PUBLIC reference URLs without old scripts, style, forms or data
+// fetches. These newly rendered noindex pages are historical, not current.
+const historical=[],archiveSkipped=[];
+for(const name of fs.readdirSync(ROOT).filter(x=>/^[a-z0-9][a-z0-9_.-]+\.html$/.test(x)&&
+  !['index.html','404.html'].includes(x)).sort()){
+ try{
+  const original=fs.readFileSync(path.join(ROOT,name),'utf8');
+  const archival=cleanHistoricPage(name,original);
+  write(name,archival.html);
+  historical.push({route:archival.originalRoute,
+   originalContentSha256:archival.originalHash,
+   oldByteCount:Buffer.byteLength(original),
+   migratedBodyCharacters:archival.bodyCharacters,
+   externalReferences:archival.externalSourceLinkCount,
+   truncated:archival.truncated,
+   archiveState:'HISTORICAL_PUBLIC_FILE_NOT_CURRENT_VERIFIED'});
+ }catch{
+  archiveSkipped.push(name);
+ }
+}
+// Migrate the one previously public deep research page at its historical URL.
+const oldResearchDir=path.join(ROOT,'research');
+if(fs.existsSync(oldResearchDir)&&fs.statSync(oldResearchDir).isDirectory()){
+ for(const name of fs.readdirSync(oldResearchDir).filter(x=>/^[a-z0-9][a-z0-9_.-]+\.html$/.test(x)).sort()){
+  const oldPath='research/'+name;
+  try{
+   const original=fs.readFileSync(path.join(oldResearchDir,name),'utf8');
+   const archival=cleanHistoricPage(oldPath,original);
+   write(oldPath,archival.html);
+   historical.push({route:'/'+oldPath,originalContentSha256:archival.originalHash,
+    oldByteCount:Buffer.byteLength(original),
+    migratedBodyCharacters:archival.bodyCharacters,
+    externalReferences:archival.externalSourceLinkCount,
+    truncated:archival.truncated,
+    archiveState:'HISTORICAL_PUBLIC_FILE_NOT_CURRENT_VERIFIED'});
+  }catch{archiveSkipped.push(oldPath);}
+ }
+}
+// Keep the former public homepage readable at the documented historical URL.
+try{
+ const oldHome=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+ const homeArchive=cleanHistoricPage('legacy-home.html',oldHome);
+ write('legacy-home.html',homeArchive.html);
+ historical.push({route:'/legacy-home.html',sourceOriginalRoute:'/',
+  originalContentSha256:homeArchive.originalHash,
+  oldByteCount:Buffer.byteLength(oldHome),
+  migratedBodyCharacters:homeArchive.bodyCharacters,
+  externalReferences:homeArchive.externalSourceLinkCount,
+  truncated:homeArchive.truncated,
+  archiveState:'HISTORICAL_PUBLIC_FILE_NOT_CURRENT_VERIFIED'});
+}catch{archiveSkipped.push('old-home-to-legacy-home.html');}
+write('historical-archive-receipt.json',JSON.stringify({
+ schema:'qp.clean-v2.historical-public-text-migration.v1',sourceCommit:sha,
+ routes:historical,skipped:archiveSkipped,legacyJSImported:0,
+ legacyCSSImported:0,publicArchiveCurrentClaimAuthorization:false
+},null,2)+'\n');
+
+// Preserve only explicitly linked, previously public raw source datasets.
+// No executable legacy JS or private/unchecked directory crawl is allowed.
+const sourceDataFiles=[],blockedSourceData=[];
+const refs=new Set();
+for(const e of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){
+ const body=read(e.path);
+ for(const m of body.matchAll(/\b(?:href|src)=[\"'](\/data\/[a-zA-Z0-9._-]+\.(?:json|csv|txt))[\"']/g))
+  refs.add(m[1].slice(1));
+}
+for(const name of [...refs].sort()){
+ const original=path.join(ROOT,name);
+ try{
+  if(!fs.existsSync(original)||!fs.statSync(original).isFile()||
+     fs.statSync(original).size>1200000)throw Error('Missing/big data');
+  const bytes=fs.readFileSync(original);
+  const asText=bytes.toString('utf8');
+  if(/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|sk-proj-[A-Za-z0-9]|ghp_[A-Za-z0-9]/.test(asText))
+   throw Error('Possible credential');
+  if(name.endsWith('.json'))JSON.parse(asText);
+  write(name,bytes);
+  sourceDataFiles.push({route:'/'+name,sha256:hash(bytes),originalPublicPath:name,
+   state:'ORIGINAL_PUBLIC_DATA_RECORD_NOT_REVERIFIED'});
+ }catch{blockedSourceData.push(name);}
+}
+write('source-data-migration-receipt.json',JSON.stringify({
+ schema:'qp.clean-v2.public-data-preservation.v1',sourceCommit:sha,
+ files:sourceDataFiles,blocked:blockedSourceData,
+ privateContentImported:false,executableLegacyFilesImported:false
+},null,2)+'\n');
+// Preserve a real KOS directory landing when old links reference /v2/kos/kos.html.
+write('v2/kos/kos.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>KOS knowledge directory — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main class="wrap story-shell"><h1>Connected KOS subjects</h1><p>This historical route now points to the actual KOS research directory, not a duplicate system.</p><p><a href="/v2/kos/index.html">Explore 25 KOS subjects</a> · <a href="/v2/kos/ask.html">Ask KOS</a></p></main></body></html>');
+// Resolve relative links that previously expected the legacy public root.
+// Leave genuine v2 navigation unchanged.
+for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){
+ const current=read(f.path);
+ const patched=current.replace(/href=[\"']\.\.\/([a-zA-Z0-9._-]+\.html)([?#][^\"']*)?[\"']/g,(full,filename,suffix='')=>{
+  const old=path.join(ROOT,filename);
+  const newV2=path.join(ROOT,'v2',filename);
+  if(fs.existsSync(old)&&!fs.existsSync(newV2))
+   return 'href="/'+filename+suffix+'"';
+  return full;
+ });
+ if(patched!==current)write(f.path,patched);
+}
+const original=read('v2/index.html');
+const rootHome=original
+ .replace(/(href|src)="\.\/([^"]*)"/g,'$1="/v2/$2"')
+ .replace(/(href|src)="\.\.\/([^"]*)"/g,'$1="/$2"')
+ .replace('https://qpueblo.pages.dev/v2/','https://qpueblo.pages.dev/');
+write('index.html',rootHome);
+write('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research page not yet migrated — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main id="main" class="wrap story-shell"><h1>This research page is being updated</h1><p>The new Q Pueblo site is a separate rebuild. This historical URL is not yet mapped to a verified replacement; the previous edition is preserved separately for recovery.</p><p><a href="/v2/library.html">Search the approved public research library</a> or <a href="/v2/index.html">browse all 25 Pueblo subjects</a>.</p></main></body></html>');
+write('robots.txt','User-agent: *\nAllow: /\n');
+const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
+const searchVisiblePaths=livePaths.filter(p=>p.startsWith('v2/')||p==='index.html');
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+p+'</loc></url>').join('')+'</urlset>\n');
+const available=new Set(fileHashes(out).map(x=>'/'+x.path));
+const issues=[];
+for(const file of livePaths){
+ const html=read(file);
+ for(const m of html.matchAll(/\b(?:href|src)=["']([^"'<>]+)["']/g)){
+  const href=m[1].replaceAll('&amp;','&');
+  if(href.startsWith('#')||/^(mailto:|tel:|https:\/\/)/.test(href))continue;
+  if(href.startsWith('//')||/^(?:javascript:|data:)/.test(href)){
+   issues.push({page:file,href,problem:'UNSAFE_REFERENCE'});continue;
+  }
+  let link;
+  try{link=new URL(href,'https://qpueblo.pages.dev/'+file)}catch{
+   issues.push({page:file,href,problem:'MALFORMED_REFERENCE'});continue;
+  }
+  const target=decodeURIComponent(link.pathname);
+  if(target==='/'||target==='/index.html')continue;
+  if(!available.has(target))issues.push({page:file,href,problem:'LEGACY_OR_MISSING_TARGET'});
+ }
+}
+
+// Search results and scripted navigation are part of the published user
+// experience; looking only at HTML would falsely clear legacy dependencies.
+const library=JSON.parse(read('v2/library-index.v1.json'));
+for(const doc of library.documents||[]){
+ if(typeof doc.url!=='string')continue;
+ if(doc.url.startsWith('//')||/^(?:javascript:|data:)/.test(doc.url)){
+  issues.push({page:'v2/library-index.v1.json',href:doc.url,problem:'UNSAFE_SEARCH_TARGET'});
+  continue;
+ }
+ if(!doc.url.startsWith('/'))continue;
+ const target=new URL(doc.url,'https://qpueblo.pages.dev').pathname;
+ if(!available.has(decodeURIComponent(target))){
+  issues.push({page:'v2/library-index.v1.json',href:doc.url,problem:'LEGACY_SEARCH_RESULT_TARGET'});
+ }
+}
+for(const file of fileHashes(out).filter(x=>x.path.startsWith('v2/')&&x.path.endsWith('.js'))){
+ const js=read(file.path);
+ for(const m of js.matchAll(/["'](\/[a-zA-Z0-9/_-]+\.html(?:\?[^"']*)?(?:#[^"']*)?)["']/g)){
+  const target=new URL(m[1],'https://qpueblo.pages.dev').pathname;
+  if(!available.has(decodeURIComponent(target)))
+   issues.push({page:file.path,href:m[1],problem:'LEGACY_SCRIPT_ROUTE'});
+ }
+}
+const unique=[...new Map(issues.map(x=>[x.page+'|'+x.href+'|'+x.problem,x])).values()];
+const status=unique.length===0?'CLEAN_REFERENCE_CLOSURE':'MIGRATION_REVIEW_REQUIRED';
+const missingCounts=new Map();
+for(const i of unique){
+ const kind=i.problem;
+ const dest=(i.href||'').split(/[?#]/)[0];
+ const key=kind+' :: '+dest;
+ missingCounts.set(key,(missingCounts.get(key)||0)+1);
+}
+const repeated=[...missingCounts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,30);
+console.log(JSON.stringify({migrationAuditSample:true,
+ uniqueReferences:unique.length,uniqueDestinations:missingCounts.size,
+ topMissingDestinations:repeated.map(([destination,occurrences])=>({destination,occurrences}))}));
+
+const migration={schema:'qp.clean-v2.migration-readiness.v1',sourceCommit:sha,
+ count:unique.length,status,issues:unique,oldPublicTreeCopied:false,
+ legacyTextOnlyPagesMigrated:historical.length,legacySourceFilesSkipped:archiveSkipped,
+ rawPublicDataFilesPreserved:sourceDataFiles.length,rawPublicDataFilesBlocked:blockedSourceData,
+ sourceDataReceipt:'source-data-migration-receipt.json',
+ archivalReceipts:'historical-archive-receipt.json',originalReleasePreservedSeparately:true};
+write('clean-migration-readiness.json',JSON.stringify(migration,null,2)+'\n');
+if(!candidate&&unique.length)throw Error('Clean site contains '+unique.length+' unresolved links; approval blocked');
+const releaseId='QP-V2-CLEAN-'+sha.slice(0,10);
+write('release-manifest.json',JSON.stringify({
+ schema:'qp.clean-v2.static-release.v1',releaseId,commit:sha,approvalRecorded:!candidate,
+ publicationTarget:'existing qpueblo Cloudflare Pages',homepageTiles:25,featuredIssues:10,
+ secondaryIssues:1,oldFrontendIncluded:false,archivalTextOnlyPages:historical.length,migrationStatus:status
+},null,2)+'\n');
+write('deployment-revision.json',JSON.stringify({
+ commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':'HUMAN_APPROVAL_RECORDED'
+},null,2)+'\n');
+const files=fileHashes(out).sort((a,b)=>a.path.localeCompare(b.path));
+const approvalRecordSha256=approval?hash(JSON.stringify(approval)):null;
+write('publication-package.json',JSON.stringify({
+ schema:'qp.exact-static-package.v1',commit:sha,releaseId,target:'qpueblo',
+ publicationApproved:!candidate,approvalRecordSha256,cleanRebuild:true,
+ archivalTextOnlyPages:historical.length,files
+},null,2)+'\n');
+console.log(JSON.stringify({
+ schema:'qp.clean-v2.stage-receipt.v1',releaseId,commit:sha,
+ cleanRebuild:true,legacyFilesCopied:false,migrationStatus:status,
+ unresolvedReferences:unique.length,packageFiles:files.length,
+ historicalTextOnlyPages:historical.length,archivalSourceErrors:archiveSkipped.length,
+ publicationApproved:!candidate
+}));

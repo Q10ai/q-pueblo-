@@ -1,0 +1,587 @@
+{
+  "schema": "qp.v2.source-readback.v1",
+  "checkedAt": "2026-11-22T01:09:56.697Z",
+  "sourceEdition": "2026-11-21",
+  "priorReceiptSHA256": null,
+  "sourceCount": 30,
+  "humanReviewRequired": true,
+  "boundary": "Retrieval and byte-change detection only. A response, stable hash or 304 does not corroborate a claim or establish an official procedural stage.",
+  "sources": [
+    {
+      "url": "https://blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review",
+      "publisher": "Black Hills Energy",
+      "title": "2026 Colorado electric rate review and proposed bill effects",
+      "issueIds": [
+        "qp:change:energy-rate-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 43701,
+      "truncated": false,
+      "bodySHA256": "5cb865a77cd8f99149b218f7fce5832683a43987cceb98485db5c409d13c56f3",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://choosecolorado.com/doing-business/regions/",
+      "publisher": "Colorado OEDIT",
+      "title": "Regional economic opportunities and role of state development support",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://choosecolorado.com/doing-business/regions/",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": "Sun, 22 Nov 2026 00:51:40 GMT",
+      "bytesReceived": 402703,
+      "truncated": false,
+      "bodySHA256": "85cfac707fff813e69387d82787fd2f4846061f40cc80f305e50169b385d8e53",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working",
+      "publisher": "Pueblo County",
+      "title": "Current economic development campaign and County priorities",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:county-budget-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": "Sat, 21 Nov 2026 01:47:15 GMT",
+      "bytesReceived": 114591,
+      "truncated": false,
+      "bodySHA256": "bf16568626739fc08c630c87b9411b33596b633929cf6deea0543096e3376f45",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners",
+      "publisher": "Pueblo County",
+      "title": "Board of County Commissioners: statutory budgeting responsibility",
+      "issueIds": [
+        "qp:change:sheriff-staffing-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": "Sat, 21 Nov 2026 00:38:26 GMT",
+      "bytesReceived": 65864,
+      "truncated": false,
+      "bodySHA256": "32fb2d3e6a5ecb0c64c6e2ba94e61a625d9e0b450b6e47e56246addf17613fe5",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "publisher": "Pueblo County",
+      "title": "Official 2027 budget, presentations and calendar",
+      "issueIds": [
+        "qp:change:county-budget-2027",
+        "qp:change:sheriff-staffing-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": "Sat, 21 Nov 2026 01:13:12 GMT",
+      "bytesReceived": 62880,
+      "truncated": false,
+      "bodySHA256": "82c92913221eecac9510a3918743921b701b760d5cdba9e3541537364f46961c",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+      "publisher": "KRDO13",
+      "title": "November 18 reporting with sheriff's message and official/union responses",
+      "issueIds": [
+        "qp:change:sheriff-staffing-2027"
+      ],
+      "status": 403,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+      "contentType": "text/plain",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 25,
+      "truncated": false,
+      "bodySHA256": "870d84f11d07934098167265fdbe64f27821a0e5d7843d66b6a27efe8a02461b",
+      "change": "MANUAL_RECHECK",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://leg.colorado.gov/bills/SB26-121",
+      "publisher": "Colorado General Assembly",
+      "title": "SB 26-121 enacted summary and status",
+      "issueIds": [
+        "qp:change:ag-overtime-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://leg.colorado.gov/bills/SB26-121",
+      "contentType": "text/html; charset=utf-8",
+      "etag": "W/\"6f15572f3a7f1d3d6124746bf5678274\"",
+      "lastModified": null,
+      "bytesReceived": 153364,
+      "truncated": false,
+      "bodySHA256": "a4b4d888eeb447cd7ee99651c4793b22c49311597d1b2380d1e9f7a3298f8d0e",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://procurement.opengov.com/portal/embed/pueblo/project-list?departmentId=all&limit=300&status=open",
+      "publisher": "City of Pueblo \u2014 official procurement portal",
+      "title": "Economic Development Partner RFP 26-054, published November 18, 2026",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:ai-records-transition-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://procurement.opengov.com/portal/embed/pueblo/project-list?departmentId=all&limit=300&status=open",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 107621,
+      "truncated": false,
+      "bodySHA256": "ee62d1f7646762dd84f510190e7561a62ffcb5d4bdf207892d9540a4b7813b9b",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://pueblocounty.gov/clerk-and-recorder-department/election-results-november-2026",
+      "publisher": "Pueblo County Elections",
+      "title": "2026 official election-results information and certification updates",
+      "issueIds": [
+        "qp:change:public-trust-transition-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://pueblocounty.gov/clerk-and-recorder-department/election-results-november-2026",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": "Sat, 21 Nov 2026 00:58:14 GMT",
+      "bytesReceived": 59780,
+      "truncated": false,
+      "bodySHA256": "024d09a398ed65eaa0c9c4ca0eacd9b7599799ba8ea146b122a5948df61ec173",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://pueblowestmetro.us/1838/Pueblo-West-Road-Funding-Transparency",
+      "publisher": "Pueblo West Metropolitan District",
+      "title": "Road-funding transparency and intergovernmental accounting concerns",
+      "issueIds": [
+        "qp:change:public-trust-transition-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://pueblowestmetro.us/1838/Pueblo-West-Road-Funding-Transparency",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 114555,
+      "truncated": false,
+      "bodySHA256": "95ffea6f73b6fd17abc4bf005abaffaf7f49427e18d1699272c7d22faff74b10",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://tracer.sos.colorado.gov/PublicSite/Search.aspx",
+      "publisher": "Colorado Secretary of State",
+      "title": "TRACER campaign-finance contributions, expenditures and formal complaints",
+      "issueIds": [
+        "qp:change:public-trust-transition-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://tracer.sos.colorado.gov/PublicSite/Search.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 38933,
+      "truncated": false,
+      "bodySHA256": "3687cfdab8f0b67203be70671f19290638d0d74daa734090f7191b086bc71662",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.coloradojudicial.gov/access-guide-public-records?language=en",
+      "publisher": "Colorado Judicial Branch",
+      "title": "Guide to public state-court case records and access limits",
+      "issueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:ai-records-transition-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.coloradojudicial.gov/access-guide-public-records?language=en",
+      "contentType": "text/html; charset=utf-8",
+      "etag": "W/\"1795309454\"",
+      "lastModified": "Sun, 22 Nov 2026 01:04:14 GMT",
+      "bytesReceived": 71753,
+      "truncated": false,
+      "bodySHA256": "142a07a98900656a79ab63c1f511d55c6705b09d609d29fe7336efcf2ccb74d8",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/how-to-meet-work-requirements/",
+      "publisher": "Health First Colorado",
+      "title": "How to meet the requirements",
+      "issueIds": [
+        "qp:change:medicaid-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/how-to-meet-work-requirements/",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 108272,
+      "truncated": false,
+      "bodySHA256": "7d8fcf14dcc51360dddc9adda1fdbc8f4af9a50a3c05da767a206cd06340dea3",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/who-has-to-meet-work-requirements/",
+      "publisher": "Health First Colorado",
+      "title": "Who must meet work requirements and exemptions",
+      "issueIds": [
+        "qp:change:medicaid-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/who-has-to-meet-work-requirements/",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 100105,
+      "truncated": false,
+      "bodySHA256": "138a291ed45c912d5ed1a79a8b6281a62c7e68d50168a2886ecec9fe387880eb",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.healthfirstcolorado.gov/federal-changes-to-colorado-medicaid/",
+      "publisher": "Health First Colorado",
+      "title": "Federal changes to Colorado Medicaid",
+      "issueIds": [
+        "qp:change:medicaid-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.healthfirstcolorado.gov/federal-changes-to-colorado-medicaid/",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 83467,
+      "truncated": false,
+      "bodySHA256": "869aeb93e2b0be2fee8ac80036a11a0bc1a1fdc660fcdc50e4b769b68aa0e782",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.kktv.com/2026/03/20/pueblo-economic-development-corporation-sues-city-pueblo-over-funding-dispute/",
+      "publisher": "KKTV",
+      "title": "March 2026 City-PEDCO funding and lawsuit dispute, statements from both parties",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.kktv.com/2026/03/20/pueblo-economic-development-corporation-sues-city-pueblo-over-funding-dispute/",
+      "contentType": "text/html; charset=utf-8",
+      "etag": "W/\"27579-/y2EdMNw1WCoj5OCCeppldkuoGA\"",
+      "lastModified": "Sun, 22 Nov 2026 01:10:09 GMT",
+      "bytesReceived": 165850,
+      "truncated": false,
+      "bodySHA256": "cd037d832d93698c02f2a2553eba5c783478781b9a0b59157b4b8508669d6fec",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "publisher": "National Institute of Standards and Technology",
+      "title": "AI Risk Management Framework and documented governance requirements",
+      "issueIds": [
+        "qp:change:ai-records-transition-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": "Sun, 22 Nov 2026 01:10:03 GMT",
+      "bytesReceived": 91736,
+      "truncated": false,
+      "bodySHA256": "ad97f6d269475e6bebbc321b37689a87534f2fa773bc7a3ec04b2b437f4bf885",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pedco.org/how-pedco-grows-pueblos-economy/",
+      "publisher": "Pueblo Economic Development Corporation",
+      "title": "PEDCO's described recruitment and project-development process",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pedco.org/how-pedco-grows-pueblos-economy/",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 77217,
+      "truncated": false,
+      "bodySHA256": "3f4bc08e07d5c42204cb68d564dab8b66a662758e4be88ea95a97546e49c3ce4",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblo.us/3078/Advance-Pueblo",
+      "publisher": "City of Pueblo",
+      "title": "Advance Pueblo economic development hub",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblo.us/3078/Advance-Pueblo",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 93177,
+      "truncated": false,
+      "bodySHA256": "f0c5f5fb3d1e8f22c3a0e71ce842dd3b09ff9117a0a03d33690b18e85b6c65a1",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblo.us/3080/Sites-and-Buildings",
+      "publisher": "City of Pueblo",
+      "title": "City business sites and buildings",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblo.us/3080/Sites-and-Buildings",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 82701,
+      "truncated": false,
+      "bodySHA256": "0e3b68c646b5be96fff7c4a0b43e9a22e30160e0daa6ec6e5918686aa9eb6052",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblo.us/3082/Incentives-and-Cost-Advantage",
+      "publisher": "City of Pueblo",
+      "title": "Economic incentives and available supports",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblo.us/3082/Incentives-and-Cost-Advantage",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 91767,
+      "truncated": false,
+      "bodySHA256": "945f58726c575b5baeeffd1edd129d6e4ed85e1098cab9df36a998b9ebb9e494",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblo.us/92/Finance",
+      "publisher": "City of Pueblo",
+      "title": "Finance Department and 2027 proposed budget link",
+      "issueIds": [
+        "qp:change:city-budget-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblo.us/92/Finance",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 124220,
+      "truncated": false,
+      "bodySHA256": "c22c460909a04614564c8404842a01890a1d486ecf123dfad89207fafd12758e",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblo.us/m/newsflash/home/detail/4996",
+      "publisher": "City of Pueblo",
+      "title": "2027 CSAC applications and requested amounts",
+      "issueIds": [
+        "qp:change:csac-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblo.us/m/newsflash/home/detail/4996",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 102798,
+      "truncated": false,
+      "bodySHA256": "292926e1e321becdf833502ef181a7162d44b0823093692c860887b7a190f740",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5027",
+      "publisher": "City of Pueblo",
+      "title": "City statement on 2027 CSAC funding disagreement",
+      "issueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:csac-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblo.us/m/newsflash/Home/Detail/5027",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 96125,
+      "truncated": false,
+      "bodySHA256": "d654a672db9a43a17153b759daf6ffe8f7572bd8f38dba77d143917963dabe91",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5034",
+      "publisher": "City of Pueblo / Colorado PUC notice",
+      "title": "Public comment and rate-case schedule",
+      "issueIds": [
+        "qp:change:energy-rate-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblo.us/m/newsflash/Home/Detail/5034",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 98109,
+      "truncated": false,
+      "bodySHA256": "a317ce91194296fc829093837d195f1d673652473ef3452dd1651ad367a01235",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working",
+      "publisher": "Pueblo County",
+      "title": "Board report on accounting support, financial audits and 2027 budget preparation",
+      "issueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:ai-records-transition-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": null,
+      "lastModified": "Sat, 21 Nov 2026 01:18:44 GMT",
+      "bytesReceived": 114236,
+      "truncated": false,
+      "bodySHA256": "1cf6be5ee87ef576b35218be7a6d215cbccb2690d13401488ffc08451ddcf71b",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblowestmetro.us/",
+      "publisher": "Pueblo West Metropolitan District",
+      "title": "District homepage and current meetings",
+      "issueIds": [
+        "qp:change:pueblo-west-infrastructure-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblowestmetro.us/",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 154936,
+      "truncated": false,
+      "bodySHA256": "f4d29602cc2f5c1d79ec28185709c624fe4b8433aef33c1461459538aaa6ba25",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblowestmetro.us/374/Partners-Business-Resources",
+      "publisher": "Pueblo West Metropolitan District",
+      "title": "Business and regional partnerships in Pueblo West",
+      "issueIds": [
+        "qp:change:regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblowestmetro.us/374/Partners-Business-Resources",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 108123,
+      "truncated": false,
+      "bodySHA256": "155668c31077b0590e203899a85cfcebd81f66fb54b067388ebf946e883b73b7",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.pueblowestmetro.us/Blog.aspx?IID=14",
+      "publisher": "Pueblo West Metropolitan District",
+      "title": "September 2026 District Board business summary",
+      "issueIds": [
+        "qp:change:pueblo-west-infrastructure-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.pueblowestmetro.us/Blog.aspx?IID=14",
+      "contentType": "text/html; charset=utf-8",
+      "etag": null,
+      "lastModified": null,
+      "bytesReceived": 145742,
+      "truncated": false,
+      "bodySHA256": "ca8b5b8b61cd7aa90cda1c1ad67bd49e3899bd471e92938c96a17b5f43f71a7a",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    },
+    {
+      "url": "https://www.uscourts.gov/court-records/find-a-case-pacer",
+      "publisher": "U.S. Courts",
+      "title": "PACER federal court case search and dockets",
+      "issueIds": [
+        "qp:change:public-trust-transition-2027"
+      ],
+      "status": 200,
+      "checkedAt": "2026-11-22T01:09:56.697Z",
+      "finalURL": "https://www.uscourts.gov/court-records/find-a-case-pacer",
+      "contentType": "text/html; charset=UTF-8",
+      "etag": "\"1795186510\"",
+      "lastModified": "Fri, 20 Nov 2026 14:55:10 GMT",
+      "bytesReceived": 214687,
+      "truncated": false,
+      "bodySHA256": "c3b9d5010d3f09005133e13696c44d08b17da07cd96ff1c67b477dcc3e87d34e",
+      "change": "FIRST_OBSERVATION",
+      "editorial": "NOT_FACT_CHECKED_BY_THIS_SCRIPT"
+    }
+  ]
+}

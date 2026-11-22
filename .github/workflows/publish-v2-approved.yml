@@ -1,0 +1,135 @@
+name: Publish human-approved Q Pueblo v2
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact 40-character source commit already reviewed and tested
+        required: true
+        type: string
+      approval_record:
+        description: Human-authored approval JSON path on the workflow control revision
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: qpueblo-pages-production
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      source_sha: ${{ steps.validate.outputs.source_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+      - name: Validate exact revision and control-revision approval path
+        id: validate
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          APPROVAL_RECORD: ${{ inputs.approval_record }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$APPROVAL_RECORD" =~ ^rebuild/approvals/[a-zA-Z0-9_.-]+\.json$ ]]
+          test -f "control/$APPROVAL_RECORD"
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.validate.outputs.source_sha }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require successful checks on the exact source revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QP_SOURCE_SHA: ${{ steps.validate.outputs.source_sha }}
+        run: node control/scripts/check-publication-ci.mjs
+      - name: Recheck source and enforce exact-revision human approvals
+        env:
+          APPROVAL_RECORD: ${{ inputs.approval_record }}
+        run: |
+          cd source
+          node scripts/build-v2-publication.mjs --check
+          node --test rebuild/tests/*.test.mjs
+          node scripts/check-v2-release.mjs
+          node scripts/check-site-inventory.mjs
+          node scripts/prepare-clean-v2-publication.mjs --approval "../control/$APPROVAL_RECORD" --out "$RUNNER_TEMP/qp-approved"
+      - name: Stage the exact reviewed, disabled-by-default KOS public Function
+        run: |
+          cd source
+          node --check functions/api/kos/discover.js
+          node scripts/prepare-kos-functions.mjs --out "$RUNNER_TEMP/qp-kos-functions"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qpueblo-approved-kos-function
+          path: ${{ runner.temp }}/qp-kos-functions/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qpueblo-approved-v2-static
+          path: ${{ runner.temp }}/qp-approved/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    # Configure required maintainers on this environment in repository settings.
+    environment: qpueblo-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qpueblo-approved-v2-static
+          path: ${{ runner.temp }}/qp-approved
+      - uses: actions/download-artifact@v4
+        with:
+          name: qpueblo-approved-kos-function
+          path: ${{ runner.temp }}/qp-kos-functions
+      - name: Verify the exact KOS gateway SHA files, not any legacy API route
+        env:
+          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; import crypto from "node:crypto"; import assert from "node:assert/strict"; const root=process.env.RUNNER_TEMP; const j=JSON.parse(fs.readFileSync(root+"/qp-kos-functions/kos-function-stage.json")); assert.equal(j.sourceCommit,process.env.SOURCE_SHA); assert.equal(j.defaultOff,true); assert.equal(j.noLegacyFunctionsIncluded,true); assert.deepEqual(j.allowedFunctions,["/api/kos/discover","/api/kos/paper"]); assert.deepEqual(j.functionPaths,["functions/api/kos/discover.js","functions/api/kos/paper.js"]); for(const f of j.functionPaths){const b=fs.readFileSync(root+"/qp-kos-functions/"+f); assert.equal(crypto.createHash("sha256").update(b).digest("hex"),j.sha256ByPath[f]); const out=root+"/"+f; fs.mkdirSync(out.slice(0,out.lastIndexOf("/")),{recursive:true}); fs.writeFileSync(out,b);}'
+          node --check "$RUNNER_TEMP/functions/api/kos/discover.js"
+          node --check "$RUNNER_TEMP/functions/api/kos/paper.js"
+      - name: Install pinned deployment client before exposing credentials
+        run: npm install --prefix "$RUNNER_TEMP/qp-wrangler" --no-audit --no-fund wrangler@4.160.1
+      - name: Verify approval marker and deploy only the existing Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-approved/publication-package.json")); assert(p.publicationApproved===true && p.cleanRebuild===true && p.commit===process.env.SOURCE_SHA && p.target==="qpueblo");'
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/qp-wrangler/node_modules/.bin/wrangler" pages deploy qp-approved --project-name=qpueblo --branch=main --commit-hash="$SOURCE_SHA"
+      - name: Verify every production file against the approved artifact
+        env:
+          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+        run: node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/qp-approved" --sha "$SOURCE_SHA"
+      - name: Confirm deployed KOS metadata endpoint and that it grants no publishing authority
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://qpueblo.pages.dev/api/kos/discover",{headers:{"Cache-Control":"no-cache"}}); assert.equal(r.status,200,"KOS function missing from Pages deployment"); const p=await r.json(); assert.equal(p.schema,"qp.kos.public-discovery-status.v1"); assert.equal(p.publicPublication,false);'
+          node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://qpueblo.pages.dev/api/kos/paper",{headers:{"Cache-Control":"no-cache"}}); assert.equal(r.status,200,"KOS paper Function missing"); const p=await r.json(); assert.equal(p.schema,"qp.kos.paper-service-status.v1"); assert.equal(p.publicationAuthorized,false);'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qpueblo-v2-production-readback
+          path: release-audit/publication-readback.json
+          if-no-files-found: warn
+          retention-days: 60

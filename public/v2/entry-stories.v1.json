@@ -1,0 +1,264 @@
+{
+  "schema": "qpueblo.entry-stories.v1",
+  "edition": "2026-11-21",
+  "intendedReader": "Typical high school student, approximately grade 9",
+  "principles": [
+    "Start with a question that matters to Pueblo",
+    "Use one plain-language story teaser before details",
+    "Keep claims distinct from proposals and unknowns",
+    "Use named Pueblo and Colorado references, not invented photographs",
+    "Preserve linked primary sources and deeper reports"
+  ],
+  "entries": [
+    {
+      "order": 1,
+      "slug": "now",
+      "question": "What's changing in Pueblo next?",
+      "story": "A budget, a utility rate, or a new law could change daily life. See what's known, who decides, and what happens next.",
+      "visualAnchor": "Pueblo Riverwalk and civic skyline",
+      "scene": "riverwalk",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 2,
+      "slug": "governance",
+      "question": "Who makes decisions for Pueblo?",
+      "story": "City, county, and state leaders have different jobs. Find out who decides, how to check the record, and how people can speak up.",
+      "visualAnchor": "Pueblo County Courthouse",
+      "scene": "courthouse",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 3,
+      "slug": "ai",
+      "question": "How could AI change life here?",
+      "story": "AI might help with work and services, but it can be wrong. Learn how people can check it and stay in control.",
+      "visualAnchor": "Pueblo steelworks and digital systems",
+      "scene": "steel",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 4,
+      "slug": "money",
+      "question": "Where does public money go?",
+      "story": "A budget shows a plan, not the final bill. Follow approvals, contracts, spending, and what the public actually gets.",
+      "visualAnchor": "Pueblo civic buildings and financial records",
+      "scene": "money",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 5,
+      "slug": "water",
+      "question": "Where does Pueblo's water come from?",
+      "story": "Homes, farms, and businesses share a complex water system. See how the Arkansas River, Pueblo Reservoir, and water rights connect.",
+      "visualAnchor": "Pueblo Reservoir and Arkansas River basin",
+      "scene": "reservoir",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 6,
+      "slug": "energy",
+      "question": "Why might your utility bill change?",
+      "story": "A utility may ask to raise rates, but regulators review the request. See the proposal, the decision, and possible costs.",
+      "visualAnchor": "Pueblo power lines and industrial skyline",
+      "scene": "energy",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 7,
+      "slug": "help",
+      "question": "Where can Pueblo residents find help?",
+      "story": "Food, housing, health, and family support come from different groups. Find who offers each service and where to start.",
+      "visualAnchor": "Pueblo neighborhood and service center",
+      "scene": "help",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 8,
+      "slug": "economy",
+      "question": "What brings good jobs to Pueblo?",
+      "story": "A new business needs workers, land, water, power, and clear plans. See what each partner does and which jobs are real.",
+      "visualAnchor": "Pueblo steel and manufacturing",
+      "scene": "industry",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 9,
+      "slug": "housing",
+      "question": "What makes a home affordable?",
+      "story": "Pay, housing costs, repairs, and location all matter. Explore what affects Pueblo neighborhoods and the choices families face.",
+      "visualAnchor": "Pueblo residential neighborhoods",
+      "scene": "homes",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 10,
+      "slug": "healthcare",
+      "question": "How can families get the care they need?",
+      "story": "Doctors, hospitals, insurance, and public programs each play a role. See where costs and access may change.",
+      "visualAnchor": "Pueblo healthcare community",
+      "scene": "health",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 11,
+      "slug": "social",
+      "question": "What pressures do Pueblo families face?",
+      "story": "Caring for children or elders, paying bills, and finding support can be hard. Learn what help exists and where gaps remain.",
+      "visualAnchor": "Pueblo families and community parks",
+      "scene": "family",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 12,
+      "slug": "education",
+      "question": "What paths can Pueblo students take?",
+      "story": "Schools, CSU Pueblo, and training programs offer different routes. Explore learning, costs, jobs, and ways to keep growing.",
+      "visualAnchor": "Colorado State University Pueblo",
+      "scene": "school",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 13,
+      "slug": "safety",
+      "question": "Who responds when Pueblo needs help?",
+      "story": "Police, deputies, firefighters, and emergency teams have different duties. Learn how services, staffing, and safety connect.",
+      "visualAnchor": "Pueblo emergency response",
+      "scene": "safety",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 14,
+      "slug": "law",
+      "question": "What happens when a case goes to court?",
+      "story": "A claim is not proof. Follow the filings, responses, hearings, and rulings before drawing a conclusion.",
+      "visualAnchor": "Pueblo County Courthouse and legal records",
+      "scene": "law",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 15,
+      "slug": "infrastructure",
+      "question": "What keeps Pueblo working every day?",
+      "story": "Roads, bridges, pipes, and airports need upkeep. Follow project plans, costs, delays, and results.",
+      "visualAnchor": "Historic Arkansas Riverwalk bridge and roads",
+      "scene": "bridge",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 16,
+      "slug": "agriculture",
+      "question": "Why is Pueblo farming important?",
+      "story": "Pueblo chile, water, land, and farm jobs are connected. See how farming choices affect food and local families.",
+      "visualAnchor": "Pueblo chile fields",
+      "scene": "chile",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 17,
+      "slug": "environment",
+      "question": "How healthy are our land, air, and water?",
+      "story": "Parks, rivers, forests, and industry all affect the region. See what is measured, what is changing, and what needs care.",
+      "visualAnchor": "Lake Pueblo and southern Colorado landscapes",
+      "scene": "nature",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 18,
+      "slug": "state-federal",
+      "question": "How do state and federal choices reach Pueblo?",
+      "story": "A law or funding change made elsewhere can affect Pueblo services. Trace the rule, who carries it out, and who is affected.",
+      "visualAnchor": "Colorado State Capitol in Denver",
+      "scene": "capitol",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 19,
+      "slug": "recreation",
+      "question": "Where can young people play and belong?",
+      "story": "Parks, teams, trails, and programs bring people together. Find local opportunities and learn who supports them.",
+      "visualAnchor": "Lake Pueblo State Park",
+      "scene": "recreation",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 20,
+      "slug": "culture",
+      "question": "What makes Pueblo's culture worth saving?",
+      "story": "Museums, art, music, food, and faith groups tell different parts of our story. Explore their value and their future.",
+      "visualAnchor": "Pueblo Union Depot and historic arts",
+      "scene": "depot",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 21,
+      "slug": "history",
+      "question": "How did Pueblo become the place it is?",
+      "story": "Explore steel, railroads, the Arkansas River, and the people who built local communities. Follow records, not just legends.",
+      "visualAnchor": "Pueblo Union Depot and historic steelworks",
+      "scene": "history",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 22,
+      "slug": "places",
+      "question": "How are Pueblo's communities connected?",
+      "story": "City neighborhoods, Pueblo West, and rural places face different needs. Explore the maps, people, and shared systems.",
+      "visualAnchor": "Pueblo and Pueblo West geographic landscape",
+      "scene": "places",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 23,
+      "slug": "media",
+      "question": "How can you tell if a local claim is true?",
+      "story": "A headline, post, or rumor is not the full record. Find the original source and learn what it really says.",
+      "visualAnchor": "Pueblo public records and local news",
+      "scene": "news",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 24,
+      "slug": "solutions",
+      "question": "What can change when people disagree?",
+      "story": "Look at the evidence, hear the sides, and compare real choices. See who can act, what it may cost, and what could go wrong.",
+      "visualAnchor": "Pueblo Riverwalk community meeting",
+      "scene": "solutions",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 25,
+      "slug": "ai-rights",
+      "question": "Who is responsible when AI gets it wrong?",
+      "story": "People need privacy, clear answers, and a way to appeal. Learn how human review and safeguards should work.",
+      "visualAnchor": "Pueblo civic records and human oversight",
+      "scene": "ai-rights",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    }
+  ]
+}

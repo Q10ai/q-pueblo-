@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+const require=createRequire(path.join(process.env.AUDIT_TOOLS,'package.json')),{chromium}=require('playwright'),axe=require('axe-core');
+const browser=await chromium.launch({headless:true}),rows=[];
+try{for(const width of [390,768,1440]){
+ const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+ assert.equal(await page.locator('[data-entry-card]').count(),25);
+ await page.waitForFunction(()=>document.querySelector('#guided-explorer')?.dataset.ready==='true');
+ await page.locator('#guide-areas button').first().click();
+ await page.locator('#guide-subjects button').first().click();
+ await page.locator('#guide-topics button').first().click();
+ const href=await page.locator('#guide-views a').first().getAttribute('href');assert(href.startsWith('/v2/'));
+ await page.evaluate(axe.source);
+ const audit=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
+ const bad=audit.violations.filter(v=>['serious','critical'].includes(v.impact));assert.equal(bad.length,0);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+ assert.equal(errors.length,0);rows.push({width,rootEntrances:25,guidedPath:href,seriousAccessibility:bad.length,javascriptErrors:errors.length});
+ await page.close();
+}}finally{await browser.close();}
+fs.mkdirSync('release-audit',{recursive:true});fs.writeFileSync('release-audit/v2-promoted-root-browser.json',JSON.stringify(rows,null,2)+'\n');
+console.log('PASS promoted homepage at phone, tablet and desktop sizes');

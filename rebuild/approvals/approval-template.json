@@ -1,0 +1,93 @@
+{
+  "schema": "qp.human-publication-approval.v1",
+  "commit": null,
+  "decision": "PENDING",
+  "publisher": null,
+  "editorialReviewer": null,
+  "privacyReviewer": null,
+  "rollbackOwner": null,
+  "approvedAt": null,
+  "rollbackCommit": "3d32fdb252a51e07f5c32423712c982047f8eea7",
+  "rollbackReadbackReceipt": null,
+  "engineeringReceipt": null,
+  "sourceReviewReceipt": null,
+  "issueReviews": [
+    {
+      "id": "qp:change:public-trust-transition-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:regional-jobs-coordination-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:county-budget-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:city-budget-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:energy-rate-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:medicaid-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:sheriff-staffing-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:csac-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:pueblo-west-infrastructure-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:ai-records-transition-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    },
+    {
+      "id": "qp:change:ag-overtime-2027",
+      "decision": "PENDING",
+      "reviewer": null,
+      "sourceSnapshots": [],
+      "notes": null
+    }
+  ]
+}

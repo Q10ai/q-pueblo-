@@ -1,0 +1,13 @@
+// Read-only exact-revision CI gate. No secrets or API responses are logged.
+const sha=process.env.QP_SOURCE_SHA,token=process.env.GH_TOKEN;
+if(!/^[a-f0-9]{40}$/.test(sha||'')||!token)throw Error('Exact source revision and read-only GitHub token required');
+const required=['validate-v2-rebuild.yml','browser-audit.yml','validate.yml','launch-checks.yml','pages-deployment.yml'];
+const url='https://api.github.com/repos/Q10ai/q-pueblo-/actions/runs?head_sha='+sha+'&per_page=100';
+const r=await fetch(url,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(20000)});
+if(!r.ok)throw Error('Cannot read exact-revision CI status: '+r.status);
+const runs=(await r.json()).workflow_runs||[];
+for(const file of required){
+ const latest=runs.filter(x=>x.head_sha===sha&&x.path==='.github/workflows/'+file).sort((a,b)=>b.id-a.id)[0];
+ if(!latest||latest.status!=='completed'||latest.conclusion!=='success')throw Error('Exact-revision CI gate not passed: '+file);
+}
+console.log('PASS all five required workflows at '+sha);

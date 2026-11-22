@@ -1,0 +1,100 @@
+// Public v2 local story finder. No backend, tracking, account state, remote AI or external dependencies.
+"use strict";
+(() => {
+ const input=document.getElementById("subject-search");
+ if(!input)return;
+ const message=document.getElementById("subject-search-message");
+ const cards=[...document.querySelectorAll("[data-entry-card]")];
+ const clean=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const filler=new Set(["a","an","are","be","can","could","do","does","for","from","how","i","in","is","it","my","of","on","our","the","their","there","to","we","what","when","where","which","who","why","will","with","you"]);
+ const alternatives=[
+  ["jobs","job","work","employers","employment","hiring","business","economy","industry"],
+  ["light","lights","electric","electricity","power","utility","utilities","energy","black hills"],
+  ["chiles","chile","peppers","farming","agriculture","food","farm"],
+  ["water","river","reservoir","drought","irrigation","pueblo reservoir"],
+  ["school","schools","college","university","classes","education","training"],
+  ["medical","medicare","medicaid","doctors","hospital","health","healthcare"],
+  ["rent","rents","homes","housing","apartment","shelter"],
+  ["deputies","sheriff","police","jail","safety","crime"],
+  ["government","city hall","council","officials","commissioners","accountability"],
+  ["money","budget","tax","taxes","cost","spending","funding"],
+  ["history","historic","heritage","archives","museum","museums"],
+  ["lawsuit","court","law","legal","rights","laws"],
+  ["ai","artificial intelligence","technology","automation","digital"]
+ ];
+ const synonyms=new Map();
+ for(const group of alternatives)for(const term of group)synonyms.set(clean(term),group.map(clean));
+ const records=cards.map(card=>{
+  const title=clean(card.querySelector(".tile-title")?.textContent);
+  const question=clean(card.querySelector(".tile-question")?.textContent);
+  const story=clean(card.querySelector(".tile-description")?.textContent);
+  const all=clean(card.getAttribute("data-search"));
+  const words=new Set(all.split(" ").filter(x=>x.length>=3).slice(0,440));
+  return {card,title,question,story,all,words};
+ });
+ const nearby=(a,b,max)=>{
+  if(Math.abs(a.length-b.length)>max)return false;
+  const row=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+   let previous=row[0];row[0]=i;let best=row[0];
+   for(let j=1;j<=b.length;j++){
+    const previousRow=row[j];
+    row[j]=Math.min(row[j]+1,row[j-1]+1,previous+(a[i-1]===b[j-1]?0:1));
+    previous=previousRow;best=Math.min(best,row[j]);
+   }
+   if(best>max)return false;
+  }
+  return row[b.length]<=max;
+ };
+ const rank=(record,term)=>{
+  const candidates=synonyms.get(term)||[term];
+  let best=0;
+  for(const q of candidates){
+   if(record.title.includes(q))best=Math.max(best,7);
+   else if(record.question.includes(q))best=Math.max(best,5);
+   else if(record.story.includes(q))best=Math.max(best,4);
+   else if(record.all.includes(q))best=Math.max(best,2);
+  }
+  if(best)return best;
+  if(term.length<4)return 0;
+  const limit=term.length>=5?2:1;
+  for(const word of record.words){
+   if(Math.abs(word.length-term.length)<=limit&&nearby(term,word,limit))return 1;
+  }
+  return 0;
+ };
+ const filter=()=>{
+  const raw=clean(input.value.slice(0,180));
+  const terms=[...new Set(raw.split(" ").filter(x=>x&&!filler.has(x)))].slice(0,8);
+  if(!terms.length){
+   for(const record of records)record.card.hidden=false;
+   if(message)message.textContent="All 25 Pueblo stories are available below.";
+   return;
+  }
+  const scored=records.map(record=>{
+   const values=terms.map(term=>rank(record,term));
+   return {...record,score:values.reduce((sum,n)=>sum+n,0),matched:values.filter(Boolean).length};
+  });
+  const minimum=Math.max(1,Math.ceil(terms.length*.55));
+  const matches=scored.filter(r=>r.matched>=minimum).sort((a,b)=>b.score-a.score);
+  const cutoff=new Set(matches.slice(0,12).map(r=>r.card));
+  for(const r of records)r.card.hidden=!cutoff.has(r.card);
+  if(message)message.textContent=matches.length
+    ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+" below. Select a tile or use the guided choices.")
+    :"No clear match yet. Try a shorter word, another name, or the guided choices below.";
+ };
+ input.addEventListener("input",filter);
+ input.addEventListener("search",filter);
+ filter();
+})();
+
+// Optional local suggestion layer; native 25-tile search still works if it cannot load.
+(()=>{const script=document.createElement('script');script.src='/v2/search-guide-ui.js';script.defer=true;document.head.append(script);})();
+
+
+// The 25 tile routes remain unchanged; Ask KOS is an optional answer gateway.
+(()=>{const link=document.createElement('a');link.href='/v2/kos/ask.html';
+ link.textContent='Ask KOS — connected research';
+ const nav=document.querySelector('.site .nav-links');
+ if(nav)nav.append(link);
+})();

@@ -1,0 +1,484 @@
+{
+  "schema": "qp.kos.public-search-categories.v1",
+  "edition": "2026-11-22",
+  "lifecycle": "DRAFT_SOURCE_DISCOVERY_TAXONOMY",
+  "intent": "user-facing search facets, not a limit on publicly accessible sources",
+  "sourceOfTruth": "Crosswalked from existing Q10 Pueblo 61-family source registry and Q Pueblo 25-subject outline; no private content replicated",
+  "liveExternalCoverage": false,
+  "noGlobalTTL": true,
+  "categoryCount": 22,
+  "sourceFamilyCount": 61,
+  "sourceFormatFilters": [
+    "all",
+    "official-records",
+    "public-datasets-and-maps",
+    "research-and-scholarly",
+    "news-investigations",
+    "video-audio-transcripts",
+    "libraries-archives",
+    "operators-and-institutions",
+    "community-signals"
+  ],
+  "timeFilters": [
+    "current",
+    "last-7-days",
+    "last-30-days",
+    "year",
+    "historical",
+    "all-periods"
+  ],
+  "geographyFilters": [
+    "City of Pueblo",
+    "Pueblo County",
+    "Pueblo West",
+    "Southern Colorado",
+    "Colorado",
+    "United States",
+    "global / comparative"
+  ],
+  "evidenceStatusFilters": [
+    "source-lead",
+    "dated-record",
+    "corroborated",
+    "disputed",
+    "stale",
+    "historical",
+    "human-reviewed"
+  ],
+  "searchActions": [
+    "find-original-source",
+    "find-current-status",
+    "explain-why",
+    "compare-conflicting-claims",
+    "trace-money-and-decisions",
+    "show-history",
+    "explore-options",
+    "learn",
+    "watch-for-changes"
+  ],
+  "categories": [
+    {
+      "id": "public-decisions",
+      "label": "Government decisions & officials",
+      "suggestedQuery": "city council county commissioners public decisions",
+      "relatedTileSlugs": [
+        "governance",
+        "state-federal",
+        "places"
+      ],
+      "sourceFamilyIds": [
+        "CITY_COUNCIL_RECORDS",
+        "COUNTY_BOCC",
+        "COUNTY_CLERK_BOARD",
+        "PUEBLO_WEST_METRO",
+        "PURA"
+      ],
+      "freshnessTierHint": "TIER_1",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "public-money",
+      "label": "Budgets, taxes, spending & contracts",
+      "suggestedQuery": "public budget spending contracts",
+      "relatedTileSlugs": [
+        "money",
+        "governance",
+        "economy"
+      ],
+      "sourceFamilyIds": [
+        "CITY_FINANCE",
+        "CITY_PROCUREMENT",
+        "COUNTY_FINANCE",
+        "COUNTY_ASSESSOR",
+        "PURA"
+      ],
+      "freshnessTierHint": "TIER_1",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "laws-courts-rights",
+      "label": "Laws, courts, regulations & rights",
+      "suggestedQuery": "law courts rights regulation",
+      "relatedTileSlugs": [
+        "law",
+        "ai-rights",
+        "state-federal"
+      ],
+      "sourceFamilyIds": [
+        "COLORADO_LEGISLATURE",
+        "COLORADO_JUDICIAL",
+        "CITY_COUNCIL_RECORDS"
+      ],
+      "freshnessTierHint": "TIER_1",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "elections",
+      "label": "Elections, ballots & representation",
+      "suggestedQuery": "elections ballot officials voting",
+      "relatedTileSlugs": [
+        "governance",
+        "state-federal"
+      ],
+      "sourceFamilyIds": [
+        "COUNTY_ELECTIONS",
+        "COLORADO_LEGISLATURE"
+      ],
+      "freshnessTierHint": "TIER_1",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "water",
+      "label": "Water, rights, reservoirs & drought",
+      "suggestedQuery": "water reservoir rights drought",
+      "relatedTileSlugs": [
+        "water",
+        "environment",
+        "agriculture"
+      ],
+      "sourceFamilyIds": [
+        "PUEBLO_WATER",
+        "SECWCD",
+        "COLORADO_CWCB",
+        "USGS",
+        "USBR",
+        "COUNTY_PLANNING"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "energy",
+      "label": "Energy, utility bills & rate cases",
+      "suggestedQuery": "electric utility rates energy",
+      "relatedTileSlugs": [
+        "energy",
+        "money",
+        "environment"
+      ],
+      "sourceFamilyIds": [
+        "COLORADO_PUC",
+        "COLORADO_ENERGY",
+        "DOE",
+        "OPERATOR_SOURCES"
+      ],
+      "freshnessTierHint": "TIER_1",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "housing",
+      "label": "Housing, parcels, land & development",
+      "suggestedQuery": "housing homes permits development",
+      "relatedTileSlugs": [
+        "housing",
+        "places",
+        "infrastructure"
+      ],
+      "sourceFamilyIds": [
+        "CITY_PLANNING",
+        "COUNTY_PLANNING",
+        "COUNTY_BUILDING",
+        "COUNTY_ASSESSOR",
+        "SOCO_BUILDING",
+        "HOUSING_LOCAL",
+        "HUD"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "jobs",
+      "label": "Employment, wages, business & industry",
+      "suggestedQuery": "jobs workforce wages business",
+      "relatedTileSlugs": [
+        "economy",
+        "agriculture",
+        "ai"
+      ],
+      "sourceFamilyIds": [
+        "LOCAL_ECON_DEV",
+        "PUEBLOPLEX",
+        "COLORADO_CDLE",
+        "BLS",
+        "EDA",
+        "OPERATOR_SOURCES"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "roads",
+      "label": "Roads, transit, rail, aviation & projects",
+      "suggestedQuery": "transportation roads bridges airport",
+      "relatedTileSlugs": [
+        "infrastructure",
+        "money",
+        "places"
+      ],
+      "sourceFamilyIds": [
+        "CITY_TRANSIT",
+        "CITY_AIRPORT",
+        "PACOG_MPO",
+        "COLORADO_CDOT",
+        "FTA",
+        "FHWA",
+        "FAA"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "schools",
+      "label": "Schools, colleges, libraries & learning",
+      "suggestedQuery": "education schools college training",
+      "relatedTileSlugs": [
+        "education",
+        "recreation",
+        "social"
+      ],
+      "sourceFamilyIds": [
+        "D60",
+        "D70",
+        "PCC",
+        "CSU_PUEBLO",
+        "COLORADO_CDE",
+        "PCCLD"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "health",
+      "label": "Healthcare, public health & treatment",
+      "suggestedQuery": "healthcare public health hospital",
+      "relatedTileSlugs": [
+        "healthcare",
+        "social",
+        "help"
+      ],
+      "sourceFamilyIds": [
+        "PDPHE",
+        "COLORADO_CDPHE"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "benefits",
+      "label": "Services, assistance, accessibility & families",
+      "suggestedQuery": "benefits assistance services families",
+      "relatedTileSlugs": [
+        "help",
+        "social",
+        "housing"
+      ],
+      "sourceFamilyIds": [
+        "COUNTY_BOCC",
+        "HUD",
+        "PDPHE",
+        "HOUSING_LOCAL"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "safety",
+      "label": "Public safety, emergency & recovery",
+      "suggestedQuery": "safety emergency fire flooding",
+      "relatedTileSlugs": [
+        "safety",
+        "environment",
+        "infrastructure"
+      ],
+      "sourceFamilyIds": [
+        "CITY_PUBLIC_SAFETY",
+        "COUNTY_EMERGENCY",
+        "COLORADO_WILDFIRE",
+        "FEMA",
+        "NOAA_NWS"
+      ],
+      "freshnessTierHint": "TIER_1",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "environment",
+      "label": "Climate, ecology, wildlife & pollution",
+      "suggestedQuery": "environment air soil wildlife climate",
+      "relatedTileSlugs": [
+        "environment",
+        "water",
+        "recreation"
+      ],
+      "sourceFamilyIds": [
+        "EPA",
+        "USGS",
+        "NOAA_NWS",
+        "COLORADO_CDPHE",
+        "COLORADO_CPW"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "agriculture",
+      "label": "Farms, food, land & conservation",
+      "suggestedQuery": "agriculture farming food soil",
+      "relatedTileSlugs": [
+        "agriculture",
+        "water",
+        "economy"
+      ],
+      "sourceFamilyIds": [
+        "USDA_NRCS",
+        "SECWCD",
+        "COLORADO_CPW"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "history",
+      "label": "History, archives, documents & heritage",
+      "suggestedQuery": "Pueblo history archives museums",
+      "relatedTileSlugs": [
+        "history",
+        "culture",
+        "places"
+      ],
+      "sourceFamilyIds": [
+        "HISTORY_COLORADO",
+        "LOCAL_ARCHIVES",
+        "PCCLD"
+      ],
+      "freshnessTierHint": "TIER_3",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "culture",
+      "label": "Culture, recreation, community & faith",
+      "suggestedQuery": "culture museums recreation events",
+      "relatedTileSlugs": [
+        "culture",
+        "recreation",
+        "social"
+      ],
+      "sourceFamilyIds": [
+        "LOCAL_ARCHIVES",
+        "PCCLD",
+        "COLORADO_CPW"
+      ],
+      "freshnessTierHint": "TIER_3",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "population",
+      "label": "Population, places, maps & statistics",
+      "suggestedQuery": "population census neighborhoods maps",
+      "relatedTileSlugs": [
+        "places",
+        "housing",
+        "history"
+      ],
+      "sourceFamilyIds": [
+        "CENSUS",
+        "COLORADO_DOLA",
+        "COUNTY_ASSESSOR"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "news",
+      "label": "News, public meetings, video & audio",
+      "suggestedQuery": "Pueblo news meeting recordings",
+      "relatedTileSlugs": [
+        "media",
+        "governance",
+        "history"
+      ],
+      "sourceFamilyIds": [
+        "INDEPENDENT_MEDIA",
+        "CITY_COUNCIL_RECORDS",
+        "COUNTY_CLERK_BOARD",
+        "COMMUNITY_SIGNAL"
+      ],
+      "freshnessTierHint": "TIER_1",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "science",
+      "label": "Science, AI, quantum & technology",
+      "suggestedQuery": "quantum computing science artificial intelligence",
+      "relatedTileSlugs": [
+        "ai",
+        "ai-rights",
+        "education"
+      ],
+      "sourceFamilyIds": [
+        "DOE",
+        "CSU_PUEBLO",
+        "PCC"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "public-data",
+      "label": "Open datasets, research papers & repositories",
+      "suggestedQuery": "public datasets statistics research",
+      "relatedTileSlugs": [
+        "media",
+        "ai",
+        "solutions"
+      ],
+      "sourceFamilyIds": [
+        "CENSUS",
+        "USGS",
+        "BLS",
+        "EPA",
+        "PCCLD"
+      ],
+      "freshnessTierHint": "TIER_2",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    },
+    {
+      "id": "questions",
+      "label": "Resident questions, disputed claims & solutions",
+      "suggestedQuery": "Pueblo accountability conflicts solutions",
+      "relatedTileSlugs": [
+        "solutions",
+        "governance",
+        "media"
+      ],
+      "sourceFamilyIds": [
+        "COMMUNITY_SIGNAL",
+        "INDEPENDENT_MEDIA",
+        "PURA"
+      ],
+      "freshnessTierHint": "TIER_1",
+      "ttlRule": "SOURCE_AND_CLAIM_SPECIFIC; CATEGORY_HINT_ONLY",
+      "scope": "DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION"
+    }
+  ]
+}

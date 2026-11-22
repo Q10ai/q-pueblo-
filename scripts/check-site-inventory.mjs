@@ -4,7 +4,20 @@ import {join} from 'node:path';
 const read=p=>readFileSync('public/'+p,'utf8'), json=p=>JSON.parse(read(p));
 const inv=json('data/qp-site-inventory.json'), html=read('site-inventory.html');
 const walk=(dir,prefix='')=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name),prefix+e.name+'/'):[prefix+e.name]);
-const actual=walk('public').filter(p=>p.endsWith('.html')).sort();
+// The legacy directory intentionally inventories only legacy public routes.
+// The clean v2 prototype has an independent tested manifest and must never be
+// silently imported into the legacy identity/research inventory.
+const actual=walk('public').filter(p=>p.endsWith('.html')&&!p.startsWith('v2/')).sort();
+const v2Routes=walk('public/v2').filter(p=>p.endsWith('.html')).sort();
+const publication=json('v2/publication-build.v1.json');
+// Independently allowlist the clean KOS reader routes. Do NOT add them to
+// the legacy site inventory, and fail if an unexpected HTML page is introduced.
+const k=json('v2/kos/coverage-manifest.v1.json');
+assert.equal(k.schema,'qp.clean-kos-entry-projection.v1');
+assert.equal(k.entries.length,25);
+assert.deepEqual(new Set(k.entries.map(e=>e.slug)).size,25);
+const kRoutes=['kos/index.html','kos/sources.html','kos/ask.html',...k.entries.map(e=>'kos/'+e.slug+'.html')];
+assert.deepEqual(v2Routes,[...new Set(['index.html','issue.html','legal.html','now.html','subject.html',...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
 assert.deepEqual(inv.rows.map(r=>r.route).sort(),actual,'Inventory must cover every HTML route exactly once');
 assert.equal(inv.counts.htmlRoutes,actual.length);
 const canonical=json(inv.registers.canonical).reports,living=json(inv.registers.living).rows,graph=json(inv.registers.connected),historical=json(inv.registers.historical),cross=json(inv.registers.identityCrosswalk),nav=json(inv.registers.priorities);

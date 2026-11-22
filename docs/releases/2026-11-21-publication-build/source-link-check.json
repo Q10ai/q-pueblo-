@@ -1,0 +1,318 @@
+{
+  "summary": {
+    "checkedAt": "2026-11-22T01:04:31.778Z",
+    "sourceCount": 30,
+    "reachable": 30,
+    "missing": 0,
+    "manual": 0,
+    "note": "HTTP response audit, not substantive claim verification. Publisher anti-bot or TLS failures require human recheck."
+  },
+  "results": [
+    {
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working",
+      "issues": [
+        "public-trust-transition-2027",
+        "ai-records-transition-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working"
+    },
+    {
+      "url": "https://pueblowestmetro.us/1838/Pueblo-West-Road-Funding-Transparency",
+      "issues": [
+        "public-trust-transition-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://pueblowestmetro.us/1838/Pueblo-West-Road-Funding-Transparency"
+    },
+    {
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5027",
+      "issues": [
+        "public-trust-transition-2027",
+        "csac-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblo.us/m/newsflash/Home/Detail/5027"
+    },
+    {
+      "url": "https://pueblocounty.gov/clerk-and-recorder-department/election-results-november-2026",
+      "issues": [
+        "public-trust-transition-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://pueblocounty.gov/clerk-and-recorder-department/election-results-november-2026"
+    },
+    {
+      "url": "https://www.coloradojudicial.gov/access-guide-public-records?language=en",
+      "issues": [
+        "public-trust-transition-2027",
+        "ai-records-transition-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.coloradojudicial.gov/access-guide-public-records?language=en"
+    },
+    {
+      "url": "https://www.uscourts.gov/court-records/find-a-case-pacer",
+      "issues": [
+        "public-trust-transition-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.uscourts.gov/court-records/find-a-case-pacer"
+    },
+    {
+      "url": "https://tracer.sos.colorado.gov/PublicSite/Search.aspx",
+      "issues": [
+        "public-trust-transition-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://tracer.sos.colorado.gov/PublicSite/Search.aspx"
+    },
+    {
+      "url": "https://procurement.opengov.com/portal/embed/pueblo/project-list?departmentId=all&limit=300&status=open",
+      "issues": [
+        "regional-jobs-coordination-2027",
+        "ai-records-transition-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://procurement.opengov.com/portal/embed/pueblo/project-list?departmentId=all&limit=300&status=open"
+    },
+    {
+      "url": "https://www.pueblo.us/3078/Advance-Pueblo",
+      "issues": [
+        "regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblo.us/3078/Advance-Pueblo"
+    },
+    {
+      "url": "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working",
+      "issues": [
+        "regional-jobs-coordination-2027",
+        "county-budget-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working"
+    },
+    {
+      "url": "https://www.pedco.org/how-pedco-grows-pueblos-economy/",
+      "issues": [
+        "regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pedco.org/how-pedco-grows-pueblos-economy/"
+    },
+    {
+      "url": "https://www.kktv.com/2026/03/20/pueblo-economic-development-corporation-sues-city-pueblo-over-funding-dispute/",
+      "issues": [
+        "regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.kktv.com/2026/03/20/pueblo-economic-development-corporation-sues-city-pueblo-over-funding-dispute/"
+    },
+    {
+      "url": "https://www.pueblo.us/3080/Sites-and-Buildings",
+      "issues": [
+        "regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblo.us/3080/Sites-and-Buildings"
+    },
+    {
+      "url": "https://choosecolorado.com/doing-business/regions/",
+      "issues": [
+        "regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://choosecolorado.com/doing-business/regions/"
+    },
+    {
+      "url": "https://www.pueblowestmetro.us/374/Partners-Business-Resources",
+      "issues": [
+        "regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblowestmetro.us/374/Partners-Business-Resources"
+    },
+    {
+      "url": "https://www.pueblo.us/3082/Incentives-and-Cost-Advantage",
+      "issues": [
+        "regional-jobs-coordination-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblo.us/3082/Incentives-and-Cost-Advantage"
+    },
+    {
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "issues": [
+        "county-budget-2027",
+        "sheriff-staffing-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://county.pueblo.org/budget-and-finance-department/2027-budget"
+    },
+    {
+      "url": "https://www.pueblo.us/92/Finance",
+      "issues": [
+        "city-budget-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblo.us/92/Finance"
+    },
+    {
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5034",
+      "issues": [
+        "energy-rate-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblo.us/m/newsflash/Home/Detail/5034"
+    },
+    {
+      "url": "https://blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review",
+      "issues": [
+        "energy-rate-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review"
+    },
+    {
+      "url": "https://www.healthfirstcolorado.gov/federal-changes-to-colorado-medicaid/",
+      "issues": [
+        "medicaid-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.healthfirstcolorado.gov/federal-changes-to-colorado-medicaid/"
+    },
+    {
+      "url": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/who-has-to-meet-work-requirements/",
+      "issues": [
+        "medicaid-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/who-has-to-meet-work-requirements/"
+    },
+    {
+      "url": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/how-to-meet-work-requirements/",
+      "issues": [
+        "medicaid-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/how-to-meet-work-requirements/"
+    },
+    {
+      "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+      "issues": [
+        "sheriff-staffing-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/"
+    },
+    {
+      "url": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners",
+      "issues": [
+        "sheriff-staffing-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners"
+    },
+    {
+      "url": "https://www.pueblo.us/m/newsflash/home/detail/4996",
+      "issues": [
+        "csac-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblo.us/m/newsflash/home/detail/4996"
+    },
+    {
+      "url": "https://www.pueblowestmetro.us/Blog.aspx?IID=14",
+      "issues": [
+        "pueblo-west-infrastructure-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblowestmetro.us/Blog.aspx?IID=14"
+    },
+    {
+      "url": "https://www.pueblowestmetro.us/",
+      "issues": [
+        "pueblo-west-infrastructure-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.pueblowestmetro.us/"
+    },
+    {
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "issues": [
+        "ai-records-transition-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    {
+      "url": "https://leg.colorado.gov/bills/SB26-121",
+      "issues": [
+        "ag-overtime-2027"
+      ],
+      "status": 200,
+      "check": "REACHABLE",
+      "reason": null,
+      "redirectedTo": "https://leg.colorado.gov/bills/SB26-121"
+    }
+  ]
+}

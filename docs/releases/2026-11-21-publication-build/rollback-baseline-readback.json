@@ -1,0 +1,2134 @@
+{
+  "schema": "qp.exact-production-readback.v1",
+  "checkedAt": "2026-11-22T01:12:53.520Z",
+  "commit": "3d32fdb252a51e07f5c32423712c982047f8eea7",
+  "base": "https://qpueblo.pages.dev/",
+  "files": 353,
+  "failures": 0,
+  "results": [
+    {
+      "path": "_headers",
+      "exact": true,
+      "check": "PLATFORM_CONFIG_LOCAL_HASH_ONLY"
+    },
+    {
+      "path": ".nojekyll",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/.nojekyll?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "action-planner.txt",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/action-planner.txt?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": ".well-known/security.txt",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/.well-known/security.txt?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "about.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/about?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "ai-readiness-worksheet.txt",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/ai-readiness-worksheet.txt?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "ai-learn.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/ai-learn?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "ai-education.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/ai-education?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "ai-citizen-learning.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/ai-citizen-learning?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "api/v1/capabilities.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/api/v1/capabilities.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "archive/case-fiber-q10asi-2026-11-10.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/archive/case-fiber-q10asi-2026-11-10.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "archive/case-library-ai-q10asi-2026-11-10.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/archive/case-library-ai-q10asi-2026-11-10.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "archive/case-library-finance-q10asi-2026-11-10.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/archive/case-library-finance-q10asi-2026-11-10.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "ai-readiness.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/ai-readiness?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "archive/case-rail-q10asi-2026-11-10.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/archive/case-rail-q10asi-2026-11-10.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "archive/case-trail-q10asi-2026-11-10.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/archive/case-trail-q10asi-2026-11-10.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "ai-world.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/ai-world?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "archive/case-rail-fire-q10asi-2026-11-10.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/archive/case-rail-fire-q10asi-2026-11-10.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "archive/case-school-governance-q10asi-2026-11-10.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/archive/case-school-governance-q10asi-2026-11-10.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "archive/case-wastewater-q10asi-2026-11-10.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/archive/case-wastewater-q10asi-2026-11-10.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/pueblo-entry-art.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/pueblo-entry-art.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "areas.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/areas?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "ask-guide.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/ask-guide?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/pueblo-mark.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/pueblo-mark.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/pueblo-riverwalk-hero-mobile.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/pueblo-riverwalk-hero-mobile.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/pueblo-emblem.svg",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/pueblo-emblem.svg?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/pueblo-report-art.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/pueblo-report-art.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/q-pueblo-header-wide.png",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/q-pueblo-header-wide.png?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/pueblo-riverwalk-hero.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/pueblo-riverwalk-hero.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/q-pueblo-approved-logo.jpg",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/q-pueblo-approved-logo.jpg?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/agriculture.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/agriculture.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/budgets.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/budgets.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/education-health.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/education-health.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/elections.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/elections.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/future.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/future.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/healthcare.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/healthcare.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/government.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/government.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/heritage.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/heritage.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/housing.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/housing.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/industrial-investment.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/industrial-investment.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/learning.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/learning.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/manifest.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/manifest.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/legal-accountability.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/legal-accountability.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/research-tools.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/research-tools.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/passenger-rail.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/passenger-rail.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/state-federal.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/state-federal.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/surveillance.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/surveillance.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/safety.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/safety.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/transport.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/transport.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/twin.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/twin.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/utility-rates.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/utility-rates.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/wildfire-recovery.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/wildfire-recovery.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/winter-housing.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/winter-housing.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "backup-continuity.mjs",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/backup-continuity.mjs?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/water-energy.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/water-energy.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "backup.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/backup?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "be-ready-pueblo.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/be-ready-pueblo.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "black-hills-rate-case.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/black-hills-rate-case.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "be-ready-pueblo.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/be-ready-pueblo?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "case-library.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/case-library?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "civic-finance-observatory.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/civic-finance-observatory.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "civic-observatory.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/civic-observatory?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "civic-finance-observatory.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/civic-finance-observatory?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "community-input-research-packet.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/community-input-research-packet.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "community-input-research-paper.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/community-input-research-paper.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "community-input-to-action.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/community-input-to-action?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "community-signals-2026-11-18.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/community-signals-2026-11-18?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "connections.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/connections.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "connections.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/connections?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "council-attorney-reconciliation.csv",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/council-attorney-reconciliation.csv?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "council-attorney-reconciliation.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/council-attorney-reconciliation.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-audit-cost-and-delay.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-audit-cost-and-delay?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "council-attorney-funding.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/council-attorney-funding?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-commissioner-compensation.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-commissioner-compensation?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-budget-explanation-reconciled.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-budget-explanation-reconciled?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-financial-transparency.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-financial-transparency?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-fiscal-recovery-2026-11-19.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-fiscal-recovery-2026-11-19.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-pension-and-workforce.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-pension-and-workforce?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-fiscal-recovery-2026-11-19.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-fiscal-recovery-2026-11-19?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-public-financial-review.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-public-financial-review?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "creative-future.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/creative-future?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "county-public-safety-school-resource-officers.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/county-public-safety-school-resource-officers?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/county-fiscal-recovery-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/county-fiscal-recovery-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "culture-learning.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/culture-learning?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/q-pueblo-issue-index-2026-11-09.csv",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/q-pueblo-issue-index-2026-11-09.csv?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/q-pueblo-public-case-summaries.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/q-pueblo-public-case-summaries.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/q-pueblo-issue-index-2026-11-09.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/q-pueblo-issue-index-2026-11-09.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/q-pueblo-qified-briefs-2026-11-09.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/q-pueblo-qified-briefs-2026-11-09.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/q-pueblo-public-catalog-2026-11-08.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/q-pueblo-public-catalog-2026-11-08.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/q-pueblo-qified-reports-v2-2026-11-09.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/q-pueblo-qified-reports-v2-2026-11-09.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-2027-transition.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-2027-transition.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-be-ready-pueblo-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-be-ready-pueblo-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-black-hills-rate-case-2026-11-18.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-black-hills-rate-case-2026-11-18.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-civic-observatory-pilot.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-civic-observatory-pilot.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-culture-twin-learning-2026-11-20.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-culture-twin-learning-2026-11-20.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-current-reports.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-current-reports.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-discoveries.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-discoveries.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-desert-hawk-budget-reconciliation-2026-11-18.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-desert-hawk-budget-reconciliation-2026-11-18.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-energy-maintenance-template.csv",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-energy-maintenance-template.csv?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-energy-packet-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-energy-packet-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-energy-governance-supplement-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-energy-governance-supplement-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-energy-scenarios.csv",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-energy-scenarios.csv?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-energy-tariff-template.csv",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-energy-tariff-template.csv?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-featured-reads-2026-11-14.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-featured-reads-2026-11-14.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-governance-index-input-v1.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-governance-index-input-v1.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-governance-profiles-2026-11-14.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-governance-profiles-2026-11-14.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-living-paper-depth-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-living-paper-depth-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-living-reference-depth-2026-11-20.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-living-reference-depth-2026-11-20.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-living-research-discovery-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-living-research-discovery-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-issue-identity-crosswalk-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-issue-identity-crosswalk-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-municipal-jail-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-municipal-jail-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-museums-culture-2026-11-18.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-museums-culture-2026-11-18.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "404.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/404?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-museums-culture-release-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-museums-culture-release-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-now-2026-11-13.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-now-2026-11-13.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-office-transition-2027.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-office-transition-2027.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/community-action.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/community-action.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-priority-navigation-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-priority-navigation-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "assets/subject-icons/economy.webp",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/assets/subject-icons/economy.webp?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-museums-culture-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-museums-culture-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-pueblo-air-service-2027.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-pueblo-air-service-2027.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-pueblo-boulevard-pura-2026-11-18.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-pueblo-boulevard-pura-2026-11-18.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-public-transparency-20261119.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-public-transparency-20261119.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-pueblo-mountain-park-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-pueblo-mountain-park-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-resource-registry.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-resource-registry.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-public-safety-child-2026-11-18.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-public-safety-child-2026-11-18.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-regional-transition-2026-11-18.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-regional-transition-2026-11-18.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-resilience-2026-11-18.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-resilience-2026-11-18.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-site-inventory.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-site-inventory.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-year-end-2026-11-18.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-year-end-2026-11-18.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-story-editions.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-story-editions.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "decision-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/decision-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-three-hop-2026-11-13.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-three-hop-2026-11-13.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "deployment-revision.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/deployment-revision.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "data/qp-tract-367-2026-11-19.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/data/qp-tract-367-2026-11-19.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "discovery-cards.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/discovery-cards.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "discovery-view.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/discovery-view.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "decision-tools.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/decision-tools?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "digital-twins.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/digital-twins?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "energy-governance-supplement-2026.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/energy-governance-supplement-2026.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "edu-review.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/edu-review?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "energy-public-comment.txt",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/energy-public-comment.txt?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "discover.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/discover?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "energy-records-request.txt",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/energy-records-request.txt?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "energy-research-paper-2026.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/energy-research-paper-2026.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "entities.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/entities.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "desert-hawk-public-finances.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/desert-hawk-public-finances?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "entities.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/entities?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "evidence-data.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/evidence-data.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "evidence-desk.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/evidence-desk.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "energy-research-paper-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/energy-research-paper-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "evidence-desk.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/evidence-desk.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "experience.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/experience.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "explore.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/explore.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "exit.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/exit?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "energy-governance-supplement-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/energy-governance-supplement-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "es.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/es?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "explore.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/explore.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "finance-visual.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/finance-visual.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "finance-visual-core.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/finance-visual-core.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "finance-visual.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/finance-visual.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "explore.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/explore?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "favicon.svg",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/favicon.svg?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "governance-index-core.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/governance-index-core.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "governance-index.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/governance-index.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "follow-money.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/follow-money?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "evidence-desk.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/evidence-desk?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "guided-tools-core.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/guided-tools-core.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "governance-entities.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/governance-entities?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "guided-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/guided-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "governance.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/governance?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "governance-topics.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/governance-topics?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "hot-topics.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/hot-topics.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "insight-tools-core.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/insight-tools-core.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "guided-tools.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/guided-tools.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "insight-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/insight-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "investigative-story-core.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/investigative-story-core.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "home-search.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/home-search.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "investigative-story-view.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/investigative-story-view.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "issue-story-view.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/issue-story-view.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "issue-story.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/issue-story.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "hot-topics.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/hot-topics?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "issues.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/issues.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "issue-story-core.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/issue-story-core.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "issues.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/issues.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "launch-system.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/launch-system.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "learn-pueblo.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/learn-pueblo.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "learn-pueblo.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/learn-pueblo.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "launch-system.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/launch-system.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "legacy-shell.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/legacy-shell.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "launch.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/launch?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "learn-pueblo.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/learn-pueblo?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "issues.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/issues?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "living-research.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/living-research?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "municipal-jail.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/municipal-jail.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "municipal-jail.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/municipal-jail.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "learning-library.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/learning-library?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "municipal-jail-research-paper.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/municipal-jail-research-paper.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "method.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/method?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "museums-culture-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/museums-culture-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "municipal-jail-community-safety.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/municipal-jail-community-safety?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nonprofit-funding-continuity.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nonprofit-funding-continuity?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "museums-culture-research.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/museums-culture-research?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-county-fiscal-recovery.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-county-fiscal-recovery.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-jail-lifecycle.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-jail-lifecycle.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "museums-culture-tools.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/museums-culture-tools?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-municipal-enforcement.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-municipal-enforcement.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "museums-culture.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/museums-culture?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-north-elizabeth-renewal.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-north-elizabeth-renewal.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-county-fiscal-recovery.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-county-fiscal-recovery?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-jail-lifecycle.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-jail-lifecycle?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-research.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-research.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-school-safety.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-school-safety.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-municipal-enforcement.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-municipal-enforcement?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-sheriff-workforce.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-sheriff-workforce.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-research.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-research?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-north-elizabeth-renewal.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-north-elizabeth-renewal?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-tif-accountability.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-tif-accountability.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-school-safety.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-school-safety?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "now-rotation.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/now-rotation.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "packet-schema.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/packet-schema.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-tif-accountability.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-tif-accountability?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "nov18-sheriff-workforce.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/nov18-sheriff-workforce?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "participate.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/participate.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "participate.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/participate?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "now.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/now?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "public-experience.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/public-experience.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "project-falcon.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/project-falcon?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "packets.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/packets?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-2027-transition-calendar.csv",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-2027-transition-calendar.csv?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-2027-transition.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-2027-transition.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-ai-readiness.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-ai-readiness?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "priorities.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/priorities?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-boulevard-pura-repayment.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-boulevard-pura-repayment.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-2027-transition.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-2027-transition?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "public-information-transparency.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/public-information-transparency?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "q-tools-view.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/q-tools-view.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-boulevard-pura-repayment.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-boulevard-pura-repayment?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "q-tools.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/q-tools.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-air-service-2027.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-air-service-2027?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "q-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/q-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "qify-match.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/qify-match.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "qify.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/qify.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "q-tools.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/q-tools?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "reader-quilt.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/reader-quilt.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-assurance-calculators.mjs",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-assurance-calculators.mjs?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-west-tract-367.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-west-tract-367?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "pueblo-mountain-park-recovery.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/pueblo-mountain-park-recovery?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "qify.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/qify?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-ai-compatible-packets.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-ai-compatible-packets?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-assurance.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-assurance.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-assurance.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-assurance?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-financial-transition.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-financial-transition?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-fragmentation.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-fragmentation?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-transition-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-transition-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "release-check.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/release-check.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "release-manifest.json",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/release-manifest.json?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "release.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/release.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-transition-tools.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-transition-tools?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "release-check.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/release-check?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "regional-transition-and-leap.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/regional-transition-and-leap?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-black-hills-rate-case-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-black-hills-rate-case-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-aspen-recovery.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-aspen-recovery?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-core.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-core.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-aspen-recovery-costs.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-aspen-recovery-costs?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-city-mill-levy-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-city-mill-levy-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-budget-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-budget-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-county-budget-2027.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-county-budget-2027?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-county-priorities-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-county-priorities-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-half-cent-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-half-cent-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-d60-preschool-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-d60-preschool-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-csac-2027.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-csac-2027?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-food-assistance.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-food-assistance?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-housing-pipeline.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-housing-pipeline?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-lime-road-costs.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-lime-road-costs?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-pueblo-boulevard-agenda.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-pueblo-boulevard-agenda?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-permits-jurisdiction.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-permits-jurisdiction?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-pueblo-flood-history.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-pueblo-flood-history?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-records-request.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-records-request?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-wastewater-2026.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-wastewater-2026?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "reports.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/reports.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "research/be-ready-pueblo-2026-11-19.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/research/be-ready-pueblo-2026-11-19.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "research/economic-development-20261119.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/research/economic-development-20261119.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "research/economic-development-20261119.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/research/economic-development-20261119.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "research/pueblo-mountain-park-2026-11-19.md",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/research/pueblo-mountain-park-2026-11-19.md?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "reports.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/reports?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "report-water-budget-evidence.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/report-water-budget-evidence?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "reports-static.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/reports-static?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "research/economic-development-20261119.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/research/economic-development-20261119?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "research-depth.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/research-depth?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-aspen-five-year.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-aspen-five-year?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-burn-scar-mitigation.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-burn-scar-mitigation?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-regional-shock.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-regional-shock?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-spill-infrastructure.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-spill-infrastructure?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-tools.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-tools?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-wastewater-health.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-wastewater-health?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-water-drought-budget.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-water-drought-budget?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resource-view.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resource-view.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resource-library.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resource-library.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "robots.txt",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/robots.txt?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "rumor-answer.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/rumor-answer.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "rumor-answer.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/rumor-answer.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "rumor-core.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/rumor-core.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "rumor-reflection.txt",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/rumor-reflection.txt?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resource-library.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resource-library?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "rx-worksheet.txt",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/rx-worksheet.txt?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience-water-users-industry.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience-water-users-industry?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "resilience.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/resilience?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "rumor-mill.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/rumor-mill?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "site.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/site.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "sitemap.xml",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/sitemap.xml?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "rx.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/rx?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "site.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/site.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "sources.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/sources.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "site-inventory.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/site-inventory?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "subject-learning.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/subject-learning.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "support.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/support.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "sources.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/sources?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "task-guide.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/task-guide.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "support.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/support.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "shock-recovery.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/shock-recovery?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "tool-visuals.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/tool-visuals.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "topics.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/topics.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "tract-367-tools.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/tract-367-tools.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "support.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/support?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "twin-evidence.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/twin-evidence.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "updates.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/updates.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "surveillance-accountability.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/surveillance-accountability?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "who-governs.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/who-governs.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "topics.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/topics?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "who-governs.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/who-governs.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "workbench-spec.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/workbench-spec.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "updates.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/updates?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "workbench.css",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/workbench.css?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "twin.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/twin?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "workbench.js",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/workbench.js?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "who-governs.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/who-governs?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "workbench.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/workbench?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "water-security.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/water-security?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-03-new-jail.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-03-new-jail?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-01-county-financial-crisis.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-01-county-financial-crisis?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-02-sheriff-staffing.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-02-sheriff-staffing?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-05-sheriff-transition.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-05-sheriff-transition?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-04-municipal-offenses.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-04-municipal-offenses?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-06-city-budget.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-06-city-budget?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-08-leap-2027.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-08-leap-2027?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-07-ai-governance.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-07-ai-governance?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    },
+    {
+      "path": "year-end-issues.html",
+      "status": 200,
+      "finalURL": "https://qpueblo.pages.dev/year-end-issues?release=3d32fdb252a51e07f5c32423712c982047f8eea7",
+      "exact": true
+    }
+  ],
+  "securityHeaders": {
+    "content-security-policy": "default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests",
+    "x-frame-options": "DENY",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "strict-transport-security": "max-age=31536000",
+    "x-content-type-options": "nosniff"
+  }
+}

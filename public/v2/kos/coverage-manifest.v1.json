@@ -1,0 +1,463 @@
+{
+  "schema": "qp.clean-kos-entry-projection.v1",
+  "asOf": "2026-11-21",
+  "status": "STATIC_CONTEXT_ONLY_NOT_INDEPENDENTLY_VERIFIED",
+  "featured": 10,
+  "secondary": 1,
+  "entries": [
+    {
+      "slug": "now",
+      "order": 1,
+      "publicRoute": "/v2/kos/now.html",
+      "primaryRecord": "now-2027",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:county-budget-2027",
+        "qp:change:city-budget-2027",
+        "qp:change:energy-rate-2027",
+        "qp:change:medicaid-2027",
+        "qp:change:sheriff-staffing-2027",
+        "qp:change:csac-2027",
+        "qp:change:pueblo-west-infrastructure-2027",
+        "qp:change:ai-records-transition-2027",
+        "qp:change:ag-overtime-2027"
+      ]
+    },
+    {
+      "slug": "governance",
+      "order": 2,
+      "publicRoute": "/v2/kos/governance.html",
+      "primaryRecord": "governance",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:county-budget-2027",
+        "qp:change:city-budget-2027",
+        "qp:change:energy-rate-2027",
+        "qp:change:medicaid-2027",
+        "qp:change:sheriff-staffing-2027",
+        "qp:change:csac-2027",
+        "qp:change:pueblo-west-infrastructure-2027",
+        "qp:change:ai-records-transition-2027"
+      ]
+    },
+    {
+      "slug": "ai",
+      "order": 3,
+      "publicRoute": "/v2/kos/ai.html",
+      "primaryRecord": "ai",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:ai-records-transition-2027"
+      ]
+    },
+    {
+      "slug": "money",
+      "order": 4,
+      "publicRoute": "/v2/kos/money.html",
+      "primaryRecord": "money",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:county-budget-2027",
+        "qp:change:city-budget-2027",
+        "qp:change:energy-rate-2027",
+        "qp:change:sheriff-staffing-2027",
+        "qp:change:csac-2027",
+        "qp:change:pueblo-west-infrastructure-2027",
+        "qp:change:ai-records-transition-2027",
+        "qp:change:ag-overtime-2027"
+      ]
+    },
+    {
+      "slug": "water",
+      "order": 5,
+      "publicRoute": "/v2/kos/water.html",
+      "primaryRecord": "water",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:pueblo-west-infrastructure-2027"
+      ]
+    },
+    {
+      "slug": "energy",
+      "order": 6,
+      "publicRoute": "/v2/kos/energy.html",
+      "primaryRecord": "energy",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:energy-rate-2027",
+        "qp:change:pueblo-west-infrastructure-2027"
+      ]
+    },
+    {
+      "slug": "help",
+      "order": 7,
+      "publicRoute": "/v2/kos/help.html",
+      "primaryRecord": "help",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:medicaid-2027",
+        "qp:change:csac-2027"
+      ]
+    },
+    {
+      "slug": "economy",
+      "order": 8,
+      "publicRoute": "/v2/kos/economy.html",
+      "primaryRecord": "economy",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:energy-rate-2027",
+        "qp:change:sheriff-staffing-2027",
+        "qp:change:ai-records-transition-2027",
+        "qp:change:ag-overtime-2027"
+      ]
+    },
+    {
+      "slug": "housing",
+      "order": 9,
+      "publicRoute": "/v2/kos/housing.html",
+      "primaryRecord": "housing",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:city-budget-2027",
+        "qp:change:energy-rate-2027",
+        "qp:change:pueblo-west-infrastructure-2027"
+      ]
+    },
+    {
+      "slug": "healthcare",
+      "order": 10,
+      "publicRoute": "/v2/kos/healthcare.html",
+      "primaryRecord": "healthcare",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:medicaid-2027"
+      ]
+    },
+    {
+      "slug": "social",
+      "order": 11,
+      "publicRoute": "/v2/kos/social.html",
+      "primaryRecord": "social",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:county-budget-2027",
+        "qp:change:city-budget-2027",
+        "qp:change:medicaid-2027",
+        "qp:change:csac-2027"
+      ]
+    },
+    {
+      "slug": "education",
+      "order": 12,
+      "publicRoute": "/v2/kos/education.html",
+      "primaryRecord": "education",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:ai-records-transition-2027"
+      ]
+    },
+    {
+      "slug": "safety",
+      "order": 13,
+      "publicRoute": "/v2/kos/safety.html",
+      "primaryRecord": "safety",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:county-budget-2027",
+        "qp:change:sheriff-staffing-2027"
+      ]
+    },
+    {
+      "slug": "law",
+      "order": 14,
+      "publicRoute": "/v2/kos/law.html",
+      "primaryRecord": "law",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:sheriff-staffing-2027",
+        "qp:change:ag-overtime-2027"
+      ]
+    },
+    {
+      "slug": "infrastructure",
+      "order": 15,
+      "publicRoute": "/v2/kos/infrastructure.html",
+      "primaryRecord": "infrastructure",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:county-budget-2027",
+        "qp:change:city-budget-2027",
+        "qp:change:pueblo-west-infrastructure-2027"
+      ]
+    },
+    {
+      "slug": "agriculture",
+      "order": 16,
+      "publicRoute": "/v2/kos/agriculture.html",
+      "primaryRecord": "agriculture",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:ag-overtime-2027"
+      ]
+    },
+    {
+      "slug": "environment",
+      "order": 17,
+      "publicRoute": "/v2/kos/environment.html",
+      "primaryRecord": "environment",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": []
+    },
+    {
+      "slug": "state-federal",
+      "order": 18,
+      "publicRoute": "/v2/kos/state-federal.html",
+      "primaryRecord": "state-federal",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:county-budget-2027",
+        "qp:change:medicaid-2027",
+        "qp:change:ai-records-transition-2027",
+        "qp:change:ag-overtime-2027"
+      ]
+    },
+    {
+      "slug": "recreation",
+      "order": 19,
+      "publicRoute": "/v2/kos/recreation.html",
+      "primaryRecord": "recreation",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:csac-2027"
+      ]
+    },
+    {
+      "slug": "culture",
+      "order": 20,
+      "publicRoute": "/v2/kos/culture.html",
+      "primaryRecord": "culture",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:csac-2027"
+      ]
+    },
+    {
+      "slug": "history",
+      "order": 21,
+      "publicRoute": "/v2/kos/history.html",
+      "primaryRecord": "history",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": []
+    },
+    {
+      "slug": "places",
+      "order": 22,
+      "publicRoute": "/v2/kos/places.html",
+      "primaryRecord": "places",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:regional-jobs-coordination-2027"
+      ]
+    },
+    {
+      "slug": "media",
+      "order": 23,
+      "publicRoute": "/v2/kos/media.html",
+      "primaryRecord": "media",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:ai-records-transition-2027"
+      ]
+    },
+    {
+      "slug": "solutions",
+      "order": 24,
+      "publicRoute": "/v2/kos/solutions.html",
+      "primaryRecord": "solutions",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:public-trust-transition-2027",
+        "qp:change:regional-jobs-coordination-2027",
+        "qp:change:ai-records-transition-2027"
+      ]
+    },
+    {
+      "slug": "ai-rights",
+      "order": 25,
+      "publicRoute": "/v2/kos/ai-rights.html",
+      "primaryRecord": "ai-rights",
+      "sourceRefs": [
+        "v2/entry-stories.v1.json",
+        "v2/subjects.v1.json",
+        "v2/now-2027.json"
+      ],
+      "linkedIssueIds": [
+        "qp:change:ai-records-transition-2027"
+      ]
+    }
+  ],
+  "limits": {
+    "noLegacyFrontend": true,
+    "noLiveRetrieval": true,
+    "noPrivateParentData": true,
+    "noAutonomousPublication": true,
+    "humanReviewRequired": true,
+    "methodActualExecution": "UNVERIFIED",
+    "contextDimensions": [
+      "historical",
+      "temporal",
+      "geographic",
+      "jurisdictional",
+      "human",
+      "developmental",
+      "cultural",
+      "economic",
+      "political",
+      "institutional",
+      "environmental",
+      "technological",
+      "operational",
+      "semantic",
+      "relational",
+      "causal",
+      "comparative",
+      "situational",
+      "evidentiary",
+      "future"
+    ],
+    "methodLenses": [
+      "T2Y · truth in context",
+      "CLEF · source admission",
+      "QIFY · governed assessment",
+      "LL · Legacy Learning",
+      "TTL · temporal coherence",
+      "GLEAN / SUPRA / SYN",
+      "EE · efficiency and cost",
+      "T2Y / EE decision support",
+      "RX / LEAP",
+      "SHOCK / BACKUP",
+      "Twin / Shadow",
+      "TSLP / DBL",
+      "GAF / audit / memory",
+      "Q10 / Q Pueblo separation"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+/release-audit/
+/watch-artifacts/
+/publication-stage/
+/node_modules/
+.env
+.env.*
+.dev.vars*
+*.pem
+*.key
