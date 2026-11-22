@@ -98,12 +98,13 @@ jobs:
         with:
           name: qpueblo-approved-kos-function
           path: ${{ runner.temp }}/qp-kos-functions
-      - name: Verify the KOS function SHA and isolate it from all legacy API routes
+      - name: Verify the exact KOS gateway SHA files, not any legacy API route
         env:
           SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
         run: |
-          node --input-type=module -e 'import fs from "node:fs"; import crypto from "node:crypto"; import assert from "node:assert/strict"; const root=process.env.RUNNER_TEMP; const j=JSON.parse(fs.readFileSync(root+"/qp-kos-functions/kos-function-stage.json")); const b=fs.readFileSync(root+"/qp-kos-functions/functions/api/kos/discover.js"); assert.equal(j.sourceCommit,process.env.SOURCE_SHA); assert.equal(crypto.createHash("sha256").update(b).digest("hex"),j.sha256); assert.equal(j.defaultOff,true); assert.equal(j.noLegacyFunctionsIncluded,true); assert.deepEqual(j.allowedFunctions,["/api/kos/discover"]); fs.mkdirSync(root+"/functions/api/kos",{recursive:true}); fs.writeFileSync(root+"/functions/api/kos/discover.js",b);'
+          node --input-type=module -e 'import fs from "node:fs"; import crypto from "node:crypto"; import assert from "node:assert/strict"; const root=process.env.RUNNER_TEMP; const j=JSON.parse(fs.readFileSync(root+"/qp-kos-functions/kos-function-stage.json")); assert.equal(j.sourceCommit,process.env.SOURCE_SHA); assert.equal(j.defaultOff,true); assert.equal(j.noLegacyFunctionsIncluded,true); assert.deepEqual(j.allowedFunctions,["/api/kos/discover","/api/kos/paper"]); assert.deepEqual(j.functionPaths,["functions/api/kos/discover.js","functions/api/kos/paper.js"]); for(const f of j.functionPaths){const b=fs.readFileSync(root+"/qp-kos-functions/"+f); assert.equal(crypto.createHash("sha256").update(b).digest("hex"),j.sha256ByPath[f]); const out=root+"/"+f; fs.mkdirSync(out.slice(0,out.lastIndexOf("/")),{recursive:true}); fs.writeFileSync(out,b);}'
           node --check "$RUNNER_TEMP/functions/api/kos/discover.js"
+          node --check "$RUNNER_TEMP/functions/api/kos/paper.js"
       - name: Install pinned deployment client before exposing credentials
         run: npm install --prefix "$RUNNER_TEMP/qp-wrangler" --no-audit --no-fund wrangler@4.160.1
       - name: Verify approval marker and deploy only the existing Pages project
@@ -124,6 +125,7 @@ jobs:
       - name: Confirm deployed KOS metadata endpoint and that it grants no publishing authority
         run: |
           node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://qpueblo.pages.dev/api/kos/discover",{headers:{"Cache-Control":"no-cache"}}); assert.equal(r.status,200,"KOS function missing from Pages deployment"); const p=await r.json(); assert.equal(p.schema,"qp.kos.public-discovery-status.v1"); assert.equal(p.publicPublication,false);'
+          node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://qpueblo.pages.dev/api/kos/paper",{headers:{"Cache-Control":"no-cache"}}); assert.equal(r.status,200,"KOS paper Function missing"); const p=await r.json(); assert.equal(p.schema,"qp.kos.paper-service-status.v1"); assert.equal(p.publicationAuthorized,false);'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
