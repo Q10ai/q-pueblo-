@@ -62,7 +62,7 @@ assert.equal((home.match(/data-subject-card\b/g)||[]).length,24);
 assert(!home.includes('id="now"'),"Now must not be a separate homepage section");
 assert(read("v2/now.html").includes('id="now-root"'),"Now tile needs its own detail page");
 assert(read("v2/now.js").includes("now-2027.json"),"Now must use the dated source dataset");
-assert(home.includes('href="./now.html"'),"Missing Now entry tile");
+assert(home.includes('href="/v2/kos/now.html"'),"Missing Now KOS entry tile");
 assert(home.includes("subject-kos.html"),"KOS/Ask Q must remain accessible beside Explore");
 assert(home.includes('id="guided-explorer"'),"Missing guided exploration");
 assert(home.includes('id="guide-level-4"'),"Four guided levels required");
@@ -78,6 +78,30 @@ for(const slug of entrySlugs){
  assert(!/\/(?:twin|issues|report-static|workbench)\.html/.test(page),"Legacy frontend link from KOS page "+slug);
 }
 assert(read("v2/kos/index.html").includes("25 connected KOS entry paths"),"KOS browse index missing");
+
+const guide=json("v2/kos/search-guide.v1.json");
+assert.equal(guide.schema,"qp.v2.guided-search-index.v1");
+const entryOutlines=json("v2/entry-stories.v1.json").entries;
+assert.equal(entryOutlines.length,25);
+assert.equal(guide.counts.tiles,25);
+assert.equal(guide.counts.featured,10);
+assert.equal(guide.counts.secondary,1);
+const safeTopic=t=>String(t).normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const topics=catalog.subjects.filter(s=>s.slug!=="kos").flatMap(s=>s.subtopics.map(topic=>({slug:s.slug,topic})));
+assert.equal(guide.counts.subcategories,topics.length);
+assert.equal(guide.records.length,25+topics.length+11);
+for(const item of guide.records){
+ assert(/^\\/v2\\/[a-zA-Z0-9/_.,?=&#%+-]+$/.test(item.url),"Uncontrolled suggestion URL "+item.url);
+ assert(!item.url.includes(".."),"Traversal suggestion");
+ if(item.kind==="subcategory"){
+  assert(/^\\/v2\\/kos\\/[a-z-]+\\.html#topic-[a-z0-9-]+$/.test(item.url),"Bad subcategory target "+item.url);
+  const [route,fragment]=item.url.slice(1).split("#");
+  assert(read(route).includes('id="'+fragment+'"'),"Subcategory has no anchored content "+item.url);
+ }
+}
+assert(read("v2/search-guide-ui.js").includes("aria-activedescendant"),"Keyboard popup support missing");
+assert(read("v2/site.js").includes("search-guide-ui.js")&&read("v2/library.js").includes("search-guide-ui.js"),"Popup not connected to both searches");
+
 
 for(const m of read("v2/site.css").matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)){
  assert(fs.existsSync(path.join(root,m[1].slice(1))),"Missing CSS asset "+m[1]);assetRefs.push(m[1]);
