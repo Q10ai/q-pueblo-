@@ -71,6 +71,50 @@ write('historical-archive-receipt.json',JSON.stringify({
  legacyCSSImported:0,publicArchiveCurrentClaimAuthorization:false
 },null,2)+'\n');
 
+// Preserve only explicitly linked, previously public raw source datasets.
+// No executable legacy JS or private/unchecked directory crawl is allowed.
+const sourceDataFiles=[],blockedSourceData=[];
+const refs=new Set();
+for(const e of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){
+ const body=read(e.path);
+ for(const m of body.matchAll(/\\b(?:href|src)=[\"'](\\/data\\/[a-zA-Z0-9._-]+\\.(?:json|csv|txt))[\"']/g))
+  refs.add(m[1].slice(1));
+}
+for(const name of [...refs].sort()){
+ const original=path.join(ROOT,name);
+ try{
+  if(!fs.existsSync(original)||!fs.statSync(original).isFile()||
+     fs.statSync(original).size>1200000)throw Error('Missing/big data');
+  const bytes=fs.readFileSync(original);
+  const asText=bytes.toString('utf8');
+  if(/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|sk-proj-[A-Za-z0-9]|ghp_[A-Za-z0-9]/.test(asText))
+   throw Error('Possible credential');
+  if(name.endsWith('.json'))JSON.parse(asText);
+  write(name,bytes);
+  sourceDataFiles.push({route:'/'+name,sha256:hash(bytes),originalPublicPath:name,
+   state:'ORIGINAL_PUBLIC_DATA_RECORD_NOT_REVERIFIED'});
+ }catch{blockedSourceData.push(name);}
+}
+write('source-data-migration-receipt.json',JSON.stringify({
+ schema:'qp.clean-v2.public-data-preservation.v1',sourceCommit:sha,
+ files:sourceDataFiles,blocked:blockedSourceData,
+ privateContentImported:false,executableLegacyFilesImported:false
+},null,2)+'\\n');
+// Preserve a real KOS directory landing when old links reference /v2/kos/kos.html.
+write('v2/kos/kos.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><title>KOS knowledge directory — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main class="wrap story-shell"><h1>Connected KOS subjects</h1><p>This historical route now points to the actual KOS research directory, not a duplicate system.</p><p><a href="/v2/kos/index.html">Explore 25 KOS subjects</a> · <a href="/v2/kos/ask.html">Ask KOS</a></p></main></body></html>');
+// Resolve relative links that previously expected the legacy public root.
+// Leave genuine v2 navigation unchanged.
+for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){
+ const current=read(f.path);
+ const patched=current.replace(/href=[\"']\\.\\.\\/([a-zA-Z0-9._-]+\\.html)([?#][^\"']*)?[\"']/g,(full,filename,suffix='')=>{
+  const old=path.join(ROOT,filename);
+  const newV2=path.join(ROOT,'v2',filename);
+  if(fs.existsSync(old)&&!fs.existsSync(newV2))
+   return 'href="/'+filename+suffix+'"';
+  return full;
+ });
+ if(patched!==current)write(f.path,patched);
+}
 const original=read('v2/index.html');
 const rootHome=original
  .replace(/(href|src)="\.\/([^"]*)"/g,'$1="/v2/$2"')
@@ -142,6 +186,8 @@ console.log(JSON.stringify({migrationAuditSample:true,
 const migration={schema:'qp.clean-v2.migration-readiness.v1',sourceCommit:sha,
  count:unique.length,status,issues:unique,oldPublicTreeCopied:false,
  legacyTextOnlyPagesMigrated:historical.length,legacySourceFilesSkipped:archiveSkipped,
+ rawPublicDataFilesPreserved:sourceDataFiles.length,rawPublicDataFilesBlocked:blockedSourceData,
+ sourceDataReceipt:'source-data-migration-receipt.json',
  archivalReceipts:'historical-archive-receipt.json',originalReleasePreservedSeparately:true};
 write('clean-migration-readiness.json',JSON.stringify(migration,null,2)+'\n');
 if(!candidate&&unique.length)throw Error('Clean site contains '+unique.length+' unresolved links; approval blocked');
