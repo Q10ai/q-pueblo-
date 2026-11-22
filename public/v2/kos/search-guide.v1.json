@@ -1,0 +1,1645 @@
+{
+  "schema": "qp.v2.guided-search-index.v1",
+  "asOf": "2026-11-21",
+  "note": "Local navigation index from public v2 editorial outlines; suggestion does not verify a finding or run AI.",
+  "counts": {
+    "tiles": 25,
+    "featured": 10,
+    "secondary": 1,
+    "subcategories": 168
+  },
+  "records": [
+    {
+      "kind": "tile",
+      "title": "What's Happening Now",
+      "description": "What's changing in Pueblo next?",
+      "terms": " A budget, a utility rate, or a new law could change daily life. See what's known, who decides, and what happens next.",
+      "url": "/v2/kos/now.html",
+      "tile": "now"
+    },
+    {
+      "kind": "tile",
+      "title": "Governance & Accountability",
+      "description": "Who makes decisions for Pueblo?",
+      "terms": "Who makes decisions, holds authority, and answers to the public City, county, and state leaders have different jobs. Find out who decides, how to check the record, and how people can speak up.",
+      "url": "/v2/kos/governance.html",
+      "tile": "governance"
+    },
+    {
+      "kind": "tile",
+      "title": "AI & Pueblo's Future",
+      "description": "How could AI change life here?",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI might help with work and services, but it can be wrong. Learn how people can check it and stay in control.",
+      "url": "/v2/kos/ai.html",
+      "tile": "ai"
+    },
+    {
+      "kind": "tile",
+      "title": "Public Money & Finance",
+      "description": "Where does public money go?",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A budget shows a plan, not the final bill. Follow approvals, contracts, spending, and what the public actually gets.",
+      "url": "/v2/kos/money.html",
+      "tile": "money"
+    },
+    {
+      "kind": "tile",
+      "title": "Water & Water Rights",
+      "description": "Where does Pueblo's water come from?",
+      "terms": "Supply, rights, rivers, treatment, conservation and drought Homes, farms, and businesses share a complex water system. See how the Arkansas River, Pueblo Reservoir, and water rights connect.",
+      "url": "/v2/kos/water.html",
+      "tile": "water"
+    },
+    {
+      "kind": "tile",
+      "title": "Energy & Utility Bills",
+      "description": "Why might your utility bill change?",
+      "terms": "Power, gas, proposed and approved rates, and reliability A utility may ask to raise rates, but regulators review the request. See the proposal, the decision, and possible costs.",
+      "url": "/v2/kos/energy.html",
+      "tile": "energy"
+    },
+    {
+      "kind": "tile",
+      "title": "Help, Services & Benefits",
+      "description": "Where can Pueblo residents find help?",
+      "terms": "Public assistance, community support, eligibility and contacts Food, housing, health, and family support come from different groups. Find who offers each service and where to start.",
+      "url": "/v2/kos/help.html",
+      "tile": "help"
+    },
+    {
+      "kind": "tile",
+      "title": "Jobs, Business & Industry",
+      "description": "What brings good jobs to Pueblo?",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes A new business needs workers, land, water, power, and clear plans. See what each partner does and which jobs are real.",
+      "url": "/v2/kos/economy.html",
+      "tile": "economy"
+    },
+    {
+      "kind": "tile",
+      "title": "Housing & Neighborhoods",
+      "description": "What makes a home affordable?",
+      "terms": "Rent, homeownership, homelessness, construction and places people live Pay, housing costs, repairs, and location all matter. Explore what affects Pueblo neighborhoods and the choices families face.",
+      "url": "/v2/kos/housing.html",
+      "tile": "housing"
+    },
+    {
+      "kind": "tile",
+      "title": "Healthcare & Public Health",
+      "description": "How can families get the care they need?",
+      "terms": "Hospitals, care, insurance, public health, mental health and costs Doctors, hospitals, insurance, and public programs each play a role. See where costs and access may change.",
+      "url": "/v2/kos/healthcare.html",
+      "tile": "healthcare"
+    },
+    {
+      "kind": "tile",
+      "title": "Families & Social Issues",
+      "description": "What pressures do Pueblo families face?",
+      "terms": "Grandfamilies, youth, poverty, addiction, recovery and community support Caring for children or elders, paying bills, and finding support can be hard. Learn what help exists and where gaps remain.",
+      "url": "/v2/kos/social.html",
+      "tile": "social"
+    },
+    {
+      "kind": "tile",
+      "title": "Education & Schools",
+      "description": "What paths can Pueblo students take?",
+      "terms": "Preschool, K–12, colleges, vocational paths and lifelong learning Schools, CSU Pueblo, and training programs offer different routes. Explore learning, costs, jobs, and ways to keep growing.",
+      "url": "/v2/kos/education.html",
+      "tile": "education"
+    },
+    {
+      "kind": "tile",
+      "title": "Law Enforcement & Public Safety",
+      "description": "Who responds when Pueblo needs help?",
+      "terms": "Police, sheriff, detention, crime, victim protections and oversight Police, deputies, firefighters, and emergency teams have different duties. Learn how services, staffing, and safety connect.",
+      "url": "/v2/kos/safety.html",
+      "tile": "safety"
+    },
+    {
+      "kind": "tile",
+      "title": "Law, Courts & Rights",
+      "description": "What happens when a case goes to court?",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies A claim is not proof. Follow the filings, responses, hearings, and rulings before drawing a conclusion.",
+      "url": "/v2/kos/law.html",
+      "tile": "law"
+    },
+    {
+      "kind": "tile",
+      "title": "Infrastructure & Transportation",
+      "description": "What keeps Pueblo working every day?",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Roads, bridges, pipes, and airports need upkeep. Follow project plans, costs, delays, and results.",
+      "url": "/v2/kos/infrastructure.html",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "tile",
+      "title": "Agriculture & Food Systems",
+      "description": "Why is Pueblo farming important?",
+      "terms": "Pueblo chile, farming, ranching, irrigation and regional food security Pueblo chile, water, land, and farm jobs are connected. See how farming choices affect food and local families.",
+      "url": "/v2/kos/agriculture.html",
+      "tile": "agriculture"
+    },
+    {
+      "kind": "tile",
+      "title": "Environment & Natural Systems",
+      "description": "How healthy are our land, air, and water?",
+      "terms": "Land, air, habitats, wildlife, parks and conservation Parks, rivers, forests, and industry all affect the region. See what is measured, what is changing, and what needs care.",
+      "url": "/v2/kos/environment.html",
+      "tile": "environment"
+    },
+    {
+      "kind": "tile",
+      "title": "State & Federal Changes",
+      "description": "How do state and federal choices reach Pueblo?",
+      "terms": "Policy, leadership, funding, benefits, legal changes and local impacts A law or funding change made elsewhere can affect Pueblo services. Trace the rule, who carries it out, and who is affected.",
+      "url": "/v2/kos/state-federal.html",
+      "tile": "state-federal"
+    },
+    {
+      "kind": "tile",
+      "title": "Youth Activities, Sports & Recreation",
+      "description": "Where can young people play and belong?",
+      "terms": "Clubs, sports, parks, activities, events and recreation Parks, teams, trails, and programs bring people together. Find local opportunities and learn who supports them.",
+      "url": "/v2/kos/recreation.html",
+      "tile": "recreation"
+    },
+    {
+      "kind": "tile",
+      "title": "Culture, Museums & Churches",
+      "description": "What makes Pueblo's culture worth saving?",
+      "terms": "Arts, faith communities, heritage, festivals and living cultures Museums, art, music, food, and faith groups tell different parts of our story. Explore their value and their future.",
+      "url": "/v2/kos/culture.html",
+      "tile": "culture"
+    },
+    {
+      "kind": "tile",
+      "title": "History & Legacy Learning",
+      "description": "How did Pueblo become the place it is?",
+      "terms": "Regional timelines, archives, primary sources and History of Histories Explore steel, railroads, the Arkansas River, and the people who built local communities. Follow records, not just legends.",
+      "url": "/v2/kos/history.html",
+      "tile": "history"
+    },
+    {
+      "kind": "tile",
+      "title": "Pueblo Places & Population",
+      "description": "How are Pueblo's communities connected?",
+      "terms": "Neighborhoods, Pueblo West, rural communities, maps and demographics City neighborhoods, Pueblo West, and rural places face different needs. Explore the maps, people, and shared systems.",
+      "url": "/v2/kos/places.html",
+      "tile": "places"
+    },
+    {
+      "kind": "tile",
+      "title": "News & Public Information",
+      "description": "How can you tell if a local claim is true?",
+      "terms": "Local reporting, public notices, access to evidence and misinformation A headline, post, or rumor is not the full record. Find the original source and learn what it really says.",
+      "url": "/v2/kos/media.html",
+      "tile": "media"
+    },
+    {
+      "kind": "tile",
+      "title": "Conflicts, Options & Solutions",
+      "description": "What can change when people disagree?",
+      "terms": "Rights, disputes, alternatives, remedies and real-world outcomes Look at the evidence, hear the sides, and compare real choices. See who can act, what it may cost, and what could go wrong.",
+      "url": "/v2/kos/solutions.html",
+      "tile": "solutions"
+    },
+    {
+      "kind": "tile",
+      "title": "AI Rights & Governance",
+      "description": "Who is responsible when AI gets it wrong?",
+      "terms": "AI safety, privacy, regulation, oversight and human authority People need privacy, clear answers, and a way to appeal. Learn how human review and safeguards should work.",
+      "url": "/v2/kos/ai-rights.html",
+      "tile": "ai-rights"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Mayor and city council",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-mayor-and-city-council",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "County commissioners and departments",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-county-commissioners-and-departments",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Boards, districts and appointments",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-boards-districts-and-appointments",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Public meetings and decisions",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-public-meetings-and-decisions",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Oversight and accountability",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-oversight-and-accountability",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Current and incoming officials",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-current-and-incoming-officials",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Public trust, fair treatment and ethics",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-public-trust-fair-treatment-and-ethics",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Lawsuits and disputed public decisions",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-lawsuits-and-disputed-public-decisions",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "2027 leadership transitions",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-2027-leadership-transitions",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Contract and conflict-of-interest disclosures",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-contract-and-conflict-of-interest-disclosures",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Economic-development responsibilities and public contracts",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-economic-development-responsibilities-and-public-contracts",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "City–County–Pueblo West transition and coordination",
+      "description": "Governance & Accountability",
+      "terms": "Who makes decisions, holds authority, and answers to the public Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decisio",
+      "url": "/v2/kos/governance.html#topic-city-county-pueblo-west-transition-and-coordination",
+      "tile": "governance"
+    },
+    {
+      "kind": "subcategory",
+      "title": "AI in jobs and services",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-ai-in-jobs-and-services",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Real capabilities and limitations",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-real-capabilities-and-limitations",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Digital access",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-digital-access",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "AI and public institutions",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-ai-and-public-institutions",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Skills and careers",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-skills-and-careers",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Long-term possibilities",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-long-term-possibilities",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Fragmented information and source verification",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-fragmented-information-and-source-verification",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Old-to-new transitions, training and lifetime costs",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-old-to-new-transitions-training-and-lifetime-costs",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "AI-era trust and understandable public accountability",
+      "description": "AI & Pueblo's Future",
+      "terms": "Artificial intelligence, human control, jobs and local consequences AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is",
+      "url": "/v2/kos/ai.html#topic-ai-era-trust-and-understandable-public-accountability",
+      "tile": "ai"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Proposed and adopted budgets",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-proposed-and-adopted-budgets",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Taxes, rates and fees",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-taxes-rates-and-fees",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Grants and transfers",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-grants-and-transfers",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Contracts and procurement",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-contracts-and-procurement",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Actual spending and debt",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-actual-spending-and-debt",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Delivered results",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-delivered-results",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Claims, settlements, audit findings and legal costs",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-claims-settlements-audit-findings-and-legal-costs",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Economic development incentives and verified job outcomes",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-economic-development-incentives-and-verified-job-outcomes",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Training, migration, ongoing costs and future obligations",
+      "description": "Public Money & Finance",
+      "terms": "Budgets, taxes, grants, contracts, payments and outcomes A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "url": "/v2/kos/money.html#topic-training-migration-ongoing-costs-and-future-obligations",
+      "tile": "money"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Rivers and reservoirs",
+      "description": "Water & Water Rights",
+      "terms": "Supply, rights, rivers, treatment, conservation and drought Pueblo's water questions involve the Arkansas River basin, drinking water, water rights, treatment, conservation, agriculture and public costs. These systems affect one another, but a proposed project, a water right and ",
+      "url": "/v2/kos/water.html#topic-rivers-and-reservoirs",
+      "tile": "water"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Water rights and governance",
+      "description": "Water & Water Rights",
+      "terms": "Supply, rights, rivers, treatment, conservation and drought Pueblo's water questions involve the Arkansas River basin, drinking water, water rights, treatment, conservation, agriculture and public costs. These systems affect one another, but a proposed project, a water right and ",
+      "url": "/v2/kos/water.html#topic-water-rights-and-governance",
+      "tile": "water"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Drinking water and treatment",
+      "description": "Water & Water Rights",
+      "terms": "Supply, rights, rivers, treatment, conservation and drought Pueblo's water questions involve the Arkansas River basin, drinking water, water rights, treatment, conservation, agriculture and public costs. These systems affect one another, but a proposed project, a water right and ",
+      "url": "/v2/kos/water.html#topic-drinking-water-and-treatment",
+      "tile": "water"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Irrigation and drought",
+      "description": "Water & Water Rights",
+      "terms": "Supply, rights, rivers, treatment, conservation and drought Pueblo's water questions involve the Arkansas River basin, drinking water, water rights, treatment, conservation, agriculture and public costs. These systems affect one another, but a proposed project, a water right and ",
+      "url": "/v2/kos/water.html#topic-irrigation-and-drought",
+      "tile": "water"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Rates and affordability",
+      "description": "Water & Water Rights",
+      "terms": "Supply, rights, rivers, treatment, conservation and drought Pueblo's water questions involve the Arkansas River basin, drinking water, water rights, treatment, conservation, agriculture and public costs. These systems affect one another, but a proposed project, a water right and ",
+      "url": "/v2/kos/water.html#topic-rates-and-affordability",
+      "tile": "water"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Water quality and wastewater",
+      "description": "Water & Water Rights",
+      "terms": "Supply, rights, rivers, treatment, conservation and drought Pueblo's water questions involve the Arkansas River basin, drinking water, water rights, treatment, conservation, agriculture and public costs. These systems affect one another, but a proposed project, a water right and ",
+      "url": "/v2/kos/water.html#topic-water-quality-and-wastewater",
+      "tile": "water"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Electricity service and reliability",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-electricity-service-and-reliability",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Gas service and heating",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-gas-service-and-heating",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Utility rates and hearings",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-utility-rates-and-hearings",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Energy projects and supplies",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-energy-projects-and-supplies",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Outages and backups",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-outages-and-backups",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Affordability",
+      "description": "Energy & Utility Bills",
+      "terms": "Power, gas, proposed and approved rates, and reliability Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining",
+      "url": "/v2/kos/energy.html#topic-affordability",
+      "tile": "energy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Food and basic needs",
+      "description": "Help, Services & Benefits",
+      "terms": "Public assistance, community support, eligibility and contacts Community support can come from government programs, schools, nonprofits and neighbors. A useful guide explains who provides a service, who may qualify and how to confirm current contact details, hours and availability.",
+      "url": "/v2/kos/help.html#topic-food-and-basic-needs",
+      "tile": "help"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Housing assistance",
+      "description": "Help, Services & Benefits",
+      "terms": "Public assistance, community support, eligibility and contacts Community support can come from government programs, schools, nonprofits and neighbors. A useful guide explains who provides a service, who may qualify and how to confirm current contact details, hours and availability.",
+      "url": "/v2/kos/help.html#topic-housing-assistance",
+      "tile": "help"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Kinship and caregiver support",
+      "description": "Help, Services & Benefits",
+      "terms": "Public assistance, community support, eligibility and contacts Community support can come from government programs, schools, nonprofits and neighbors. A useful guide explains who provides a service, who may qualify and how to confirm current contact details, hours and availability.",
+      "url": "/v2/kos/help.html#topic-kinship-and-caregiver-support",
+      "tile": "help"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Benefits and eligibility",
+      "description": "Help, Services & Benefits",
+      "terms": "Public assistance, community support, eligibility and contacts Community support can come from government programs, schools, nonprofits and neighbors. A useful guide explains who provides a service, who may qualify and how to confirm current contact details, hours and availability.",
+      "url": "/v2/kos/help.html#topic-benefits-and-eligibility",
+      "tile": "help"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Disability and senior resources",
+      "description": "Help, Services & Benefits",
+      "terms": "Public assistance, community support, eligibility and contacts Community support can come from government programs, schools, nonprofits and neighbors. A useful guide explains who provides a service, who may qualify and how to confirm current contact details, hours and availability.",
+      "url": "/v2/kos/help.html#topic-disability-and-senior-resources",
+      "tile": "help"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Veteran and family services",
+      "description": "Help, Services & Benefits",
+      "terms": "Public assistance, community support, eligibility and contacts Community support can come from government programs, schools, nonprofits and neighbors. A useful guide explains who provides a service, who may qualify and how to confirm current contact details, hours and availability.",
+      "url": "/v2/kos/help.html#topic-veteran-and-family-services",
+      "tile": "help"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Jobs, wages and benefits",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-jobs-wages-and-benefits",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Manufacturing and steel",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-manufacturing-and-steel",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Business development",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-business-development",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Small businesses",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-small-businesses",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Workforce and unions",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-workforce-and-unions",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Investment outcomes",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-investment-outcomes",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Regional investment and business-attraction coordination",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-regional-investment-and-business-attraction-coordination",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Site-readiness, utilities and permitting",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-site-readiness-utilities-and-permitting",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Public incentives, business agreements and actual results",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-public-incentives-business-agreements-and-actual-results",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Business retention and expansion",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-business-retention-and-expansion",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Disagreements, lawsuits and transition costs",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-disagreements-lawsuits-and-transition-costs",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Who recruits, approves, funds and delivers projects",
+      "description": "Jobs, Business & Industry",
+      "terms": "Major employers, regional recruitment, workforce, incentives and real job outcomes Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership en",
+      "url": "/v2/kos/economy.html#topic-who-recruits-approves-funds-and-delivers-projects",
+      "tile": "economy"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Rent and affordability",
+      "description": "Housing & Neighborhoods",
+      "terms": "Rent, homeownership, homelessness, construction and places people live Housing affects a household's cost of living, stability, transportation, access to services and neighborhood life. To understand a housing issue, distinguish plans and permits from homes that exist, and compare costs wit",
+      "url": "/v2/kos/housing.html#topic-rent-and-affordability",
+      "tile": "housing"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Homeownership",
+      "description": "Housing & Neighborhoods",
+      "terms": "Rent, homeownership, homelessness, construction and places people live Housing affects a household's cost of living, stability, transportation, access to services and neighborhood life. To understand a housing issue, distinguish plans and permits from homes that exist, and compare costs wit",
+      "url": "/v2/kos/housing.html#topic-homeownership",
+      "tile": "housing"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Homelessness and shelter",
+      "description": "Housing & Neighborhoods",
+      "terms": "Rent, homeownership, homelessness, construction and places people live Housing affects a household's cost of living, stability, transportation, access to services and neighborhood life. To understand a housing issue, distinguish plans and permits from homes that exist, and compare costs wit",
+      "url": "/v2/kos/housing.html#topic-homelessness-and-shelter",
+      "tile": "housing"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Development and zoning",
+      "description": "Housing & Neighborhoods",
+      "terms": "Rent, homeownership, homelessness, construction and places people live Housing affects a household's cost of living, stability, transportation, access to services and neighborhood life. To understand a housing issue, distinguish plans and permits from homes that exist, and compare costs wit",
+      "url": "/v2/kos/housing.html#topic-development-and-zoning",
+      "tile": "housing"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Neighborhood conditions",
+      "description": "Housing & Neighborhoods",
+      "terms": "Rent, homeownership, homelessness, construction and places people live Housing affects a household's cost of living, stability, transportation, access to services and neighborhood life. To understand a housing issue, distinguish plans and permits from homes that exist, and compare costs wit",
+      "url": "/v2/kos/housing.html#topic-neighborhood-conditions",
+      "tile": "housing"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Displacement and accessibility",
+      "description": "Housing & Neighborhoods",
+      "terms": "Rent, homeownership, homelessness, construction and places people live Housing affects a household's cost of living, stability, transportation, access to services and neighborhood life. To understand a housing issue, distinguish plans and permits from homes that exist, and compare costs wit",
+      "url": "/v2/kos/housing.html#topic-displacement-and-accessibility",
+      "tile": "housing"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Hospitals and clinics",
+      "description": "Healthcare & Public Health",
+      "terms": "Hospitals, care, insurance, public health, mental health and costs Healthcare includes hospitals, clinics, public health, insurance, mental health and the people who provide care. Programs and coverage change over time; the source and effective date matter when a family needs a usable a",
+      "url": "/v2/kos/healthcare.html#topic-hospitals-and-clinics",
+      "tile": "healthcare"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Insurance and coverage",
+      "description": "Healthcare & Public Health",
+      "terms": "Hospitals, care, insurance, public health, mental health and costs Healthcare includes hospitals, clinics, public health, insurance, mental health and the people who provide care. Programs and coverage change over time; the source and effective date matter when a family needs a usable a",
+      "url": "/v2/kos/healthcare.html#topic-insurance-and-coverage",
+      "tile": "healthcare"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Public health",
+      "description": "Healthcare & Public Health",
+      "terms": "Hospitals, care, insurance, public health, mental health and costs Healthcare includes hospitals, clinics, public health, insurance, mental health and the people who provide care. Programs and coverage change over time; the source and effective date matter when a family needs a usable a",
+      "url": "/v2/kos/healthcare.html#topic-public-health",
+      "tile": "healthcare"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Mental health and recovery",
+      "description": "Healthcare & Public Health",
+      "terms": "Hospitals, care, insurance, public health, mental health and costs Healthcare includes hospitals, clinics, public health, insurance, mental health and the people who provide care. Programs and coverage change over time; the source and effective date matter when a family needs a usable a",
+      "url": "/v2/kos/healthcare.html#topic-mental-health-and-recovery",
+      "tile": "healthcare"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Children and older adults",
+      "description": "Healthcare & Public Health",
+      "terms": "Hospitals, care, insurance, public health, mental health and costs Healthcare includes hospitals, clinics, public health, insurance, mental health and the people who provide care. Programs and coverage change over time; the source and effective date matter when a family needs a usable a",
+      "url": "/v2/kos/healthcare.html#topic-children-and-older-adults",
+      "tile": "healthcare"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Costs and workforce",
+      "description": "Healthcare & Public Health",
+      "terms": "Hospitals, care, insurance, public health, mental health and costs Healthcare includes hospitals, clinics, public health, insurance, mental health and the people who provide care. Programs and coverage change over time; the source and effective date matter when a family needs a usable a",
+      "url": "/v2/kos/healthcare.html#topic-costs-and-workforce",
+      "tile": "healthcare"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Grandparents raising grandchildren",
+      "description": "Families & Social Issues",
+      "terms": "Grandfamilies, youth, poverty, addiction, recovery and community support Family and community issues are connected to housing, work, healthcare, schools and relationships. This includes grandparents raising grandchildren, substance use, youth needs and the resources people use to stay safe an",
+      "url": "/v2/kos/social.html#topic-grandparents-raising-grandchildren",
+      "tile": "social"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Substance use and recovery",
+      "description": "Families & Social Issues",
+      "terms": "Grandfamilies, youth, poverty, addiction, recovery and community support Family and community issues are connected to housing, work, healthcare, schools and relationships. This includes grandparents raising grandchildren, substance use, youth needs and the resources people use to stay safe an",
+      "url": "/v2/kos/social.html#topic-substance-use-and-recovery",
+      "tile": "social"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Youth and family support",
+      "description": "Families & Social Issues",
+      "terms": "Grandfamilies, youth, poverty, addiction, recovery and community support Family and community issues are connected to housing, work, healthcare, schools and relationships. This includes grandparents raising grandchildren, substance use, youth needs and the resources people use to stay safe an",
+      "url": "/v2/kos/social.html#topic-youth-and-family-support",
+      "tile": "social"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Poverty and food access",
+      "description": "Families & Social Issues",
+      "terms": "Grandfamilies, youth, poverty, addiction, recovery and community support Family and community issues are connected to housing, work, healthcare, schools and relationships. This includes grandparents raising grandchildren, substance use, youth needs and the resources people use to stay safe an",
+      "url": "/v2/kos/social.html#topic-poverty-and-food-access",
+      "tile": "social"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Mental wellbeing",
+      "description": "Families & Social Issues",
+      "terms": "Grandfamilies, youth, poverty, addiction, recovery and community support Family and community issues are connected to housing, work, healthcare, schools and relationships. This includes grandparents raising grandchildren, substance use, youth needs and the resources people use to stay safe an",
+      "url": "/v2/kos/social.html#topic-mental-wellbeing",
+      "tile": "social"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Seniors, disability and veterans",
+      "description": "Families & Social Issues",
+      "terms": "Grandfamilies, youth, poverty, addiction, recovery and community support Family and community issues are connected to housing, work, healthcare, schools and relationships. This includes grandparents raising grandchildren, substance use, youth needs and the resources people use to stay safe an",
+      "url": "/v2/kos/social.html#topic-seniors-disability-and-veterans",
+      "tile": "social"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Early childhood learning",
+      "description": "Education & Schools",
+      "terms": "Preschool, K–12, colleges, vocational paths and lifelong learning Education starts before kindergarten and continues through adult learning, workforce training and community research. Understanding it means looking at access, funding, actual learning opportunities and the needs of stud",
+      "url": "/v2/kos/education.html#topic-early-childhood-learning",
+      "tile": "education"
+    },
+    {
+      "kind": "subcategory",
+      "title": "K–12 schools",
+      "description": "Education & Schools",
+      "terms": "Preschool, K–12, colleges, vocational paths and lifelong learning Education starts before kindergarten and continues through adult learning, workforce training and community research. Understanding it means looking at access, funding, actual learning opportunities and the needs of stud",
+      "url": "/v2/kos/education.html#topic-k-12-schools",
+      "tile": "education"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Colleges and universities",
+      "description": "Education & Schools",
+      "terms": "Preschool, K–12, colleges, vocational paths and lifelong learning Education starts before kindergarten and continues through adult learning, workforce training and community research. Understanding it means looking at access, funding, actual learning opportunities and the needs of stud",
+      "url": "/v2/kos/education.html#topic-colleges-and-universities",
+      "tile": "education"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Workforce training",
+      "description": "Education & Schools",
+      "terms": "Preschool, K–12, colleges, vocational paths and lifelong learning Education starts before kindergarten and continues through adult learning, workforce training and community research. Understanding it means looking at access, funding, actual learning opportunities and the needs of stud",
+      "url": "/v2/kos/education.html#topic-workforce-training",
+      "tile": "education"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Special education and access",
+      "description": "Education & Schools",
+      "terms": "Preschool, K–12, colleges, vocational paths and lifelong learning Education starts before kindergarten and continues through adult learning, workforce training and community research. Understanding it means looking at access, funding, actual learning opportunities and the needs of stud",
+      "url": "/v2/kos/education.html#topic-special-education-and-access",
+      "tile": "education"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Lifelong learning",
+      "description": "Education & Schools",
+      "terms": "Preschool, K–12, colleges, vocational paths and lifelong learning Education starts before kindergarten and continues through adult learning, workforce training and community research. Understanding it means looking at access, funding, actual learning opportunities and the needs of stud",
+      "url": "/v2/kos/education.html#topic-lifelong-learning",
+      "tile": "education"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Police and sheriff",
+      "description": "Law Enforcement & Public Safety",
+      "terms": "Police, sheriff, detention, crime, victim protections and oversight Public safety involves law enforcement, emergency response, detention, victims' rights and public oversight. It is not the owner of every disaster: drought, power failure, disease and cyber disruptions are examined acros",
+      "url": "/v2/kos/safety.html#topic-police-and-sheriff",
+      "tile": "safety"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Crime and reporting",
+      "description": "Law Enforcement & Public Safety",
+      "terms": "Police, sheriff, detention, crime, victim protections and oversight Public safety involves law enforcement, emergency response, detention, victims' rights and public oversight. It is not the owner of every disaster: drought, power failure, disease and cyber disruptions are examined acros",
+      "url": "/v2/kos/safety.html#topic-crime-and-reporting",
+      "tile": "safety"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Detention and corrections",
+      "description": "Law Enforcement & Public Safety",
+      "terms": "Police, sheriff, detention, crime, victim protections and oversight Public safety involves law enforcement, emergency response, detention, victims' rights and public oversight. It is not the owner of every disaster: drought, power failure, disease and cyber disruptions are examined acros",
+      "url": "/v2/kos/safety.html#topic-detention-and-corrections",
+      "tile": "safety"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Victim services",
+      "description": "Law Enforcement & Public Safety",
+      "terms": "Police, sheriff, detention, crime, victim protections and oversight Public safety involves law enforcement, emergency response, detention, victims' rights and public oversight. It is not the owner of every disaster: drought, power failure, disease and cyber disruptions are examined acros",
+      "url": "/v2/kos/safety.html#topic-victim-services",
+      "tile": "safety"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Emergency response",
+      "description": "Law Enforcement & Public Safety",
+      "terms": "Police, sheriff, detention, crime, victim protections and oversight Public safety involves law enforcement, emergency response, detention, victims' rights and public oversight. It is not the owner of every disaster: drought, power failure, disease and cyber disruptions are examined acros",
+      "url": "/v2/kos/safety.html#topic-emergency-response",
+      "tile": "safety"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Rights and oversight",
+      "description": "Law Enforcement & Public Safety",
+      "terms": "Police, sheriff, detention, crime, victim protections and oversight Public safety involves law enforcement, emergency response, detention, victims' rights and public oversight. It is not the owner of every disaster: drought, power failure, disease and cyber disruptions are examined acros",
+      "url": "/v2/kos/safety.html#topic-rights-and-oversight",
+      "tile": "safety"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Courts and legal procedures",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-courts-and-legal-procedures",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Civil rights",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-civil-rights",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Administrative law",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-administrative-law",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Legal help",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-legal-help",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Contracts and obligations",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-contracts-and-obligations",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Historical legal changes",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-historical-legal-changes",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Lawsuits, complaints and allegations",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-lawsuits-complaints-and-allegations",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Civil and criminal proceedings",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-civil-and-criminal-proceedings",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Ethics, public-interest and administrative reviews",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-ethics-public-interest-and-administrative-reviews",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Judgments, settlements and appeals",
+      "description": "Law, Courts & Rights",
+      "terms": "Legal systems, civil rights, courts, legal services and remedies Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them dist",
+      "url": "/v2/kos/law.html#topic-judgments-settlements-and-appeals",
+      "tile": "law"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Roads and bridges",
+      "description": "Infrastructure & Transportation",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter a",
+      "url": "/v2/kos/infrastructure.html#topic-roads-and-bridges",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Rail, transit and airport",
+      "description": "Infrastructure & Transportation",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter a",
+      "url": "/v2/kos/infrastructure.html#topic-rail-transit-and-airport",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Public buildings",
+      "description": "Infrastructure & Transportation",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter a",
+      "url": "/v2/kos/infrastructure.html#topic-public-buildings",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Water, sewer and drainage",
+      "description": "Infrastructure & Transportation",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter a",
+      "url": "/v2/kos/infrastructure.html#topic-water-sewer-and-drainage",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Broadband and communications",
+      "description": "Infrastructure & Transportation",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter a",
+      "url": "/v2/kos/infrastructure.html#topic-broadband-and-communications",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Maintenance and lifecycle costs",
+      "description": "Infrastructure & Transportation",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter a",
+      "url": "/v2/kos/infrastructure.html#topic-maintenance-and-lifecycle-costs",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Development sites, business readiness and capacity",
+      "description": "Infrastructure & Transportation",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter a",
+      "url": "/v2/kos/infrastructure.html#topic-development-sites-business-readiness-and-capacity",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Who pays for enabling roads, water, power and repairs",
+      "description": "Infrastructure & Transportation",
+      "terms": "Roads, bridges, rail, airport, buildings, facilities and networks Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter a",
+      "url": "/v2/kos/infrastructure.html#topic-who-pays-for-enabling-roads-water-power-and-repairs",
+      "tile": "infrastructure"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Pueblo chile",
+      "description": "Agriculture & Food Systems",
+      "terms": "Pueblo chile, farming, ranching, irrigation and regional food security Agriculture ties farms and ranches to land, water, workers, food markets and Pueblo's heritage. Weather, irrigation, transport and supply chains can all affect production and the food people can buy.",
+      "url": "/v2/kos/agriculture.html#topic-pueblo-chile",
+      "tile": "agriculture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Farms and ranches",
+      "description": "Agriculture & Food Systems",
+      "terms": "Pueblo chile, farming, ranching, irrigation and regional food security Agriculture ties farms and ranches to land, water, workers, food markets and Pueblo's heritage. Weather, irrigation, transport and supply chains can all affect production and the food people can buy.",
+      "url": "/v2/kos/agriculture.html#topic-farms-and-ranches",
+      "tile": "agriculture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Irrigation and water",
+      "description": "Agriculture & Food Systems",
+      "terms": "Pueblo chile, farming, ranching, irrigation and regional food security Agriculture ties farms and ranches to land, water, workers, food markets and Pueblo's heritage. Weather, irrigation, transport and supply chains can all affect production and the food people can buy.",
+      "url": "/v2/kos/agriculture.html#topic-irrigation-and-water",
+      "tile": "agriculture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Food processing and distribution",
+      "description": "Agriculture & Food Systems",
+      "terms": "Pueblo chile, farming, ranching, irrigation and regional food security Agriculture ties farms and ranches to land, water, workers, food markets and Pueblo's heritage. Weather, irrigation, transport and supply chains can all affect production and the food people can buy.",
+      "url": "/v2/kos/agriculture.html#topic-food-processing-and-distribution",
+      "tile": "agriculture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Agricultural workforce",
+      "description": "Agriculture & Food Systems",
+      "terms": "Pueblo chile, farming, ranching, irrigation and regional food security Agriculture ties farms and ranches to land, water, workers, food markets and Pueblo's heritage. Weather, irrigation, transport and supply chains can all affect production and the food people can buy.",
+      "url": "/v2/kos/agriculture.html#topic-agricultural-workforce",
+      "tile": "agriculture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Drought and crop health",
+      "description": "Agriculture & Food Systems",
+      "terms": "Pueblo chile, farming, ranching, irrigation and regional food security Agriculture ties farms and ranches to land, water, workers, food markets and Pueblo's heritage. Weather, irrigation, transport and supply chains can all affect production and the food people can buy.",
+      "url": "/v2/kos/agriculture.html#topic-drought-and-crop-health",
+      "tile": "agriculture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Air and water quality",
+      "description": "Environment & Natural Systems",
+      "terms": "Land, air, habitats, wildlife, parks and conservation The region's environment includes air, rivers, land, wildlife, parks and ecosystems. Real environmental findings should distinguish what was measured, what caused it, who is affected and what restoration options exist.",
+      "url": "/v2/kos/environment.html#topic-air-and-water-quality",
+      "tile": "environment"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Land and habitat",
+      "description": "Environment & Natural Systems",
+      "terms": "Land, air, habitats, wildlife, parks and conservation The region's environment includes air, rivers, land, wildlife, parks and ecosystems. Real environmental findings should distinguish what was measured, what caused it, who is affected and what restoration options exist.",
+      "url": "/v2/kos/environment.html#topic-land-and-habitat",
+      "tile": "environment"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Wildfire and smoke",
+      "description": "Environment & Natural Systems",
+      "terms": "Land, air, habitats, wildlife, parks and conservation The region's environment includes air, rivers, land, wildlife, parks and ecosystems. Real environmental findings should distinguish what was measured, what caused it, who is affected and what restoration options exist.",
+      "url": "/v2/kos/environment.html#topic-wildfire-and-smoke",
+      "tile": "environment"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Pollution and cleanup",
+      "description": "Environment & Natural Systems",
+      "terms": "Land, air, habitats, wildlife, parks and conservation The region's environment includes air, rivers, land, wildlife, parks and ecosystems. Real environmental findings should distinguish what was measured, what caused it, who is affected and what restoration options exist.",
+      "url": "/v2/kos/environment.html#topic-pollution-and-cleanup",
+      "tile": "environment"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Parks and conservation",
+      "description": "Environment & Natural Systems",
+      "terms": "Land, air, habitats, wildlife, parks and conservation The region's environment includes air, rivers, land, wildlife, parks and ecosystems. Real environmental findings should distinguish what was measured, what caused it, who is affected and what restoration options exist.",
+      "url": "/v2/kos/environment.html#topic-parks-and-conservation",
+      "tile": "environment"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Climate and drought",
+      "description": "Environment & Natural Systems",
+      "terms": "Land, air, habitats, wildlife, parks and conservation The region's environment includes air, rivers, land, wildlife, parks and ecosystems. Real environmental findings should distinguish what was measured, what caused it, who is affected and what restoration options exist.",
+      "url": "/v2/kos/environment.html#topic-climate-and-drought",
+      "tile": "environment"
+    },
+    {
+      "kind": "subcategory",
+      "title": "State legislation",
+      "description": "State & Federal Changes",
+      "terms": "Policy, leadership, funding, benefits, legal changes and local impacts State and federal laws, budgets, agencies and court decisions can affect Pueblo even when the decisions are made elsewhere. A proposed policy, enacted rule and effective requirement need different explanations.",
+      "url": "/v2/kos/state-federal.html#topic-state-legislation",
+      "tile": "state-federal"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Federal policies",
+      "description": "State & Federal Changes",
+      "terms": "Policy, leadership, funding, benefits, legal changes and local impacts State and federal laws, budgets, agencies and court decisions can affect Pueblo even when the decisions are made elsewhere. A proposed policy, enacted rule and effective requirement need different explanations.",
+      "url": "/v2/kos/state-federal.html#topic-federal-policies",
+      "tile": "state-federal"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Public funding changes",
+      "description": "State & Federal Changes",
+      "terms": "Policy, leadership, funding, benefits, legal changes and local impacts State and federal laws, budgets, agencies and court decisions can affect Pueblo even when the decisions are made elsewhere. A proposed policy, enacted rule and effective requirement need different explanations.",
+      "url": "/v2/kos/state-federal.html#topic-public-funding-changes",
+      "tile": "state-federal"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Benefits and services",
+      "description": "State & Federal Changes",
+      "terms": "Policy, leadership, funding, benefits, legal changes and local impacts State and federal laws, budgets, agencies and court decisions can affect Pueblo even when the decisions are made elsewhere. A proposed policy, enacted rule and effective requirement need different explanations.",
+      "url": "/v2/kos/state-federal.html#topic-benefits-and-services",
+      "tile": "state-federal"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Regulators and agencies",
+      "description": "State & Federal Changes",
+      "terms": "Policy, leadership, funding, benefits, legal changes and local impacts State and federal laws, budgets, agencies and court decisions can affect Pueblo even when the decisions are made elsewhere. A proposed policy, enacted rule and effective requirement need different explanations.",
+      "url": "/v2/kos/state-federal.html#topic-regulators-and-agencies",
+      "tile": "state-federal"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Upcoming effective dates",
+      "description": "State & Federal Changes",
+      "terms": "Policy, leadership, funding, benefits, legal changes and local impacts State and federal laws, budgets, agencies and court decisions can affect Pueblo even when the decisions are made elsewhere. A proposed policy, enacted rule and effective requirement need different explanations.",
+      "url": "/v2/kos/state-federal.html#topic-upcoming-effective-dates",
+      "tile": "state-federal"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Youth activities",
+      "description": "Youth Activities, Sports & Recreation",
+      "terms": "Clubs, sports, parks, activities, events and recreation Recreation includes affordable youth activities, sports, parks, clubs, outdoor access and community events. The useful details are what people can actually participate in, costs, accessibility and who runs each program.",
+      "url": "/v2/kos/recreation.html#topic-youth-activities",
+      "tile": "recreation"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Sports and leagues",
+      "description": "Youth Activities, Sports & Recreation",
+      "terms": "Clubs, sports, parks, activities, events and recreation Recreation includes affordable youth activities, sports, parks, clubs, outdoor access and community events. The useful details are what people can actually participate in, costs, accessibility and who runs each program.",
+      "url": "/v2/kos/recreation.html#topic-sports-and-leagues",
+      "tile": "recreation"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Parks and trails",
+      "description": "Youth Activities, Sports & Recreation",
+      "terms": "Clubs, sports, parks, activities, events and recreation Recreation includes affordable youth activities, sports, parks, clubs, outdoor access and community events. The useful details are what people can actually participate in, costs, accessibility and who runs each program.",
+      "url": "/v2/kos/recreation.html#topic-parks-and-trails",
+      "tile": "recreation"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Clubs and mentoring",
+      "description": "Youth Activities, Sports & Recreation",
+      "terms": "Clubs, sports, parks, activities, events and recreation Recreation includes affordable youth activities, sports, parks, clubs, outdoor access and community events. The useful details are what people can actually participate in, costs, accessibility and who runs each program.",
+      "url": "/v2/kos/recreation.html#topic-clubs-and-mentoring",
+      "tile": "recreation"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Outdoor recreation",
+      "description": "Youth Activities, Sports & Recreation",
+      "terms": "Clubs, sports, parks, activities, events and recreation Recreation includes affordable youth activities, sports, parks, clubs, outdoor access and community events. The useful details are what people can actually participate in, costs, accessibility and who runs each program.",
+      "url": "/v2/kos/recreation.html#topic-outdoor-recreation",
+      "tile": "recreation"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Events and accessibility",
+      "description": "Youth Activities, Sports & Recreation",
+      "terms": "Clubs, sports, parks, activities, events and recreation Recreation includes affordable youth activities, sports, parks, clubs, outdoor access and community events. The useful details are what people can actually participate in, costs, accessibility and who runs each program.",
+      "url": "/v2/kos/recreation.html#topic-events-and-accessibility",
+      "tile": "recreation"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Museums and collections",
+      "description": "Culture, Museums & Churches",
+      "terms": "Arts, faith communities, heritage, festivals and living cultures Pueblo's culture is expressed through museums, churches, music, arts, festivals, living communities and historic places. Each has a story, a purpose, people who sustain it and often important funding or preservation ques",
+      "url": "/v2/kos/culture.html#topic-museums-and-collections",
+      "tile": "culture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Churches and faith communities",
+      "description": "Culture, Museums & Churches",
+      "terms": "Arts, faith communities, heritage, festivals and living cultures Pueblo's culture is expressed through museums, churches, music, arts, festivals, living communities and historic places. Each has a story, a purpose, people who sustain it and often important funding or preservation ques",
+      "url": "/v2/kos/culture.html#topic-churches-and-faith-communities",
+      "tile": "culture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Arts and music",
+      "description": "Culture, Museums & Churches",
+      "terms": "Arts, faith communities, heritage, festivals and living cultures Pueblo's culture is expressed through museums, churches, music, arts, festivals, living communities and historic places. Each has a story, a purpose, people who sustain it and often important funding or preservation ques",
+      "url": "/v2/kos/culture.html#topic-arts-and-music",
+      "tile": "culture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Living cultural traditions",
+      "description": "Culture, Museums & Churches",
+      "terms": "Arts, faith communities, heritage, festivals and living cultures Pueblo's culture is expressed through museums, churches, music, arts, festivals, living communities and historic places. Each has a story, a purpose, people who sustain it and often important funding or preservation ques",
+      "url": "/v2/kos/culture.html#topic-living-cultural-traditions",
+      "tile": "culture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Historic buildings",
+      "description": "Culture, Museums & Churches",
+      "terms": "Arts, faith communities, heritage, festivals and living cultures Pueblo's culture is expressed through museums, churches, music, arts, festivals, living communities and historic places. Each has a story, a purpose, people who sustain it and often important funding or preservation ques",
+      "url": "/v2/kos/culture.html#topic-historic-buildings",
+      "tile": "culture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Festivals and preservation",
+      "description": "Culture, Museums & Churches",
+      "terms": "Arts, faith communities, heritage, festivals and living cultures Pueblo's culture is expressed through museums, churches, music, arts, festivals, living communities and historic places. Each has a story, a purpose, people who sustain it and often important funding or preservation ques",
+      "url": "/v2/kos/culture.html#topic-festivals-and-preservation",
+      "tile": "culture"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Indigenous histories",
+      "description": "History & Legacy Learning",
+      "terms": "Regional timelines, archives, primary sources and History of Histories History helps explain how Pueblo became what it is today, which stories have been preserved and which evidence needs a closer look. Legacy Learning links original records and different interpretations to the decisions th",
+      "url": "/v2/kos/history.html#topic-indigenous-histories",
+      "tile": "history"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Early Pueblo and the region",
+      "description": "History & Legacy Learning",
+      "terms": "Regional timelines, archives, primary sources and History of Histories History helps explain how Pueblo became what it is today, which stories have been preserved and which evidence needs a closer look. Legacy Learning links original records and different interpretations to the decisions th",
+      "url": "/v2/kos/history.html#topic-early-pueblo-and-the-region",
+      "tile": "history"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Steel, rail and labor",
+      "description": "History & Legacy Learning",
+      "terms": "Regional timelines, archives, primary sources and History of Histories History helps explain how Pueblo became what it is today, which stories have been preserved and which evidence needs a closer look. Legacy Learning links original records and different interpretations to the decisions th",
+      "url": "/v2/kos/history.html#topic-steel-rail-and-labor",
+      "tile": "history"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Floods and recovery",
+      "description": "History & Legacy Learning",
+      "terms": "Regional timelines, archives, primary sources and History of Histories History helps explain how Pueblo became what it is today, which stories have been preserved and which evidence needs a closer look. Legacy Learning links original records and different interpretations to the decisions th",
+      "url": "/v2/kos/history.html#topic-floods-and-recovery",
+      "tile": "history"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Neighborhood and family history",
+      "description": "History & Legacy Learning",
+      "terms": "Regional timelines, archives, primary sources and History of Histories History helps explain how Pueblo became what it is today, which stories have been preserved and which evidence needs a closer look. Legacy Learning links original records and different interpretations to the decisions th",
+      "url": "/v2/kos/history.html#topic-neighborhood-and-family-history",
+      "tile": "history"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Archives and oral histories",
+      "description": "History & Legacy Learning",
+      "terms": "Regional timelines, archives, primary sources and History of Histories History helps explain how Pueblo became what it is today, which stories have been preserved and which evidence needs a closer look. Legacy Learning links original records and different interpretations to the decisions th",
+      "url": "/v2/kos/history.html#topic-archives-and-oral-histories",
+      "tile": "history"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Pueblo neighborhoods",
+      "description": "Pueblo Places & Population",
+      "terms": "Neighborhoods, Pueblo West, rural communities, maps and demographics Pueblo is made of many different neighborhoods, towns, rural communities and overlapping service areas. Maps and population figures are useful only when they use the right boundaries, year and source.",
+      "url": "/v2/kos/places.html#topic-pueblo-neighborhoods",
+      "tile": "places"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Pueblo West",
+      "description": "Pueblo Places & Population",
+      "terms": "Neighborhoods, Pueblo West, rural communities, maps and demographics Pueblo is made of many different neighborhoods, towns, rural communities and overlapping service areas. Maps and population figures are useful only when they use the right boundaries, year and source.",
+      "url": "/v2/kos/places.html#topic-pueblo-west",
+      "tile": "places"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Beulah, Rye and rural areas",
+      "description": "Pueblo Places & Population",
+      "terms": "Neighborhoods, Pueblo West, rural communities, maps and demographics Pueblo is made of many different neighborhoods, towns, rural communities and overlapping service areas. Maps and population figures are useful only when they use the right boundaries, year and source.",
+      "url": "/v2/kos/places.html#topic-beulah-rye-and-rural-areas",
+      "tile": "places"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Regional maps",
+      "description": "Pueblo Places & Population",
+      "terms": "Neighborhoods, Pueblo West, rural communities, maps and demographics Pueblo is made of many different neighborhoods, towns, rural communities and overlapping service areas. Maps and population figures are useful only when they use the right boundaries, year and source.",
+      "url": "/v2/kos/places.html#topic-regional-maps",
+      "tile": "places"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Population and demographics",
+      "description": "Pueblo Places & Population",
+      "terms": "Neighborhoods, Pueblo West, rural communities, maps and demographics Pueblo is made of many different neighborhoods, towns, rural communities and overlapping service areas. Maps and population figures are useful only when they use the right boundaries, year and source.",
+      "url": "/v2/kos/places.html#topic-population-and-demographics",
+      "tile": "places"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Boundaries and services",
+      "description": "Pueblo Places & Population",
+      "terms": "Neighborhoods, Pueblo West, rural communities, maps and demographics Pueblo is made of many different neighborhoods, towns, rural communities and overlapping service areas. Maps and population figures are useful only when they use the right boundaries, year and source.",
+      "url": "/v2/kos/places.html#topic-boundaries-and-services",
+      "tile": "places"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Local news and journalism",
+      "description": "News & Public Information",
+      "terms": "Local reporting, public notices, access to evidence and misinformation Public information includes journalism, government notices, public records, libraries and online claims. A reliable account distinguishes first-hand documents, reporting, commentary and information that has not been veri",
+      "url": "/v2/kos/media.html#topic-local-news-and-journalism",
+      "tile": "media"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Public notices",
+      "description": "News & Public Information",
+      "terms": "Local reporting, public notices, access to evidence and misinformation Public information includes journalism, government notices, public records, libraries and online claims. A reliable account distinguishes first-hand documents, reporting, commentary and information that has not been veri",
+      "url": "/v2/kos/media.html#topic-public-notices",
+      "tile": "media"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Records and archives",
+      "description": "News & Public Information",
+      "terms": "Local reporting, public notices, access to evidence and misinformation Public information includes journalism, government notices, public records, libraries and online claims. A reliable account distinguishes first-hand documents, reporting, commentary and information that has not been veri",
+      "url": "/v2/kos/media.html#topic-records-and-archives",
+      "tile": "media"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Digital access",
+      "description": "News & Public Information",
+      "terms": "Local reporting, public notices, access to evidence and misinformation Public information includes journalism, government notices, public records, libraries and online claims. A reliable account distinguishes first-hand documents, reporting, commentary and information that has not been veri",
+      "url": "/v2/kos/media.html#topic-digital-access",
+      "tile": "media"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Rumors and claim checking",
+      "description": "News & Public Information",
+      "terms": "Local reporting, public notices, access to evidence and misinformation Public information includes journalism, government notices, public records, libraries and online claims. A reliable account distinguishes first-hand documents, reporting, commentary and information that has not been veri",
+      "url": "/v2/kos/media.html#topic-rumors-and-claim-checking",
+      "tile": "media"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Communication systems",
+      "description": "News & Public Information",
+      "terms": "Local reporting, public notices, access to evidence and misinformation Public information includes journalism, government notices, public records, libraries and online claims. A reliable account distinguishes first-hand documents, reporting, commentary and information that has not been veri",
+      "url": "/v2/kos/media.html#topic-communication-systems",
+      "tile": "media"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Conflict and mediation",
+      "description": "Conflicts, Options & Solutions",
+      "terms": "Rights, disputes, alternatives, remedies and real-world outcomes Problems rarely have one consequence-free solution. Comparing approaches means understanding who is affected, who has authority, rights, costs, benefits, risks and what could happen if an option fails.",
+      "url": "/v2/kos/solutions.html#topic-conflict-and-mediation",
+      "tile": "solutions"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Possible remedies",
+      "description": "Conflicts, Options & Solutions",
+      "terms": "Rights, disputes, alternatives, remedies and real-world outcomes Problems rarely have one consequence-free solution. Comparing approaches means understanding who is affected, who has authority, rights, costs, benefits, risks and what could happen if an option fails.",
+      "url": "/v2/kos/solutions.html#topic-possible-remedies",
+      "tile": "solutions"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Positive and negative effects",
+      "description": "Conflicts, Options & Solutions",
+      "terms": "Rights, disputes, alternatives, remedies and real-world outcomes Problems rarely have one consequence-free solution. Comparing approaches means understanding who is affected, who has authority, rights, costs, benefits, risks and what could happen if an option fails.",
+      "url": "/v2/kos/solutions.html#topic-positive-and-negative-effects",
+      "tile": "solutions"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Costs and practical needs",
+      "description": "Conflicts, Options & Solutions",
+      "terms": "Rights, disputes, alternatives, remedies and real-world outcomes Problems rarely have one consequence-free solution. Comparing approaches means understanding who is affected, who has authority, rights, costs, benefits, risks and what could happen if an option fails.",
+      "url": "/v2/kos/solutions.html#topic-costs-and-practical-needs",
+      "tile": "solutions"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Risks and gaps",
+      "description": "Conflicts, Options & Solutions",
+      "terms": "Rights, disputes, alternatives, remedies and real-world outcomes Problems rarely have one consequence-free solution. Comparing approaches means understanding who is affected, who has authority, rights, costs, benefits, risks and what could happen if an option fails.",
+      "url": "/v2/kos/solutions.html#topic-risks-and-gaps",
+      "tile": "solutions"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Measuring outcomes",
+      "description": "Conflicts, Options & Solutions",
+      "terms": "Rights, disputes, alternatives, remedies and real-world outcomes Problems rarely have one consequence-free solution. Comparing approaches means understanding who is affected, who has authority, rights, costs, benefits, risks and what could happen if an option fails.",
+      "url": "/v2/kos/solutions.html#topic-measuring-outcomes",
+      "tile": "solutions"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Privacy and data use",
+      "description": "AI Rights & Governance",
+      "terms": "AI safety, privacy, regulation, oversight and human authority People must retain control when AI affects consequential decisions. Useful safeguards include clear responsibility, privacy, understandable reasons, human review, correction and ways to stop or reverse harmful automated ",
+      "url": "/v2/kos/ai-rights.html#topic-privacy-and-data-use",
+      "tile": "ai-rights"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Human oversight",
+      "description": "AI Rights & Governance",
+      "terms": "AI safety, privacy, regulation, oversight and human authority People must retain control when AI affects consequential decisions. Useful safeguards include clear responsibility, privacy, understandable reasons, human review, correction and ways to stop or reverse harmful automated ",
+      "url": "/v2/kos/ai-rights.html#topic-human-oversight",
+      "tile": "ai-rights"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Children and vulnerable people",
+      "description": "AI Rights & Governance",
+      "terms": "AI safety, privacy, regulation, oversight and human authority People must retain control when AI affects consequential decisions. Useful safeguards include clear responsibility, privacy, understandable reasons, human review, correction and ways to stop or reverse harmful automated ",
+      "url": "/v2/kos/ai-rights.html#topic-children-and-vulnerable-people",
+      "tile": "ai-rights"
+    },
+    {
+      "kind": "subcategory",
+      "title": "AI regulation",
+      "description": "AI Rights & Governance",
+      "terms": "AI safety, privacy, regulation, oversight and human authority People must retain control when AI affects consequential decisions. Useful safeguards include clear responsibility, privacy, understandable reasons, human review, correction and ways to stop or reverse harmful automated ",
+      "url": "/v2/kos/ai-rights.html#topic-ai-regulation",
+      "tile": "ai-rights"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Audits and appeals",
+      "description": "AI Rights & Governance",
+      "terms": "AI safety, privacy, regulation, oversight and human authority People must retain control when AI affects consequential decisions. Useful safeguards include clear responsibility, privacy, understandable reasons, human review, correction and ways to stop or reverse harmful automated ",
+      "url": "/v2/kos/ai-rights.html#topic-audits-and-appeals",
+      "tile": "ai-rights"
+    },
+    {
+      "kind": "subcategory",
+      "title": "Shutdown and rollback",
+      "description": "AI Rights & Governance",
+      "terms": "AI safety, privacy, regulation, oversight and human authority People must retain control when AI affects consequential decisions. Useful safeguards include clear responsibility, privacy, understandable reasons, human review, correction and ways to stop or reverse harmful automated ",
+      "url": "/v2/kos/ai-rights.html#topic-shutdown-and-rollback",
+      "tile": "ai-rights"
+    },
+    {
+      "kind": "featured",
+      "title": "Can residents trust Pueblo's government decisions and spending?",
+      "description": "Oversight questions · claims require proof",
+      "terms": "Financial reporting, disputed funding, lawsuits, complaints and incoming officials deserve close scrutiny. A public concern or filed allegation is not proof of wrongdoing.",
+      "url": "/v2/read/issue-public-trust-transition-2027.html",
+      "tile": "governance"
+    },
+    {
+      "kind": "featured",
+      "title": "How can Pueblo attract major employers without losing opportunities to fragmentation?",
+      "description": "Partnership transition · results to verify",
+      "terms": "The City, County, PEDCO and other partners are pursuing economic growth amid changed contracts, a legal dispute and separate recruitment plans. Who coordinates each step, and what actually reaches local workers?",
+      "url": "/v2/read/issue-regional-jobs-coordination-2027.html",
+      "tile": "economy"
+    },
+    {
+      "kind": "featured",
+      "title": "Pueblo County's 2027 budget: what will actually be funded?",
+      "description": "Preliminary · under review",
+      "terms": "The County has published its preliminary proposed budget and presentations. The next essential comparison is proposal versus adopted allocations and actual expenditures.",
+      "url": "/v2/read/issue-county-budget-2027.html",
+      "tile": "money"
+    },
+    {
+      "kind": "featured",
+      "title": "Pueblo City's 2027 budget: services, staffing and projects",
+      "description": "Proposed · under review",
+      "terms": "The City provides a proposed 2027 budget through its Finance Department. Residents need a clear account of what is planned, approved and eventually delivered.",
+      "url": "/v2/read/issue-city-budget-2027.html",
+      "tile": "money"
+    },
+    {
+      "kind": "featured",
+      "title": "Black Hills electric rates: hearing now, 2027 decision ahead",
+      "description": "Rate proposal · decision pending",
+      "terms": "Black Hills has requested a rate change; the Colorado PUC has not made its final decision. Pueblo residents have a public comment opportunity December 2.",
+      "url": "/v2/read/issue-energy-rate-2027.html",
+      "tile": "energy"
+    },
+    {
+      "kind": "featured",
+      "title": "Medicaid changes begin affecting some adults in 2027",
+      "description": "Enacted · upcoming",
+      "terms": "New federal requirements affect some Colorado Medicaid applicants and members ages 19–64. Exemptions matter, and not everyone is required to meet the new conditions.",
+      "url": "/v2/read/issue-medicaid-2027.html",
+      "tile": "healthcare"
+    },
+    {
+      "kind": "featured",
+      "title": "Sheriff's Office staffing: what could change in 2027?",
+      "description": "Staffing reductions under consideration",
+      "terms": "The Sheriff's Office has warned employees about possible layoffs amid the County's budget shortfall. Reporting and the sheriff's message distinguish potential reductions from finalized personnel actions.",
+      "url": "/v2/read/issue-sheriff-staffing-2027.html",
+      "tile": "safety"
+    },
+    {
+      "kind": "featured",
+      "title": "Which Pueblo nonprofits will receive support in 2027?",
+      "description": "Funding dispute · decisions pending",
+      "terms": "A City–County disagreement over CSAC funding could change the next funding cycle. Requests, proposed allocations and approved grants are different.",
+      "url": "/v2/read/issue-csac-2027.html",
+      "tile": "governance"
+    },
+    {
+      "kind": "featured",
+      "title": "Pueblo West's 2027 water, wastewater and road decisions",
+      "description": "Projects approved · budget/rates under review",
+      "terms": "The District approved specific infrastructure steps while still considering its proposed 2027 budget, funding alternatives, wastewater rate scenarios and road financing.",
+      "url": "/v2/read/issue-pueblo-west-infrastructure-2027.html",
+      "tile": "water"
+    },
+    {
+      "kind": "featured",
+      "title": "The hidden cost of public information: can Pueblo move into the AI era without losing truth or access?",
+      "description": "Transition analysis · local costs not yet quantified",
+      "terms": "Paper records, disconnected databases and new automated tools must coexist during transition. Faster software does not automatically mean lower cost, reliable evidence, public trust or equal access.",
+      "url": "/v2/read/issue-ai-records-transition-2027.html",
+      "tile": "ai"
+    },
+    {
+      "kind": "secondary",
+      "title": "New agricultural overtime threshold begins January 2027",
+      "description": "Enacted · upcoming",
+      "terms": "Colorado's enacted SB 26-121 changes the overtime threshold for certain agricultural employees to more than 56 hours a week starting January 1, 2027, subject to statutory exceptions.",
+      "url": "/v2/read/issue-ag-overtime-2027.html",
+      "tile": "agriculture"
+    }
+  ]
+}
