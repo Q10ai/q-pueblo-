@@ -5,9 +5,9 @@ Repository: **Q10ai/q-pueblo-**. Keep this project and hostname; do not delete, 
 
 ## Complete v2 publication
 
-The v2 publication procedure is in [the publication build review](docs/releases/2026-11-21-publication-build/BUILD_REVIEW.md). The workflow **Publish human-approved Q Pueblo v2** uses existing protected repository credentials, an exact source SHA, five successful CI workflows and a named human approval record. It prepares a static-only package, places the new homepage at `/`, retains legacy routes and verifies every served file against its hash.
+The historic November 21 build review predates the simplified Top 10 stream and is retained as superseded evidence, not current instructions. The workflow **Publish human-approved Q Pueblo v2** uses existing protected repository credentials, an exact source SHA, five successful CI workflows and a named human approval record. It prepares a static-only package, places the new homepage at `/`, retains legacy routes and verifies every served file against its hash.
 
-The approval record must exist on main and refer to the exact source revision. Configure required maintainers on the `qpueblo-production` environment. A JSON record is an attestation, not identity authentication or an automated fact check. Source review of the 11 dated issues, source snapshots, privacy/fairness review and rollback ownership must be completed by accountable people.
+The approval record must exist on main and refer to the exact source revision. Configure required maintainers on the `qpueblo-production` environment. A JSON record is an attestation, not identity authentication or an automated fact check. For the current Top 10 summary-only edition, the approval record has no eleven-item report checklist. Only changes involving consequential contested claims need specific human review; source evidence, overall publisher/privacy authority, validated production controls and rollback ownership still need genuine accountability.
 
 ## Legacy channel
 
