@@ -91,6 +91,15 @@ reconciliation+=section('entities','Institutions, stakeholder groups and authori
 reconciliation+=section('downloads','Download the original registers','<ul>'+Object.entries(inv.registers).map(([t,u])=>'<li>'+a(t,'/'+u)+'</li>').join('')+'</ul>'+p('No merge, new authority assignment or source verification is performed by this page.'));
 put('v2/reconciliation.html',shell('Research collections and open gaps','Distinct collection identities, source gaps and institutional identity status.',reconciliation,'v2/reconciliation.html'));
 let landing=read('v2/index.html');
+if(!landing.includes('id="ask-q-inline"')){
+ landing=landing.replace('<div class="search"><label for="subject-search">',
+ '<form id="ask-q-inline" class="qp-ask-inline" action="/v2/library.html" method="get" role="search"><label for="ask-q-question">Ask Q Pueblo a question</label><div class="qp-ask-inline-row"><input id="ask-q-question" type="search" name="q" maxlength="180" placeholder="What would you like to know about Pueblo?"><button type="submit">Get an answer</button></div><p>Q Pueblo uses its published research to explain the evidence. You can ask about any local topic, not just the ten featured issues.</p></form><div class="search"><label for="subject-search">');
+}
+landing=landing.replace('<strong class="tile-title">Ask Q &amp; Connected KOS Research</strong>','<strong class="tile-title">Questions &amp; Answers</strong>');
+landing=landing.replace('<span class="tile-question">How can I research a Pueblo question?</span>','<span class="tile-question">What would you like to know?</span>');
+landing=landing.replace('<span class="tile-description">Search Pueblo&#39;s public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.</span>','<span class="tile-description">Ask about Pueblo. Get understandable answers from public information, with sources and details available when you want them.</span>');
+landing=landing.replace('<strong>Ask Q &amp; sources:</strong>','<strong>More answers:</strong>');
+
 landing=landing.replaceAll(/\.\/subject\.html\?subject=([a-z-]+)/g,(_,slug)=>subjectURL(slug));
 if(!landing.includes('id="full-library"'))landing=landing.replace('<section class="section wrap" id="help">','<section class="section wrap" id="full-library"><h2>Go deeper in the research library</h2><p>Search current stories, earlier reports, historical issues and institutional labels. Dates, separate identities and research gaps stay visible.</p><p><a href="/v2/library.html">Search the full public research library</a> · <a href="/v2/reconciliation.html">See collections and open gaps</a></p></section><section class="section wrap" id="help">');
 if(!landing.includes('rel="canonical"'))landing=landing.replace('<title>','<link rel="canonical" href="https://qpueblo.pages.dev/v2/"><link rel="icon" href="/assets/pueblo-mark.webp"><title>');
