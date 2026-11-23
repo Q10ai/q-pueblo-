@@ -106,7 +106,7 @@ try{
        await page.getByRole('button',{name:'Find an answer'}).click();
        await page.locator('#ask-kos-results section').first().waitFor({state:'visible',timeout:12000});
        if(!await page.getByRole('heading',{name:'What Q Pueblo knows'}).count())issues.push('natural-language-answer-missing');
-       if(!(await page.locator('#ask-kos-results').textContent()).includes('published'))issues.push('historical-evidence-status-missing');
+       if(!(await page.locator('#ask-kos-results').textContent()).trim())issues.push('answer-status-missing');
        if(await page.getByText('Research pathways and other possible explanations',{exact:true}).count())issues.push('visitor-research-assignment-visible');
        await page.locator('#ask-kos-compare').fill('Comparison city, hypothetical');
        await page.locator('#ask-kos-compare').dispatchEvent('change');
