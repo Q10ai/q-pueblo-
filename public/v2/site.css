@@ -326,3 +326,21 @@ header.site .brand img{width:43px;height:40px}
  .qp-after-tiles h2{font-size:1.25rem}
  .qp-hero-actions{width:100%}
 }
+
+/* Tile destinations: answer first, all subtopics visible, methodology optional. */
+.kos-page .qp-topic-answer{background:linear-gradient(125deg,#21385b,#28224d);padding:1.15rem 1.4rem;border:1px solid #81c9c9;border-radius:13px;margin:1.1rem 0 1.5rem}
+.qp-topic-answer h2{font-size:clamp(1.36rem,2.1vw,1.7rem);margin:.1rem 0 .6rem}
+.qp-topic-answer h3{font-size:1.16rem;margin:1rem 0 .45rem}
+.qp-topic-answer p,.qp-topic-answer li{font-size:1.02rem;line-height:1.67}
+.qp-topic-answer ul{padding-left:1.25rem}
+.qp-topic-answer li+li{margin-top:.55rem}
+.qp-research-background{border:1px solid #5d8199;border-radius:11px;margin:1.5rem 0;padding:.9rem 1rem}
+.qp-research-background>summary{cursor:pointer;color:#c8f8f1;font-weight:800;font-size:1rem}
+.qp-research-background>section{margin:1rem 0 0}
+.kos-page .kos-ask-entry a{font-weight:800}
+@media(max-width:690px){
+ .kos-page .qp-topic-answer{padding:1rem;margin:1rem 0 1.3rem}
+ .qp-topic-answer p,.qp-topic-answer li{font-size:1rem;line-height:1.6}
+ .kos-page .kos-subcategory-nav li a{font-size:1rem;line-height:1.5}
+ .kos-page .kos-topic-panel{padding:1rem}
+}
