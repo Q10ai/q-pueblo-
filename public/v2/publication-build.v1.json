@@ -4,8 +4,8 @@
   "automaticPublication": false,
   "humanEditorialApproval": "PENDING",
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
-  "generatedReadingPages": 36,
-  "searchEntries": 617,
+  "generatedReadingPages": 35,
+  "searchEntries": 616,
   "counts": {
     "htmlRoutes": 141,
     "canonicalReports": 18,
@@ -18,108 +18,64 @@
   "collectionBoundary": "Search entries and collection counts overlap. They are not a unique-investigation total.",
   "generatedFiles": [
     {
-      "file": "v2/read/issue-public-trust-transition-2027.html",
-      "sha256": "628829016819e2b286d1d17829670e279e2b207785c8a3f969d3ca6a5e74fb6f"
-    },
-    {
-      "file": "v2/read/issue-regional-jobs-coordination-2027.html",
-      "sha256": "c645e042f8489ead63866e48d7672bab637d9659a57ec97d6182d932c253dc46"
-    },
-    {
-      "file": "v2/read/issue-county-budget-2027.html",
-      "sha256": "33681926f1b766f303b74a15a9b9ae9676df588c9adbd075d6d868d219f58c21"
-    },
-    {
-      "file": "v2/read/issue-city-budget-2027.html",
-      "sha256": "6a964631e47b2a8dc33bc2a004fce0a73d3bae93f2f843c352449b0ed4e1e26a"
-    },
-    {
-      "file": "v2/read/issue-energy-rate-2027.html",
-      "sha256": "afb182ebff8f20ecb63018aa58332d852768ecf87fb6f2037f8aeadebbd799d6"
-    },
-    {
-      "file": "v2/read/issue-medicaid-2027.html",
-      "sha256": "d16336ada2e2af3484259cbebb49293ab6a7df89a654f0c4525be2f4524c5fb5"
-    },
-    {
-      "file": "v2/read/issue-sheriff-staffing-2027.html",
-      "sha256": "0427fb3ed5095dc0e2c167faa421f7778a9cb43ed4da1950c4b7efa11ea14e53"
-    },
-    {
-      "file": "v2/read/issue-csac-2027.html",
-      "sha256": "41fb8ffaf5f58fdb2965313f5be58e10e365de52b600435f1a43830a3a967fee"
-    },
-    {
-      "file": "v2/read/issue-pueblo-west-infrastructure-2027.html",
-      "sha256": "2d961daaf1fd02cb5e5bd621820ea531b55f030c872e5040afef937b68c301a7"
-    },
-    {
-      "file": "v2/read/issue-ai-records-transition-2027.html",
-      "sha256": "218ef705be26955933fa8983ab34082f46479e482be5faf7b983b85da5accd40"
-    },
-    {
-      "file": "v2/read/issue-ag-overtime-2027.html",
-      "sha256": "8113db30ecb2e6abc510a0c7e5e4b831c0dfd4b804f2eb9302aff235c320ad16"
-    },
-    {
       "file": "v2/read/subject-governance.html",
-      "sha256": "0fa8dd758359ff15dc65bcfea152e9251e7db17cc249a3d6083d00ab5596eb44"
+      "sha256": "cb1bd64589a8f1e427877092f245e4ce741c5fe0cd351c467c48b7a7a612528e"
     },
     {
       "file": "v2/read/subject-ai.html",
-      "sha256": "9a7a239c9f57853e69787159834dab637e566c7ff7cdc387812b2a6606e60aa8"
+      "sha256": "e67c359a3e99086b9fdf23433c30610db44d37a2ed377410eb6c63825e2e20e1"
     },
     {
       "file": "v2/read/subject-money.html",
-      "sha256": "3e4bfc0b22b30dc755e4ba9defc0a0ae0bf8bb0dab06aa0868429e13fc758568"
+      "sha256": "c04401204a849b203285f5493fc0f83cc9def780fc7ccffe25f9cb83e67ef4a1"
     },
     {
       "file": "v2/read/subject-water.html",
-      "sha256": "b8036106a36768ef5eb788e48ae209f1df8e3a18b64cb8aa510545136ba3a078"
+      "sha256": "421c0f077ced4e808f11bb3b6f81fead82c552f11530261f8c1528096e9223d5"
     },
     {
       "file": "v2/read/subject-energy.html",
-      "sha256": "b9a14cc8373ea6bd26b8ee546d84563cff450fcde0100379cbadf8b42222249a"
+      "sha256": "344de100738fa6704d5acf309f780d5287c8d41447915d85ae668382647f7c0d"
     },
     {
       "file": "v2/read/subject-help.html",
-      "sha256": "e30cc6cccc0506f62e7b0ef9de88f4b726ebef71c4d606643c10be31bab211d9"
+      "sha256": "1362c4e2e9cd3b7c63dc5b3121cbb849f78e6d565031cc16f3fed8c0f389a363"
     },
     {
       "file": "v2/read/subject-economy.html",
-      "sha256": "189bd544384b417c3863367fce0ebcdd6b92100693a8595a20110120bc74f31b"
+      "sha256": "3840b5c6986f0f6ca5388935375290b3c348666eb8fe9e7a989d3fc517c1b1e1"
     },
     {
       "file": "v2/read/subject-housing.html",
-      "sha256": "50bde5ad8ac2c7ab159e3137844184f989615aa6ba62297e0a42f786c80cab34"
+      "sha256": "5ce678ac418ad049f4337c0ca87b2b5fae855d6812b1f0a2286b8a6539a96180"
     },
     {
       "file": "v2/read/subject-healthcare.html",
-      "sha256": "051ed3e60596c0f531516a8ff4288611c1c967c378923baa59e1c2b5ea0581bb"
+      "sha256": "f7017a199119c3e5c57930332cc26b86b3ed23ff339272b492687febee566cc4"
     },
     {
       "file": "v2/read/subject-social.html",
-      "sha256": "340b7d563c933edee42edf1daa6cf587d28900f844e471859ef4df3c098d7c28"
+      "sha256": "a111382da2624e00399ae2af5a8278f4f88c28447d2e81cb030c20e7cd262fb8"
     },
     {
       "file": "v2/read/subject-education.html",
-      "sha256": "6bc5694e8930edec1b2cfea6c8701a21b7ed94fdb6d9b85ecf475c0633cb01ab"
+      "sha256": "32592f08198e012e02be894bfccad5d12faa04f16a8f3bc8235e2604c5d8c1f8"
     },
     {
       "file": "v2/read/subject-safety.html",
-      "sha256": "e54555290cc224627f179bcbbb78cd40352a35337ecf5f3062568f6a03464dfe"
+      "sha256": "fb3b5b1fb5c520d50ab700a8bd97ecf3d18ab3307a67be69113e70a4f3dbdb5b"
     },
     {
       "file": "v2/read/subject-law.html",
-      "sha256": "a82432e7440aa5ec0ca8a7b8fa91842509393a724ed6df2f71aff20589e5c8dc"
+      "sha256": "88a7f94778660775cb84b9a1d7386f96ffeef31a3a0d1f09d1452b911ccefd77"
     },
     {
       "file": "v2/read/subject-infrastructure.html",
-      "sha256": "266178e1ac16becb486db6b77ae216d850832df9b80f891a548e38f348af241b"
+      "sha256": "117d56a9bbe32ba4e43621eac86e338c87c5aa7d90443730ca6bdb0a2c94089f"
     },
     {
       "file": "v2/read/subject-agriculture.html",
-      "sha256": "c66ada1c9a730900629b8e179284c62dda6f4646e1a8f3d1ecec0665b88188d1"
+      "sha256": "7308454d5107dfc75e57db5179eceae844d855c25ac1e3b6854076309d1e083f"
     },
     {
       "file": "v2/read/subject-environment.html",
@@ -127,15 +83,15 @@
     },
     {
       "file": "v2/read/subject-state-federal.html",
-      "sha256": "232bbe88d7dc8c03030f1b00835bf8e46da9dceab44c2043d392223506dd620f"
+      "sha256": "77af5a9a532f5ebb9c7afdbe8042bbf270b74ffa12e5ac5e78300144b42f593c"
     },
     {
       "file": "v2/read/subject-recreation.html",
-      "sha256": "39ef9429e9a5ef6cc2c9a8fb10e50c976841226d0c6fe4257c7cbb9693e79c41"
+      "sha256": "16210280d42c2fa3e4a6298aaf8f0ecfb20ce88661b964a8e7439f02124cde4d"
     },
     {
       "file": "v2/read/subject-culture.html",
-      "sha256": "179ecf4669a8222c9e10a0ef3044ea944eae5df73fbbee6f7e22aa152c173b09"
+      "sha256": "bb76924f5f38aae506c0f66a5fbefcb9a738705353851987b771bb5ea50d7f0d"
     },
     {
       "file": "v2/read/subject-history.html",
@@ -143,31 +99,31 @@
     },
     {
       "file": "v2/read/subject-places.html",
-      "sha256": "9c83b1258b6acec58494f821849d90099e145d9f23ddc1b4f9272ef7e42c7e7e"
+      "sha256": "0c54bcf918f13003ad5cbf43c2a8ff416f81e3bd28f1ce64e0b9129388a4faa2"
     },
     {
       "file": "v2/read/subject-media.html",
-      "sha256": "2fd9ca4e2b4a8724e2d69aa8445455340a2a4946b0ba64a137aedf513f4cc5be"
+      "sha256": "c96e78a9977fdd5c5942f0c61484eef17d15b6d4eb3abaafe6b5193f4cb466de"
     },
     {
       "file": "v2/read/subject-solutions.html",
-      "sha256": "c598d77c0709a9edc0f9c16a33d86d8dcb7769f6019422f76b391f39665ae420"
+      "sha256": "94951109711d50867e977d93f33543af8a48168247268ed72f9b7a150f87841e"
     },
     {
       "file": "v2/read/subject-ai-rights.html",
-      "sha256": "b15661b30869db4791510a0885c24e987642e4d3c610a90739083c624113b133"
+      "sha256": "926a210294cca3ae142f7484094707bea9983cb6d87828a4a5c31b36b925dc41"
     },
     {
       "file": "v2/read/subject-kos.html",
-      "sha256": "3abc12e045fae2e6e40ba99b689165c1416b8a81f1079b60bcc00eb61e453aa3"
+      "sha256": "c0a4d9245b8e96642eed0ce259bd5caee18318f80269431124e4d24601d7af54"
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "650a66e173c31993e394be4242d4761ebd52c59d6f50566572e2a7fcb7cb6d05"
+      "sha256": "7ce8f08f09f451e0493c386bded564e7b333a0501b23d33d6d391dd17b050b2b"
     },
     {
       "file": "v2/library.html",
-      "sha256": "15d411d48ebf24a30d9464ff6110faadeb554b72eca965007c939abf881824dd"
+      "sha256": "1f5eaaa391e80952525fcfaa525c0e91cdb36a971e01a0935edcc4fa0b03b59b"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -183,7 +139,7 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "b1d3c281d40435861b9735d1ac614e3cf26ac17ab5b8bd0d22d7190f7323f5a3"
+      "sha256": "5d91360f5c1b4aee9d54f2f7d45b3c93b5ebcec0c514bdeff6592aebc26db58a"
     }
   ]
 }
