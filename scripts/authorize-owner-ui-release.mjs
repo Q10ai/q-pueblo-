@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c',126:'9262b6613103b612ef3e7effbd261adc1fc8fc07',127:'d64ae01426db9078ef6608f9f5218413f26dc7e2'});
+const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c',126:'9262b6613103b612ef3e7effbd261adc1fc8fc07',127:'d64ae01426db9078ef6608f9f5218413f26dc7e2',128:'2662544fa9ba5dd128f929e6aca7cc777b35d44e'});
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const isSha=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 export function validateOwnerUIIntent(a){
@@ -19,7 +19,7 @@ export function validateOwnerUIIntent(a){
  assert.equal(a.target,'qpueblo');
  assert.equal(a.scope,'PUBLIC_WEBSITE_PRESENTATION_AND_EXISTING_PUBLIC_RECORD_NAVIGATION');
  assert.equal(a.decision,'PUBLISH_WEBSITE_CORRECTIONS');
- assert([124,125,126,127].includes(a.referencePR),'Only four explicitly approved owner UI corrections can use this handler');
+ assert([124,125,126,127,128].includes(a.referencePR),'Only five explicitly approved owner UI corrections can use this handler');
  assert.equal(a.approvedBy,'Q10ai');
  assert.equal(a.oneTime,true);
  assert.equal(a.humanFactCheckCertification,false);
@@ -59,7 +59,7 @@ export function finalizeOwnerUIRelease({intentPath,out}){
   }
   assert(!homepage.includes('href="https://q10asi.com/tools/prompt-builder/"'),'Unpublished Q10 tool may not be presented as live');
  }
- if(a.referencePR===127){
+ if(a.referencePR>=127){
   const homepage=fs.readFileSync(path.join(dir,'v2/index.html'),'utf8');
   for(const marker of ['id="q10-prompt-builder"','id="qp-prompt-form"','id="qp-prompt-output"','id="qp-prompt-copy"','id="qp-prompt-open-destination"','src="./prompt-builder.js"','application/ld+json']){
    assert(homepage.includes(marker),'Requested working Q10ASI Prompt Builder absent: '+marker);

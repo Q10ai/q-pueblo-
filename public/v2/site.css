@@ -597,3 +597,43 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 @media(max-width:940px){.qp-prompt-grid{grid-template-columns:1fr}.qp-prompt-panel #qp-prompt-output{min-height:215px}}
 @media(max-width:530px){.qp-prompt-fields{grid-template-columns:1fr}.qp-prompt-custom{flex-direction:column}.qp-prompt-custom a{width:100%}.qp-prompt-actions button{flex:1 1 130px}.qp-prompt-destinations a{flex:1 1 44%}}
 @media(prefers-reduced-motion:reduce){.qp-prompt-workbench *{scroll-behavior:auto}}
+
+
+/* 2026-11-23 production graphics correction: maintain the public 26-tile layout. */
+#explore .featured-entry .story-entry[data-scene="steel"] .art{
+ background-image:url("/v2/ai-pueblo-illustration.svg");
+ background-color:#172a4a;background-position:center center;
+ background-size:cover;background-repeat:no-repeat;
+ filter:none;opacity:1
+}
+#explore .featured-entry .story-entry::before{
+ background:linear-gradient(180deg,rgba(7,17,37,.04) 0%,rgba(7,17,37,.20) 37%,rgba(7,17,37,.88) 100%)
+}
+#explore .subject-grid>.qp-q10-service-card{
+ min-height:315px;gap:.42rem
+}
+.qp-q10-service-art{
+ display:block;width:100%;height:auto;aspect-ratio:800/460;
+ object-fit:cover;border:1px solid #83c8cb;border-radius:9px;
+ background:#172a4a
+}
+/* Mobile masthead must reveal the entire approved panorama, not center-crop it. */
+@media(max-width:760px){
+ .qp-top-masthead{
+  height:clamp(182px,48vw,240px);
+  min-height:0;overflow:hidden;align-items:center;justify-content:center
+ }
+ .qp-top-masthead img{
+  display:block;width:100%;height:auto;max-height:100%;
+  object-fit:contain;object-position:center
+ }
+ #explore .featured-entry .story-entry[data-scene="steel"] .art{
+  background-size:cover;background-position:48% center;opacity:1
+ }
+ #explore .subject-grid>.qp-q10-service-card{min-height:300px}
+ .qp-q10-service-art{max-height:104px}
+}
+@media(max-width:390px){
+ .qp-top-masthead{height:182px}
+ #explore .subject-grid>.qp-q10-service-card{min-height:295px}
+}
