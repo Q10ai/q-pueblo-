@@ -33,3 +33,5 @@ jobs:
           fi
 
 # Regenerate after generator syntax correction.
+
+# Rebuild after correcting summary count metadata.
