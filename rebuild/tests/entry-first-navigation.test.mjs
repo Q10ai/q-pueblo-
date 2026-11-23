@@ -54,3 +54,13 @@ test('the Top 10 is only the homepage feature, not an upper bound on researched 
  assert.equal(connected.entities.length,56);
  assert.equal(watch.items.filter(x=>x.publicAnswer?.answer).length,10);
 });
+
+test('owner-approved Q Pueblo logo replaces the wide panorama only on mobile, without fixed height',()=>{
+ const html=read('v2/index.html'),css=read('v2/site.css');
+ assert(html.includes('<picture><source media="(max-width: 760px)" type="image/jpeg" srcset="/assets/q-pueblo-approved-logo.jpg">'),'Mobile must load owner-approved logo art');
+ assert(html.includes('<img src="/assets/pueblo-riverwalk-hero.webp"'),'Desktop must retain original panorama');
+ assert(fs.existsSync('public/assets/q-pueblo-approved-logo.jpg'),'Approved logo file must exist');
+ assert(css.includes('.qp-top-masthead picture{display:block;width:100%;line-height:0}'),'Masthead should size to art');
+ assert(css.includes('height:auto;min-height:0;max-height:none'),'Mobile masthead must not crop or reserve banner space');
+ assert(css.includes('header.site a.brand{display:none}'),'Avoid duplicate mobile logo above navigation');
+});
