@@ -31,3 +31,5 @@ jobs:
             git commit -m "Regenerate Top 10 summaries and 25 subject readings deterministically"
             git push origin HEAD:fix/qpueblo-streamlined-top10-20261122
           fi
+
+# Regenerate after generator syntax correction.
