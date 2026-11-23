@@ -12,7 +12,7 @@
 <script defer src="/v2/kos-paper-ui.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap nav-inner"><a class="brand" href="/v2/index.html"><img src="/assets/pueblo-mark.webp" width="57" height="48" alt=""> Q Pueblo</a>
-<nav class="nav-links" aria-label="Main navigation"><a href="/v2/index.html">Explore subjects</a><a href="/v2/kos/index.html">Pueblo subjects</a><a href="/v2/library.html">Research library</a><a href="/v2/kos/sources.html">Sources</a></nav></div></header>
+<nav class="nav-links" aria-label="Main navigation"><a class="qp-home-link" href="/v2/index.html">Home</a><a href="/v2/now.html">What’s Happening</a><a href="/v2/index.html#explore">Explore</a><a aria-current="page" href="/v2/kos/ask.html">Ask a question</a></nav></div></header>
 <main class="wrap story-shell kos-page" id="main"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/v2/index.html">Home</a> / <a href="/v2/kos/index.html">Pueblo information</a> / Ask Q Pueblo</nav>
 <p class="eyebrow">Q Pueblo · Search, research and explain</p>
 <h1>Ask Q Pueblo</h1>
@@ -22,22 +22,22 @@
 <label for="ask-kos-query">What would you like to know?</label>
 <input type="search" id="ask-kos-query" name="q" required maxlength="180" placeholder="Why are Pueblo's water bills changing?" autocomplete="off">
 <div class="kos-query-options"><div><label for="ask-kos-category">Topic (optional)</label><select id="ask-kos-category" name="category"><option value="">All public knowledge categories</option></select></div>
-<div><label for="ask-kos-compare">Compare another place (optional)</label><input id="ask-kos-compare" name="compare" maxlength="100" placeholder="Example: a comparable Colorado city"></div></div>
+<div><label for="ask-kos-compare">Examples from elsewhere (optional)</label><select id="ask-kos-compare" name="compare"><option value="">Use the best relevant examples, anywhere</option><option value="Colorado">Focus on Colorado examples</option><option value="United States">Focus on U.S. examples</option><option value="International">Consider international examples</option></select><p class="micro">You do not need to know another place. Relevant examples depend on the topic and available comparable evidence; an option here does not guarantee matching sources or a verified comparison.</p></div></div>
 <button type="submit" class="button">Find an answer</button>
 </form>
 <p id="ask-kos-status" role="status" aria-live="polite">Loading Q Pueblo's published information…</p>
 <div id="ask-kos-results" class="kos-answer-results"></div>
 <section id="ask-kos-wider" class="kos-wider" hidden aria-hidden="true">
 <h2>Look beyond our existing research</h2>
-<p>Publicly accessible research extends far beyond our current 35 curated source links and 61 existing Pueblo source families. KOS should continue discovering relevant public records and open research as permissions, services and funding allow.</p>
+<p>Additional public records and research may be available from local, national or international sources. When wider search is authorized and available, results must identify their sources and limitations.</p>
 <label class="kos-consent"><input type="checkbox" id="ask-kos-consent"> I agree to send this question to the configured external public metadata search providers. Do not enter confidential information.</label>
 <p><button type="button" id="ask-kos-discover">Search wider public sources</button></p>
 <div id="ask-kos-public-discovery" role="status" aria-live="polite"></div>
 <p class="micro">This request is disabled unless a separately approved, rate-limited server-side connector is configured. It is not a general-purpose web crawler, and metadata results are not verified findings.</p>
 </section>
 <section class="kos-wider" id="ask-kos-reports" hidden aria-hidden="true">
-<h2>Generate a source-linked KOS research report</h2>
-<p>When an independently authorized KOS research service is available, you can request a longer contextual paper with source references, chronology, competing explanations and practical options. The resulting paper is a <strong>provisional research response</strong>, not a public finding or an automatically published report.</p>
+<h2>Request a deeper source-linked research report</h2>
+<p>When an authorized research service is available, you can request a longer paper with sources, chronology, other viewpoints and practical options. Any result is provisional, not an automatically published finding.</p>
 <label class="kos-consent"><input id="ask-kos-paper-consent" type="checkbox"> I agree to send this question and any comparison place to the configured governed research service. This can use an authorized external model; do not enter private or confidential information.</label>
 <p><button id="ask-kos-paper" type="button">Generate a sourced research paper</button></p>
 <div id="ask-kos-paper-status" role="status" aria-live="polite"></div>
