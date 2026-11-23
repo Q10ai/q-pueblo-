@@ -394,3 +394,14 @@ header.site .nav-links a[href$="legal.html"]{display:none} /* legal details rema
 .qp-index-list li{break-inside:avoid;line-height:1.4;margin:0 0 .6rem}
 .qp-index-record-status{font-size:.79rem;color:#e3d0e9}
 @media(max-width:640px){.qp-index-list{columns:1;max-height:480px}.qp-index-directory .qp-index-group{padding:.85rem}}
+
+/* Clear source-linked public records and answer-first Rumor Mill. */
+.qp-rumor-answer,.qp-rumor-ask,.qp-rumor-contact{padding:1rem 1.2rem;margin:1.1rem 0;border:1px solid #719cba;border-radius:12px;background:#252b4b}
+.qp-rumor-answer h2,.qp-rumor-ask h2,.qp-rumor-contact h2{font-size:clamp(1.1rem,2.3vw,1.43rem);margin:.2rem 0 .7rem}
+.qp-rumor-ask label{display:block;font-weight:800;margin:.7rem 0 .5rem}
+.qp-rumor-ask .qp-ask-inline-row{display:flex;gap:.6rem}
+.qp-rumor-ask input{flex:1;min-width:0;min-height:46px;padding:.6rem;border:2px solid #9fd5dc;border-radius:8px;background:#fff;color:#16233c}
+.qp-rumor-ask button,.qp-mail-link{display:inline-block;padding:.65rem .9rem;min-height:44px;border:1px solid #5aafad;border-radius:9px;background:#b3ece0;color:#17223c;font-weight:800;text-decoration:none;cursor:pointer}
+.qp-rumor-section{padding-top:1.1rem;padding-bottom:2rem;border-top:1px solid #5e8099}
+.qp-rumor-section h2{color:#ffdfaf}
+@media(max-width:690px){.qp-rumor-answer,.qp-rumor-ask,.qp-rumor-contact{padding:.9rem}.qp-rumor-ask .qp-ask-inline-row{flex-direction:column}.qp-rumor-ask button{width:100%}}
