@@ -7,12 +7,12 @@ const {chromium}=require("playwright"),axe=require("axe-core");
 const browser=await chromium.launch({headless:true});
 const base="http://127.0.0.1:8765";
 const routes=[
- {name:"home",path:"/v2/index.html",h1:"Know Pueblo. Help shape its future."},
+ {name:"home",path:"/v2/index.html",h1:"Know Pueblo. Understand what matters."},
  {name:"now",path:"/v2/now.html",h1:"What’s Happening Now"},
- {name:"ask-kos",path:"/v2/kos/ask.html",h1:"Ask KOS. Start with an answer."},
+ {name:"ask-kos",path:"/v2/kos/ask.html",h1:"Ask Q Pueblo"},
  {name:"economy",path:"/v2/subject.html?subject=economy",h1:"Jobs, Business & Industry"},
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
- ,{name:"library",path:"/v2/library.html",h1:"Search Pueblo research"}
+ ,{name:"library",path:"/v2/library.html",h1:"Ask Q Pueblo"}
  ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Research collections and open gaps"}
 ];
 const widths=[390,768,1440],out=[],errors=[],offline=[];
@@ -54,6 +54,14 @@ try{
     if(r.name==="home"){
       const count=await page.locator("[data-entry-card]").count();
       if(count!==26)issues.push("missing-entry-tiles");
+       const order=await page.evaluate(()=>({
+         intro:document.querySelector('.hero-intro')?.getBoundingClientRect().top||0,
+         tiles:document.querySelector('.subject-grid')?.getBoundingClientRect().top||0,
+         ask:document.querySelector('#ask-and-search')?.getBoundingClientRect().top||0,
+         help:document.querySelector('#help')?.getBoundingClientRect().top||0
+       }));
+       if(!(order.intro<order.tiles&&order.tiles<order.ask&&order.ask<order.help))issues.push('26-tiles-must-precede-search-and-extras');
+
       if(await page.locator(".tile-question").count()!==26)issues.push("missing-plain-story-questions");
       if(await page.locator(".story-entry .tile-description").count()!==26)issues.push("missing-plain-story-descriptions");
       const hero=page.locator(".hero-banner img");
@@ -93,39 +101,42 @@ try{
       }
     }
     if(r.name==="ask-kos"){
-      const input=page.locator('#ask-kos-query');
-      await input.fill('water');
-      await page.getByRole('button',{name:'Find existing KOS research'}).click();
-      await page.waitForFunction(()=>document.querySelectorAll('#ask-kos-results section').length>=3,{timeout:12000});
-      if(!await page.getByText('The closest existing answer',{exact:true}).count())issues.push('kos-answer-first-missing');
-      if(!await page.getByText('Original public-source leads',{exact:true}).count())issues.push('kos-original-sources-missing');
-      if(!await page.getByText('Research pathways and other possible explanations',{exact:true}).count())issues.push('kos-multi-path-plan-missing');
-      await page.locator('#ask-kos-compare').fill('Comparison city, hypothetical');
-      await page.locator('#ask-kos-compare').dispatchEvent('change');
-      if(!(await page.locator('#ask-kos-results').textContent()).includes('Requested comparison: Comparison city, hypothetical'))
-        issues.push('kos-city-comparison-not-candidate-labelled');
-      if(await page.locator('#ask-kos-wider').isVisible()||await page.locator('#ask-kos-reports').isVisible())issues.push('unavailable-research-controls-visible');
-      if(!await page.locator('#ask-kos-paper-consent').count())issues.push('kos-service-consent-contract-missing');
-      if(pageErrors.length)issues.push('kos-runtime-javascript-errors');
-    }
-    if(r.name==="now"){
+       const input=page.locator('#ask-kos-query');
+       await input.fill('water');
+       await page.getByRole('button',{name:'Find an answer'}).click();
+       await page.locator('#ask-kos-results section').first().waitFor({state:'visible',timeout:12000});
+       if(!await page.getByRole('heading',{name:'What Q Pueblo knows'}).count())issues.push('natural-language-answer-missing');
+       if(!(await page.locator('#ask-kos-results').textContent()).trim())issues.push('answer-status-missing');
+       if(await page.getByText('Research pathways and other possible explanations',{exact:true}).count())issues.push('visitor-research-assignment-visible');
+       await page.locator('#ask-kos-compare').fill('Comparison city, hypothetical');
+       await page.locator('#ask-kos-compare').dispatchEvent('change');
+       if((await page.locator('#ask-kos-results').textContent()).includes('Comparison confirmed'))issues.push('invented-city-comparison');
+       if(await page.locator('#ask-kos-wider').isVisible()||await page.locator('#ask-kos-reports').isVisible())issues.push('unavailable-research-controls-visible');
+       if(!await page.locator('#ask-kos-paper-consent').count())issues.push('kos-service-consent-contract-missing');
+       if(pageErrors.length)issues.push('answer-search-runtime-javascript-errors');
+     }
+     if(r.name==="now"){
       if(await page.locator(".change-card").count()!==10)issues.push("now-feature-count");
+       if(await page.locator(".change-card .answer-eyebrow").count()!==20)issues.push("now-missing-clear-answers-and-impact");
+       if(await page.locator(".change-card details").count()!==10)issues.push("now-missing-optional-source-details");
       if(await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues-must-be-under-subject");
       if(await page.locator('a[href*="issue-ag-overtime-2027.html"]').count())issues.push("agricultural-report-must-not-be-featured");
     }
     if(r.name==="library"){
-      const input=page.locator('#library-query');
-      await input.fill('county budget');
-      await page.locator('#library-collection').selectOption('current');
-      await page.getByRole('button',{name:'Search research',exact:true}).click();
-      await page.waitForFunction(()=>document.querySelector('#library-results a')?.getAttribute('href')?.includes('/v2/now.html#issue-'));
-      if(!(await page.locator('#library-results a').count()))issues.push('archive-search-no-results');
-      await input.fill('zzzzzzzzzzzzzzzzzz');
-      await page.getByRole('button',{name:'Search research',exact:true}).click();
-      if(await page.locator('#library-results a').count())issues.push('archive-search-fabricated-match');
-      if(!(await page.locator('#library-status').textContent()).includes('No close match'))issues.push('archive-no-match-status');
-    }
-    if(r.name==="economy"){
+       const input=page.locator('#library-query');
+       await input.fill('county budget');
+       await page.locator('details.advanced-filters summary').click();
+       await page.locator('#library-collection').selectOption('current');
+       await page.getByRole('button',{name:'Find answers',exact:true}).click();
+       await page.locator('#library-results .direct-answer').first().waitFor({state:'visible',timeout:12000});
+       if(!(await page.locator('#library-results a').count()))issues.push('archive-search-no-results');
+       if(!await page.getByRole('heading',{name:'What Q Pueblo knows'}).count())issues.push('direct-answer-before-records-missing');
+       await input.fill('zzzzzzzzzzzzzzzzzz');
+       await page.getByRole('button',{name:'Find answers',exact:true}).click();
+       if(await page.locator('#library-results a').count())issues.push('archive-search-fabricated-match');
+       if(!(await page.locator('#library-status').textContent()).includes('No close match'))issues.push('archive-no-match-status');
+     }
+     if(r.name==="economy"){
       if(!await page.getByRole("heading",{name:"What brings good jobs to Pueblo?"}).count())issues.push("plain-story-subject-lead");
     }
     if(r.name==="jobs"){

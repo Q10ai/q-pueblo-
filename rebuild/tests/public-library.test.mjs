@@ -34,7 +34,7 @@ test('one Top 10 page exposes dated summaries, original sources and expandable d
  assert(!now.includes('<script'),'Top 10 summaries must work without JavaScript');
  for(const issue of watch.items){
   assert(now.includes('id="issue-'+issue.slug+'"'),'Missing topic anchor '+issue.slug);
-  assert(now.includes('Read the outline, explanations and original sources'));
+  assert(now.includes('Show the evidence and sources'));
   for(const src of issue.sources)assert(now.includes(src.url.replaceAll('&','&amp;')),'Missing original source '+issue.slug);
  }
  assert(!fs.readdirSync('public/v2/read').some(f=>f.startsWith('issue-')));

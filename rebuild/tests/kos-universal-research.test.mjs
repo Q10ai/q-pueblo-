@@ -88,7 +88,7 @@ test('malicious URLs and credentials are excluded from source search',()=>{
 
 test('answer and human-governed static route exist without private content',()=>{
  const html=fs.readFileSync('public/v2/kos/ask.html','utf8');
- assert(html.includes('Ask KOS. Start with an answer.'));
+ assert(html.includes('<h1>Ask Q Pueblo</h1>'));
  assert(html.includes('id="ask-kos-query"'));
  assert(html.includes('id="ask-kos-compare"'));
  assert(html.includes('id="ask-kos-consent"'));
@@ -111,7 +111,7 @@ test('every one of 26 entry paths and 176 topic sections reaches the same Ask KO
   const html=fs.readFileSync('public/v2/kos/'+e.slug+'.html','utf8');
   assert(html.includes('href="/v2/kos/ask.html?q='),e.slug+' lacks KOS search');
   const sub=subjects.find(s=>s.slug===e.slug)?.subtopics||[];
-  const matches=(html.match(/Search this subject/g)||[]).length;
+  const matches=(html.match(/Ask Q Pueblo about this topic/g)||[]).length;
   assert.equal(matches,sub.length,e.slug+' KOS topic links');
   count+=matches;
  }

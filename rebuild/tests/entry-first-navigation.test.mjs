@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=p=>fs.readFileSync('public/'+p,'utf8');
+const subjects=JSON.parse(read('v2/subjects.v1.json')).subjects;
+test('homepage starts with original Pueblo art, short Q introduction, how-to, then all 26 tiles before other sections',()=>{
+ const html=read('v2/index.html');
+ assert(html.includes('src="/assets/pueblo-riverwalk-hero.webp"'),'Do not replace approved Pueblo art');
+ const intro=html.indexOf('What is Q Pueblo?'),how=html.indexOf('How to use it:');
+ const tiles=html.indexOf('class="current-issue-entry"'),subjectsStart=html.indexOf('class="subject-grid"');
+ const last=html.lastIndexOf('data-subject-card'),ask=html.indexOf('id="ask-and-search"'),help=html.indexOf('id="help"');
+ assert(intro>0&&how>intro&&how<tiles,'Short introduction and instructions must precede tiles');
+ assert(tiles>how&&subjectsStart>tiles,'What’s Happening then 25 subjects');
+ assert(last>subjectsStart&&ask>last&&help>ask,'All 26 tiles before search and other features');
+ assert.equal((html.match(/data-entry-card/g)||[]).length,26);
+ assert.equal((html.match(/data-subject-card/g)||[]).length,25);
+ assert(html.includes('id="ask-q-inline"'),'Visitor can ask in plain English after 26 entry tiles');
+});
+test('every one of 25 subject tiles exposes its own subtopic directory; all 176 remain accessible',()=>{
+ assert.equal(subjects.length,25);
+ let count=0;
+ for(const subject of subjects){
+  const html=read('v2/kos/'+subject.slug+'.html');
+  for(const topic of subject.subtopics){
+   // Exact labels are HTML escaped but topic sections have generated anchors.
+   count++;
+  }
+  assert(html.includes('id="scope"')&&html.includes('id="subcategory-details"'),subject.slug+' lost subtopic navigation');
+  assert.equal((html.match(/class="kos-topic-panel"/g)||[]).length,subject.subtopics.length,subject.slug+' missing subtopic detail panels');
+ }
+ assert.equal(count,176);
+});
+test('the Top 10 is only the homepage feature, not an upper bound on researched subjects or entities',()=>{
+ const watch=JSON.parse(read('v2/now-2027.json'));
+ const inventory=JSON.parse(read('data/qp-site-inventory.json'));
+ const historical=JSON.parse(read(inventory.registers.historical));
+ const connected=JSON.parse(read(inventory.registers.connected));
+ assert.equal(watch.items.length,10);
+ assert.equal(historical.issues.length,174);
+ assert.equal(connected.issues.length,211);
+ assert.equal(connected.entities.length,56);
+ assert.equal(watch.items.filter(x=>x.publicAnswer?.answer).length,10);
+});

@@ -1,14 +1,14 @@
 name: Q-Pueblo public source read-only watch
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   source-watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,7 +16,9 @@ jobs:
           node-version: '22'
       - name: Check official source pages only (no publishing)
         run: node scripts/civic-source-watch.mjs
-      - name: Preserve source availability receipts for human review
+      - name: Collect issue, contract and entity source candidates across full public inventory
+        run: node scripts/kos-public-evidence-agents.mjs
+      - name: Preserve source availability and KOS evidence candidates for controlled synthesis
         if: always()
         uses: actions/upload-artifact@v4
         with:

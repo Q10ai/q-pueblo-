@@ -1,56 +1,77 @@
+// Ask Q Pueblo: one natural question, full public library search, plain-English answers.
+// No implied live AI, unsourced claims, or instruction lists for visitors.
 'use strict';
 (()=>{
- const form=document.getElementById('library-form'),input=document.getElementById('library-query'),collection=document.getElementById('library-collection');
- const status=document.getElementById('library-status'),root=document.getElementById('library-results');
- if(!form||!input||!root)return;
- const el=(tag,value)=>{const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);return n;};
- let prepared=null,timer;
+ const form=document.getElementById('library-form'),input=document.getElementById('library-query');
+ const collection=document.getElementById('library-collection'),status=document.getElementById('library-status');
+ const root=document.getElementById('library-results');
+ if(!form||!input||!collection||!root||!window.QPLibrarySearch)return;
+ const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=String(text);return node;};
+ const localLink=(url,title)=>{
+  if(!/^\/(?!\/)[a-zA-Z0-9/_.,?=&#%+-]+$/.test(url)||url.includes('..'))return el('span',title);
+  const a=el('a',title);a.href=url;return a;
+ };
+ const details=(name,contents)=>{
+  const d=el('details'),s=el('summary',name);d.append(s);
+  if(typeof contents==='string')d.append(el('p',contents));else d.append(contents);
+  return d;
+ };
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
- if([...collection.options].some(o=>o.value===params.get('collection')))collection.value=params.get('collection');
- const render=()=>{
-  if(!prepared)return;
+ if([...collection.options].some(x=>x.value===params.get('collection')))collection.value=params.get('collection');
+ let documents=null,featured=[],timer;
+ function render(){
+  if(!documents)return;
   root.replaceChildren();
-  const result=QPLibrarySearch.search(prepared,input.value,collection.value);
-  if(result.needsQuery){status.textContent='Enter a subject or question. You can also browse the collections below.';return;}
-  status.textContent=result.total?('Showing '+result.hits.length+' of '+result.total+' matching entries. Collections overlap; these are not unique investigation counts.'):'No close match. Try fewer words, another name, or browse the collections below.';
-  const list=el('ol');
-  for(const {doc} of result.hits){
-   const row=el('li'),article=el('article'),h=el('h2'),link=el('a',doc.title);
-   // Accept only site-relative reading destinations from the public index.
-   if(!/^\/(?!\/)[a-zA-Z0-9/_.,?=&#%+-]+$/.test(doc.url))continue;
-   link.href=doc.url;h.append(link);article.append(h);
-   article.append(el('p',doc.status));
-   const meta=el('p',doc.collections.join(' · ')+' · '+doc.editionMeaning+': '+(doc.edition||'Not recorded'));
-   meta.className='micro';article.append(meta);
-   const excerpt=doc.text.slice(0,320)+(doc.text.length>320?'…':'');
-   article.append(el('p',excerpt));article.append(el('p','Record: '+doc.id));
-   row.append(article);list.append(row);
+  const query=input.value.trim(),result=QPLibrarySearch.search(documents,query,collection.value,14);
+  if(result.needsQuery){status.textContent='Ask about a local issue, person, organization, contract, or service.';return;}
+  status.textContent=result.total?'Found '+result.total+' related public records. Showing the most relevant available information.':'No close match in the published research library. Q Pueblo has not established an answer to this question yet.';
+  if(!result.hits.length)return;
+  const first=result.hits[0].doc;
+  const featuredMatch=featured.find(x=>x.id===first.id);
+  const panel=el('section');panel.className='direct-answer';
+  panel.append(el('h2','What Q Pueblo knows'));
+  if(featuredMatch?.publicAnswer){
+   panel.append(el('p',featuredMatch.publicAnswer.answer));
+   const why=el('p');why.append(el('strong','Why it matters: '),el('span',featuredMatch.publicAnswer.impact));panel.append(why);
+   panel.append(el('p','Information edition: '+featuredMatch.asOf+' · '+featuredMatch.stateLabel));
+   const evidence=el('div');
+   evidence.append(el('h3','What the records establish'));
+   const facts=el('ul');for(const fact of featuredMatch.publicAnswer.facts)facts.append(el('li',fact));evidence.append(facts);
+   evidence.append(el('h3','What remains unresolved'),el('p',featuredMatch.publicAnswer.unknown));
+   const sources=el('ul');
+   for(const source of featuredMatch.sources){const li=el('li'),a=el('a',source.title+' — '+source.publisher);a.href=source.url;a.rel='noopener noreferrer';li.append(a);sources.append(li);}
+   evidence.append(el('h3','Original sources'),sources);
+   panel.append(details('Evidence and original sources',evidence));
+  }else{
+   panel.append(el('p','We found previously published material on this subject, but the available records do not establish a single verified answer to this exact question.'));
+   const summary=first.text.slice(0,310).replace(/\s+/g,' ').trim();
+   if(summary)panel.append(el('p','From the published material: '+summary+(first.text.length>310?'…':'')));
+   panel.append(el('p','This is a previously indexed record, not a live-researched conclusion.'));
   }
-  root.append(list);
- };
+  panel.append(localLink(first.url,'Open the matching public information'));
+  root.append(panel);
+  if(result.hits.length>1){
+   const section=el('section'),heading=el('h2','More related information'),list=el('ul');
+   section.append(heading);
+   for(const {doc} of result.hits.slice(1,9)){
+    const li=el('li');li.append(localLink(doc.url,doc.title));list.append(li);
+   }
+   section.append(list);
+   root.append(section);
+  }
+ }
  form.addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);render();});
- input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(render,180);});
+ input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(render,200);});
  collection.addEventListener('change',render);
- fetch('/v2/library-index.v1.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then(data=>{
-  if(data.schema!=='qp.public-library-search.v1'||!Array.isArray(data.documents))throw Error('Invalid index');
-  prepared=QPLibrarySearch.prepare(data.documents);render();
- }).catch(()=>{status.textContent='Search could not load. Browse the complete collections below; no results were invented.';});
+ Promise.all([
+  fetch('/v2/library-index.v1.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Index unavailable');return r.json();}),
+  fetch('/v2/now-2027.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Public edition unavailable');return r.json();})
+ ]).then(([index,watch])=>{
+  if(index.schema!=='qp.public-library-search.v1'||!Array.isArray(index.documents)||!Array.isArray(watch.items))throw Error('Index invalid');
+  documents=QPLibrarySearch.prepare(index.documents);featured=watch.items;render();
+ }).catch(()=>{status.textContent='The published information could not be loaded. The topic links below remain available.';});
 })();
-
-// Optional local guided suggestions; full public-library search remains independent.
+// Optional context guidance reuses the same public index.
 (()=>{const script=document.createElement('script');script.src='/v2/search-guide-ui.js';script.defer=true;document.head.append(script);})();
-
-// Existing curated public libraries and original-source directory; separate from
-// local full-text results to prevent external links being misread as site reports.
 (()=>{const script=document.createElement('script');script.src='/v2/public-resource-search.js';script.defer=true;document.head.append(script);})();
-
-
-// Answer-first KOS starts from the existing local index, not a rival catalog.
-// Add a clear option without altering generated library HTML/checksums.
-(()=>{const link=document.createElement('a');link.href='/v2/kos/ask.html';
- link.textContent='Ask KOS: get connected research and source leads';
- const p=document.createElement('p');p.append(link);
- const title=document.querySelector('main#main h1');
- if(title)title.insertAdjacentElement('afterend',p);
-})();

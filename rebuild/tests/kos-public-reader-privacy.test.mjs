@@ -20,7 +20,7 @@ test('the current page shows ten featured developments and no editorial staff de
  const data=JSON.parse(read('public/v2/now-2027.json'));
  assert.equal(data.items.length,10);
  assert.equal(data.secondaryItems.length,0);
- assert.equal((now.match(/class="change-card"/g)||[]).length,10);
+ assert.equal((now.match(/class="change-card answer-card"/g)||[]).length,10);
  assert(!script.includes('Review due:'));
  assert(!now.includes('Clean v2'));
 });

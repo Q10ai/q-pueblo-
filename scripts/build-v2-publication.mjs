@@ -30,22 +30,21 @@ const put=(route,content)=>outputs.set(route,content);
 for(const s of subjects){
  const route='v2/read/subject-'+s.slug+'.html',entry=entries.find(x=>x.slug===s.slug);
  const connected=issues.filter(x=>x.subjects.includes(s.slug));
- let body='<p class="eyebrow">Pueblo subject guide · '+esc(watch.asOf)+'</p><h1>'+esc(s.title)+'</h1>';
+ let body='<p class="eyebrow">Pueblo topics · Information edition '+esc(watch.asOf)+'</p><h1>'+esc(s.title)+'</h1>';
  body+=(entry?'<h2>'+esc(entry.question)+'</h2>'+p(entry.story):p(s.description));
- body+=section('story','The story behind the question',p(s.overview));
- body+=section('topics','Explore this topic',ul(s.subtopics));
- body+=section('issues','Dated issue stories',connected.length?'<ul>'+connected.map(i=>'<li>'+a(i.title,issueURL(i.slug))+' — '+esc(i.stateLabel)+'</li>').join('')+'</ul>':p('No standalone current-watch report is linked to this guide. Earlier material may be available in the research library.'));
- body+=section('library','Find earlier research','<p>'+a('Search the whole public library for this subject','/v2/library.html?q='+encodeURIComponent(s.title.split(' & ')[0]))+'</p>'+p('Search results retain each original record’s identity, collection, date and limitations. Topic overlap is not proof that two records are the same investigation.'));
- body+=section('learning','History, learning and choices',p('Legacy Learning preserves earlier records and editions. Connected reading helps explain relationships. Compare possible responses with their costs, benefits, risks and responsible decision-makers.')+'<p>'+a('History & Legacy Learning',subjectURL('history'))+' · '+a('Conflicts, options and solutions',subjectURL('solutions'))+' · '+a('Regional systems and scenarios','/twin.html')+'</p>');
- body+=section('related','Other subjects that help explain it','<ul>'+s.related.map(slug=>'<li>'+a(subjects.find(x=>x.slug===slug)?.title||slug,subjectURL(slug))+'</li>').join('')+'</ul>');
- body+=section('sources','Research and evidence status',p('This guide introduces a subject. It does not establish new findings, current officeholders or the outcome of a dispute. Dated issue pages carry their own source links; historical records retain their gaps. Live AI research and automatic publication are inactive.')+'<p>'+a('See collection identities and open gaps','/v2/reconciliation.html')+' · '+a('Suggest a correction','/participate.html')+'</p>');
+ body+=section('story','The answer so far',p(s.overview)+p('Q Pueblo connects public evidence across this subject. Current outcomes are described only when dated records establish them.'));
+ body+=section('issues','Related Pueblo developments',connected.length?'<ul>'+connected.map(i=>'<li>'+a(i.title,issueURL(i.slug))+' — '+esc(i.publicAnswer?.answer||i.lead)+'</li>').join('')+'</ul>':p('No feature on this subject is in the current Top 10. Other related information remains searchable.'));
+ body+=section('topics','Topics included',ul(s.subtopics));
+ body+=section('library','More published information','<p>'+a('See related research and records','/v2/library.html?q='+encodeURIComponent(s.title.split(' & ')[0]))+'</p>');
+ body+=section('related','Connected subjects','<ul>'+s.related.map(slug=>'<li>'+a(subjects.find(x=>x.slug===slug)?.title||slug,subjectURL(slug))+'</li>').join('')+'</ul>');
+ body+=detail('Sources and research limits',p('This is a dated subject introduction, not a live-fact certification. Court decisions, current officeholders, new contracts, and funding outcomes require records for the relevant dates.')+a('How Q Pueblo handles sources','/v2/kos/sources.html'));
  put(route,shell(s.title,s.description,body,route));
 }
 // Index the complete substantive reader-visible sections, not just introductory snippets.
 // These allowlists exclude private ledgers and preserve distinct document identities.
 const searchTextParts=parts=>parts.flat(Infinity).filter(x=>typeof x==='string'&&x.trim()).join(' ');
 const issueSearchText=i=>searchTextParts([
- i.title,i.lead,i.timeline,i.story,i.whoDecides,
+ i.title,i.lead,i.publicAnswer?.answer,i.publicAnswer?.facts,i.publicAnswer?.impact,i.publicAnswer?.unknown,i.timeline,i.story,i.whoDecides,
  (i.whoDoesWhat||[]).map(x=>[x.actor,x.function,x.boundary]),
  i.impact,i.learning?.historic,i.learning?.quilt,i.learning?.exercises,i.learning?.verification,
  i.fragmentationAndTransition?.observed,i.fragmentationAndTransition?.possibleNotProven,
@@ -78,8 +77,8 @@ for(const doc of documents)if(!doc.inputSHA256)doc.inputSHA256=hash(read(doc.inp
 const collectionNames={current:'Current-watch stories',subjects:'Subject guides',curated:'Curated reports',living:'Living research',historical:'Historical issue records',connected:'Connected issue records',entities:'Institutional labels',pages:'Public reading pages'};
 const index={schema:'qp.public-library-search.v1',asOf:watch.asOf,scope:'Full-text search of allowlisted public reading pages, plus separately identified issue and entity metadata. Linked PDFs, external websites and private research are not indexed.',countBoundary:'Search entries and collection counts overlap. They are not a unique-investigation total.',collections:Object.entries(collectionNames).map(([id,title])=>({id,title,count:documents.filter(d=>d.collections.includes(id)).length})),documents};
 put('v2/library-index.v1.json',JSON.stringify(index)+'\n');
-const searchBody='<h1>Search Pueblo research</h1>'+p('Find the story, earlier records and related institutions. Each result keeps its collection, date and evidence limits.')+'<form id="library-form" role="search"><label for="library-query">What would you like to understand?</label><input type="search" id="library-query" name="q" maxlength="180" placeholder="Try county budget, water, jobs or museums"><label for="library-collection">Choose a collection</label><select id="library-collection" name="collection"><option value="">All collections</option>'+index.collections.map(c=>'<option value="'+c.id+'">'+esc(c.title)+' ('+c.count+')</option>').join('')+'</select><button type="submit">Search research</button></form><p id="library-status" role="status">Search loads only public site content. No account is needed.</p><div id="library-results"></div><noscript><p>JavaScript search is unavailable. Browse the complete collections below. All dated issue and subject pages can be read without JavaScript.</p></noscript>'+section('collections','Browse the collections','<ul>'+[['Current-watch stories','/v2/now.html'],['All subject guides','/v2/index.html#explore'],['Curated reports','/reports-static.html'],['Living research','/living-research.html'],['Historical issue records','/issues.html'],['Connected issue records','/connections.html'],['Institutions and identity gaps','/v2/reconciliation.html#entities'],['Complete existing page directory','/site-inventory.html']].map(([t,u])=>'<li>'+a(t,u)+'</li>').join('')+'</ul>'+p(index.scope)+p(index.countBoundary));
-put('v2/library.html',shell('Search Pueblo research','Search dated public reports, historical issues, connected records and institutions.',searchBody,'v2/library.html','<script defer src="/v2/library-search-core.js"></script><script defer src="/v2/library.js"></script>'));
+const searchBody='<h1>Ask Q Pueblo</h1>'+p('Ask a question. Q Pueblo looks through its published research and shows the clearest available answer first. Sources and details are optional.')+'<form id="library-form" role="search"><label for="library-query">What would you like to understand?</label><input type="search" id="library-query" name="q" maxlength="180" placeholder="Try: Why might my electric bill change?"><details class="advanced-filters"><summary>More search choices</summary><label for="library-collection">Type of information</label><select id="library-collection" name="collection"><option value="">All collections</option>'+index.collections.map(c=>'<option value="'+c.id+'">'+esc(c.title)+' ('+c.count+')</option>').join('')+'</select></details><button type="submit">Find answers</button></form><p id="library-status" role="status">Search loads only public site content. No account is needed.</p><div id="library-results"></div><noscript><p>JavaScript search is unavailable. Browse the complete collections below. All dated issue and subject pages can be read without JavaScript.</p></noscript>'+section('collections','Browse the collections','<ul>'+[['Current-watch stories','/v2/now.html'],['All subject guides','/v2/index.html#explore'],['Curated reports','/reports-static.html'],['Living research','/living-research.html'],['Historical issue records','/issues.html'],['Connected issue records','/connections.html'],['Institutions and identity gaps','/v2/reconciliation.html#entities'],['Complete existing page directory','/site-inventory.html']].map(([t,u])=>'<li>'+a(t,u)+'</li>').join('')+'</ul>'+p(index.scope)+p(index.countBoundary));
+put('v2/library.html',shell('Ask Q Pueblo','Ask a question about Pueblo and see the available research answers.',searchBody,'v2/library.html','<script defer src="/v2/library-search-core.js"></script><script defer src="/v2/library.js"></script>'));
 const states=Object.fromEntries([...new Set(cross.rows.map(r=>r.state))].sort().map(s=>[s,cross.rows.filter(r=>r.state===s).length]));
 const unresolved=graph.entities.filter(e=>/unresolved|unconfirmed/i.test(e.identity_state));
 const missing=historical.issues.filter(i=>!i.availableSourceUrls?.length);
@@ -92,24 +91,33 @@ reconciliation+=section('entities','Institutions, stakeholder groups and authori
 reconciliation+=section('downloads','Download the original registers','<ul>'+Object.entries(inv.registers).map(([t,u])=>'<li>'+a(t,'/'+u)+'</li>').join('')+'</ul>'+p('No merge, new authority assignment or source verification is performed by this page.'));
 put('v2/reconciliation.html',shell('Research collections and open gaps','Distinct collection identities, source gaps and institutional identity status.',reconciliation,'v2/reconciliation.html'));
 let landing=read('v2/index.html');
+if(!landing.includes('id="ask-q-inline"')){
+ landing=landing.replace('<div class="search"><label for="subject-search">',
+ '<form id="ask-q-inline" class="qp-ask-inline" action="/v2/library.html" method="get" role="search"><label for="ask-q-question">Ask Q Pueblo a question</label><div class="qp-ask-inline-row"><input id="ask-q-question" type="search" name="q" maxlength="180" placeholder="What would you like to know about Pueblo?"><button type="submit">Get an answer</button></div><p>Q Pueblo uses its published research to explain the evidence. You can ask about any local topic, not just the ten featured issues.</p></form><div class="search"><label for="subject-search">');
+}
+landing=landing.replace('<strong class="tile-title">Ask Q &amp; Connected KOS Research</strong>','<strong class="tile-title">Questions &amp; Answers</strong>');
+landing=landing.replace('<span class="tile-question">How can I research a Pueblo question?</span>','<span class="tile-question">What would you like to know?</span>');
+landing=landing.replace('<span class="tile-description">Search Pueblo&#39;s public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.</span>','<span class="tile-description">Ask about Pueblo. Get understandable answers from public information, with sources and details available when you want them.</span>');
+landing=landing.replace('<strong>Ask Q &amp; sources:</strong>','<strong>More answers:</strong>');
+
 landing=landing.replaceAll(/\.\/subject\.html\?subject=([a-z-]+)/g,(_,slug)=>subjectURL(slug));
 if(!landing.includes('id="full-library"'))landing=landing.replace('<section class="section wrap" id="help">','<section class="section wrap" id="full-library"><h2>Go deeper in the research library</h2><p>Search current stories, earlier reports, historical issues and institutional labels. Dates, separate identities and research gaps stay visible.</p><p><a href="/v2/library.html">Search the full public research library</a> · <a href="/v2/reconciliation.html">See collections and open gaps</a></p></section><section class="section wrap" id="help">');
 if(!landing.includes('rel="canonical"'))landing=landing.replace('<title>','<link rel="canonical" href="https://qpueblo.pages.dev/v2/"><link rel="icon" href="/assets/pueblo-mark.webp"><title>');
 put('v2/index.html',landing);
 let now=read('v2/now.html');
-const staticNow=section('featured','Top 10 Pueblo issues to follow',
- p('Ten current priorities are a dated editorial selection, not a popularity ranking. Expand each topic for context, source links, decisions and practical options.')+
- '<div class="change-grid">'+watch.items.map((i,n)=>'<article class="change-card" id="issue-'+esc(i.slug)+'"><p class="eyeline">Topic '+(n+1)+' · '+esc(i.category)+'</p><h2>'+esc(i.title)+'</h2>'+p(i.lead)+p(i.stateLabel+' · Source edition: '+i.asOf)+
- '<details class="reading-detail"><summary>Read the outline, explanations and original sources</summary>'+
- '<h3>What is happening</h3>'+p(i.timeline)+p(i.whoDecides)+
- '<h3>What the records say</h3>'+ul((i.story||[]).slice(0,5))+
- '<h3>Possible impacts</h3>'+ul((i.impact||[]).map(([level,note,stage])=>level+': '+note+' ('+stage.replaceAll('_',' ').toLowerCase()+')'))+
- '<h3>Options and questions</h3>'+ul((i.leap?.possiblePaths||[]).map(x=>x.title+': '+x.mechanism+'; benefit: '+x.potentialBenefit+'; risk: '+x.risk))+
- '<h3>What comes next</h3>'+ul(i.follow||[])+
- '<h3>Original sources and dates</h3><ol>'+i.sources.map(src=>'<li>'+a(src.title,src.url)+' — '+esc(src.publisher)+'</li>').join('')+'</ol>'+
- p(i.provenance)+p('A cited source does not independently verify every statement. Review changed facts before relying on an outcome.')+
+const staticNow=section('featured','Top 10 Pueblo developments',
+ p('Ten featured examples from our published research. Ask Q Pueblo about these or any other topic; the full research library is not limited to this list.')+
+ '<div class="change-grid">'+watch.items.map((i,n)=>'<article class="change-card answer-card" id="issue-'+esc(i.slug)+'"><p class="eyeline">Topic '+(n+1)+' · '+esc(i.category)+'</p><h2>'+esc(i.title)+'</h2>'+
+ '<h3 class="answer-eyebrow">The answer</h3>'+p(i.publicAnswer?.answer||i.lead)+
+ '<h3 class="answer-eyebrow">Why it matters</h3>'+p(i.publicAnswer?.impact||'The local impact is not yet established.')+
+ '<p class="answer-date">Research edition: '+esc(i.asOf)+' · '+esc(i.stateLabel)+'</p>'+
+ '<details class="reading-detail"><summary>Show the evidence and sources</summary>'+
+ '<h3>What the records establish</h3>'+ul(i.publicAnswer?.facts||[])+
+ '<h3>What is still unknown</h3>'+p(i.publicAnswer?.unknown||'The final outcome is not established by these records.')+
+ '<h3>Original public sources</h3><ol>'+i.sources.map(src=>'<li>'+a(src.title,src.url)+' — '+esc(src.publisher)+'</li>').join('')+'</ol>'+
+ p('This answer reflects the dated public source edition, not a live recheck or a decision on disputed allegations.')+
  '</details></article>').join('')+'</div>'+
- '<p>'+a('Browse earlier Pueblo research','/v2/library.html')+'</p>');
+ '<p>'+a('Ask Q Pueblo any other question','/v2/library.html')+'</p>');
 now=now.replace(/<div id="now-root" aria-live="off">[\s\S]*?<\/div><\/main>/,'<div id="now-root" aria-live="off">'+staticNow+'</div></main>');
 put('v2/now.html',now);
 // Include every generated read in the sitemap without altering legacy entries.
