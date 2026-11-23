@@ -13,7 +13,7 @@ const routes=[
  {name:"economy",path:"/v2/subject.html?subject=economy",h1:"Jobs, Business & Industry"},
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
  ,{name:"library",path:"/v2/library.html",h1:"Ask Q Pueblo"}
- ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Research collections and open gaps"}
+ ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Explore Pueblo research records"}
 ];
 const widths=[390,768,1440],out=[],errors=[],offline=[];
 fs.mkdirSync("release-audit/screenshots",{recursive:true});
@@ -78,12 +78,9 @@ try{
       if(await page.locator("[data-entry-card]:visible").count()<1)issues.push("typo-recovery-failed");
       await search.fill("");
       await page.waitForFunction(()=>document.querySelector("#guided-explorer")?.dataset.ready==="true",{timeout:12000});
-      const area=page.locator("#guide-areas .guide-option").filter({hasText:"Government, rights & money"}).first();
-      await area.focus();await page.keyboard.press('Enter');
-      if(!(await page.locator("#guide-level-2").isVisible()))issues.push("guided-level-two-hidden");
-      const subjectChoice=page.locator("#guide-subjects .guide-option").filter({hasText:"Public Money & Finance"}).first();
-      await subjectChoice.click();
-      if(!(await page.locator("#guide-level-3").isVisible()))issues.push("guided-level-three-hidden");
+      const subjectChoice=page.locator("#guide-areas > .guide-option").filter({hasText:"Public Money & Finance"}).first();
+      await subjectChoice.focus();await page.keyboard.press('Enter');
+      if(!(await page.locator("#guide-level-3").isVisible()))issues.push("guided-direct-subtopics-hidden");
       const topicChoice=page.locator("#guide-topics .guide-option").filter({hasText:"Actual spending and debt"}).first();
       await topicChoice.click();
       if(!(await page.locator("#guide-level-4").isVisible()))issues.push("guided-level-four-hidden");
