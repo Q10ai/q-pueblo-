@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="qtitle qdesc">
+<title id="qtitle">Q10ASI tools and consultation</title><desc id="qdesc">A luminous Q joined to modular research, governance, engineering, and security systems in a violet and blue geometric design.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d2146"/><stop offset=".56" stop-color="#302554"/><stop offset="1" stop-color="#174d60"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#d1fff6"/><stop offset="1" stop-color="#ecc990"/></linearGradient><radialGradient id="halo"><stop stop-color="#48d7d9" stop-opacity=".38"/><stop offset="1" stop-color="#48d7d9" stop-opacity="0"/></radialGradient><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#9df6ea" opacity=".32"/></pattern></defs>
+<rect width="800" height="460" fill="url(#bg)"/><rect width="800" height="460" fill="url(#dots)"/>
+<circle cx="400" cy="220" r="195" fill="url(#halo)"/>
+<g fill="none" stroke="#90dfdf" stroke-width="2.8" stroke-opacity=".75">
+<path d="M241 168L140 105H58M262 280L140 335H55M556 164L662 97H746M550 282L666 343H746"/>
+<path d="M222 217H79M580 222H720M397 80V25M399 367v72"/>
+<path d="M210 113l-52-65M578 114l58-66M206 326l-49 70M594 329l48 68"/>
+</g>
+<g fill="#c5fff1" stroke="#1e506b" stroke-width="5">
+<circle cx="58" cy="105" r="10"/><circle cx="55" cy="335" r="10"/><circle cx="746" cy="97" r="10"/><circle cx="746" cy="343" r="10"/><circle cx="79" cy="217" r="9"/><circle cx="720" cy="222" r="9"/><circle cx="397" cy="25" r="9"/><circle cx="399" cy="439" r="9"/>
+</g>
+<circle cx="400" cy="218" r="140" fill="#112b4a" stroke="#e9ca98" stroke-width="3"/><circle cx="400" cy="218" r="125" fill="none" stroke="#72dbd9" stroke-opacity=".58" stroke-width="3" stroke-dasharray="7 14"/>
+<!-- purpose-drawn central Q emblem -->
+<circle cx="390" cy="213" r="66" fill="none" stroke="url(#g)" stroke-width="24"/>
+<path d="M430 254l41 40" stroke="url(#g)" stroke-width="25" stroke-linecap="round"/>
+<g stroke="#9ef3e4" fill="none" stroke-width="4" stroke-linecap="round"><path d="M93 95h45v19M106 322l28-19h39M664 91l29-23h31M646 339h33l28 14"/></g>
+<g fill="#ffdeab"><circle cx="140" cy="105" r="6"/><circle cx="140" cy="335" r="6"/><circle cx="662" cy="97" r="6"/><circle cx="666" cy="343" r="6"/></g>
+</svg>
