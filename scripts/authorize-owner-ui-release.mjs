@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c'});
+const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c',126:'9262b6613103b612ef3e7effbd261adc1fc8fc07'});
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const isSha=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 export function validateOwnerUIIntent(a){
@@ -19,7 +19,7 @@ export function validateOwnerUIIntent(a){
  assert.equal(a.target,'qpueblo');
  assert.equal(a.scope,'PUBLIC_WEBSITE_PRESENTATION_AND_EXISTING_PUBLIC_RECORD_NAVIGATION');
  assert.equal(a.decision,'PUBLISH_WEBSITE_CORRECTIONS');
- assert([124,125].includes(a.referencePR),'Only the two explicitly approved owner maintenance corrections can use this handler');
+ assert([124,125,126].includes(a.referencePR),'Only the three explicitly approved owner maintenance corrections can use this handler');
  assert.equal(a.approvedBy,'Q10ai');
  assert.equal(a.oneTime,true);
  assert.equal(a.humanFactCheckCertification,false);
@@ -49,8 +49,15 @@ export function finalizeOwnerUIRelease({intentPath,out}){
   assert(stat.isFile()&&!stat.isSymbolicLink(),'Non-regular package file');
   assert.equal(sha(fs.readFileSync(file)),f.sha256,'Package bytes changed before authorization: '+f.path);
  }
- for(const p of ['v2/record.html','v2/record.js','v2/rumor-mill.html','v2/reconciliation.html','v2/index.html',...(a.referencePR===125?['v2/visuals.html','v2/visuals.js','v2/visuals.css']:[])]){
+ for(const p of ['v2/record.html','v2/record.js','v2/rumor-mill.html','v2/reconciliation.html','v2/index.html',...(a.referencePR>=125?['v2/visuals.html','v2/visuals.js','v2/visuals.css']:[])]){
   assert(fs.existsSync(path.join(dir,p)),'Requested visitor correction absent: '+p);
+ }
+ if(a.referencePR===126){
+  const homepage=fs.readFileSync(path.join(dir,'v2/index.html'),'utf8');
+  for(const marker of ['qp-top-masthead','qp-q10-service-card','id="q10-prompt-builder"','mailto:cindylearussell@gmail.com?subject=Q10ASI%20Tools']){
+   assert(homepage.includes(marker),'User-requested Q Pueblo mobile and Q10 contact correction absent: '+marker);
+  }
+  assert(!homepage.includes('href="https://q10asi.com/tools/prompt-builder/"'),'Unpublished Q10 tool may not be presented as live');
  }
  revision.mode='OWNER_AUTHORIZED_WEBSITE_CORRECTIONS';
  release.approvalRecorded=true;release.approvalKind='OWNER_UI_MAINTENANCE_ONLY';
