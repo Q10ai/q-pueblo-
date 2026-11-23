@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Pueblo and the future of human-governed AI</title><desc id="desc">A stylized Pueblo skyline, steelworks, Arkansas Riverwalk bridge, mountain backdrop and subtle connected technology nodes.</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101b44"/><stop offset=".53" stop-color="#45305d"/><stop offset="1" stop-color="#b66c66"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#43c8cf"/><stop offset=".35" stop-color="#204f80"/><stop offset="1" stop-color="#0c1b3b"/></linearGradient>
+<linearGradient id="brick" x2="0" y2="1"><stop stop-color="#a46d66"/><stop offset="1" stop-color="#473348"/></linearGradient>
+<linearGradient id="gold" x2="0" x1="0" y2="1"><stop stop-color="#fff0b6"/><stop offset="1" stop-color="#f6b778"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#74eadf" stop-opacity=".65"/><stop offset="1" stop-color="#74eadf" stop-opacity="0"/></radialGradient>
+<filter id="halo"><feGaussianBlur stdDeviation="8"/></filter>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#a6e6ed" stroke-opacity=".07"/></pattern>
+</defs>
+<rect width="1200" height="460" fill="url(#sky)"/><rect width="1200" height="460" fill="url(#grid)"/>
+<circle cx="851" cy="105" r="135" fill="url(#glow)"/><circle cx="861" cy="98" r="53" fill="#ffc99f" opacity=".79"/>
+<path d="M0 212L106 146 195 182 320 103 439 169 521 137 631 212 736 139 824 186 945 126 1061 200 1200 149V310H0Z" fill="#273354"/>
+<path d="M0 255L120 207 227 244 320 176 410 228 556 191 649 244 770 211 865 244 1016 195 1200 249V326H0Z" fill="#3a4668"/>
+<path d="M0 307C165 282 226 306 341 284S586 296 700 287 967 304 1200 280V460H0Z" fill="#142a46"/>
+<!-- Pueblo historic industry, buildings and local skyline -->
+<g fill="url(#brick)" stroke="#f4c78f" stroke-width="1.4" stroke-opacity=".45">
+<path d="M120 297V225h38v72m16 0V186h18v111m18 0V242h35v55m11 0V226h16v71m22 0v-48h56v48"/>
+<rect x="317" y="241" width="149" height="67" rx="2"/><rect x="345" y="206" width="29" height="35"/><rect x="404" y="219" width="19" height="22"/>
+<path d="M462 308V245l24-20 25 20v63m14 0v-78h42v78"/>
+<path d="M648 299V228h112v71m21 0V252h108v47m21 0v-67h33v67m23 0v-47h69v47"/>
+</g>
+<g stroke="#fee5ac" stroke-opacity=".48" stroke-width="3" fill="none">
+<path d="M110 221h210l26-34h88l37 34h166"/><path d="M159 184h104M375 194h50M660 231h150"/>
+</g>
+<g fill="#ffcb8d" opacity=".82">
+<rect x="329" y="266" width="13" height="21"/><rect x="355" y="266" width="13" height="21"/><rect x="382" y="266" width="13" height="21"/><rect x="409" y="266" width="13" height="21"/>
+<rect x="665" y="247" width="15" height="20"/><rect x="695" y="247" width="15" height="20"/><rect x="727" y="247" width="15" height="20"/>
+<rect x="796" y="265" width="15" height="16"/><rect x="837" y="265" width="15" height="16"/>
+</g>
+<!-- Arkansas Riverwalk with prominent arch -->
+<path d="M0 332C189 317 340 331 500 326S879 322 1200 321V460H0Z" fill="url(#water)"/>
+<path d="M0 352C170 334 320 359 515 343S875 344 1200 336" fill="none" stroke="#89e9d4" stroke-width="7" opacity=".53"/>
+<path d="M0 397C177 382 300 406 489 390S878 382 1200 374" fill="none" stroke="#b9e9e5" stroke-width="2" opacity=".3"/>
+<g stroke="url(#gold)" stroke-width="10" stroke-linecap="round" fill="none"><path d="M42 328C202 210 332 212 498 330"/><path d="M42 328H500"/></g>
+<g stroke="#ecb986" stroke-width="5" opacity=".85"><path d="M85 310V339M135 290V339M190 280V339M245 281V339M304 289V339M368 311V339M432 325V339"/></g>
+<!-- glowing but secondary network motifs -->
+<g stroke="#73e8e5" fill="none" stroke-width="2.6" opacity=".85">
+<path d="M533 151l68-47 88 22 80-56 85 48 86-37 75 42"/>
+<path d="M601 104l5 104 66 36 85-67 97 39 76-47"/>
+<path d="M689 126l-12-72M854 118l12 66"/>
+</g>
+<g fill="#b7fff0" stroke="#163a60" stroke-width="3">
+<circle cx="533" cy="151" r="7"/><circle cx="601" cy="104" r="9"/><circle cx="689" cy="126" r="8"/><circle cx="769" cy="70" r="9"/><circle cx="854" cy="118" r="9"/><circle cx="940" cy="81" r="8"/><circle cx="1015" cy="123" r="7"/><circle cx="606" cy="208" r="7"/><circle cx="672" cy="244" r="7"/><circle cx="757" cy="177" r="8"/><circle cx="854" cy="216" r="6"/><circle cx="930" cy="169" r="8"/>
+</g>
+<path d="M0 457H1200" stroke="#ca9b87" stroke-width="6"/>
+</svg>
