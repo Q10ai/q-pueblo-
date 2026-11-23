@@ -1,0 +1,61 @@
+{
+  "schema": "qp.v2.public-technical-release-evidence.v1",
+  "purpose": "Machine-verifiable CI and readback references; not a human editorial, privacy or source-claim approval",
+  "sourceCommit": "0cc0f23a94e0c5a032419c589131b735445534f1",
+  "fullCISuite": [
+    {
+      "name": "Q Pueblo v2 context and site checks",
+      "runId": 45072437573,
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/45072437573",
+      "sourceSha": "0cc0f23a94e0c5a032419c589131b735445534f1",
+      "result": "success"
+    },
+    {
+      "name": "Q-Pueblo Public Beta Validation",
+      "runId": 45072437537,
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/45072437537",
+      "sourceSha": "0cc0f23a94e0c5a032419c589131b735445534f1",
+      "result": "success"
+    },
+    {
+      "name": "Public browser and accessibility audit",
+      "runId": 45072437535,
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/45072437535",
+      "sourceSha": "0cc0f23a94e0c5a032419c589131b735445534f1",
+      "result": "success"
+    },
+    {
+      "name": "Q-Pueblo Launch Candidate Integrity",
+      "runId": 45072437527,
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/45072437527",
+      "sourceSha": "0cc0f23a94e0c5a032419c589131b735445534f1",
+      "result": "success"
+    },
+    {
+      "name": "Q-Pueblo Cloudflare Pages deployment",
+      "runId": 45072437478,
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/45072437478",
+      "sourceSha": "0cc0f23a94e0c5a032419c589131b735445534f1",
+      "result": "success"
+    }
+  ],
+  "rollbackReadback": {
+    "path": "docs/releases/2026-11-21-publication-build/rollback-baseline-readback.json",
+    "sha256": "sha256:faf51be1e6cce699f0bcc2657175e0253a677f37a744677b67fab45d24bce722",
+    "baselineCommit": "3d32fdb252a51e07f5c32423712c982047f8eea7",
+    "files": 353,
+    "failures": 0
+  },
+  "sourceAvailabilityOnly": {
+    "path": "docs/releases/2026-11-21-publication-build/source-readback.json",
+    "sha256": "sha256:e98a3dc645a0227196d7e66fda722da16ea20bb5db74cb83ce132aec337515f5",
+    "sourceCount": 30,
+    "humanFactCheckingEstablished": false
+  },
+  "publicationAuthorized": false,
+  "humanAttestationsComplete": false,
+  "exceptions": [
+    "The KRDO sheriff report returned HTTP 403 in the bounded public source-readback, and needs a human corroborating source check.",
+    "Automated CI and unchanged bytes do not prove the accuracy of dated civic claims."
+  ]
+}
