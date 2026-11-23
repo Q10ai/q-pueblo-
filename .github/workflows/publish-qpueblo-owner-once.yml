@@ -1,0 +1,134 @@
+name: Q Pueblo one-time owner-authorized production publication
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rebuild/approvals/qpueblo-owner-intent-20261122.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: qpueblo-pages-production
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main' && github.actor == 'Q10ai'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout one-time release control
+        uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require a newly added owner authorization, not an edited old one
+        run: |
+          set -euo pipefail
+          cd control
+          test -f rebuild/approvals/qpueblo-owner-intent-20261122.json
+          test "$(git diff-tree --no-commit-id --name-status -r HEAD -- rebuild/approvals/qpueblo-owner-intent-20261122.json)" = "$(printf 'A\trebuild/approvals/qpueblo-owner-intent-20261122.json')"
+          node --input-type=module -e 'import fs from "node:fs";import {validateOwnerIntent} from "./scripts/authorize-owner-release.mjs";validateOwnerIntent(JSON.parse(fs.readFileSync("rebuild/approvals/qpueblo-owner-intent-20261122.json")));'
+      - name: Checkout exact reviewed source commit
+        uses: actions/checkout@v4
+        with:
+          ref: '6d099d9ae3fd1b1d4a24348ca9d64161e5e8d980'
+          path: source
+          persist-credentials: false
+      - name: Verify five exact-SHA CI successes and source/privacy integrity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QP_SOURCE_SHA: '6d099d9ae3fd1b1d4a24348ca9d64161e5e8d980'
+        run: |
+          set -euo pipefail
+          node control/scripts/check-publication-ci.mjs
+          cd source
+          test "$(git rev-parse HEAD)" = "$QP_SOURCE_SHA"
+          node scripts/build-v2-publication.mjs --check
+          node --test rebuild/tests/*.test.mjs
+          node scripts/check-v2-release.mjs
+          node scripts/check-v2-content-integrity.mjs
+          node scripts/check-site-inventory.mjs
+          node scripts/check-public-exposure.mjs
+          test ! -e .env && test ! -e .dev.vars
+          test -z "$(find public -type l -print)"
+      - name: Stage isolated clean v2 public site and default-disabled KOS functions
+        run: |
+          set -euo pipefail
+          cd source
+          node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-approved"
+          node scripts/prepare-kos-functions.mjs --out "$RUNNER_TEMP/qp-kos-functions"
+      - name: Finalize explicit owner authorization without inventing human review signatures
+        run: |
+          set -euo pipefail
+          node control/scripts/authorize-owner-release.mjs --intent control/rebuild/approvals/qpueblo-owner-intent-20261122.json --out "$RUNNER_TEMP/qp-approved"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qpueblo-owner-approved-static
+          path: ${{ runner.temp }}/qp-approved/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qpueblo-owner-approved-kos
+          path: ${{ runner.temp }}/qp-kos-functions/
+          if-no-files-found: error
+          retention-days: 30
+  deploy:
+    needs: prepare
+    if: needs.prepare.result == 'success'
+    environment: qpueblo-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qpueblo-owner-approved-static
+          path: ${{ runner.temp }}/qp-approved
+      - uses: actions/download-artifact@v4
+        with:
+          name: qpueblo-owner-approved-kos
+          path: ${{ runner.temp }}/qp-kos-functions
+      - name: Verify and stage only the two source-pinned default-OFF KOS Functions
+        run: |
+          set -euo pipefail
+          node --input-type=module -e 'import fs from "node:fs";import path from "node:path";import crypto from "node:crypto";import assert from "node:assert/strict";const root=process.env.RUNNER_TEMP;const j=JSON.parse(fs.readFileSync(root+"/qp-kos-functions/kos-function-stage.json"));assert.equal(j.sourceCommit,"6d099d9ae3fd1b1d4a24348ca9d64161e5e8d980");assert.equal(j.defaultOff,true);assert.equal(j.noLegacyFunctionsIncluded,true);assert.deepEqual(j.allowedFunctions,["/api/kos/discover","/api/kos/paper"]);for(const f of j.functionPaths){assert(["functions/api/kos/discover.js","functions/api/kos/paper.js"].includes(f));const b=fs.readFileSync(root+"/qp-kos-functions/"+f);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),j.sha256ByPath[f]);const dst=root+"/"+f;fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,b);}'
+          node --check "$RUNNER_TEMP/functions/api/kos/discover.js"
+          node --check "$RUNNER_TEMP/functions/api/kos/paper.js"
+      - name: Install pinned Cloudflare client before accessing deployment credentials
+        run: npm install --prefix "$RUNNER_TEMP/qp-wrangler" --no-audit --no-fund wrangler@4.160.1
+      - name: Deploy approved source ONLY to existing qpueblo Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SOURCE_SHA: '6d099d9ae3fd1b1d4a24348ca9d64161e5e8d980'
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-approved/publication-package.json"));assert.equal(p.commit,process.env.SOURCE_SHA);assert.equal(p.target,"qpueblo");assert.equal(p.publicationApproved,true);assert.equal(p.cleanRebuild,true);assert.equal(p.approvalKind,"OWNER_PUBLICATION_INTENT");assert.equal(p.independentPrivacyReviewCertified,false);'
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/qp-wrangler/node_modules/.bin/wrangler" pages deploy qp-approved --project-name=qpueblo --branch=main --commit-hash="$SOURCE_SHA"
+      - name: Require exact live byte-for-byte readback and security headers
+        run: node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/qp-approved" --sha 6d099d9ae3fd1b1d4a24348ca9d64161e5e8d980
+      - name: Require deployed KOS services not grant automatic publication
+        run: |
+          set -euo pipefail
+          node --input-type=module -e 'import assert from "node:assert/strict";const r=await fetch("https://qpueblo.pages.dev/api/kos/discover",{headers:{"Cache-Control":"no-cache"}});assert.equal(r.status,200);const p=await r.json();assert.equal(p.schema,"qp.kos.public-discovery-status.v1");assert.equal(p.publicPublication,false);'
+          node --input-type=module -e 'import assert from "node:assert/strict";const r=await fetch("https://qpueblo.pages.dev/api/kos/paper",{headers:{"Cache-Control":"no-cache"}});assert.equal(r.status,200);const p=await r.json();assert.equal(p.schema,"qp.kos.paper-service-status.v1");assert.equal(p.publicationAuthorized,false);'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qpueblo-owner-production-readback
+          path: release-audit/publication-readback.json
+          if-no-files-found: warn
+          retention-days: 60
