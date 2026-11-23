@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const PREVIOUS_LIVE='1cfb0f744eeb2ff57afaf599cdceeca46610b49d';
+const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c'});
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const isSha=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 export function validateOwnerUIIntent(a){
@@ -14,12 +14,12 @@ export function validateOwnerUIIntent(a){
  assert.deepEqual(Object.keys(a).sort(),expected.sort(),'Unexpected owner approval fields');
  assert.equal(a.schema,'qp.owner-ui-maintenance-approval.v1');
  assert(isSha(a.sourceCommit),'Pinned source commit required');
- assert.equal(a.rollbackCommit,PREVIOUS_LIVE,'Rollback must point to the last independently read-back production release');
+ assert.equal(a.rollbackCommit,approvedRollbackByPR[a.referencePR],'Rollback must match the explicit last verified production edition for this review');
  assert.notEqual(a.sourceCommit,a.rollbackCommit);
  assert.equal(a.target,'qpueblo');
  assert.equal(a.scope,'PUBLIC_WEBSITE_PRESENTATION_AND_EXISTING_PUBLIC_RECORD_NAVIGATION');
  assert.equal(a.decision,'PUBLISH_WEBSITE_CORRECTIONS');
- assert.equal(a.referencePR,124);
+ assert([124,125].includes(a.referencePR),'Only the two explicitly approved owner maintenance corrections can use this handler');
  assert.equal(a.approvedBy,'Q10ai');
  assert.equal(a.oneTime,true);
  assert.equal(a.humanFactCheckCertification,false);
@@ -49,7 +49,7 @@ export function finalizeOwnerUIRelease({intentPath,out}){
   assert(stat.isFile()&&!stat.isSymbolicLink(),'Non-regular package file');
   assert.equal(sha(fs.readFileSync(file)),f.sha256,'Package bytes changed before authorization: '+f.path);
  }
- for(const p of ['v2/record.html','v2/record.js','v2/rumor-mill.html','v2/reconciliation.html','v2/index.html']){
+ for(const p of ['v2/record.html','v2/record.js','v2/rumor-mill.html','v2/reconciliation.html','v2/index.html',...(a.referencePR===125?['v2/visuals.html','v2/visuals.js','v2/visuals.css']:[])]){
   assert(fs.existsSync(path.join(dir,p)),'Requested visitor correction absent: '+p);
  }
  revision.mode='OWNER_AUTHORIZED_WEBSITE_CORRECTIONS';
