@@ -37,6 +37,11 @@ for(const s of subjects){
  body+=section('topics','Topics included',ul(s.subtopics));
  body+=section('library','More published information','<p>'+a('See related research and records','/v2/library.html?q='+encodeURIComponent(s.title.split(' & ')[0]))+'</p>');
  body+=section('related','Connected subjects','<ul>'+s.related.map(slug=>'<li>'+a(subjects.find(x=>x.slug===slug)?.title||slug,subjectURL(slug))+'</li>').join('')+'</ul>');
+ const visualByTopic={money:'visual-money',governance:'visual-decisions',ai:'visual-ai',energy:'visual-sources',history:'visual-timeline',media:'visual-proof',economy:'visual-stages',infrastructure:'visual-stages','ai-rights':'visual-ai'};
+ const visualAnchor=visualByTopic[s.slug]||'visual-connected';
+ body+=section('visuals','See how this subject interconnects',p('This visual explainer draws on existing public research. The diagram is not proof of causation or a certified current finding.')+
+ '<p>'+a('Open charts and interconnection diagrams for '+s.title,'/v2/visuals.html#'+visualAnchor)+'</p>');
+
  body+=detail('Sources and research limits',p('This is a dated subject introduction, not a live-fact certification. Court decisions, current officeholders, new contracts, and funding outcomes require records for the relevant dates.')+a('How Q Pueblo handles sources','/v2/kos/sources.html'));
  put(route,shell(s.title,s.description,body,route));
 }
