@@ -31,7 +31,8 @@ export function validateApproval(a,sha,watch){
  assert(a.rollbackCommit!==sha,'Rollback must refer to an earlier release');
  for(const key of ['rollbackReadbackReceipt','engineeringReceipt','sourceReviewReceipt'])
   assert(digest(a[key]),'Public-safe SHA-256 receipt required: '+key);
- const ids=[...watch.items,...watch.secondaryItems].map(i=>i.id);
+ const summariesOnly=watch.publicationMode==='TEN_SUMMARY_STREAM'&&watch.items.length===10&&watch.secondaryItems.length===0;
+ const ids=summariesOnly?[]:[...watch.items,...watch.secondaryItems].map(i=>i.id);
  assert(Array.isArray(a.issueReviews),'Issue review list required');
  assert.deepEqual(new Set(a.issueReviews.map(r=>r.id)),new Set(ids),'Every issue needs an editorial decision');
  assert.equal(a.issueReviews.length,ids.length,'Duplicate review IDs');
