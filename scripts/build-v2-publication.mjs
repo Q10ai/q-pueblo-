@@ -108,7 +108,7 @@ const staticNow=section('featured','Top 10 Pueblo issues to follow',
  '<h3>What comes next</h3>'+ul(i.follow||[])+
  '<h3>Original sources and dates</h3><ol>'+i.sources.map(src=>'<li>'+a(src.title,src.url)+' — '+esc(src.publisher)+'</li>').join('')+'</ol>'+
  p(i.provenance)+p('A cited source does not independently verify every statement. Review changed facts before relying on an outcome.')+
- '</details></article>').join('')+'</div>')+
+ '</details></article>').join('')+'</div>'+
  '<p>'+a('Browse earlier Pueblo research','/v2/library.html')+'</p>');
 now=now.replace(/<div id="now-root" aria-live="off">[\s\S]*?<\/div><\/main>/,'<div id="now-root" aria-live="off">'+staticNow+'</div></main>');
 put('v2/now.html',now);
