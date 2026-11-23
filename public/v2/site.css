@@ -620,7 +620,7 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 /* Mobile masthead must reveal the entire approved panorama, not center-crop it. */
 @media(max-width:760px){
  .qp-top-masthead{
-  height:clamp(138px,40vw,220px);
+  height:clamp(182px,48vw,240px);
   min-height:0;overflow:hidden;align-items:center;justify-content:center
  }
  .qp-top-masthead img{
@@ -634,6 +634,6 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  .qp-q10-service-art{max-height:104px}
 }
 @media(max-width:390px){
- .qp-top-masthead{height:138px}
+ .qp-top-masthead{height:182px}
  #explore .subject-grid>.qp-q10-service-card{min-height:295px}
 }
