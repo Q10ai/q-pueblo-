@@ -284,6 +284,18 @@
           "Confirmed case numbers, filings, replies, decisions and appeals",
           "Official 2027 officeholder, appointment and vote records"
         ]
+      },
+      "publicAnswer": {
+        "answer": "Pueblo has documented questions about public accounting and oversight, but the cited records do not prove theft or wrongdoing. The County is working on financial reporting, Pueblo West has questioned road-funding figures, and City–County funding disagreements have not been fully resolved.",
+        "facts": [
+          "Pueblo County reported bringing in accounting support for budget and financial-reporting work.",
+          "Pueblo West identified differences in road-funding reports and requested further accounting.",
+          "An allegation or complaint is not a finding of illegal conduct."
+        ],
+        "impact": "Residents need to know which funds were approved, what was paid, and whether services were delivered.",
+        "unknown": "The full reconciliation of disputed accounts and the outcomes of individual cases are not established by these sources.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
     {
@@ -575,6 +587,18 @@
           "A verified project-specific employer explanation, not an inferred motive",
           "Actual incentive expenditures, delivered jobs and five-year retention data where available"
         ]
+      },
+      "publicAnswer": {
+        "answer": "Pueblo's business recruitment is divided among several organizations. The City ended its PEDCO services contract in 2025 and advertised a new economic-development partner opportunity in November 2026. An advertised contract is not an awarded contract, and a proposed employer is not a completed job.",
+        "facts": [
+          "The City's previous PEDCO agreement ended at the end of 2025; the parties dispute the legal consequences.",
+          "City RFP 26-054 was advertised November 18, 2026, with proposals due December 23.",
+          "New jobs depend on viable sites, utilities, financing, training, and actual hiring."
+        ],
+        "impact": "The most useful outcome for residents is lasting employment and measurable wages, compared with total public cost.",
+        "unknown": "The procurement award, legal outcome, and actual new job totals are not established here.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
     {
@@ -703,6 +727,17 @@
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "Pueblo County published a preliminary 2027 budget, not proof that every amount has been finally adopted or spent. The planned changes could affect county departments and services, but the exact effects depend on the final budget and later decisions.",
+        "facts": [
+          "The County published preliminary budget materials and a public review schedule.",
+          "A proposal, approved appropriation, contract, and actual payment are different stages."
+        ],
+        "impact": "The final choices may influence county staffing, public services, and upkeep of facilities.",
+        "unknown": "Final approved figures and specific neighborhood or household effects are not established in the preliminary edition.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
     {
@@ -825,6 +860,17 @@
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "Pueblo City published a proposed 2027 budget outlining planned spending. The proposal alone does not establish which items City Council adopted or which projects were completed.",
+        "facts": [
+          "The City Finance Department published 2027 proposed-budget material.",
+          "Roads, parks, buildings, and community services depend on actual approved and delivered work."
+        ],
+        "impact": "A budget affects residents when it changes services, projects, staffing, or future costs.",
+        "unknown": "The final allocations and actual spending cannot be determined from this proposal alone.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
     {
@@ -951,6 +997,18 @@
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "Black Hills Energy requested an increase in electric rates; it was not a final approved bill in the November 21 source edition. Its proposal described an average residential increase of $10.90 per month, or 8.8%. Individual bills could differ.",
+        "facts": [
+          "The Colorado Public Utilities Commission reviews the proposed rate.",
+          "A Pueblo public-comment hearing was scheduled for December 2, 2026.",
+          "The company's requested start date differs from the City's published expected decision period."
+        ],
+        "impact": "An approved increase could raise electric costs for some Pueblo households.",
+        "unknown": "The final rate, effective date, and amount for a particular home were not decided in the cited edition.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
     {
@@ -1081,6 +1139,17 @@
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "Some Colorado Medicaid adults ages 19–64 face new work, education, volunteering, or related eligibility rules starting January 1, 2027. Exemptions exist, so these requirements do not apply the same way to everyone.",
+        "facts": [
+          "State guidance describes new requirements for certain adults and more frequent renewals.",
+          "Some people qualify for exemptions, including specified caregiving or medical circumstances."
+        ],
+        "impact": "Affected Pueblo residents may need to respond to eligibility and renewal notices.",
+        "unknown": "An individual's eligibility and the number of affected Pueblo residents cannot be determined from general state guidance.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
     {
@@ -1212,6 +1281,18 @@
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "Pueblo County's sheriff warned employees that job cuts were possible amid budget pressure. The November 18 reporting described possible reductions, not a confirmed final list of layoffs.",
+        "facts": [
+          "A news report reproduced the sheriff's warning to employees.",
+          "Decisions about the number and kinds of positions were still being evaluated.",
+          "A proposed budget cut is not the same as a completed layoff or proven change in public safety."
+        ],
+        "impact": "Staffing changes could affect patrol, detention, investigations, and employees, depending on the final plan.",
+        "unknown": "The final staffing actions and their effects on services were not established in this edition.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
     {
@@ -1339,6 +1420,17 @@
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "Pueblo's 2027 nonprofit grants were contested, but applications did not mean organizations had received money. The City reported 46 requests totaling about $2.2 million and a proposed City contribution of $490,000, subject to approval.",
+        "facts": [
+          "The City and County disagreed over participation in the 2027 nonprofit funding cycle.",
+          "The City's published amounts described requests and proposed funding, not final awards."
+        ],
+        "impact": "Community organizations and residents may be affected if actual grants or services change.",
+        "unknown": "Final grant recipients, amounts paid, and whether specific services change are not established.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
     {
@@ -1469,7 +1561,18 @@
       },
       "featurePriority": null,
       "publicationPosition": "RELATED_INFRASTRUCTURE_AND_PUEBLO_WEST",
-      "explanation": "Retained with all source links and LEAP research; linked to regional business attraction, energy and budget features."
+      "explanation": "Retained with all source links and LEAP research; linked to regional business attraction, energy and budget features.",
+      "publicAnswer": {
+        "answer": "Pueblo West approved certain water-storage and wastewater-design steps while continuing to consider its 2027 budget and future rate options. The cited board update said no wastewater-rate increase was approved at that meeting.",
+        "facts": [
+          "The District reported water-storage expansion and wastewater design actions in its September board summary.",
+          "Financing scenarios and proposed rates were under discussion, separate from completed construction."
+        ],
+        "impact": "Future decisions could affect water reliability, wastewater service, roads, and household costs.",
+        "unknown": "Final 2027 budgets, future rates, and completed-project results were not established in the cited board summary.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
+      }
     },
     {
       "id": "qp:change:ai-records-transition-2027",
@@ -1654,6 +1757,18 @@
         "crossSystem": "Governance, economics, procurement, public rights, education, energy and institutions.",
         "historyAndLearning": "Legacy Learning must retain old records and version history while Quilt links corrected facts across subjects.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "Moving Pueblo public records into newer digital and AI systems could make information easier to find, but software by itself does not make records correct or lower total costs. The source edition does not establish a specific local AI migration's savings, costs, or wrongdoing.",
+        "facts": [
+          "Public records can be split among paper, PDFs, spreadsheets, and databases.",
+          "Data conversion, maintenance, security, worker training, accessibility, and old-system operation can add costs.",
+          "A disputed record or delayed modernization is not proof of deliberate concealment."
+        ],
+        "impact": "Residents need accurate, understandable records without being forced to use AI or pay for a new account.",
+        "unknown": "Pueblo-specific technology costs, realized savings, and claims about anyone's intent are not established.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     }
   ],
