@@ -84,11 +84,35 @@ const unresolved=graph.entities.filter(e=>/unresolved|unconfirmed/i.test(e.ident
 const missing=historical.issues.filter(i=>!i.availableSourceUrls?.length);
 const summary={schema:'qp.archive-reconciliation.v1',asOf:watch.asOf,counts:inv.counts,crosswalkStates:states,unmappedHistoricalSourceRecords:missing.map(i=>i.id),unresolvedEntityLabels:unresolved.map(e=>e.id),boundary:'Coverage audit only. Candidate matches are not approved merges. Institutional labels do not verify a legal entity or current officeholder.'};
 put('v2/reconciliation.v1.json',JSON.stringify(summary,null,2)+'\n');
-let reconciliation='<h1>Research collections and open gaps</h1>'+p('The collections cover different parts of Pueblo research. Their counts overlap and must not be added into a unique-investigation total. Every original identity is preserved.')+'<table><caption>Separate source inventories</caption><thead><tr><th scope="col">Collection</th><th scope="col">Records</th></tr></thead><tbody>'+[['Historical issues',historical.issues.length],['Connected issues',graph.issues.length],['Identity crosswalk rows',cross.rows.length],['Living research readings',living.rows.length],['Curated reports',canonical.reports.length],['Institutional labels',graph.entities.length]].map(([t,n])=>'<tr><th scope="row">'+esc(t)+'</th><td>'+n+'</td></tr>').join('')+'</tbody></table>';
-reconciliation+=section('crosswalk','How identities connect',p(summary.boundary)+Object.entries(states).map(([s,n])=>p(s+': '+n+' rows')).join('')+detail('Inspect every identity crosswalk row','<ul>'+cross.rows.map(r=>'<li>'+esc(r.historicalId||'No historical ID')+' ↔ '+esc(r.graphId||'No connected ID')+' — '+esc(r.state)+(r.historicalTitle?p('Historical: '+r.historicalTitle):'')+(r.graphTitle?p('Connected: '+r.graphTitle):'')+'</li>').join('')+'</ul>'));
-reconciliation+=section('source-gaps','Historical source gaps',p(missing.length+' historical records have no mapped source URL in the current source register. This is a recorded coverage gap, not proof that source material does not exist.')+detail('Open the records with missing source mappings','<ul>'+missing.map(i=>'<li>'+a(i.id+' — '+i.title,'/issues.html#'+encodeURIComponent(i.id))+'</li>').join('')+'</ul>'));
-reconciliation+=section('entities','Institutions, stakeholder groups and authority',p('These are registry labels. Grouped stakeholders, unresolved identities and verified organizations must not be presented as interchangeable people or current officeholders. '+unresolved.length+' labels explicitly retain an unresolved or unconfirmed status.')+graph.entities.map(e=>'<article id="'+esc(e.id)+'"><h3>'+esc(e.name)+'</h3>'+p(e.kind+' · '+e.identity_state)+(e.source_url?'<p>'+a('Source lead for review',e.source_url)+'</p>':'')+p('Stable registry ID: '+e.id)+'</article>').join(''));
-reconciliation+=section('downloads','Download the original registers','<ul>'+Object.entries(inv.registers).map(([t,u])=>'<li>'+a(t,'/'+u)+'</li>').join('')+'</ul>'+p('No merge, new authority assignment or source verification is performed by this page.'));
+let reconciliation='<h1>Explore Pueblo research records</h1>'+p('Find the original record for an issue, compare related entries, or see which source links are missing. We show older and connected records separately because some describe the same issue. These are research indexes, not verified new findings.')+
+'<p><a href="/v2/index.html#pueblo-index">Browse all people, organizations and issues</a> · <a href="/v2/kos/ask.html">Ask Q Pueblo a question</a></p>'+
+'<details class="reading-detail"><summary>How many public records are included?</summary><table><caption>Distinct public research collections — counts overlap</caption><thead><tr><th scope="col">Collection</th><th scope="col">Entries</th></tr></thead><tbody>'+
+[['Historical issues',historical.issues.length],['Connected issues',graph.issues.length],['Potential relationships to examine',cross.rows.length],['Living research readings',living.rows.length],['Curated reports',canonical.reports.length],['Organization and stakeholder labels',graph.entities.length]]
+ .map(([t,n])=>'<tr><th scope="row">'+esc(t)+'</th><td>'+n+'</td></tr>').join('')+'</tbody></table></details>';
+const recordLink=(kind,id,title)=>'<a href="/v2/record.html?id='+encodeURIComponent(kind+':'+id)+'">'+esc(title)+'</a>';
+const crossLabel=state=>({
+ 'id-title-match-candidate':'Similar names — not yet confirmed to be the same issue',
+ 'id-match-scope-review':'Matching reference — scope still needs checking',
+ 'historical-only':'Appears only in the older list',
+ 'graph-only':'Appears only in the connected-issues list'
+})[state]||'Relationship still being checked';
+reconciliation+=section('crosswalk','See how related issues connect',p('This comparison links directly to the available records. Similar titles do not prove they describe the same event or that anyone is responsible.')+
+detail('Browse related issue entries ('+cross.rows.length+')','<ul>'+cross.rows.map(r=>{
+ const old=r.historicalId&&r.historicalTitle?recordLink('historical',r.historicalId,r.historicalTitle):'No matching older issue in this edition';
+ const linked=r.graphId&&r.graphTitle?recordLink('connected',r.graphId,r.graphTitle):'No matching connected issue in this edition';
+ return '<li><p><strong>'+esc(crossLabel(r.state))+'</strong></p><p>Older issue: '+old+'</p><p>Connected issue: '+linked+'</p></li>';
+}).join('')+'</ul>'));
+reconciliation+=section('source-gaps','Where original source links are still missing',p(missing.length+' older issue entries currently lack a mapped clickable original public document. This is a limitation of this index. It does not mean the documents do not exist or that the issue is proven.')+
+detail('Browse these issue entries','<ul>'+missing.map(i=>'<li>'+recordLink('historical',i.id,i.title)+'</li>').join('')+'</ul>'));
+reconciliation+=section('entities','People, organizations and recorded roles',p('These names appear in a public research directory. Some represent groups rather than a single legally identified organization. A mention does not prove current authority, funding, or responsibility. '+unresolved.length+' entries are specifically flagged as unresolved or unconfirmed.')+
+ graph.entities.map(e=>'<article id="'+esc(e.id)+'"><h3>'+recordLink('entity',e.id,e.name)+'</h3>'+p(e.kind+' — '+e.identity_state)+
+ (e.source_url?'<p>'+a('See the associated public-source lead',e.source_url)+'</p>':'')+
+ '<p>'+a('Open related issues for this name','/v2/record.html?id='+encodeURIComponent('entity:'+e.id))+'</p>'+
+ '<details><summary>Technical record identifier</summary>'+p(e.id)+'</details></article>').join(''));
+reconciliation+=section('downloads','Original research registers',
+ '<details class="reading-detail"><summary>Technical source files and research IDs</summary><ul>'+
+ Object.entries(inv.registers).map(([t,u])=>'<li>'+a(t,'/'+u)+'</li>').join('')+'</ul>'+
+ p('These files are included for auditability and do not establish current roles or conclusions.')+'</details>');
 put('v2/reconciliation.html',shell('Research collections and open gaps','Distinct collection identities, source gaps and institutional identity status.',reconciliation,'v2/reconciliation.html'));
 let landing=read('v2/index.html');
 if(!landing.includes('id="ask-q-inline"')){
