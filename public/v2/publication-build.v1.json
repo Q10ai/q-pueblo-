@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "80d98aeb1219ac5de0a3702883824d187e48ed7b1546bc8ea400f2d5dd0f0415"
+      "sha256": "42d8f0684139d6e2048a395871d8284cd8b4c8d04dc63d41ac1b94703fdcda30"
     },
     {
       "file": "v2/library.html",
-      "sha256": "d3d32f6195db23ba88a7ed8d5c344e67c9d9ae51cc151ee36c04e8a33e867202"
+      "sha256": "b8459fe03a96267fbf3f2f9528506ddc916074da197aca824c4c1971b1d236f7"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -132,11 +132,11 @@
     },
     {
       "file": "v2/reconciliation.html",
-      "sha256": "760ad89a60ed50303242ba57b7790966b55a6f9a553fd4484611fe8c2e7c2306"
+      "sha256": "caabb63bd2f85c1442058e391fa4fb9489839f6fb9a01f4556f8615614a7453e"
     },
     {
       "file": "v2/index.html",
-      "sha256": "6f483bc452cac1d80ec9586a6efdf892bad6c03aa62ae99e863c5b47a11fb626"
+      "sha256": "7e41dc15afa08ad03a9383e334ca38ff2142da7b3d773e482dece2252a6402c6"
     },
     {
       "file": "v2/now.html",
