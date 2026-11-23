@@ -1,0 +1,48 @@
+name: Q Pueblo immediate post-publication readback retry
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/readback-owner-ui-20261123.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve original owner-approved exact release artifact
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 45164695520
+          github-token: ${{ github.token }}
+          name: qpueblo-ui-approved-static
+          path: ${{ runner.temp }}/qp-approved
+      - name: Retry live exact-readback during Cloudflare edge propagation
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in 1 2 3 4 5 6; do
+            echo "Readback pass $n of 6"
+            if node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/qp-approved" --sha d51da73328a417c190cf3060ca3e1f0821554e9c; then
+              echo 'PRODUCTION_READBACK_VERIFIED=true'
+              exit 0
+            fi
+            if [[ "$n" != 6 ]]; then sleep 12; fi
+          done
+          echo 'PRODUCTION_READBACK_VERIFIED=false'
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qpueblo-ui-readback-retry
+          path: release-audit/publication-readback.json
+          if-no-files-found: warn
+          retention-days: 30
