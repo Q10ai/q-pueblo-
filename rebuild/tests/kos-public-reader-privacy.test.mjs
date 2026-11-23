@@ -31,4 +31,8 @@ test('public search does not misrepresent the private KOS engine as an active se
  const home=read('public/v2/index.html');
  assert(home.includes('class="qp-home-link"')&&home.includes('>Ask a question</a>'));
  assert(!home.includes('Lawsuits & Rights</a>'));
+ assert(home.includes('Explore the subject categories'));
+ assert(home.includes('data-qp-index="entities"'));
+ assert(home.includes('data-qp-index="historical"'));
+ assert(home.includes('data-qp-index="connected"'));
 });
