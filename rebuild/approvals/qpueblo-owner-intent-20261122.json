@@ -1,0 +1,13 @@
+{
+  "schema": "qp.owner-publication-intent.v1",
+  "sourceCommit": "6d099d9ae3fd1b1d4a24348ca9d64161e5e8d980",
+  "rollbackCommit": "3d32fdb252a51e07f5c32423712c982047f8eea7",
+  "target": "qpueblo",
+  "scope": "TEN_SUMMARY_STREAM",
+  "owner": "Cindy",
+  "actor": "Q10ai",
+  "decision": "PUBLISH_EXISTING_PRODUCTION",
+  "oneTime": true,
+  "humanFactCheckCertification": false,
+  "privacyCertification": false
+}
