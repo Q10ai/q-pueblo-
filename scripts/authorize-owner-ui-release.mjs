@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c',126:'9262b6613103b612ef3e7effbd261adc1fc8fc07',127:'d64ae01426db9078ef6608f9f5218413f26dc7e2',128:'2662544fa9ba5dd128f929e6aca7cc777b35d44e',129:'88dab8a9c32b01205f992d60fdca5119e8d4dcd7'});
+const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c',126:'9262b6613103b612ef3e7effbd261adc1fc8fc07',127:'d64ae01426db9078ef6608f9f5218413f26dc7e2',128:'2662544fa9ba5dd128f929e6aca7cc777b35d44e',129:'88dab8a9c32b01205f992d60fdca5119e8d4dcd7',130:'4e490d4ae454f6bd1a83c9992aa468a8afe6db60'});
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const isSha=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 export function validateOwnerUIIntent(a){
@@ -19,7 +19,7 @@ export function validateOwnerUIIntent(a){
  assert.equal(a.target,'qpueblo');
  assert.equal(a.scope,'PUBLIC_WEBSITE_PRESENTATION_AND_EXISTING_PUBLIC_RECORD_NAVIGATION');
  assert.equal(a.decision,'PUBLISH_WEBSITE_CORRECTIONS');
- assert([124,125,126,127,128,129].includes(a.referencePR),'Only six explicitly approved owner UI corrections can use this handler');
+ assert([124,125,126,127,128,129,130].includes(a.referencePR),'Only seven explicitly approved owner UI corrections can use this handler');
  assert.equal(a.approvedBy,'Q10ai');
  assert.equal(a.oneTime,true);
  assert.equal(a.humanFactCheckCertification,false);
@@ -73,6 +73,14 @@ export function finalizeOwnerUIRelease({intentPath,out}){
   assert(home.includes('class="qp-q10-service-card"')&&home.includes('qp-q10-tile-art'),'Services must use full-bleed picture tile');
   assert(css.includes('/assets/subject-icons/research-tools.webp')&&css.includes('/assets/subject-icons/future.webp'),'Artwork must match established Q Pueblo illustration family');
   assert(!home.includes('q10asi-tools-illustration.svg')&&!css.includes('ai-pueblo-illustration.svg'),'Rejected graphics may not be shipped');
+ }
+ if(a.referencePR===130){
+  const home=fs.readFileSync(path.join(dir,'v2/index.html'),'utf8');
+  const css=fs.readFileSync(path.join(dir,'v2/site.css'),'utf8');
+  assert(home.includes('media="(max-width: 760px)"')&&home.includes('srcset="/assets/q-pueblo-approved-logo.jpg"'),'Mobile must use approved Q Pueblo logo, not panorama');
+  assert(home.includes('<img src="/assets/pueblo-riverwalk-hero.webp"'),'Desktop panorama must stay unchanged');
+  assert(fs.existsSync(path.join(dir,'assets/q-pueblo-approved-logo.jpg')),'Approved logo file must be included in production');
+  assert(css.includes('height:auto;min-height:0;max-height:none')&&css.includes('header.site a.brand{display:none}'),'Mobile logo must fit without fixed banner height or duplicate brand');
  }
  revision.mode='OWNER_AUTHORIZED_WEBSITE_CORRECTIONS';
  release.approvalRecorded=true;release.approvalKind='OWNER_UI_MAINTENANCE_ONLY';
