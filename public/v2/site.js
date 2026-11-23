@@ -92,9 +92,4 @@
 (()=>{const script=document.createElement('script');script.src='/v2/search-guide-ui.js';script.defer=true;document.head.append(script);})();
 
 
-// The 26 tile routes stay within the reviewed public subject catalog; Ask KOS is an optional answer gateway.
-(()=>{const link=document.createElement('a');link.href='/v2/kos/ask.html';
- link.textContent='Search Pueblo research';
- const nav=document.querySelector('.site .nav-links');
- if(nav)nav.append(link);
-})();
+// The primary navigation is authored in HTML. Do not append duplicate search links.

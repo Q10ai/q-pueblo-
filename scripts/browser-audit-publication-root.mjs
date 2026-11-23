@@ -10,8 +10,8 @@ try{for(const width of [390,768,1440]){
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
  assert.equal(await page.locator('[data-entry-card]').count(),26);
  await page.waitForFunction(()=>document.querySelector('#guided-explorer')?.dataset.ready==='true');
- await page.locator('#guide-areas button').first().click();
- await page.locator('#guide-subjects button').first().click();
+ await page.locator('#guide-areas > button.guide-option').first().click();
+ assert(await page.locator('#guide-level-3').isVisible(),'Direct topic must reveal detailed choices');
  await page.locator('#guide-topics button').first().click();
  const href=await page.locator('#guide-views a').first().getAttribute('href');assert(href.startsWith('/v2/'));
  await page.evaluate(axe.source);

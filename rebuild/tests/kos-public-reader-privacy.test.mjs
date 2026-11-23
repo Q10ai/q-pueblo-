@@ -26,6 +26,13 @@ test('the current page shows ten featured developments and no editorial staff de
 });
 test('public search does not misrepresent the private KOS engine as an active service',()=>{
  const script=read('public/v2/site.js');
- assert(script.includes("link.textContent='Search Pueblo research'"));
+ assert(!script.includes("link.textContent='Search Pueblo research'"),'Do not append redundant navigation links');
  assert(!script.includes("link.textContent='Ask KOS — connected research'"));
+ const home=read('public/v2/index.html');
+ assert(home.includes('class="qp-home-link"')&&home.includes('>Ask a question</a>'));
+ assert(!home.includes('Lawsuits & Rights</a>'));
+ assert(home.includes('Explore the subject categories'));
+ assert(home.includes('data-qp-index="entities"'));
+ assert(home.includes('data-qp-index="historical"'));
+ assert(home.includes('data-qp-index="connected"'));
 });

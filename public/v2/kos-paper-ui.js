@@ -1,4 +1,4 @@
-// Ask KOS: optional governed paper rendering from an independently configured
+// Ask Q Pueblo: optional governed paper rendering from an independently configured
 // source-checking service. No dynamic HTML injection, keys, publication or
 // background provider activity. All claims are provisional until human reviewed.
 'use strict';
