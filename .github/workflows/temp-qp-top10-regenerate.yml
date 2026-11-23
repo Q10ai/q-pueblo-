@@ -1,0 +1,33 @@
+name: TEMP branch-only Q Pueblo derived content rebuild
+on:
+  push:
+    branches:
+      - fix/qpueblo-streamlined-top10-20261122
+    paths:
+      - .github/workflows/temp-qp-top10-regenerate.yml
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/fix/qpueblo-streamlined-top10-20261122'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild deterministic public summary and subject assets only
+        run: |
+          set -euo pipefail
+          node scripts/build-v2-publication.mjs
+          node --check scripts/build-v2-publication.mjs
+          git add public/v2/now.html public/v2/index.html public/v2/library-index.v1.json public/v2/library.html public/v2/reconciliation.html public/v2/reconciliation.v1.json public/v2/publication-build.v1.json public/v2/read/subject-*.html public/sitemap.xml
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name "q-pueblo-ci"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Regenerate Top 10 summaries and 25 subject readings deterministically"
+            git push origin HEAD:fix/qpueblo-streamlined-top10-20261122
+          fi
