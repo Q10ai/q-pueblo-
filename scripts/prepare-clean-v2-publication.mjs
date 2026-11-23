@@ -38,7 +38,7 @@ if(!candidate){
 }
 fs.mkdirSync(out,{recursive:true});
 fs.cpSync('public/v2',path.join(out,'v2'),{recursive:true,dereference:false});
-const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-entry-art.webp','pueblo-report-art.webp'];
+const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','q-pueblo-approved-logo.jpg','pueblo-entry-art.webp','pueblo-report-art.webp'];
 for(const asset of art){
  const from=path.join(ROOT,'assets',asset);
  if(!fs.existsSync(from))throw Error('Required Pueblo artwork absent: '+asset);
