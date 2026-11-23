@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore Q Pueblo through What's Happening and 25 subject categories, including current 2027 changes, source-linked research and connected learning."><link rel="canonical" href="https://qpueblo.pages.dev/v2/"><link rel="icon" href="/assets/pueblo-mark.webp"><title>Explore the Pueblo region | Q Pueblo</title><link rel="stylesheet" href="./site.css"><script defer src="./site.js"></script><script defer src="./search-explorer.js"></script><script defer src="./public-index.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="hero-banner qp-top-masthead" role="img" aria-label="Illustrated Pueblo panorama and Q Pueblo logo, scenic artwork rather than documentary photography"><img src="/assets/pueblo-riverwalk-hero.webp" width="1536" height="393" decoding="async" fetchpriority="high" alt=""></div><header class="site"><div class="wrap nav-inner"><a class="brand" href="./index.html"><img src="/assets/pueblo-mark.webp" alt="" width="57" height="48">Q Pueblo</a><nav class="nav-links" aria-label="Main navigation"><a class="qp-home-link" href="/v2/index.html" aria-current="page">Home</a><a href="/v2/now.html">What’s Happening</a><a href="#explore">Explore</a><a href="#ask-and-search">Ask a question</a></nav></div></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore Q Pueblo through What's Happening and 25 subject categories, including current 2027 changes, source-linked research and connected learning."><link rel="canonical" href="https://qpueblo.pages.dev/v2/"><link rel="icon" href="/assets/pueblo-mark.webp"><title>Explore the Pueblo region | Q Pueblo</title><link rel="stylesheet" href="./site.css"><script defer src="./site.js"></script><script defer src="./prompt-builder.js"></script><script defer src="./search-explorer.js"></script><script defer src="./public-index.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="hero-banner qp-top-masthead" role="img" aria-label="Illustrated Pueblo panorama and Q Pueblo logo, scenic artwork rather than documentary photography"><img src="/assets/pueblo-riverwalk-hero.webp" width="1536" height="393" decoding="async" fetchpriority="high" alt=""></div><header class="site"><div class="wrap nav-inner"><a class="brand" href="./index.html"><img src="/assets/pueblo-mark.webp" alt="" width="57" height="48">Q Pueblo</a><nav class="nav-links" aria-label="Main navigation"><a class="qp-home-link" href="/v2/index.html" aria-current="page">Home</a><a href="/v2/now.html">What’s Happening</a><a href="#explore">Explore</a><a href="#ask-and-search">Ask a question</a></nav></div></header>
 <main id="main"><section class="hero" aria-label="Q Pueblo identity and introduction">
 <div class="wrap hero-intro"><div><p class="eyebrow">Pueblo and Southern Colorado · Independent public information</p><h1>Know Pueblo. Understand what matters.</h1><p><strong>What is Q Pueblo?</strong> A place to find clear answers about our region—people, places, government, money, jobs, energy, schools, healthcare, history, and more. We bring public records and earlier research together so you do not have to sort through them yourself.</p><p class="qp-how-to"><strong>How to use it:</strong> Choose one of the 26 tiles below, open any subtopic, and read the answer. Or ask a question in your own words. Sources and extra details are there if you want them.</p></div><div class="qp-hero-actions"><a class="hero-cta" href="#explore">Explore</a><a class="qp-hero-secondary" href="#ask-and-search">Ask a question</a></div></div>
 </section>
@@ -37,10 +37,60 @@
 <p class="qp-q10-service-small">Separate Q10ASI services; inquire about scope and availability.</p>
 <div class="qp-q10-service-actions"><a href="https://q10asi.com/tools/" target="_blank" rel="noopener noreferrer">Explore Q10 tools</a><a href="mailto:cindylearussell@gmail.com?subject=Q10ASI%20Tools%20Services%20and%20Custom%20Build%20Information&body=Hello%20Q10ASI%2C%0A%0APlease%20send%20information%20and%20relevant%20links%20about%3A%0A%0A%5B%20%5D%20Prompt%20Builder%0A%5B%20%5D%20Templates%2C%20harnesses%20or%20custom%20builds%0A%5B%20%5D%20Governance%2C%20guardrails%20and%20security%0A%5B%20%5D%20EE%2C%20T2Y%2C%20assessment%20or%20research%0A%5B%20%5D%20Q10%20consultation%0A%0AWhat%20I%20need%3A%0A">Email Q10 for information &amp; links</a></div>
 </article>
-</div><section class="qp-q10-prompt-preview" id="q10-prompt-builder" aria-labelledby="qp-prompt-intro-title">
-<h2 id="qp-prompt-intro-title">Learn to ask AI better questions</h2>
-<p><strong>Q10ASI Prompt Builder</strong> is being prepared for q10asi.com. It will help you write clear questions, choose an answer style, and copy prompts to use with your preferred AI service or website. It will not send your writing to outside services without your action.</p>
-<p><a href="https://q10asi.com/tools/" target="_blank" rel="noopener noreferrer">Explore Q10’s existing tools</a> · <a href="https://q10asi.com/build/" target="_blank" rel="noopener noreferrer">Plan a Q build</a> · <a href="mailto:cindylearussell@gmail.com?subject=Please%20send%20the%20Q10ASI%20Prompt%20Builder%20link">Email Q10 to request the Prompt Builder link</a></p>
+</div><section id="q10-prompt-builder" class="qp-prompt-workbench" aria-labelledby="qp-prompt-title">
+<p class="qp-prompt-kicker">Q10ASI tool · Free · Works with any AI website</p>
+<h2 id="qp-prompt-title">Prompt Builder — ask better questions</h2>
+<p>Say what you want to accomplish. Build a clear prompt, improve it, then copy or share it for use in <strong>any AI service or website</strong>. This tool works here on Q Pueblo; it does not run an AI or send your words automatically.</p>
+<div class="qp-prompt-grid">
+<form class="qp-prompt-panel" id="qp-prompt-form" autocomplete="off" novalidate>
+<h3>1. Tell Q10 what you need</h3>
+<label for="qp-prompt-goal">What do you want to do?</label>
+<select id="qp-prompt-goal">
+<option value="learn">Learn or understand</option><option value="research">Research thoroughly</option><option value="verify">Check a claim</option><option value="compare">Compare choices</option><option value="plan">Solve a problem or plan</option><option value="write">Write or improve something</option><option value="create">Create ideas or artwork</option><option value="code">Build, review or debug code</option><option value="q10">Design a Q10 tool, harness or governance system</option>
+</select>
+<label for="qp-prompt-question">What is your question or goal?</label>
+<textarea id="qp-prompt-question" rows="3" maxlength="1600" placeholder="Example: Explain how Pueblo water bills are set and who decides."></textarea>
+<div class="qp-prompt-examples"><span>Try:</span><button type="button" data-qp-example="money">Follow public money</button><button type="button" data-qp-example="rumor">Check a rumor</button><button type="button" data-qp-example="ai">Understand AI</button><button type="button" data-qp-example="build">Build with Q10</button></div>
+<div class="qp-prompt-fields"><div>
+<label for="qp-prompt-audience">Who should understand it?</label>
+<select id="qp-prompt-audience"><option value="beginner">Someone new to the subject</option><option value="student">A student or young learner</option><option value="general">General adult reader</option><option value="expert">Technical or professional reader</option></select>
+</div><div>
+<label for="qp-prompt-format">How should the answer look?</label>
+<select id="qp-prompt-format"><option value="summary">Direct answer + key points</option><option value="steps">Step-by-step guide</option><option value="deep">Detailed report with sources</option><option value="visual">Table, chart or timeline</option><option value="compare">Side-by-side comparison</option></select>
+</div></div>
+<label for="qp-prompt-context">Location, date or other context (optional)</label>
+<input id="qp-prompt-context" type="text" maxlength="220" placeholder="For example: Pueblo, Colorado in 2026">
+<label for="qp-prompt-constraints">Important requirements (optional)</label>
+<textarea id="qp-prompt-constraints" rows="2" maxlength="600" placeholder="For example: free public sources only; include costs and risks"></textarea>
+<label class="qp-prompt-check"><input id="qp-prompt-sources" type="checkbox" checked> Ask for original sources, dates and what is uncertain</label>
+<label class="qp-prompt-check"><input id="qp-prompt-perspectives" type="checkbox" checked> Consider alternatives, tradeoffs and different explanations</label>
+<div class="qp-prompt-actions"><button id="qp-prompt-build" type="submit">Build my prompt</button><button id="qp-prompt-reset" type="button" class="qp-prompt-secondary">Start over</button></div>
+<p class="qp-prompt-note">🔒 Your input remains in this browser. Don't enter passwords, identifying information or sensitive records.</p>
+</form>
+<div class="qp-prompt-panel">
+<h3>2. Use your finished prompt</h3>
+<p>Read and edit it before copying. This is a question for an AI, not an AI-generated answer.</p>
+<label for="qp-prompt-output">Your editable prompt</label>
+<textarea id="qp-prompt-output" rows="12" maxlength="5000" placeholder="Enter a question or choose an example, then build your prompt."></textarea>
+<div class="qp-prompt-actions"><button type="button" id="qp-prompt-copy" disabled>Copy prompt</button><button type="button" id="qp-prompt-share" hidden>Share prompt</button></div>
+<p id="qp-prompt-status" role="status" aria-live="polite">Start with a question or choose an example.</p>
+<div class="qp-prompt-lessons"><strong>Four ways to ask better</strong><ol><li>State your goal clearly.</li><li>Add location, audience and time where useful.</li><li>Choose the format you want.</li><li>Ask what is verified and what is unknown.</li></ol></div>
+<h3>3. Take it anywhere</h3><p>Copy first, then open your chosen website and paste it there. No automatic submission.</p>
+<div class="qp-prompt-destinations">
+<a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+<a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
+<a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a>
+<a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity</a>
+<a href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilot</a>
+<a href="https://grok.com/" target="_blank" rel="noopener noreferrer">Grok</a>
+</div>
+<label for="qp-prompt-destination">Or go to any HTTPS website</label>
+<div class="qp-prompt-custom"><input id="qp-prompt-destination" type="text" inputmode="url" maxlength="500" placeholder="https://example.org">
+<a id="qp-prompt-open-destination" class="qp-prompt-secondary qp-prompt-link-disabled" aria-disabled="true">Enter a website</a></div>
+<p id="qp-prompt-destination-status" class="qp-prompt-note" role="status">Only websites you choose will open. Your prompt is never attached to the link.</p>
+<p class="qp-prompt-links"><a href="/v2/kos/ask.html">Ask Q Pueblo</a> · <a href="https://q10asi.com/tools/" target="_blank" rel="noopener noreferrer">Q10 tools</a> · <a href="mailto:cindylearussell@gmail.com?subject=Q10ASI%20Prompt%20Builder%20and%20Services">Email Q10 about custom builds</a></p>
+</div></div>
+<details class="qp-prompt-howto"><summary>How do I use this with another AI or public website?</summary><p>Build and review your prompt, select Copy, open the website you prefer, and paste it into its question box. If your phone offers sharing, you can choose an app. Every AI service has its own limits, privacy policy and source-access capabilities; Q10 doesn't control those services or guarantee their answers.</p></details>
 </section><section class="qp-visual-preview" aria-labelledby="qp-visual-preview-title">
 <h2 id="qp-visual-preview-title">See how Pueblo interconnects</h2>
 <p>Prefer to see how something works? Explore charts, decision flows and diagrams built from existing public sources. They explain connections without treating an association as proof of wrongdoing or authority.</p>
