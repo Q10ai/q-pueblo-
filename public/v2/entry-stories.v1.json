@@ -12,16 +12,6 @@
   "entries": [
     {
       "order": 1,
-      "slug": "ai",
-      "question": "How could AI change life here?",
-      "story": "AI might help with work and services, but it can be wrong. Learn how people can check it and stay in control.",
-      "visualAnchor": "Pueblo steelworks and digital systems",
-      "scene": "steel",
-      "language": "plain-English grade 9 target",
-      "visualNature": "illustration, not documentary photo"
-    },
-    {
-      "order": 2,
       "slug": "now",
       "question": "What's changing in Pueblo next?",
       "story": "A budget, a utility rate, or a new law could change daily life. See what's known, who decides, and what happens next.",
@@ -31,12 +21,22 @@
       "visualNature": "illustration, not documentary photo"
     },
     {
-      "order": 3,
+      "order": 2,
       "slug": "governance",
       "question": "Who makes decisions for Pueblo?",
       "story": "City, county, and state leaders have different jobs. Find out who decides, how to check the record, and how people can speak up.",
       "visualAnchor": "Pueblo County Courthouse",
       "scene": "courthouse",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 3,
+      "slug": "ai",
+      "question": "How could AI change life here?",
+      "story": "AI might help with work and services, but it can be wrong. Learn how people can check it and stay in control.",
+      "visualAnchor": "Pueblo steelworks and digital systems",
+      "scene": "steel",
       "language": "plain-English grade 9 target",
       "visualNature": "illustration, not documentary photo"
     },

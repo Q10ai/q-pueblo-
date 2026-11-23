@@ -47,16 +47,16 @@ test('clean KOS pages never route back to the legacy site, leak private scopes o
  }
 });
 
-test('one Now tile and the 25 full-surface subject cards follow mockup order',()=>{
+test('featured AI entry and 25 remaining topic tiles follow visitor order',()=>{
  const html=fs.readFileSync('public/v2/index.html','utf8');
  const start=html.indexOf('<div class="subject-grid"');
  const end=html.indexOf('</div>',start);
  assert(start>=0&&end>start);
  const anchors=[...html.slice(start,end).matchAll(/<a\b[^>]*class="subject-tile story-entry"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
  assert.equal(anchors.length,25,'exactly 25 fully clickable subject tiles');
- assert(html.includes('class="current-issue-entry"')&&html.includes('href="/v2/kos/now.html"'),'Separate current-issues tile required');
- assert.equal(anchors[0][1],'/v2/kos/governance.html');
- assert.equal(anchors[1][1],'/v2/kos/ai.html');
+ assert(html.includes('class="featured-entry"')&&html.includes('href="/v2/kos/ai.html"'),'Separate featured AI entry required');
+ assert.equal(anchors[0][1],'/v2/kos/now.html');
+ assert.equal(anchors[1][1],'/v2/kos/governance.html');
  assert.equal(anchors[2][1],'/v2/kos/energy.html');
  assert.equal(anchors[3][1],'/v2/kos/money.html');
  assert.equal(anchors[24][1],'/v2/kos/kos.html');
