@@ -300,3 +300,29 @@ header.site .brand img{width:43px;height:40px}
  .qp-subject-answers{padding:1rem}
  .direct-answer{padding:1rem}
 }
+
+/* Intro, how-to guide, then all 26 entry tiles before search and supporting utilities. */
+.hero .wrap.hero-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:1.4rem}
+.hero-intro>div:first-child{max-width:78ch;min-width:0}
+.hero-intro .qp-how-to{margin:.4rem 0 .3rem;color:#f8eafe}
+.hero-intro .qp-how-to strong{color:#ffe7a8}
+.qp-hero-actions{display:flex;flex-direction:column;align-items:stretch;gap:.5rem;flex:none;max-width:220px}
+.qp-hero-secondary{display:block;text-align:center;border:1px solid #adddd9;border-radius:10px;padding:.6rem .8rem;color:#e1fbff;text-decoration:none;font-weight:800}
+.qp-hero-secondary:hover{background:#30466a}
+.qp-after-tiles{margin:1.5rem 0 0;padding:1rem 1.15rem;border-top:1px solid #567a96}
+.qp-after-tiles h2{font-size:1.35rem}
+.qp-after-tiles .qp-ask-inline{margin:.8rem 0}
+.qp-after-tiles .search{margin:.8rem 0 0}
+@media(max-width:800px){
+ .hero .wrap.hero-intro{flex-direction:column;gap:.75rem}
+ .qp-hero-actions{flex-direction:row;max-width:none;flex-wrap:wrap}
+ .qp-hero-actions>a{flex:1;min-width:145px}
+}
+@media(max-width:690px){
+ .hero .wrap.hero-intro{padding:.9rem 0 1rem}
+ .hero-intro h1{font-size:1.55rem}
+ .hero-intro p:not(.eyebrow){font-size:.98rem;line-height:1.54}
+ .qp-after-tiles{padding:.9rem .2rem}
+ .qp-after-tiles h2{font-size:1.25rem}
+ .qp-hero-actions{width:100%}
+}
