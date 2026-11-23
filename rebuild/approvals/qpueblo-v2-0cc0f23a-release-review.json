@@ -8,8 +8,8 @@
   "rollbackOwner": null,
   "approvedAt": null,
   "rollbackCommit": "3d32fdb252a51e07f5c32423712c982047f8eea7",
-  "rollbackReadbackReceipt": null,
-  "engineeringReceipt": null,
+  "rollbackReadbackReceipt": "sha256:faf51be1e6cce699f0bcc2657175e0253a677f37a744677b67fab45d24bce722",
+  "engineeringReceipt": "sha256:a67c4bb636b743dd47342f1272de952a47e28a6d45751b46af370301bfc34b6a",
   "sourceReviewReceipt": null,
   "issueReviews": [
     {
