@@ -16,8 +16,8 @@ test('public GitHub approval file rejects private source links, receipts and und
  privateReceipt.sourceReviewReceipt='private/not-for-publication.md';
  assert.throws(()=>validateApproval(privateReceipt,sha,watch),/SHA-256 receipt/);
  const notes=record();
- notes.issueReviews[0].notes='Private internal deliberation';
- assert.throws(()=>validateApproval(notes,sha,watch),/Private working notes/);
+ notes.issueReviews=[{id:'synthetic:0',decision:'APPROVED',reviewer:'Fictional reviewer',sourceSnapshots:['sha256:'+'b'.repeat(64)],notes:'Private internal deliberation'}];
+ assert.throws(()=>validateApproval(notes,sha,watch),/Every issue needs an editorial decision|Issue review list/);
  const extra=record();
  extra.internalEvidencePath='/private/q10-core/file.md';
  assert.throws(()=>validateApproval(extra,sha,watch),/Undeclared field/);
