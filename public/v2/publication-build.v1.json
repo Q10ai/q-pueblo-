@@ -4,7 +4,8 @@
   "automaticPublication": false,
   "humanEditorialApproval": "PENDING",
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
-  "generatedReadingPages": 35,
+  "generatedReadingPages": 25,
+  "topTenSummaries": 10,
   "searchEntries": 616,
   "counts": {
     "htmlRoutes": 141,
