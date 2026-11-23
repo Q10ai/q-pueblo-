@@ -68,12 +68,13 @@ try{
       if(await hero.count()!==1||await hero.evaluate(el=>el.naturalWidth<600))issues.push("pueblo-hero-failed");
       const bannerMetrics=await page.evaluate(()=>{
        const banner=document.querySelector('.qp-top-masthead'),head=document.querySelector('header.site'),intro=document.querySelector('.hero-intro');
-       const last=document.querySelector('#explore .subject-grid>.subject-tile:last-child'),grid=document.querySelector('#explore .subject-grid');
+       const last=document.querySelector('#explore .subject-grid>a.subject-tile:last-of-type'),promo=document.querySelector('#explore .subject-grid>.qp-q10-service-card'),grid=document.querySelector('#explore .subject-grid');
        return {
         banner:banner?.getBoundingClientRect().toJSON(),
         head:head?.getBoundingClientRect().toJSON(),
         intro:intro?.getBoundingClientRect().toJSON(),
         last:last?.getBoundingClientRect().toJSON(),
+        promo:promo?.getBoundingClientRect().toJSON(),
         grid:grid?.getBoundingClientRect().toJSON(),
         brandLogo:document.querySelector('header.site .brand img')?.naturalWidth||0
        };
@@ -84,8 +85,11 @@ try{
       if(bannerMetrics.brandLogo<48)issues.push("header-round-logo-missing");
       if(width<=650){
        if(bannerMetrics.banner?.height<170)issues.push("mobile-banner-too-short");
-       if(!bannerMetrics.grid||!bannerMetrics.last||Math.abs(bannerMetrics.last.width-bannerMetrics.grid.width)>4)
-        issues.push("orphan-final-tile-not-full-width");
+       if(!bannerMetrics.grid||!bannerMetrics.last||!bannerMetrics.promo||
+          Math.abs(bannerMetrics.promo.top-bannerMetrics.last.top)>4||
+          Math.abs(bannerMetrics.promo.width-bannerMetrics.last.width)>8||
+          Math.abs((bannerMetrics.promo.right-bannerMetrics.grid.left)-bannerMetrics.grid.width)>5)
+        issues.push("q10-service-tile-does-not-fill-last-mobile-row");
       }
       const features=await page.locator(".change-card").count();
       if(features!==0)issues.push("Now-must-be-a-tile-not-home-section");
