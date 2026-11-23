@@ -3,7 +3,7 @@
   "asOf": "2026-11-21",
   "status": "STATIC_CONTEXT_ONLY_NOT_INDEPENDENTLY_VERIFIED",
   "featured": 10,
-  "secondary": 1,
+  "secondary": 0,
   "entries": [
     {
       "slug": "now",
@@ -35,21 +35,9 @@
       "primaryRecord": "governance",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:county-budget-2027",
-        "qp:change:city-budget-2027",
-        "qp:change:energy-rate-2027",
-        "qp:change:medicaid-2027",
-        "qp:change:sheriff-staffing-2027",
-        "qp:change:csac-2027",
-        "qp:change:pueblo-west-infrastructure-2027",
-        "qp:change:ai-records-transition-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "ai",
@@ -58,13 +46,9 @@
       "primaryRecord": "ai",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:ai-records-transition-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "energy",
@@ -73,14 +57,9 @@
       "primaryRecord": "energy",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:energy-rate-2027",
-        "qp:change:pueblo-west-infrastructure-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "money",
@@ -89,21 +68,9 @@
       "primaryRecord": "money",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:county-budget-2027",
-        "qp:change:city-budget-2027",
-        "qp:change:energy-rate-2027",
-        "qp:change:sheriff-staffing-2027",
-        "qp:change:csac-2027",
-        "qp:change:pueblo-west-infrastructure-2027",
-        "qp:change:ai-records-transition-2027",
-        "qp:change:ag-overtime-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "water",
@@ -112,13 +79,9 @@
       "primaryRecord": "water",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:pueblo-west-infrastructure-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "help",
@@ -127,14 +90,9 @@
       "primaryRecord": "help",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:medicaid-2027",
-        "qp:change:csac-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "economy",
@@ -143,16 +101,9 @@
       "primaryRecord": "economy",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:energy-rate-2027",
-        "qp:change:sheriff-staffing-2027",
-        "qp:change:ai-records-transition-2027",
-        "qp:change:ag-overtime-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "housing",
@@ -161,16 +112,9 @@
       "primaryRecord": "housing",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:city-budget-2027",
-        "qp:change:energy-rate-2027",
-        "qp:change:pueblo-west-infrastructure-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "healthcare",
@@ -179,12 +123,9 @@
       "primaryRecord": "healthcare",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:medicaid-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "social",
@@ -193,15 +134,9 @@
       "primaryRecord": "social",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:county-budget-2027",
-        "qp:change:city-budget-2027",
-        "qp:change:medicaid-2027",
-        "qp:change:csac-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "education",
@@ -210,13 +145,9 @@
       "primaryRecord": "education",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:ai-records-transition-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "safety",
@@ -225,14 +156,9 @@
       "primaryRecord": "safety",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:county-budget-2027",
-        "qp:change:sheriff-staffing-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "law",
@@ -241,15 +167,9 @@
       "primaryRecord": "law",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:sheriff-staffing-2027",
-        "qp:change:ag-overtime-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "infrastructure",
@@ -258,16 +178,9 @@
       "primaryRecord": "infrastructure",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:county-budget-2027",
-        "qp:change:city-budget-2027",
-        "qp:change:pueblo-west-infrastructure-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "agriculture",
@@ -276,12 +189,9 @@
       "primaryRecord": "agriculture",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:ag-overtime-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "environment",
@@ -290,8 +200,7 @@
       "primaryRecord": "environment",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
       "linkedIssueIds": []
     },
@@ -302,16 +211,9 @@
       "primaryRecord": "state-federal",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:county-budget-2027",
-        "qp:change:medicaid-2027",
-        "qp:change:ai-records-transition-2027",
-        "qp:change:ag-overtime-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "recreation",
@@ -320,12 +222,9 @@
       "primaryRecord": "recreation",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:csac-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "culture",
@@ -334,12 +233,9 @@
       "primaryRecord": "culture",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:csac-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "history",
@@ -348,8 +244,7 @@
       "primaryRecord": "history",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
       "linkedIssueIds": []
     },
@@ -360,12 +255,9 @@
       "primaryRecord": "places",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:regional-jobs-coordination-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "media",
@@ -374,13 +266,9 @@
       "primaryRecord": "media",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:ai-records-transition-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "solutions",
@@ -389,14 +277,9 @@
       "primaryRecord": "solutions",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:public-trust-transition-2027",
-        "qp:change:regional-jobs-coordination-2027",
-        "qp:change:ai-records-transition-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "ai-rights",
@@ -405,12 +288,9 @@
       "primaryRecord": "ai-rights",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:ai-records-transition-2027"
-      ]
+      "linkedIssueIds": []
     },
     {
       "slug": "kos",
@@ -419,12 +299,9 @@
       "primaryRecord": "kos",
       "sourceRefs": [
         "v2/entry-stories.v1.json",
-        "v2/subjects.v1.json",
-        "v2/now-2027.json"
+        "v2/subjects.v1.json"
       ],
-      "linkedIssueIds": [
-        "qp:change:ai-records-transition-2027"
-      ]
+      "linkedIssueIds": []
     }
   ],
   "limits": {
