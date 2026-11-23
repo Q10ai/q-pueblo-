@@ -60,6 +60,8 @@ test('owner-approved Q Pueblo logo replaces the wide panorama only on mobile, wi
  assert(html.includes('<picture><source media="(max-width: 760px)" type="image/jpeg" srcset="/assets/q-pueblo-approved-logo.jpg">'),'Mobile must load owner-approved logo art');
  assert(html.includes('<img src="/assets/pueblo-riverwalk-hero.webp"'),'Desktop must retain original panorama');
  assert(fs.existsSync('public/assets/q-pueblo-approved-logo.jpg'),'Approved logo file must exist');
+ const builder=fs.readFileSync('scripts/prepare-clean-v2-publication.mjs','utf8');
+ assert(builder.includes("'q-pueblo-approved-logo.jpg'"),'Clean release package must include mobile logo asset');
  assert(css.includes('.qp-top-masthead picture{display:block;width:100%;line-height:0}'),'Masthead should size to art');
  assert(css.includes('height:auto;min-height:0;max-height:none'),'Mobile masthead must not crop or reserve banner space');
  assert(css.includes('header.site a.brand{display:none}'),'Avoid duplicate mobile logo above navigation');

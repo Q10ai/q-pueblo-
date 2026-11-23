@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c',126:'9262b6613103b612ef3e7effbd261adc1fc8fc07',127:'d64ae01426db9078ef6608f9f5218413f26dc7e2',128:'2662544fa9ba5dd128f929e6aca7cc777b35d44e',129:'88dab8a9c32b01205f992d60fdca5119e8d4dcd7',130:'4e490d4ae454f6bd1a83c9992aa468a8afe6db60'});
+const approvedRollbackByPR=Object.freeze({124:'1cfb0f744eeb2ff57afaf599cdceeca46610b49d',125:'d51da73328a417c190cf3060ca3e1f0821554e9c',126:'9262b6613103b612ef3e7effbd261adc1fc8fc07',127:'d64ae01426db9078ef6608f9f5218413f26dc7e2',128:'2662544fa9ba5dd128f929e6aca7cc777b35d44e',129:'88dab8a9c32b01205f992d60fdca5119e8d4dcd7',130:'4e490d4ae454f6bd1a83c9992aa468a8afe6db60',131:'4e490d4ae454f6bd1a83c9992aa468a8afe6db60'});
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 const isSha=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 export function validateOwnerUIIntent(a){
@@ -19,7 +19,7 @@ export function validateOwnerUIIntent(a){
  assert.equal(a.target,'qpueblo');
  assert.equal(a.scope,'PUBLIC_WEBSITE_PRESENTATION_AND_EXISTING_PUBLIC_RECORD_NAVIGATION');
  assert.equal(a.decision,'PUBLISH_WEBSITE_CORRECTIONS');
- assert([124,125,126,127,128,129,130].includes(a.referencePR),'Only seven explicitly approved owner UI corrections can use this handler');
+ assert([124,125,126,127,128,129,130,131].includes(a.referencePR),'Only eight explicitly approved owner UI corrections can use this handler');
  assert.equal(a.approvedBy,'Q10ai');
  assert.equal(a.oneTime,true);
  assert.equal(a.humanFactCheckCertification,false);
@@ -81,6 +81,15 @@ export function finalizeOwnerUIRelease({intentPath,out}){
   assert(home.includes('<img src="/assets/pueblo-riverwalk-hero.webp"'),'Desktop panorama must stay unchanged');
   assert(fs.existsSync(path.join(dir,'assets/q-pueblo-approved-logo.jpg')),'Approved logo file must be included in production');
   assert(css.includes('height:auto;min-height:0;max-height:none')&&css.includes('header.site a.brand{display:none}'),'Mobile logo must fit without fixed banner height or duplicate brand');
+ }
+ if(a.referencePR===131){
+  const home=fs.readFileSync(path.join(dir,'v2/index.html'),'utf8');
+  const css=fs.readFileSync(path.join(dir,'v2/site.css'),'utf8');
+  assert(home.includes('media="(max-width: 760px)"')&&home.includes('srcset="/assets/q-pueblo-approved-logo.jpg"'),'Approved mobile logo must be selected at phone widths');
+  assert(home.includes('<img src="/assets/pueblo-riverwalk-hero.webp"'),'Keep desktop panorama unchanged');
+  const asset=path.join(dir,'assets/q-pueblo-approved-logo.jpg');
+  assert(fs.existsSync(asset)&&fs.statSync(asset).size>20000,'Approved mobile logo image must be inside the staged deployment');
+  assert(css.includes('height:auto;min-height:0;max-height:none')&&css.includes('header.site a.brand{display:none}'),'Mobile header must fit and remove duplicate branding');
  }
  revision.mode='OWNER_AUTHORIZED_WEBSITE_CORRECTIONS';
  release.approvalRecorded=true;release.approvalKind='OWNER_UI_MAINTENANCE_ONLY';
