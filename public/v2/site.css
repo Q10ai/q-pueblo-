@@ -344,3 +344,31 @@ header.site .brand img{width:43px;height:40px}
  .kos-page .kos-subcategory-nav li a{font-size:1rem;line-height:1.5}
  .kos-page .kos-topic-panel{padding:1rem}
 }
+
+/* Q Pueblo visitor-navigation repair: preserve logo proportions and give every
+   existing brand/home link an obvious, keyboard-accessible Home label. */
+header.site .nav-inner{display:flex;flex-wrap:wrap;gap:.65rem 1rem;min-height:72px;padding-block:.65rem}
+header.site a.brand{display:inline-flex;align-items:center;flex:0 0 auto;min-width:max-content;gap:.5rem;font-size:clamp(1.17rem,2vw,1.52rem);line-height:1.2}
+header.site a.brand img{display:block;flex:0 0 auto;width:52px;height:52px;max-width:none;object-fit:contain;object-position:center}
+header.site a.brand::after{content:"Home";display:inline-block;margin-left:.3rem;padding:.28rem .55rem;border:1px solid #c6c8e4;border-radius:8px;font:700 .83rem/1.35 system-ui,sans-serif;color:#e9fbff;letter-spacing:0}
+header.site a.brand:hover::after,header.site a.brand:focus-visible::after{background:#47336a;color:#fff}
+header.site .nav-inner:has(.nav-links .qp-home-link) a.brand::after{content:none}
+header.site .nav-links{flex:1 1 410px;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.15rem .28rem;overflow:visible}
+header.site .nav-links a{white-space:normal;text-align:center;padding:.44rem .6rem;min-height:42px;line-height:1.3}
+header.site .nav-links a[href$="legal.html"]{display:none} /* legal details remain available in subject content */
+@media(max-width:760px){
+ header.site .nav-inner{align-items:stretch;gap:.45rem;padding:.55rem 0}
+ header.site .nav-links{flex:1 0 100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:.1rem;scrollbar-width:thin}
+ header.site .nav-links a{white-space:nowrap;font-size:.88rem;padding:.43rem .56rem}
+ header.site a.brand img{width:43px;height:43px}
+}
+/* The featured illustration must be ONE native-aspect panoramic scene, not a
+   12-panel sprite stretched over the full-width tile. */
+#explore .current-issue-entry .story-entry[data-scene="riverwalk"] .art{
+ background-image:url("/assets/pueblo-riverwalk-hero.webp");
+ background-repeat:no-repeat;background-position:center;background-size:cover;
+ filter:saturate(1.06) contrast(1.04);
+}
+.hero-banner img{display:block;width:100%;height:auto;object-fit:contain;object-position:center;max-height:none}
+.kos-query-options select{width:100%;min-height:44px}
+.kos-query-options .micro{margin:.4rem 0 .1rem;font-size:.88rem;line-height:1.48}
