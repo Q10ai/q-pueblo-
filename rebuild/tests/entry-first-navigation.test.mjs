@@ -22,7 +22,11 @@ test('homepage starts with original Pueblo art, short Q introduction, how-to, th
  assert(html.includes('https://q10asi.com/tools/'),'Q10 services must point to canonical Q10 site');
  assert(html.includes('https://q10asi.com/build/'),'Custom builds must point to the existing human-governed Q10 planning path');
  assert(html.includes('mailto:cindylearussell@gmail.com?subject=Q10ASI%20Tools'),'Email Q10 should open a subject-prefilled message');
- assert(html.includes('mailto:cindylearussell@gmail.com?subject=Please%20send%20the%20Q10ASI%20Prompt'),'Prompt Builder visitor can request Q10 information without a fake live link');
+ assert(html.includes('id="qp-prompt-form"'),'Q Pueblo must host a functional prompt-building form');
+ assert(html.includes('id="qp-prompt-output"'),'Q Pueblo must show an editable generated prompt');
+ assert(html.includes('id="qp-prompt-copy"'),'Q Pueblo must offer copy');
+ assert(html.includes('id="qp-prompt-open-destination"'),'Q Pueblo must support visitor-selected web destinations');
+ assert(html.includes('src="./prompt-builder.js"'),'Local prompt builder runtime must load from the public page');
  assert(!html.includes('https://q10asi.com/tools/prompt-builder/'),'Unpublished Q10 Prompt Builder route must not be presented as live');
 });
 test('every one of 25 subject tiles exposes its own subtopic directory; all 176 remain accessible',()=>{
