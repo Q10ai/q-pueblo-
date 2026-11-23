@@ -5,17 +5,17 @@ const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
 const data=p=>JSON.parse(read(p));
 const watch=data("../../public/v2/now-2027.json");
 const subject=data("../../public/v2/subjects.v1.json");
-test("Top 10 editorial features retain all 11 issues and linked investigations",()=>{
+test("Top 10 editorial summaries retain a single current-issue stream",()=>{
  assert.equal(watch.items.length,10);
  assert.equal(new Set(watch.items.map(i=>i.slug)).size,10);
- assert.equal(watch.secondaryItems.length,1);
- assert.equal(watch.items.length+watch.secondaryItems.length,11);
+ assert.equal(watch.secondaryItems.length,0);
+ assert.equal(watch.items.length+watch.secondaryItems.length,10);
  assert.match(watch.ordering,/not measured popularity/i);
  assert.equal(watch.items[0].slug,"public-trust-transition-2027");
  assert.equal(watch.items[1].slug,"regional-jobs-coordination-2027");
  assert(watch.items.some(i=>i.slug==="pueblo-west-infrastructure-2027"));
  assert(watch.items.some(i=>i.slug==="ai-records-transition-2027"));
- assert(watch.secondaryItems.some(i=>i.slug==="ag-overtime-2027"));
+ assert.equal(watch.publicationMode,"TEN_SUMMARY_STREAM");
  assert(watch.items.every(i=>i.leap?.possiblePaths?.length>=2));
 });
 test("regional jobs issue explains jurisdictions, lifecycle cost gaps, credible evidence, and positive/negative effects",()=>{
@@ -78,12 +78,11 @@ test("no old homepage assets or private research engine details are exposed in p
  assert(read("../../public/v2/site.js").includes("data-entry-card"));
 });
 
-test("Agricultural overtime is reached through Agriculture, not the featured Now tile",()=>{
- const issue=watch.secondaryItems.find(i=>i.slug==="ag-overtime-2027");
- assert(issue&&issue.subjects.includes("agriculture"));
- assert(!watch.items.some(i=>i.slug===issue.slug));
- assert(!read("../../public/v2/now.js").includes("data.secondaryItems?.length"));
- assert(!read("../../public/v2/kos/now.html").includes("issue-ag-overtime-2027.html"));
- assert(read("../../public/v2/kos/agriculture.html").includes("/v2/read/issue-ag-overtime-2027.html"));
- assert(read("../../public/v2/read/subject-agriculture.html").includes("/v2/read/issue-ag-overtime-2027.html"));
+test("The Top 10 appears as summaries without standalone report files",()=>{
+ assert.equal(watch.items.length,10);
+ assert.equal(watch.secondaryItems.length,0);
+ const manifest=data("../../public/v2/publication-build.v1.json");
+ assert(!manifest.generatedFiles.some(x=>x.file.startsWith("v2/read/issue-")));
+ assert(!read("../../public/v2/kos/agriculture.html").includes("issue-ag-overtime-2027.html"));
+ assert(!read("../../public/v2/kos/now.html").includes("/v2/read/issue-"));
 });
