@@ -11,9 +11,9 @@ const ids=new Set(issues.map(x=>x.slug));
 const urls=new Map();
 assert.equal(subjects.size,25);
 assert.equal(watch.items.length,10);
-assert.equal(issues.length,11);
+assert.equal(issues.length,10);
 assert.equal(watch.featuredCount,10);
-assert.equal(watch.secondaryItems.length,1);
+assert.equal(watch.secondaryItems.length,0);
 assert.equal(new Set(watch.items.map(x=>x.slug)).size,watch.featuredCount);
 assert.deepEqual(catalog.subjects.slice(0,4).map(x=>x.slug),["governance","ai","money","water"]);
 assert.deepEqual(watch.featuredIssueIds,watch.items.map(x=>x.id));
@@ -65,7 +65,7 @@ assert(read("v2/now.js").includes("now-2027.json"),"Now must use the dated sourc
 assert(home.includes('href="/v2/kos/now.html"'),"Missing Now KOS entry tile");
 assert(home.includes('href="/v2/kos/kos.html"'),"Missing KOS subject tile");
 assert(home.indexOf('href="/v2/kos/energy.html"')<home.indexOf('href="/v2/kos/money.html"'),"Energy must appear before Finance");
-assert(!read("v2/kos/now.html").includes("issue-ag-overtime-2027.html"),"Eleventh report must stay under Agriculture");
+assert(!fs.readdirSync(path.join(v2,"read")).some(x=>x.startsWith("issue-")),"Standalone issue files prohibited in summary release");
 assert(home.includes("subject-kos.html"),"KOS/Ask Q must remain accessible beside Explore");
 assert(home.includes('id="guided-explorer"'),"Missing guided exploration");
 assert(home.includes('id="guide-level-4"'),"Four guided levels required");
@@ -101,11 +101,11 @@ assert.equal(entryOutlines.length,26);
 assert.equal(guide.counts.tiles,26);
 assert.equal(guide.counts.subcategories,176);
 assert.equal(guide.counts.featured,10);
-assert.equal(guide.counts.secondary,1);
+assert.equal(guide.counts.secondary,0);
 
 const topics=catalog.subjects.flatMap(s=>s.subtopics.map(topic=>({slug:s.slug,topic})));
 assert.equal(guide.counts.subcategories,topics.length);
-assert.equal(guide.records.length,26+topics.length+11);
+assert.equal(guide.records.length,26+topics.length+10);
 for(const item of guide.records){
  assert(/^\/v2\/[a-zA-Z0-9/_.,?=&#%+-]+$/.test(item.url),"Uncontrolled suggestion URL "+item.url);
  assert(!item.url.includes(".."),"Traversal suggestion");
