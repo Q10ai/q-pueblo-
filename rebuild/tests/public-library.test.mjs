@@ -43,3 +43,20 @@ test('one Top 10 page exposes dated summaries, original sources and expandable d
  assert(reconciliation.unmappedHistoricalSourceRecords.length>0);
  assert(reconciliation.unresolvedEntityLabels.length>0);
 });
+
+test('Pueblo search inputs block ordinary browser history autofill and retain public research navigation',()=>{
+ const home=fs.readFileSync('public/v2/index.html','utf8');
+ const library=fs.readFileSync('public/v2/library.html','utf8');
+ const generator=fs.readFileSync('scripts/build-v2-publication.mjs','utf8');
+ assert(home.includes('<h2>Explore the Pueblo region</h2>'));
+ assert(!home.includes('Explore Pueblo: 26 places to start'));
+ assert.match(home,/<form id="ask-q-inline"[^>]*autocomplete="off"/);
+ assert.match(home,/<input id="ask-q-question"[^>]*name="q"[^>]*autocomplete="off"/);
+ assert.match(home,/<input type="search" id="subject-search"[^>]*autocomplete="off"/);
+ assert.match(library,/<form id="library-form"[^>]*autocomplete="off"/);
+ assert.match(library,/<input type="search" id="library-query"[^>]*name="q"[^>]*autocomplete="off"/);
+ assert(generator.includes('<form id="library-form" role="search" autocomplete="off">'));
+ assert(generator.includes('<input type="search" id="library-query" name="q" autocomplete="off"'));
+ assert(generator.includes('<form id="ask-q-inline" class="qp-ask-inline" action="/v2/library.html" method="get" role="search" autocomplete="off">'));
+ assert(generator.includes('<input id="ask-q-question" type="search" name="q" autocomplete="off"'));
+});
