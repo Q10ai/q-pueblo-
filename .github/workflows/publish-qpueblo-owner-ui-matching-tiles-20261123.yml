@@ -1,0 +1,158 @@
+name: Publish owner-approved Q Pueblo matching picture tiles
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rebuild/approvals/qpueblo-owner-ui-matching-tiles-20261123.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: qpueblo-pages-production
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main' && github.actor == 'Q10ai'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      source_sha: ${{ steps.approval.outputs.source_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: control
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require the owner's new single-revision approval file
+        id: approval
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd control
+          path=rebuild/approvals/qpueblo-owner-ui-matching-tiles-20261123.json
+          test -f "$path"
+          test "$(git diff-tree --no-commit-id --name-status -r HEAD -- "$path")" = "$(printf 'A\t%s' "$path")"
+          node scripts/authorize-owner-ui-release.mjs --validate --intent "$path"
+          echo "source_sha=$(node -p 'JSON.parse(require("node:fs").readFileSync("rebuild/approvals/qpueblo-owner-ui-matching-tiles-20261123.json","utf8")).sourceCommit')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.approval.outputs.source_sha }}
+          path: source
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require all five successful checks for the exact approved candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QP_SOURCE_SHA: ${{ steps.approval.outputs.source_sha }}
+        run: node control/scripts/check-publication-ci.mjs
+      - name: Confirm civic source registers and KOS gateways were not changed by the UI update
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --quiet 88dab8a9c32b01205f992d60fdca5119e8d4dcd7 -- public/data public/v2/now-2027.json public/v2/subjects.v1.json functions/api/kos
+          node scripts/build-v2-publication.mjs --check
+          node --test rebuild/tests/*.test.mjs
+          node scripts/check-v2-release.mjs
+          node scripts/check-v2-content-integrity.mjs
+          node scripts/check-site-inventory.mjs
+          node scripts/check-public-exposure.mjs
+          test ! -e .env && test ! -e .dev.vars
+          test -z "$(find public -type l -print)"
+      - name: Build the isolated public website and default-OFF KOS APIs
+        working-directory: source
+        run: |
+          node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-authorized"
+          node scripts/prepare-kos-functions.mjs --out "$RUNNER_TEMP/qp-kos-functions"
+      - name: Finalize owner approval; preserve independent-review disclaimers and rollback
+        run: |
+          node control/scripts/authorize-owner-ui-release.mjs --intent control/rebuild/approvals/qpueblo-owner-ui-matching-tiles-20261123.json --out "$RUNNER_TEMP/qp-authorized"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qpueblo-ui-approved-static
+          path: ${{ runner.temp }}/qp-authorized/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qpueblo-ui-approved-kos
+          path: ${{ runner.temp }}/qp-kos-functions/
+          if-no-files-found: error
+          retention-days: 30
+  deploy:
+    needs: prepare
+    if: needs.prepare.result == 'success'
+    environment: qpueblo-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qpueblo-ui-approved-static
+          path: ${{ runner.temp }}/qp-authorized
+      - uses: actions/download-artifact@v4
+        with:
+          name: qpueblo-ui-approved-kos
+          path: ${{ runner.temp }}/qp-kos-functions
+      - name: Verify deployed production is still the authorized rollback revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -H 'Cache-Control: no-cache' https://qpueblo.pages.dev/deployment-revision.json > "$RUNNER_TEMP/qp-previous-revision.json"
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const d=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-previous-revision.json"));assert.equal(d.target,"qpueblo");assert.equal(d.commit,"88dab8a9c32b01205f992d60fdca5119e8d4dcd7","Production changed since last approved readback; no overwrite");'
+      - name: Verify and stage ONLY original disabled-by-default research gateway functions
+        env:
+          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          node --input-type=module -e 'import fs from "node:fs";import path from "node:path";import crypto from "node:crypto";import assert from "node:assert/strict";const root=process.env.RUNNER_TEMP;const j=JSON.parse(fs.readFileSync(root+"/qp-kos-functions/kos-function-stage.json"));assert.equal(j.sourceCommit,process.env.SOURCE_SHA);assert.equal(j.defaultOff,true);assert.equal(j.noLegacyFunctionsIncluded,true);assert.deepEqual(j.allowedFunctions,["/api/kos/discover","/api/kos/paper"]);for(const f of j.functionPaths){assert(["functions/api/kos/discover.js","functions/api/kos/paper.js"].includes(f));const b=fs.readFileSync(root+"/qp-kos-functions/"+f);assert.equal(crypto.createHash("sha256").update(b).digest("hex"),j.sha256ByPath[f]);const dst=root+"/"+f;fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,b);}'
+      - name: Install pinned Cloudflare deploy client before secrets
+        run: npm install --prefix "$RUNNER_TEMP/qp-wrangler" --no-audit --no-fund wrangler@4.160.1
+      - name: Deploy only to the existing Q Pueblo Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-authorized/publication-package.json"));assert.equal(p.commit,process.env.SOURCE_SHA);assert.equal(p.publicationApproved,true);assert.equal(p.approvalKind,"OWNER_WEBSITE_CORRECTIONS");assert.equal(p.independentPrivacyReviewCertified,false);assert.equal(p.cleanRebuild,true);'
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/qp-wrangler/node_modules/.bin/wrangler" pages deploy qp-authorized --project-name=qpueblo --branch=main --commit-hash="$SOURCE_SHA"
+      - name: Confirm byte-for-byte production files and protective security headers
+        env:
+          SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            echo "Production readback pass $attempt"
+            if node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/qp-authorized" --sha "$SOURCE_SHA"; then
+              echo "Q_PUEBLO_LIVE_MATCHING_TILES_VERIFIED=true"
+              exit 0
+            fi
+            [[ "$attempt" -eq 6 ]] && exit 1
+            sleep 12
+          done
+      - name: Confirm live public research Functions do not authorize publishing
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict";const r=await fetch("https://qpueblo.pages.dev/api/kos/discover");assert.equal(r.status,200);const p=await r.json();assert.equal(p.publicPublication,false);'
+          node --input-type=module -e 'import assert from "node:assert/strict";const r=await fetch("https://qpueblo.pages.dev/api/kos/paper");assert.equal(r.status,200);const p=await r.json();assert.equal(p.publicationAuthorized,false);'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qpueblo-owner-ui-production-readback
+          path: release-audit/publication-readback.json
+          if-no-files-found: warn
+          retention-days: 60
