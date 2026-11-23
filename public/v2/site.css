@@ -255,12 +255,12 @@ header.site .brand img{width:43px;height:40px}
 }
 
 /* One current issues tile followed by the complete 5-by-5 subject grid. */
-#explore .current-issue-entry{display:grid;grid-template-columns:minmax(0,1fr);margin:.4rem 0 1.1rem}
-#explore .current-issue-entry .subject-tile.story-entry{min-height:182px}
-#explore .current-issue-entry .story-entry[data-scene="riverwalk"] .art{background-image:url("/assets/pueblo-entry-art.webp");background-position:center;background-size:cover}
+#explore .featured-entry{display:grid;grid-template-columns:minmax(0,1fr);margin:.4rem 0 1.1rem}
+#explore .featured-entry .subject-tile.story-entry{min-height:182px}
+#explore .featured-entry .story-entry[data-scene="steel"] .art{background-image:url("/assets/subject-icons/future.webp");background-position:center;background-size:contain;background-repeat:no-repeat;background-color:#121c38}
 #explore .all-subjects-title{margin:.8rem 0 .8rem;font-size:1.2rem;color:#ffecbd}
 #explore .story-entry[data-scene="kos"] .art{background-image:url("/assets/pueblo-report-art.webp");background-position:center;background-size:cover}
-@media(max-width:650px){#explore .current-issue-entry .subject-tile.story-entry{min-height:174px}}
+@media(max-width:650px){#explore .featured-entry .subject-tile.story-entry{min-height:174px}}
 
 /* Q Pueblo public-answer reading layer: clear text, optional evidence, mobile-first. */
 .qp-ask-inline{background:linear-gradient(135deg,#243b63,#2c2152);border:1px solid #8de5df;border-radius:15px;padding:1.15rem 1.3rem;margin:1.2rem 0}
@@ -362,13 +362,35 @@ header.site .nav-links a[href$="legal.html"]{display:none} /* legal details rema
  header.site .nav-links a{white-space:nowrap;font-size:.88rem;padding:.43rem .56rem}
  header.site a.brand img{width:43px;height:43px}
 }
-/* The featured illustration must be ONE native-aspect panoramic scene, not a
-   12-panel sprite stretched over the full-width tile. */
-#explore .current-issue-entry .story-entry[data-scene="riverwalk"] .art{
- background-image:url("/assets/pueblo-riverwalk-hero.webp");
- background-repeat:no-repeat;background-position:center;background-size:cover;
- filter:saturate(1.06) contrast(1.04);
+/* Featured AI illustration uses one existing approved image at its native
+   proportions; text occupies a readable neighboring area, not an art collage. */
+#explore .featured-entry .subject-tile.story-entry{min-height:225px;background:linear-gradient(100deg,#162a50,#242045)}
+#explore .featured-entry .story-entry[data-scene="steel"] .art{
+ background-image:url("/assets/subject-icons/future.webp");
+ background-size:contain;background-position:15% center;background-repeat:no-repeat;
+ width:48%;right:auto;left:0;background-color:transparent;filter:saturate(1.08);
+}
+#explore .featured-entry .story-entry::before{background:linear-gradient(90deg,transparent 0%,#14213e88 43%,#111c38ed 64%,#111c38f7 100%)}
+#explore .featured-entry .story-entry .tile-body{width:58%;margin-left:auto;margin-right:0;align-items:flex-start;text-align:left;justify-content:center;padding:1rem 2rem}
+#explore .featured-entry .story-entry .tile-title{font-size:clamp(1.25rem,2vw,1.85rem)}
+#explore .featured-entry .story-entry .tile-question{font-size:clamp(.9rem,1.2vw,1.06rem)}
+@media(max-width:640px){
+ #explore .featured-entry .subject-tile.story-entry{min-height:212px}
+ #explore .featured-entry .story-entry[data-scene="steel"] .art{width:100%;opacity:.55;background-position:left center}
+ #explore .featured-entry .story-entry::before{background:linear-gradient(90deg,#101a35ab,#101a35e8 55%,#101a35ed)}
+ #explore .featured-entry .story-entry .tile-body{width:100%;max-width:100%;padding:1rem 1.2rem 1rem 35%;margin:0;align-items:flex-start;text-align:left}
+ #explore .featured-entry .story-entry .tile-title{font-size:1.18rem}
 }
 .hero-banner img{display:block;width:100%;height:auto;object-fit:contain;object-position:center;max-height:none}
 .kos-query-options select{width:100%;min-height:44px}
 .kos-query-options .micro{margin:.4rem 0 .1rem;font-size:.88rem;line-height:1.48}
+
+/* Public indexes are deliberately collapsed until requested; listed records
+   use existing source-linked public navigation, not a new tracking service. */
+.qp-index-directory .qp-index-group{border:1px solid #789dac;border-radius:12px;padding:1rem 1.2rem;margin:1rem 0;background:linear-gradient(110deg,#243758,#292147)}
+.qp-index-directory summary{cursor:pointer;font-weight:800;font-size:1.08rem;color:#ffe6ab}
+.qp-index-count{font-size:.9rem;font-weight:550;color:#c5ede7}
+.qp-index-list{columns:2;column-gap:2rem;max-height:550px;overflow:auto;padding-left:1.3rem}
+.qp-index-list li{break-inside:avoid;line-height:1.4;margin:0 0 .6rem}
+.qp-index-record-status{font-size:.79rem;color:#e3d0e9}
+@media(max-width:640px){.qp-index-list{columns:1;max-height:480px}.qp-index-directory .qp-index-group{padding:.85rem}}
