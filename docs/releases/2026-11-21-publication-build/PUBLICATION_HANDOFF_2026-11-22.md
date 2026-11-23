@@ -1,5 +1,7 @@
 # Q Pueblo — production-release handoff (2026-11-22)
 
+> HISTORICAL HANDOFF, superseded by PR #119's one-page Top 10 summary model. The eleven-report queue and old candidate SHA below are retained for provenance only, NOT as actionable release blockers. See the current deployment procedure and source checks.
+
 **Authorization request:** Site owner has instructed the team to publish the new Q Pueblo website and retain all of the KOS/search/report builds. **No fact-checking, named editorial signature, secrets access or production-environment confirmation was supplied by that instruction alone.** Do not counterfeit a human attestation or bypass the protected workflow.
 
 **Repo:** `Q10ai/q-pueblo-` · **Candidate:** PR #113 (`q-pueblo/clean-kos-every-tile-2026-11-22`) layered on PR #112 and parent PR #110.  

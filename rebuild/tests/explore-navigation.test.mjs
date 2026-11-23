@@ -58,7 +58,7 @@ test("the four guidance levels expose real topic and issue destinations",()=>{
 test("all related issues and subject topic paths resolve in the saved evidence inventory",()=>{
  const ids=new Set(issues.map(i=>i.slug));
  assert.equal(ids.size,issues.length);
- assert.equal(issues.length,11);
+ assert.equal(issues.length,10);
  for(const s of subjects){
   assert(s.slug!=="now");
   assert(s.subtopics.length>=4);

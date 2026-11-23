@@ -10,13 +10,10 @@ const routes=[
  {name:"home",path:"/v2/index.html",h1:"Know Pueblo. Help shape its future."},
  {name:"now",path:"/v2/now.html",h1:"What’s Happening Now"},
  {name:"ask-kos",path:"/v2/kos/ask.html",h1:"Ask KOS. Start with an answer."},
- {name:"trust",path:"/v2/issue.html?issue=public-trust-transition-2027",h1:"Can residents trust Pueblo's government decisions and spending?"},
- {name:"jobs",path:"/v2/issue.html?issue=regional-jobs-coordination-2027",h1:"How can Pueblo attract major employers without losing opportunities to fragmentation?"},
  {name:"economy",path:"/v2/subject.html?subject=economy",h1:"Jobs, Business & Industry"},
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
  ,{name:"library",path:"/v2/library.html",h1:"Search Pueblo research"}
  ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Research collections and open gaps"}
- ,{name:"static-budget",path:"/v2/read/issue-county-budget-2027.html",h1:"Pueblo County's 2027 budget: what will actually be funded?"}
 ];
 const widths=[390,768,1440],out=[],errors=[],offline=[];
 fs.mkdirSync("release-audit/screenshots",{recursive:true});
@@ -121,7 +118,7 @@ try{
       await input.fill('county budget');
       await page.locator('#library-collection').selectOption('current');
       await page.getByRole('button',{name:'Search research',exact:true}).click();
-      await page.waitForFunction(()=>document.querySelector('#library-results a')?.getAttribute('href')?.includes('/v2/read/issue-'));
+      await page.waitForFunction(()=>document.querySelector('#library-results a')?.getAttribute('href')?.includes('/v2/now.html#issue-'));
       if(!(await page.locator('#library-results a').count()))issues.push('archive-search-no-results');
       await input.fill('zzzzzzzzzzzzzzzzzz');
       await page.getByRole('button',{name:'Search research',exact:true}).click();

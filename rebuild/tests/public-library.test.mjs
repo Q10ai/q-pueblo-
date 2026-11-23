@@ -22,18 +22,22 @@ test('search finds full public reading text, restricts collections and preserves
  assert(search.search(prepared,'budget','entities').hits.every(h=>h.doc.collections.includes('entities')));
  assert(index.documents.some(d=>d.collections.includes('pages')&&d.text.length>10000),'full reading text retained');
  assert(index.documents.filter(d=>d.collections.includes('entities')).every(d=>d.edition===null));
- assert(index.documents.some(d=>d.url==='/v2/read/issue-sheriff-staffing-2027.html'&&/unincorporated/i.test(d.text)));
- assert(search.search(prepared,'unincorporated','current').hits.some(h=>h.doc.url==='/v2/read/issue-sheriff-staffing-2027.html'));
+ assert(index.documents.some(d=>d.url==='/v2/now.html#issue-sheriff-staffing-2027'&&/unincorporated/i.test(d.text)));
+ assert(search.search(prepared,'unincorporated','current').hits.some(h=>h.doc.url==='/v2/now.html#issue-sheriff-staffing-2027'));
 
 });
-test('new reading pages expose content, sources and gaps without JavaScript',()=>{
+test('one Top 10 page exposes dated summaries, original sources and expandable details without JavaScript',()=>{
  const watch=load('v2/now-2027.json');
- for(const issue of [...watch.items,...watch.secondaryItems]){
-  const html=fs.readFileSync('public/v2/read/issue-'+issue.slug+'.html','utf8');
-  assert(html.includes('id="sources"')&&html.includes('id="options"'));
-  assert(!html.includes('<script'),'static issue reading requires no scripts');
-  for(const src of issue.sources)assert(html.includes(src.url.replaceAll('&','&amp;')));
+ const now=fs.readFileSync('public/v2/now.html','utf8');
+ assert.equal(watch.items.length,10);
+ assert.equal(watch.secondaryItems.length,0);
+ assert(!now.includes('<script'),'Top 10 summaries must work without JavaScript');
+ for(const issue of watch.items){
+  assert(now.includes('id="issue-'+issue.slug+'"'),'Missing topic anchor '+issue.slug);
+  assert(now.includes('Read the outline, explanations and original sources'));
+  for(const src of issue.sources)assert(now.includes(src.url.replaceAll('&','&amp;')),'Missing original source '+issue.slug);
  }
+ assert(!fs.readdirSync('public/v2/read').some(f=>f.startsWith('issue-')));
  const reconciliation=load('v2/reconciliation.v1.json');
  assert.equal(reconciliation.crosswalkStates['id-match-scope-review'],10);
  assert(reconciliation.unmappedHistoricalSourceRecords.length>0);

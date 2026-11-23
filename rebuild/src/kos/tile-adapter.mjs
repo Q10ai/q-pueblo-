@@ -24,7 +24,7 @@ export function buildTileKOSProjection({slug,entries,subjects,watch,packet=null}
  assert(Array.isArray(subjects)&&subjects.length===25,'Exact 25 v2 subject identities required');
  assert(entries[0]?.slug==='now'&&unique(entries.map(e=>e.slug)),'Entry identity or order mismatch');
  assert(watch&&Array.isArray(watch.items)&&watch.items.length===10&&
-  Array.isArray(watch.secondaryItems)&&watch.secondaryItems.length===1,'Expected Top 10 plus separately identified secondary research');
+  Array.isArray(watch.secondaryItems)&&watch.secondaryItems.length===0,'Expected ten summaries, no standalone issue reports');
  const entry=entries.find(e=>e.slug===slug);
  assert(entry&&publicSafeText(entry.question)&&publicSafeText(entry.story),'Tile has no authored v2 story');
  const subject=subjects.find(s=>s.slug===slug);
@@ -40,7 +40,7 @@ export function buildTileKOSProjection({slug,entries,subjects,watch,packet=null}
   category:featuredSet.has(i.id)?'FEATURED':'SECONDARY',
   sourceCount:i.sources.length,
   publicSourceURLs:i.sources.filter(s=>typeof s.url==='string'&&s.url.startsWith('https://')).map(s=>s.url),
-  publicReadingUrl:'/v2/read/issue-'+i.slug+'.html',
+  publicReadingUrl:'/v2/now.html#issue-'+i.slug,
   reviewState:'EDITORIAL_RECHECK_REQUIRED'
  }));
  let research=null;

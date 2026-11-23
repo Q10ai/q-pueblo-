@@ -18,7 +18,7 @@ test('one distinct clean KOS context exists for each of the 26 authored homepage
   assert(p.methods.length>=14);
   assert(fs.existsSync('public/v2/kos/'+p.slug+'.html'));
   assert(fs.readFileSync('public/v2/index.html','utf8').includes('href="/v2/kos/'+p.slug+'.html"'));
-  assert(p.currentStories.every(i=>i.publicReadingUrl.startsWith('/v2/read/issue-')));
+  assert(p.currentStories.every(i=>i.publicReadingUrl.startsWith('/v2/now.html#issue-')));
  }
  assert.equal(projections[0].issueCounts.featured,10);
  assert.equal(projections[0].issueCounts.secondary,0);

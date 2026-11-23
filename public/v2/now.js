@@ -3,7 +3,7 @@
 const root=document.getElementById("now-root");
 const node=(name,text,cls)=>{const e=document.createElement(name);if(text!=null)e.textContent=String(text);if(cls)e.className=cls;return e;};
 const line=(parent,text,cls)=>parent.append(node("p",text,cls));
-const anchor=(title,slug)=>{const a=node("a",title,"read");a.href="/v2/read/issue-"+encodeURIComponent(slug)+".html";return a;};
+const anchor=(title,slug)=>{const a=node("a",title,"read");a.href="/v2/now.html#issue-"+encodeURIComponent(slug);return a;};
 const importance=item=>{
  const labels={"TO_MONITOR":"Effect requires verification","CONFIRMED_RULE":"Applicable rule","CONFIRMED_SCOPE":"Institutional scope","PROPOSAL":"Proposed, not final"};
  return (item.impact||[]).map(([level,note,code])=>level+": "+(labels[code]||"Under review")).join(" · ");

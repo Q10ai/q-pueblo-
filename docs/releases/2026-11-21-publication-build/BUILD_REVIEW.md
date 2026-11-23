@@ -1,5 +1,7 @@
 # Q Pueblo publication build — November 21, 2026
 
+> HISTORICAL BUILD RECORD, superseded by the summary-only Top 10 release candidate in PR #119. Previous eleven-report requirements and counts below describe the prior version; do not use them as current deployment instructions. The active procedure is `DEPLOY-CLOUDFLARE.md` and the current code.
+
 Engineering candidate for PR #110. Publication is not approved by this document.
 
 ## Reader-facing work completed

@@ -15,9 +15,9 @@ const selected=levels.groups.flatMap(g=>g.slugs);
 assert.equal(subjects.length,25);
 assert.equal(visible.size,26);
 assert.equal(stories.length,26);
-assert.equal(issues.length,11);
+assert.equal(issues.length,10);
 assert.equal(watch.items.length,10);
-assert.equal(watch.secondaryItems.length,1);
+assert.equal(watch.secondaryItems.length,0);
 assert.equal(selected.length,26);
 assert.equal(new Set(selected).size,26);
 assert.deepEqual(new Set(selected),visible);
@@ -65,4 +65,4 @@ const report={
 fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(path.join(dir,"v2-review-queue.json"),JSON.stringify({schema:"qp.v2.review-queue.v1",asOf:latest,queue},null,2)+"\n");
 fs.writeFileSync(path.join(dir,"v2-readiness.json"),JSON.stringify(report,null,2)+"\n");
-console.log(JSON.stringify({result:report.verdict,entrances:26,issues:11,uniqueSources:sourceURLs.size,overdue,soonestReviewDue:queue[0]?.reviewDue},null,2));
+console.log(JSON.stringify({result:report.verdict,entrances:26,issues:10,uniqueSources:sourceURLs.size,overdue,soonestReviewDue:queue[0]?.reviewDue},null,2));
