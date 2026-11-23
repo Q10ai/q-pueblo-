@@ -66,6 +66,27 @@ try{
       if(await page.locator(".story-entry .tile-description").count()!==26)issues.push("missing-plain-story-descriptions");
       const hero=page.locator(".hero-banner img");
       if(await hero.count()!==1||await hero.evaluate(el=>el.naturalWidth<600))issues.push("pueblo-hero-failed");
+      const bannerMetrics=await page.evaluate(()=>{
+       const banner=document.querySelector('.qp-top-masthead'),head=document.querySelector('header.site'),intro=document.querySelector('.hero-intro');
+       const last=document.querySelector('#explore .subject-grid>.subject-tile:last-child'),grid=document.querySelector('#explore .subject-grid');
+       return {
+        banner:banner?.getBoundingClientRect().toJSON(),
+        head:head?.getBoundingClientRect().toJSON(),
+        intro:intro?.getBoundingClientRect().toJSON(),
+        last:last?.getBoundingClientRect().toJSON(),
+        grid:grid?.getBoundingClientRect().toJSON(),
+        brandLogo:document.querySelector('header.site .brand img')?.naturalWidth||0
+       };
+      });
+      if(!bannerMetrics.banner||!bannerMetrics.head||!bannerMetrics.intro||bannerMetrics.banner.top>3
+       ||bannerMetrics.banner.bottom>bannerMetrics.head.top+3||bannerMetrics.head.bottom>bannerMetrics.intro.top+3)
+       issues.push("panorama-not-first-at-site-top");
+      if(bannerMetrics.brandLogo<48)issues.push("header-round-logo-missing");
+      if(width<=650){
+       if(bannerMetrics.banner?.height<170)issues.push("mobile-banner-too-short");
+       if(!bannerMetrics.grid||!bannerMetrics.last||Math.abs(bannerMetrics.last.width-bannerMetrics.grid.width)>4)
+        issues.push("orphan-final-tile-not-full-width");
+      }
       const features=await page.locator(".change-card").count();
       if(features!==0)issues.push("Now-must-be-a-tile-not-home-section");
       const search=page.locator("#subject-search");
