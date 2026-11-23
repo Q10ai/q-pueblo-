@@ -116,7 +116,7 @@ put('v2/now.html',now);
 let sitemap=read('sitemap.xml').replace(/<url><loc>https:\/\/qpueblo\.pages\.dev\/v2[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>\s*/g,'');
 sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+watch.asOf+'</lastmod></url>').join('\n')+'\n</urlset>');
 put('sitemap.xml',sitemap);
-const manifest={schema:'qp.v2.publication-build.v1',asOf:watch.asOf,automaticPublication:false,humanEditorialApproval:'PENDING',engineeringBuild:'STATIC_REVIEW_CANDIDATE',generatedReadingPages:subjects.length+issues.length,searchEntries:documents.length,counts:inv.counts,collectionBoundary:index.countBoundary,generatedFiles:[...outputs].filter(([p])=>p!=='sitemap.xml').map(([file,content])=>({file,sha256:hash(content)}))};
+const manifest={schema:'qp.v2.publication-build.v1',asOf:watch.asOf,automaticPublication:false,humanEditorialApproval:'PENDING',engineeringBuild:'STATIC_REVIEW_CANDIDATE',generatedReadingPages:subjects.length,topTenSummaries:issues.length,searchEntries:documents.length,counts:inv.counts,collectionBoundary:index.countBoundary,generatedFiles:[...outputs].filter(([p])=>p!=='sitemap.xml').map(([file,content])=>({file,sha256:hash(content)}))};
 put('v2/publication-build.v1.json',JSON.stringify(manifest,null,2)+'\n');
 let failures=0;
 for(const [file,content] of outputs){
