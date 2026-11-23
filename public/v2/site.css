@@ -517,30 +517,30 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  background:#15243e;border:2px solid #f4ce82;border-radius:16px;
  box-shadow:inset 0 0 0 1px #ffecc353,0 5px 16px #020a1c80
 }
-#explore .qp-q10-picture-tile .qp-q10-main-link{
+#explore .qp-q10-service-card .qp-q10-main-link{
  position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;
  justify-content:flex-end;color:#fff;text-decoration:none;overflow:hidden
 }
-#explore .qp-q10-picture-tile .qp-q10-tile-art{
+#explore .qp-q10-service-card .qp-q10-tile-art{
  position:absolute;inset:0;z-index:-2;display:block;
  background:#15243e url("/assets/subject-icons/research-tools.webp") center / cover no-repeat;
  filter:saturate(1.14) contrast(1.06)
 }
-#explore .qp-q10-picture-tile .qp-q10-main-link::before{
+#explore .qp-q10-service-card .qp-q10-main-link::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(180deg,#0610270a 12%,#06102735 36%,#061027b8 72%,#061027f2 100%)
 }
-#explore .qp-q10-picture-tile .qp-q10-tile-body{
+#explore .qp-q10-service-card .qp-q10-tile-body{
  position:relative;z-index:1;width:100%;margin-top:auto;
  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
  gap:.29rem;padding:2rem .6rem 3.7rem;text-align:center
 }
-#explore .qp-q10-picture-tile .tile-title{
+#explore .qp-q10-service-card .tile-title{
  font:850 clamp(.94rem,1.4vw,1.15rem)/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  text-transform:uppercase;letter-spacing:.015em;color:#fff4d9;
  text-shadow:0 2px 5px #010714,0 0 13px #010714
 }
-#explore .qp-q10-picture-tile .tile-question{
+#explore .qp-q10-service-card .qp-q10-tile-question{
  display:block;font-size:.78rem;font-weight:680;line-height:1.22;color:#fff;
  text-shadow:0 2px 5px #010714
 }
@@ -560,24 +560,24 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #explore .qp-q10-service-card :is(a):focus-visible{
  outline:3px solid #fff2b5;outline-offset:-3px
 }
-#explore .qp-q10-picture-tile:has(a:hover){
+#explore .qp-q10-service-card:has(a:hover){
  border-color:#fff1b4;
  box-shadow:inset 0 0 0 1px #fff1b4,0 0 20px #ffd78599,0 11px 25px #03091b9c
 }
 #explore .subject-grid:has([data-entry-card][hidden])>.qp-q10-service-card{display:none}
 @media(max-width:650px){
  #explore .subject-grid>.qp-q10-service-card{min-height:215px}
- #explore .qp-q10-picture-tile .qp-q10-tile-body{padding:1.3rem .42rem 3.6rem}
- #explore .qp-q10-picture-tile .tile-title{font-size:.96rem}
- #explore .qp-q10-picture-tile .tile-question{font-size:.74rem}
+ #explore .qp-q10-service-card .qp-q10-tile-body{padding:1.3rem .42rem 3.6rem}
+ #explore .qp-q10-service-card .tile-title{font-size:.96rem}
+ #explore .qp-q10-service-card .qp-q10-tile-question{font-size:.74rem}
  #explore .qp-q10-service-actions{left:.35rem;right:.35rem;bottom:.4rem;gap:.22rem}
  #explore .qp-q10-service-actions a{min-height:43px;font-size:.69rem;padding:.2rem .1rem}
 }
 @media(max-width:390px){
  #explore .subject-grid>.qp-q10-service-card{min-height:200px}
- #explore .qp-q10-picture-tile .tile-title{font-size:.83rem}
- #explore .qp-q10-picture-tile .tile-question{font-size:.69rem}
- #explore .qp-q10-picture-tile .qp-q10-tile-body{padding-bottom:3.5rem}
+ #explore .qp-q10-service-card .tile-title{font-size:.83rem}
+ #explore .qp-q10-service-card .qp-q10-tile-question{font-size:.69rem}
+ #explore .qp-q10-service-card .qp-q10-tile-body{padding-bottom:3.5rem}
 }
 
 /* Q10ASI portable Prompt Builder: an actual browser-only tool, not a teaser. */
