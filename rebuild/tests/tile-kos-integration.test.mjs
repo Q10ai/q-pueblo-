@@ -65,7 +65,9 @@ test('one Now tile and the 25 full-surface subject cards follow mockup order',()
   assert(body.includes('class="tile-body"'),'tile heading and question must be part of the anchor');
   assert(url.startsWith('/v2/kos/')&&url.endsWith('.html'));
  }
- assert(html.indexOf('id="subject-search"')<start,'search belongs immediately before the tile grid');
+ assert(html.indexOf('id="subject-search"')>end,'search and answers follow all 26 tiles as specified');
+ assert(html.indexOf('id="ask-q-inline"')>end,'question form is after 26 tiles');
+ assert(html.indexOf('How to use it:')<start,'short how-to guide precedes 26 entry tiles');
  assert(html.indexOf('id="guided-explorer"')>end,'optional guided drilldown follows, not interrupts, the visual tile grid');
  const css=fs.readFileSync('public/v2/site.css','utf8');
  assert(css.includes('/* 2026-11-22: Original-image full-surface KOS category tiles; the entire illustration is the link. */'));
