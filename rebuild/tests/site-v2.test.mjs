@@ -74,7 +74,7 @@ test("no old homepage assets or private research engine details are exposed in p
  assert(!home.includes("adapters:"));
  assert(read("../../public/v2/issue.html").includes("./detail.js"));
  assert(read("../../public/v2/subject.html").includes("./detail.js"));
- assert(read("../../public/v2/detail.js").includes("Legacy Learning, Quilt and questions to explore"));
+ assert(read("../../public/v2/detail.js").includes("Legacy Learning, Interconnections and questions to explore"));
  assert(read("../../public/v2/site.js").includes("data-entry-card"));
 });
 
