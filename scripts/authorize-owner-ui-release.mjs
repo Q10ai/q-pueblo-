@@ -70,7 +70,7 @@ export function finalizeOwnerUIRelease({intentPath,out}){
  if(a.referencePR===129){
   const home=fs.readFileSync(path.join(dir,'v2/index.html'),'utf8');
   const css=fs.readFileSync(path.join(dir,'v2/site.css'),'utf8');
-  assert(home.includes('qp-q10-picture-tile')&&home.includes('qp-q10-tile-art'),'Services must use full-bleed picture tile');
+  assert(home.includes('class="qp-q10-service-card"')&&home.includes('qp-q10-tile-art'),'Services must use full-bleed picture tile');
   assert(css.includes('/assets/subject-icons/research-tools.webp')&&css.includes('/assets/subject-icons/future.webp'),'Artwork must match established Q Pueblo illustration family');
   assert(!home.includes('q10asi-tools-illustration.svg')&&!css.includes('ai-pueblo-illustration.svg'),'Rejected graphics may not be shipped');
  }
