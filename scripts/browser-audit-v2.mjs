@@ -54,6 +54,37 @@ try{
     if(r.name==="home"){
       const count=await page.locator("[data-entry-card]").count();
       if(count!==26)issues.push("missing-entry-tiles");
+      const builder=page.locator('#qp-prompt-form'),promptOut=page.locator('#qp-prompt-output');
+      if(await builder.count()!==1)issues.push('q10-prompt-builder-not-on-homepage');
+      else {
+       const placement=await page.evaluate(()=>({
+        tiles:document.querySelector('#explore .subject-grid')?.getBoundingClientRect().bottom,
+        prompt:document.querySelector('#q10-prompt-builder')?.getBoundingClientRect().top,
+        search:document.querySelector('#ask-and-search')?.getBoundingClientRect().top
+       }));
+       if(!(placement.tiles<placement.prompt&&placement.prompt<placement.search))
+        issues.push('q10-prompt-builder-must-follow-tiles-and-precede-search');
+       await page.locator('[data-qp-example="money"]').click();
+       const text=await promptOut.inputValue();
+       if(!text.includes('proposed')&&!text.includes('authorized')&&!text.includes('actually delivered'))issues.push('q10-builder-example-content-missing');
+       if(!text.includes('original sources')||!text.includes('Human control'))issues.push('q10-builder-source-and-authority-guards-missing');
+       if(await page.locator('#qp-prompt-copy').isDisabled())issues.push('q10-builder-copy-disabled-after-build');
+       await page.locator('#qp-prompt-question').fill('Explain a local health-care proposal and the public records needed to check it.');
+       await page.locator('#qp-prompt-goal').selectOption('compare');
+       await page.locator('#qp-prompt-format').selectOption('visual');
+       await page.locator('#qp-prompt-build').click();
+       const customized=await promptOut.inputValue();
+       if(!customized.includes('health-care proposal')||!customized.includes('comparison')&&!customized.includes('Compare')||!customized.includes('timeline'))issues.push('q10-builder-customize-failed');
+       await promptOut.fill('My personally edited and deliberately retained prompt.');
+       if(!((await promptOut.inputValue()).includes('personally edited')))issues.push('q10-builder-editing-failed');
+       await page.locator('#qp-prompt-destination').fill('https://example.org/ai');
+       const chosen=await page.locator('#qp-prompt-open-destination').getAttribute('href');
+       if(chosen!=='https://example.org/ai'||chosen.includes('personally')||chosen.includes('health-care'))issues.push('q10-builder-destination-not-private');
+       await page.locator('#qp-prompt-destination').fill('javascript:alert(1)');
+       if(await page.locator('#qp-prompt-open-destination').getAttribute('href'))issues.push('q10-builder-untrusted-scheme-not-blocked');
+       await page.locator('#qp-prompt-reset').click();
+       if((await promptOut.inputValue()).length||!(await page.locator('#qp-prompt-copy').isDisabled()))issues.push('q10-builder-reset-failed');
+      }
        const order=await page.evaluate(()=>({
          intro:document.querySelector('.hero-intro')?.getBoundingClientRect().top||0,
          tiles:document.querySelector('.subject-grid')?.getBoundingClientRect().top||0,
