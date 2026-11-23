@@ -20,111 +20,111 @@
   "generatedFiles": [
     {
       "file": "v2/read/subject-governance.html",
-      "sha256": "cb1bd64589a8f1e427877092f245e4ce741c5fe0cd351c467c48b7a7a612528e"
+      "sha256": "db40395955ccff59eee0c32ef52f5c52b6e0282e8c6bd15d0e603f4a49ecb4b2"
     },
     {
       "file": "v2/read/subject-ai.html",
-      "sha256": "e67c359a3e99086b9fdf23433c30610db44d37a2ed377410eb6c63825e2e20e1"
+      "sha256": "6b1a8c672a859b8fcf9e305de05276d187e7aaaa47523dffc6991b7af830de12"
     },
     {
       "file": "v2/read/subject-money.html",
-      "sha256": "c04401204a849b203285f5493fc0f83cc9def780fc7ccffe25f9cb83e67ef4a1"
+      "sha256": "401ca91dd2825ec2a88fcd49e9080d75385de9305bdf2880ebc64ca49c5c56aa"
     },
     {
       "file": "v2/read/subject-water.html",
-      "sha256": "421c0f077ced4e808f11bb3b6f81fead82c552f11530261f8c1528096e9223d5"
+      "sha256": "9607848b7b524c0cc300d383a3be6be2d035de361995141f840c2772e9482845"
     },
     {
       "file": "v2/read/subject-energy.html",
-      "sha256": "344de100738fa6704d5acf309f780d5287c8d41447915d85ae668382647f7c0d"
+      "sha256": "39d468680d0ca00504a01920eed858ae3a51c82289a54d53538e8523de6426a2"
     },
     {
       "file": "v2/read/subject-help.html",
-      "sha256": "1362c4e2e9cd3b7c63dc5b3121cbb849f78e6d565031cc16f3fed8c0f389a363"
+      "sha256": "ce8d61942ec1371583df1a626258a99d5a2c580cd7a723544392c5cc8db05067"
     },
     {
       "file": "v2/read/subject-economy.html",
-      "sha256": "3840b5c6986f0f6ca5388935375290b3c348666eb8fe9e7a989d3fc517c1b1e1"
+      "sha256": "78c640971480a8e1a1fd2132dbaa81831128dbb4de1bce7935d9ae9e70f03eb2"
     },
     {
       "file": "v2/read/subject-housing.html",
-      "sha256": "5ce678ac418ad049f4337c0ca87b2b5fae855d6812b1f0a2286b8a6539a96180"
+      "sha256": "099c6597a66bc73b024781c7399c8bcecc6941eac75b6b4605440d297f1aacf6"
     },
     {
       "file": "v2/read/subject-healthcare.html",
-      "sha256": "f7017a199119c3e5c57930332cc26b86b3ed23ff339272b492687febee566cc4"
+      "sha256": "c7f459cb7a6a18d72436da7848c0fb4a0fce6d13b62aca016ca825c70874701f"
     },
     {
       "file": "v2/read/subject-social.html",
-      "sha256": "a111382da2624e00399ae2af5a8278f4f88c28447d2e81cb030c20e7cd262fb8"
+      "sha256": "1b3031b6b66c7033be93baa21ef3088425ea721944835138cba84906a32e138a"
     },
     {
       "file": "v2/read/subject-education.html",
-      "sha256": "32592f08198e012e02be894bfccad5d12faa04f16a8f3bc8235e2604c5d8c1f8"
+      "sha256": "c0a3952ecdb203278fb08bafb5d628aa1fe9051938e989f44a528a7423d27317"
     },
     {
       "file": "v2/read/subject-safety.html",
-      "sha256": "fb3b5b1fb5c520d50ab700a8bd97ecf3d18ab3307a67be69113e70a4f3dbdb5b"
+      "sha256": "524b56215bc95351f06b3d5cf9e1d169bd87c939ac1c481b8d342dae198cb058"
     },
     {
       "file": "v2/read/subject-law.html",
-      "sha256": "88a7f94778660775cb84b9a1d7386f96ffeef31a3a0d1f09d1452b911ccefd77"
+      "sha256": "fef343aca9cd5be84e7bb599bb395fba260edb2e37954ba4a33afd4995af2e04"
     },
     {
       "file": "v2/read/subject-infrastructure.html",
-      "sha256": "117d56a9bbe32ba4e43621eac86e338c87c5aa7d90443730ca6bdb0a2c94089f"
+      "sha256": "dc33bb1a9e5ae63103db571352f6deb6b1a6c9ce48aeeaa6280fa29c1adc3ad0"
     },
     {
       "file": "v2/read/subject-agriculture.html",
-      "sha256": "7308454d5107dfc75e57db5179eceae844d855c25ac1e3b6854076309d1e083f"
+      "sha256": "38bf018e9e3d8e1bc9b373ef574b294dd550c4ba7c3c41f4561d2230b1c36abd"
     },
     {
       "file": "v2/read/subject-environment.html",
-      "sha256": "f50bcd18b15e12a31d7ef0f8a85662ea8a4ecef1bf1e56f538e745e1df27736e"
+      "sha256": "193af9d91045315c02b3a9fd5321b0f7025614c79dc7c43df1f690ee9e57a280"
     },
     {
       "file": "v2/read/subject-state-federal.html",
-      "sha256": "77af5a9a532f5ebb9c7afdbe8042bbf270b74ffa12e5ac5e78300144b42f593c"
+      "sha256": "d9f25c1e291c8c1f4818c10ceaf7631e6629de7081c41355d4c532bf2927faed"
     },
     {
       "file": "v2/read/subject-recreation.html",
-      "sha256": "16210280d42c2fa3e4a6298aaf8f0ecfb20ce88661b964a8e7439f02124cde4d"
+      "sha256": "00baa045ccc300bb01661e2478181a892a0e704bfef11b4d2168b691541682de"
     },
     {
       "file": "v2/read/subject-culture.html",
-      "sha256": "bb76924f5f38aae506c0f66a5fbefcb9a738705353851987b771bb5ea50d7f0d"
+      "sha256": "02febb326dfa93a3b44e337a588103d8d95f7b1883c5a01403c1091632da00ec"
     },
     {
       "file": "v2/read/subject-history.html",
-      "sha256": "fb846dfc89d961a6bc87dbe4b354939ebf040f19b7e72b915953706458f55ade"
+      "sha256": "5d22c1ca66c0b9c8962962c32d127e4785ad6cb07f2174a5db6d75ebb8c7b12b"
     },
     {
       "file": "v2/read/subject-places.html",
-      "sha256": "0c54bcf918f13003ad5cbf43c2a8ff416f81e3bd28f1ce64e0b9129388a4faa2"
+      "sha256": "eafd9fb184ab59a15f4c97568a1f98a413b3b744169b80680494931c03087e8c"
     },
     {
       "file": "v2/read/subject-media.html",
-      "sha256": "c96e78a9977fdd5c5942f0c61484eef17d15b6d4eb3abaafe6b5193f4cb466de"
+      "sha256": "54045ad008e19017d141b598cfc167aea3ff835c10c77a349ffbeb4b20811c13"
     },
     {
       "file": "v2/read/subject-solutions.html",
-      "sha256": "94951109711d50867e977d93f33543af8a48168247268ed72f9b7a150f87841e"
+      "sha256": "12ce551936f0b5a299757392aa4efa02ff7c87ce061e2b6abc5d39b61c063395"
     },
     {
       "file": "v2/read/subject-ai-rights.html",
-      "sha256": "926a210294cca3ae142f7484094707bea9983cb6d87828a4a5c31b36b925dc41"
+      "sha256": "a754cf29ec75d8ba895655a7bb8eb69a26b4eadd446121d2b3071bf32f3e9bf0"
     },
     {
       "file": "v2/read/subject-kos.html",
-      "sha256": "c0a4d9245b8e96642eed0ce259bd5caee18318f80269431124e4d24601d7af54"
+      "sha256": "c82a83b7c17cc5e30b01e75aefdedf1bb7338efc3a5e0b424c8d0f8199569b64"
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "7ce8f08f09f451e0493c386bded564e7b333a0501b23d33d6d391dd17b050b2b"
+      "sha256": "80d98aeb1219ac5de0a3702883824d187e48ed7b1546bc8ea400f2d5dd0f0415"
     },
     {
       "file": "v2/library.html",
-      "sha256": "1f5eaaa391e80952525fcfaa525c0e91cdb36a971e01a0935edcc4fa0b03b59b"
+      "sha256": "4e37f2f9b4c5d73ab7fe34ecb56f093f4e666af777bea248752f08343c3557c5"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -136,11 +136,11 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "a6be4b66ab32f43977059005ffde2a0acd3fc641ba5492a40fbf16a7a4d2a584"
+      "sha256": "2dc3e3c8af7ed346fb60ba7115e5819db0689180d917fc6ef8c252b002e59208"
     },
     {
       "file": "v2/now.html",
-      "sha256": "5d91360f5c1b4aee9d54f2f7d45b3c93b5ebcec0c514bdeff6592aebc26db58a"
+      "sha256": "60dbe71f8460fd7f60d04ec53bef218ebbc4188460fde9369a49d306f7deed23"
     }
   ]
 }
