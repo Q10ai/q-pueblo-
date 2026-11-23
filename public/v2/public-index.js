@@ -6,12 +6,11 @@
  if(!groups.length)return;
  let pending=null;
  const types={
-  entities:{prefix:'entity:',title:'institutional and stakeholder labels'},
-  historical:{prefix:'historical:',title:'historical issue records'},
-  connected:{prefix:'connected:',title:'connected issue records'}
+  entities:{prefix:'entity:',title:'people and organization entries'},
+  historical:{prefix:'historical:',title:'historical issue entries'},
+  connected:{prefix:'connected:',title:'connected issue entries'}
  };
- const safeLocal=(href)=>typeof href==='string' &&
-  /^\/(?:v2\/reconciliation\.html|issues\.html|connections\.html)(?:#[a-zA-Z0-9_%=+.-]+)?$/.test(href);
+ const allowedId=id=>/^(?:historical:REG-[0-9]{3}|connected:[a-z0-9-]{2,80}|entity:ent-[a-z0-9-]{6,50})$/i.test(id);
  const status=(node,msg)=>{node.textContent=msg;};
  const load=async()=>{
   if(!pending)pending=fetch('/v2/library-index.v1.json',{credentials:'omit',cache:'force-cache'})
@@ -33,22 +32,18 @@
    try{
     const documents=await load();
     const records=documents.filter(d=>d&&typeof d.id==='string'&&d.id.startsWith(def.prefix)&&
-      typeof d.title==='string'&&safeLocal(d.url))
+      typeof d.title==='string'&&allowedId(d.id))
       .sort((a,b)=>a.title.localeCompare(b.title,undefined,{sensitivity:'base'}));
     const fragment=document.createDocumentFragment();
     for(const d of records){
      const li=document.createElement('li'),a=document.createElement('a');
-     a.href=d.url;a.textContent=d.title;
+     a.href='/v2/record.html?id='+encodeURIComponent(d.id);a.textContent=d.title;
      li.append(a);
-     if(d.status&&typeof d.status==='string'){
-      const span=document.createElement('span');span.className='qp-index-record-status';
-      span.textContent=' — '+d.status.slice(0,90);li.append(span);
-     }
      fragment.append(li);
     }
     list.replaceChildren(fragment);
     count.textContent='— '+records.length+' '+def.title;
-    status(message,records.length?'Links below reflect the published research index.':'No matching public entries in this edition.');
+    status(message,records.length?'Select a title to see what we know, the original source leads and any related people or issues.':'No matching public entries in this edition.');
     group.dataset.loaded='true';
    }catch{status(message,'The index cannot be loaded right now. Use the full directory link below.');}
    finally{delete group.dataset.loading;}
