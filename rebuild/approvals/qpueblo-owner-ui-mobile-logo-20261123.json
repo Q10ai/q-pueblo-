@@ -1,0 +1,14 @@
+{
+  "schema": "qp.owner-ui-maintenance-approval.v1",
+  "sourceCommit": "92994639a14811c1380a0cfe40fae031bdd32c1a",
+  "rollbackCommit": "4e490d4ae454f6bd1a83c9992aa468a8afe6db60",
+  "target": "qpueblo",
+  "scope": "PUBLIC_WEBSITE_PRESENTATION_AND_EXISTING_PUBLIC_RECORD_NAVIGATION",
+  "decision": "PUBLISH_WEBSITE_CORRECTIONS",
+  "referencePR": 130,
+  "approvedBy": "Q10ai",
+  "approvedAt": "2026-11-23T21:56:01Z",
+  "oneTime": true,
+  "humanFactCheckCertification": false,
+  "privacyCertification": false
+}
