@@ -50,7 +50,7 @@
   const url="/v2/read/subject-"+encodeURIComponent(slug)+".html";
   return topic ? url+"?topic="+encodeURIComponent(topic) : url;
  };
- const issueLink=(slug,anchor)=>"/v2/read/issue-"+encodeURIComponent(slug)+".html"+(anchor?"#"+anchor:"");
+ const issueLink=(slug)=>"/v2/now.html#issue-"+encodeURIComponent(slug);
  const sameSubject=(issue,slug)=>(issue.subjects||[]).some(x=>x.replaceAll("_","-")===slug);
  const get=(file)=>fetch("/v2/"+file,{cache:"no-store",credentials:"omit"}).then(response=>{
   if(!response.ok)throw Error("Missing reviewed navigation data");
@@ -102,14 +102,14 @@
     out.push(link("Start with the story","A plain explanation before the detailed material",url+"#story","Start here"));
     out.push(link("Browse what this covers","See all of the subject's available topics",url+"#topics"));
     if(related.length)out.push(link("Read connected 2027 stories",related.length+" dated issue"+(related.length===1?"":"s")+" linked to this subject",url+"#issues"));
-    out.push(link("History, learning and choices","Read how related information connects through LL, Quilt and LEAP",url+"#learning"));
+    out.push(link("Other published research","Read what else is available on this subject",url+"#library"));
     out.push(link("Explore related subjects","Follow other Pueblo topics that may help explain it",url+"#related"));
-    out.push(link("Research status and limits","What this guide can and cannot establish",url+"#sources"));
+    out.push(link("Where answers come from","Understand source dates and what is not confirmed","/v2/kos/sources.html"));
    }
    if(selection.kind!=="issue"){
     out.push(groupTitle("Other connected tools"));
-    out.push(link("Regional organizations and roles","Browse the established entity directory","/governance-entities.html"));
-    out.push(link("Digital Twin overview","Explore system relationships; scenarios are not predictions","/twin.html"));
+    out.push(link("People and organizations","See public entries, relationships and source links","/v2/reconciliation.html#entities"));
+    out.push(link("Issues and investigations","Explore public historical and connected issue indexes","/v2/index.html#pueblo-index"));
    }
    reveal(3,out,out.filter(n=>n.matches?.("a")).length+" ways to explore");
    status.textContent="Your path: "+state.area.title+" → "+state.subject.title+" → "+selection.label+". Choose what you'd like to open.";
@@ -154,13 +154,29 @@
    reveal(1,out,out.length+" Pueblo "+(out.length===1?"subject":"subjects"));
    status.textContent="You chose "+g.title+". Select a subject to see what's available.";
   };
-  const areaOptions=groups.map(g=>option(g.title,g.description,()=>showSubjects(g),g.slugs.length+" "+(g.slugs.length===1?"subject":"subjects")));
-  choices[0].replaceChildren(...areaOptions);
-  summary(0,groups.length+" areas to explore");
-  status.textContent="Choose an area to see the Pueblo subjects inside it. You can change any earlier choice.";
+  // Show all 26 actual entry topics first. The seven editorial themes are an
+  // optional filing aid, never a limit on what the site knows or can search.
+  const directOrder=["ai","now",...(storiesData.entries||[]).map(e=>e.slug).filter(x=>x!=="ai"&&x!=="now")];
+  const direct=directOrder.map(slug=>{
+   const s=subjectMap.get(slug),t=teaser.get(slug);
+   if(!s)throw Error("Topic missing from published catalog");
+   return option(s.title,t?.question||s.description,()=>{
+    state.area={title:"Pueblo region"};
+    state.subject=null;state.topic=null;
+    summary(0,s.title);
+    levels[0].open=false;
+    showTopics(s);
+   },s.slug==="now"?"Current developments":(s.subtopics||[]).length+" subtopics");
+  });
+  const themes=mk("details",null,"guide-browse-themes");
+  themes.append(mk("summary","Prefer a smaller list? Browse seven familiar groups"));
+  for(const g of groups)themes.append(option(g.title,g.description,()=>showSubjects(g),(g.slugs||[]).length+" related topics"));
+  choices[0].replaceChildren(mk("p","Choose a topic directly. Each has more subjects and explanations underneath it.","guide-hint"),...direct,themes);
+  summary(0,"Choose from all 26 topics");
+  status.textContent="Select any topic to see its detailed options. The seven optional groups are only a way to organize these 26 topics.";
   root.dataset.ready="true";
  }).catch(()=>{
-  choices[0].replaceChildren(mk("p","The guided list cannot load right now. You can still use keyword search or the 26 entry tiles below."));
+  choices[0].replaceChildren(mk("p","The guided list cannot load right now. You can still use the question search or the illustrated topic tiles above."));
   status.textContent="Guided browsing is unavailable; no results were created from missing data.";
  });
 })();
