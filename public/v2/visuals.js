@@ -34,6 +34,7 @@
   clear(host);const names=items.filter(x=>x&&x.name).slice(0,10);const n=Math.max(names.length,1);
   const width=720,height=400,cx=360,cy=200,rx=265,ry=148;
   const container=put(host,'div',null,'qp-vis-graph-scroller');
+  container.tabIndex=0;container.setAttribute('role','region');container.setAttribute('aria-label','Keyboard-scrollable interconnection diagram');
   const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,role:'img','aria-label':kind==='subjects'?'Research topics related to '+center:'Public index organizations associated with '+center,'preserveAspectRatio':'xMidYMid meet'});
   const desc=svgEl('desc',{},'Center shows the selected public research item. Spokes show indexed associations only, not causation or confirmed authority.');
   svg.append(desc);
