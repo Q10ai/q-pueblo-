@@ -5,7 +5,7 @@
   "counts": {
     "tiles": 26,
     "featured": 10,
-    "secondary": 1,
+    "secondary": 0,
     "subcategories": 176
   },
   "records": [
@@ -1630,7 +1630,7 @@
       "title": "Can residents trust Pueblo's government decisions and spending?",
       "description": "Oversight questions · claims require proof",
       "terms": "Financial reporting, disputed funding, lawsuits, complaints and incoming officials deserve close scrutiny. A public concern or filed allegation is not proof of wrongdoing.",
-      "url": "/v2/read/issue-public-trust-transition-2027.html",
+      "url": "/v2/now.html#issue-public-trust-transition-2027",
       "tile": "governance"
     },
     {
@@ -1638,7 +1638,7 @@
       "title": "How can Pueblo attract major employers without losing opportunities to fragmentation?",
       "description": "Partnership transition · results to verify",
       "terms": "The City, County, PEDCO and other partners are pursuing economic growth amid changed contracts, a legal dispute and separate recruitment plans. Who coordinates each step, and what actually reaches local workers?",
-      "url": "/v2/read/issue-regional-jobs-coordination-2027.html",
+      "url": "/v2/now.html#issue-regional-jobs-coordination-2027",
       "tile": "economy"
     },
     {
@@ -1646,7 +1646,7 @@
       "title": "Pueblo County's 2027 budget: what will actually be funded?",
       "description": "Preliminary · under review",
       "terms": "The County has published its preliminary proposed budget and presentations. The next essential comparison is proposal versus adopted allocations and actual expenditures.",
-      "url": "/v2/read/issue-county-budget-2027.html",
+      "url": "/v2/now.html#issue-county-budget-2027",
       "tile": "money"
     },
     {
@@ -1654,7 +1654,7 @@
       "title": "Pueblo City's 2027 budget: services, staffing and projects",
       "description": "Proposed · under review",
       "terms": "The City provides a proposed 2027 budget through its Finance Department. Residents need a clear account of what is planned, approved and eventually delivered.",
-      "url": "/v2/read/issue-city-budget-2027.html",
+      "url": "/v2/now.html#issue-city-budget-2027",
       "tile": "money"
     },
     {
@@ -1662,7 +1662,7 @@
       "title": "Black Hills electric rates: hearing now, 2027 decision ahead",
       "description": "Rate proposal · decision pending",
       "terms": "Black Hills has requested a rate change; the Colorado PUC has not made its final decision. Pueblo residents have a public comment opportunity December 2.",
-      "url": "/v2/read/issue-energy-rate-2027.html",
+      "url": "/v2/now.html#issue-energy-rate-2027",
       "tile": "energy"
     },
     {
@@ -1670,7 +1670,7 @@
       "title": "Medicaid changes begin affecting some adults in 2027",
       "description": "Enacted · upcoming",
       "terms": "New federal requirements affect some Colorado Medicaid applicants and members ages 19–64. Exemptions matter, and not everyone is required to meet the new conditions.",
-      "url": "/v2/read/issue-medicaid-2027.html",
+      "url": "/v2/now.html#issue-medicaid-2027",
       "tile": "healthcare"
     },
     {
@@ -1678,7 +1678,7 @@
       "title": "Sheriff's Office staffing: what could change in 2027?",
       "description": "Staffing reductions under consideration",
       "terms": "The Sheriff's Office has warned employees about possible layoffs amid the County's budget shortfall. Reporting and the sheriff's message distinguish potential reductions from finalized personnel actions.",
-      "url": "/v2/read/issue-sheriff-staffing-2027.html",
+      "url": "/v2/now.html#issue-sheriff-staffing-2027",
       "tile": "safety"
     },
     {
@@ -1686,7 +1686,7 @@
       "title": "Which Pueblo nonprofits will receive support in 2027?",
       "description": "Funding dispute · decisions pending",
       "terms": "A City–County disagreement over CSAC funding could change the next funding cycle. Requests, proposed allocations and approved grants are different.",
-      "url": "/v2/read/issue-csac-2027.html",
+      "url": "/v2/now.html#issue-csac-2027",
       "tile": "governance"
     },
     {
@@ -1694,7 +1694,7 @@
       "title": "Pueblo West's 2027 water, wastewater and road decisions",
       "description": "Projects approved · budget/rates under review",
       "terms": "The District approved specific infrastructure steps while still considering its proposed 2027 budget, funding alternatives, wastewater rate scenarios and road financing.",
-      "url": "/v2/read/issue-pueblo-west-infrastructure-2027.html",
+      "url": "/v2/now.html#issue-pueblo-west-infrastructure-2027",
       "tile": "water"
     },
     {
@@ -1702,16 +1702,8 @@
       "title": "The hidden cost of public information: can Pueblo move into the AI era without losing truth or access?",
       "description": "Transition analysis · local costs not yet quantified",
       "terms": "Paper records, disconnected databases and new automated tools must coexist during transition. Faster software does not automatically mean lower cost, reliable evidence, public trust or equal access.",
-      "url": "/v2/read/issue-ai-records-transition-2027.html",
+      "url": "/v2/now.html#issue-ai-records-transition-2027",
       "tile": "ai"
-    },
-    {
-      "kind": "secondary",
-      "title": "New agricultural overtime threshold begins January 2027",
-      "description": "Enacted · upcoming",
-      "terms": "Colorado's enacted SB 26-121 changes the overtime threshold for certain agricultural employees to more than 56 hours a week starting January 1, 2027, subject to statutory exceptions.",
-      "url": "/v2/read/issue-ag-overtime-2027.html",
-      "tile": "agriculture"
     }
   ]
 }
