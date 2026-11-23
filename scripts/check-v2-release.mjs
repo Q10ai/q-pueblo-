@@ -81,11 +81,11 @@ for(const slug of entrySlugs){
  assert(!/\/(?:twin|issues|report-static|workbench)\.html/.test(page),"Legacy frontend link from KOS page "+slug);
  assert(page.includes('href="/v2/kos/ask.html?q='),"KOS search not reachable from "+slug);
  const expectedTopics=catalog.subjects.find(x=>x.slug===slug)?.subtopics?.length||0;
- assert.equal((page.match(/Search this subject/g)||[]).length,expectedTopics,"Subcategory does not reach KOS search from "+slug);
+ assert.equal((page.match(/Ask Q Pueblo about this topic/g)||[]).length,expectedTopics,"Subcategory does not reach KOS search from "+slug);
 }
-assert(read("v2/kos/index.html").includes("26 connected KOS entry paths"),"KOS browse index missing");
+assert(read("v2/kos/index.html").includes("Explore all 26 Pueblo topics"),"KOS browse index missing");
 assert(read("v2/kos/sources.html").includes("Where Q Pueblo knowledge comes from"),"Public source boundary guide missing");
-assert(read("v2/kos/ask.html").includes("Ask KOS. Start with an answer."),"Answer-first KOS route missing");
+assert(read("v2/kos/ask.html").includes("Ask Q Pueblo"),"Answer-first KOS route missing");
 assert(read("v2/kos/ask.html").includes("/v2/kos-research-core.js"),"KOS research adapter missing");
 assert(read("v2/kos/ask.html").includes("id=\"ask-kos-consent\""),"Public provider query consent missing");
 assert(read("v2/kos/ask.html").includes("id=\"ask-kos-paper-consent\""),"Missing separate governed-report consent");
