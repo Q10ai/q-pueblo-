@@ -17,6 +17,13 @@ test('homepage starts with original Pueblo art, short Q introduction, how-to, th
  assert(html.indexOf('href="/v2/kos/ai.html"')<html.indexOf('href="/v2/kos/now.html"'));
  assert(html.indexOf('href="/v2/kos/now.html"')<html.indexOf('href="/v2/kos/governance.html"'));
  assert(html.includes('id="ask-q-inline"'),'Visitor can ask in plain English after 26 entry tiles');
+ const q10=html.indexOf('class="qp-q10-service-card"'),prompt=html.indexOf('id="q10-prompt-builder"'),visual=html.indexOf('class="qp-visual-preview"');
+ assert(q10>last&&prompt>q10&&visual>prompt&&ask>visual,'Q10 service tile and Prompt Builder introduction must follow subject tiles before search');
+ assert(html.includes('https://q10asi.com/tools/'),'Q10 services must point to canonical Q10 site');
+ assert(html.includes('https://q10asi.com/build/'),'Custom builds must point to the existing human-governed Q10 planning path');
+ assert(html.includes('mailto:cindylearussell@gmail.com?subject=Q10ASI%20Tools'),'Email Q10 should open a subject-prefilled message');
+ assert(html.includes('mailto:cindylearussell@gmail.com?subject=Please%20send%20the%20Q10ASI%20Prompt'),'Prompt Builder visitor can request Q10 information without a fake live link');
+ assert(!html.includes('https://q10asi.com/tools/prompt-builder/'),'Unpublished Q10 Prompt Builder route must not be presented as live');
 });
 test('every one of 25 subject tiles exposes its own subtopic directory; all 176 remain accessible',()=>{
  assert.equal(subjects.length,25);
