@@ -22,9 +22,12 @@ test("seven guided areas partition exactly 26 visible entry points",()=>{
  assert.equal(new Set(slugs).size,26);
  assert.equal(new Set(levels.groups.map(g=>g.id)).size,7);
  assert.equal(stories.length,26);
- assert.deepEqual(stories.map(s=>s.slug),["now","governance","ai","energy","money",...subjects.map(s=>s.slug).filter(s=>!["governance","ai","energy","money"].includes(s))]);
+ assert.deepEqual(stories.map(s=>s.slug),["ai","now","governance","energy","money",...subjects.map(s=>s.slug).filter(s=>!["governance","ai","energy","money"].includes(s))]);
  assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);
  assert(!html.includes('id="now"'));
+ assert(html.indexOf('class="featured-entry"')<html.indexOf('class="subject-grid"'));
+ assert(html.indexOf('href="/v2/kos/ai.html"')<html.indexOf('href="/v2/kos/now.html"'));
+ assert(html.indexOf('href="/v2/kos/now.html"')<html.indexOf('href="/v2/kos/governance.html"'));
 });
 
 test("each entry starts with a short question and a Pueblo-grounded story",()=>{
