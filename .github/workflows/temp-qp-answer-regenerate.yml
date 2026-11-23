@@ -1,0 +1,34 @@
+name: Temporary Q Pueblo answer-first deterministic regeneration
+on:
+  push:
+    branches:
+      - fix/qpueblo-answer-first-public-reader-20261122
+    paths:
+      - .github/workflows/temp-qp-answer-regenerate.yml
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/fix/qpueblo-answer-first-public-reader-20261122'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Deterministically regenerate static public pages and search index
+        run: |
+          set -euo pipefail
+          node --check scripts/build-v2-publication.mjs
+          node scripts/build-v2-publication.mjs
+          git add public/v2/index.html public/v2/now.html public/v2/library.html public/v2/library-index.v1.json public/v2/reconciliation.html public/v2/reconciliation.v1.json public/v2/publication-build.v1.json public/v2/read/subject-*.html public/sitemap.xml
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name "q-pueblo-ci"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Regenerate readable site and search index with 26-tile-first homepage"
+            git push origin HEAD:fix/qpueblo-answer-first-public-reader-20261122
+          fi
