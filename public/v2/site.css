@@ -454,3 +454,57 @@ header.site .nav-links a[href$="legal.html"]{display:none} /* legal details rema
 @media(max-width:540px){.qp-visual-preview-links{grid-template-columns:1fr}}
 .qp-role-source,.impact-list li a{display:inline-block;margin:.45rem 0 0;font-size:.91rem;font-weight:800}
 .qp-issue-visual-link a{display:inline-flex;padding:.5rem .85rem;background:#2b4770;border:1px solid #97c8d0;border-radius:8px;font-weight:800;min-height:44px;align-items:center}
+
+/* Mobile gallery + Pueblo brand masthead (2026-11-23).
+ * Reposition the existing panoramic artwork without distorting the image,
+ * retaining the circular Q Pueblo site logo as the primary brand mark. */
+.qp-top-masthead{
+ position:relative;isolation:isolate;width:100%;
+ height:clamp(185px,26vw,395px);
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;background:#081932;border-bottom:2px solid #f7cf82
+}
+.qp-top-masthead::before{
+ content:"";position:absolute;inset:-12px;z-index:-1;
+ background:url("/assets/pueblo-riverwalk-hero.webp") center center / cover no-repeat;
+ filter:blur(14px) brightness(.52) saturate(.9)
+}
+.qp-top-masthead img{
+ display:block;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:contain;object-position:center;
+}
+header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px);object-fit:contain;flex-shrink:0}
+@media(min-width:761px){
+ .qp-top-masthead{height:clamp(230px,26vw,395px)}
+}
+@media(max-width:760px){
+ .qp-top-masthead{height:clamp(175px,34vw,238px)}
+ .qp-top-masthead img{object-fit:cover;object-position:center}
+ header.site .brand img{width:56px;height:56px}
+}
+/* At 2-column phone widths there are 25 non-featured topics.
+   Give the final Questions & Answers tile the entire last row instead
+   of leaving an empty half-row. Search and link behavior is unchanged. */
+@media(min-width:391px) and (max-width:650px){
+ #explore .subject-grid>.subject-tile.story-entry:last-child:nth-child(odd){
+  grid-column:1/-1;min-height:220px
+ }
+ #explore .subject-grid>.subject-tile.story-entry:last-child:nth-child(odd) .tile-title{
+  font-size:clamp(1.06rem,3.4vw,1.3rem)
+ }
+ #explore .subject-grid>.subject-tile.story-entry:last-child:nth-child(odd) .tile-question{
+  font-size:clamp(.86rem,2.4vw,1.02rem)
+ }
+}
+@media(max-width:390px){
+ #explore .subject-grid>.subject-tile.story-entry:last-child:nth-child(odd){
+  grid-column:1/-1;min-height:200px
+ }
+}
+/* Avoid blank second-column tiles whenever filtering leaves a single card
+   in this fixed 25-card list. The last tile is a complete-width invitation. */
+@media(max-width:650px){
+ #explore .subject-grid>.subject-tile.story-entry:last-child:nth-child(odd){
+  background-position:center
+ }
+}
