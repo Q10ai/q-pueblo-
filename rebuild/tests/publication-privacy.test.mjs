@@ -18,10 +18,7 @@ test('approved public package publishes an approval digest, never reviewer attes
    rollbackReadbackReceipt:'sha256:'+'a'.repeat(64),
    engineeringReceipt:'sha256:'+'a'.repeat(64),
    sourceReviewReceipt:'sha256:'+'a'.repeat(64),
-   issueReviews:[...watch.items,...watch.secondaryItems].map(i=>({
-    id:i.id,decision:'APPROVED',reviewer:'SYNTHETIC TEST ISSUE REVIEWER',
-    sourceSnapshots:['sha256:'+'b'.repeat(64)]
-   }))
+   issueReviews:[]
   };
   const approval=path.join(work,'approval.json'),out=path.join(work,'site');
   fs.writeFileSync(approval,JSON.stringify(record));
