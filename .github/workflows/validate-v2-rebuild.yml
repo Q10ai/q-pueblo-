@@ -91,6 +91,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/qp-v2-candidate" > "$RUNNER_TEMP/qp-v2-http.log" 2>&1 &
           for n in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break || sleep 1; done
           node scripts/browser-audit-v2.mjs
+          node scripts/browser-audit-visuals.mjs
           node scripts/browser-audit-publication-root.mjs
           node scripts/verify-publication.mjs --base http://127.0.0.1:8765 --root "$RUNNER_TEMP/qp-v2-candidate" --sha "$(git rev-parse HEAD)"
       - name: Preserve reviewed structure and source review reports

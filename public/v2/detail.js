@@ -34,13 +34,13 @@ const sectionAnchors={
  "Who does what?":"people",
  "Who decides?":"people",
  "How it affects Pueblo — from macro to micro":"impacts",
- "Legacy Learning, Quilt and questions to explore":"learning",
+ "Legacy Learning, Interconnections and questions to explore":"learning",
  "LEAP: practical options and future choices":"options",
  "What needs to be followed":"follow",
  "Original sources and further checking":"sources",
  "Explore this topic":"topics",
  "2027 decisions and stories connected to this subject":"issues",
- "Connect this subject with KOS, LL, Quilt and LEAP":"learning",
+ "Connect this subject with research, history, Interconnections and options":"learning",
  "Other subjects that help explain it":"related",
  "Research and evidence status":"sources"
 };
@@ -106,6 +106,7 @@ function renderIssue(root,issue,all){
  para(top,"Status: "+issue.stateLabel+" · Source record: "+issue.asOf,"eyeline");
  if(issue.timeline)para(top,issue.timeline);
  root.append(top);
+ const visualLink=elem("p",null,"qp-issue-visual-link");visualLink.append(link("See charts and Interconnections","./visuals.html#visual-connected"));root.append(visualLink);
  const narrative=section(root,"The full context");
  const body=elem("div",null,"story-copy");
  for(const p of (issue.story||[]))para(body,p);
@@ -118,6 +119,7 @@ function renderIssue(root,issue,all){
    const li=elem("li");li.append(elem("strong",actor.actor,"impact-level"));
    const d=elem("div");para(d,actor.function);
    if(actor.boundary)para(d,"Boundary: "+actor.boundary,"micro");
+   const src=elem("a","View this story’s source records");src.href="./issue.html?issue="+encodeURIComponent(issue.slug)+"#sources";src.className="qp-role-source";d.append(src);
    li.append(d);ul.append(li);
   }s.append(ul);
  }else if(issue.whoDecides){
@@ -132,7 +134,9 @@ function renderIssue(root,issue,all){
    const li=elem("li");li.append(elem("strong",level,"impact-level"));
    const details=elem("div");para(details,description,"impact-note");
    const human={TO_MONITOR:"Local effect still to verify",CONFIRMED_RULE:"Rule established by cited guidance",CONFIRMED_SCOPE:"Institutional responsibility or coverage",PROPOSAL:"Proposed, not final"}[stage]||status(stage);
-   details.append(elem("span",human,"impact-state"));li.append(details);ul.append(li);
+   details.append(elem("span",human,"impact-state"));
+   const source=elem("a","See the evidence and limits");source.href="./issue.html?issue="+encodeURIComponent(issue.slug)+"#sources";details.append(source);
+   li.append(details);ul.append(li);
   }s.append(ul);
  }
  if(issue.fragmentationAndTransition){
@@ -147,13 +151,13 @@ function renderIssue(root,issue,all){
  }
  {
   const l=issue.learning||{};
-  const s=section(root,"Legacy Learning, Quilt and questions to explore");
-  heading(s,"LL: how this story developed",3);
+  const s=section(root,"Legacy Learning, Interconnections and questions to explore");
+  heading(s,"How this story developed",3);
   para(s,l.historic||"Follow the earliest cited records through later proposals, votes, legal stages and results. Preserve original dated editions when a source or conclusion changes.");
-  heading(s,"Quilt: what connects across subjects",3);
+  heading(s,"Interconnections: how issues link across subjects",3);
   if(l.quilt?.length)list(s,l.quilt);
   else para(s,"Cross-check the related subjects, affected institutions, original budgets, rights, public services and any effects that reach people. A crosswalk shows a connection, not automatically causation.");
-  heading(s,"Explore the evidence yourself",3);
+  heading(s,"Questions and evidence to explore",3);
   if(l.exercises?.length)list(s,l.exercises);
   else para(s,"Compare an original document with the dated brief: identify what is directly supported, what remains proposed, and what evidence could correct the story.");
   if(l.verification?.length){heading(s,"Records that could change the assessment",3);list(s,l.verification);}
@@ -209,8 +213,9 @@ function renderSubject(root,subject,all,entry){
   const matches=section(root,"2027 decisions and stories connected to this subject");
   list(matches,items,(li,i)=>li.append(link(i.title,"./issue.html?issue="+encodeURIComponent(i.slug))));
  }
- const methods=section(root,"Connect this subject with KOS, LL, Quilt and LEAP");
- para(methods,"KOS relates dated primary sources, institutional authority, public money, real-world costs and human effects. LL keeps the history and original versions; Quilt crosswalks connected subjects; LEAP compares possible approaches, positive and negative consequences. These are evidence and learning lenses, not proof of any allegation or automatic decisions.");
+ const methods=section(root,"Connect this subject with research, history, Interconnections and options");
+ const visual=elem("p");visual.append(link("See Interconnections and visual explainers","./visuals.html#visual-connected"));methods.append(visual);
+ para(methods,"Q Pueblo connects dated primary sources, public responsibilities, money, costs and human effects. Legacy Learning retains earlier versions; Interconnections shows related subjects; options compare possible actions, benefits and risks. Links alone do not prove an allegation, and people retain final authority.");
  list(methods,[
   ["Explore the KOS research approach","kos"],
   ["History and Legacy Learning","history"],

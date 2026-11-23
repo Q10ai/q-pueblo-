@@ -405,3 +405,52 @@ header.site .nav-links a[href$="legal.html"]{display:none} /* legal details rema
 .qp-rumor-section{padding-top:1.1rem;padding-bottom:2rem;border-top:1px solid #5e8099}
 .qp-rumor-section h2{color:#ffdfaf}
 @media(max-width:690px){.qp-rumor-answer,.qp-rumor-ask,.qp-rumor-contact{padding:.9rem}.qp-rumor-ask .qp-ask-inline-row{flex-direction:column}.qp-rumor-ask button{width:100%}}
+
+/* 2026-11 visual audit: coherent mobile header, no clipped links and a single
+   undistorted full-bleed illustration for the featured AI entry. */
+@media(max-width:760px){
+ header.site .nav-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;padding:.65rem 0}
+ header.site a.brand{justify-self:start;min-width:0;font-size:1.27rem}
+ header.site .nav-links{width:100%;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;overflow:visible;flex:none;padding:0}
+ header.site .nav-links a{display:flex;min-width:0;white-space:normal;word-break:normal;text-wrap:balance;text-align:center;justify-content:center;align-items:center;min-height:44px;font-size:.79rem;line-height:1.25;padding:.4rem .28rem;border:1px solid #745a8b}
+ header.site .nav-links a[aria-current="page"],header.site .nav-links a.qp-home-link{background:#69427e}
+}
+@media(max-width:480px){
+ header.site .nav-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:.34rem}
+ header.site .nav-links a{font-size:.9rem;padding:.5rem .4rem}
+}
+#explore .featured-entry .subject-tile.story-entry{min-height:245px;background:#132043;isolation:isolate}
+#explore .featured-entry .story-entry[data-scene="steel"] .art{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;
+ background-image:url("/assets/subject-icons/future.webp");
+ background-size:cover;background-position:center center;background-repeat:no-repeat;background-color:#172345;
+ opacity:.8;filter:saturate(1.13) contrast(1.04)
+}
+#explore .featured-entry .story-entry::before{
+ position:absolute;inset:0;z-index:0;
+ background:linear-gradient(180deg,#0c142a1a 5%,#0c142a57 35%,#0c142ae5 82%,#0c142af6 100%)
+}
+#explore .featured-entry .story-entry .tile-body{
+ width:100%;max-width:100%;margin:0;margin-top:auto;position:relative;z-index:1;
+ padding:1.5rem clamp(1rem,4vw,2.3rem) 1.1rem;
+ justify-content:flex-end;align-items:center;text-align:center
+}
+#explore .featured-entry .story-entry .tile-title{text-wrap:balance;font-size:clamp(1.35rem,3.6vw,1.85rem)}
+#explore .featured-entry .story-entry .tile-question{font-size:clamp(.95rem,2vw,1.1rem);max-width:54ch}
+@media(max-width:640px){
+ #explore .featured-entry .subject-tile.story-entry{min-height:230px}
+ #explore .featured-entry .story-entry[data-scene="steel"] .art{width:100%;opacity:.83;background-position:center}
+ #explore .featured-entry .story-entry::before{background:linear-gradient(180deg,#11192a0d 0%,#10172f7a 35%,#0e1733f0 86%)}
+ #explore .featured-entry .story-entry .tile-body{padding:1.5rem 1rem .85rem;width:100%;margin-top:auto;align-items:center;text-align:center}
+ #explore .featured-entry .story-entry .tile-title{font-size:1.45rem}
+}
+.qp-visual-preview{margin:2.1rem 0 1.5rem;padding:clamp(1rem,2vw,1.5rem);background:linear-gradient(135deg,#1d3454,#342356);border:1px solid #a1b6cc;border-radius:15px}
+.qp-visual-preview h2{font-size:clamp(1.35rem,2.7vw,1.9rem)}
+.qp-visual-preview-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.qp-visual-preview-links a{min-height:94px;display:flex;flex-direction:column;justify-content:center;gap:.2rem;padding:.8rem 1rem;border:1px solid #a5d8d3;background:#243a5a;border-radius:11px;text-decoration:none}
+.qp-visual-preview-links strong{color:#ffe6b5;font-size:1rem}
+.qp-visual-preview-links span{font-size:.88rem;color:#cde8eb;line-height:1.45}
+.qp-vis-all{font-weight:800;display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:540px){.qp-visual-preview-links{grid-template-columns:1fr}}
+.qp-role-source,.impact-list li a{display:inline-block;margin:.45rem 0 0;font-size:.91rem;font-weight:800}
+.qp-issue-visual-link a{display:inline-flex;padding:.5rem .85rem;background:#2b4770;border:1px solid #97c8d0;border-radius:8px;font-weight:800;min-height:44px;align-items:center}
