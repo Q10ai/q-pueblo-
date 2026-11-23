@@ -20,30 +20,13 @@ const a=(label,url)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
 const section=(id,title,body)=>'<section id="'+id+'"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const detail=(title,body)=>'<details class="reading-detail"><summary>'+esc(title)+'</summary>'+body+'</details>';
 const inv=load('data/qp-site-inventory.json'),watch=load('v2/now-2027.json');
-const issues=[...watch.items,...watch.secondaryItems],subjects=load('v2/subjects.v1.json').subjects;
+const issues=watch.items,subjects=load('v2/subjects.v1.json').subjects;
 const entries=load('v2/entry-stories.v1.json').entries;
 const historical=load(inv.registers.historical),graph=load(inv.registers.connected),cross=load(inv.registers.identityCrosswalk);
 const living=load(inv.registers.living),canonical=load(inv.registers.canonical);
-const issueURL=s=>'/v2/read/issue-'+s+'.html',subjectURL=s=>'/v2/read/subject-'+s+'.html';
+const issueURL=s=>'/v2/now.html#issue-'+s,subjectURL=s=>'/v2/read/subject-'+s+'.html';
 const shell=(title,description,body,route,script='')=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Q Pueblo</title><meta name="description" content="${esc(description).slice(0,300)}"><link rel="canonical" href="https://qpueblo.pages.dev/${esc(route)}"><link rel="icon" href="/assets/pueblo-mark.webp"><link rel="stylesheet" href="/v2/site.css">${script}</head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/v2/index.html"><img src="/assets/pueblo-mark.webp" alt="" width="57" height="48">Q Pueblo</a><nav class="nav-links" aria-label="Main navigation"><a href="/v2/now.html">What’s Happening</a><a href="/v2/index.html#explore">Explore Subjects</a><a href="/v2/library.html">Search Research</a><a href="/participate.html">Corrections</a></nav></div></header><main class="wrap story-shell" id="main"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/v2/index.html">Home</a> / <a href="/v2/library.html">Research library</a></nav>${body}</main><footer class="site-footer"><div class="wrap footer-cols"><div><strong>Q Pueblo</strong><p>Independent regional research and learning. People retain decision and publication authority.</p></div><div><p>Dated source-linked review edition · ${esc(watch.asOf)}. Original dates and gaps remain visible. This is not a live alert or AI answer service.</p><a href="/v2/reconciliation.html">Collections and research gaps</a> · <a href="/v2/legal.html">Evidence standards</a> · <a href="/participate.html">Suggest a correction</a></div></div></footer></body></html>\n`;
 const put=(route,content)=>outputs.set(route,content);
-for(const issue of issues){
- const route='v2/read/issue-'+issue.slug+'.html';
- let body='<p class="eyebrow">'+esc(issue.category)+' · '+esc(issue.jurisdiction)+'</p><h1>'+esc(issue.title)+'</h1><p class="story-intro">'+esc(issue.lead)+'</p>';
- body+=p('Status: '+issue.stateLabel+' · Research edition: '+issue.asOf+' · Review due: '+issue.reviewDue);
- body+='<nav class="reading-nav" aria-label="In this report">'+[['story','The story'],['people','Who decides'],['impacts','Effects'],['learning','History'],['options','Options'],['follow','Next steps'],['sources','Sources']].map(([id,t])=>a(t,'#'+id)).join(' · ')+'</nav>';
- body+=section('story','The full context',p(issue.timeline)+(issue.story||[]).map(p).join(''));
- body+=section('people','Who decides?',p(issue.whoDecides)+(issue.whoDoesWhat?.length?ul(issue.whoDoesWhat.map(x=>x.actor+': '+x.function+(x.boundary?' Responsibility limit: '+x.boundary:''))):''));
- body+=section('impacts','How could this affect Pueblo?',p('Possible effects are distinguished from established rules and responsibilities.')+ul((issue.impact||[]).map(([level,description,state])=>level+': '+description+' ['+({TO_MONITOR:'Local effect still to verify',CONFIRMED_RULE:'Rule described in cited guidance',CONFIRMED_SCOPE:'Institutional scope',PROPOSAL:'Proposed, not final'}[state]||state)+']')));
- const l=issue.learning||{},f=issue.fragmentationAndTransition;
- body+=section('learning','History and connected learning',p(l.historic||'Preserve earlier editions and compare their dates, decisions and outcomes with the records cited below.')+(l.quilt?.length?detail('Connections across subjects',ul(l.quilt)):'')+(l.exercises?.length?detail('Explore the evidence',ul(l.exercises)):'')+(l.verification?.length?detail('Records that could change this assessment',ul(l.verification)):''));
- if(f)body+=section('coordination','Where coordination can break down',detail('Documented observations',ul(f.observed||[]))+detail('Possibilities still needing evidence',ul(f.possibleNotProven||[]))+detail('Costs and work to check',ul(f.transitionCosts||[])+p(f.costBoundary)));
- body+=section('options','Possible choices and tradeoffs',p('These are options to investigate. They are not official decisions or guaranteed results.')+(issue.leap?.possiblePaths||[]).map(x=>detail(x.title,p(x.mechanism)+ul([['Potential benefit',x.potentialBenefit],['Potential downside',x.potentialDownside],['Risk',x.risk],['What it needs',x.needs]].filter(x=>x[1]).map(([k,v])=>k+': '+v)))).join('')+ul(issue.leap?.nextVerification||[]));
- body+=section('follow','What happens next?',ul(issue.follow||[])+(issue.risks?.length?detail('Risks and misunderstandings',ul(issue.risks)):''));
- body+=section('related','Related reading',p('Connections help navigation; they do not establish that one issue caused another.')+'<ul>'+issue.subjects.map(slug=>'<li>'+a(subjects.find(s=>s.slug===slug)?.title||slug,subjectURL(slug))+'</li>').join('')+(issue.relatedWatchKeys||[]).map(slug=>issues.find(x=>x.slug===slug)).filter(Boolean).map(x=>'<li>'+a(x.title,issueURL(x.slug))+'</li>').join('')+'</ul>');
- body+=section('sources','Original sources and record status','<ol>'+issue.sources.map((s,i)=>'<li id="source-'+(i+1)+'">'+a(s.title,s.url)+' — '+esc(s.publisher)+'</li>').join('')+'</ol>'+p(issue.provenance)+p('Source links identify the preparation basis. Publication dates, changes and conflicting evidence require review before a current decision. A linked record is not independent corroboration of all claims.')+p('Record ID: '+issue.id)+'<p>'+a('Download the dated source dataset','/v2/now-2027.json')+' · '+a('Suggest a public-source correction','/participate.html')+'</p>');
- put(route,shell(issue.title,issue.lead,body,route));
-}
 for(const s of subjects){
  const route='v2/read/subject-'+s.slug+'.html',entry=entries.find(x=>x.slug===s.slug);
  const connected=issues.filter(x=>x.subjects.includes(s.slug));
@@ -114,7 +97,19 @@ if(!landing.includes('id="full-library"'))landing=landing.replace('<section clas
 if(!landing.includes('rel="canonical"'))landing=landing.replace('<title>','<link rel="canonical" href="https://qpueblo.pages.dev/v2/"><link rel="icon" href="/assets/pueblo-mark.webp"><title>');
 put('v2/index.html',landing);
 let now=read('v2/now.html');
-const staticNow=section('featured','Top 10 developments to follow in Pueblo',p('Editorial priorities, not measured popularity. Read the source edition and distinguish proposed decisions from final outcomes.')+'<div class="change-grid">'+watch.items.map((i,n)=>'<article class="change-card"><p class="eyeline">Issue '+(n+1)+'</p><h2>'+esc(i.title)+'</h2>'+p(i.lead)+p(i.stateLabel+' · '+i.asOf)+'<p>'+a('Read the full story and check the sources',issueURL(i.slug))+'</p></article>').join('')+'</div>')+'<p>'+a('Search the full research library','/v2/library.html')+'</p>';
+const staticNow=section('featured','Top 10 Pueblo issues to follow',
+ p('Ten current priorities are a dated editorial selection, not a popularity ranking. Expand each topic for context, source links, decisions and practical options.')+
+ '<div class="change-grid">'+watch.items.map((i,n)=>'<article class="change-card" id="issue-'+esc(i.slug)+'"><p class="eyeline">Topic '+(n+1)+' · '+esc(i.category)+'</p><h2>'+esc(i.title)+'</h2>'+p(i.lead)+p(i.stateLabel+' · Source edition: '+i.asOf)+
+ '<details class="reading-detail"><summary>Read the outline, explanations and original sources</summary>'+
+ '<h3>What is happening</h3>'+p(i.timeline)+p(i.whoDecides)+
+ '<h3>What the records say</h3>'+ul((i.story||[]).slice(0,5))+
+ '<h3>Possible impacts</h3>'+ul((i.impact||[]).map(([level,note,stage])=>level+': '+note+' ('+stage.replaceAll('_',' ').toLowerCase()+')'))+
+ '<h3>Options and questions</h3>'+ul((i.leap?.possiblePaths||[]).map(x=>x.title+': '+x.mechanism+'; benefit: '+x.potentialBenefit+'; risk: '+x.risk))+
+ '<h3>What comes next</h3>'+ul(i.follow||[])+
+ '<h3>Original sources and dates</h3><ol>'+i.sources.map(src=>'<li>'+a(src.title,src.url)+' — '+esc(src.publisher)+'</li>').join('')+'</ol>'+
+ p(i.provenance)+p('A cited source does not independently verify every statement. Review changed facts before relying on an outcome.')+
+ '</details></article>').join('')+'</div>')+
+ '<p>'+a('Browse earlier Pueblo research','/v2/library.html')+'</p>');
 now=now.replace(/<div id="now-root" aria-live="off">[\s\S]*?<\/div><\/main>/,'<div id="now-root" aria-live="off">'+staticNow+'</div></main>');
 put('v2/now.html',now);
 // Include every generated read in the sitemap without altering legacy entries.
