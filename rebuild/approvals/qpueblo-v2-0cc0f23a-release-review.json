@@ -3,7 +3,7 @@
   "commit": "0cc0f23a94e0c5a032419c589131b735445534f1",
   "decision": "PENDING",
   "publisher": null,
-  "editorialReviewer": null,
+  "editorialReviewer": "Cindy",
   "privacyReviewer": null,
   "rollbackOwner": null,
   "approvedAt": null,
@@ -15,7 +15,7 @@
     {
       "id": "qp:change:public-trust-transition-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:024d09a398ed65eaa0c9c4ca0eacd9b7599799ba8ea146b122a5948df61ec173",
         "sha256:142a07a98900656a79ab63c1f511d55c6705b09d609d29fe7336efcf2ccb74d8",
@@ -30,7 +30,7 @@
     {
       "id": "qp:change:regional-jobs-coordination-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:0e3b68c646b5be96fff7c4a0b43e9a22e30160e0daa6ec6e5918686aa9eb6052",
         "sha256:155668c31077b0590e203899a85cfcebd81f66fb54b067388ebf946e883b73b7",
@@ -47,7 +47,7 @@
     {
       "id": "qp:change:county-budget-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:82c92913221eecac9510a3918743921b701b760d5cdba9e3541537364f46961c",
         "sha256:bf16568626739fc08c630c87b9411b33596b633929cf6deea0543096e3376f45"
@@ -57,7 +57,7 @@
     {
       "id": "qp:change:city-budget-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:c22c460909a04614564c8404842a01890a1d486ecf123dfad89207fafd12758e"
       ],
@@ -66,7 +66,7 @@
     {
       "id": "qp:change:energy-rate-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:5cb865a77cd8f99149b218f7fce5832683a43987cceb98485db5c409d13c56f3",
         "sha256:a317ce91194296fc829093837d195f1d673652473ef3452dd1651ad367a01235"
@@ -76,7 +76,7 @@
     {
       "id": "qp:change:medicaid-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:138a291ed45c912d5ed1a79a8b6281a62c7e68d50168a2886ecec9fe387880eb",
         "sha256:7d8fcf14dcc51360dddc9adda1fdbc8f4af9a50a3c05da767a206cd06340dea3",
@@ -87,7 +87,7 @@
     {
       "id": "qp:change:sheriff-staffing-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:32fb2d3e6a5ecb0c64c6e2ba94e61a625d9e0b450b6e47e56246addf17613fe5",
         "sha256:82c92913221eecac9510a3918743921b701b760d5cdba9e3541537364f46961c"
@@ -97,7 +97,7 @@
     {
       "id": "qp:change:csac-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:292926e1e321becdf833502ef181a7162d44b0823093692c860887b7a190f740",
         "sha256:d654a672db9a43a17153b759daf6ffe8f7572bd8f38dba77d143917963dabe91"
@@ -107,7 +107,7 @@
     {
       "id": "qp:change:pueblo-west-infrastructure-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:ca8b5b8b61cd7aa90cda1c1ad67bd49e3899bd471e92938c96a17b5f43f71a7a",
         "sha256:f4d29602cc2f5c1d79ec28185709c624fe4b8433aef33c1461459538aaa6ba25"
@@ -117,7 +117,7 @@
     {
       "id": "qp:change:ai-records-transition-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:142a07a98900656a79ab63c1f511d55c6705b09d609d29fe7336efcf2ccb74d8",
         "sha256:1cf6be5ee87ef576b35218be7a6d215cbccb2690d13401488ffc08451ddcf71b",
@@ -129,7 +129,7 @@
     {
       "id": "qp:change:ag-overtime-2027",
       "decision": "PENDING",
-      "reviewer": null,
+      "reviewer": "Cindy",
       "sourceSnapshots": [
         "sha256:a4b4d888eeb447cd7ee99651c4793b22c49311597d1b2380d1e9f7a3298f8d0e"
       ],
