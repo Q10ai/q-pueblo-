@@ -169,5 +169,427 @@
     "longitude": -104.6111576,
     "source": "https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/2411501",
     "scope": "public city reference, not a visitor location"
+  },
+  "atlas": {
+    "schema": "qp.public.atlas-directory.v1",
+    "scope": "Pueblo city, county and Southern Colorado, with national, Earth and astronomical context",
+    "access": "link-only; no provider integration or rights to republish inferred",
+    "groups": [
+      {
+        "id": "micro",
+        "name": "Life at small scales",
+        "description": "Ants, insects, plants, soil organisms and ecological observations; records are sampled, not exhaustive.",
+        "sources": [
+          {
+            "name": "AntWeb",
+            "url": "https://www.antweb.org/",
+            "purpose": "Ant species, specimen images and regional lists",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "GBIF AntWeb dataset",
+            "url": "https://www.gbif.org/dataset/13b70480-bd69-11dd-b15f-b8a03c50a862",
+            "purpose": "Species occurrence research; not live tracking",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Colorado wildlife GIS",
+            "url": "https://cpw.state.co.us/maps-and-gis",
+            "purpose": "Wildlife and habitat datasets",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "paths",
+        "name": "Footpaths, streets and transportation",
+        "description": "Public walking, cycling and travel networks; access and conditions may change.",
+        "sources": [
+          {
+            "name": "Colorado Trail Explorer",
+            "url": "https://trails.colorado.gov/",
+            "purpose": "Public trail navigation; not proof of access or title",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "USGS Trails Explorer",
+            "url": "https://www.usgs.gov/national-digital-trails/usgs-trails-explorer",
+            "purpose": "Trail datasets",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Pueblo Transit",
+            "url": "https://www.pueblo.us/492/Bus-Schedules",
+            "purpose": "Bus schedules",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "COtrip",
+            "url": "https://www.cotrip.org/",
+            "purpose": "Road conditions",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Google street view",
+            "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=38.2688683%2C-104.6111576",
+            "purpose": "Public panorama near city reference",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "property",
+        "name": "Property, title, zoning and development",
+        "description": "Search original records directly; no automated owner dossiers, credit scoring or title certification.",
+        "sources": [
+          {
+            "name": "County property and planning maps",
+            "url": "https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services",
+            "purpose": "Parcels, zoning, development",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "County records search",
+            "url": "https://www.pueblocounty.gov/clerk-and-recorder-department/records-search",
+            "purpose": "Recorded deeds and instruments; digitization gaps may exist",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "County online services",
+            "url": "https://county.pueblo.org/online-services",
+            "purpose": "Assessor, survey maps, planning records",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "County zoning information",
+            "url": "https://county.pueblo.org/planning-and-development-department/zoning-info-sheets",
+            "purpose": "Land-use district rules",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Colorado public data",
+            "url": "https://data.colorado.gov/",
+            "purpose": "Business and public secured-transaction records",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "community",
+        "name": "Neighborhoods, schools, health and services",
+        "description": "Aggregate data and public service locations; never individual health or vulnerability profiles.",
+        "sources": [
+          {
+            "name": "City GIS portal",
+            "url": "https://www.pueblo.us/1715/GIS-Portal",
+            "purpose": "Public city maps and data",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Community health assessment",
+            "url": "https://www.pueblocounty.gov/public-health-department/community-health-assessment",
+            "purpose": "Countywide health and living conditions",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "CDC PLACES",
+            "url": "https://www.cdc.gov/places/tools/data-portal.html",
+            "purpose": "Modeled community health estimates",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Colorado SchoolView",
+            "url": "https://www.cde.state.co.us/schoolview/explore/welcome",
+            "purpose": "Schools and district data",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "211 Colorado",
+            "url": "https://www.211colorado.org/",
+            "purpose": "Public assistance and service directory",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Census data",
+            "url": "https://data.census.gov/",
+            "purpose": "Population, housing and neighborhood indicators",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "name": "Regional infrastructure, natural systems and hazards",
+        "description": "Explore the city, county, Pueblo West, Colorado City, Rye, Beulah and surrounding Southern Colorado; source jurisdictions differ.",
+        "sources": [
+          {
+            "name": "County GIS inventory",
+            "url": "https://www.pueblocounty.gov/information-technology/gis-data-reports",
+            "purpose": "Land, aerial imagery, planning and public geographic layers",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "PACOG regional maps",
+            "url": "https://www.pacog.net/maps-gis",
+            "purpose": "Regional planning and transport",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Colorado water data",
+            "url": "https://dwr.state.co.us/tools",
+            "purpose": "Water rights, wells and diversions",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "PACOG wastewater plans",
+            "url": "https://www.pacog.net/wastewater",
+            "purpose": "Regional wastewater utility plans",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "USGS National Map",
+            "url": "https://www.usgs.gov/tools/national-map-viewer",
+            "purpose": "Topography and terrain",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "FEMA flood maps",
+            "url": "https://msc.fema.gov/",
+            "purpose": "Flood hazard information",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "EPA AirNow",
+            "url": "https://gispub.epa.gov/airnow/",
+            "purpose": "Air quality observations",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "institutions",
+        "name": "Institutions, public safety, AI and influence",
+        "description": "Public oversight of technologies, contracts, policy and institutions; no camera locations, feeds, tracking or inferred guilt.",
+        "sources": [
+          {
+            "name": "City boards and commissions",
+            "url": "https://www.pueblo.us/84/Boards-Commissions",
+            "purpose": "Public bodies and responsibilities",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "County boards and commissions",
+            "url": "https://www.pueblocounty.gov/boards-and-commissions-department/boards-and-commissions",
+            "purpose": "County committees and public roles",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "PACOG members",
+            "url": "https://www.pacog.net/pacogmembers",
+            "purpose": "Regional institutional membership",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "City technology report",
+            "url": "https://www.pueblo.us/m/newsflash/Home/Detail/4995",
+            "purpose": "City account of public safety technology; not independent performance evidence",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Colorado TRACER",
+            "url": "https://tracer.sos.colorado.gov/",
+            "purpose": "Public political finance disclosures",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "IRS nonprofit search",
+            "url": "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search",
+            "purpose": "Nonprofit public filings",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "USAspending",
+            "url": "https://www.usaspending.gov/",
+            "purpose": "Federal awards",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "economy",
+        "name": "Business, marketing and economic systems",
+        "description": "Aggregate markets, industry, labor and public spending; no individualized profiling.",
+        "sources": [
+          {
+            "name": "Census Business Builder",
+            "url": "https://www.census.gov/data/data-tools/cbb.html",
+            "purpose": "Market and demographic data",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "BLS Pueblo",
+            "url": "https://www.bls.gov/eag/eag.co_pueblo_msa.htm",
+            "purpose": "Regional labor measures",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "BEA",
+            "url": "https://www.bea.gov/",
+            "purpose": "Economic statistics",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Colorado Open Data",
+            "url": "https://data.colorado.gov/",
+            "purpose": "Business, public and regulatory data",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "earth",
+        "name": "Earth, aerial views and satellites",
+        "description": "Dated imagery and environmental observations; no live blanket view of every place.",
+        "sources": [
+          {
+            "name": "NASA Worldview",
+            "url": "https://worldview.earthdata.nasa.gov/",
+            "purpose": "Earth-observation imagery",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NOAA satellite maps",
+            "url": "https://www.nesdis.noaa.gov/imagery/satellite-maps",
+            "purpose": "Atmospheric imagery",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "USGS Earth Explorer",
+            "url": "https://www.usgs.gov/educational-resources/earth-explorer",
+            "purpose": "Historical imagery",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Google satellite",
+            "url": "https://www.google.com/maps/@?api=1&map_action=map&center=38.2688683%2C-104.6111576&zoom=12&basemap=satellite",
+            "purpose": "City-centered overhead view",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "space",
+        "name": "Solar system, stars and beyond",
+        "description": "Scientific visualizations and modeled environments; not live omniscient observation.",
+        "sources": [
+          {
+            "name": "NASA Eyes",
+            "url": "https://science.nasa.gov/eyes/",
+            "purpose": "Earth, spacecraft and solar system visualizations",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NASA solar system",
+            "url": "https://science.nasa.gov/solar-system/",
+            "purpose": "Planets and exploration",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NASA Eyes on Exoplanets",
+            "url": "https://science.nasa.gov/exoplanets/eyes-on-exoplanets-web/",
+            "purpose": "Data-based 3D models of known planetary systems",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      }
+    ]
   }
 }
