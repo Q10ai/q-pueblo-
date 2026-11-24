@@ -18,7 +18,7 @@
   else p.textContent='A directly linked original public document has not been identified in this index.';
   root.append(p);
  };
- const ask=(title)=>{const p=el('p');link(p,'/v2/kos/ask.html?q='+encodeURIComponent(title.slice(0,160)),'Search Q Pueblo’s published information about this');root.append(p);};
+ const ask=(title)=>{const p=el('p'),url='/v2/kos/ask.html?q='+encodeURIComponent(title.slice(0,160))+'&record='+encodeURIComponent(key);link(p,url,'Read the exact record in Ask Q');p.append(document.createTextNode(' · '));link(p,url+'#qified','Make a Qified product from this record');root.append(p);};
  const status=(name,value)=>{const p=el('p');p.append(el('strong',name+': '),el('span',value||'Not established in this record'));root.append(p);};
  const section=(name)=>add(root,'h2',name);
  if(!okay){view('Choose a Pueblo research record','Use the public list to open an issue or organization.');const p=el('p');link(p,'/v2/index.html#pueblo-index','Browse available public records');root.append(p);return;}
