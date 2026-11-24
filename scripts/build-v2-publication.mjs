@@ -146,15 +146,17 @@ const staticNow=section('featured','Top 10 Pueblo developments',
  '<h3>Original public sources</h3><ol>'+i.sources.map(src=>'<li>'+a(src.title,src.url)+' — '+esc(src.publisher)+'</li>').join('')+'</ol>'+
  p('This answer reflects the dated public source edition, not a live recheck or a decision on disputed allegations.')+
  '</details>'+(i.slug==='county-budget-2027'?'<p class="guide-status"><a href="/v2/county-budget-2027-watch.html">November 23 source-checked budget update and evidence ledger</a></p>':'')+'</article>').join('')+'</div>'+
+ '<p>'+a('Council Watch: November 23 decisions, R5 and R8','/v2/council-watch-2026-11-23.html')+'</p>'+
  '<p>'+a('Community signals: November 23 council meeting and public discussion coverage','/v2/civic-signals.html')+'</p>'+
  '<p>'+a('Ask Q Pueblo any other question','/v2/library.html')+'</p>');
 now=now.replace(/<div id="now-root" aria-live="off">[\s\S]*?<\/div><\/main>/,'<div id="now-root" aria-live="off">'+staticNow+'</div></main>');
 put('v2/now.html',now);
 // Register the hand-authored civic guide as a controlled public route.
+put('v2/council-watch-2026-11-23.html',read('v2/council-watch-2026-11-23.html'));
 put('v2/civic-signals.html',read('v2/civic-signals.html'));
 // Include every generated read in the sitemap without altering legacy entries.
 let sitemap=read('sitemap.xml').replace(/<url><loc>https:\/\/qpueblo\.pages\.dev\/v2[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>\s*/g,'');
-sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+watch.asOf+'</lastmod></url>').join('\n')+'\n</urlset>');
+sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+(route==='v2/council-watch-2026-11-23.html'?'2026-11-23':watch.asOf)+'</lastmod></url>').join('\n')+'\n</urlset>');
 put('sitemap.xml',sitemap);
 const manifest={schema:'qp.v2.publication-build.v1',asOf:watch.asOf,automaticPublication:false,humanEditorialApproval:'PENDING',engineeringBuild:'STATIC_REVIEW_CANDIDATE',generatedReadingPages:subjects.length,topTenSummaries:issues.length,searchEntries:documents.length,counts:inv.counts,collectionBoundary:index.countBoundary,generatedFiles:[...outputs].filter(([p])=>p!=='sitemap.xml').map(([file,content])=>({file,sha256:hash(content)}))};
 put('v2/publication-build.v1.json',JSON.stringify(manifest,null,2)+'\n');

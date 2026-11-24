@@ -20,3 +20,9 @@ Deploy only the prepared static directory to the **existing** `qpueblo` Pages pr
 The packager writes `deployment-revision.json` and a full file-hash manifest. Use `scripts/verify-publication.mjs` for production readback and `scripts/prepare-static-rollback.mjs` to reconstruct an approved previous public tree. A rollback needs an authorized operator and a successful post-restore readback. See the build review for the verified baseline and commands.
 
 Do not store credentials in Git. Human editorial approval, exact production readback and documented recovery are distinct from structural CI, source availability checks and simulated KOS tests.
+
+## Latest verified public edition and next-release safeguard
+
+**Production readback amendment (November 23 Mountain / November 24 UTC):** the existing `qpueblo` site successfully deployed exact source `c76c8d142edb9ce3a4d9aec6907a36a4ed36cf8f` in [Actions run 45328411909](https://github.com/Q10ai/q-pueblo-/actions/runs/45328411909). The [repaired scheduled parity checker, run 45329225634](https://github.com/Q10ai/q-pueblo-/actions/runs/45329225634), rebuilt the owner-approved package and verified **286 files, zero mismatches**, with 140 historical text-only pages and zero unresolved static references.
+
+Any **new** deployment must first read `/deployment-revision.json` from the live host, confirm the last verified source SHA, and pin the genuine owner/editorial approval to a new exact source revision. Older one-time workflows assume prior rollback revisions (for example `c030...`) and **must not be rerun** as shortcuts. Do not claim the newer GitHub `main` or its civic-signal pilot is publicly deployed until its own approved run and exact production readback pass. The current source-edition dates are separate from package deployment dates; no historical research claim or public allegation is certified as freshly verified by a release.

@@ -1,0 +1,248 @@
+{
+  "schema": "qp.council-watch.record.v1",
+  "id": "QP-COUNCIL-2026-11-23",
+  "version": "0.2.0-evening-review",
+  "asOf": "2026-11-23T21:45:00-07:00",
+  "timezone": "America/Denver",
+  "editorialState": "HUMAN_REVIEW_PENDING",
+  "productionState": "REPOSITORY_CANDIDATE_NOT_DEPLOYED",
+  "notes": "Official agenda confirmed; November 23 video is listed but vote dispositions not independently reviewed; do not infer adoption.",
+  "meeting": {
+    "date": "2026-11-23",
+    "scheduledAt": "17:30",
+    "city": "Pueblo, Colorado",
+    "location": "City Hall, 1 City Hall Place, third-floor Council Chambers",
+    "agenda": "https://puebloco.portal.civicclerk.com/event/1691/overview",
+    "recording": "https://pueblo.granicus.com/ViewPublisher.php?view_id=4",
+    "resultVerification": "PENDING_OFFICIAL_VIDEO_OR_MINUTES"
+  },
+  "cases": [
+    {
+      "id": "QP-R5-20261123",
+      "agendaItem": "R5",
+      "title": "Municipal inmate-housing intergovernmental agreement",
+      "kind": "final-presentation-ordinance",
+      "agendaVerified": true,
+      "outcome": "UNVERIFIED",
+      "sourceBasis": "Official November 23 agenda lists final presentation; independent reporting supplies proposal figures",
+      "reportedTerms": {
+        "maximumBeds": 30,
+        "perOccupiedBedDayUSD": 77.16
+      },
+      "scenario": {
+        "annualBedDays": 10950,
+        "annualAtFullUseUSD": 844902,
+        "formula": "30 × 365 × 77.16",
+        "isForecast": false
+      },
+      "unverifiedOutcomeLead": {
+        "source": "https://pueblocounty.news/article/pueblo-delays-914k-plan-to-lock-up-repeat-shoplifters-and-trespassers-003661",
+        "reported": "5–2 postponement",
+        "confidence": "UNCONFIRMED_SECONDARY_REPORT",
+        "doNotPromoteToFact": true
+      },
+      "recordsToCheck": [
+        "Recorded motion and roll-call vote",
+        "Final approved IGA or deferral motion",
+        "Allowed booking classes and counsel review",
+        "Actual occupied bed-days and invoices",
+        "Treatment alternatives and custody outcomes"
+      ],
+      "crosswalk": [
+        "safe-005",
+        "QP-JUSTICE-2026-IGA-001",
+        "city-2027-budget",
+        "county-sheriff",
+        "municipal-court"
+      ]
+    },
+    {
+      "id": "QP-R8-20261123",
+      "agendaItem": "R8",
+      "title": "Purchasing Policies and Procedures amendments",
+      "kind": "final-presentation-ordinance",
+      "agendaVerified": true,
+      "outcome": "UNVERIFIED",
+      "sourceBasis": "Official agenda and October work-session reporting; current redline is listed but not clause-verified",
+      "reportedChange": {
+        "earlierCompetitiveBaselineUSD": 1000,
+        "proposedSmallPurchaseUSD": 10000,
+        "exactAdoptedTextVerified": false
+      },
+      "recordsToCheck": [
+        "Vote and ordinance number",
+        "Exhibit A redline and Exhibit B clean text",
+        "Approval tiers and written quotes",
+        "Emergency and sole-source justifications",
+        "Antisplitting and conflict rules",
+        "Public award ledger and implementation audit"
+      ],
+      "crosswalk": [
+        "governance",
+        "money",
+        "2027-budget",
+        "procurement",
+        "infrastructure",
+        "economic-development"
+      ]
+    },
+    {
+      "id": "QP-R4-20261123",
+      "agendaItem": "R4",
+      "title": "2027 City budget appropriations",
+      "agendaVerified": true,
+      "outcome": "UNVERIFIED",
+      "crosswalk": [
+        "city-2027-budget",
+        "reserves",
+        "staffing"
+      ]
+    },
+    {
+      "id": "QP-R13-20261123",
+      "agendaItem": "R13",
+      "title": "Little Leaf Farms employment agreement",
+      "agendaVerified": true,
+      "outcome": "UNVERIFIED",
+      "proposedAppropriationUSD": 6169600,
+      "crosswalk": [
+        "econ-half-cent",
+        "jobs",
+        "airport-industrial-park"
+      ]
+    },
+    {
+      "id": "QP-N7-20261123",
+      "agendaItem": "N7",
+      "title": "Project Falcon nonbinding MOU proposal",
+      "agendaVerified": true,
+      "outcome": "UNVERIFIED",
+      "crosswalk": [
+        "project-falcon",
+        "economic-development",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "QP-Q1-20261123",
+      "agendaItem": "Q1",
+      "title": "2026 Small Main Remove and Replace sewer project",
+      "agendaVerified": true,
+      "outcome": "UNVERIFIED",
+      "proposedContractUSD": 2099728.27,
+      "proposedContingencyUSD": 419945,
+      "crosswalk": [
+        "water",
+        "wastewater",
+        "procurement",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "QP-R10-20261123",
+      "agendaItem": "R10",
+      "title": "Salama settlement proposal",
+      "agendaVerified": true,
+      "outcome": "UNVERIFIED",
+      "crosswalk": [
+        "litigation",
+        "public-money",
+        "records"
+      ]
+    },
+    {
+      "id": "QP-N1-20261123",
+      "agendaItem": "N1",
+      "title": "Proposed street-repair utility-charge suspension for 2027",
+      "agendaVerified": true,
+      "outcome": "UNVERIFIED",
+      "crosswalk": [
+        "streets",
+        "public-money",
+        "deferred-maintenance"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "P1",
+      "publisher": "City of Pueblo",
+      "role": "PRIMARY_AGENDA",
+      "url": "https://puebloco.portal.civicclerk.com/event/1691/overview",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "P2",
+      "publisher": "City of Pueblo",
+      "role": "PRIMARY_VIDEO_DIRECTORY_NO_VOTES_EXTRACTED",
+      "url": "https://pueblo.granicus.com/ViewPublisher.php?view_id=4",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "P3",
+      "publisher": "City of Pueblo",
+      "role": "EARLIER_POLICY_BASELINE",
+      "url": "https://www.pueblo.us/DocumentCenter/View/29423/Pueblo-Purchasing-Policies--Procedures---Adopted-by-CC-",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "S1",
+      "publisher": "Hart Beat of the City",
+      "role": "SECONDARY_EDITORIAL_REPORT",
+      "url": "https://hartbeatofthecity.substack.com/p/the-pueblo-briefing-week-of-november-23-2026",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "S2",
+      "publisher": "La Cucaracha News",
+      "role": "SECONDARY_COVERAGE_JAIL_PROPOSAL",
+      "url": "https://lacucarachanews.com/2026/11/20/quality-of-life-crimes-on-city-council-agenda/",
+      "checked": "2026-11-23"
+    },
+    {
+      "id": "S3",
+      "publisher": "MyTownView",
+      "role": "SECONDARY_WORK_SESSION_PURCHASING",
+      "url": "https://mytownview.com/colorado/pueblo/pueblo/meetings/14837-city-council-2026-10-20",
+      "checked": "2026-11-23"
+    }
+  ],
+  "signals": {
+    "source": "user-provided Facebook screenshots, November 23",
+    "use": "DISCOVERY_ONLY",
+    "notRepresentative": true,
+    "personDataExcluded": true,
+    "themes": [
+      "procurement and taxpayer safeguards",
+      "municipal jail agreement",
+      "meeting time and venue access"
+    ]
+  },
+  "learning": {
+    "level1": "What is proposed and who decides?",
+    "level2": "Separate evidence from reporting and opinion.",
+    "level3": "Trace legal authority, funding, vote and implementation.",
+    "level4": "Compare real outcomes with expectations; preserve reversals and corrections."
+  },
+  "process": [
+    "proposal",
+    "agenda",
+    "hearing",
+    "recorded decision",
+    "final agreement",
+    "implementation",
+    "invoices",
+    "measured outcomes",
+    "amendments"
+  ],
+  "rules": {
+    "proposalIsNotVote": true,
+    "adoptionIsNotPayment": true,
+    "sourceCustodyRemainsWithOriginator": true,
+    "neverCompleteBeforeResearchTTL": true,
+    "humanPublicationApprovalRequired": true,
+    "rollbackRequired": true
+  },
+  "nextReview": "Upon official vote/minutes publication or material amendment; do not silently rewrite prior edition",
+  "relatedSitePath": "/v2/council-watch-2026-11-23.html"
+}
