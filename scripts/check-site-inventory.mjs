@@ -17,7 +17,7 @@ assert.equal(k.schema,'qp.clean-kos-entry-projection.v1');
 assert.equal(k.entries.length,26);
 assert.deepEqual(new Set(k.entries.map(e=>e.slug)).size,26);
 const kRoutes=['kos/index.html','kos/sources.html','kos/ask.html',...k.entries.map(e=>'kos/'+e.slug+'.html')];
-assert.deepEqual(v2Routes,[...new Set(['index.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html',...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
+assert.deepEqual(v2Routes,[...new Set(['index.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','ll-infrastructure-financing.html',...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
 assert.deepEqual(inv.rows.map(r=>r.route).sort(),actual,'Inventory must cover every HTML route exactly once');
 assert.equal(inv.counts.htmlRoutes,actual.length);
 const canonical=json(inv.registers.canonical).reports,living=json(inv.registers.living).rows,graph=json(inv.registers.connected),historical=json(inv.registers.historical),cross=json(inv.registers.identityCrosswalk),nav=json(inv.registers.priorities);
