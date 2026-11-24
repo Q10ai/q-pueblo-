@@ -120,6 +120,16 @@ The report preserves earlier Q Pueblo editions and source links for auditability
 
 Model: annual result = 1.26 − 122.67 × revenue miss fraction − 9.81 × unrealized reduction fraction − added annual cost. Ending balance = 0.90 + annual result − missing usable opening receipts. All inputs in USD millions; scenarios, not forecasts.
 
+LEAP: a service-preserving recovery decision product
+
+The decision objective is not simply a positive budget number. It is recurring financial balance, adequate usable cash, lawful services and measurable continuity. The actionable threshold is net recurring improvement of at least $702,000 if only 80% of reductions materialize at baseline revenue and costs; under the combined adverse scenario it rises to $5.1554 million. These are break-even targets, not estimates of available savings. A plan that merely meets either threshold has no buffer.
+
+A proposed staged action is to separate recurring operating measures from liquidity measures and protect service constraints before authorizing changes. County Budget & Finance would own the reconciled calculation; the Board and separately elected offices retain their applicable decision authority. Each proposed change needs an owner, authority, baseline, gross and net recurring effect, one-time cost, cash timing, service indicator, stop condition and review date. An unpriced measure receives no savings credit. A financing measure receives no recurring revenue credit. No action is authorized by this report.
+
+Decision comparison: at the 80% attainment scenario, another $1 million of genuinely recurring net improvement would produce an illustrative $298,000 annual surplus; at the combined adverse scenario the same improvement would still leave a $4.1554 million deficit. A $1 million one-time cash receipt instead increases estimated ending balance by $1 million and leaves annual performance unchanged. The contrast shows why the nature of the improvement matters as much as its size.
+
+A reversible pilot could compare a limited procurement or scheduling change with the prior cost and service baseline before expanding it. Do not scale if net costs increase or safety, legally required coverage, or access deteriorates. The county and affected office—not Q Pueblo—set lawful operating thresholds. The Q Works model and the worked scenario table are ready for public learning; the staged implementation proposal remains unapproved and its actual savings unknown.
+
 REFERENCES
 
 [1] 2024 Annual Comprehensive Financial Report, printed pp. 17, 21, 104 and notes (via Nov. 18 Q Pueblo financial review) — https://county.pueblo.org/sites/default/files/2025-11/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202024.pdf
