@@ -136,11 +136,15 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "6ac0f807493e9174079c7c7934bb06317d730bdb337a088c04aff63f70a6db36"
+      "sha256": "eab96d01738a828ba25a4f8a7952c022f2e793877269ff15806af12df1ab4bf1"
     },
     {
       "file": "v2/now.html",
-      "sha256": "f23be11b6fe8c386f428303e1a7eaab79733e08cfc0afe52d6f29fa52d4b2384"
+      "sha256": "8782c929e6f7d703fccd81d40ea30cc9dcd445a5b3aef6c2b05272b63931fa3a"
+    },
+    {
+      "file": "v2/civic-signals.html",
+      "sha256": "688083f1fb3f20ecacb850ef932ded52bb0767e9123778e40f7f0b0699ace402"
     }
   ]
 }

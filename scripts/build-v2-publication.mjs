@@ -146,9 +146,12 @@ const staticNow=section('featured','Top 10 Pueblo developments',
  '<h3>Original public sources</h3><ol>'+i.sources.map(src=>'<li>'+a(src.title,src.url)+' — '+esc(src.publisher)+'</li>').join('')+'</ol>'+
  p('This answer reflects the dated public source edition, not a live recheck or a decision on disputed allegations.')+
  '</details></article>').join('')+'</div>'+
+ '<p>'+a('Community signals: November 23 council meeting and public discussion coverage','/v2/civic-signals.html')+'</p>'+
  '<p>'+a('Ask Q Pueblo any other question','/v2/library.html')+'</p>');
 now=now.replace(/<div id="now-root" aria-live="off">[\s\S]*?<\/div><\/main>/,'<div id="now-root" aria-live="off">'+staticNow+'</div></main>');
 put('v2/now.html',now);
+// Register the hand-authored civic guide as a controlled public route.
+put('v2/civic-signals.html',read('v2/civic-signals.html'));
 // Include every generated read in the sitemap without altering legacy entries.
 let sitemap=read('sitemap.xml').replace(/<url><loc>https:\/\/qpueblo\.pages\.dev\/v2[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>\s*/g,'');
 sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+watch.asOf+'</lastmod></url>').join('\n')+'\n</urlset>');
