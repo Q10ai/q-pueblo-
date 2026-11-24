@@ -10,6 +10,8 @@ This index registers **research candidates**, not live website content or operat
 
 | QP-ENERGY-2026-0232E | 2026-06-12 to 2026-11-19 | 2026-11-25 (due) | [Research paper](../../public/energy-research-paper-2026.md), [structured evidence packet](../../public/data/qp-energy-packet-2026-11-19.json), [November 18 baseline](../../public/data/qp-black-hills-rate-case-2026-11-18.json) | DATED PUBLIC EXPLANATORY RESEARCH — no independent audit or operational activation |
 
+| QP-ECON-PRODUCTION-20261123 | 2026-11-20 (reader-supplied article); 2026-11-23 (City Council agenda) | 2026-11-23 | [Production portfolio packet](QP-ECON-PRODUCTION-20261123.md), [public narrative](../../public/research/pueblo-production-portfolio-20261123.html), [project-and-source register](../../public/data/qp-production-portfolio-20261123.json) | EDITORIAL CANDIDATE — meeting outcomes and executed terms require primary-record verification; Twin inactive |
+
 ## Integration contract
 
 - **Control-plane:** existing QPueblo master evidence ledger / index registry / QIFY-QRX workbook; this page does not declare which historical artifact is canonical.
