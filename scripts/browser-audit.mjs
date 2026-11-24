@@ -22,7 +22,8 @@ try{
     await page.evaluate(axe.source);
     const a=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
     const issues=a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}));
-    const row={route,width,layout,errors,issues};rows.push(row);console.log(JSON.stringify(row));
+    const overflow=layout.scrollWidth>layout.width+2?await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>document.documentElement.clientWidth+2&&!e.closest('.qp-vis-table-scroll,.studio-map-frame');}).slice(0,12).map(e=>({tag:e.tagName,id:e.id,cls:typeof e.className==='string'?e.className:'',right:Math.round(e.getBoundingClientRect().right)}))):[];
+    const row={route,width,layout,errors,issues,overflow};rows.push(row);console.log(JSON.stringify(row));
     if(layout.scrollWidth>layout.width+2||!layout.h1||errors.length||issues.some(v=>['critical','serious'].includes(v.impact)))failures.push(route+' @'+width);
     if(route==='/v2/maps.html'){
      assert.equal(await page.locator('#studio-balance').textContent(),'-7.5 fictional units');
