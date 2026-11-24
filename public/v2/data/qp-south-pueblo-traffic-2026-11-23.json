@@ -33,6 +33,43 @@
   "sources": [
     {
       "id": "S1",
+      "class": "local-reporting",
+      "publisher": "FOX21",
+      "date": "2026-11-13",
+      "url": "https://www.aol.com/articles/pueblo-boulevard-roadway-project-gets-033151000.html",
+      "supports": [
+        "authorization",
+        "city_rationale",
+        "pura_reimbursement_approved"
+      ]
+    },
+    {
+      "id": "S2",
+      "class": "secondary-ai-assisted-meeting-summary",
+      "publisher": "Colorado Record",
+      "date": "2026-11-09",
+      "url": "https://coloradorecord.org/pueblo/meetings/a546f11b-d9d7-43df-a477-0f20a4fcb66d",
+      "supports": [
+        "reported_vote",
+        "agenda_amounts",
+        "contract_award",
+        "contingency"
+      ]
+    },
+    {
+      "id": "S3",
+      "class": "official-explanation",
+      "publisher": "City of Pueblo, The Mayor's Mixtape episode 79",
+      "date": "2026-11-10",
+      "url": "https://www.buzzsprout.com/2455789/episodes/20104763-the-mayor-s-mixtape-episode-79",
+      "supports": [
+        "city_developer_shared_cost_rationale",
+        "temporary_vs_permanent_signal",
+        "city_view_of_tif"
+      ]
+    },
+    {
+      "id": "S4",
       "class": "independent-reporting",
       "publisher": "KRDO",
       "date": "2026-11-16",
@@ -46,41 +83,6 @@
       ]
     },
     {
-      "id": "S2",
-      "class": "reproduced-primary-notice",
-      "publisher": "City of Pueblo Purchasing",
-      "date": "2026-09-22",
-      "url": "https://www.noticeregistry.com/colorado/notice/bid-notice-pueblo-224861",
-      "supports": [
-        "project_26_055_scope"
-      ]
-    },
-    {
-      "id": "S3",
-      "class": "local-reporting",
-      "publisher": "FOX21",
-      "date": "2026-11-13",
-      "url": "https://www.aol.com/articles/pueblo-boulevard-roadway-project-gets-033151000.html",
-      "supports": [
-        "authorization",
-        "city_rationale",
-        "pura_reimbursement_approved"
-      ]
-    },
-    {
-      "id": "S4",
-      "class": "secondary-ai-assisted-meeting-summary",
-      "publisher": "Colorado Record",
-      "date": "2026-11-09",
-      "url": "https://coloradorecord.org/pueblo/meetings/a546f11b-d9d7-43df-a477-0f20a4fcb66d",
-      "supports": [
-        "reported_vote",
-        "agenda_amounts",
-        "contract_award",
-        "contingency"
-      ]
-    },
-    {
       "id": "S5",
       "class": "user-supplied-public-comment-screenshots",
       "publisher": "social media participants",
@@ -91,24 +93,16 @@
     },
     {
       "id": "S6",
-      "class": "official-explanation",
-      "publisher": "City of Pueblo, The Mayor's Mixtape episode 79",
-      "date": "2026-11-10",
-      "url": "https://www.buzzsprout.com/2455789/episodes/20104763-the-mayor-s-mixtape-episode-79",
+      "class": "reproduced-primary-notice",
+      "publisher": "City of Pueblo Purchasing",
+      "date": "2026-09-22",
+      "url": "https://www.noticeregistry.com/colorado/notice/bid-notice-pueblo-224861",
       "supports": [
-        "city_developer_shared_cost_rationale",
-        "temporary_vs_permanent_signal",
-        "city_view_of_tif"
+        "project_26_055_scope"
       ]
     },
     {
       "id": "S7",
-      "class": "primary-source-discovery",
-      "publisher": "Pueblo Area Council of Governments",
-      "url": "https://www.pacog.net/"
-    },
-    {
-      "id": "S8",
       "class": "primary-methodology",
       "publisher": "CDOT",
       "url": "https://www.codot.gov/safety/traffic-safety/data-analysis/crash-data",
@@ -116,6 +110,22 @@
         "crash_data_method",
         "specific_location_request"
       ]
+    },
+    {
+      "id": "S8",
+      "class": "issuer-source-discovery",
+      "publisher": "Pueblo Urban Renewal Authority",
+      "url": "https://puebloura.org/about/",
+      "supports": [
+        "financial_issuer",
+        "original_reimbursement_docs_needed"
+      ]
+    },
+    {
+      "id": "S9",
+      "class": "primary-source-discovery",
+      "publisher": "Pueblo Area Council of Governments",
+      "url": "https://www.pacog.net/"
     }
   ],
   "confirmed_or_reported_facts": [
@@ -125,8 +135,8 @@
       "amount_usd": 1756383.4,
       "financial_stage": "authorization",
       "support": [
-        "S3",
-        "S4"
+        "S1",
+        "S2"
       ],
       "status": "reported-approval"
     },
@@ -136,7 +146,7 @@
       "amount_usd": 1658277,
       "financial_stage": "contract-award",
       "support": [
-        "S4"
+        "S2"
       ],
       "status": "reported-final-agenda"
     },
@@ -146,7 +156,7 @@
       "amount_usd": 250000,
       "financial_stage": "developer-contribution-budgeted",
       "support": [
-        "S4"
+        "S2"
       ],
       "status": "reported-agenda"
     },
@@ -156,7 +166,7 @@
       "amount_usd": 51893.6,
       "financial_stage": "reallocated-deposit-accounts",
       "support": [
-        "S4"
+        "S2"
       ],
       "status": "reported-agenda"
     },
@@ -166,7 +176,7 @@
       "amount_usd": 400000,
       "financial_stage": "contingency-authorization",
       "support": [
-        "S4"
+        "S2"
       ],
       "status": "reported-agenda"
     },
@@ -174,7 +184,7 @@
       "id": "C06",
       "claim": "September bid requested signal poles at Mirror Avenue and raised medians",
       "support": [
-        "S2"
+        "S6"
       ],
       "status": "bid-notice-reproduced"
     },
@@ -182,7 +192,7 @@
       "id": "C07",
       "claim": "KRDO reported southbound I-25 ramp work and six-mile roadway resurfacing plan",
       "support": [
-        "S1"
+        "S4"
       ],
       "status": "secondary-reporting"
     },
@@ -190,7 +200,7 @@
       "id": "C08",
       "claim": "Permanent signal installation targeted for 2027",
       "support": [
-        "S1"
+        "S4"
       ],
       "status": "future-schedule-reported"
     },
@@ -198,7 +208,7 @@
       "id": "C09",
       "claim": "Mayor and Public Works Director described cost-sharing and TIF as policy rationale",
       "support": [
-        "S6"
+        "S3"
       ],
       "status": "attributed-official-view"
     }
@@ -265,7 +275,7 @@
   "relations": [
     {
       "from": "QP-TRANSPORT-SOUTH-PUEBLO-2026-11-21",
-      "to": "pueblo-boulevard-pura-repayment",
+      "to": "/pueblo-boulevard-pura-repayment.html",
       "relation": "companion-fiscal-case"
     },
     {
@@ -291,7 +301,8 @@
     "simulations_executed": false,
     "records_retrieved_by_q": false,
     "website_deployed": false,
-    "human_review_required": true
+    "human_review_required": true,
+    "source_id_alignment": "v2 HTML S1–S9"
   },
   "canonical_packet": "/v2/data/qp-south-pueblo-traffic-2026-11-23.json",
   "previous_edition": {
@@ -301,22 +312,22 @@
   },
   "source_review_2026_11_23": [
     {
-      "source": "S2",
+      "source": "S6",
       "status": "verified-readable-secondary",
       "notes": "Source is AI-assisted and not controlling Council legal record"
     },
     {
-      "source": "S6",
+      "source": "S3",
       "status": "verified-readable-official-attributed-statement",
       "notes": "Mayor and Public Works Director's policy explanation, not independent validation"
     },
     {
-      "source": "S7",
+      "source": "S9",
       "status": "verified-official-crash-data-procedure",
       "notes": "2026 crash data preliminary; anonymized location-based request needed"
     },
     {
-      "source": "S1",
+      "source": "S4",
       "status": "secondary-web-limited",
       "notes": "KRDO link/index independently located; automated article fulltext restricted"
     },
