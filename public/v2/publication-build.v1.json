@@ -136,7 +136,7 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "78a30714c3c6458f44bd6263f442b04d809c1ef1463308306236b5cad6d49178"
+      "sha256": "915fe2060bd5bcd175ccf58e534094a6bf25e6c0c59bdff28348fac6881385a2"
     },
     {
       "file": "v2/now.html",
@@ -148,7 +148,7 @@
     },
     {
       "file": "v2/civic-signals.html",
-      "sha256": "6b8b05862e218f5ea3bebb23cb56ab00873a3d58918f15f5c6c74fd9b28a0f97"
+      "sha256": "f87751b0848074c99d1e3b5b8c8dfff0daccfe2f15435b60d1dcada5434079bc"
     }
   ]
 }
