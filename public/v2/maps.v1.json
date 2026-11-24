@@ -62,7 +62,112 @@
     {
       "name": "US Census data",
       "url": "https://data.census.gov/"
+    },
+    {
+      "name": "Google Maps — road map",
+      "url": "https://www.google.com/maps/search/?api=1&query=Pueblo%2C%20Colorado",
+      "description": "Roads and public places",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "Google Maps — satellite",
+      "url": "https://www.google.com/maps/@?api=1&map_action=map&center=38.2688683%2C-104.6111576&zoom=12&basemap=satellite",
+      "description": "City-centered overhead imagery",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "Google Street View",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=38.2688683%2C-104.6111576",
+      "description": "Nearest available panorama to the city reference point; coverage varies",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "Google Maps — transit",
+      "url": "https://www.google.com/maps/@?api=1&map_action=map&center=38.2688683%2C-104.6111576&zoom=12&layer=transit",
+      "description": "Transit overlay where available",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "USGS National Map",
+      "url": "https://www.usgs.gov/tools/national-map-viewer",
+      "description": "Terrain, imagery and public geographic layers",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "NASA Worldview",
+      "url": "https://worldview.earthdata.nasa.gov/",
+      "description": "Earth-observation imagery",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "NOAA Satellite Maps",
+      "url": "https://www.nesdis.noaa.gov/imagery/satellite-maps",
+      "description": "Atmospheric and weather satellite imagery",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "Pueblo Transit",
+      "url": "https://www.pueblo.us/492/Bus-Schedules",
+      "description": "Official local bus schedules and system map",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "Colorado transportation maps",
+      "url": "https://dtdapps.codot.gov/otis/MapSearch",
+      "description": "Official transportation datasets and maps",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "COtrip",
+      "url": "https://www.cotrip.org/",
+      "description": "Official road conditions and travel information",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "FAA aeronautical data",
+      "url": "https://www.faa.gov/data/aero_data",
+      "description": "Official aviation charts and airport data; not flight navigation advice",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "EPA AirNow",
+      "url": "https://gispub.epa.gov/airnow/",
+      "description": "Air quality observations",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "Fire and Smoke Map",
+      "url": "https://smoke.airnow.gov/",
+      "description": "Wildfire smoke and air quality",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
+    },
+    {
+      "name": "USGS Earth Explorer",
+      "url": "https://www.usgs.gov/educational-resources/earth-explorer",
+      "description": "Historical aerial and satellite imagery",
+      "access": "external-link-only",
+      "freshness": "provider-dependent"
     }
   ],
-  "method": "Links to existing published visual research and public data portals; no new measurements, live geolocation or verified city similarity."
+  "method": "Links to existing published visual research and public data portals; no new measurements, live geolocation or verified city similarity.",
+  "cityReference": {
+    "name": "City of Pueblo, Colorado",
+    "latitude": 38.2688683,
+    "longitude": -104.6111576,
+    "source": "https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/2411501",
+    "scope": "public city reference, not a visitor location"
+  }
 }
