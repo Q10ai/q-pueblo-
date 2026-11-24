@@ -19,7 +19,7 @@
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
  let research=null,resources=null,categories=null,featured=[],ready=false,timer=0;
- let productContext=null;
+ let productContext=null,recordData={};
  const output=$('qified-output'),productStatus=$('qified-status'),copy=$('qified-copy'),save=$('qified-save');
  const nowDay=()=>{
   const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -32,11 +32,18 @@
   if(!q){productContext=null;if(output){output.value='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
   const hits=window.QPLibrarySearch.search(research,q,'',18);
   const exact=params.get('record');
-  const selected=exact&&input.value.trim()===(params.get('q')||'').trim()?research.find(r=>r.doc.id===exact)?.doc:null;
-  const first=selected||hits.hits[0]?.doc;
-  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),related:hits.hits.map(x=>x.doc).filter(d=>d.id!==first?.id),asOf:nowDay()};
+  const exactRequested=Boolean(exact&&input.value.trim()===(params.get('q')||'').trim());
+  const selected=exactRequested?research.find(r=>r.doc.id===exact)?.doc:null;
+  const selectedCategory=categories.find(c=>c.id===category.value);
+  const slugs=new Set(selectedCategory?.relatedTileSlugs||[]);
+  const relevant=d=>slugs.has(String(d.id).replace(/^subject:/,''))||featured.some(i=>i.id===d.id&&i.subjects.some(s=>slugs.has(s)));
+  const ranked=hits.hits.slice().sort((a,b)=>(b.score+(relevant(b.doc)?5:0))-(a.score+(relevant(a.doc)?5:0)));
+  const first=exactRequested?selected:ranked[0]?.doc;
+  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related:ranked.map(x=>x.doc).filter(d=>d.id!==first?.id),asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
   if(output){output.value='';copy.disabled=true;save.disabled=true;productStatus.textContent='Choose a product to assemble from the available reading.';}
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here is the best available information.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
+  if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
+  if(exactRequested)status.textContent='Opened the exact published record.';
   if(!first)return;
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const answer=section('What Q Pueblo knows');
@@ -54,6 +61,14 @@
    evidence.append(el('h3','Original sources'),sources);
    const detail=el('details'),summary=el('summary','Evidence and sources');detail.append(summary,evidence);answer.append(detail);
    answer.append(el('p','Published research edition: '+featuredAnswer.asOf+' · '+featuredAnswer.stateLabel,'micro'));
+  }else if(productContext.record){
+   const r=productContext.record;
+   answer.append(el('p',r.summary));
+   const detail=el('details');detail.append(el('summary','Record context and original source leads'));
+   for(const [label,value] of r.details)if(value)detail.append(el('p',label+': '+value));
+   if(r.sources.length){const ul=el('ul');for(const s of r.sources){const li=el('li');li.append(link(s.url,s.title,true));ul.append(li);}detail.append(ul);}
+   detail.append(el('p','Verification gap: '+r.gap));answer.append(detail);
+   answer.append(el('p','Earlier published record or guide, not a new fact-check.','micro'));
   }else{
    answer.append(el('p','Q Pueblo found existing public research relevant to your question. It does not yet establish a verified answer to the exact question.'));
    const excerpt=(first.text||'').slice(0,320).replace(/\s+/g,' ').trim();
@@ -61,9 +76,9 @@
    answer.append(el('p','Earlier record, not a new live fact-check.','micro'));
   }
   const record=el('p');record.append(link(first.url,'Read the matching information'));answer.append(record);
-  if(hits.hits.length>1){
+  if(productContext.related.length){
    const related=section('Other related information'),ul=el('ul');
-   for(const {doc} of hits.hits.slice(1,8)){const li=el('li');li.append(link(doc.url,doc.title));ul.append(li);}
+   for(const doc of productContext.related.slice(0,7)){const li=el('li');li.append(link(doc.url,doc.title));ul.append(li);}
    related.append(ul);
   }
   const sourceLeads=window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7});
@@ -95,6 +110,10 @@
     const option=el('option',c.label);option.value=c.id;category.append(option);
    }
    ready=true;run();
+   // Reuse public registers; missing enrichment must not break ordinary search.
+   const optional=[['historical','/data/q-pueblo-issue-index-2026-11-09.json'],['graph','/data/qp-three-hop-2026-11-13.json'],['subjects','/v2/subjects.v1.json']];
+   await Promise.allSettled(optional.map(async ([key,url])=>{const res=await fetch(url,{credentials:'omit'});if(res.ok)recordData[key]=await res.json();}));
+   if(!output?.value)run();
   }catch{status.textContent='Published research is temporarily unavailable. Q Pueblo will not invent an answer.';}
  }
  form.addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);run();});

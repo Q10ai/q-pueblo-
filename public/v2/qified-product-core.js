@@ -4,19 +4,51 @@
  const clean=(s,max=1600)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,max);
  const safe=s=>{try{const u=new URL(s,'https://qpueblo.pages.dev');return u.protocol==='https:'&&!u.username&&!u.password&&!/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(u.hostname)&&!/\.(local|internal)$/.test(u.hostname)&&![...u.searchParams.keys()].some(k=>/^(token|key|api_key|secret|password|signature|sig|access_token)$/i.test(k));}catch{return false;}};
  const link=s=>safe(s)?new URL(s,'https://qpueblo.pages.dev').href:'';
- function build({kind,question,doc=null,featured=null,related=[],asOf=''}){
+
+ // Exact public register identity, not a fuzzy association or a new verification.
+ function recordContext(doc,{historical=null,graph=null,subjects=null}={}){
+  const id=String(doc?.id||'');
+  const rows=(xs)=>Array.isArray(xs)?xs:[];
+  const source=(url,title)=>typeof url==='string'&&/^https:\/\//i.test(url)&&link(url)?[{url,title}]:[];
+  if(id.startsWith('historical:')){
+   const r=rows(historical?.issues).find(x=>x.id===id.slice(11));if(!r)return null;
+   return {id,kind:'Historical issue scope',summary:'The earlier research register identifies '+clean(r.title,350)+' as a topic for investigation. It does not establish a current finding.',details:[['Area',r.category],['Research domain',r.domain],['Last recorded review',r.lastReviewed],['Family and child impact boundary',r.childImpact]],sources:rows(r.availableSourceUrls).flatMap(u=>source(u,'Mapped original source lead')),gap:'A fresh source check is required before treating this historical topic as a current finding.'};
+  }
+  if(id.startsWith('connected:')){
+   const r=rows(graph?.issues).find(x=>x.id===id.slice(10));if(!r)return null;
+   const entities=new Map(rows(graph.entities).map(e=>[e.id,e.name]));
+   const associations=rows(r.edges).filter(e=>entities.has(e.entity_id)).map(e=>entities.get(e.entity_id)+' — '+(e.role||'Role not verified'));
+   return {id,kind:'Connected research issue',summary:'The connected public index records '+clean(r.title,350)+' as a research lead. The index is not a finding of wrongdoing or a determination of authority.',details:[['Area',r.category],['Recorded state',r.state],['Original source date',r.source_date],['Associated organizations (not proof of responsibility)',associations.join('; ')]],sources:source(r.source_url,'Named original public source lead'),gap:r.needed||'Current verification is open.'};
+  }
+  if(id.startsWith('entity:')){
+   const r=rows(graph?.entities).find(x=>x.id===id.slice(7));if(!r)return null;
+   const issues=rows(graph.issues).filter(i=>rows(i.edges).some(e=>e.entity_id===r.id)).map(i=>i.title);
+   return {id,kind:'Organization or stakeholder label',summary:'The published register identifies '+clean(r.name,350)+' as an organization or stakeholder label. This does not establish current officeholders or legal authority.',details:[['Type',r.kind],['Identity status',r.identity_state],['Indexed related issues (not proof of control)',issues.join('; ')]],sources:source(r.source_url,'Organization source lead'),gap:'Verify the legal identity, current roles and authority for the specific decision.'};
+  }
+  if(id.startsWith('subject:')){
+   const r=rows(subjects?.subjects).find(x=>x.slug===id.slice(8));if(!r)return null;
+   return {id,kind:'Educational subject guide',summary:r.overview,details:[['Scope',r.description],['Connected subject guides',rows(r.related).join(', ')]],sources:[],gap:'Specific current claims require original dated sources.'};
+  }
+  return null;
+ }
+ function build({kind,question,doc=null,featured=null,record=null,related=[],asOf='',comparisonPlace='',sourceLeads=[]}){
+  const ctx=record&&record.id===doc?.id?record:null;
+  if(featured?.id!==doc?.id)featured=null;
+
   const q=clean(question,180);
   if(!q)return {state:'QUESTION_REQUIRED',text:''};
   const lines=['Q Pueblo / Q10ASI — Qified '+({mini:'mini-report',brief:'research brief',prompt:'research prompt'}[kind]||'product'),'Question: '+q];
   if(kind==='prompt'){
    lines.push('Task: Start with the best supported direct answer. Explain the topic in everyday language, with regional and household context where relevant.','Use original dated sources. Distinguish facts, proposals, allegations, interpretations and unknowns. Do not invent sources or claim to execute tools you cannot access.','Include relevant history (Legacy Learning), connected entities, costs and consequences, comparable examples, practical alternatives and uncertainties only where evidence supports them. Preserve human decision authority.');
    if(doc&&link(doc.url))lines.push('Starting reading: '+clean(doc.title,300)+' — '+link(doc.url));
+   if(comparisonPlace)lines.push('Comparison preference: '+clean(comparisonPlace,100)+'. Find real comparable evidence; do not assume similarity.');
+   if(ctx)for(const s of ctx.sources||[])if(link(s.url))lines.push('Original source lead: '+clean(s.title,300)+' — '+link(s.url));
    if(featured)for(const s of featured.sources||[])if(link(s.url))lines.push('Original source lead: '+clean(s.title,300)+' — '+link(s.url));
    lines.push('Return a source-linked answer or report, not merely a list of searches. If evidence is incomplete, explain the precise gap.');
    return {state:'PORTABLE_PROMPT',text:lines.join('\n\n')};
   }
   if(!doc){lines.push('Evidence gap: no matching published reading was found. No factual report was generated. A more specific question or a personalized research request may help.');return {state:'EVIDENCE_GAP',text:lines.join('\n\n')};}
-  lines.push('Published reading: '+clean(doc.title,300),'Edition: '+clean(doc.edition||featured?.asOf||asOf||'Not recorded',80)+' | '+clean(doc.status||featured?.stateLabel||'Prior reading; review status not established',300));
+  lines.push('Published reading: '+clean(doc.title,300),'Edition: '+clean(doc.edition||featured?.asOf||'Not recorded',80)+' | '+clean(doc.status||featured?.stateLabel||'Prior reading; review status not established',300));
   if(featured?.id===doc.id&&featured.publicAnswer){
    const a=featured.publicAnswer;
    lines.push('Answer: '+clean(a.answer),'Why it matters: '+clean(a.impact));
@@ -26,15 +58,23 @@
    if(kind==='brief'&&featured.leap?.possiblePaths?.length)lines.push('Options in the published analysis (not predictions):\n'+featured.leap.possiblePaths.map(x=>'- '+clean(x.title)+': '+clean(x.mechanism)+' | Benefit: '+clean(x.potentialBenefit)+' | Downside: '+clean(x.potentialDownside)+' | Risk: '+clean(x.risk)).join('\n'));
    if(a.unknown)lines.push('Unresolved questions: '+clean(a.unknown));
    const sources=(featured.sources||[]).filter(s=>link(s.url));if(sources.length)lines.push('Original source links from this edition:\n'+sources.map(s=>'- '+clean(s.title,300)+' — '+link(s.url)).join('\n'));
+  }else if(ctx){
+   lines.push(ctx.kind+': '+clean(ctx.summary,2000));
+   for(const [label,value] of ctx.details||[])if(value)lines.push(label+': '+clean(value,kind==='brief'?2200:850));
+   if(ctx.sources.length)lines.push('Mapped original public source leads (not newly checked):\n'+ctx.sources.map(s=>'- '+clean(s.title,300)+' — '+link(s.url)).join('\n'));
+   else lines.push('No directly mapped original source in this record; this does not prove no source exists.');
+   if(ctx.gap)lines.push('Verification gap: '+clean(ctx.gap));
   }else{
    lines.push('Available earlier reading or index excerpt (not a newly verified answer): '+clean(doc.text,kind==='brief'?3500:850));
    lines.push('Evidence gap: the local index alone does not establish a newly verified answer to this exact question. The original reading and its evidence status remain available.');
   }
   if(link(doc.url))lines.push('Read the complete published entry: '+link(doc.url));
   if(kind==='brief'&&related.length)lines.push('Related readings (relevance is not independent corroboration):\n'+related.filter(d=>link(d.url)).slice(0,12).map(d=>'- '+clean(d.title,250)+' — '+link(d.url)).join('\n'));
+  if(kind==='brief'&&sourceLeads.length)lines.push('Additional discovery leads (not proof of this claim):\n'+sourceLeads.filter(s=>link(s.url)).slice(0,7).map(s=>'- '+clean(s.title,250)+' — '+link(s.url)).join('\n'));
+  if(comparisonPlace)lines.push('Requested comparative scope: '+clean(comparisonPlace,100)+'. No new comparative research was executed in this local product.');
   lines.push('Product state: provisional browser-assembled reading product. No new source verification, private Q Core execution, external model call, or public publication.');
   return {state:'PROVISIONAL_LOCAL_PRODUCT',text:lines.join('\n\n')};
  }
- const api=Object.freeze({build});
+ const api=Object.freeze({build,recordContext});
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPQifiedProduct=api;
 })(typeof window==='undefined'?globalThis:window);
