@@ -1,10 +1,12 @@
 # Q Pueblo production economy integration — November 23, 2026
 
 **Release channel:** Clean v2 static publication (existing `qpueblo` Cloudflare project)  
-**Source branch:** `research/pueblo-production-portfolio-20261123`  
+**Source branch:** `research/pueblo-production-merged-made-20261123`  
 **Engineering stage:** Candidate for pull-request CI  
 **Editorial authority:** Human review **pending**  
 **Published status:** Verify only through exact Cloudflare URL/readback; a source commit does not publish.
+
+This technical evidence review complements the existing [Made in Pueblo](../../public/v2/made-in-pueblo.html) story and the November 23 Council Watch rather than replacing either.
 
 ## Change set
 
