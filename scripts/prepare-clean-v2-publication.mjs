@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {validateApproval} from './publication-approval.mjs';
 import {cleanHistoricPage} from './clean-historical-reader.mjs';
+import {projectHomepage} from './project-homepage.mjs';
 
 const ROOT=path.resolve('public');
 const arg=key=>{const i=process.argv.indexOf(key);return i<0?null:process.argv[i+1]};
@@ -167,20 +168,23 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>/^(?:v2\/kos\/|v2\/read
  const section='<section class="kos-wider" aria-label="Qified products"><h2>Qified products</h2><p>Turn this subject into a useful answer, source-linked brief or reusable prompt. For personalized research and specialized builds, request Q10ASI services.</p><p><a href="'+href+'">Make a Qified product about this subject</a></p></section>';
  write(f.path,page.replace('</main>',section+'</main>'));
 }
-const original=read('v2/index.html');
+const projection=projectHomepage(read('v2/index.html'),JSON.parse(read('v2/entry-stories.v1.json')).entries);
+write('v2/tile-keywords.v1.json',JSON.stringify(projection.keywords)+'\n');
+write('v2/index.html',projection.html);
+const original=projection.html;
 const count=(phrase)=>original.split(phrase).length-1;
 if(count('data-entry-card')!==26||count('data-subject-card')!==25)throw Error('Release tile inventory differs from approved 1 + 25 structure');
 if(fs.readdirSync(path.join(out,'v2/read')).some(x=>x.startsWith('issue-')))throw Error('Summary release may not contain standalone issue report files');
 const rootHome=original
  .replace(/(href|src)="\.\/([^"]*)"/g,'$1="/v2/$2"')
  .replace(/(href|src)="\.\.\/([^"]*)"/g,'$1="/$2"')
- .replace('https://qpueblo.pages.dev/v2/','https://qpueblo.pages.dev/');
+;
 write('index.html',rootHome);
 write('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research page not yet migrated — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main id="main" class="wrap story-shell"><h1>This research page is being updated</h1><p>The new Q Pueblo site is a separate rebuild. This historical URL is not yet mapped to a verified replacement; the previous edition is preserved separately for recovery.</p><p><a href="/v2/library.html">Search the approved public research library</a> or <a href="/v2/index.html">browse all 25 Pueblo subjects</a>.</p></main></body></html>');
-write('robots.txt','User-agent: *\nAllow: /\n');
+write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://qpueblo.pages.dev/sitemap.xml\n');
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
-const searchVisiblePaths=livePaths.filter(p=>p.startsWith('v2/')||p==='index.html');
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+p+'</loc></url>').join('')+'</urlset>\n');
+const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
 const available=new Set(fileHashes(out).map(x=>'/'+x.path));
 const issues=[];
 for(const file of livePaths){
