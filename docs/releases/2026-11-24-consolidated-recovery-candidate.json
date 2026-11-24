@@ -1,0 +1,118 @@
+{
+  "schema": "qp.integration-candidate.v1",
+  "date": "2026-11-24",
+  "base": "b7b0253ec3a9817e6d59932dd2176d2beb73d154",
+  "sourcePRs": {
+    "159": "b07b9fbeb8307042a914dabcb5a95fde1c32dddb",
+    "161": "bdb00b10bb1bf8879517476d806aa3d9500275e4",
+    "162": "9b55cf6636d2dc046bc492a5de74762bac208f48",
+    "164": "31fe332dfdc62cefd767cf08402f85c97c6ffa06",
+    "165": "b7b0253ec3a9817e6d59932dd2176d2beb73d154"
+  },
+  "preservedPaperIds": [
+    "paper:county-budget-recovery-2026",
+    "paper:project-falcon-2026-11-24",
+    "paper:municipal-jail-2026-11-24",
+    "paper:pueblo-production-falcon-2026",
+    "paper:atlas-visual-intelligence-2026-11-24"
+  ],
+  "paths": [
+    {
+      "path": "public/data/qp-municipal-jail-2026-11-24-amendment.json",
+      "sourceBlob": "fc2dbec4f576ce575cffe166a17172170b7ccdea"
+    },
+    {
+      "path": "public/municipal-jail-amendment-2026-11-24.md",
+      "sourceBlob": "26eb6a2700577390f82366396b15970dc6839017"
+    },
+    {
+      "path": "public/v2/council-watch-2026-11-23.html",
+      "sourceBlob": "a8e0b6a82a54d6d08536a2e456fb34acad021d90"
+    },
+    {
+      "path": "public/v2/research/municipal-jail-2026-11-24.html",
+      "sourceBlob": "36b3d659570ca8cd1636e4c225d30da3c4a8bf90"
+    },
+    {
+      "path": "public/v2/research/municipal-jail-2026-11-24.txt",
+      "sourceBlob": "26eb6a2700577390f82366396b15970dc6839017"
+    },
+    {
+      "path": "public/v2/research/pueblo-production-falcon-2026.html",
+      "sourceBlob": "ffedd58cb1413f8e752626c86a1278dac2948990"
+    },
+    {
+      "path": "public/v2/research/pueblo-production-falcon-2026.json",
+      "sourceBlob": "4b93285b842a0cadb00891c7dce9bcdf7337aa11"
+    },
+    {
+      "path": "public/v2/research/pueblo-production-falcon-2026.txt",
+      "sourceBlob": "dfb18224ef20c2c53eabf241b9423b5881c21040"
+    },
+    {
+      "path": "public/v2/atlas-studio.css",
+      "sourceBlob": "6f02b8903b747291c5079f302848b84a2f74fddd"
+    },
+    {
+      "path": "public/v2/atlas-studio.js",
+      "sourceBlob": "9dc15ce705754ba53fd1de420a88aeb932363566"
+    },
+    {
+      "path": "public/v2/maps.v1.json",
+      "sourceBlob": "bfabcd92c285aca3f741240a6d71b74f2ed4eae2"
+    },
+    {
+      "path": "public/v2/research/atlas-visual-intelligence-2026-11-24.html",
+      "sourceBlob": "1b8bfc005af5137ebb605f190b87efd7328fc7c7"
+    },
+    {
+      "path": "public/v2/research/atlas-visual-intelligence-2026-11-24.txt",
+      "sourceBlob": "478884d30389017360ad1e94273273181710ff07"
+    },
+    {
+      "path": "rebuild/tests/visual-navigation.test.mjs",
+      "sourceBlob": "02d39bdde0f145aa83c762cd6f195a2cb716ae66"
+    },
+    {
+      "path": "scripts/browser-audit.mjs",
+      "sourceBlob": "1048ae3f4bee93c41596fc195bf27a0570bff8ce"
+    },
+    {
+      "path": "public/v2/governance-lab.css",
+      "sourceBlob": "60fda3d875574b09c1c37af231eeaee503684581"
+    },
+    {
+      "path": "public/v2/governance-lab.html",
+      "sourceBlob": "407c6a76931eff1734a664e8ab29253d2aaf1d47"
+    },
+    {
+      "path": "public/v2/governance-lab.js",
+      "sourceBlob": "953928bba261828ff60701aae347f0b6aef4daa6"
+    },
+    {
+      "path": "public/v2/governance-research.html",
+      "sourceBlob": "627dfa56b500f06926e8bc7d04aae991d5bc82fa"
+    },
+    {
+      "path": "rebuild/tests/governance-lab.test.mjs",
+      "sourceBlob": "fa160b42be5e91797fcc298de1cbf096b97683b1"
+    },
+    {
+      "path": "public/v2/research-papers.v1.json",
+      "sourceBlob": null
+    },
+    {
+      "path": "public/v2/publication-build.v1.json",
+      "sourceBlob": null
+    },
+    {
+      "path": "public/v2/maps.html",
+      "sourceBlob": null
+    },
+    {
+      "path": "public/v2/made-in-pueblo.html",
+      "sourceBlob": null
+    }
+  ],
+  "boundary": "Candidate, not approved production. Original source dates and uncertainties retained. Atlas and governance tools are fictional/browser-local; independent model and editorial validation pending. Existing branches preserved."
+}
