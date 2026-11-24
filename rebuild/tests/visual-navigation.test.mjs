@@ -44,3 +44,21 @@ test('official emergencies are separated from scientific observations and hypoth
  assert.equal(meta.atlas.shockScenarios.length,5);
  for(const s of meta.atlas.shockScenarios){assert.equal(s.status,'ILLUSTRATIVE_NOT_FORECAST');assert.ok(page.includes('<summary>'+s.name+'</summary>'));}
 });
+
+test('sandbox game uses bounded deterministic fictional allocation and explicit assumptions',async()=>{
+ const {runInNewContext}=await import('node:vm');const context={module:{exports:{}}};
+ runInNewContext(read('public/v2/atlas-sandbox.js'),context);
+ const {simulate}=context.module.exports, meta=JSON.parse(read('public/v2/maps.v1.json')).atlas.sandbox;
+ const page=read('public/v2/maps.html');assert.ok(page.includes('id="atlas-sandbox"'));assert.ok(page.includes('src="/v2/atlas-sandbox.js"'));
+ assert.equal(meta.actualEmergencyUse,false);
+ for(const [scenario,need] of Object.entries(meta.assumptions)){
+  const r=simulate(scenario,[4,4,4]);assert.equal(r.status,'ILLUSTRATIVE_NOT_FORECAST');assert.equal(r.remaining,0);
+  assert.equal(r.gap,need.reduce((s,n)=>s+Math.max(0,n-7),0));
+  for(let a=0;a<=12;a++)for(let b=0;b<=12-a;b++)for(let c=0;c<=12-a-b;c++){
+   const result=simulate(scenario,[a,b,c]);assert.ok(result.gap>=0);assert.equal(result.remaining,12-a-b-c);assert.ok(result.rows.every(x=>x.met+x.gap===x.need));
+  }
+ }
+ for(const a of [[13,0,0],[-1,0,1],[4,4,5],[1.2,0,0],[1,2]])assert.throws(()=>simulate('weather',a));
+ assert.throws(()=>simulate('unknown',[0,0,0]));
+ assert.doesNotMatch(read('public/v2/atlas-sandbox.js'),/fetch\\(|XMLHttpRequest|localStorage|navigator\\.geolocation|innerHTML/);
+});
