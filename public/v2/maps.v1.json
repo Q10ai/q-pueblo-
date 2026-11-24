@@ -889,7 +889,8 @@
           ],
           "exports": [
             "story JSON",
-            "schematic SVG"
+            "schematic SVG",
+            "offline HTML presentation"
           ]
         },
         {
@@ -929,7 +930,9 @@
           "Selected layers",
           "TwinSIM scenario",
           "Alternatives and limitations"
-        ]
+        ],
+        "offlineHTML": true,
+        "slideCount": 4
       },
       "rights": "Source links only; no redistribution rights inferred.",
       "liveMapService": false,
