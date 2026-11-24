@@ -23,3 +23,14 @@ jobs:
           node-version: '22'
       - name: Validate source-linked static AI education
         run: node scripts/check-ai-coexistence.mjs
+      - name: Regenerate deterministic public reading and search derivatives
+        run: node scripts/build-v2-publication.mjs
+      - name: Export regenerated review-only derivatives
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-coexistence-generated-derivatives
+          path: |
+            public/v2/library-index.v1.json
+            public/v2/publication-build.v1.json
+            public/sitemap.xml
+          if-no-files-found: error
