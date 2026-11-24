@@ -667,3 +667,36 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  header.site a.brand{display:none}
  header.site .nav-inner{min-height:0;padding:.48rem 0}
 }
+
+/* Preserve the actual 256px source illustration at its native scale.
+   No full-width magnification or artificial sharpening. */
+#explore .featured-entry .subject-tile.story-entry{
+ min-height:clamp(190px,25vw,256px);flex-direction:row;align-items:center;
+ background:linear-gradient(105deg,#172345,#1d2347);justify-content:center
+}
+#explore .featured-entry .story-entry[data-scene="steel"] .art{
+ inset:0 auto 0 0;width:min(44%,256px);height:100%;
+ background-size:contain;background-repeat:no-repeat;background-position:center;
+ opacity:1;filter:none
+}
+#explore .featured-entry .story-entry::before{
+ background:linear-gradient(90deg,transparent 0%,transparent 18%,#17234544 33%,#172345 54%,#1d2347 100%)
+}
+#explore .featured-entry .story-entry .tile-body{
+ width:58%;max-width:none;margin:0 0 0 42%;align-items:center;justify-content:center;
+ text-align:center;padding:1rem .7rem
+}
+@media(max-width:650px){
+ #explore .featured-entry .subject-tile.story-entry{min-height:174px}
+ #explore .featured-entry .story-entry[data-scene="steel"] .art{width:46%;background-size:contain}
+ #explore .featured-entry .story-entry .tile-body{width:54%;margin-left:46%;padding:.8rem .6rem}
+ #explore .featured-entry .story-entry .tile-title{font-size:clamp(1rem,4vw,1.4rem)}
+ #explore .featured-entry .story-entry .tile-question{font-size:.85rem}
+}
+.archive-text .qp-kos-popout,.archive-provenance{border:1px solid #b49b70;border-radius:10px;background:#182440;margin:.45rem 0;padding:.65rem .85rem;overflow-wrap:anywhere}
+.archive-text .qp-kos-popout summary,.archive-provenance summary{cursor:pointer;color:#ffe4a8;font-weight:700;line-height:1.4}
+.archive-text .qp-kos-mini{padding:.3rem 0 0}
+.archive-text .qp-kos-mini p{margin:.5rem 0}
+.archive-text li:has(> .qp-kos-popout){list-style:none;margin-left:0}
+.archive-text section{scroll-margin-top:5rem}
+.archive-provenance p{overflow-wrap:anywhere}

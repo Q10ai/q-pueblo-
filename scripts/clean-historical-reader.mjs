@@ -38,7 +38,75 @@ function safePublicLink(value){
   return u.href;
  }catch{return null;}
 }
-export function cleanHistoricPage(legacyPath,source,{asOf='2026-11-22'}={}){
+
+/* Rebuild public reading navigation with only inert semantic markup.
+ * Exact graph IDs and reading routes are resolved against the published index.
+ * A historical source lead is not evidence of the underlying allegation. */
+function readingNavigation(raw,legacyPath,context={}){
+ const docs=context.documents||[], graph=context.graph||{}, groups=context.groups||[];
+ const byURL=new Map(docs.map(d=>[d.url,d]));
+ const byId=new Map(docs.map(d=>[d.id,d]));
+ const ids=new Set([...raw.matchAll(/\bid=["']([a-zA-Z0-9_-]{1,100})["']/g)].map(m=>m[1]));
+ const a=(url,label)=>'<a href="'+escaped(url)+'">'+escaped(label)+'</a>';
+ const p=s=>s?'<p>'+escaped(s)+'</p>':'';
+ const ask=label=>'/v2/kos/ask.html?q='+encodeURIComponent(label.slice(0,180));
+ function resolve(href,label){
+  if(/^#[a-zA-Z0-9_-]{1,100}$/.test(href)&&ids.has(href.slice(1)))return {url:href,group:legacyPath==='priorities.html'?groups.find(g=>g.id===href.slice(1)):null};
+  const external=safePublicLink(href);
+  if(external)return {url:external};
+  if(!/^(?:\/|\.\/|\.\.\/)?[a-zA-Z0-9_./-]+\.html(?:[?#][a-zA-Z0-9_=&%.-]+)?$/.test(href))return {url:ask(label)};
+  let u;try{u=new URL(href,'https://qpueblo.pages.dev/'+legacyPath);}catch{return {url:ask(label)};}
+  const issue=u.pathname==='/connections.html'&&u.searchParams.get('issue');
+  const entity=u.pathname==='/governance-entities.html'&&u.searchParams.get('entity');
+  const key=issue?'connected:'+issue:entity?'entity:'+entity:null;
+  if(key&&byId.has(key)){
+   const record=issue?(graph.issues||[]).find(x=>x.id===issue):(graph.entities||[]).find(x=>x.id===entity);
+   return {url:byId.get(key).url,doc:byId.get(key),record};
+  }
+  const doc=byURL.get(u.pathname);
+  if(doc)return {url:doc.url,doc};
+  return {url:ask(label)};
+ }
+ function mini(label,href){
+  const x=resolve(href,label),r=x.record,d=x.doc,g=x.group;
+  let body='';
+  if(g){
+   body+=p(g.reason)+p('Explore the available research, connected issues and organizations below. Editorial ordering is from the earlier regional priority review, not a measured ranking.');
+  }else if(r){
+   body+=p(r.title?'Earlier research identifies this as a question for review: '+r.title+'.':'The regional index identifies '+r.name+' as an organization or stakeholder label.');
+   body+=p('Recorded status: '+(r.state||r.identity_state||'Not established')+'. Source date: '+(r.source_date||'Not recorded')+'.');
+   if(r.needed)body+=p('What is still needed to establish the answer: '+r.needed+'.');
+   if(r.edges?.length){const names=r.edges.map(e=>(graph.entities||[]).find(n=>n.id===e.entity_id)?.name).filter(Boolean);if(names.length)body+=p('Recorded connections (not proof of responsibility): '+[...new Set(names)].join(', ')+'.');}
+   const url=safePublicLink(r.source_url||'');if(url)body+='<p>'+a(url,'Original public source lead')+'</p>';
+  }else if(d){
+   const excerpt=String(d.text||'').replace(/\s+/g,' ').trim();
+   body+=p('Earlier published reading: '+d.title+'. '+(d.edition?'Edition: '+d.edition+'. ':'')+(d.status||'Source status not recorded')+'.');
+   if(excerpt)body+=p(excerpt.slice(0,560)+(excerpt.length>560?'…':''));
+   body+=p('This excerpt is from the dated reading, not a new fact-check.');
+  }else{
+   body+=p('Q Pueblo does not have an exact, verified mini-report mapped to this entry. The linked source or related published research remains available; no answer has been invented.');
+  }
+  body+='<p>'+a(x.url,g?'Open this priority':r?'Read the exact record':d?'Read the complete earlier report':'Open available information')+' · '+a(ask(label),'Explore related Q Pueblo research')+'</p>';
+  return '<details class="qp-kos-popout"><summary>'+escaped(label)+'</summary><div class="qp-kos-mini">'+body+'</div></details>';
+ }
+ const stored=[];
+ const token=html=>{stored.push(html);return '\uE000'+(stored.length-1)+'\uE001';};
+ // Only simple, single-link list items are converted into native, accessible popouts.
+ raw=raw.replace(/<li\b[^>]*>\s*<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>\s*<\/li>/gi,(all,href,label)=>'<li>'+token(mini(text(label),decode(href)))+'</li>');
+ raw=raw.replace(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,(all,href,label)=>token(a(resolve(decode(href),text(label)).url,text(label))));
+ const allowed=new Set(['p','h1','h2','h3','h4','h5','h6','li','ul','ol','section','article','div','table','thead','tbody','tr','td','th','blockquote','details','summary','figure','figcaption','br','hr','strong','em','b','i']);
+ return raw.split(/(<[^>]*>)/g).map(part=>{
+  if(part.startsWith('<')){
+   const m=part.match(/^<(\/?)([a-z0-9]+)\b[^>]*>$/i);if(!m||!allowed.has(m[2].toLowerCase()))return '';
+   const tag=m[2].toLowerCase();if(m[1])return '</'+tag+'>';
+   const id=part.match(/\bid=["']([a-zA-Z0-9_-]{1,100})["']/);
+   return '<'+tag+(id?' id="'+id[1]+'"':'')+'>';
+  }
+  return escaped(decode(part)).replace(/\uE000(\d+)\uE001/g,(_,n)=>stored[Number(n)]||'');
+ }).join('');
+}
+
+export function cleanHistoricPage(legacyPath,source,{asOf='2026-11-22',context={}}={}){
  if(!/^(?:research\/)?[a-z0-9][a-z0-9_.-]{1,120}\.html$/.test(legacyPath)||
   ['index.html','404.html'].includes(legacyPath)||
   typeof source!=='string'||source.length>1500000)throw Error('Unapproved bounded public archive page');
@@ -54,14 +122,16 @@ export function cleanHistoricPage(legacyPath,source,{asOf='2026-11-22'}={}){
  raw=raw
   .replace(/<!--[\s\S]*?-->/g,' ')
   .replace(/<(script|style|noscript|template|svg|iframe|object|embed|form|button|select|textarea|canvas|video|audio|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
-  .replace(/<input\b[^>]*>/gi,' ')
+  .replace(/<input\b[^>]*>/gi,' ');
+ const structured=readingNavigation(raw,legacyPath,context);
+ raw=raw
   .replace(/<\/?(?:p|h[1-6]|li|ul|ol|section|article|div|table|tr|td|th|blockquote|details|summary|figure|figcaption|br|hr)\b[^>]*>/gi,'\n')
   .replace(/<[^>]*>/g,' ');
  const body=text(raw);
  if(body.length<20)throw Error('No substantive archival content');
  const paragraphs=body.slice(0,400000).split(/\n+/).map(x=>x.trim()).filter(x=>x.length>1);
  const wasTruncated=body.length>400000;
- const content=paragraphs.map(x=>'<p>'+escaped(x)+'</p>').join('\n');
+ const content=wasTruncated?paragraphs.map(x=>'<p>'+escaped(x)+'</p>').join('\n'):structured;
  const sources=links.length?'<section aria-label="Original outbound references"><h2>Original public outbound references</h2><p>Links were present in the historical public page and have not been independently rechecked. They are not a certification of factual support.</p><ol>'+
   links.map(u=>'<li><a rel="noopener noreferrer external" href="'+escaped(u)+'">'+escaped(u)+'</a></li>').join('')+'</ol></section>':'';
  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
@@ -72,8 +142,8 @@ export function cleanHistoricPage(legacyPath,source,{asOf='2026-11-22'}={}){
   '<main id="main" class="wrap story-shell" data-migration="source-hash-verified-text-only">'+
   '<p class="eyebrow">Previously public historical edition · Not a current verified finding</p><h1>'+escaped(originalTitle)+'</h1>'+
   '<p class="kos-qualifier"><strong>Historical public-page preservation.</strong> This text was extracted from the earlier Q Pueblo publication, without its JavaScript or old frontend. It is not updated, independently reverified, or approved as current legal, financial, civic, medical or policy advice. Use current original records before making decisions.</p>'+
-  '<p class="micro">Original public route: /'+escaped(legacyPath)+' · Original content SHA-256: '+sourceHash+
-  ' · Archival migration edition: '+escaped(asOf)+'</p>'+
+  '<details class="archive-provenance"><summary>Edition and technical source details</summary><p class="micro">Original public route: /'+escaped(legacyPath)+' · Original content SHA-256: '+sourceHash+
+  ' · Archival migration edition: '+escaped(asOf)+'</p></details>'+
   '<section class="archive-text"><h2>Preserved historical reading</h2>'+content+
   (wasTruncated?'<p class="micro">Full original source exceeded the safe public archival reader size; additional content requires original-file review.</p>':'')+
   '</section>'+sources+'<p><a href="/v2/kos/ask.html">Investigate this topic with KOS</a> · <a href="/v2/kos/sources.html">Evidence standards</a></p>'+

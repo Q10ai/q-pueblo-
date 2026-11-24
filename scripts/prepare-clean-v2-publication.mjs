@@ -59,11 +59,12 @@ write('_headers',fs.readFileSync('public/_headers'));
 // Retain old PUBLIC reference URLs without old scripts, style, forms or data
 // fetches. These newly rendered noindex pages are historical, not current.
 const historical=[],archiveSkipped=[];
+const readingContext={documents:JSON.parse(read('v2/library-index.v1.json')).documents,graph:JSON.parse(fs.readFileSync(path.join(ROOT,'data/qp-three-hop-2026-11-13.json'),'utf8')),groups:JSON.parse(fs.readFileSync(path.join(ROOT,'data/qp-priority-navigation-2026-11-19.json'),'utf8')).groups};
 for(const name of fs.readdirSync(ROOT).filter(x=>/^[a-z0-9][a-z0-9_.-]+\.html$/.test(x)&&
   !['index.html','404.html'].includes(x)).sort()){
  try{
   const original=fs.readFileSync(path.join(ROOT,name),'utf8');
-  const archival=cleanHistoricPage(name,original);
+  const archival=cleanHistoricPage(name,original,{context:readingContext});
   write(name,archival.html);
   historical.push({route:archival.originalRoute,
    originalContentSha256:archival.originalHash,
@@ -83,7 +84,7 @@ if(fs.existsSync(oldResearchDir)&&fs.statSync(oldResearchDir).isDirectory()){
   const oldPath='research/'+name;
   try{
    const original=fs.readFileSync(path.join(oldResearchDir,name),'utf8');
-   const archival=cleanHistoricPage(oldPath,original);
+   const archival=cleanHistoricPage(oldPath,original,{context:readingContext});
    write(oldPath,archival.html);
    historical.push({route:'/'+oldPath,originalContentSha256:archival.originalHash,
     oldByteCount:Buffer.byteLength(original),
@@ -97,7 +98,7 @@ if(fs.existsSync(oldResearchDir)&&fs.statSync(oldResearchDir).isDirectory()){
 // Keep the former public homepage readable at the documented historical URL.
 try{
  const oldHome=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
- const homeArchive=cleanHistoricPage('legacy-home.html',oldHome);
+ const homeArchive=cleanHistoricPage('legacy-home.html',oldHome,{context:readingContext});
  write('legacy-home.html',homeArchive.html);
  historical.push({route:'/legacy-home.html',sourceOriginalRoute:'/',
   originalContentSha256:homeArchive.originalHash,
