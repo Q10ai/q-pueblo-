@@ -21,3 +21,5 @@ test('release homepage preserves 26 routes and keyword coverage, with one canoni
  assert.equal(schemas.find(x=>x['@type']==='WebApplication').url,'https://qpueblo.pages.dev/#q10-prompt-builder');
  for(const e of entries)assert(fs.existsSync('public/v2/kos/'+e.slug+'.html'));
 });
+
+test('homepage trust and accessible navigation controls retain the agreed placement',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.match(html,/Featured subject: AI/);assert.match(html,/Search the 26 tiles above/);assert.match(html,/action="\/v2\/kos\/ask.html"/);assert.match(html,/href="\/v2\/now.html">See the ten/);assert.match(html,/<noscript>/);assert.match(html,/Formal operator, funding and conflicts disclosures remain incomplete/);assert.equal((html.match(/aria-label="Read the story:/g)||[]).length,26);assert.equal((html.match(/href="mailto:/g)||[]).length,1);assert(html.indexOf('id="q10-prompt-builder"')<html.indexOf('id="ask-and-search"'));});

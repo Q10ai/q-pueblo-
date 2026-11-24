@@ -68,7 +68,7 @@
   const terms=[...new Set(raw.split(" ").filter(x=>x&&!filler.has(x)))].slice(0,8);
   if(!terms.length){
    for(const record of records)record.card.hidden=false;
-   if(message)message.textContent="All 26 Pueblo entries are available below.";
+   if(message)message.textContent="All 26 Pueblo entries are available above.";
    return;
   }
   const scored=records.map(record=>{
@@ -80,7 +80,7 @@
   const cutoff=new Set(matches.slice(0,12).map(r=>r.card));
   for(const r of records)r.card.hidden=!cutoff.has(r.card);
   if(message)message.textContent=matches.length
-    ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+" below. Select a tile or use the guided choices.")
+    ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+" above. Select a tile or use the guided choices.")
     :"No clear match yet. Try a shorter word, another name, or the guided choices below.";
  };
  // The release projection moves long keyword strings out of the first HTML response.

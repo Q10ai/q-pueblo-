@@ -168,6 +168,35 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>/^(?:v2\/kos\/|v2\/read
  const section='<section class="kos-wider" aria-label="Qified products"><h2>Qified products</h2><p>Turn this subject into a useful answer, source-linked brief or reusable prompt. For personalized research and specialized builds, request Q10ASI services.</p><p><a href="'+href+'">Make a Qified product about this subject</a></p></section>';
  write(f.path,page.replace('</main>',section+'</main>'));
 }
+// Static archive navigation fallback: exact identities from the existing public index.
+const staticRecordGroups={'issues.html':'historical:','connections.html':'connected:','governance-entities.html':'entity:'};
+const escapeReading=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const [route,prefix] of Object.entries(staticRecordGroups)){
+ if(!fs.existsSync(path.join(out,route)))continue;
+ const records=readingContext.documents.filter(d=>d.id.startsWith(prefix)).sort((a,b)=>a.title.localeCompare(b.title));
+ const block='<section><h2>Browse available public records</h2><p>Earlier indexed records, not necessarily current findings. '+records.length+' entries in this collection.</p><ul>'+records.map(d=>'<li><a href="'+escapeReading(d.url)+'">'+escapeReading(d.title)+'</a></li>').join('')+'</ul></section>';
+ write(route,read(route).replace('</main>',block+'</main>'));
+}
+// Keep old research dates intact and surface the newer existing editorial watch.
+const watch=JSON.parse(read('v2/now-2027.json'));
+if(fs.existsSync(path.join(out,'updates.html'))){
+ const block='<section><h2>Newer published regional watch</h2><p>Editorial edition '+escapeReading(watch.asOf)+'; not a live feed or a recheck of the archived ledger.</p><ul>'+watch.items.map(i=>'<li><a href="/v2/now.html#issue-'+escapeReading(i.slug)+'">'+escapeReading(i.title)+'</a></li>').join('')+'</ul></section>';
+ write('updates.html',read('updates.html').replace('</main>',block+'</main>'));
+}
+if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
+ const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked on November 23, 2026: it lists preliminary budget materials and presentations; its adopted-budget section did not list a document. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
+ write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
+}
+if(fs.existsSync(path.join(out,'topics.html'))){
+ const block='<p>The eight earlier cross-system learning entryways and the ten historical issue-library categories are different organizational schemes. The current Q Pueblo homepage has 26 topic entrances.</p>';
+ write('topics.html',read('topics.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
+}
+// Normalize actual Home controls without rewriting deep navigation or provenance.
+for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html')&&x.path!=='v2/index.html')){
+ const page=read(f.path);
+ const patched=page.replace(/(<a class="qp-home-link" href=")\/v2\/index\.html(")/g,'$1/$2').replace(/<a class="brand" href="\/v2\/index\.html"/g,'<a class="brand" href="/" aria-label="Q Pueblo home"');
+ if(patched!==page)write(f.path,patched);
+}
 const projection=projectHomepage(read('v2/index.html'),JSON.parse(read('v2/entry-stories.v1.json')).entries);
 write('v2/tile-keywords.v1.json',JSON.stringify(projection.keywords)+'\n');
 write('v2/index.html',projection.html);
