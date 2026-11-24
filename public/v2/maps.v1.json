@@ -861,6 +861,81 @@
       "equation": "unmet_i=max(0,demand_i-baseline_i-allocated_i)",
       "execution": "local-browser-only",
       "actualEmergencyUse": false
+    },
+    "studio": {
+      "schema": "qp.atlas.studio.v1",
+      "url": "https://qpueblo.pages.dev/v2/maps.html#atlas-studio",
+      "version": "1.0.0",
+      "rendering": "local SVG; no external tile or imagery requests",
+      "modes": [
+        {
+          "id": "synthetic",
+          "classification": "ILLUSTRATIVE_NOT_FORECAST",
+          "layers": [
+            "terrain",
+            "habitat",
+            "zones",
+            "parcels",
+            "flood",
+            "roads",
+            "water",
+            "services"
+          ],
+          "effects": [
+            "immersive",
+            "analytical",
+            "exploded",
+            "compare"
+          ],
+          "exports": [
+            "story JSON",
+            "schematic SVG"
+          ]
+        },
+        {
+          "id": "local",
+          "classification": "USER_SUPPLIED_UNVERIFIED",
+          "supportedGeometry": [
+            "Point",
+            "LineString",
+            "Polygon"
+          ],
+          "projection": "local equirectangular approximation",
+          "maximumExtentDegrees": 30,
+          "maximumFiles": 4,
+          "maximumBytesPerFile": 1000000,
+          "maximumFeaturesPerFile": 250,
+          "maximumCoordinatesPerFile": 10000,
+          "sourcePropertiesDiscarded": true,
+          "exports": []
+        }
+      ],
+      "twinsim": {
+        "schema": "qp.twinsim.water.v1",
+        "baselineSupply": 120,
+        "baselineDemand": 100,
+        "units": "fictional units",
+        "initial": {
+          "growth": 15,
+          "reduction": 20,
+          "conservation": 10
+        },
+        "classification": "ILLUSTRATIVE_NOT_FORECAST"
+      },
+      "story": {
+        "schema": "qp.atlas.story.v1",
+        "steps": [
+          "Region and baseline",
+          "Selected layers",
+          "TwinSIM scenario",
+          "Alternatives and limitations"
+        ]
+      },
+      "rights": "Source links only; no redistribution rights inferred.",
+      "liveMapService": false,
+      "calibratedTwin": false,
+      "nativePowerPointExport": false,
+      "publicationAuthorized": false
     }
   }
 }
