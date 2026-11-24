@@ -26,16 +26,24 @@ jobs:
           else
             [[ "$source_sha" =~ ^[a-f0-9]{40}$ ]]
             export QP_LIVE_SHA="$source_sha"
-            approval=$(python - <<'PY'
-          import json,os,pathlib
-          matches=[p.resolve() for p in pathlib.Path('rebuild/approvals').glob('*.json') if (lambda d:d.get('commit')==os.environ['QP_LIVE_SHA'] and d.get('decision')=='APPROVED')(json.loads(p.read_text()))]
-          assert len(matches)==1, 'One durable main-branch approval must match the live revision'
-          print(matches[0])
-          PY
-            )
+            # A valid published v2 revision may have full editorial approval OR
+            # a narrowly scoped owner-maintenance approval. Neither grants new publication.
+            approval_row="$(node scripts/resolve-live-approval.mjs rebuild/approvals)"
+            IFS=$'\t' read -r approval_mode approval_path <<< "$approval_row"
+            [[ "$approval_mode" == "owner-ui" || "$approval_mode" == "full-review" ]]
             git fetch --no-tags origin "$source_sha"
             git worktree add --detach "$RUNNER_TEMP/live-source" "$source_sha"
-            (cd "$RUNNER_TEMP/live-source" && node scripts/prepare-v2-publication.mjs --approval "$approval" --out "$RUNNER_TEMP/live-expected")
+            if [[ "$approval_mode" == "owner-ui" ]]; then
+              # Rebuild the exact authorized clean static package, then apply
+              # its original durable UI-only owner approval. No deploy or secrets.
+              (cd "$RUNNER_TEMP/live-source" &&
+                node scripts/build-v2-publication.mjs --check &&
+                node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/live-expected")
+              node scripts/authorize-owner-ui-release.mjs --intent "$approval_path" --out "$RUNNER_TEMP/live-expected"
+            else
+              (cd "$RUNNER_TEMP/live-source" &&
+                node scripts/prepare-v2-publication.mjs --approval "$approval_path" --out "$RUNNER_TEMP/live-expected")
+            fi
             node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/live-expected" --sha "$source_sha" | tee release-parity-report.txt
           fi
       - name: Preserve readback evidence
