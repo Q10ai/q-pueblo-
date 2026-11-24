@@ -100,7 +100,7 @@
    'Water balance '+r.balance.toFixed(1)+' fictional units. Growth '+r.growth+'%, supply reduction '+r.reduction+'%, conservation '+r.conservation+'%.',
    'Break-even conservation '+r.breakEvenConservation.toFixed(2)+'%. Other options change supply or demand; feasibility and costs are unknown.'
   ][page];
-  $('studio-export').disabled=mode!=='synthetic';$('studio-image').disabled=mode!=='synthetic';
+  $('studio-export').disabled=mode!=='synthetic';$('studio-image').disabled=mode!=='synthetic';$('studio-html').disabled=mode!=='synthetic';
   $('studio-prev').disabled=page===0;$('studio-next').disabled=page===steps.length-1;
   $('studio-story').hidden=mode!=='synthetic';
   $('studio-synthetic-controls').hidden=mode!=='synthetic';
@@ -121,6 +121,24 @@
  function download(text,type,name){
   const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
+ function schematicSVG(){
+  const copy=svg.cloneNode(true);copy.querySelector('#studio-geography').remove();copy.setAttribute('xmlns',ns);
+  return new XMLSerializer().serializeToString(copy);
+ }
+ function storyDocument(){
+  const s=frame(inputs()),r=s.model;
+  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const map=schematicSVG(),layers=s.visibleLayers.map(l=>esc(l.id)+' ('+Math.round(l.opacity*100)+'%)').join(', ')||'None';
+  const rows=[['Baseline',120,100],['Scenario',r.supply,r.demand]].map(x=>'<tr><th scope="row">'+x[0]+'</th><td>'+x[1].toFixed(1)+'</td><td>'+x[2].toFixed(1)+'</td><td>'+(x[1]-x[2]).toFixed(1)+'</td></tr>').join('');
+  const alt=water(r.growth,r.reduction,Math.min(40,Math.ceil(r.breakEvenConservation)));
+  const slides=[
+   '<p class="kicker">Q PUEBLO / ATLAS STUDIO / 01</p><h1>Water under pressure</h1><p class="lead">A fictional TwinSIM resource scenario.</p><p>Baseline supply 120 · baseline demand 100 fictional units.</p>',
+   '<p class="kicker">02 / VISUAL CONTEXT</p><h2>Selected overlays</h2>'+map+'<p>'+layers+'</p><p>Illustrative schematic; not real geography or measured exposure.</p>',
+   '<p class="kicker">03 / SCENARIO</p><h2>Supply versus demand</h2><p class="metric">'+esc(r.balance.toFixed(1))+' units</p><p>Growth '+r.growth+'% · supply reduction '+r.reduction+'% · conservation '+r.conservation+'%</p><table><caption>Fictional water units</caption><thead><tr><th>Case</th><th>Supply</th><th>Demand</th><th>Balance</th></tr></thead><tbody>'+rows+'</tbody></table>',
+   '<p class="kicker">04 / ALTERNATIVES</p><h2>What would change the balance?</h2><p>Break-even conservation: '+r.breakEvenConservation.toFixed(2)+'%. A capped illustrative alternative of '+alt.conservation+'% conservation gives '+alt.balance.toFixed(1)+' units. This is arithmetic, not a feasibility finding.</p><p>Supply restoration or reducing demand are other mathematical options. Water rights, actual capacity, hydrology, costs and impacts are unmodeled.</p><p class="foot">Model qp.twinsim.water.v1 · Source: explicitly fictional baseline and selected assumptions · No publication authority.</p>'
+  ];
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; base-uri &apos;none&apos;"><title>TwinSIM — Water under pressure</title><style>body{margin:0;background:#102633;color:#eff7fa;font:18px/1.5 system-ui,sans-serif}nav{padding:16px;text-align:center}nav a{color:#b7eafd;margin:8px}section{box-sizing:border-box;min-height:90vh;max-width:1100px;margin:20px auto;padding:clamp(20px,5vw,64px);background:#193747;border:1px solid #739ba7;border-radius:16px}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1}h2{font-size:clamp(1.8rem,4vw,3rem)}.kicker,.foot{color:#ffda9b;font-size:.85rem}.metric{font-size:clamp(2rem,7vw,4rem);font-weight:bold;color:#ffda9b}.lead{font-size:1.35rem}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{padding:.4rem;text-align:left;border-bottom:1px solid #90aab4}@media print{nav{display:none}section{min-height:0;break-after:page;max-width:none;margin:0;color:#111;background:white;border:0}.metric,.kicker,.foot{color:#163b53}}</style></head><body><nav aria-label="Slides">'+slides.map((_,i)=>'<a href="#slide-'+(i+1)+'">Slide '+(i+1)+'</a>').join('')+'</nav>'+slides.map((x,i)=>'<section id="slide-'+(i+1)+'">'+x+'</section>').join('')+'</body></html>';
+ }
  $('studio-mode').addEventListener('change',()=>{mode=$('studio-mode').value;render();});
  $('studio-files').addEventListener('change',async()=>{
   if(loading)return;loading=true;$('studio-files').disabled=true;
@@ -140,9 +158,9 @@
  $('studio-next').addEventListener('click',()=>{page=Math.min(steps.length-1,page+1);render();});
  $('studio-export').addEventListener('click',()=>{if(mode==='synthetic')download(JSON.stringify(frame(inputs()),null,2),'application/json','twinsim-story.json');});
  $('studio-image').addEventListener('click',()=>{if(mode==='synthetic'){
-  const copy=svg.cloneNode(true);copy.querySelector('#studio-geography').remove();copy.setAttribute('xmlns',ns);
-  download(new XMLSerializer().serializeToString(copy),'image/svg+xml','atlas-illustrative-map.svg');
+  download(schematicSVG(),'image/svg+xml','atlas-illustrative-map.svg');
  }});
+ $('studio-html').addEventListener('click',()=>{if(mode==='synthetic')download(storyDocument(),'text/html','twinsim-water-story.html');});
  $('studio-reset').addEventListener('click',()=>{if(loading)return;mode='synthetic';$('studio-mode').value=mode;controls.forEach(c=>{c.checked=true;$('studio-opacity-'+c.dataset.studioLayer).value='80';});$('studio-growth').value='15';$('studio-reduction').value='20';$('studio-conservation').value='10';$('studio-stage').value='50';$('studio-effect').value='immersive';page=0;render();});
  render();
 })();
