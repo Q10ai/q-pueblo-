@@ -1,6 +1,6 @@
 Pueblo County 2027 budget: can financial recovery preserve essential services?
 
-Living research edition 2026-11-24.1; proposal, not adopted. Source basis: dated November 18–23 Q Pueblo research extracts.
+Living research edition 2026-11-24.2; proposal, not adopted. Financial source basis: dated November 18–23 Q Pueblo research extracts; limited November 24 authority and calendar amendment.
 
 ABSTRACT
 
@@ -130,6 +130,18 @@ Decision comparison: at the 80% attainment scenario, another $1 million of genui
 
 A reversible pilot could compare a limited procurement or scheduling change with the prior cost and service baseline before expanding it. Do not scale if net costs increase or safety, legally required coverage, or access deteriorates. The county and affected office—not Q Pueblo—set lawful operating thresholds. The Q Works model and the worked scenario table are ready for public learning; the staged implementation proposal remains unapproved and its actual savings unknown.
 
+November 24 evidence amendment: independent audit, public safety and budget decisions
+
+Residents have raised concerns about the county’s finances and potential law-enforcement reductions. KRDO reported on November 18 that departments, including the Sheriff’s Office, were facing proposed cuts. The existence of concerns or a budget shortfall does not establish misappropriation, misconduct, an adopted staffing reduction or the cause of an individual financial discrepancy.
+
+The Colorado Office of the State Auditor explains that local governments generally must obtain an independent CPA annual financial audit and submit it for state review. The office generally cannot directly audit a local government without specific statutory authority. Residents may provide information for consideration, but requests do not guarantee an audit or create jurisdiction. A locally commissioned independent forensic or performance examination is a distinct option; its scope, funding, legal authority and independence would need to be established. The state’s local-government portal allows the public to search submissions.
+
+On November 24, the county’s official 2027 budget directory displayed the preliminary proposal and financial presentations; its adopted-budget section did not display a document in the retrieved page. The official budget calendar lists December 4 for final Workday adjustments and December 10 for the adoption hearing. A circulated community notice describes a November 25 morning meeting; no matching official agenda was verified in this review. The county separately announced that offices would close at noon November 25. Confirm any special meeting with the county before relying on the circulated date.
+
+Audit and service-continuity decision test: compare appropriations, actual expenditures, restricted and unrestricted fund balances, cash flows, debt and asset-sale receipts, and departmental payroll by period. Reconcile each discrepancy to a dated ledger entry or document. Obtain the audit engagement, final report and management response, and distinguish a filing from an independent forensic conclusion. Test staffing alternatives against legally required coverage, response-time distributions, detention capacity, overtime, vacancy and attrition costs, and rural access. Do not assign savings or infer unlawful conduct without records. Publish the adopted budget, recorded votes, actual implementation and any corrections as separate amendments.
+
+Review trigger: official meeting agenda or minutes, the 2025 audit filing and associated reports, final 2027 appropriation, and any authorized staffing decision. This amendment verifies the directory, calendar and audit-authority guidance, not all earlier financial numbers. It does not take a position on specific staffing or audit demands.
+
 REFERENCES
 
 [1] 2024 Annual Comprehensive Financial Report, printed pp. 17, 21, 104 and notes (via Nov. 18 Q Pueblo financial review) — https://county.pueblo.org/sites/default/files/2025-11/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202024.pdf
@@ -147,3 +159,11 @@ REFERENCES
 [7] Prior Q Pueblo financial review, November 18 — https://qpueblo.pages.dev/county-public-financial-review.html
 
 [8] Prior fiscal-recovery report, November 19 — https://qpueblo.pages.dev/county-fiscal-recovery-2026-11-19.html
+
+[9] Colorado Office of the State Auditor — audit authority and requests — https://content.leg.colorado.gov/agencies/office-state-auditor/common-questions
+
+[10] Colorado Office of the State Auditor — local government filing search — https://apps.leg.co.gov/osa/lg/
+
+[11] Pueblo County priorities dashboard and November 25 office hours — https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working
+
+[12] KRDO, November 18 — reported budget cuts and sheriff staffing concerns — https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/

@@ -1,0 +1,261 @@
+{
+  "schema": "qp.civic-evidence.case.v1",
+  "id": "QP-FIN-2027-COUNTY",
+  "edition": "2026-11-23.1",
+  "reviewedAt": "2026-11-23",
+  "jurisdiction": "Pueblo County, Colorado",
+  "subject": "2027 proposed county budget",
+  "status": "PRELIMINARY_PROPOSED_NOT_ADOPTED",
+  "publicRelease": "HUMAN_EDITORIAL_REVIEW_PENDING",
+  "automaticPublication": false,
+  "reviewBoundary": "Official county budget portal and October presentations rechecked November 23. Preliminary full book not reconciled line-by-line. No adopted budget linked on portal at check.",
+  "canonical": "/v2/county-budget-2027-watch.html",
+  "sources": [
+    {
+      "id": "B1",
+      "title": "2027 budget portal",
+      "publisher": "Pueblo County",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "accessed": "2026-11-23",
+      "type": "official_index"
+    },
+    {
+      "id": "B2",
+      "title": "2027 Proposed Budget Presentation",
+      "publisher": "Pueblo County Budget & Finance",
+      "url": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf",
+      "accessed": "2026-11-23",
+      "type": "official_pdf",
+      "pages": 9
+    },
+    {
+      "id": "B3",
+      "title": "2027 Financial Outlook",
+      "publisher": "Pueblo County Budget & Finance",
+      "url": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Financial%20Update%20Final.pdf",
+      "accessed": "2026-11-23",
+      "type": "official_pdf",
+      "pages": 15
+    },
+    {
+      "id": "B4",
+      "title": "2027 Budget Meeting Calendar",
+      "publisher": "Pueblo County Budget & Finance",
+      "url": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Budget%20Meeting%20Calendar.pdf",
+      "accessed": "2026-11-23",
+      "type": "official_pdf",
+      "pages": 1
+    },
+    {
+      "id": "B5",
+      "title": "Board projects and priorities",
+      "publisher": "Pueblo County",
+      "url": "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working",
+      "accessed": "2026-11-23",
+      "type": "official_status_page"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "statement": "2027 General Fund proposed revenue and transfers",
+      "value": 122.67,
+      "unit": "USD_M",
+      "stage": "PROPOSED",
+      "source": "B2",
+      "page": 8
+    },
+    {
+      "id": "C02",
+      "statement": "2027 General Fund proposed expenditures after reductions",
+      "value": 121.4,
+      "unit": "USD_M",
+      "stage": "PROPOSED",
+      "source": "B2",
+      "page": 8
+    },
+    {
+      "id": "C03",
+      "statement": "2027 General Fund proposed surplus according to source",
+      "value": 1.26,
+      "unit": "USD_M",
+      "stage": "PROPOSED_ROUNDED_SOURCE",
+      "source": "B2",
+      "page": 8,
+      "note": "Do not subtract rounded C01 and C02 and misstate source surplus as 1.27."
+    },
+    {
+      "id": "C04",
+      "statement": "2027 departmental General Fund reductions",
+      "value": 9.81,
+      "unit": "USD_M",
+      "stage": "PROPOSED",
+      "source": "B2",
+      "page": 7
+    },
+    {
+      "id": "C05",
+      "statement": "Sheriff departmental reduction target",
+      "value": 4.89,
+      "unit": "USD_M",
+      "stage": "PROPOSED_NOT_A_LAYOFF_COUNT",
+      "source": "B2",
+      "page": 6
+    },
+    {
+      "id": "C06",
+      "statement": "2027 total county expenditures before departmental reductions",
+      "value": 217.28,
+      "unit": "USD_M",
+      "stage": "PROPOSED_PRE_REDUCTION",
+      "source": "B2",
+      "page": 2
+    },
+    {
+      "id": "C07",
+      "statement": "2026 adopted total county expenditure baseline in comparison",
+      "value": 255.83,
+      "unit": "USD_M",
+      "stage": "SOURCE_2026_BUDGET_COMPARISON",
+      "source": "B2",
+      "page": 2
+    },
+    {
+      "id": "C08",
+      "statement": "Projected 2027 Road & Bridge ending budgetary fund balance",
+      "value": -5.1,
+      "unit": "USD_M",
+      "stage": "PROJECTED_UNAUDITED_INPUTS",
+      "source": "B2",
+      "page": 9
+    },
+    {
+      "id": "C09",
+      "statement": "Projected 2027 Human Services ending budgetary fund balance",
+      "value": -0.5,
+      "unit": "USD_M",
+      "stage": "PROJECTED_UNAUDITED_INPUTS",
+      "source": "B2",
+      "page": 9
+    },
+    {
+      "id": "C10",
+      "statement": "General Fund beginning balance forecast includes anticipated property sale",
+      "value": 7,
+      "unit": "USD_M",
+      "stage": "ASSUMED_NOT_VERIFIED_REALIZED",
+      "source": "B2",
+      "page": 9
+    },
+    {
+      "id": "C11",
+      "statement": "General Fund beginning balance forecast includes anticipated certificates of participation",
+      "value": 15,
+      "unit": "USD_M",
+      "stage": "ASSUMED_NOT_VERIFIED_ISSUED",
+      "source": "B2",
+      "page": 9
+    },
+    {
+      "id": "C12",
+      "statement": "2021 marijuana receipts",
+      "value": 14.3,
+      "unit": "USD_M",
+      "stage": "COUNTY_PRESENTATION_HISTORICAL",
+      "source": "B3",
+      "page": 3
+    },
+    {
+      "id": "C13",
+      "statement": "2025 marijuana receipts",
+      "value": 5.4,
+      "unit": "USD_M",
+      "stage": "COUNTY_2025_UNAUDITED",
+      "source": "B3",
+      "page": 3
+    }
+  ],
+  "calculations": [
+    {
+      "id": "M01",
+      "expression": "4.89 / 9.81 * 100",
+      "resultPercent": 49.85,
+      "description": "Sheriff accounts for approximately half of proposed dollar reduction targets; not half of all county spending."
+    },
+    {
+      "id": "M02",
+      "expression": "(255.83 - 217.28)",
+      "resultUsdMillions": 38.55,
+      "description": "2026 adopted vs 2027 PRE-reduction total budget comparison, not an adopted 2027 cut."
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-10-15",
+      "type": "PRESENTATION",
+      "status": "HELD",
+      "source": "B5"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "FINAL_WORKDAY_ADJUSTMENT_DEADLINE",
+      "status": "FUTURE_SCHEDULED",
+      "source": "B4"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "PUBLIC_HEARING_TO_ADOPT",
+      "status": "FUTURE_SCHEDULED",
+      "source": "B4",
+      "timeAndLocation": "Not specified in the posted budget calendar; verify latest agenda"
+    }
+  ],
+  "crosswalk": [
+    {
+      "topic": "county-2027-budget",
+      "relation": "PARENT",
+      "route": "/v2/county-budget-2027-watch.html"
+    },
+    {
+      "topic": "sheriff-staffing-2027",
+      "relation": "CONSTRAINS",
+      "route": "/v2/now.html#issue-sheriff-staffing-2027"
+    },
+    {
+      "topic": "county-public-financial-review",
+      "relation": "DISCLOSURE_AUDIT",
+      "route": "/county-public-financial-review.html"
+    },
+    {
+      "topic": "county-financial-transparency",
+      "relation": "FINANCIAL_RECORDS",
+      "route": "/county-financial-transparency.html"
+    },
+    {
+      "topic": "county-budget-reconciled",
+      "relation": "HISTORICAL_ANALYSIS",
+      "route": "/county-budget-explanation-reconciled.html"
+    },
+    {
+      "topic": "city-budget-2027",
+      "relation": "DIFFERENT_GOVERNMENT_DO_NOT_MERGE",
+      "route": "/v2/now.html#issue-city-budget-2027"
+    }
+  ],
+  "gaps": [
+    "Adopted 2027 budget not linked on official portal",
+    "Individual office implementation plans and any staffing decisions not reconciled",
+    "2025 independent audit and full 2026 closing balances not reconciled here",
+    "Asset sale closing and certificates of participation issuance not independently established",
+    "Effects on retiree health benefits require exact plan documents and notices",
+    "Eide Bailly engagement terms and deliverables require separate contract review",
+    "No independent detailed reconciliation of 18.93 MB preliminary budget book"
+  ],
+  "editorialRules": [
+    "Distinguish proposal, appropriation, contractual obligation, cash payment, and delivered public benefit",
+    "Preserve older observations; do not silently overwrite",
+    "Disputed claims require response opportunity and separate primary documents",
+    "Use official record links and disclose methodology",
+    "No automatic publication or personal records collection"
+  ]
+}

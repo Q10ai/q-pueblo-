@@ -159,6 +159,15 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  });
  if(patched!==current)write(f.path,patched);
 }
+// Migrate the historical jail amendment download to the byte-identical v2 edition.
+// Do not import executable legacy assets or expose an unreviewed directory.
+const jailLegacy='municipal-jail-amendment-2026-11-24.md';
+const jailCurrent='v2/research/municipal-jail-2026-11-24.txt';
+if(!fs.readFileSync(path.join(ROOT,jailLegacy)).equals(fs.readFileSync(path.join(out,jailCurrent))))throw Error('Jail download editions diverged; reconcile before migration');
+for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){
+ const current=read(f.path); const patched=current.replaceAll('href="/'+jailLegacy+'"','href="/'+jailCurrent+'"');
+ if(patched!==current)write(f.path,patched);
+}
 // Add a consistent Qified product entry to published subject and reading pages.
 for(const f of fileHashes(path.join(out,'v2')).filter(x=>/^(?:v2\/kos\/|v2\/read\/)[a-z0-9-]+\.html$/.test(x.path)&&!['v2/kos/ask.html','v2/kos/index.html','v2/kos/sources.html'].includes(x.path))){
  const page=read(f.path);

@@ -58,3 +58,10 @@
 @media(max-width:400px){.qp-vis-flow{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.qp-visual-jump a{transition:none}}
 @media print{.qp-visual-card{background:white;color:#111;border-color:#444}.qp-vis-bars li a,.qp-visual-card a{color:#173555}.qp-vis-bars{page-break-inside:avoid}.qp-vis-bartrack{border-color:#444}.qp-vis-point-label{fill:#fff}.qp-vis-evidence-ladder li,.qp-vis-flow li{background:#fff;color:#111}}
+
+/* Keep atlas controls and comparison table usable at 320 CSS pixels. The table alone may scroll, not the page. */
+.qp-visuals .qp-visual-card,.qp-visuals fieldset,.qp-visuals details{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+.qp-visuals fieldset{margin-inline:0}.qp-visuals legend{max-inline-size:100%;white-space:normal}
+.qp-visuals input:not([type=checkbox]):not([type=radio]),.qp-visuals select,.qp-visuals button{min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+.qp-visuals .qp-vis-table-scroll{max-inline-size:100%;overflow-x:auto}.qp-visuals .qp-vis-table-scroll table{width:100%;border-collapse:collapse}.qp-visuals .qp-vis-table-scroll th,.qp-visuals .qp-vis-table-scroll td{padding:.35rem;text-align:left;overflow-wrap:anywhere}
+@media(max-width:380px){.qp-visuals .qp-visual-card{padding:.75rem}.qp-visuals .qp-vis-table-scroll table{font-size:.85rem}.qp-visuals #atlas-sandbox input[type=number]{width:100%;max-width:100%}.qp-visuals button{white-space:normal;overflow-wrap:anywhere}}
