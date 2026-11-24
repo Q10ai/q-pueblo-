@@ -66,10 +66,28 @@
  collection.addEventListener('change',render);
  Promise.all([
   fetch('/v2/library-index.v1.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Index unavailable');return r.json();}),
-  fetch('/v2/now-2027.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Public edition unavailable');return r.json();})
- ]).then(([index,watch])=>{
+  fetch('/v2/now-2027.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Public edition unavailable');return r.json();}),
+  // Editorial supplemental record: independent of the deterministic historical source index.
+  // Only add publicly packaged evidence; failed fetch must not disable Ask Q search.
+  fetch('/v2/rye-mountain-park.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null)
+ ]).then(([index,watch,rye])=>{
   if(index.schema!=='qp.public-library-search.v1'||!Array.isArray(index.documents)||!Array.isArray(watch.items))throw Error('Index invalid');
-  documents=QPLibrarySearch.prepare(index.documents);featured=watch.items;render();
+  const supplement=rye?.schema==='qp.pueblo.living-investigation.v1'&&rye.id==='QP-ENV-RYE-2026-001'?[{
+   id:'living:'+rye.id,title:rye.displayTitle,url:'/v2/rye-mountain-park.html',
+   collections:['living','pages'],edition:rye.asOf,editionMeaning:'Dated living research edition',
+   status:rye.status,recordIds:[rye.id],input:'v2/rye-mountain-park.v1.json',
+   text:[rye.displayTitle,rye.scope?.forestType,rye.scope?.methods,
+    rye.chronology?.map(e=>e.description),rye.evidence?.map(e=>e.claim),
+    rye.openItems,rye.entities?.map(e=>e.name),rye.sources?.map(s=>s.title)].flat(2).filter(Boolean).join(' ')
+  }]:[];
+  documents=QPLibrarySearch.prepare([...index.documents,...supplement]);featured=watch.items;
+  if(supplement.length)for(const opt of collection.options){
+   if(['living','pages'].includes(opt.value)){
+    const count=index.collections.find(x=>x.id===opt.value)?.count;
+    if(Number.isSafeInteger(count))opt.textContent=(opt.value==='living'?'Living research':'Public reading pages')+' ('+(count+1)+')';
+   }
+  }
+  render();
  }).catch(()=>{status.textContent='The published information could not be loaded. The topic links below remain available.';});
 })();
 // Optional context guidance reuses the same public index.

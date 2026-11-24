@@ -1,0 +1,25 @@
+/* Rye Mountain Park source-linked civic report; inherits Q Pueblo visual language. */
+.rye-report{padding-bottom:4rem;max-width:1100px}.rye-report .breadcrumb{padding-top:1.25rem}
+.rye-report h1{font-size:clamp(2rem,4vw,3.65rem);max-width:22ch}
+.rye-hero{padding:1.75rem 0 1rem}.rye-hero .story-intro{max-width:76ch;font-size:1.13rem}
+.rye-basis{padding:1rem 1.2rem;background:#38294d;border-left:5px solid var(--gold);border-radius:.5rem;max-width:87ch}
+.rye-numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1.6rem 0}
+.rye-numbers>div{background:linear-gradient(145deg,#49295d,#292043);border:1px solid var(--line);padding:1rem;border-radius:.85rem;display:flex;flex-direction:column;gap:.25rem}
+.rye-numbers strong{font:700 clamp(1.5rem,3vw,2.45rem) Georgia,serif;color:var(--gold)}
+.rye-numbers span{font-size:.9rem;line-height:1.35}
+.rye-jumps{display:flex;gap:.5rem;flex-wrap:wrap;padding:1rem 0;border-block:1px solid var(--line)}
+.rye-jumps a{padding:.5rem .65rem;border:1px solid var(--line);border-radius:100px;font-weight:700}
+.rye-two,.rye-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.rye-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rye-panel{padding:1.2rem;border:1px solid var(--line);border-radius:.85rem;background:#302149}
+.rye-panel h3{margin-top:0}.rye-panel p:last-child{margin-bottom:0}
+.rye-meter{height:1.2rem;background:#6f5280;border-radius:1rem;overflow:hidden;border:1px solid #ae8db9}
+.rye-meter span{display:block;height:100%;width:64.2%;background:var(--green)}
+.rye-caption{color:var(--muted);font-size:.86rem}
+.rye-timeline li{padding:.3rem .3rem 1rem .6rem;border-left:3px solid var(--line)}
+.rye-table-scroll{max-width:100%;overflow-x:auto}.rye-table-scroll table{border-collapse:collapse;min-width:570px;width:100%}
+.rye-table-scroll th,.rye-table-scroll td{border-bottom:1px solid var(--line);padding:.7rem;text-align:left;vertical-align:top}
+.rye-table-scroll caption{text-align:left;margin-bottom:.5rem;color:var(--muted)}
+.rye-sources li{margin-bottom:.7rem}
+@media(max-width:760px){.rye-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.rye-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rye-two{grid-template-columns:1fr}}
+@media(max-width:510px){.rye-grid{grid-template-columns:1fr}.rye-numbers>div{padding:.8rem}.rye-report{width:min(100% - 1.25rem,1100px)}}
