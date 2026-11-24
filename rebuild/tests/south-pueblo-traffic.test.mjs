@@ -39,7 +39,7 @@ test('the reported November source-and-use categories balance without duplicate 
  assert.equal(Math.round(sources*100),Math.round(uses*100));
  assert.equal(uses,2058277);
  assert.match(html,/not evidence of money already spent/i);
- assert.match(html,/not a final invoice or a reimbursement receipt/i);
+ assert.match(read("v2/kos/now.html"),/not a final invoice or a reimbursement receipt/i);
 });
 
 test('all five v2 navigation locations cross-link the research',()=>{
@@ -52,5 +52,5 @@ test('no commenter profiles or copied harmful allegations appear in release pack
  const combined=html+JSON.stringify(packet);
  for(const name of ['Dianne Schumacher','Jeremy Bray','David Nenno','Steven Christopher','Jason Scott','Rhonda Leann']) assert(!combined.includes(name),'Name disclosed: '+name);
  assert.match(combined,/unverified/i);
- assert.match(html,/not a representative poll/i);
+ assert.match(html,/not a poll of Pueblo residents/i);
 });
