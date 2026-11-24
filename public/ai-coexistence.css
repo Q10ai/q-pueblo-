@@ -1,0 +1,21 @@
+/* Q Pueblo reader-first AI coexistence research. Static, self-contained CSS. */
+.qp-ai-rights .qp-exp-hero p{max-width:890px}
+.qp-ai-rights .qp-ai-edition{color:var(--soft);font-size:.85rem}
+.qp-ai-rights .qp-v3-section{scroll-margin-top:2rem}
+.qp-ai-rights .qp-v3-section h2{line-height:1.18}
+.qp-ai-rights .qp-ai-choices{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.3rem 0}
+.qp-ai-rights .qp-ai-choices a{display:inline-flex;align-items:center;padding:.55rem .85rem;border:1px solid var(--line);border-radius:999px;background:#142e47;color:var(--teal);text-decoration:none;min-height:44px}
+.qp-ai-rights .qp-ai-choices a:hover,.qp-ai-rights .qp-ai-choices a:focus-visible{border-color:var(--gold);background:#203c57}
+.qp-ai-rights .qp-ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.qp-ai-rights .qp-ai-grid article{background:linear-gradient(155deg,#172e4b,#0d253c);border:1px solid #557182;border-radius:15px;padding:1rem 1.15rem;min-width:0}
+.qp-ai-rights .qp-ai-grid article h3{font:700 1.16rem/1.25 Georgia,serif;color:var(--gold);margin:0 0 .6rem}
+.qp-ai-rights .qp-ai-grid article p{margin:0;color:#e0e9f4}
+.qp-ai-rights .qp-ai-rule,.qp-ai-rights .qp-ai-note{background:#193448;border-left:4px solid var(--gold);padding:1rem 1.15rem;border-radius:4px;margin:1rem 0}
+.qp-ai-rights .qp-ai-steps{padding-left:1.5rem}
+.qp-ai-rights .qp-ai-steps li{padding:.3rem .15rem .65rem .15rem}
+.qp-ai-rights details{margin:.7rem 0;border:1px solid var(--line);border-radius:10px;padding:1rem;background:#112e45}
+.qp-ai-rights details summary{cursor:pointer;color:var(--gold);font-weight:750;min-height:30px}
+.qp-ai-rights details p{margin:.8rem 0 0}
+.qp-ai-rights .qp-ai-sources li{margin-bottom:.7rem}
+@media(max-width:850px){.qp-ai-rights .qp-ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.qp-ai-rights .qp-ai-grid{grid-template-columns:1fr}.qp-ai-rights .qp-ai-choices{gap:.4rem}.qp-ai-rights .qp-ai-choices a{font-size:.86rem}}

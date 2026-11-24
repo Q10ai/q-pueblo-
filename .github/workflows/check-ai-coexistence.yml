@@ -1,0 +1,38 @@
+name: Q Pueblo AI coexistence source and privacy review
+on:
+  pull_request:
+    paths:
+      - 'public/ai-coexistence.html'
+      - 'public/ai-coexistence.css'
+      - 'public/ai-world.html'
+      - 'public/v2/kos/ai.html'
+      - 'public/sitemap.xml'
+      - 'scripts/check-ai-coexistence.mjs'
+      - '.github/workflows/check-ai-coexistence.yml'
+  workflow_dispatch:
+jobs:
+  static-review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source-linked static AI education
+        run: node scripts/check-ai-coexistence.mjs
+      - name: Regenerate deterministic public reading and search derivatives
+        run: node scripts/build-v2-publication.mjs
+      - name: Export regenerated review-only derivatives
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-coexistence-generated-derivatives
+          path: |
+            public/v2/library-index.v1.json
+            public/v2/publication-build.v1.json
+            public/v2/library.html
+            public/v2/reconciliation.v1.json
+            public/sitemap.xml
+          if-no-files-found: error
