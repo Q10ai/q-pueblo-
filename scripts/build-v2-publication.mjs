@@ -154,7 +154,9 @@ put('v2/now.html',now);
 put('v2/civic-signals.html',read('v2/civic-signals.html'));
 // Include every generated read in the sitemap without altering legacy entries.
 let sitemap=read('sitemap.xml').replace(/<url><loc>https:\/\/qpueblo\.pages\.dev\/v2[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>\s*/g,'');
-sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+watch.asOf+'</lastmod></url>').join('\n')+'\n</urlset>');
+const standaloneCase={route:'v2/research/south-pueblo-traffic-2026.html',lastmod:load('v2/data/qp-south-pueblo-traffic-2026-11-23.json').effective_as_of};
+if(!fs.existsSync(path.join(root,standaloneCase.route)))throw Error('Missing explicitly reviewed standalone research route');
+sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+watch.asOf+'</lastmod></url>').concat('<url><loc>https://qpueblo.pages.dev/'+standaloneCase.route+'</loc><lastmod>'+standaloneCase.lastmod+'</lastmod></url>').join('\n')+'\n</urlset>');
 put('sitemap.xml',sitemap);
 const manifest={schema:'qp.v2.publication-build.v1',asOf:watch.asOf,automaticPublication:false,humanEditorialApproval:'PENDING',engineeringBuild:'STATIC_REVIEW_CANDIDATE',generatedReadingPages:subjects.length,topTenSummaries:issues.length,searchEntries:documents.length,counts:inv.counts,collectionBoundary:index.countBoundary,generatedFiles:[...outputs].filter(([p])=>p!=='sitemap.xml').map(([file,content])=>({file,sha256:hash(content)}))};
 put('v2/publication-build.v1.json',JSON.stringify(manifest,null,2)+'\n');
