@@ -1,0 +1,107 @@
+{
+  "schema": "qp.release-parity-audit.v1",
+  "asOfLocal": "2026-11-23",
+  "timeZone": "America/Denver",
+  "classification": "READ_ONLY_AUDIT_NOT_PUBLICATION_APPROVAL",
+  "live": {
+    "host": "https://qpueblo.pages.dev/",
+    "sourceCommit": "c76c8d142edb9ce3a4d9aec6907a36a4ed36cf8f",
+    "releaseId": "QP-V2-CLEAN-c76c8d142e",
+    "mode": "OWNER_AUTHORIZED_WEBSITE_CORRECTIONS",
+    "deploymentRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45328411909",
+    "receipt": "https://qpueblo.pages.dev/deployment-revision.json",
+    "checks": [
+      "Homepage HTTP 200",
+      "Now HTTP 200",
+      "Visual Explorer HTTP 200",
+      "Ask Q HTTP 200",
+      "Deployment JSON HTTP 200",
+      "Production run deploy and readback successful"
+    ]
+  },
+  "source": {
+    "repo": "Q10ai/q-pueblo-",
+    "observedCommit": "4564e259a3732f399ed2fd68eb3b720544ba283a",
+    "precedingVerifiedHead": "c07bd41c26bd0c4fbba6969338bc87c79527c6dc",
+    "classification": "NEWER_MAIN_CODE_NOT_LIVE_VERIFIED",
+    "notes": "Other integration lanes are pushing concurrently; source head may move after this snapshot.",
+    "inventory": {
+      "publicHtmlPagesObserved": 206,
+      "publicJavaScriptFilesObserved": 86,
+      "searchEntries": 616,
+      "publicSubjectFamilies": 25,
+      "homepageEntrances": 26,
+      "watchSummaries": 10,
+      "educationalGuides": 25,
+      "canonicalReports": 18,
+      "livingResearchRoutes": 53,
+      "historicalIssueIds": 174,
+      "connectedIssueIds": 211,
+      "entityLabels": 56,
+      "identityCrosswalkRows": 347
+    }
+  },
+  "pending": {
+    "liveCivicSignalPage": {
+      "route": "/v2/civic-signals.html",
+      "observedStatus": 404,
+      "sourceFileExists": true
+    },
+    "reviewPullRequests": [
+      {
+        "pr": 135,
+        "topic": "Falcon chronological report",
+        "draft": true,
+        "mergeableAtReadback": false,
+        "ci": "5 latest checks passed",
+        "releaseState": "NOT_PUBLISHED"
+      },
+      {
+        "pr": 133,
+        "topic": "Visual/map navigator",
+        "draft": true,
+        "mergeableAtReadback": false,
+        "ci": "browser and v2 checks failed",
+        "releaseState": "NOT_PUBLISHED"
+      },
+      {
+        "pr": 111,
+        "topic": "South Pueblo growth/traffic",
+        "draft": true,
+        "ci": "public beta failed",
+        "releaseState": "NOT_PUBLISHED"
+      },
+      {
+        "pr": 108,
+        "topic": "Made in Pueblo manufacturing",
+        "draft": true,
+        "ci": "multiple checks failed",
+        "releaseState": "NOT_PUBLISHED"
+      },
+      {
+        "pr": 109,
+        "topic": "KOS contextual research",
+        "draft": true,
+        "ci": "four last checks passed",
+        "releaseState": "NOT_PUBLISHED"
+      }
+    ]
+  },
+  "gates": [
+    "Reconcile head and main branch once concurrent writes settle",
+    "Use exact source SHA across every release gate",
+    "Preserve source timestamps and material unknowns",
+    "Resolve draft PR conflicts and failures before selecting any",
+    "Human evidence/privacy review for consequential new civic claims",
+    "Owner-authorized one-time production approval with rollback",
+    "Protected qpueblo-production environment and Cloudflare upload",
+    "Verify deployment receipt, byte parity, security headers, default-OFF gateway, and rollback"
+  ],
+  "prohibitions": [
+    "Do not claim successful validate job equals production deployment",
+    "Do not reuse previous one-time approval for new source commit",
+    "Do not auto-promote comments into evidence",
+    "Do not refresh all historical source dates without rechecking primary evidence",
+    "Do not enable live KOS, Twin, or community ingestion by inference"
+  ]
+}
