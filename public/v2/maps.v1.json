@@ -589,6 +589,228 @@
             "redistribution": "not-assessed"
           }
         ]
+      },
+      {
+        "id": "science",
+        "name": "Scientific observations and discovery",
+        "description": "Measured and modeled data for earth science, climate, water, biology and astronomy. Check instrument, resolution, time, uncertainty and coverage.",
+        "sources": [
+          {
+            "name": "USGS scientific web tools",
+            "url": "https://www.usgs.gov/products/web-tools/all-web-tools",
+            "purpose": "Scientific maps and data services",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NOAA observations",
+            "url": "https://www.noaa.gov/education/resource-collections/data/real-time",
+            "purpose": "Scientific observations, measurements and monitoring",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NOAA climate and geospatial products",
+            "url": "https://www.ncei.noaa.gov/maps-and-geospatial-products",
+            "purpose": "Historical climate, severe weather and geophysics; portal availability may vary",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "USGS real-time data",
+            "url": "https://www.usgs.gov/products/data/real-time-data",
+            "purpose": "Water, earthquakes and other environmental measurements",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NASA Eyes",
+            "url": "https://science.nasa.gov/eyes/",
+            "purpose": "Observation-based space visualizations and simulations",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "emergency",
+        "name": "Official emergency information and preparedness",
+        "description": "For current instructions use local emergency authorities directly. This directory neither issues alerts nor confirms current conditions. Call 911 for immediate danger in the United States.",
+        "sources": [
+          {
+            "name": "Pueblo Emergency Status Board",
+            "url": "https://www.pueblosheriff.org/394/Pueblo-Emergency-Status-Board",
+            "purpose": "Official incident updates and evacuation information",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Pueblo County emergency alerts",
+            "url": "https://sheriff.co.pueblo.co.us/441/Emergency-Alerts",
+            "purpose": "Official alert registration and notification resources",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "City of Pueblo Alert Center",
+            "url": "https://www.pueblo.us/alertcenter.aspx",
+            "purpose": "Municipal alerts and notices",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "National Weather Service Pueblo",
+            "url": "https://www.weather.gov/pub/",
+            "purpose": "Official watches, warnings and forecasts",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "County emergency plans",
+            "url": "https://pueblosheriff.org/443/Emergency-Plans",
+            "purpose": "All-hazards public preparedness and recovery information",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Public health emergency preparedness",
+            "url": "https://www.pueblocounty.gov/public-health-department/emergency-preparedness-and-response",
+            "purpose": "Public health preparedness",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "COtrip",
+            "url": "https://www.cotrip.org/",
+            "purpose": "Official transportation conditions",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      },
+      {
+        "id": "shocks",
+        "name": "SHOCK: resilience, hazards and what-if scenarios",
+        "description": "Explore historical shocks and safe preparedness options. A scenario is not an active incident, forecast, operational vulnerability assessment or emergency instruction.",
+        "sources": [
+          {
+            "name": "FEMA Hazard Explorer",
+            "url": "https://preptoolkit.fema.gov/web/hazard-explorer",
+            "purpose": "Resilience and preparedness planning",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "USGS earthquake hazards",
+            "url": "https://earthquake.usgs.gov/",
+            "purpose": "Observed earthquakes and hazard research",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "U.S. Drought Monitor",
+            "url": "https://droughtmonitor.unl.edu/",
+            "purpose": "Weekly drought assessment",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NASA FIRMS",
+            "url": "https://firms.modaps.eosdis.nasa.gov/usfs/map/index.html",
+            "purpose": "Satellite heat detections; not for preservation of life or property, or evacuation decisions",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NOAA space weather",
+            "url": "https://www.swpc.noaa.gov/products/notifications-timeline",
+            "purpose": "Official space weather notification timeline",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Pueblo County disaster preparedness",
+            "url": "https://pueblosheriff.org/163/Safety-Tips---Disaster-Preparedness",
+            "purpose": "Public preparedness guidance",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          }
+        ]
+      }
+    ],
+    "shockScenarios": [
+      {
+        "id": "weather",
+        "name": "Severe weather",
+        "impacts": [
+          "Public travel disruption",
+          "Service delays",
+          "Household preparedness"
+        ],
+        "status": "ILLUSTRATIVE_NOT_FORECAST",
+        "response": "Check responsible authorities, compare public preparedness resources and evaluate recovery options."
+      },
+      {
+        "id": "utility",
+        "name": "Utility outage",
+        "impacts": [
+          "Service interruption",
+          "Backup needs",
+          "Continuity and restoration"
+        ],
+        "status": "ILLUSTRATIVE_NOT_FORECAST",
+        "response": "Check responsible authorities, compare public preparedness resources and evaluate recovery options."
+      },
+      {
+        "id": "economic",
+        "name": "Economic shock",
+        "impacts": [
+          "Employment changes",
+          "Household affordability",
+          "Public revenue pressure"
+        ],
+        "status": "ILLUSTRATIVE_NOT_FORECAST",
+        "response": "Check responsible authorities, compare public preparedness resources and evaluate recovery options."
+      },
+      {
+        "id": "health",
+        "name": "Public health disruption",
+        "impacts": [
+          "Care availability",
+          "Service continuity",
+          "Public information needs"
+        ],
+        "status": "ILLUSTRATIVE_NOT_FORECAST",
+        "response": "Check responsible authorities, compare public preparedness resources and evaluate recovery options."
+      },
+      {
+        "id": "digital",
+        "name": "Digital service interruption",
+        "impacts": [
+          "Information access",
+          "Manual service alternatives",
+          "Recovery and verification"
+        ],
+        "status": "ILLUSTRATIVE_NOT_FORECAST",
+        "response": "Check responsible authorities, compare public preparedness resources and evaluate recovery options."
       }
     ]
   }
