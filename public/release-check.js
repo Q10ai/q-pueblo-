@@ -19,7 +19,7 @@
     ['issues.html', 'Issue Index', 'text'],
     ['reports.html', 'Qified Reports', 'text'],
     ['qify.html', 'Find dated research answers', 'text'],
-    ['project-falcon.html', 'Civic Decision Timeline', 'text'],
+    ['project-falcon.html', 'The Autopsy and Second Life', 'text'],
     ['reports-static.html', 'Read Pueblo research', 'text'],
     ['about.html', 'About Q-Pueblo', 'text'],
     ['sitemap.xml', 'urlset', 'text'],
