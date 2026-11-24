@@ -165,7 +165,7 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>/^(?:v2\/kos\/|v2\/read
  const heading=page.match(/<h1[^>]*>([^<]+)<\/h1>/i)?.[1]||'Pueblo research';
  const label=heading.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"');
  const href='/v2/kos/ask.html?q='+encodeURIComponent(label.slice(0,180))+'#qified';
- const section='<section class="kos-wider" aria-label="Qified products"><h2>Qified products</h2><p>Turn this subject into a useful answer, source-linked brief or reusable prompt. For personalized research and specialized builds, request Q10ASI services.</p><p><a href="'+href+'">Make a Qified product about this subject</a></p></section>';
+ const section='<section class="kos-wider" aria-label="Qified products"><h2>Qified products</h2><p>Open the available research or make a source-linked product. Use LEAP to prepare for a measurable, achievable outcome; research gaps remain explicit.</p><p><a href="'+href+'">Make a Qified product about this subject</a> · <a href="/v2/leap.html">Prepare a LEAP</a></p></section>';
  write(f.path,page.replace('</main>',section+'</main>'));
 }
 // Static archive navigation fallback: exact identities from the existing public index.
@@ -174,7 +174,7 @@ const escapeReading=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 for(const [route,prefix] of Object.entries(staticRecordGroups)){
  if(!fs.existsSync(path.join(out,route)))continue;
  const records=readingContext.documents.filter(d=>d.id.startsWith(prefix)).sort((a,b)=>a.title.localeCompare(b.title));
- const block='<section><h2>Browse available public records</h2><p>Earlier indexed records, not necessarily current findings. '+records.length+' entries in this collection.</p><ul>'+records.map(d=>'<li><details class="qp-kos-popout"><summary>'+escapeReading(d.title)+'</summary><p>'+escapeReading(d.status||'Review status not recorded')+' · Edition: '+escapeReading(d.edition||'Not recorded')+'</p>'+(d.text?'<p>'+escapeReading(String(d.text).slice(0,700))+'</p>':'')+'<p><a href="'+escapeReading(d.url)+'">Read exact record</a> · <a href="/v2/kos/ask.html?q='+encodeURIComponent(d.title.slice(0,180))+'&amp;record='+encodeURIComponent(d.id)+'#qified">Make a Qified product</a></p></details></li>').join('')+'</ul></section>';
+ const block='<section><h2>Browse available public records</h2><p>Earlier indexed records, not necessarily current findings. '+records.length+' entries in this collection.</p><ul>'+records.map(d=>'<li><details class="qp-kos-popout"><summary>'+escapeReading(d.title)+'</summary><p>'+escapeReading(d.status||'Review status not recorded')+' · Edition: '+escapeReading(d.edition||'Not recorded')+'</p>'+'<p>This is a historical research entry, not an authored finding.</p>'+'<p><a href="'+escapeReading(d.url)+'">Read exact record</a> · <a href="/v2/kos/ask.html?q='+encodeURIComponent(d.title.slice(0,180))+'&amp;record='+encodeURIComponent(d.id)+'#qified">Make a Qified product</a></p></details></li>').join('')+'</ul></section>';
  write(route,read(route).replace('</main>',block+'</main>'));
 }
 // Keep old research dates intact and surface the newer existing editorial watch.
@@ -184,7 +184,7 @@ if(fs.existsSync(path.join(out,'updates.html'))){
  write('updates.html',read('updates.html').replace('</main>',block+'</main>'));
 }
 if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
- const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked on November 23, 2026: it lists preliminary budget materials and presentations; its adopted-budget section did not list a document. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
+ const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked on November 23, 2026: it lists preliminary budget materials and presentations; its adopted-budget section did not list a document. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
  write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 if(fs.existsSync(path.join(out,'topics.html'))){
