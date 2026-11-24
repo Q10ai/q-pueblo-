@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "canonicalContract": "Q10.HUMAN_TRANSITION.v0.1",
+  "localStatus": "EDUCATIONAL_AND_OFFLINE_CIVIC_AGGREGATE_PROTOTYPE",
+  "liveCoreConnection": false,
+  "authorityGranted": false,
+  "publicReleaseAuthorized": false,
+  "modules": {
+    "civicSignals": "scripts/civic-signals/aggregate.mjs",
+    "humanLearning": "docs/civic-signals/HUMAN-LEARNING-ECOLOGY.md",
+    "humanTransition": "docs/civic-signals/HUMAN-TRANSITION.md",
+    "publicGuide": "/v2/civic-signals.html",
+    "aiEntry": "/v2/kos/ai.html"
+  },
+  "rules": [
+    "Separate signal, claim, evidence, values and predictions.",
+    "Preserve source lineage, coverage, corrections and uncertainty.",
+    "Compare human-only and AI alternatives with existing T2Y and EE.",
+    "Keep per-group human costs and rights visible.",
+    "No person-level profiling or automatic publication.",
+    "Public documentation is not evidence of a live core integration."
+  ]
+}
