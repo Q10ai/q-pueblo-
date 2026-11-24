@@ -140,11 +140,15 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "f9cde6ca4b83d1a9db28b959fdc9f6702d9f38e35ed03c8a9c6e9be603d2f49e"
+      "sha256": "bd5f0c190f1361082bd445efe3bce0ed95252aa3fd64a89285dd08dfa0982f22"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
       "sha256": "5ea6f93d1804f1361b4953ddbd32940f83902d27fae0e6537dfdc604f6dc2e68"
+    },
+    {
+      "file": "v2/county-budget-2027-watch.html",
+      "sha256": "4c0e1c3ff744265360a1549f3b772e49813935070dcaf3b255be8220e76e2fab"
     },
     {
       "file": "v2/civic-signals.html",

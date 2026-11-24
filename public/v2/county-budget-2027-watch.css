@@ -1,0 +1,27 @@
+/* 2026-11-23 source-bound county budget watch. No external assets or JS. */
+.bw{max-width:1050px;margin:0 auto;padding:1rem 1.1rem 4rem;color:var(--ink,#202d39)}
+.bw .kicker{text-transform:uppercase;letter-spacing:.07em;font-size:.81rem;font-weight:700;color:#406184}
+.bw .intro{font-size:1.12rem;max-width:73ch;line-height:1.64}
+.bw h1{max-width:25ch;line-height:1.12}
+.bw h2{margin:2.2rem 0 .7rem}
+.bw h3{margin:1.1rem 0 .45rem}
+.bw a{word-break:break-word;text-underline-offset:.2em}
+.bw .status{border:2px solid #8f6a36;border-radius:8px;background:#fff7e8;color:#513710;display:inline-block;padding:.5rem .8rem;font-weight:700}
+.bw .note{border-left:4px solid #53799b;padding:.8rem 1rem;background:#eef4f9;color:#172d43;margin:1rem 0}
+.bw .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin:1.25rem 0}
+.bw .metric{border:1px solid #bacbda;border-radius:12px;padding:1rem;background:#f8fbfd;min-height:120px}
+.bw .metric .number{display:block;color:#133e60;font-weight:800;font-size:clamp(1.7rem,4vw,2.3rem);font-variant-numeric:tabular-nums}
+.bw .metric .caption{font-size:.9rem;line-height:1.45;display:block}
+.bw .table-wrap{max-width:100%;overflow-x:auto}
+.bw table{border-collapse:collapse;width:100%;min-width:540px;font-variant-numeric:tabular-nums}
+.bw th,.bw td{border-bottom:1px solid #cad6e0;padding:.7rem;text-align:left;vertical-align:top}
+.bw thead{background:#e8f1f8}
+.bw tbody tr:nth-child(even){background:#f4f8fa}
+.bw .bar{width:100%;max-width:460px}
+.bw progress{height:1.25rem;width:100%;accent-color:#426b8a}
+.bw .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.bw .panel{border:1px solid #c9d7e1;border-radius:10px;padding:1rem}
+.bw .panel ul{padding-left:1.3rem}
+.bw .sources li{margin-bottom:.7rem}
+.bw .bottom{border-top:1px solid #b7c5d1;margin-top:2rem;padding-top:1rem}
+@media(prefers-color-scheme:dark){.bw .status{background:#3c2d17;color:#ffdda7}.bw .note{background:#1d3040;color:#f1f6fa}.bw .metric,.bw .panel{background:#213243;border-color:#56738c}.bw .metric .number{color:#a8d8ff}.bw thead{background:#284357}.bw tbody tr:nth-child(even){background:#213243}.bw th,.bw td{border-color:#4d6578}}
