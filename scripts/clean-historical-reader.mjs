@@ -79,10 +79,8 @@ function readingNavigation(raw,legacyPath,context={}){
    if(r.edges?.length){const names=r.edges.map(e=>(graph.entities||[]).find(n=>n.id===e.entity_id)?.name).filter(Boolean);if(names.length)body+=p('Recorded connections (not proof of responsibility): '+[...new Set(names)].join(', ')+'.');}
    const url=safePublicLink(r.source_url||'');if(url)body+='<p>'+a(url,'Original public source lead')+'</p>';
   }else if(d){
-   const excerpt=String(d.text||'').replace(/\s+/g,' ').trim();
    body+=p('Earlier published reading: '+d.title+'. '+(d.edition?'Edition: '+d.edition+'. ':'')+(d.status||'Source status not recorded')+'.');
-   if(excerpt)body+=p(excerpt.slice(0,560)+(excerpt.length>560?'…':''));
-   body+=p('This excerpt is from the dated reading, not a new fact-check.');
+   body+=p('Open the complete earlier report for its substantive findings. This index entry is not an answer or a new fact-check.');
   }else{
    body+=p('Q Pueblo does not have an exact, verified mini-report mapped to this entry. The linked source or related published research remains available; no answer has been invented.');
   }
@@ -125,6 +123,11 @@ export function cleanHistoricPage(legacyPath,source,{asOf='2026-11-22',context={
   .replace(/<!--[\s\S]*?-->/g,' ')
   .replace(/<(script|style|noscript|template|svg|iframe|object|embed|form|button|select|textarea|canvas|video|audio|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
   .replace(/<input\b[^>]*>/gi,' ');
+ // Historical index metadata remains in the underlying record, not in the title.
+ if(legacyPath==='issues.html'){
+  raw=raw.replace(/<summary>\s*<span class="issue-number">([^<]+)<\/span>\s*<span class="issue-title">([\s\S]*?)<\/span>\s*<span class="record-tag">([^<]+)<\/span>\s*<\/summary>/g,(_,id,title,count)=>'<summary>'+title+'</summary><p><small>Historical record: '+id+' · '+count+'</small></p>');
+  raw=raw.replace(/<p class="metadata">([\s\S]*?)<\/p>/g,(_,body)=>'<details><summary>Historical record details</summary><p>'+body.replace(/<\/span>\s*<span>/g,'</span> · <span>')+'</p></details>');
+ }
  const structured=readingNavigation(raw,legacyPath,context);
  raw=raw
   .replace(/<\/?(?:p|h[1-6]|li|ul|ol|section|article|div|table|tr|td|th|blockquote|details|summary|figure|figcaption|br|hr)\b[^>]*>/gi,'\n')

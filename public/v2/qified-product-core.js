@@ -31,14 +31,18 @@
   }
   return null;
  }
- function build({kind,question,doc=null,featured=null,record=null,related=[],asOf='',comparisonPlace='',sourceLeads=[]}){
+ function build({kind,question,doc=null,featured=null,record=null,paper=null,related=[],asOf='',comparisonPlace='',sourceLeads=[]}){
   const ctx=record&&record.id===doc?.id?record:null;
   if(featured?.id!==doc?.id)featured=null;
 
   const q=clean(question,180);
   if(!q)return {state:'QUESTION_REQUIRED',text:''};
-  const kinds={mini:'mini-report',brief:'research brief',prompt:'research prompt',learn:'learning guide',prepare:'preparation guide',options:'options comparison'};
+  const kinds={mini:'mini-report',brief:'research brief',prompt:'research prompt',learn:'learning guide',prepare:'preparation guide',options:'options comparison',paper:'complete research paper'};
   if(!Object.prototype.hasOwnProperty.call(kinds,kind))return {state:'PRODUCT_KIND_REQUIRED',text:''};
+  if(kind==='paper'){
+   if(!paper||paper.id!==doc?.id||typeof paper.text!=='string'||!paper.abstract)return {state:'EVIDENCE_GAP',text:'No authored full research paper is matched to this question in this edition. No report was fabricated.'};
+   return {state:'AUTHORED_PAPER',text:paper.text};
+  }
   const lines=['Q Pueblo / Q10ASI — Qified '+kinds[kind],'Question: '+q];
   const choices=(items,max=8)=>Array.isArray(items)?items.filter(x=>typeof x==='string'&&x.trim()).slice(0,max):[];
   const bullets=(title,items,max=8)=>{const list=choices(items,max);if(list.length)lines.push(title+':\n'+list.map(x=>'- '+clean(x,1200)).join('\n'));};
@@ -55,7 +59,11 @@
   }
   if(!doc){lines.push('Evidence gap: no matching published reading was found. No factual report was generated. A more specific question or a personalized research request may help.');return {state:'EVIDENCE_GAP',text:lines.join('\n\n')};}
   lines.push('Published reading: '+clean(doc.title,300),'Edition: '+clean(doc.edition||featured?.asOf||'Not recorded',80)+' | '+clean(doc.status||featured?.stateLabel||'Prior reading; review status not established',300));
-  if(featured?.id===doc.id&&featured.publicAnswer){
+  if(paper?.id===doc.id&&typeof paper.abstract==='string'){
+   lines.push('Abstract of the authored research: '+paper.abstract);
+   lines.push('Complete research paper: '+link(paper.url),'Download: '+link(paper.download));
+   if(kind==='brief')lines.push('This is the abstract, not the full report. Select Complete research paper to export the entire authored product.');
+  }else if(featured?.id===doc.id&&featured.publicAnswer){
    const a=featured.publicAnswer;
    lines.push('Answer: '+clean(a.answer),'Why it matters: '+clean(a.impact));
    if(a.facts?.length)lines.push('What the published reading establishes:\n'+a.facts.map(x=>'- '+clean(x)).join('\n'));
@@ -84,7 +92,7 @@
    else lines.push('No directly mapped original source in this record; this does not prove no source exists.');
    if(ctx.gap)lines.push('Verification gap: '+clean(ctx.gap));
   }else{
-   lines.push('Available earlier reading or index excerpt (not a newly verified answer): '+clean(doc.text,kind==='brief'?3500:850));
+   lines.push('Available earlier indexed reading. No authored finding has been mapped to this entry. Raw index text is not a research answer.');
    lines.push('Evidence gap: the local index alone does not establish a newly verified answer to this exact question. The original reading and its evidence status remain available.');
   }
   if(kind==='learn'){
