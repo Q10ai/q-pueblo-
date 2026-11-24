@@ -146,4 +146,4 @@ REFERENCES
 
 [16] W3C. PROV-O: The PROV Ontology. https://www.w3.org/TR/prov-o/
 
-[17] Q Pueblo. Atlas Studio original implementation candidate and audit history. https://github.com/Q10ai/q-pueblo-/pull/157
+[17] Q Pueblo. Regional Atlas public application (prior edition); engineering audit results are described in Section 13. https://qpueblo.pages.dev/v2/maps.html
