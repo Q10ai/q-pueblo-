@@ -140,7 +140,11 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "2f8f980d14a0b9f5b4ca50c11f5399238dad71ea00b797e0523592021a776988"
+      "sha256": "e969f625bbd22cf2d9db319b81071a1f8bd199decad09a7ac783c3f17ae4e079"
+    },
+    {
+      "file": "v2/research/pueblo-production-portfolio-20261123.html",
+      "sha256": "0cde0063be5aeb2342c8af1156e2dbb3e3550d58b35ae5f6cfebd45eb7e97375"
     },
     {
       "file": "v2/civic-signals.html",
