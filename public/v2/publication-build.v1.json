@@ -140,15 +140,19 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "c22d40a4aa0921684e6bd8343891907ef89765a5d9541f1d1e98d1d79ab6aae9"
+      "sha256": "2247f80ea1d869d9516f8a70c22d0f5e70fcc13062274b2bfa8cc4f085f489fc"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
-      "sha256": "94f75d0e6b11ff37585e5b830eebb708438dae082726570fcaa59ff8a73e6c79"
+      "sha256": "ab31014c3be80c3a8416c4fd1ea3d39f1eba936b71e76e5bc02c0f9923fe3e2b"
     },
     {
       "file": "v2/civic-signals.html",
       "sha256": "f87751b0848074c99d1e3b5b8c8dfff0daccfe2f15435b60d1dcada5434079bc"
+    },
+    {
+      "file": "v2/research/project-falcon-2026-11-24.html",
+      "sha256": "0d22c07a048b411ffee1a92a656b983503e84c7dda650627e7f81c65c8a67f48"
     }
   ]
 }
