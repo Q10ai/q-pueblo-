@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {validateApproval} from './publication-approval.mjs';
 import {cleanHistoricPage} from './clean-historical-reader.mjs';
+import {projectHomepage} from './project-homepage.mjs';
 
 const ROOT=path.resolve('public');
 const arg=key=>{const i=process.argv.indexOf(key);return i<0?null:process.argv[i+1]};
@@ -59,11 +60,12 @@ write('_headers',fs.readFileSync('public/_headers'));
 // Retain old PUBLIC reference URLs without old scripts, style, forms or data
 // fetches. These newly rendered noindex pages are historical, not current.
 const historical=[],archiveSkipped=[];
+const readingContext={documents:JSON.parse(read('v2/library-index.v1.json')).documents,graph:JSON.parse(fs.readFileSync(path.join(ROOT,'data/qp-three-hop-2026-11-13.json'),'utf8')),groups:JSON.parse(fs.readFileSync(path.join(ROOT,'data/qp-priority-navigation-2026-11-19.json'),'utf8')).groups};
 for(const name of fs.readdirSync(ROOT).filter(x=>/^[a-z0-9][a-z0-9_.-]+\.html$/.test(x)&&
   !['index.html','404.html'].includes(x)).sort()){
  try{
   const original=fs.readFileSync(path.join(ROOT,name),'utf8');
-  const archival=cleanHistoricPage(name,original);
+  const archival=cleanHistoricPage(name,original,{context:readingContext});
   write(name,archival.html);
   historical.push({route:archival.originalRoute,
    originalContentSha256:archival.originalHash,
@@ -83,7 +85,7 @@ if(fs.existsSync(oldResearchDir)&&fs.statSync(oldResearchDir).isDirectory()){
   const oldPath='research/'+name;
   try{
    const original=fs.readFileSync(path.join(oldResearchDir,name),'utf8');
-   const archival=cleanHistoricPage(oldPath,original);
+   const archival=cleanHistoricPage(oldPath,original,{context:readingContext});
    write(oldPath,archival.html);
    historical.push({route:'/'+oldPath,originalContentSha256:archival.originalHash,
     oldByteCount:Buffer.byteLength(original),
@@ -97,7 +99,7 @@ if(fs.existsSync(oldResearchDir)&&fs.statSync(oldResearchDir).isDirectory()){
 // Keep the former public homepage readable at the documented historical URL.
 try{
  const oldHome=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
- const homeArchive=cleanHistoricPage('legacy-home.html',oldHome);
+ const homeArchive=cleanHistoricPage('legacy-home.html',oldHome,{context:readingContext});
  write('legacy-home.html',homeArchive.html);
  historical.push({route:'/legacy-home.html',sourceOriginalRoute:'/',
   originalContentSha256:homeArchive.originalHash,
@@ -157,20 +159,61 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  });
  if(patched!==current)write(f.path,patched);
 }
-const original=read('v2/index.html');
+// Add a consistent Qified product entry to published subject and reading pages.
+for(const f of fileHashes(path.join(out,'v2')).filter(x=>/^(?:v2\/kos\/|v2\/read\/)[a-z0-9-]+\.html$/.test(x.path)&&!['v2/kos/ask.html','v2/kos/index.html','v2/kos/sources.html'].includes(x.path))){
+ const page=read(f.path);
+ const heading=page.match(/<h1[^>]*>([^<]+)<\/h1>/i)?.[1]||'Pueblo research';
+ const label=heading.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"');
+ const href='/v2/kos/ask.html?q='+encodeURIComponent(label.slice(0,180))+'#qified';
+ const section='<section class="kos-wider" aria-label="Qified products"><h2>Qified products</h2><p>Turn this subject into a useful answer, source-linked brief or reusable prompt. For personalized research and specialized builds, request Q10ASI services.</p><p><a href="'+href+'">Make a Qified product about this subject</a></p></section>';
+ write(f.path,page.replace('</main>',section+'</main>'));
+}
+// Static archive navigation fallback: exact identities from the existing public index.
+const staticRecordGroups={'issues.html':'historical:','connections.html':'connected:','governance-entities.html':'entity:'};
+const escapeReading=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const [route,prefix] of Object.entries(staticRecordGroups)){
+ if(!fs.existsSync(path.join(out,route)))continue;
+ const records=readingContext.documents.filter(d=>d.id.startsWith(prefix)).sort((a,b)=>a.title.localeCompare(b.title));
+ const block='<section><h2>Browse available public records</h2><p>Earlier indexed records, not necessarily current findings. '+records.length+' entries in this collection.</p><ul>'+records.map(d=>'<li><details class="qp-kos-popout"><summary>'+escapeReading(d.title)+'</summary><p>'+escapeReading(d.status||'Review status not recorded')+' · Edition: '+escapeReading(d.edition||'Not recorded')+'</p>'+(d.text?'<p>'+escapeReading(String(d.text).slice(0,700))+'</p>':'')+'<p><a href="'+escapeReading(d.url)+'">Read exact record</a> · <a href="/v2/kos/ask.html?q='+encodeURIComponent(d.title.slice(0,180))+'&amp;record='+encodeURIComponent(d.id)+'#qified">Make a Qified product</a></p></details></li>').join('')+'</ul></section>';
+ write(route,read(route).replace('</main>',block+'</main>'));
+}
+// Keep old research dates intact and surface the newer existing editorial watch.
+const watch=JSON.parse(read('v2/now-2027.json'));
+if(fs.existsSync(path.join(out,'updates.html'))){
+ const block='<section><h2>Newer published regional watch</h2><p>Editorial edition '+escapeReading(watch.asOf)+'; not a live feed or a recheck of the archived ledger.</p><ul>'+watch.items.map(i=>'<li><a href="/v2/now.html#issue-'+escapeReading(i.slug)+'">'+escapeReading(i.title)+'</a></li>').join('')+'</ul></section>';
+ write('updates.html',read('updates.html').replace('</main>',block+'</main>'));
+}
+if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
+ const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked on November 23, 2026: it lists preliminary budget materials and presentations; its adopted-budget section did not list a document. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
+ write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
+}
+if(fs.existsSync(path.join(out,'topics.html'))){
+ const block='<p>The eight earlier cross-system learning entryways and the ten historical issue-library categories are different organizational schemes. The current Q Pueblo homepage has 26 topic entrances.</p>';
+ write('topics.html',read('topics.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
+}
+// Normalize actual Home controls without rewriting deep navigation or provenance.
+for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html')&&x.path!=='v2/index.html')){
+ const page=read(f.path);
+ const patched=page.replace(/(<a class="qp-home-link" href=")\/v2\/index\.html(")/g,'$1/$2').replace(/<a class="brand" href="\/v2\/index\.html"/g,'<a class="brand" href="/" aria-label="Q Pueblo home"');
+ if(patched!==page)write(f.path,patched);
+}
+const projection=projectHomepage(read('v2/index.html'),JSON.parse(read('v2/entry-stories.v1.json')).entries);
+write('v2/tile-keywords.v1.json',JSON.stringify(projection.keywords)+'\n');
+write('v2/index.html',projection.html);
+const original=projection.html;
 const count=(phrase)=>original.split(phrase).length-1;
 if(count('data-entry-card')!==26||count('data-subject-card')!==25)throw Error('Release tile inventory differs from approved 1 + 25 structure');
 if(fs.readdirSync(path.join(out,'v2/read')).some(x=>x.startsWith('issue-')))throw Error('Summary release may not contain standalone issue report files');
 const rootHome=original
  .replace(/(href|src)="\.\/([^"]*)"/g,'$1="/v2/$2"')
  .replace(/(href|src)="\.\.\/([^"]*)"/g,'$1="/$2"')
- .replace('https://qpueblo.pages.dev/v2/','https://qpueblo.pages.dev/');
+;
 write('index.html',rootHome);
 write('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research page not yet migrated — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main id="main" class="wrap story-shell"><h1>This research page is being updated</h1><p>The new Q Pueblo site is a separate rebuild. This historical URL is not yet mapped to a verified replacement; the previous edition is preserved separately for recovery.</p><p><a href="/v2/library.html">Search the approved public research library</a> or <a href="/v2/index.html">browse all 25 Pueblo subjects</a>.</p></main></body></html>');
-write('robots.txt','User-agent: *\nAllow: /\n');
+write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://qpueblo.pages.dev/sitemap.xml\n');
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
-const searchVisiblePaths=livePaths.filter(p=>p.startsWith('v2/')||p==='index.html');
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+p+'</loc></url>').join('')+'</urlset>\n');
+const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
 const available=new Set(fileHashes(out).map(x=>'/'+x.path));
 const issues=[];
 for(const file of livePaths){

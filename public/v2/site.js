@@ -28,7 +28,7 @@
   const title=clean(card.querySelector(".tile-title")?.textContent);
   const question=clean(card.querySelector(".tile-question")?.textContent);
   const story=clean(card.querySelector(".tile-description")?.textContent);
-  const all=clean(card.getAttribute("data-search"));
+  const all=clean(card.getAttribute("data-search")||[title,question,story].join(" "));
   const words=new Set(all.split(" ").filter(x=>x.length>=3).slice(0,440));
   return {card,title,question,story,all,words};
  });
@@ -68,7 +68,7 @@
   const terms=[...new Set(raw.split(" ").filter(x=>x&&!filler.has(x)))].slice(0,8);
   if(!terms.length){
    for(const record of records)record.card.hidden=false;
-   if(message)message.textContent="All 26 Pueblo entries are available below.";
+   if(message)message.textContent="All 26 Pueblo entries are available above.";
    return;
   }
   const scored=records.map(record=>{
@@ -80,11 +80,24 @@
   const cutoff=new Set(matches.slice(0,12).map(r=>r.card));
   for(const r of records)r.card.hidden=!cutoff.has(r.card);
   if(message)message.textContent=matches.length
-    ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+" below. Select a tile or use the guided choices.")
+    ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+" above. Select a tile or use the guided choices.")
     :"No clear match yet. Try a shorter word, another name, or the guided choices below.";
  };
- input.addEventListener("input",filter);
- input.addEventListener("search",filter);
+ // The release projection moves long keyword strings out of the first HTML response.
+ // The existing source/dev build still works with inline keywords. No duplicate fetch.
+ let loading=false,loaded=cards.every(c=>c.hasAttribute('data-search'));
+ function hydrate(){
+  if(loaded||loading)return;
+  loading=true;
+  fetch('/v2/tile-keywords.v1.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Keyword index unavailable');return r.json();}).then(data=>{
+   if(data.schema!=='qp.v2.tile-keywords.v1'||!data.entries||records.some(r=>typeof data.entries[r.card.dataset.topic]!=='string'))throw Error('Keyword index mismatch');
+   for(const r of records){r.all=clean(data.entries[r.card.dataset.topic]);r.words=new Set(r.all.split(' ').filter(x=>x.length>=3).slice(0,440));}
+   loaded=true;filter();
+  }).catch(()=>{if(message&&input.value.trim())message.textContent+=' Extended keyword search is unavailable; title and description search still works.';}).finally(()=>{loading=false;});
+ }
+ input.addEventListener("focus",hydrate,{once:true});
+ input.addEventListener("input",()=>{filter();hydrate();});
+ input.addEventListener("search",()=>{filter();hydrate();});
  filter();
 })();
 

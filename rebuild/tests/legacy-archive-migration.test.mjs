@@ -52,3 +52,17 @@ test('review migration is separate from claims approval',()=>{
  assert(r.html.includes('Original content SHA-256: '+r.originalHash));
  assert(r.bodyCharacters>100);
 });
+
+test('priority and connected issue links become accessible exact-record mini reports',()=>{
+ const source='<title>Priority</title><main><p>Historical reading with connected research.</p><ol><li><a href="#fiscal">Budget priorities</a></li></ol><section id="fiscal"><p>Budget scope</p><ul><li><a href="connections.html?issue=fisc-001">County structural budget pressure</a></li></ul></section></main>';
+ const context={groups:[{id:'fiscal',reason:'Public obligations and service continuity'}],documents:[{id:'connected:fisc-001',url:'/v2/record.html?id=connected%3Afisc-001'}],graph:{issues:[{id:'fisc-001',title:'County structural budget pressure',state:'Historical claim',needed:'Quarterly fiscal variance publication',source_url:'https://example.org/budget'}]}};
+ const r=cleanHistoricPage('priorities.html',source,{context});
+ assert(r.html.includes('<details class="qp-kos-popout"><summary>Budget priorities</summary>'));
+ assert(r.html.includes('Public obligations and service continuity'));
+ assert(r.html.includes('id="fiscal"'));
+ assert(r.html.includes('Quarterly fiscal variance publication'));
+ assert(r.html.includes('/v2/record.html?id=connected%3Afisc-001'));
+ assert(r.html.includes('https://example.org/budget'));
+ assert(r.html.includes('<details class="archive-provenance">'));
+ assert(!r.html.includes('href="connections.html'));
+});

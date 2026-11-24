@@ -19,6 +19,8 @@
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
  let research=null,resources=null,categories=null,featured=[],ready=false,timer=0;
+ let productContext=null;
+ const output=$('qified-output'),productStatus=$('qified-status'),copy=$('qified-copy'),save=$('qified-save');
  const nowDay=()=>{
   const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  };
@@ -27,9 +29,13 @@
   if(!ready)return;
   const q=input.value.trim().slice(0,180);
   local.replaceChildren();wide.replaceChildren();
-  if(!q){status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
+  if(!q){productContext=null;if(output){output.value='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
   const hits=window.QPLibrarySearch.search(research,q,'',18);
-  const first=hits.hits[0]?.doc;
+  const exact=params.get('record');
+  const selected=exact&&input.value.trim()===(params.get('q')||'').trim()?research.find(r=>r.doc.id===exact)?.doc:null;
+  const first=selected||hits.hits[0]?.doc;
+  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),related:hits.hits.map(x=>x.doc).filter(d=>d.id!==first?.id),asOf:nowDay()};
+  if(output){output.value='';copy.disabled=true;save.disabled=true;productStatus.textContent='Choose a product to assemble from the available reading.';}
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here is the best available information.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(!first)return;
   const featuredAnswer=featured.find(x=>x.id===first.id);
@@ -129,5 +135,16 @@
    wide.replaceChildren();wide.append(el('p','External source metadata could not be retrieved. No findings were generated.'));
   }finally{discover.disabled=false;}
  });
+ if(output&&window.QPQifiedProduct){
+  $('qified-build').addEventListener('click',()=>{
+   if(!ready){productStatus.textContent='Published readings are not available yet.';return;}
+   clearTimeout(timer);run();
+   const product=window.QPQifiedProduct.build({...productContext,question:input.value,kind:$('qified-kind').value});
+   output.value=product.text;copy.disabled=save.disabled=!product.text;
+   productStatus.textContent=product.state==='PORTABLE_PROMPT'?'Reusable prompt ready. You choose where to use it.':product.state==='EVIDENCE_GAP'?'Evidence gap recorded; no factual report invented.':product.text?'Provisional product ready to copy or download.':'Enter a question first.';
+  });
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.value);productStatus.textContent='Product copied.';}catch{output.focus();output.select();productStatus.textContent='Use your browser’s Copy command.';}});
+  save.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='qified-pueblo-product.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ }
  load();
 })();
