@@ -700,3 +700,37 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .archive-text li:has(> .qp-kos-popout){list-style:none;margin-left:0}
 .archive-text section{scroll-margin-top:5rem}
 .archive-provenance p{overflow-wrap:anywhere}
+
+/* Complete the last grid row at each actual column count; no duplicate subjects. */
+#explore .subject-grid>.qp-q10-service-card{grid-column:span 5;min-height:200px}
+@media(max-width:1130px){#explore .subject-grid>.qp-q10-service-card{grid-column:span 3}}
+@media(max-width:880px){#explore .subject-grid>.qp-q10-service-card{grid-column:span 2}}
+@media(min-width:691px){
+ #explore .qp-q10-service-card .qp-q10-tile-art{inset:0 auto 0 0;width:min(38%,230px);background-size:contain;filter:none}
+ #explore .qp-q10-service-card .qp-q10-main-link::before{background:linear-gradient(90deg,transparent 0%,#14243e55 25%,#14243e 52%,#20284b)}
+ #explore .qp-q10-service-card .qp-q10-tile-body{width:64%;margin:0 0 0 auto;justify-content:center;min-height:100%;padding:1rem 1rem 4rem}
+ #explore .qp-q10-service-card .tile-title{font-size:clamp(1.05rem,1.8vw,1.5rem)}
+ #explore .qp-q10-service-card .qp-q10-tile-question{font-size:.9rem}
+ #explore .qp-q10-service-actions{left:auto;width:min(58%,360px);right:1rem}
+}
+@media(max-width:690px){#explore .subject-grid>.qp-q10-service-card{grid-column:span 1}}
+/* Small vector previews are explanatory illustrations, not fabricated metrics. */
+.qp-visual-preview{border-color:#f4ce82;background:linear-gradient(140deg,#172944,#29244b)}
+.qp-visual-preview-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.qp-visual-preview-links a{min-width:0;justify-content:flex-start;gap:.45rem;padding:.65rem;border:1.5px solid #f4ce82;background:linear-gradient(155deg,#243b5b,#151d39);box-shadow:0 4px 12px #070c2266}
+.qp-visual-preview-links svg{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:8px;background:#101d38}
+.qp-visual-preview-links strong{font-size:1rem;line-height:1.25}
+.qp-visual-preview-links a:hover,.qp-visual-preview-links a:focus-visible{border-color:#fff4c7;background:#304568}
+@media(max-width:950px){.qp-visual-preview-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.qp-visual-preview-links{grid-template-columns:1fr}}
+#help .support-card{border:1.5px solid #f4ce82;background:linear-gradient(135deg,#253959,#1b2140);padding:0;overflow:hidden;display:grid;grid-template-columns: minmax(90px,30%) 1fr;align-content:start;gap:0 1rem}
+#help .support-card .qp-support-art{grid-column:1;grid-row:1/5;width:100%;height:100%;min-height:155px;object-fit:cover;align-self:stretch}
+#help .support-card h3{grid-column:2;margin:.85rem .7rem .3rem 0}
+#help .support-card p{grid-column:2;margin:.2rem .7rem .7rem 0;font-size:.9rem}
+#help .support-card p:last-child{padding-bottom:.2rem}
+@media(max-width:480px){#help .support-card{grid-template-columns: minmax(82px,29%) 1fr;gap:0 .65rem}#help .support-card h3{font-size:1.1rem}#help .support-card p{font-size:.84rem}}
+#evidence .qp-evidence-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+#evidence .qp-evidence-links a{display:flex;align-items:center;min-height:64px;padding:.8rem 1rem;border:1px solid #d8b974;border-radius:10px;background:linear-gradient(135deg,#243956,#1b2445);font-weight:750;text-decoration:none}
+#evidence .qp-evidence-links a:hover{background:#334b68;color:#fff2c7}
+@media(max-width:650px){#evidence .qp-evidence-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){#evidence .qp-evidence-links{grid-template-columns:1fr}}

@@ -6,6 +6,22 @@ const decode=s=>String(s||'').replace(/&(amp|quot|apos|lt|gt|#39|#\d+|#x[0-9a-f]
  return n>0&&n<=0x10ffff?String.fromCodePoint(n):m;
 });
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Reuse the site's approved illustrated assets and semantic vector diagrams. */
+const diagrams={
+ money:'<path d="M34 40H166" stroke="#b0f0e8" stroke-width="3"/><path d="M63 34l9 6-9 6m44-12 9 6-9 6m44-12 9 6-9 6" fill="none" stroke="#b0f0e8" stroke-width="2"/>'+[25,75,125,175].map((x,i)=>'<rect x="'+(x-14)+'" y="26" width="28" height="28" rx="5" fill="#233b5e" stroke="#f4ce82" stroke-width="2"/><text x="'+x+'" y="75" text-anchor="middle" font-size="9" fill="#e9f4ff">'+['Plan','Approve','Pay','Deliver'][i]+'</text>').join(''),
+ decisions:'<path d="M100 33V50M38 50H162M38 50V63M100 50V63M162 50V63" fill="none" stroke="#b0f0e8" stroke-width="2"/><rect x="66" y="12" width="68" height="22" rx="5" fill="#294768" stroke="#f4ce82"/><text x="100" y="26" text-anchor="middle" font-size="10" fill="#fff0cc">Authority</text>'+[38,100,162].map((x,i)=>'<rect x="'+(x-25)+'" y="63" width="50" height="19" rx="4" fill="#233b5e" stroke="#f4ce82"/><text x="'+x+'" y="76" text-anchor="middle" font-size="9" fill="#fff0cc">'+['City','County','State'][i]+'</text>').join(''),
+ connected:'<path d="M100 48L32 23M100 48L168 23M100 48L32 76M100 48L168 76M32 23L168 23M32 76L168 76" stroke="#b0f0e8" stroke-width="1.6" opacity=".85"/>'+[[32,23],[168,23],[32,76],[168,76],[100,48]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===4?16:10)+'" fill="'+(i===4?'#b5813e':'#2e5976')+'" stroke="#f4ce82" stroke-width="2"/>').join(''),
+ sources:'<rect x="25" y="16" width="50" height="64" rx="5" fill="#2b4766" stroke="#f4ce82"/><path d="M35 30h30m-30 12h30m-30 12h20" stroke="#b0f0e8" stroke-width="2"/><rect x="88" y="22" width="50" height="58" rx="5" fill="#2b4766" stroke="#f4ce82"/><path d="M98 36h30m-30 12h30m-30 12h20" stroke="#b0f0e8" stroke-width="2"/><circle cx="156" cy="46" r="18" fill="#183149" stroke="#f4ce82" stroke-width="3"/><path d="M169 60l15 17" stroke="#f4ce82" stroke-width="4" stroke-linecap="round"/>'
+};
+function visualPolish(html){
+ html=html.replace(/(<a href="\/v2\/visuals\.html#visual-(money|decisions|connected|sources)">)(<strong>)/g,(_,a,key,b)=>a+'<svg aria-hidden="true" focusable="false" viewBox="0 0 200 96" xmlns="http://www.w3.org/2000/svg">'+diagrams[key]+'</svg>'+b);
+ const art=['learning','twin','government','community-action'];let i=0;
+ html=html.replace(/<article class="support-card">/g,tag=>i<art.length?tag+'<img class="qp-support-art" src="/assets/subject-icons/'+art[i++]+'.webp" loading="lazy" decoding="async" width="192" height="192" alt="">':tag);
+ html=html.replace(/<p>(<a href="(?:\.\.\/|\/)issues\.html">Historical issue records<\/a>[\s\S]*?<a href="\.\/legal\.html">Legal evidence standards<\/a>)<\/p>/,(_,links)=>'<div class="qp-evidence-links">'+links.replaceAll(' · ','')+'</div>');
+ return html;
+}
+
 export function projectHomepage(input,entries){
  const order=new Map(entries.map(e=>[e.slug,e.order]));
  if(order.size!==26)throw Error('Expected 26 stable catalog entries');
@@ -31,6 +47,7 @@ export function projectHomepage(input,entries){
   .replace(/<a href="mailto:[^"]+">Email Q10 about custom builds<\/a>/,'<a href="#q10-contact">Contact Q10 about custom builds</a>')
   .replace('<div class="guide-choices" id="guide-areas"><p>Loading the available areas…</p></div>','<div class="guide-choices" id="guide-areas"><p>Loading the available areas…</p><noscript><p><a href="/v2/kos/index.html">Browse all subject guides</a> without the interactive menu.</p></noscript></div>')
   .replace('</section>\n<section class="section wrap qp-rumor-section"','<noscript><p>Browse the static directories: <a href="/v2/library.html">research library</a> · <a href="/issues.html">historical issues</a> · <a href="/connections.html">connected issues</a> · <a href="/governance-entities.html">organizations</a> · <a href="/v2/kos/index.html">all subject guides</a>.</p></noscript></section>\n<section class="section wrap qp-rumor-section"');
+ html=visualPolish(html);
  const keywords={},items=[];
  html=html.replace(/<a\b[^>]*\bdata-entry-card\b[^>]*>[\s\S]*?<\/a>/g,card=>{
   const href=card.match(/\bhref="(\/v2\/kos\/([a-z0-9-]+)\.html)"/);
