@@ -145,7 +145,7 @@ const staticNow=section('featured','Top 10 Pueblo developments',
  '<h3>What is still unknown</h3>'+p(i.publicAnswer?.unknown||'The final outcome is not established by these records.')+
  '<h3>Original public sources</h3><ol>'+i.sources.map(src=>'<li>'+a(src.title,src.url)+' — '+esc(src.publisher)+'</li>').join('')+'</ol>'+
  p('This answer reflects the dated public source edition, not a live recheck or a decision on disputed allegations.')+
- '</details></article>').join('')+'</div>'+
+ '</details>'+(i.slug==='county-budget-2027'?'<p class="guide-status"><a href="/v2/county-budget-2027-watch.html">November 23 source-checked budget update and evidence ledger</a></p>':'')+'</article>').join('')+'</div>'+
  '<p>'+a('Community signals: November 23 council meeting and public discussion coverage','/v2/civic-signals.html')+'</p>'+
  '<p>'+a('Ask Q Pueblo any other question','/v2/library.html')+'</p>');
 now=now.replace(/<div id="now-root" aria-live="off">[\s\S]*?<\/div><\/main>/,'<div id="now-root" aria-live="off">'+staticNow+'</div></main>');
