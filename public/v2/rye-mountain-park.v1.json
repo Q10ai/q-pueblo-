@@ -1,0 +1,286 @@
+{
+  "schema": "qp.pueblo.living-investigation.v1",
+  "id": "QP-ENV-RYE-2026-001",
+  "slug": "rye-mountain-park-fuels-reduction",
+  "version": "1.0.0",
+  "asOf": "2026-11-23",
+  "reviewDue": "2026-12-15",
+  "ttl": "Recheck on new county acceptance, expenditure, grant-closeout or treatment-monitoring disclosure; due date is an editorial reminder, not automatic refresh",
+  "displayTitle": "Rye Mountain Park: wildfire prevention and forest health",
+  "status": "PUBLIC_COMPLETION_ANNOUNCEMENT_WITH_OPEN_VERIFICATION",
+  "confidenceBoundary": "The user-supplied Pueblo County announcement reports the project completed. Independent final inspection and final payment records have not been reviewed.",
+  "primaryGeo": {
+    "name": "Rye Mountain Park",
+    "town": "Rye",
+    "county": "Pueblo County",
+    "state": "Colorado",
+    "jurisdiction": "Pueblo County Parks and Recreation"
+  },
+  "distinctFrom": {
+    "name": "Pueblo Mountain Park",
+    "location": "Beulah",
+    "owner": "City of Pueblo",
+    "reason": "Different park and government; the City site describes a separate 2026 wildfire recovery process"
+  },
+  "scope": {
+    "reportedTreatmentAcres": 64.2,
+    "reportedParkAcres": 100,
+    "percentOfReportedPark": 64.2,
+    "denominatorWarning": "Park acres are an approximate county-reported description, not mapped eligible treatment acreage; 64.2% is not a risk-reduction percentage",
+    "forestType": "Ponderosa pine and other conifers",
+    "methods": [
+      "selective thinning",
+      "sawtimber removal",
+      "mastication and slash management"
+    ],
+    "treatmentBoundary": "The project specification describes the planned footprint; final accepted treatment mapping remains unverified"
+  },
+  "chronology": [
+    {
+      "date": "2026-05",
+      "stage": "SOLICITATION",
+      "description": "Bid/project scope advertised for approximately 64.2 acres",
+      "sourceId": "procurement"
+    },
+    {
+      "date": "2026-08-18",
+      "stage": "BOARD_AUTHORIZATION",
+      "description": "Commissioners approved a Summit Logging forest treatment agreement",
+      "sourceId": "countyPerformance"
+    },
+    {
+      "date": "2026-10",
+      "stage": "PROGRESS",
+      "description": "County reported about 3,000 trees removed from the first seven acres by early October",
+      "sourceId": "countyPerformance"
+    },
+    {
+      "date": "2026-11",
+      "stage": "COUNTY_COMPLETION_REPORT",
+      "description": "County announcement supplied for this investigation describes treatment of approximately 64.2 acres as completed",
+      "sourceId": "countyAnnouncement"
+    },
+    {
+      "date": "2026-12-15",
+      "stage": "REVIEW_TARGET",
+      "description": "Editorial recheck of acceptance, final spending and monitoring plans; not a government deadline",
+      "sourceId": null
+    }
+  ],
+  "finance": {
+    "procurementListingProjectValueUSD": 127000,
+    "projectValueStage": "THIRD_PARTY_LISTING_ESTIMATE_NOT_VERIFIED_CONTRACT_AMOUNT",
+    "boardStatement": "County reports grant money equal to the agreement amount",
+    "grantAwardUSD": null,
+    "contractExecutedUSD": null,
+    "invoicedUSD": null,
+    "paidUSD": null,
+    "grantDrawdownUSD": null,
+    "changeOrders": [],
+    "costPerAcreUSD": null,
+    "warning": "Do not divide a listing estimate by acreage or state an audited per-acre cost. Amounts paid, land use, sale of timber and in-kind support are unverified."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "claim": "Agreement approved August 18 with Summit Logging",
+      "classification": "OFFICIAL_COUNTY_STATEMENT",
+      "sourceId": "countyPerformance"
+    },
+    {
+      "id": "e2",
+      "claim": "About 3,000 trees removed in first seven acres by early October",
+      "classification": "OFFICIAL_COUNTY_PROGRESS",
+      "sourceId": "countyPerformance"
+    },
+    {
+      "id": "e3",
+      "claim": "64.2-acre treatment footprint planned",
+      "classification": "PUBLIC_PROCUREMENT_DESCRIPTION",
+      "sourceId": "procurement"
+    },
+    {
+      "id": "e4",
+      "claim": "64.2 acres treated and project completed",
+      "classification": "COUNTY_COMPLETION_ANNOUNCEMENT_SUPPLIED_BY_USER",
+      "sourceId": "countyAnnouncement"
+    },
+    {
+      "id": "e5",
+      "claim": "Pueblo Mountain Park is separate City-owned recovery site",
+      "classification": "OFFICIAL_CITY_STATEMENT",
+      "sourceId": "cityPark"
+    }
+  ],
+  "sources": [
+    {
+      "id": "countyPerformance",
+      "publisher": "Pueblo County",
+      "title": "What We Are Working On — Summit Logging agreement",
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working",
+      "checked": "2026-11-23",
+      "type": "official"
+    },
+    {
+      "id": "countyNatural",
+      "publisher": "Pueblo County",
+      "title": "Natural Resources — forestry and Rye Mountain Park",
+      "url": "https://county.pueblo.org/parks-recreation-department/natural-resources",
+      "checked": "2026-11-23",
+      "type": "official"
+    },
+    {
+      "id": "countyPark",
+      "publisher": "Pueblo County",
+      "title": "Rye Mountain Park visitor information",
+      "url": "https://county.pueblo.org/parks-recreation-department/rye-mountain-park",
+      "checked": "2026-11-23",
+      "type": "official"
+    },
+    {
+      "id": "countyProjects",
+      "publisher": "Pueblo County",
+      "title": "1A projects — conceptual Rye Mountain Park enhancements",
+      "url": "https://county.pueblo.org/capital-projects-department/1a-projects",
+      "checked": "2026-11-23",
+      "type": "official"
+    },
+    {
+      "id": "procurement",
+      "publisher": "ConstructConnect",
+      "title": "Rye Mountain Park forest thinning and fuels reduction project listing",
+      "url": "https://projects.constructconnect.com/details/7543749-rye-mountain-park-forest-thinning-and-fuels-reduction-project%26find_loc%3Dcolorado-81069",
+      "checked": "2026-11-23",
+      "type": "secondary procurement listing"
+    },
+    {
+      "id": "cityPark",
+      "publisher": "City of Pueblo",
+      "title": "Pueblo Mountain Park wildfire recovery updates",
+      "url": "https://www.pueblo.us/3153/Pueblo-Mountain-Park",
+      "checked": "2026-11-23",
+      "type": "official"
+    },
+    {
+      "id": "countyAnnouncement",
+      "publisher": "Pueblo County announcement supplied in project conversation",
+      "title": "Completion of approximately 64.2 acres, video credited to PIO Anthony A. Mestas",
+      "url": null,
+      "checked": "2026-11-23",
+      "type": "user-supplied statement",
+      "originalVideoURL": null
+    }
+  ],
+  "entities": [
+    {
+      "name": "Pueblo County Board of County Commissioners",
+      "role": "agreement approval and public accountability",
+      "relationship": "documented"
+    },
+    {
+      "name": "Pueblo County Parks and Recreation / Natural Resources",
+      "role": "forest health and park management",
+      "relationship": "official program scope"
+    },
+    {
+      "name": "Summit Logging",
+      "role": "contractor approved in county public update",
+      "relationship": "documented"
+    },
+    {
+      "name": "Colorado State Forest Service",
+      "role": "program specifications described by procurement scope",
+      "relationship": "reported program relationship"
+    },
+    {
+      "name": "Pueblo County Purchasing / Public Works",
+      "role": "procurement and work scope",
+      "relationship": "scope document"
+    },
+    {
+      "name": "City of Pueblo",
+      "role": "separate Pueblo Mountain Park recovery",
+      "relationship": "crosswalk only"
+    },
+    {
+      "name": "Pueblo County emergency management and local fire districts",
+      "role": "regional resilience reference",
+      "relationship": "proposed crosswalk, not established contract participation"
+    }
+  ],
+  "openItems": [
+    "Final treatment map and acres certified at acceptance",
+    "Completion/inspection report and warranty or correction items",
+    "Signed agreement and amendments, grant award, invoices, disbursements and final closeout",
+    "Treatment-specific baseline and outcome measures: canopy, residual surface fuels, ecological health, erosion, invasive plants",
+    "Maintenance funding and re-treatment thresholds through 2031",
+    "Separate 1A proposed amenity enhancements from completed forest thinning",
+    "Original public URL for Anthony A. Mestas project video"
+  ],
+  "suggestedMetrics": [
+    {
+      "metric": "Accepted treatment footprint",
+      "unit": "acres",
+      "cadence": "closeout",
+      "baseline": null
+    },
+    {
+      "metric": "Post-treatment surface-fuel load",
+      "unit": "tons per acre",
+      "cadence": "first field review and periodic",
+      "baseline": null
+    },
+    {
+      "metric": "Vegetation regeneration / tree density",
+      "unit": "stems per acre",
+      "cadence": "annual",
+      "baseline": null
+    },
+    {
+      "metric": "Soil erosion and invasive species",
+      "unit": "field observations",
+      "cadence": "after high-intensity events and annual",
+      "baseline": null
+    },
+    {
+      "metric": "Actual grant-supported spending",
+      "unit": "USD by authorization, contract, invoice and payment",
+      "cadence": "closeout and audited financial reporting",
+      "baseline": null
+    }
+  ],
+  "kos": {
+    "canonicalSubject": "environment",
+    "relatedSubjects": [
+      "safety",
+      "water",
+      "recreation",
+      "money",
+      "infrastructure",
+      "governance",
+      "places"
+    ],
+    "relatedRecordIds": [
+      "QP-DISASTER-ASPEN-PMP-001"
+    ],
+    "twinStatus": "SHADOW_SCENARIO_ONLY",
+    "twinLayers": [
+      "vegetation",
+      "topography",
+      "fuels",
+      "watersheds",
+      "park assets",
+      "emergency access",
+      "funding stages"
+    ],
+    "humanAuthority": "No autonomous hazard warnings or operational decisions"
+  },
+  "publication": {
+    "route": "/v2/rye-mountain-park.html",
+    "researchRoute": "/v2/research/rye-mountain-park-2026-11-23.md",
+    "correctionURL": "/participate.html",
+    "automaticPublication": false,
+    "privacy": "PUBLIC_ONLY",
+    "videoStatus": "NOT_VERIFIED"
+  }
+}
