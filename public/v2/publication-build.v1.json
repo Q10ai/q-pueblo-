@@ -140,11 +140,15 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "8782c929e6f7d703fccd81d40ea30cc9dcd445a5b3aef6c2b05272b63931fa3a"
+      "sha256": "f9cde6ca4b83d1a9db28b959fdc9f6702d9f38e35ed03c8a9c6e9be603d2f49e"
+    },
+    {
+      "file": "v2/council-watch-2026-11-23.html",
+      "sha256": "5ea6f93d1804f1361b4953ddbd32940f83902d27fae0e6537dfdc604f6dc2e68"
     },
     {
       "file": "v2/civic-signals.html",
-      "sha256": "688083f1fb3f20ecacb850ef932ded52bb0767e9123778e40f7f0b0699ace402"
+      "sha256": "6b8b05862e218f5ea3bebb23cb56ab00873a3d58918f15f5c6c74fd9b28a0f97"
     }
   ]
 }
