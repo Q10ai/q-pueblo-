@@ -1,0 +1,7 @@
+/* Scoped responsive LL lesson; typography and palette inherit Q Pueblo design. */
+#main .table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:.65rem;margin:1rem 0 1.5rem}
+#main .table-scroll table{border-collapse:collapse;width:100%;min-width:650px;font-size:.94rem}
+#main .table-scroll th,#main .table-scroll td{border-bottom:1px solid var(--line);padding:.65rem .8rem;text-align:left;vertical-align:top}
+#main .table-scroll th{color:var(--gold)}
+#main section{scroll-margin-top:2rem}
+@media(max-width:700px){#main .table-scroll table{min-width:570px}#main .change-grid{grid-template-columns:1fr}}
