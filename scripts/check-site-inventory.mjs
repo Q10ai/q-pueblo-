@@ -16,8 +16,21 @@ const k=json('v2/kos/coverage-manifest.v1.json');
 assert.equal(k.schema,'qp.clean-kos-entry-projection.v1');
 assert.equal(k.entries.length,26);
 assert.deepEqual(new Set(k.entries.map(e=>e.slug)).size,26);
+// Authored research and LEAP are independently registered public routes.
+const papers=json('v2/research-papers.v1.json');
+assert.equal(papers.schema,'qp.kos.authored-papers.v1');
+assert.ok(Array.isArray(papers.papers)&&papers.papers.length>0);
+const paperRoutes=papers.papers.map(p=>{
+ assert.match(p.id,/^paper:[a-z0-9-]+$/);
+ assert.match(p.url,/^\/v2\/research\/[a-z0-9-]+\.html$/);
+ assert.match(p.download,/^\/v2\/research\/[a-z0-9-]+\.txt$/);
+ assert.equal(read(p.download.slice(1)),p.text);
+ assert.ok(p.abstract&&p.sources?.length);
+ return p.url.slice(4);
+});
+assert.equal(new Set(paperRoutes).size,paperRoutes.length);
 const kRoutes=['kos/index.html','kos/sources.html','kos/ask.html',...k.entries.map(e=>'kos/'+e.slug+'.html')];
-assert.deepEqual(v2Routes,[...new Set(['index.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','maps.html','ll-infrastructure-financing.html','rye-mountain-park.html','made-in-pueblo.html','research/south-pueblo-traffic-2026.html',...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
+assert.deepEqual(v2Routes,[...new Set(['index.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','maps.html','ll-infrastructure-financing.html','rye-mountain-park.html','made-in-pueblo.html','research/south-pueblo-traffic-2026.html','leap.html',...paperRoutes,...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
 assert.deepEqual(inv.rows.map(r=>r.route).sort(),actual,'Inventory must cover every HTML route exactly once');
 assert.equal(inv.counts.htmlRoutes,actual.length);
 const canonical=json(inv.registers.canonical).reports,living=json(inv.registers.living).rows,graph=json(inv.registers.connected),historical=json(inv.registers.historical),cross=json(inv.registers.identityCrosswalk),nav=json(inv.registers.priorities);
