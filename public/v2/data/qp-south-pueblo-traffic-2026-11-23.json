@@ -1,0 +1,338 @@
+{
+  "schema_version": "qp-living-case-1.1",
+  "case_id": "QP-TRANSPORT-SOUTH-PUEBLO-2026-11-21",
+  "title": "South Pueblo Boulevard traffic, development, safety, and public costs",
+  "status": "source-linked-editorial-review-candidate",
+  "effective_as_of": "2026-11-23",
+  "review_due": "2026-12-02",
+  "jurisdiction": [
+    "City of Pueblo, Colorado",
+    "Colorado Department of Transportation",
+    "Pueblo Urban Renewal Authority"
+  ],
+  "related_case": "pueblo-boulevard-pura-repayment",
+  "primary_page": "/v2/research/south-pueblo-traffic-2026.html",
+  "classification_rules": {
+    "source_distinctions": [
+      "official public statement",
+      "public bid notice",
+      "secondary news report",
+      "secondary meeting recap",
+      "qualitative public comment"
+    ],
+    "financial_stages": [
+      "authorization",
+      "contract award",
+      "developer contribution budgeted",
+      "contingency authorization",
+      "actual payment unknown",
+      "reimbursement actual unknown"
+    ],
+    "disclosure": "Community concerns are not evidence of wrongdoing. No safety crash-rate rankings have been verified."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "class": "independent-reporting",
+      "publisher": "KRDO",
+      "date": "2026-11-16",
+      "url": "https://krdo.com/news/top-stories/2026/11/16/city-cdot-traffic-projects-in-south-pueblo-reflect-economic-growth-safety-needs/",
+      "supports": [
+        "corridor_growth",
+        "cdot_ramp_work",
+        "sewer_constraints",
+        "2027_signal_target",
+        "former_track_uncertain"
+      ]
+    },
+    {
+      "id": "S2",
+      "class": "reproduced-primary-notice",
+      "publisher": "City of Pueblo Purchasing",
+      "date": "2026-09-22",
+      "url": "https://www.noticeregistry.com/colorado/notice/bid-notice-pueblo-224861",
+      "supports": [
+        "project_26_055_scope"
+      ]
+    },
+    {
+      "id": "S3",
+      "class": "local-reporting",
+      "publisher": "FOX21",
+      "date": "2026-11-13",
+      "url": "https://www.aol.com/articles/pueblo-boulevard-roadway-project-gets-033151000.html",
+      "supports": [
+        "authorization",
+        "city_rationale",
+        "pura_reimbursement_approved"
+      ]
+    },
+    {
+      "id": "S4",
+      "class": "secondary-ai-assisted-meeting-summary",
+      "publisher": "Colorado Record",
+      "date": "2026-11-09",
+      "url": "https://coloradorecord.org/pueblo/meetings/a546f11b-d9d7-43df-a477-0f20a4fcb66d",
+      "supports": [
+        "reported_vote",
+        "agenda_amounts",
+        "contract_award",
+        "contingency"
+      ]
+    },
+    {
+      "id": "S5",
+      "class": "user-supplied-public-comment-screenshots",
+      "publisher": "social media participants",
+      "date_precision": "relative-post-dates",
+      "count_uploaded_images": 7,
+      "visibility": "qualitative-summary-only",
+      "redaction": "names, avatars, and verbatim high-risk accusations excluded"
+    },
+    {
+      "id": "S6",
+      "class": "official-explanation",
+      "publisher": "City of Pueblo, The Mayor's Mixtape episode 79",
+      "date": "2026-11-10",
+      "url": "https://www.buzzsprout.com/2455789/episodes/20104763-the-mayor-s-mixtape-episode-79",
+      "supports": [
+        "city_developer_shared_cost_rationale",
+        "temporary_vs_permanent_signal",
+        "city_view_of_tif"
+      ]
+    },
+    {
+      "id": "S7",
+      "class": "primary-source-discovery",
+      "publisher": "Pueblo Area Council of Governments",
+      "url": "https://www.pacog.net/"
+    },
+    {
+      "id": "S8",
+      "class": "primary-methodology",
+      "publisher": "CDOT",
+      "url": "https://www.codot.gov/safety/traffic-safety/data-analysis/crash-data",
+      "supports": [
+        "crash_data_method",
+        "specific_location_request"
+      ]
+    }
+  ],
+  "confirmed_or_reported_facts": [
+    {
+      "id": "C01",
+      "claim": "Council appropriated half-cent sales tax capital money for the Mirror Avenue/Pueblo Boulevard project",
+      "amount_usd": 1756383.4,
+      "financial_stage": "authorization",
+      "support": [
+        "S3",
+        "S4"
+      ],
+      "status": "reported-approval"
+    },
+    {
+      "id": "C02",
+      "claim": "Contract amount associated with C&D Electric",
+      "amount_usd": 1658277,
+      "financial_stage": "contract-award",
+      "support": [
+        "S4"
+      ],
+      "status": "reported-final-agenda"
+    },
+    {
+      "id": "C03",
+      "claim": "Developer contribution named in council agenda",
+      "amount_usd": 250000,
+      "financial_stage": "developer-contribution-budgeted",
+      "support": [
+        "S4"
+      ],
+      "status": "reported-agenda"
+    },
+    {
+      "id": "C04",
+      "claim": "Traffic-signal account transfers combined",
+      "amount_usd": 51893.6,
+      "financial_stage": "reallocated-deposit-accounts",
+      "support": [
+        "S4"
+      ],
+      "status": "reported-agenda"
+    },
+    {
+      "id": "C05",
+      "claim": "Construction contingency is not demonstrated spending",
+      "amount_usd": 400000,
+      "financial_stage": "contingency-authorization",
+      "support": [
+        "S4"
+      ],
+      "status": "reported-agenda"
+    },
+    {
+      "id": "C06",
+      "claim": "September bid requested signal poles at Mirror Avenue and raised medians",
+      "support": [
+        "S2"
+      ],
+      "status": "bid-notice-reproduced"
+    },
+    {
+      "id": "C07",
+      "claim": "KRDO reported southbound I-25 ramp work and six-mile roadway resurfacing plan",
+      "support": [
+        "S1"
+      ],
+      "status": "secondary-reporting"
+    },
+    {
+      "id": "C08",
+      "claim": "Permanent signal installation targeted for 2027",
+      "support": [
+        "S1"
+      ],
+      "status": "future-schedule-reported"
+    },
+    {
+      "id": "C09",
+      "claim": "Mayor and Public Works Director described cost-sharing and TIF as policy rationale",
+      "support": [
+        "S6"
+      ],
+      "status": "attributed-official-view"
+    }
+  ],
+  "community_signals": [
+    {
+      "id": "SIG1",
+      "topic": "I-25 off-ramp and merging safety",
+      "verification": "request engineered crash and volume data",
+      "evidence_class": "signal-not-fact"
+    },
+    {
+      "id": "SIG2",
+      "topic": "Signals, timing, alternative intersections",
+      "verification": "traffic study and signal warrant",
+      "evidence_class": "signal-not-fact"
+    },
+    {
+      "id": "SIG3",
+      "topic": "Project price and alleged $750,000 study",
+      "verification": "executed study procurement and invoice, if any",
+      "evidence_class": "unverified-specific-dollar-claim"
+    },
+    {
+      "id": "SIG4",
+      "topic": "CDOT vs City responsibilities",
+      "verification": "access permit, ownership and maintenance agreements",
+      "evidence_class": "signal-not-fact"
+    },
+    {
+      "id": "SIG5",
+      "topic": "Fair allocation versus museums, schools, and active transportation",
+      "verification": "program eligibility, opportunity cost, and project backlog",
+      "evidence_class": "policy-comparison"
+    },
+    {
+      "id": "SIG6",
+      "topic": "Allegations of favoritism and kickbacks",
+      "verification": "none found in reviewed sources",
+      "evidence_class": "unsubstantiated-allegation-do-not-republish"
+    },
+    {
+      "id": "SIG7",
+      "topic": "Franchise growth and neighborhood outcomes",
+      "verification": "business opening and tax/job outcome data",
+      "evidence_class": "signal-not-fact"
+    }
+  ],
+  "money_reconciliation": {
+    "category": "source-and-use-accounting",
+    "known_total_budget_formula": "1756383.40 + 250000 + 32561.60 + 19332.00 = 2058277.00",
+    "known_uses_formula": "1658277.00 + 400000.00 = 2058277.00",
+    "caution": "Reported October/November agenda figures align arithmetically but enacted terms, receipts, invoices, changes and reimbursements require original documents."
+  },
+  "open_questions": [
+    "Provide executed Council ordinances S9 and S10, redlines and final roll-call votes.",
+    "Provide project 26-055 signed contract, procurement scoring, change orders, invoices, acceptance and maintenance obligations.",
+    "Provide the original CDOT access permit, safety warrants and traffic impact study.",
+    "Provide 5-year intersection-level crash and traffic counts with exposure and severity for Mirror Avenue, I-25 ramps and Lake Avenue.",
+    "Provide PURA reimbursement schedule, net tax-increment cash receipts and remaining district term.",
+    "Document 2027 signal milestones and 2027-2031 fund balance effects.",
+    "Validate or reject the public-comment allegation of a $750,000 study using an actual signed study contract, not repetition."
+  ],
+  "relations": [
+    {
+      "from": "QP-TRANSPORT-SOUTH-PUEBLO-2026-11-21",
+      "to": "pueblo-boulevard-pura-repayment",
+      "relation": "companion-fiscal-case"
+    },
+    {
+      "from": "QP-TRANSPORT-SOUTH-PUEBLO-2026-11-21",
+      "to": "Twin Pueblo",
+      "relation": "proposed-unsimulated-corridor-what-if"
+    },
+    {
+      "from": "QP-TRANSPORT-SOUTH-PUEBLO-2026-11-21",
+      "to": "Legacy Learning",
+      "relation": "education-and-research-path"
+    },
+    {
+      "from": "QP-TRANSPORT-SOUTH-PUEBLO-2026-11-21",
+      "to": "What’s Happening Now",
+      "relation": "feature-candidate"
+    }
+  ],
+  "quality_control": {
+    "fact_vs_assertion_check": true,
+    "personal_profiles_excluded": true,
+    "verified_crash_counts": false,
+    "simulations_executed": false,
+    "records_retrieved_by_q": false,
+    "website_deployed": false,
+    "human_review_required": true
+  },
+  "canonical_packet": "/v2/data/qp-south-pueblo-traffic-2026-11-23.json",
+  "previous_edition": {
+    "as_of": "2026-11-21",
+    "branch": "research/south-pueblo-traffic-2026-11-21",
+    "revision_rule": "Preserve dated baseline, append verified amendments; do not silently replace."
+  },
+  "source_review_2026_11_23": [
+    {
+      "source": "S2",
+      "status": "verified-readable-secondary",
+      "notes": "Source is AI-assisted and not controlling Council legal record"
+    },
+    {
+      "source": "S6",
+      "status": "verified-readable-official-attributed-statement",
+      "notes": "Mayor and Public Works Director's policy explanation, not independent validation"
+    },
+    {
+      "source": "S7",
+      "status": "verified-official-crash-data-procedure",
+      "notes": "2026 crash data preliminary; anonymized location-based request needed"
+    },
+    {
+      "source": "S1",
+      "status": "secondary-web-limited",
+      "notes": "KRDO link/index independently located; automated article fulltext restricted"
+    },
+    {
+      "source": "S5",
+      "status": "user-provided-screenshots",
+      "notes": "qualitative, overlapping, not representative"
+    }
+  ],
+  "release_channel": "human-approved-v2",
+  "release_caveat": "A GitHub merge is not Cloudflare deployment; verify approved commit readback before describing published status.",
+  "related_existing_issues": [
+    "/v2/kos/infrastructure.html",
+    "/v2/kos/money.html",
+    "/v2/kos/governance.html",
+    "/v2/kos/now.html",
+    "/v2/civic-signals.html"
+  ]
+}
