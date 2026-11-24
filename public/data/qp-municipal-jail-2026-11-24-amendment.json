@@ -2,7 +2,7 @@
   "schema": "qp.living-research-amendment.v1",
   "id": "QP-JUSTICE-2026-IGA-001",
   "amendmentId": "QP-2026-1123-MUNICIPAL-JAIL-IGA",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "asOf": "2026-11-24",
   "priorEdition": "/data/qp-municipal-jail-2026-11-19.json",
   "status": "POSTPONED_REPORTED_NOT_APPROVED",
@@ -364,6 +364,120 @@
       "title": "KRDO November 18 sheriff budget shortfall",
       "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
       "boundary": "Potential personnel reductions; not final adopted layoffs"
+    },
+    {
+      "id": "C1",
+      "title": "KRDO, November 23, 2026: council postponement",
+      "url": "https://krdo.com/news/2026/11/23/pueblo-city-council-postpones-vote-on-proposal-that-wouldve-allowed-for-jail-time-for-low-level-criminal-offenders/",
+      "boundary": "Contemporaneous report, not official motion"
+    },
+    {
+      "id": "C2",
+      "title": "KKTV, 2019: voters decline jail sales tax",
+      "url": "https://www.kktv.com/content/news/Voters-to-decide-on-sales-tax-increase-for-funding-of-a-new-Pueblo-County-Jail-559320341.html",
+      "boundary": "Reports rejected county measures in 2015, 2017 and 2019; these were funding measures, not a prohibition on municipal housing"
+    },
+    {
+      "id": "C3",
+      "title": "KRDO, April 13, 2021: county approves new jail construction",
+      "url": "https://krdo.com/news/2021/04/13/after-6-year-battle-pueblo-county-approves-construction-of-new-jail/",
+      "boundary": "Historical reporting on approval after three rejected tax proposals"
+    },
+    {
+      "id": "C4",
+      "title": "KKTV, April 13, 2021: financing plan",
+      "url": "https://www.kktv.com/2021/04/13/pueblo-county-moves-forward-with-construction-of-new-jail/",
+      "boundary": "Reports lease-purchase financing and marijuana sales-tax revenue; final debt and repayment schedule not established by this article"
+    },
+    {
+      "id": "C5",
+      "title": "Pueblo County District Court, case 24CV30471, November 13, 2024 order, p.20",
+      "url": "https://www.aclu-co.org/app/uploads/2024/11/2024-11-13_order_re_writ_of_habeas_corpus.pdf",
+      "boundary": "Original judicial order, concluding page visually checked; voided specific contempt convictions due to missing charging documents and jurisdiction; not a blanket ban on municipal detention"
+    },
+    {
+      "id": "C6",
+      "title": "ACLU Colorado: Pueblo municipal court cases",
+      "url": "https://www.aclu-co.org/cases/illegal-practices-pueblo-municipal-court/",
+      "boundary": "Litigant advocacy and court-document index; distinguish allegations from court findings"
+    },
+    {
+      "id": "C7",
+      "title": "Colorado 2025 C.R.S. 30-10-511: sheriff custody of jail",
+      "url": "https://law.justia.com/codes/colorado/title-30/county-officers/article-10/part-5/section-30-10-511/",
+      "boundary": "Statutory role; check amendments and specific agreement"
+    },
+    {
+      "id": "C8",
+      "title": "Colorado Politics, February 27, 2019: Pueblo/Las Animas agreement",
+      "url": "https://www.coloradopolitics.com/2019/02/27/housing-municipal-court-offenders-in-las-animas-county-approved-by-pueblo-city-council/",
+      "boundary": "Reported city council approval of county agreement, $55 per inmate per day; historical comparator only"
+    },
+    {
+      "id": "C9",
+      "title": "Colorado HB25-1171: possession of weapons by previous offenders",
+      "url": "https://leg.colorado.gov/bills/HB25-1171",
+      "boundary": "Enacted addition of qualifying vehicle theft offenses; not evidence of local case handling"
+    },
+    {
+      "id": "C10",
+      "title": "ATF: prohibited persons under federal firearms law",
+      "url": "https://www.atf.gov/firearms/tools-services-law-enforcement/identify-prohibited-persons",
+      "boundary": "Federal categories and legal exceptions; not an individual determination"
+    },
+    {
+      "id": "C11",
+      "title": "Colorado 2025 C.R.S. 18-6-803.6: domestic violence arrest duty",
+      "url": "https://law.justia.com/codes/colorado/title-18/article-6/part-8/section-18-6-803-6/",
+      "boundary": "Statutory probable-cause duty; independent of proposed municipal booking agreement"
+    },
+    {
+      "id": "C12",
+      "title": "Greeley Municipal Court",
+      "url": "https://greeleyco.gov/municipal-court/",
+      "boundary": "Official separate municipal jurisdiction, supervised probation and useful public service; no comparable jail booking or staffing rates established"
+    },
+    {
+      "id": "C13",
+      "title": "Colorado Judicial Branch: restitution services",
+      "url": "https://www.coloradojudicial.gov/financial-services/office-restitution-services?language=en",
+      "boundary": "Victim restitution is not automatically a jail boarding charge or government profit"
+    },
+    {
+      "id": "C14",
+      "title": "Colorado Constitution, 2025 compilation, Article II section 26",
+      "url": "https://olls.info/crs/crs2025-title-00.htm",
+      "boundary": "Prohibition on slavery and involuntary servitude; no evidence of a proposed compulsory labor program"
+    },
+    {
+      "id": "C15",
+      "title": "Pueblo Food Project: community roadmap",
+      "url": "https://pueblofoodproject.org/",
+      "boundary": "Local food access priorities; no causal crime estimate"
+    },
+    {
+      "id": "C16",
+      "title": "KOAA, 2024: Eastside food access",
+      "url": "https://www.koaa.com/news/covering-colorado/a-new-community-effort-trying-to-improve-food-access-on-the-eastside-of-pueblo",
+      "boundary": "Reports 2016 grocery closure and 2021 pantry opening; current retail availability needs review"
+    },
+    {
+      "id": "C17",
+      "title": "USDA Food Access Research Atlas",
+      "url": "https://www.ers.usda.gov/data-products/food-access-research-atlas",
+      "boundary": "Census-tract measures, not a household or crime causality measure"
+    },
+    {
+      "id": "C18",
+      "title": "Pueblo County 2027 budget hub",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "boundary": "Preliminary materials and review; does not establish insolvency or bankruptcy"
+    },
+    {
+      "id": "C19",
+      "title": "Pueblo Ledger November 24: preliminary city and county budgets",
+      "url": "https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county/",
+      "boundary": "Reports revenue and expense pressures including jail care and capital payments; not a final audit"
     }
   ],
   "links": [
@@ -501,5 +615,131 @@
       }
     ],
     "legalBoundary": "Existing municipal code permits certain custodial sentences; HB25-1147 limits comparable offense sentencing. Exact current booking rules and signed agreement remain unknown."
+  },
+  "communityEvidence": {
+    "edition": "2026-11-24",
+    "source": "User-supplied overlapping screenshots and accompanying post; no original thread URL or platform export. Visible statements manually deduplicated by content, not identity. Hidden and truncated replies excluded; no representative sample, sentiment percentages or personal identifiers.",
+    "claims": [
+      [
+        "Immediate jail and escalating punishment",
+        "Policy preference; lawful sentences depend on charges, conviction, applicable limits and individualized procedures. Municipal jail is not automatically a state prison sentence.",
+        "C1; existing B2–B3"
+      ],
+      [
+        "Victims and business owners need protection",
+        "Legitimate concern; compare actual repeated victimization, losses, response, case outcomes and restitution. No inference that all unhoused people offend.",
+        "C1,C13"
+      ],
+      [
+        "The citation system has failed for 25 years",
+        "Unverified duration and causal claim. Historical 2019 boarding agreement demonstrates earlier detention access; date of current booking change and long-run outcome series unknown.",
+        "C8"
+      ],
+      [
+        "The county jail was rejected twice",
+        "Historical premise partly correct: county voters rejected jail funding measures in 2015, 2017 and 2019. Construction was subsequently approved in 2021 via a different financing approach. A rejected funding measure does not by itself prohibit later municipal use.",
+        "C2–C4"
+      ],
+      [
+        "The county is going bankrupt because the jail is too large",
+        "Not established. Budget pressure and jail-related costs are reported. Insolvency, causes, staffed-bed utilization, cash balances and debt coverage require separate evidence.",
+        "C18–C19"
+      ],
+      [
+        "Previous municipal incarceration was ruled unlawful",
+        "Substantiated in a specific 2024 contempt case: court voided convictions and discharged sentences because charging documents were missing and jurisdiction absent. No blanket prohibition on future lawful detention.",
+        "C5–C6"
+      ],
+      [
+        "County commissioners versus sheriff authority",
+        "Distinct roles: county governing body handles county contractual and fiscal commitments, sheriff has statutory jail custody and operational responsibilities. Actual 2026 agreement and required approvals remain unverified.",
+        "C7–C8"
+      ],
+      [
+        "Possession of firearms by previous offenders is no longer arrestable",
+        "Misleading as a general claim: Colorado prohibits possession for qualifying prior offenses and federal law separately restricts qualifying persons. The municipal bed proposal does not repeal those laws.",
+        "C9–C10"
+      ],
+      [
+        "Repeat domestic violence cases should be addressed",
+        "Colorado has a probable-cause arrest duty in domestic violence cases. Separate state-law and municipal jurisdictions, victim protection and treatment obligations; no automatic revenue or profit from arrest.",
+        "C11,C13"
+      ],
+      [
+        "Greeley can arrest for misdemeanors and Pueblo cannot",
+        "Not an apples-to-apples comparison. Greeley has municipal court, probation and useful public service. Current respective state misdemeanor, municipal booking policies, bed contracts, staffing and outcomes not reconciled.",
+        "C12"
+      ],
+      [
+        "Jail is intended to obtain free labor",
+        "Unsupported motive allegation. No evidence of a proposed compulsory labor program. Colorado constitutional protections apply; distinguish voluntary work, court-ordered service and compensation.",
+        "C14"
+      ],
+      [
+        "Offenders should pay for their jail stays",
+        "Policy suggestion; restitution compensates qualifying victim losses, not automatically jail costs. Assess statutory authority, ability to pay, collection cost and net revenue without assuming detention is self-financing.",
+        "C13"
+      ],
+      [
+        "Food access, vacancies and neighborhood deterioration",
+        "Historical Eastside grocery and pantry changes and a local food-access roadmap support further analysis. No proof that food insecurity causes the specific offenses or that a vacancy tax would solve them; tax authority and effects need separate review.",
+        "C15–C17"
+      ],
+      [
+        "Sheriff cuts and excessive police management",
+        "Staffing concerns and opinion; county and city budgets are separate. Compare authorized/filled FTEs, command spans, overtime, calls and actual budgets before determining excess or shortages.",
+        "C18–C19"
+      ],
+      [
+        "Personal allegation of unlawful arrest",
+        "Unverified individual allegation. No name, case search or conclusion about the commenter; keep distinct from the independently documented 2024 court order.",
+        "C5 only as unrelated historical context"
+      ]
+    ],
+    "timeline": [
+      [
+        "2015, 2017, 2019",
+        "County jail funding proposals rejected",
+        "C2–C3"
+      ],
+      [
+        "2019",
+        "City approves reported Las Animas boarding agreement at $55/day",
+        "C8"
+      ],
+      [
+        "April 2021",
+        "County approves construction with alternative financing reported",
+        "C3–C4"
+      ],
+      [
+        "November 2024",
+        "District court voids specific municipal contempt convictions",
+        "C5"
+      ],
+      [
+        "May 2025",
+        "HB25-1171 signed; qualifying vehicle theft added to weapons restrictions",
+        "C9"
+      ],
+      [
+        "November 23, 2026",
+        "Current proposed municipal housing agreement postponed, per reporting",
+        "C1"
+      ],
+      [
+        "January 25, 2027",
+        "Reported reconsideration checkpoint, not guaranteed approval",
+        "C1"
+      ]
+    ],
+    "next": [
+      "Reconcile the original 2015/2017/2019 ballot language with construction authority, financing, annual debt service, actual expenditures and staffed capacity.",
+      "Compare 2019 and current agreements, booking eligibility, staffing, rate and cancellation; separate municipal and state cases.",
+      "Track court compliance: written charges, counsel, timely hearings, legal sentencing limits, release and independent complaints.",
+      "Compare public safety alternatives using actual victimization, business losses, domestic violence protection, lawful case outcomes, recurrence, diversion and total public costs.",
+      "Connect food access, transit, vacancy and neighborhood business survival without equating poverty or housing status with crime.",
+      "No personal profiling, duplicate reactions, individual case lookup, or inference of representative public opinion. Preserve original source boundaries."
+    ]
   }
 }
