@@ -18,7 +18,7 @@
  const section=(title)=>{const s=el('section'),h=el('h2',title);s.append(h);local.append(s);return s;};
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
- let research=null,resources=null,categories=null,featured=[],ready=false,timer=0;
+ let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0;
  let productContext=null,recordData={};
  const output=$('qified-output'),productStatus=$('qified-status'),copy=$('qified-copy'),save=$('qified-save');
  const nowDay=()=>{
@@ -38,16 +38,22 @@
   const slugs=new Set(selectedCategory?.relatedTileSlugs||[]);
   const relevant=d=>slugs.has(String(d.id).replace(/^subject:/,''))||featured.some(i=>i.id===d.id&&i.subjects.some(s=>slugs.has(s)));
   const ranked=hits.hits.slice().sort((a,b)=>(b.score+(relevant(b.doc)?5:0))-(a.score+(relevant(a.doc)?5:0)));
-  const first=exactRequested?selected:ranked[0]?.doc;
-  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related:ranked.map(x=>x.doc).filter(d=>d.id!==first?.id),asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
+  // Prefer an authored paper only if it matched the search and is close to the best relevance score.
+  const top=ranked[0],authoredHit=ranked.find(x=>papers.some(p=>p.id===x.doc.id)&&top&&x.score>=top.score-5);
+  const first=exactRequested?selected:(authoredHit||top)?.doc;
+  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related:ranked.map(x=>x.doc).filter(d=>d.id!==first?.id),paper:papers.find(p=>p.id===first?.id)||null,asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
   if(output){output.value='';copy.disabled=true;save.disabled=true;productStatus.textContent='Choose a product to assemble from the available reading.';}
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here is the best available information.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
   if(exactRequested)status.textContent='Opened the exact published record.';
   if(!first)return;
   const featuredAnswer=featured.find(x=>x.id===first.id);
+  const paper=papers.find(x=>x.id===first.id);
   const answer=section('What Q Pueblo knows');
-  if(featuredAnswer?.publicAnswer){
+  if(paper){
+   answer.append(el('p',paper.abstract),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
+   const p=el('p');p.append(link(paper.url,'Read the full research paper'));p.append(document.createTextNode(' · '));p.append(link(paper.download,'Download the complete paper'));answer.append(p);
+  }else if(featuredAnswer?.publicAnswer){
    answer.append(el('p',featuredAnswer.publicAnswer.answer));
    answer.append(el('h3','Why it matters'),el('p',featuredAnswer.publicAnswer.impact));
    const evidence=el('div');
@@ -71,8 +77,7 @@
    answer.append(el('p','Earlier published record or guide, not a new fact-check.','micro'));
   }else{
    answer.append(el('p','Q Pueblo found existing public research relevant to your question. It does not yet establish a verified answer to the exact question.'));
-   const excerpt=(first.text||'').slice(0,320).replace(/\s+/g,' ').trim();
-   if(excerpt)answer.append(el('p','From that record: '+excerpt+(first.text.length>320?'…':'')));
+   answer.append(el('p','This result is an indexed reading, not an authored answer. Open the original publication to read its available substantive findings.'));
    answer.append(el('p','Earlier record, not a new live fact-check.','micro'));
   }
   const record=el('p');record.append(link(first.url,'Read the matching information'));answer.append(record);
@@ -101,7 +106,9 @@
    if(data[0].schema!=='qp.public-library-search.v1'||!Array.isArray(data[0].documents)||
       data[1].schema!=='qp.v2.public-resources-projection.v1'||
       data[2].schema!=='qp.kos.public-search-categories.v1'||!Array.isArray(data[3]?.items))throw Error('Source manifest mismatch');
-   research=window.QPLibrarySearch.prepare(data[0].documents);
+   const authored=await fetch('/v2/research-papers.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null);
+   papers=authored?.schema==='qp.kos.authored-papers.v1'&&Array.isArray(authored.papers)?authored.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'):[];
+   research=window.QPLibrarySearch.prepare([...data[0].documents,...papers.map(p=>({...p,text:p.keywords+' '+p.abstract+' '+p.text}))]);
    resources=data[1].resources.filter(r=>window.QPKOSResearch.safeUri(r.url));
    categories=data[2].categories;featured=data[3].items;
    for(const c of categories){
