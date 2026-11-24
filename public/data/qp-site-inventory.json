@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 141,
+    "htmlRoutes": 142,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -499,6 +499,14 @@
     {
       "route": "ai-readiness.html",
       "title": "Ai Readiness",
+      "group": "twin",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": []
+    },
+    {
+      "route": "ai-coexistence.html",
+      "title": "Living With AI: Rights, Truth and Human Control",
       "group": "twin",
       "livingId": null,
       "canonicalId": null,
