@@ -1,0 +1,107 @@
+{
+  "schema": "qp:resource-candidate:v1",
+  "project_id": "Q Pueblo",
+  "as_of": "2026-11-24T15:38:36-07:00",
+  "scope": "internal-review-only",
+  "public_release_allowed": false,
+  "candidates": [
+    {
+      "id": "qp:resource:2026-11-17:richmond-union-waitlists",
+      "project_id": "Q Pueblo",
+      "title": "Richmond Senior / Union Plaza waiting-list notice",
+      "source_publisher": "Housing Authority of the City of Pueblo",
+      "kind": "official-notice",
+      "primary_url": "https://hapueblo.org/2026/11/17/public-notice-to-open-waiting-lists-2/",
+      "original_source_checked": true,
+      "captured_at": "2026-11-24T15:00:00-07:00",
+      "review_due": "2026-11-25T08:00:00-07:00",
+      "opening_at": "2026-11-30T08:00:00-07:00",
+      "rights": "public-citation",
+      "private_data": false,
+      "eligibility_confirmed": false,
+      "contradiction_open": false,
+      "claim_status": "PRIMARY_NOTICE_ONLY",
+      "source_attachments_unread": [
+        "Notice To Open RSA",
+        "Low Income Application"
+      ],
+      "topic_ids": [
+        "housing",
+        "help",
+        "family"
+      ],
+      "human_review_required": true
+    },
+    {
+      "id": "qp:resource:2026-11-24:black-hills-assessment",
+      "project_id": "Q Pueblo",
+      "title": "Black Hills free assessment and conditional up to $100 reimbursement",
+      "source_publisher": "Black Hills Energy",
+      "kind": "official-provider-offer",
+      "primary_url": "https://www.blackhillsenergy.com/efficiency-and-savings/residential-rebates/colorado-electric-residential-rebates/ready-help-you",
+      "original_source_checked": true,
+      "captured_at": "2026-11-24T15:00:00-07:00",
+      "review_due": "2026-12-01T15:00:00-07:00",
+      "rights": "public-citation",
+      "private_data": false,
+      "eligibility_confirmed": false,
+      "contradiction_open": false,
+      "claim_status": "PROVIDER_CONDITIONAL_OFFER",
+      "topic_ids": [
+        "energy",
+        "housing",
+        "help"
+      ],
+      "human_review_required": true
+    },
+    {
+      "id": "qp:resource:2026-11-24:openworks-nonlocal",
+      "project_id": "Q Pueblo",
+      "title": "OpenWorks US pilot; Pueblo not among currently listed locations",
+      "source_publisher": "OpenAI",
+      "kind": "official-program",
+      "primary_url": "https://openai.com/openworks/",
+      "original_source_checked": true,
+      "captured_at": "2026-11-24T15:00:00-07:00",
+      "review_due": "2026-12-01T15:00:00-07:00",
+      "rights": "public-citation",
+      "private_data": false,
+      "eligibility_confirmed": false,
+      "contradiction_open": false,
+      "claim_status": "NOT_LOCALLY_AVAILABLE_VERIFIED",
+      "topic_ids": [
+        "business",
+        "jobs",
+        "ai"
+      ],
+      "human_review_required": true
+    },
+    {
+      "id": "qp:resource:2026-11-23:city-budget-council",
+      "project_id": "Q Pueblo",
+      "title": "Pueblo 2027 city budget reported adopted; final ordinance details pending",
+      "source_publisher": "Pueblo City Council",
+      "kind": "official-notice",
+      "primary_url": "https://pueblo.granicus.com/ViewPublisher.php?view_id=4",
+      "original_source_checked": false,
+      "captured_at": "2026-11-24T15:00:00-07:00",
+      "review_due": "2026-11-25T08:00:00-07:00",
+      "rights": "public-citation",
+      "private_data": false,
+      "eligibility_confirmed": false,
+      "contradiction_open": false,
+      "claim_status": "SECONDARY_REPORT_PENDING_ORIGINAL",
+      "topic_ids": [
+        "budget",
+        "council",
+        "governance"
+      ],
+      "human_review_required": true
+    }
+  ],
+  "separation": {
+    "q10_private_source_data_copied": false,
+    "personal_data_copied": false,
+    "site_publication_performed": false
+  }
+}
