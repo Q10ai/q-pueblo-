@@ -140,15 +140,23 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "d709412636e86254c70c662d3ae54ef79a78c0096a48e3f23fed648a0835a402"
+      "sha256": "2247f80ea1d869d9516f8a70c22d0f5e70fcc13062274b2bfa8cc4f085f489fc"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
-      "sha256": "5ea6f93d1804f1361b4953ddbd32940f83902d27fae0e6537dfdc604f6dc2e68"
+      "sha256": "ab31014c3be80c3a8416c4fd1ea3d39f1eba936b71e76e5bc02c0f9923fe3e2b"
     },
     {
       "file": "v2/civic-signals.html",
       "sha256": "f87751b0848074c99d1e3b5b8c8dfff0daccfe2f15435b60d1dcada5434079bc"
+    },
+    {
+      "file": "v2/research/project-falcon-2026-11-24.html",
+      "sha256": "ca7675044fb434b5a9e73dec30392c27a220211be2aa8d39ddb4a1dc49b134e8"
+    },
+    {
+      "file": "v2/research/municipal-jail-2026-11-24.html",
+      "sha256": "864520152707f4d825f31d6dd839c64363ffd18c0672a962d05f86cf0439d75d"
     }
   ]
 }
