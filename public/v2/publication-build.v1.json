@@ -140,11 +140,15 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "f9cde6ca4b83d1a9db28b959fdc9f6702d9f38e35ed03c8a9c6e9be603d2f49e"
+      "sha256": "4bfe51baf186b234f9bdc37acc7a37c63f5d1de7d842e19df0fcbfa8433f418a"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
       "sha256": "5ea6f93d1804f1361b4953ddbd32940f83902d27fae0e6537dfdc604f6dc2e68"
+    },
+    {
+      "file": "v2/research/pueblo-production-portfolio-20261123.html",
+      "sha256": "1e777aab38c4823a3a3177448d13ab4b19795a2ccbcd9570aa6f960384fa4fb6"
     },
     {
       "file": "v2/civic-signals.html",

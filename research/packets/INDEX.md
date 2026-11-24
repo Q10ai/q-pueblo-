@@ -12,6 +12,8 @@ This index registers **research candidates**, not live website content or operat
 
 | QP-ECON-MADE-20261120 | 2026-11-20 | 2026-11-23 follow-up | [Living manufacturing and jobs research](QP-ECON-MADE-20261120.md), [v2 public article](../../public/v2/made-in-pueblo.html), [structured project record](../../public/v2/qp-made-in-pueblo-2026-11-20.json) | SOURCE-DATED CANDIDATE — executive decisions pending verified minutes; human editorial review before live release |
 
+| QP-ECON-PRODUCTION-20261123 | 2026-11-20 (reader-supplied article); 2026-11-23 (City Council agenda) | 2026-11-23 | [Production portfolio packet](QP-ECON-PRODUCTION-20261123.md), [detailed evidence review](../../public/v2/research/pueblo-production-portfolio-20261123.html), [project-and-source register](../../public/data/qp-production-portfolio-20261123.json) | EDITORIAL CANDIDATE — a companion to Made in Pueblo; executed decisions unverified; Twin inactive |
+
 ## Integration contract
 
 - **Control-plane:** existing QPueblo master evidence ledger / index registry / QIFY-QRX workbook; this page does not declare which historical artifact is canonical.
