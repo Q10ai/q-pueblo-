@@ -11,8 +11,9 @@ test('rejects drafts and duplicate approvals',()=>{
  assert.throws(()=>resolveLiveApproval([{file:'one',approval:owner},{file:'two',approval:owner}],SHA));
 });
 test('supports explicit full editorial approvals as a distinct release path',()=>{
- const row={file:'approved.json',approval:{commit:SHA,decision:'APPROVED',target:'qpueblo'}};
+ const row={file:'approved.json',approval:{schema:'qp.human-publication-approval.v1',commit:SHA,decision:'APPROVED'}};
  assert.equal(resolveLiveApproval([row],SHA).mode,'full-review');
+ assert.throws(()=>resolveLiveApproval([{file:'legacy-invalid.json',approval:{commit:SHA,decision:'APPROVED',target:'qpueblo'}}],SHA));
 });
 test('rejects incorrect target and malformed revision',()=>{
  assert.throws(()=>resolveLiveApproval([{file:'x',approval:{...owner,target:'another'}}],SHA));
