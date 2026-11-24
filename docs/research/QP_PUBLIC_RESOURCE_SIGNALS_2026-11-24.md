@@ -26,6 +26,14 @@
 - **Action:** if included in public resources, label geography and eligibility prominently, measure real total lifecycle costs after trial; do not imply Q Pueblo affiliation or enrollment.
 - **TTL:** check monthly and before any local launch claim.
 
+## 4. November 23 City Council: budget adoption report versus still-unchecked ordinances
+- **Newsletter intake trigger:** the November 22 *Pueblo Briefing* previewed Little Leaf Farms' proposed up-to-$6,169,600 incentive appropriation, Falcon MOU, airport leases and the 2027 City budget; its commentary and projected job counts do **not** establish approval or realized jobs.
+- **Public meeting record:** City of Pueblo official Nov 23 meeting recording and agenda access: https://pueblo.granicus.com/ViewPublisher.php?view_id=4 .
+- **Secondary post-meeting account as of 2026-11-24:** KKTV reports that the City Council passed the 2027 budget after lengthy amendment debate: https://www.kktv.com/video/2026/11/24/pueblo-budget/ . Distinguish a news account of adoption from an independently retrieved executed ordinance and adopted line items.
+- **Not independently verified in this intake pass:** final roll-call, exact adopted amendments and appropriations, effective dates, final status of Little Leaf, Falcon, Big R, Walters Beer and airport leases, performance-based payment triggers or project employment outcomes.
+- **Owner:** Existing Q Pueblo Council Watch / 2027 budget and manufacturing/Falcon longitudinal research, including PRs #166 and #159. **Do not create a duplicate investigation**: crosswalk these source leads into the existing one only after checking final votes, docket attachments, payroll/job milestones and changed edition dates.
+- **TTL:** same-day recheck after council record availability; keep the words proposed, adopted, contracted, paid and delivered distinct. A recorded vote does not prove subsequent implementation.
+
 ## Verification and publication gates
 - Current entries are **source-linked staging candidates**, not live Q Pueblo updates.
 - Human editorial review must verify exact rules and any linked official PDFs, clarify eligibility and jurisdictions, preserve the dated claim and original URLs, and ensure site search TTL.
