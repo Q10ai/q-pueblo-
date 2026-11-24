@@ -87,6 +87,8 @@ function readingNavigation(raw,legacyPath,context={}){
    body+=p('Q Pueblo does not have an exact, verified mini-report mapped to this entry. The linked source or related published research remains available; no answer has been invented.');
   }
   body+='<p>'+a(x.url,g?'Open this priority':r?'Read the exact record':d?'Read the complete earlier report':'Open available information')+' · '+a(ask(label),'Explore related Q Pueblo research')+'</p>';
+  const productUrl=ask(label)+(d?.id?'&record='+encodeURIComponent(d.id):'')+'#qified';
+  body+='<p>'+a(productUrl,'Make a Qified product about this topic')+'</p>';
   return '<details class="qp-kos-popout"><summary>'+escaped(label)+'</summary><div class="qp-kos-mini">'+body+'</div></details>';
  }
  const stored=[];

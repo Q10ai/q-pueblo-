@@ -158,6 +158,15 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  });
  if(patched!==current)write(f.path,patched);
 }
+// Add a consistent Qified product entry to published subject and reading pages.
+for(const f of fileHashes(path.join(out,'v2')).filter(x=>/^(?:v2\/kos\/|v2\/read\/)[a-z0-9-]+\.html$/.test(x.path)&&!['v2/kos/ask.html','v2/kos/index.html','v2/kos/sources.html'].includes(x.path))){
+ const page=read(f.path);
+ const heading=page.match(/<h1[^>]*>([^<]+)<\/h1>/i)?.[1]||'Pueblo research';
+ const label=heading.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"');
+ const href='/v2/kos/ask.html?q='+encodeURIComponent(label.slice(0,180))+'#qified';
+ const section='<section class="kos-wider" aria-label="Qified products"><h2>Qified products</h2><p>Turn this subject into a useful answer, source-linked brief or reusable prompt. For personalized research and specialized builds, request Q10ASI services.</p><p><a href="'+href+'">Make a Qified product about this subject</a></p></section>';
+ write(f.path,page.replace('</main>',section+'</main>'));
+}
 const original=read('v2/index.html');
 const count=(phrase)=>original.split(phrase).length-1;
 if(count('data-entry-card')!==26||count('data-subject-card')!==25)throw Error('Release tile inventory differs from approved 1 + 25 structure');
