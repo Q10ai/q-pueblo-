@@ -1,0 +1,109 @@
+{
+  "schema": "qp.ll.infrastructure-comparison.v1",
+  "id": "qp:ll:infrastructure-financing-20261123",
+  "title": "How other Colorado communities pay for infrastructure before development",
+  "edition": "2026-11-23",
+  "jurisdiction": "Pueblo region; comparative Colorado municipalities",
+  "scope": "Teaching examples and documented funding mechanisms; not comparable impact evaluations or a policy recommendation",
+  "reviewDue": "2026-12-07",
+  "primaryCase": {
+    "recordId": "qp-pueblo-boulevard-pura-2026",
+    "route": "/pueblo-boulevard-pura-repayment.html",
+    "reportedFundingAuthorizationUSD": 1756383.4,
+    "reportedConstructionContractUSD": 1658277,
+    "reportedDeveloperContributionUSD": 250000,
+    "vote": "6–1 reported November 9, 2026",
+    "source": "https://coloradorecord.org/pueblo/meetings/a546f11b-d9d7-43df-a477-0f20a4fcb66d",
+    "notes": "Appropriation, contract, contribution and conditional reimbursements must not be added as if they are separate costs; final paid amounts and reimbursement terms are not verified."
+  },
+  "examples": [
+    {
+      "id": "springs",
+      "city": "Colorado Springs",
+      "method": "Developer-paid signal costs",
+      "date": "2014",
+      "fact": "The City described revenue collected from developers specifically for traffic signals made necessary by development, including a $104,000 signal appropriation.",
+      "boundary": "This is a documented historic financing mechanism, not evidence that it is best for every Pueblo intersection.",
+      "lesson": "Separate existing traffic needs from added trips, then publish any developer contribution and remaining public share.",
+      "source": "https://coloradosprings.legistar.com/LegislationDetail.aspx?FullText=1&GUID=3C44A582-6809-49BB-84AC-39A5E02F9503&ID=1991872"
+    },
+    {
+      "id": "fort",
+      "city": "Fort Collins",
+      "method": "Transportation capital expansion fees",
+      "date": "2026 fee guidance",
+      "fact": "Transportation Capital Expansion Fees can apply to new buildings and major modifications that generate additional traffic. The public schedule describes where they apply.",
+      "boundary": "Fee applicability and rates depend on the actual project; published rates are not a substitute for a parcel-specific calculation.",
+      "lesson": "Make expected transportation contributions predictable and use consistent criteria across applicants.",
+      "source": "https://www.fortcollins.gov/Business/Building-and-Development/Fee-Schedules"
+    },
+    {
+      "id": "longmont",
+      "city": "Longmont",
+      "method": "Mixed revenue and whole-corridor improvements",
+      "date": "November 12, 2026 update",
+      "fact": "Pace Street improvements cover pavement, bicycle facilities, pedestrian-crossing beacons and storm drainage; the City identifies a combination of transportation-related funding sources.",
+      "boundary": "This is a street rehabilitation project, not a matched impact study of Pueblo Boulevard.",
+      "lesson": "Account for drainage, crossings, road rehabilitation and future maintenance, not merely signal installation.",
+      "source": "https://longmontcolorado.gov/projects/pace-street-improvements/"
+    },
+    {
+      "id": "erie",
+      "city": "Erie",
+      "method": "Urban renewal tax-increment reimbursement",
+      "date": "May 13, 2025 agenda",
+      "fact": "An Erie Town Council agenda item proposed $298,251 in urban-renewal reimbursement for pedestrian-bridge design and traffic-signal upgrades in the Colliers Hill plan area.",
+      "boundary": "The public item is an agenda-stage proposal; final enactment and cash receipt require separate confirmation.",
+      "lesson": "Identify the exact increment district, eligible project costs, tax-sharing agreements, payment source and repayment priority.",
+      "source": "https://erie.legistar.com/LegislationDetail.aspx?FullText=1&GUID=0EFACDD8-7363-48D8-8D3E-E9FAD1195770&ID=7395917"
+    },
+    {
+      "id": "bessemer",
+      "city": "Pueblo — Bessemer",
+      "method": "Existing-corridor reinvestment",
+      "date": "2023 grant and City project records",
+      "fact": "A $222,750 CDOT award supported Pueblo's Bessemer Commerce Revitalization lighting proposal; the City separately documents Northern Avenue streetscape rehabilitation.",
+      "boundary": "A grant award is not proof of final spending or business recovery; do not conflate different streetscape projects.",
+      "lesson": "Compare new-development infrastructure against needs in established business corridors, using transparent comparable measures.",
+      "source": "https://www.pueblo.us/375/Streetscapes",
+      "source2": "https://www.codot.gov/programs/yourtransportationpriorities/your-transportation-plan/assets/2023-project-accomplishments-report.pdf"
+    }
+  ],
+  "communitySignals": [
+    {
+      "theme": "Opportunity cost and neighborhood equity",
+      "status": "USER_PROVIDED_SOCIAL_COMMENT_SIGNAL_NOT_REPRESENTATIVE",
+      "question": "Are older commercial corridors receiving comparable attention?"
+    },
+    {
+      "theme": "Development feasibility and practical arithmetic",
+      "status": "USER_PROVIDED_SOCIAL_COMMENT_SIGNAL_NOT_REPRESENTATIVE",
+      "question": "Who advances cash, and does project revenue support repayment?"
+    },
+    {
+      "theme": "Jobs and retail mix",
+      "status": "USER_PROVIDED_SOCIAL_COMMENT_SIGNAL_NOT_REPRESENTATIVE",
+      "question": "Does the investment create lasting benefit beyond opening stores?"
+    }
+  ],
+  "learning": [
+    "Compare which party pays first, which party ultimately bears risk, and the maintenance owner.",
+    "Distinguish authorized funds, construction contract, private contribution, TIF estimate, actual cash reimbursement and long-term results.",
+    "Ask for original engineering traffic warrant, CDOT permit, contract, signed PURA agreement, grant and TIF restrictions.",
+    "Compare same metrics for existing neighborhoods, industrial corridors and new commercial sites."
+  ],
+  "twinShadowInputs": [
+    "project geometry",
+    "baseline crash counts and traffic volumes",
+    "capacity and signal design",
+    "actual invoices",
+    "TIF district legal boundary",
+    "annual eligible increment",
+    "cash receipt schedule",
+    "maintenance and energy lifecycle cost"
+  ],
+  "activation": "Non-operational study and simulation design only; no live financial ledger or automatic evidence verification",
+  "privacy": "No social commenter names, images or links to personal profiles are republished.",
+  "status": "SOURCE_BOUND_TEACHING_EDITION",
+  "correctionPolicy": "Append dated addenda after original source review; never silently relabel older facts current."
+}
