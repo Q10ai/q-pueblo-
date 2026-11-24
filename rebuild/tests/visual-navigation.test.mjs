@@ -62,3 +62,34 @@ test('sandbox game uses bounded deterministic fictional allocation and explicit 
  assert.throws(()=>simulate('unknown',[0,0,0]));
  assert.doesNotMatch(read('public/v2/atlas-sandbox.js'),/fetch\(|XMLHttpRequest|localStorage|navigator\.geolocation|innerHTML/);
 });
+
+test('Atlas Studio water arithmetic and bounded geometry import',async()=>{
+ const {runInNewContext}=await import('node:vm');const context={module:{exports:{}}};
+ const js=read('public/v2/atlas-studio.js'),page=read('public/v2/maps.html'),meta=JSON.parse(read('public/v2/maps.v1.json')).atlas.studio;
+ runInNewContext(js,context);const {water,geo,project,frame}=context.module.exports;
+ const r=water(15,20,10);assert.equal(r.supply,96);assert.equal(r.demand,103.5);assert.equal(r.balance,-7.5);assert.equal(r.breakEvenConservation,16.5217);
+ for(let g=0;g<=50;g+=5)for(let d=0;d<=50;d+=5)for(let c=0;c<=40;c+=5){const x=water(g,d,c);assert.ok(Math.abs(x.supply-x.demand-x.balance)<0.0002);assert.equal(x.status,'ILLUSTRATIVE_NOT_FORECAST');assert.ok(x.demand>=0&&x.supply>=0);}
+ for(const a of [[NaN,0,0],[-1,0,0],[0,51,0],[0,0,41],['15',20,10]])assert.throws(()=>water(...a));
+ const fc=(type,coordinates)=>({type:'FeatureCollection',features:[{type:'Feature',properties:{private:'discard-me'},geometry:{type,coordinates}}]});
+ const a=geo(fc('Point',[-104.6,38.2])),b=geo(fc('LineString',[[-104.7,38.1],[-104.5,38.3]])),c=geo(fc('Polygon',[[[-104.7,38.1],[-104.5,38.1],[-104.5,38.3],[-104.7,38.1]]]));
+ assert.equal(a.coordinateCount,1);assert.equal(c.coordinateCount,4);assert.ok(!JSON.stringify(a).includes('discard-me'));
+ const p=project([a,b,c]);assert.ok(p([-104.6,38.2]).every(Number.isFinite));
+ for(const x of [fc('Point',[181,0]),fc('Point',[0,90]),fc('LineString',[[179,0],[-179,0]]),fc('Polygon',[[[0,0],[1,0],[1,1],[0,1]]]),fc('MultiPoint',[[0,0]]),{...fc('Point',[0,0]),crs:{}}])assert.throws(()=>geo(x));
+ assert.throws(()=>project([geo(fc('Point',[0,0])),geo(fc('Point',[40,0]))]));
+ assert.throws(()=>geo({type:'FeatureCollection',features:Array.from({length:251},()=>fc('Point',[0,0]).features[0])}));
+ const story=frame({growth:15,reduction:20,conservation:10,layers:[{id:'water',opacity:.8}],effect:'immersive',stage:50});assert.equal(story.model.balance,-7.5);assert.equal(story.publicationAuthorized,false);assert.equal(story.mode,'SYNTHETIC');
+ assert.equal(meta.nativePowerPointExport,false);assert.equal(meta.calibratedTwin,false);
+ for(const id of ['atlas-studio','studio-map','studio-mode','studio-files','studio-model','studio-story','studio-export','studio-image'])assert.ok(page.includes('id="'+id+'"'));
+ for(const id of meta.modes[0].layers)assert.ok(page.includes('id="studio-layer-'+id+'"'));
+ assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|navigator\.geolocation/);
+});
+
+test('Atlas research is registered and directly accessible from studio',()=>{
+ const registry=JSON.parse(read('public/v2/research-papers.v1.json'));
+ const paper=registry.papers.find(x=>x.id==='paper:atlas-visual-intelligence-2026-11-24');
+ assert.ok(paper);assert.equal(paper.sources.length,17);
+ assert.ok(paper.text.includes('16.5217%'));assert.ok(paper.text.includes('No Gamma-equivalent'));
+ assert.equal(read('public'+paper.download),paper.text);
+ const html=read('public'+paper.url);assert.ok(html.includes('id="section-15"'));assert.ok(html.includes('id="sources"'));
+ assert.ok(read('public/v2/maps.html').includes('href="'+paper.url+'"'));
+});

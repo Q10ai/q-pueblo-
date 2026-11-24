@@ -1,0 +1,33 @@
+/* Atlas-specific, no external fonts or images. */
+.atlas-studio{--studio-ink:#e7f0f3;--studio-muted:#bed1da;--studio-accent:#92dfec;--studio-bg:#112633}
+.atlas-studio .studio-shell{background:var(--studio-bg);color:var(--studio-ink);border:1px solid #507581;border-radius:18px;padding:clamp(12px,3vw,28px);box-sizing:border-box;overflow:hidden}
+.atlas-studio .studio-map-frame{margin:16px 0;overflow:hidden;border:1px solid #6d9ca6;border-radius:10px;box-shadow:0 14px 38px #0005}
+.atlas-studio #studio-map{display:block;width:100%;height:auto}
+.atlas-studio .studio-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.atlas-studio label{display:block;font-size:.95rem;color:var(--studio-ink);margin:10px 0 4px}
+.atlas-studio select,.atlas-studio button,.atlas-studio input[type=file]{max-width:100%;box-sizing:border-box;background:#203d4c;color:#f5f9fa;border:1px solid #8bb4c3;border-radius:8px;padding:10px;font:inherit}
+.atlas-studio button{cursor:pointer}.atlas-studio button:disabled{opacity:.55;cursor:default}
+.atlas-studio :focus-visible{outline:3px solid #ffcf80;outline-offset:3px}
+.atlas-studio input[type=range]{display:block;width:100%;accent-color:#79cced}
+.atlas-studio input[type=checkbox]{accent-color:#79cced}
+.atlas-studio output{color:#ffda9b;float:right;font-variant-numeric:tabular-nums}
+.atlas-studio .studio-layer-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;border:1px solid #507581;border-radius:10px;padding:12px;margin:18px 0}
+.atlas-studio .studio-layer{background:#1c3846;padding:10px;border-radius:8px;min-width:0}.atlas-studio .studio-layer label{margin:3px 0;line-height:1.4}
+.atlas-studio .studio-note,.atlas-studio details p{color:var(--studio-muted);font-size:.92rem}
+.atlas-studio details{margin:12px 0;padding:10px;border:1px solid #507581;border-radius:8px}
+.atlas-studio summary{cursor:pointer;font-weight:600}
+.atlas-studio a{color:#a9e9fc}
+.atlas-studio #studio-model,.atlas-studio #studio-story{margin:22px 0 0;border-top:1px solid #507581;padding-top:12px}
+.atlas-studio .studio-metric,.atlas-studio .studio-story-card{margin:16px 0;padding:16px;background:#1b3442;border:1px solid #507581;border-radius:12px}
+.atlas-studio .studio-metric strong{display:block;font-size:clamp(1.3rem,4vw,2.4rem);color:#ffda9b}
+.atlas-studio .studio-metric svg{display:block;width:100%;height:auto}
+.atlas-studio [hidden]{display:none!important}
+@media(max-width:480px){.atlas-studio .studio-toolbar{align-items:stretch;flex-direction:column}.atlas-studio .studio-toolbar>*{width:100%}}
+@media print{.atlas-studio button,.atlas-studio input,.atlas-studio select{display:none}.atlas-studio .studio-shell{color:#111;background:white}.atlas-studio .studio-note{color:#222}}
+@media(prefers-reduced-motion:reduce){.atlas-studio *{animation:none!important;transition:none!important}}
+
+/* Allow controls and fieldsets to shrink inside a 320px viewport without hiding overflow. */
+.atlas-studio,.atlas-studio .studio-shell,.atlas-studio .studio-toolbar,.atlas-studio .studio-layer-list,.atlas-studio details,.atlas-studio fieldset,.atlas-studio #studio-local-list{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.atlas-studio input[type=file],.atlas-studio select,.atlas-studio button{min-width:0;max-width:100%;white-space:normal}
+.atlas-studio fieldset{margin-inline:0}.atlas-studio legend{max-width:100%;white-space:normal}.atlas-studio .studio-layer-list{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+@media(max-width:600px){.atlas-studio .studio-layer-list{grid-template-columns:minmax(0,1fr)}.atlas-studio input[type=file]{width:100%;font-size:.85rem}.atlas-studio .studio-toolbar>*{min-width:0}}
