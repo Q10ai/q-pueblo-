@@ -19,7 +19,7 @@ test('LL public page linked, accessible and internally grounded',()=>{
  assert.ok(html.includes('<main')&&html.includes('<h1>')&&html.includes('aria-label='));
  assert.ok(html.includes('rel="canonical"'));
  assert.ok(html.includes('Nov')||html.includes('November'));
- for(const c of data.examples)assert.ok(html.includes(c.source),'Missing source '+c.id);
+ for(const c of data.examples)assert.ok(html.includes(c.source.replaceAll('&','&amp;')),'Missing source '+c.id);
  for(const route of ['public/v2/index.html','public/v2/now.html']) {
   assert.ok(read(route).includes('/v2/ll-infrastructure-financing.html'),route+' missing LL link');
  }
