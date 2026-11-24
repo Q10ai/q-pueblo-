@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fsForGate from 'node:fs';
 import {assessSignal,classifyNotice,freshness} from '../src/research/resource-signal.mjs';
 const now="2026-11-24T15:00:00-07:00";
 const base={
@@ -51,3 +52,18 @@ test('10k deterministic restrictions do not grant authority',()=>{
   assert.notEqual(result.status,'PUBLISHED');
  }
 });
+
+
+test('real staged candidates are internal, date-scoped, and never publish-ready',()=>{
+ const fs=requireLikeFs();
+ const raw=JSON.parse(fs.readFileSync('docs/research/QP_RESOURCE_CANDIDATES_2026-11-24.v1.json','utf8'));
+ assert.equal(raw.project_id,'Q Pueblo');
+ assert.equal(raw.public_release_allowed,false);
+ assert.equal(raw.candidates.length,4);
+ for(const signal of raw.candidates){
+  assert.equal(assessSignal(signal,{asOf:now}).status,'HOLD');
+  assert.equal(signal.human_review_required,true);
+  assert.equal(signal.private_data,false);
+ }
+});
+function requireLikeFs(){return fsForGate;}
