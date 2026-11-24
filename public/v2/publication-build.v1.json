@@ -153,6 +153,10 @@
     {
       "file": "v2/research/project-falcon-2026-11-24.html",
       "sha256": "ca7675044fb434b5a9e73dec30392c27a220211be2aa8d39ddb4a1dc49b134e8"
+    },
+    {
+      "file": "v2/research/municipal-jail-2026-11-24.html",
+      "sha256": "864520152707f4d825f31d6dd839c64363ffd18c0672a962d05f86cf0439d75d"
     }
   ]
 }
