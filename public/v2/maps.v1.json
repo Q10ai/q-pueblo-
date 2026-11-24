@@ -812,6 +812,55 @@
         "status": "ILLUSTRATIVE_NOT_FORECAST",
         "response": "Check responsible authorities, compare public preparedness resources and evaluate recovery options."
       }
-    ]
+    ],
+    "sandbox": {
+      "schema": "qp.atlas.sandbox.v1",
+      "url": "https://qpueblo.pages.dev/v2/maps.html#atlas-sandbox",
+      "title": "Fictional resource allocation game",
+      "modelVersion": "1.0",
+      "status": "ILLUSTRATIVE_NOT_FORECAST",
+      "units": "fictional capacity units",
+      "budgetTokens": 12,
+      "baselineCapacity": [
+        3,
+        3,
+        3
+      ],
+      "categories": [
+        "Immediate assistance",
+        "Service continuity",
+        "Recovery preparation"
+      ],
+      "assumptions": {
+        "weather": [
+          7,
+          8,
+          6
+        ],
+        "utility": [
+          6,
+          9,
+          7
+        ],
+        "economic": [
+          8,
+          6,
+          8
+        ],
+        "health": [
+          9,
+          7,
+          6
+        ],
+        "digital": [
+          5,
+          8,
+          9
+        ]
+      },
+      "equation": "unmet_i=max(0,demand_i-baseline_i-allocated_i)",
+      "execution": "local-browser-only",
+      "actualEmergencyUse": false
+    }
   }
 }
