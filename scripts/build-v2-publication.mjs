@@ -153,10 +153,11 @@ now=now.replace(/<div id="now-root" aria-live="off">[\s\S]*?<\/div><\/main>/,'<d
 put('v2/now.html',now);
 // Register the hand-authored civic guide as a controlled public route.
 put('v2/council-watch-2026-11-23.html',read('v2/council-watch-2026-11-23.html'));
+put('v2/county-budget-2027-watch.html',read('v2/county-budget-2027-watch.html'));
 put('v2/civic-signals.html',read('v2/civic-signals.html'));
 // Include every generated read in the sitemap without altering legacy entries.
 let sitemap=read('sitemap.xml').replace(/<url><loc>https:\/\/qpueblo\.pages\.dev\/v2[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>\s*/g,'');
-sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+(route==='v2/council-watch-2026-11-23.html'?'2026-11-23':watch.asOf)+'</lastmod></url>').join('\n')+'\n</urlset>');
+sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+(['v2/council-watch-2026-11-23.html','v2/county-budget-2027-watch.html'].includes(route)?'2026-11-23':watch.asOf)+'</lastmod></url>').join('\n')+'\n</urlset>');
 put('sitemap.xml',sitemap);
 const manifest={schema:'qp.v2.publication-build.v1',asOf:watch.asOf,automaticPublication:false,humanEditorialApproval:'PENDING',engineeringBuild:'STATIC_REVIEW_CANDIDATE',generatedReadingPages:subjects.length,topTenSummaries:issues.length,searchEntries:documents.length,counts:inv.counts,collectionBoundary:index.countBoundary,generatedFiles:[...outputs].filter(([p])=>p!=='sitemap.xml').map(([file,content])=>({file,sha256:hash(content)}))};
 put('v2/publication-build.v1.json',JSON.stringify(manifest,null,2)+'\n');
