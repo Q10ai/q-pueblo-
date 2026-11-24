@@ -83,3 +83,13 @@ test('Atlas Studio water arithmetic and bounded geometry import',async()=>{
  for(const id of meta.modes[0].layers)assert.ok(page.includes('id="studio-layer-'+id+'"'));
  assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|navigator\.geolocation/);
 });
+
+test('Atlas research is registered and directly accessible from studio',()=>{
+ const registry=JSON.parse(read('public/v2/research-papers.v1.json'));
+ const paper=registry.papers.find(x=>x.id==='paper:atlas-visual-intelligence-2026-11-24');
+ assert.ok(paper);assert.equal(paper.sources.length,17);
+ assert.ok(paper.text.includes('16.5217%'));assert.ok(paper.text.includes('No Gamma-equivalent'));
+ assert.equal(read('public'+paper.download),paper.text);
+ const html=read('public'+paper.url);assert.ok(html.includes('id="section-15"'));assert.ok(html.includes('id="sources"'));
+ assert.ok(read('public/v2/maps.html').includes('href="'+paper.url+'"'));
+});
