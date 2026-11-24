@@ -3,7 +3,7 @@
 **Packet:** QP-ECON-PRODUCTION-20261123  
 **Edition:** 2026-11-23 · v0.1.0 · candidate for human editorial approval  
 **Geography:** Pueblo city, Pueblo County and connected regional infrastructure  
-**Public story:** `public/research/pueblo-production-portfolio-20261123.html`  
+**Public story:** `public/v2/research/pueblo-production-portfolio-20261123.html`  
 **Structured record:** `public/data/qp-production-portfolio-20261123.json`  
 **Evidence boundary:** November 23 Council **agenda** verified; actual Council votes, executed agreements, completed projects, grant payments and verified job outcomes **not established** by that agenda.
 
