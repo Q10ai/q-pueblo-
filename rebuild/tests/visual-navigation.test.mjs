@@ -24,13 +24,23 @@ test('external map providers are link-only, city-scoped and credential-free',()=
 
 test('atlas groups are complete, accessible, and linked from a standalone tile',()=>{
  const page=read('public/v2/maps.html'),meta=JSON.parse(read('public/v2/maps.v1.json')),home=read('public/v2/index.html'),js=read('public/v2/atlas-search.js');
- assert.equal(meta.atlas.groups.length,9);
- assert.equal(meta.atlas.groups.flatMap(g=>g.sources).length,44);
- assert.equal(new Set(meta.atlas.groups.map(g=>g.id)).size,9);
+ assert.equal(meta.atlas.groups.length,12);
+ assert.equal(meta.atlas.groups.flatMap(g=>g.sources).length,62);
+ assert.equal(new Set(meta.atlas.groups.map(g=>g.id)).size,12);
  for(const g of meta.atlas.groups){assert.ok(page.includes('id="atlas-'+g.id+'"'));assert.ok(page.includes('href="#atlas-'+g.id+'"'));for(const s of g.sources){const u=new URL(s.url);assert.equal(u.protocol,'https:');assert.equal(u.searchParams.has('key'),false);assert.ok(page.includes(s.url.replaceAll('&','&amp;')));assert.equal(s.access,'external-link-only');}}
  assert.ok(home.includes('aria-label="Regional Atlas"'));
  assert.equal((home.match(/data-entry-card\b/g)||[]).length,26);
  assert.ok(page.includes('id="atlas-search-status" role="status"'));
  assert.ok(page.includes('src="/v2/atlas-search.js"'));
  assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|innerHTML|navigator\.geolocation/);
+});
+
+test('official emergencies are separated from scientific observations and hypothetical shocks',()=>{
+ const page=read('public/v2/maps.html'),meta=JSON.parse(read('public/v2/maps.v1.json'));
+ for(const id of ['science','emergency','shocks'])assert.ok(meta.atlas.groups.some(g=>g.id===id));
+ assert.ok(page.includes('Q Pueblo is not an emergency alert system'));
+ assert.ok(page.includes('For immediate danger in the United States, call 911'));
+ assert.ok(page.includes('not for preservation of life or property'));
+ assert.equal(meta.atlas.shockScenarios.length,5);
+ for(const s of meta.atlas.shockScenarios){assert.equal(s.status,'ILLUSTRATIVE_NOT_FORECAST');assert.ok(page.includes('<summary>'+s.name+'</summary>'));}
 });
