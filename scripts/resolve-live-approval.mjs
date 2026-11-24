@@ -12,7 +12,7 @@ export function resolveLiveApproval(rows,sha){
   if(a.sourceCommit===sha&&a.schema==='qp.owner-ui-maintenance-approval.v1'&&a.decision==='PUBLISH_WEBSITE_CORRECTIONS'&&a.target==='qpueblo'&&a.oneTime===true){
    matches.push({mode:'owner-ui',file});continue;
   }
-  if(a.commit===sha&&a.decision==='APPROVED'&&a.target==='qpueblo'){
+  if(a.commit===sha&&a.schema==='qp.human-publication-approval.v1'&&a.decision==='APPROVED'){
    matches.push({mode:'full-review',file});
   }
  }
@@ -20,8 +20,13 @@ export function resolveLiveApproval(rows,sha){
  return matches[0];
 }
 export function readApprovals(dir){
- return fs.readdirSync(dir).filter(name=>name.endsWith('.json')).map(name=>{
-  const file=path.resolve(dir,name);
+ const files=fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.isFile()&&e.name.endsWith('.json')).map(e=>path.resolve(dir,e.name));
+ const nested=path.resolve(dir,'releases');
+ if(fs.existsSync(nested)){
+  assert(fs.lstatSync(nested).isDirectory()&&!fs.lstatSync(nested).isSymbolicLink(),'Invalid releases directory');
+  files.push(...fs.readdirSync(nested,{withFileTypes:true}).filter(e=>e.isFile()&&e.name.endsWith('.json')).map(e=>path.resolve(nested,e.name)));
+ }
+ return files.sort().map(file=>{
   try{return {file,approval:JSON.parse(fs.readFileSync(file,'utf8'))};}
   catch{return {file,approval:null};}
  });

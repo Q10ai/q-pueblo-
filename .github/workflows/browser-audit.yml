@@ -7,6 +7,11 @@ on:
       - 'scripts/browser-audit.mjs'
       - 'scripts/prepare-clean-v2-publication.mjs'
       - 'scripts/prepare-v2-publication.mjs'
+      - '.github/workflows/publish-v2-approved.yml'
+      - '.github/workflows/live-parity.yml'
+      - 'scripts/resolve-live-approval.mjs'
+      - 'scripts/publication-approval.mjs'
+      - 'scripts/check-publication-ci.mjs'
       - '.github/workflows/browser-audit.yml'
   push:
     branches: [main]
@@ -15,6 +20,11 @@ on:
       - 'scripts/browser-audit.mjs'
       - 'scripts/prepare-clean-v2-publication.mjs'
       - 'scripts/prepare-v2-publication.mjs'
+      - '.github/workflows/publish-v2-approved.yml'
+      - '.github/workflows/live-parity.yml'
+      - 'scripts/resolve-live-approval.mjs'
+      - 'scripts/publication-approval.mjs'
+      - 'scripts/check-publication-ci.mjs'
       - '.github/workflows/browser-audit.yml'
 permissions:
   contents: read

@@ -46,8 +46,14 @@ jobs:
                 node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/live-expected")
               node scripts/authorize-owner-ui-release.mjs --intent "$approval_path" --out "$RUNNER_TEMP/live-expected"
             else
+              release_id=$(node -p 'JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).releaseId' "$RUNNER_TEMP/live-revision.json")
+              case "$release_id" in
+                QP-V2-CLEAN-*) packager=scripts/prepare-clean-v2-publication.mjs ;;
+                QP-V2-*) packager=scripts/prepare-v2-publication.mjs ;;
+                *) exit 1 ;;
+              esac
               (cd "$RUNNER_TEMP/live-source" &&
-                node scripts/prepare-v2-publication.mjs --approval "$approval_path" --out "$RUNNER_TEMP/live-expected")
+                node "$packager" --approval "$approval_path" --out "$RUNNER_TEMP/live-expected")
             fi
             node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/live-expected" --sha "$source_sha" | tee release-parity-report.txt
           fi
