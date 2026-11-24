@@ -1,0 +1,68 @@
+{
+  "schema": "qp.public.visual-navigation.v1",
+  "name": "Q Pueblo Visual and Map Navigator",
+  "url": "https://qpueblo.pages.dev/v2/maps.html",
+  "inLanguage": "en-US",
+  "scope": "Pueblo and Southern Colorado",
+  "resources": [
+    {
+      "id": "interconnections",
+      "name": "Issue and mind maps",
+      "url": "https://qpueblo.pages.dev/v2/visuals.html#visual-connected",
+      "description": "Explore how featured stories connect to subjects."
+    },
+    {
+      "id": "organizations",
+      "name": "Entity maps",
+      "url": "https://qpueblo.pages.dev/v2/visuals.html#visual-entities",
+      "description": "Explore dated organizational associations."
+    },
+    {
+      "id": "sources",
+      "name": "Evidence maps",
+      "url": "https://qpueblo.pages.dev/v2/visuals.html#visual-sources",
+      "description": "Inspect source-link counts, not reliability scores."
+    },
+    {
+      "id": "money",
+      "name": "Funding flows",
+      "url": "https://qpueblo.pages.dev/v2/visuals.html#visual-money",
+      "description": "Follow the stages from budget to results."
+    },
+    {
+      "id": "decisions",
+      "name": "Authority maps",
+      "url": "https://qpueblo.pages.dev/v2/visuals.html#visual-decisions",
+      "description": "Distinguish city, county, and other roles."
+    },
+    {
+      "id": "timeline",
+      "name": "Timelines",
+      "url": "https://qpueblo.pages.dev/v2/visuals.html#visual-timeline",
+      "description": "Distinguish event, publication, and effective dates."
+    },
+    {
+      "id": "scenarios",
+      "name": "Regional systems and scenarios",
+      "url": "https://qpueblo.pages.dev/twin.html",
+      "description": "Read the regional research and digital-twin explanation."
+    },
+    {
+      "id": "library",
+      "name": "Knowledge library",
+      "url": "https://qpueblo.pages.dev/v2/library.html",
+      "description": "Find dated public research by subject."
+    }
+  ],
+  "locationResources": [
+    {
+      "name": "Pueblo County property information and maps",
+      "url": "https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services"
+    },
+    {
+      "name": "US Census data",
+      "url": "https://data.census.gov/"
+    }
+  ],
+  "method": "Links to existing published visual research and public data portals; no new measurements, live geolocation or verified city similarity."
+}
