@@ -59,6 +59,8 @@ jobs:
         run: node --test rebuild/tests/*.test.mjs
       - name: Reproducible public readings and complete public library search
         run: node scripts/build-v2-publication.mjs --check
+      - name: Source-bound Pueblo production portfolio and release route integrity
+        run: node scripts/check-production-portfolio.mjs
       - name: Static site release integrity
         run: node scripts/check-v2-release.mjs
       - name: Content hierarchy, source review queue and release gates
@@ -78,6 +80,8 @@ jobs:
         run: |
           node --check scripts/prepare-clean-v2-publication.mjs
           node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-clean-candidate"
+          test -s "$RUNNER_TEMP/qp-clean-candidate/v2/research/pueblo-production-portfolio-20261123.html"
+          test -s "$RUNNER_TEMP/qp-clean-candidate/data/qp-production-portfolio-20261123.json"
           node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const root=process.env.RUNNER_TEMP+"/qp-clean-candidate"; const x=JSON.parse(fs.readFileSync(root+"/publication-package.json")); assert.equal(x.cleanRebuild,true); assert.equal(x.publicationApproved,false); const h=JSON.parse(fs.readFileSync(root+"/historical-archive-receipt.json")); const d=JSON.parse(fs.readFileSync(root+"/source-data-migration-receipt.json")); const allowed=new Set([...h.routes.map(x=>x.route.slice(1)),...d.files.map(x=>x.route.slice(1))]); assert.equal(h.legacyJSImported,0); assert.equal(h.legacyCSSImported,0); assert(x.files.every(f=>f.path.startsWith("v2/")||f.path.startsWith("assets/")||allowed.has(f.path)||["_headers","index.html","404.html","robots.txt","sitemap.xml","historical-archive-receipt.json","source-data-migration-receipt.json","clean-migration-readiness.json","release-manifest.json","deployment-revision.json"].includes(f.path))); const m=JSON.parse(fs.readFileSync(root+"/clean-migration-readiness.json")); assert.equal(m.oldPublicTreeCopied,false); console.log(JSON.stringify({cleanPackageFiles:x.files.length,migrationGaps:m.count,migrationStatus:m.status}));'
           cp "$RUNNER_TEMP/qp-clean-candidate/clean-migration-readiness.json" release-audit/clean-migration-readiness.json
       - name: Install pinned browser tools without credentials
