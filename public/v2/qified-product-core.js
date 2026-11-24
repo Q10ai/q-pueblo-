@@ -37,7 +37,13 @@
 
   const q=clean(question,180);
   if(!q)return {state:'QUESTION_REQUIRED',text:''};
-  const lines=['Q Pueblo / Q10ASI — Qified '+({mini:'mini-report',brief:'research brief',prompt:'research prompt'}[kind]||'product'),'Question: '+q];
+  const kinds={mini:'mini-report',brief:'research brief',prompt:'research prompt',learn:'learning guide',prepare:'preparation guide',options:'options comparison'};
+  if(!Object.prototype.hasOwnProperty.call(kinds,kind))return {state:'PRODUCT_KIND_REQUIRED',text:''};
+  const lines=['Q Pueblo / Q10ASI — Qified '+kinds[kind],'Question: '+q];
+  const choices=(items,max=8)=>Array.isArray(items)?items.filter(x=>typeof x==='string'&&x.trim()).slice(0,max):[];
+  const bullets=(title,items,max=8)=>{const list=choices(items,max);if(list.length)lines.push(title+':\n'+list.map(x=>'- '+clean(x,1200)).join('\n'));};
+  const options=Array.isArray(featured?.leap?.possiblePaths)?featured.leap.possiblePaths.slice(0,6):[];
+  const hasOptions=options.length>0;
   if(kind==='prompt'){
    lines.push('Task: Start with the best supported direct answer. Explain the topic in everyday language, with regional and household context where relevant.','Use original dated sources. Distinguish facts, proposals, allegations, interpretations and unknowns. Do not invent sources or claim to execute tools you cannot access.','Include relevant history (Legacy Learning), connected entities, costs and consequences, comparable examples, practical alternatives and uncertainties only where evidence supports them. Preserve human decision authority.');
    if(doc&&link(doc.url))lines.push('Starting reading: '+clean(doc.title,300)+' — '+link(doc.url));
@@ -55,7 +61,20 @@
    if(a.facts?.length)lines.push('What the published reading establishes:\n'+a.facts.map(x=>'- '+clean(x)).join('\n'));
    if(featured.timeline)lines.push('Historical context: '+clean(featured.timeline));
    if(featured.whoDecides)lines.push('Decision authority: '+clean(featured.whoDecides));
-   if(kind==='brief'&&featured.leap?.possiblePaths?.length)lines.push('Options in the published analysis (not predictions):\n'+featured.leap.possiblePaths.map(x=>'- '+clean(x.title)+': '+clean(x.mechanism)+' | Benefit: '+clean(x.potentialBenefit)+' | Downside: '+clean(x.potentialDownside)+' | Risk: '+clean(x.risk)).join('\n'));
+   if((kind==='brief'||kind==='options')&&hasOptions){
+    lines.push('Options in the published analysis (not predictions or adopted actions):\n'+options.map(x=>'- '+clean(x.title)+': '+clean(x.mechanism)+' | Benefit: '+clean(x.potentialBenefit)+' | Downside: '+clean(x.potentialDownside)+' | Risk: '+clean(x.risk)+' | Evidence needed: '+clean(x.needs)+' | Decision authority: '+clean(x.decisionAuthority)+' | Source limit: '+clean(x.sourceBound)).join('\n'));
+   }
+   if(kind==='learn'){
+    if(featured.learning?.historic)lines.push('Historical learning: '+clean(featured.learning.historic));
+    bullets('Try these learning exercises',featured.learning?.exercises);
+    bullets('What to verify',featured.learning?.verification);
+   }
+   if(kind==='prepare'){
+    for(const [label,value] of [['Recorded effective date',featured.effectiveAt],['Recorded decision date',featured.decisionAt],['Scheduled review date',featured.reviewDue]])if(typeof value==='string'&&value.trim())lines.push(label+' (check for changes): '+clean(value,200));
+    bullets('What to follow from this edition',featured.follow);
+    bullets('Risks to consider',featured.risks);
+    bullets('Next evidence to verify',featured.leap?.nextVerification);
+   }
    if(a.unknown)lines.push('Unresolved questions: '+clean(a.unknown));
    const sources=(featured.sources||[]).filter(s=>link(s.url));if(sources.length)lines.push('Original source links from this edition:\n'+sources.map(s=>'- '+clean(s.title,300)+' — '+link(s.url)).join('\n'));
   }else if(ctx){
@@ -68,9 +87,19 @@
    lines.push('Available earlier reading or index excerpt (not a newly verified answer): '+clean(doc.text,kind==='brief'?3500:850));
    lines.push('Evidence gap: the local index alone does not establish a newly verified answer to this exact question. The original reading and its evidence status remain available.');
   }
+  if(kind==='learn'){
+   lines.push('Learn actively: explain the answer in your own words; distinguish the facts, interpretation and unknowns; trace a claim back to an original dated source.');
+  }
+  if(kind==='prepare'){
+   lines.push('Preparation checklist (general, not a prediction): confirm the latest decision status and effective date; identify the responsible institution; identify what affects you; choose a reversible next step; revisit if the official record changes.');
+   if(!featured)lines.push('This reading does not establish a current decision or deadline. Confirm with the responsible institution before acting.');
+  }
+  if(kind==='options'&&!hasOptions){
+   lines.push('Comparison gap: the matched published reading does not contain structured, source-linked alternatives. No options or rankings have been invented. To compare real choices, collect authority, costs, expected benefits, downsides, dependencies and evidence for each.');
+  }
   if(link(doc.url))lines.push('Read the complete published entry: '+link(doc.url));
-  if(kind==='brief'&&related.length)lines.push('Related readings (relevance is not independent corroboration):\n'+related.filter(d=>link(d.url)).slice(0,12).map(d=>'- '+clean(d.title,250)+' — '+link(d.url)).join('\n'));
-  if(kind==='brief'&&sourceLeads.length)lines.push('Additional discovery leads (not proof of this claim):\n'+sourceLeads.filter(s=>link(s.url)).slice(0,7).map(s=>'- '+clean(s.title,250)+' — '+link(s.url)).join('\n'));
+  if(['brief','learn','prepare','options'].includes(kind)&&related.length)lines.push('Related readings (relevance is not independent corroboration):\n'+related.filter(d=>link(d.url)).slice(0,12).map(d=>'- '+clean(d.title,250)+' — '+link(d.url)).join('\n'));
+  if(['brief','learn','prepare','options'].includes(kind)&&sourceLeads.length)lines.push('Additional discovery leads (not proof of this claim):\n'+sourceLeads.filter(s=>link(s.url)).slice(0,7).map(s=>'- '+clean(s.title,250)+' — '+link(s.url)).join('\n'));
   if(comparisonPlace)lines.push('Requested comparative scope: '+clean(comparisonPlace,100)+'. No new comparative research was executed in this local product.');
   lines.push('Product state: provisional browser-assembled reading product. No new source verification, private Q Core execution, external model call, or public publication.');
   return {state:'PROVISIONAL_LOCAL_PRODUCT',text:lines.join('\n\n')};
