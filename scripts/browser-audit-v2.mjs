@@ -93,8 +93,13 @@ try{
        }));
        if(!(order.intro<order.tiles&&order.tiles<order.ask&&order.ask<order.help))issues.push('26-tiles-must-precede-search-and-extras');
 
-      if(await page.locator(".tile-question").count()!==26)issues.push("missing-plain-story-questions");
-      if(await page.locator(".story-entry .tile-description").count()!==26)issues.push("missing-plain-story-descriptions");
+      // The 26 core entry cards and supplemental Atlas are distinct navigation surfaces.
+      const coreCards=page.locator("[data-entry-card]");
+      for(const [selector,issue] of [[".tile-question","missing-plain-story-questions"],[".tile-description","missing-plain-story-descriptions"]]){
+        if(await coreCards.locator(selector).count()!==26||await coreCards.evaluateAll((cards,sel)=>cards.some(card=>{const matches=card.querySelectorAll(sel);return matches.length!==1||!matches[0].textContent.trim();}),selector))issues.push(issue);
+      }
+      const atlasCard=page.locator('a.story-entry[href="/v2/maps.html"]:not([data-entry-card])');
+      if(await atlasCard.count()!==1||await atlasCard.locator(".tile-question").count()!==1||await atlasCard.locator(".tile-description").count()!==1||await atlasCard.evaluate(card=>!card.querySelector(".tile-question").textContent.trim()||!card.querySelector(".tile-description").textContent.trim()))issues.push("atlas-story-entry-missing-or-incomplete");
       const hero=page.locator(".hero-banner img");
       if(await hero.count()!==1||await hero.evaluate(el=>el.naturalWidth<600))issues.push("pueblo-hero-failed");
       const bannerMetrics=await page.evaluate(()=>{
