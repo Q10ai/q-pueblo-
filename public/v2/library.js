@@ -19,7 +19,7 @@
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
  if([...collection.options].some(x=>x.value===params.get('collection')))collection.value=params.get('collection');
- let documents=null,featured=[],timer;
+ let documents=null,featured=[],papers=[],timer;
  function render(){
   if(!documents)return;
   root.replaceChildren();
@@ -27,11 +27,15 @@
   if(result.needsQuery){status.textContent='Ask about a local issue, person, organization, contract, or service.';return;}
   status.textContent=result.total?'Found '+result.total+' related public records. Showing the most relevant available information.':'No close match in the published research library. Q Pueblo has not established an answer to this question yet.';
   if(!result.hits.length)return;
-  const first=result.hits[0].doc;
+  const best=result.hits[0];const authored=result.hits.find(x=>papers.some(p=>p.id===x.doc.id)&&x.score>=best.score-5);
+  const first=(authored||best).doc;const paper=papers.find(p=>p.id===first.id);
   const featuredMatch=featured.find(x=>x.id===first.id);
   const panel=el('section');panel.className='direct-answer';
   panel.append(el('h2','What Q Pueblo knows'));
-  if(featuredMatch?.publicAnswer){
+  if(paper){
+   panel.append(el('p',paper.abstract),el('p','Research edition: '+paper.edition+' · '+paper.status));
+   panel.append(localLink(paper.url,'Read the complete research paper'),el('p',''),localLink(paper.download,'Download the complete paper'));
+  }else if(featuredMatch?.publicAnswer){
    panel.append(el('p',featuredMatch.publicAnswer.answer));
    const why=el('p');why.append(el('strong','Why it matters: '),el('span',featuredMatch.publicAnswer.impact));panel.append(why);
    panel.append(el('p','Information edition: '+featuredMatch.asOf+' · '+featuredMatch.stateLabel));
@@ -45,8 +49,7 @@
    panel.append(details('Evidence and original sources',evidence));
   }else{
    panel.append(el('p','We found previously published material on this subject, but the available records do not establish a single verified answer to this exact question.'));
-   const summary=first.text.slice(0,310).replace(/\s+/g,' ').trim();
-   if(summary)panel.append(el('p','From the published material: '+summary+(first.text.length>310?'…':'')));
+   panel.append(el('p','A search match is not a verified answer. The dated reading is available without turning its raw index text into a conclusion.'));
    panel.append(el('p','This is a previously indexed record, not a live-researched conclusion.'));
   }
   panel.append(localLink(first.url,'Open the matching public information'));
@@ -54,7 +57,7 @@
   if(result.hits.length>1){
    const section=el('section'),heading=el('h2','More related information'),list=el('ul');
    section.append(heading);
-   for(const {doc} of result.hits.slice(1,9)){
+   for(const {doc} of result.hits.filter(x=>x.doc.id!==first.id).slice(0,8)){
     const li=el('li');li.append(localLink(doc.url,doc.title));list.append(li);
    }
    section.append(list);
@@ -70,7 +73,7 @@
   // Editorial supplemental record: independent of the deterministic historical source index.
   // Only add publicly packaged evidence; failed fetch must not disable Ask Q search.
   fetch('/v2/rye-mountain-park.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null)
- ]).then(([index,watch,rye])=>{
+ ]).then(async ([index,watch,rye])=>{
   if(index.schema!=='qp.public-library-search.v1'||!Array.isArray(index.documents)||!Array.isArray(watch.items))throw Error('Index invalid');
   const supplement=rye?.schema==='qp.pueblo.living-investigation.v1'&&rye.id==='QP-ENV-RYE-2026-001'?[{
    id:'living:'+rye.id,title:rye.displayTitle,url:'/v2/rye-mountain-park.html',
@@ -80,7 +83,9 @@
     rye.chronology?.map(e=>e.description),rye.evidence?.map(e=>e.claim),
     rye.openItems,rye.entities?.map(e=>e.name),rye.sources?.map(s=>s.title)].flat(2).filter(Boolean).join(' ')
   }]:[];
-  documents=QPLibrarySearch.prepare([...index.documents,...supplement]);featured=watch.items;
+  const authored=await fetch('/v2/research-papers.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  papers=authored?.schema==='qp.kos.authored-papers.v1'&&Array.isArray(authored.papers)?authored.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'):[];
+  documents=QPLibrarySearch.prepare([...index.documents,...supplement,...papers.map(p=>({...p,text:p.keywords+' '+p.abstract+' '+p.text}))]);featured=watch.items;
   if(supplement.length)for(const opt of collection.options){
    if(['living','pages'].includes(opt.value)){
     const count=index.collections.find(x=>x.id===opt.value)?.count;
