@@ -81,6 +81,7 @@ jobs:
           node scripts/check-regional-transition.mjs
           node scripts/check-priority-navigation.mjs
           node scripts/check-unified-reconciliation.mjs
+          node scripts/check-county-budget-2027-watch.mjs
           test -s public/site.css
           test -s public/_headers
           grep -q 'Q-PUEBLO' public/index.html
