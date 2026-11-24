@@ -12,3 +12,12 @@ test('public map navigation links and metadata agree',()=>{
  assert.ok(page.includes('aria-label="Pueblo connects'));
  assert.ok(page.includes('rel="canonical"'));
 });
+
+test('external map providers are link-only, city-scoped and credential-free',()=>{
+ const page=read('public/v2/maps.html'), meta=JSON.parse(read('public/v2/maps.v1.json'));
+ const links=meta.locationResources.filter(x=>x.access==='external-link-only');
+ assert.equal(links.length,14);
+ assert.equal(meta.cityReference.name,'City of Pueblo, Colorado');
+ for(const r of links){const u=new URL(r.url);assert.equal(u.protocol,'https:');assert.equal(u.username,'');assert.equal(u.password,'');assert.equal(u.searchParams.has('key'),false);assert.ok(page.includes(r.url.replaceAll('&','&amp;')));}
+ assert.doesNotMatch(page,/<iframe|<script|navigator\.geolocation/i);
+});
