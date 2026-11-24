@@ -1,0 +1,279 @@
+{
+  "schema": "qp.production-portfolio.v1",
+  "id": "QP-ECON-PRODUCTION-20261123",
+  "version": "0.1.0",
+  "edition": "2026-11-23",
+  "published": false,
+  "status": "EDITORIAL_REVIEW_CANDIDATE",
+  "geography": "Pueblo city and county, Colorado",
+  "approval": "PENDING_HUMAN_EDITORIAL_REVIEW",
+  "sourceBoundary": "Dated source claims, agenda listings and simple illustration; no live verification, employment certification, government approval, or active twin.",
+  "sources": [
+    {
+      "id": "SRC-1",
+      "publisher": "City of Pueblo",
+      "role": "PRIMARY_AGENDA",
+      "title": "City Council agenda and attachments Nov 23 2026",
+      "url": "https://puebloco.portal.civicclerk.com/event/1691/overview",
+      "observed": "2026-11-23",
+      "limitation": "Agenda does not establish votes or executed agreements."
+    },
+    {
+      "id": "SRC-2",
+      "publisher": "City of Pueblo",
+      "role": "PRIMARY_PROPOSED_DOCUMENT",
+      "title": "Project Falcon MOU attachment N7",
+      "url": "https://puebloco.portal.civicclerk.com/event/1691/files/attachment/23118",
+      "observed": "2026-11-23",
+      "limitation": "Listed attachment; exact executed terms not certified."
+    },
+    {
+      "id": "SRC-3",
+      "publisher": "City of Pueblo",
+      "role": "PRIMARY_PROPOSED_DOCUMENT",
+      "title": "Little Leaf lease R12",
+      "url": "https://puebloco.portal.civicclerk.com/event/1691/files/attachment/23147",
+      "observed": "2026-11-23",
+      "limitation": "Proposed lease; execution and approvals require outcome records."
+    },
+    {
+      "id": "SRC-4",
+      "publisher": "City of Pueblo",
+      "role": "PRIMARY_PROPOSED_DOCUMENT",
+      "title": "Little Leaf employment agreement R13",
+      "url": "https://puebloco.portal.civicclerk.com/event/1691/files/attachment/23148",
+      "observed": "2026-11-23",
+      "limitation": "Proposed employment agreement; execution and compliance need follow-up."
+    },
+    {
+      "id": "SRC-5",
+      "publisher": "PEDCO",
+      "role": "STAKEHOLDER_SELF_REPORT",
+      "title": "How PEDCO grows Pueblo's economy",
+      "url": "https://www.pedco.org/how-pedco-grows-pueblos-economy/",
+      "observed": "2026-11-23",
+      "limitation": "Stakeholder history is not independent outcome verification."
+    },
+    {
+      "id": "SRC-6",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "role": "PUBLIC_STATISTICS",
+      "title": "Pueblo metropolitan area employment",
+      "url": "https://www.bls.gov/eag/eag.co_pueblo_msa.htm",
+      "observed": "2026-11-23",
+      "referencePeriod": "2026-09",
+      "limitation": "Metro labor figures do not demonstrate project impact."
+    },
+    {
+      "id": "SRC-7",
+      "publisher": "Nicki Hart, Hart Beat of the City",
+      "role": "ATTRIBUTED_SECONDARY_SOURCE",
+      "title": "Pueblo County’s Economy Survives on Making Things, and the Proof Is Growing",
+      "publication": "2026-11-20",
+      "url": null,
+      "limitation": "User-provided newsletter text; project estimates not independently certified; no verified original link provided."
+    }
+  ],
+  "projects": [
+    {
+      "id": "QP-PROJECT-LITTLE-LEAF",
+      "name": "Little Leaf Farms",
+      "place": "Pueblo Memorial Airport Industrial Park",
+      "lifecycleState": "PROPOSED_AGREEMENTS_ON_AGENDA",
+      "decision": {
+        "date": "2026-11-23",
+        "items": [
+          "R12",
+          "R13"
+        ],
+        "outcome": "UNVERIFIED"
+      },
+      "reported": {
+        "phase1InvestmentUSD": 150000000,
+        "possiblePhase2InvestmentUSD": 100000000,
+        "jobs": "MORE_THAN_200_UNSPECIFIED",
+        "avgSalaryUSD_approx": 59000
+      },
+      "proposedCityAppropriationUSD": 6169600,
+      "claimAttribution": "SRC-7",
+      "appropriationEvidence": "SRC-1",
+      "jobsEvidence": "SECONDARY_ONLY",
+      "statusNote": "R13 is an appropriation proposal, not a payment record.",
+      "openChecks": [
+        "nov23 recorded vote",
+        "signed agreements",
+        "minimum sustained jobs",
+        "jobs base and wage definition",
+        "release conditions",
+        "clawback schedule",
+        "site engineering and actual payroll"
+      ],
+      "subjects": [
+        "economy",
+        "agriculture",
+        "money",
+        "education",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "QP-PROJECT-FALCON",
+      "name": "Project Falcon",
+      "place": "St. Charles Industrial Park",
+      "lifecycleState": "PROPOSED_NONBINDING_MOU_FIRST_PRESENTATION",
+      "decision": {
+        "date": "2026-11-23",
+        "items": [
+          "N7"
+        ],
+        "outcome": "UNVERIFIED"
+      },
+      "reported": {
+        "multiPhaseInvestmentUSD_approx": 800000000,
+        "jobs_approx": 293,
+        "avgSalaryUSD_approx": 80000,
+        "potentialCashComponentUSD_approx": 15200000
+      },
+      "claimAttribution": "SRC-7",
+      "agendaEvidence": "SRC-1",
+      "openChecks": [
+        "recorded N7 first reading",
+        "final MOU outcome",
+        "land option and legal authority",
+        "binding incentive agreement",
+        "full subsidy cost",
+        "financing",
+        "construction",
+        "actual sustained jobs"
+      ],
+      "subjects": [
+        "economy",
+        "money",
+        "governance",
+        "infrastructure",
+        "water"
+      ]
+    },
+    {
+      "id": "QP-PROJECT-ECOASIS",
+      "name": "Ecoasis AgTech Park",
+      "place": "Near Interstate 25 and Greenhorn Drive",
+      "lifecycleState": "DEVELOPER_PROPOSAL_REQUIRES_DOCKET",
+      "reported": {
+        "siteAcres_approx": 272,
+        "greenhouseAcres_approx": 160,
+        "jobsAtFullBuildout_approx": 1000,
+        "annualFoodTonnes_max_approx": 57000,
+        "dataCenterSiteShare_max_approx": 0.1
+      },
+      "claimAttribution": "SRC-7",
+      "openChecks": [
+        "county case ID and zoning status",
+        "water rights and consumption",
+        "grid and cooling load",
+        "waste heat and backup heat engineering",
+        "approved site plan",
+        "construction finance",
+        "actual operating headcount"
+      ],
+      "subjects": [
+        "economy",
+        "agriculture",
+        "water",
+        "energy",
+        "environment",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "QP-PROJECT-DRIVEN-PLASTICS",
+      "name": "Driven Plastics",
+      "place": "Pueblo region",
+      "lifecycleState": "EXISTING_BUSINESS_OUTCOMES_TO_VERIFY",
+      "reported": {
+        "recruitmentYear": 2021,
+        "initialJobCommitment": 17,
+        "initialHalfCentIncentiveUSD": 375000,
+        "asphaltDemonstrations": [
+          "Medal of Honor Boulevard",
+          "Siloam Road"
+        ]
+      },
+      "claimAttribution": "SRC-7",
+      "recruitmentEvidence": "SRC-5",
+      "openChecks": [
+        "current employment and wages",
+        "grant agreement and performance",
+        "road test controls",
+        "independent durability",
+        "leachate and material environmental checks",
+        "lifecycle cost",
+        "maintenance savings"
+      ],
+      "subjects": [
+        "economy",
+        "infrastructure",
+        "environment",
+        "education"
+      ]
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "EX1",
+      "type": "CONDITIONAL_ARITHMETIC_NOT_FORECAST",
+      "inputs": {
+        "jobs": 200,
+        "annualSalaryUSD": 59000
+      },
+      "valueUSD": 11800000,
+      "project": "Little Leaf",
+      "note": "200 is illustrative baseline, not exact minimum contract headcount."
+    },
+    {
+      "id": "EX2",
+      "type": "CONDITIONAL_ARITHMETIC_NOT_FORECAST",
+      "inputs": {
+        "jobs": 293,
+        "annualSalaryUSD": 80000
+      },
+      "valueUSD": 23440000,
+      "project": "Falcon",
+      "note": "Projected only; not realized payroll."
+    }
+  ],
+  "portfolioConstraints": [
+    "industrial water rights and consumption",
+    "grid interconnection and electricity costs",
+    "wastewater and road capacity",
+    "construction labor and technical training",
+    "housing and commuting",
+    "permitting and public infrastructure finance"
+  ],
+  "financialStates": [
+    "announced",
+    "proposed",
+    "appropriated",
+    "contracted",
+    "obligated",
+    "disbursed",
+    "installed",
+    "operational",
+    "benefit_independently_measured"
+  ],
+  "nextReview": "2026-11-24",
+  "reviewMode": "MANUAL_SOURCE_CHECK_REQUIRED",
+  "humanAgency": "No automated adoption, public claims promotion, agency contact, or Twin activation",
+  "correctionRule": "Append dated source and state amendments; preserve previous edition and decision-state history",
+  "crosswalk": [
+    "now",
+    "economy",
+    "money",
+    "agriculture",
+    "education",
+    "infrastructure",
+    "water",
+    "energy",
+    "governance"
+  ]
+}
