@@ -60,5 +60,5 @@ test('sandbox game uses bounded deterministic fictional allocation and explicit 
  }
  for(const a of [[13,0,0],[-1,0,1],[4,4,5],[1.2,0,0],[1,2]])assert.throws(()=>simulate('weather',a));
  assert.throws(()=>simulate('unknown',[0,0,0]));
- assert.doesNotMatch(read('public/v2/atlas-sandbox.js'),/fetch\\(|XMLHttpRequest|localStorage|navigator\\.geolocation|innerHTML/);
+ assert.doesNotMatch(read('public/v2/atlas-sandbox.js'),/fetch\(|XMLHttpRequest|localStorage|navigator\.geolocation|innerHTML/);
 });
