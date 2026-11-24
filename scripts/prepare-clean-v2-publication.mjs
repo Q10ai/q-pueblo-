@@ -174,7 +174,7 @@ const escapeReading=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 for(const [route,prefix] of Object.entries(staticRecordGroups)){
  if(!fs.existsSync(path.join(out,route)))continue;
  const records=readingContext.documents.filter(d=>d.id.startsWith(prefix)).sort((a,b)=>a.title.localeCompare(b.title));
- const block='<section><h2>Browse available public records</h2><p>Earlier indexed records, not necessarily current findings. '+records.length+' entries in this collection.</p><ul>'+records.map(d=>'<li><a href="'+escapeReading(d.url)+'">'+escapeReading(d.title)+'</a></li>').join('')+'</ul></section>';
+ const block='<section><h2>Browse available public records</h2><p>Earlier indexed records, not necessarily current findings. '+records.length+' entries in this collection.</p><ul>'+records.map(d=>'<li><details class="qp-kos-popout"><summary>'+escapeReading(d.title)+'</summary><p>'+escapeReading(d.status||'Review status not recorded')+' · Edition: '+escapeReading(d.edition||'Not recorded')+'</p>'+(d.text?'<p>'+escapeReading(String(d.text).slice(0,700))+'</p>':'')+'<p><a href="'+escapeReading(d.url)+'">Read exact record</a> · <a href="/v2/kos/ask.html?q='+encodeURIComponent(d.title.slice(0,180))+'&amp;record='+encodeURIComponent(d.id)+'#qified">Make a Qified product</a></p></details></li>').join('')+'</ul></section>';
  write(route,read(route).replace('</main>',block+'</main>'));
 }
 // Keep old research dates intact and surface the newer existing editorial watch.

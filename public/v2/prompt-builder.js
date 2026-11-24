@@ -103,7 +103,7 @@
   if(!entered)return null;
   try{
    if(/[\u0000-\u001f\u007f\s\\]/.test(entered)||entered.startsWith('//'))return null;
-   if(/^[a-z][a-z0-9+.-]*:/i.test(entered)&&!/^https:\/\//i.test(entered)&&!(/^[a-z0-9.-]+:\d+(?:\/|$)/i.test(entered)))return null;
+   if(/^[a-z][a-z0-9+.-]*:/i.test(entered)&&!/^https:\/\//i.test(entered)&&!(/^(?:[a-z0-9-]+\.)+[a-z0-9-]+:\d+(?:\/|$)/i.test(entered)))return null;
    const url=new URL(/^https:\/\//i.test(entered)?entered:'https://'+entered);
    if(url.protocol!=='https:'||!url.hostname||url.username||url.password)return null;
    return url;
