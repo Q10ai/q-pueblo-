@@ -3,7 +3,6 @@
   "id": "QP-ECON-PRODUCTION-20261123",
   "version": "0.1.0",
   "edition": "2026-11-23",
-  "published": false,
   "status": "EDITORIAL_REVIEW_CANDIDATE",
   "geography": "Pueblo city and county, Colorado",
   "approval": "PENDING_HUMAN_EDITORIAL_REVIEW",
@@ -275,5 +274,6 @@
     "water",
     "energy",
     "governance"
-  ]
+  ],
+  "publicationStatus": "EXACT_RELEASE_READBACK_REQUIRED"
 }
