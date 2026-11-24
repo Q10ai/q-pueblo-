@@ -770,3 +770,11 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .qp-visual-preview-links a[href$="#visual-connected"]{--qp-visual-art:url("/assets/subject-icons/twin.webp")}
 .qp-visual-preview-links a[href$="#visual-sources"]{--qp-visual-art:url("/assets/subject-icons/research-tools.webp")}
 @media(max-width:480px){.story-shell > section + section{margin-top:1.5rem;padding-top:1.1rem}.qp-paper .qp-paper-abstract,.qp-paper .qp-paper-chart,.qp-paper .qp-paper-panel,.qp-now-story-grid article{padding:.85rem}.qp-paper .qp-paper-scroll th,.qp-paper .qp-paper-scroll td{padding:.45rem;font-size:.9rem}}
+
+/* LEAP form: accessible full-width inputs within bounded responsive cards. */
+#leap-form>label,#leap-form fieldset label{display:block;font-weight:650;margin:.75rem 0 .35rem}
+#leap-form input,#leap-form select,#leap-form textarea{width:100%;max-width:100%;box-sizing:border-box;padding:.7rem;border-radius:8px;border:1px solid #d9ba79;background:#14213b;color:#f0f5ff;font:inherit}
+#leap-form textarea{resize:vertical}
+#leap-form fieldset{min-width:0;margin:0}
+#leap-form legend{color:#ffe1a0;font-weight:700;padding:0 .4rem}
+#leap-form .qp-paper-grid{margin-top:1.5rem}
