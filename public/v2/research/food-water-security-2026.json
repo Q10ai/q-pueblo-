@@ -1,0 +1,116 @@
+{
+  "schema": "qp.regional-food-security.packet.v1",
+  "edition": "2026-11-25",
+  "jurisdiction": "Pueblo County, Colorado",
+  "publication": "source candidate, no independent editorial or deployment certification",
+  "method": {
+    "version": "1.0.0",
+    "gitBlob": "69660fab83c0b13aadd4fc7bfc66cf860fec6e95",
+    "authorityGranted": false
+  },
+  "observations": {
+    "period": "2022 census",
+    "source": "https://www.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08101.pdf",
+    "farms": 758,
+    "farmLandAcres": 833740,
+    "irrigatedAcres": 13392,
+    "salesUSD": 52023000,
+    "expensesUSD": 53342000,
+    "netCashIncomeUSD": 6299000
+  },
+  "comparison": {
+    "jurisdiction": "El Paso County, Colorado",
+    "period": "2022 census",
+    "source": "https://data.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08041.pdf",
+    "farms": 1207,
+    "farmLandAcres": 490740,
+    "irrigatedAcres": 4537,
+    "salesUSD": 24546000,
+    "expensesUSD": 43079000,
+    "netCashIncomeUSD": -11513000
+  },
+  "models": [
+    {
+      "scope": "Lower Arkansas Valley five counties",
+      "status": "modeled",
+      "source": "https://csuredi.org/redi_reports/economic-impacts-of-irrigated-acreage-loss-in-colorados-lower-arkansas-river-valley/",
+      "annualLossPerAcreUSD": [
+        1439,
+        1601
+      ],
+      "notTransferable": true
+    },
+    {
+      "scope": "Bessemer prospective dry-up",
+      "status": "modeled",
+      "source": "https://www.fws.gov/sites/default/files/documents/2025-03/bessemer-eia_executive-summary_final_digital.pdf",
+      "acres": 5141,
+      "annualOutputLossUSD": [
+        8400000,
+        17000000
+      ],
+      "notAdditive": true
+    }
+  ],
+  "unknown": {
+    "producerShare": null,
+    "paymentDays": null,
+    "buyerHHI": null,
+    "processingThroughput": null,
+    "usableStorage": null,
+    "emergencyCoverageDays": null,
+    "householdFoodInsecurity": null,
+    "currentDryUpAcres": null
+  },
+  "sources": [
+    {
+      "title": "USDA Pueblo 2022 county profile",
+      "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08101.pdf"
+    },
+    {
+      "title": "USDA El Paso 2022 county profile",
+      "url": "https://data.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08041.pdf"
+    },
+    {
+      "title": "CSU REDI, May 2026",
+      "url": "https://csuredi.org/redi_reports/economic-impacts-of-irrigated-acreage-loss-in-colorados-lower-arkansas-river-valley/"
+    },
+    {
+      "title": "Bessemer economic impact study (prospective scenarios)",
+      "url": "https://www.fws.gov/sites/default/files/documents/2025-03/bessemer-eia_executive-summary_final_digital.pdf"
+    },
+    {
+      "title": "Colorado enacted HB26-1340",
+      "url": "https://leg.colorado.gov/bills/hb26-1340"
+    },
+    {
+      "title": "CDE Local Food Program",
+      "url": "https://ed.cde.state.co.us/nutrition/manage-program-operations/source-local-food"
+    },
+    {
+      "title": "CDE award funding",
+      "url": "https://ed.cde.state.co.us/nutrition/manage-program-operations/reimbursement-and-funding"
+    },
+    {
+      "title": "Pueblo Food Project",
+      "url": "https://pueblofoodproject.org/"
+    },
+    {
+      "title": "El Paso County Public Health 2022 Food System Assessment",
+      "url": "https://epc-assets.elpasoco.com/wp-content/uploads/sites/18/2024/02/FSA-Report_FINAL_11.09.22-2.pdf"
+    },
+    {
+      "title": "CPR November 9, 2026 (secondary signal)",
+      "url": "https://www.cpr.org/2026/11/09/economic-impact-water-transfers-arkansas-river-valley-front-range/"
+    }
+  ],
+  "reviewTriggers": [
+    "water decree",
+    "grant/payment record",
+    "facility change",
+    "new census",
+    "emergency exercise",
+    "correction"
+  ],
+  "automaticRelease": false
+}

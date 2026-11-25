@@ -1,0 +1,159 @@
+{
+  "schema": "q.family.regional-food-security.v1",
+  "version": "1.0.0",
+  "edition": "2026-11-25",
+  "state": "research-reference; not operational or deployment-authorized",
+  "purpose": "Assess producer viability, supply continuity and household access separately; trace tradeoffs across land, water, workforce, markets, money and emergency response.",
+  "evidence": {
+    "required": [
+      "claim_id",
+      "jurisdiction",
+      "observation_period",
+      "source_url",
+      "source_type",
+      "unit",
+      "status",
+      "limitations"
+    ],
+    "statuses": [
+      "observed",
+      "modeled",
+      "proposed",
+      "disputed",
+      "unknown"
+    ],
+    "rules": [
+      "No unsupported causal inference",
+      "Unknown is null, never zero",
+      "Do not sum overlapping models or transfer coefficients between jurisdictions",
+      "Record corrections, source dates and superseded versions",
+      "Separate institutional award, contracted amount, actual expenditure and verified producer payment"
+    ]
+  },
+  "modules": [
+    "land-water",
+    "producer-finance",
+    "market-structure",
+    "processing-storage",
+    "transport-energy",
+    "public-procurement",
+    "household-access",
+    "emergency-continuity",
+    "governance",
+    "workforce-succession",
+    "environment",
+    "future-scenarios"
+  ],
+  "kos": [
+    "capture source signal",
+    "deduplicate and time-bound",
+    "retrieve primary evidence",
+    "reconcile records and jurisdiction",
+    "crosswalk dependencies and contrary evidence",
+    "calculate bounded scenarios",
+    "identify feasible options and uncertainty",
+    "human review",
+    "local release and readback",
+    "monitor and amend"
+  ],
+  "tslp": {
+    "gates": [
+      "provenance and truth classification",
+      "scope and unit consistency",
+      "counterevidence and uncertainty",
+      "privacy and operational sensitivity",
+      "human authority and consent",
+      "resource and lifecycle costs",
+      "independent local review",
+      "rollback and correction"
+    ],
+    "authority_granted": false,
+    "automatic_release": false,
+    "operational_activation": false
+  },
+  "indicators": [
+    {
+      "id": "farms",
+      "unit": "count"
+    },
+    {
+      "id": "farm_land",
+      "unit": "acre"
+    },
+    {
+      "id": "irrigated_land",
+      "unit": "acre"
+    },
+    {
+      "id": "sales",
+      "unit": "USD/year"
+    },
+    {
+      "id": "production_expenses",
+      "unit": "USD/year"
+    },
+    {
+      "id": "net_cash_income",
+      "unit": "USD/year"
+    },
+    {
+      "id": "producer_share",
+      "unit": "fraction"
+    },
+    {
+      "id": "payment_days",
+      "unit": "days"
+    },
+    {
+      "id": "buyer_hhi",
+      "unit": "fraction_squared"
+    },
+    {
+      "id": "processing_throughput",
+      "unit": "commodity-specific units/day"
+    },
+    {
+      "id": "usable_storage",
+      "unit": "commodity-specific units"
+    },
+    {
+      "id": "emergency_coverage",
+      "unit": "days"
+    },
+    {
+      "id": "household_food_insecurity",
+      "unit": "fraction"
+    }
+  ],
+  "formulas": {
+    "producer_share": "verified producer receipts / actual program food expenditure; null if denominator <= 0",
+    "buyer_hhi": "sum of squared buyer volume shares for defined commodity, geography and time; no inference from facility counts",
+    "capacity": "minimum available throughput of serial stages in consistent units; independent parallel capacities may be added only without double counting",
+    "coverage": "usable accessible food stock / daily demand, conditional on matching units and diet/transport constraints",
+    "irrigation_sensitivity": "acreage * locally sourced model coefficient; scenarios, not forecasts"
+  },
+  "inheritance": {
+    "transfer": "public-safe method only; local evidence is separate",
+    "required": [
+      "source_version",
+      "source_digest",
+      "local_scope",
+      "compatibility_check",
+      "local_review",
+      "rollback_ref"
+    ],
+    "local_release_authorized": false
+  },
+  "review": {
+    "cadence": "quarterly and event-triggered, proposed; no scheduler enabled",
+    "triggers": [
+      "water decree",
+      "budget award",
+      "payment report",
+      "facility change",
+      "emergency exercise",
+      "new census",
+      "correction"
+    ]
+  }
+}

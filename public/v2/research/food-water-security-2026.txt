@@ -1,0 +1,44 @@
+Food, water and economic security: can Pueblo sustain its productive capacity?
+Edition 2026-11-25 | preliminary evidence synthesis | publication review required
+
+The question and evidence boundary
+Pueblo County recorded 758 farms, 833,740 acres in farms and 13,392 irrigated acres in 2022. Net cash farm income was $6.299 million; aggregate agricultural product sales were $52.023 million against production expenses of $53.342 million. Other cash receipts explain why net cash income remains positive. CSU's May 2026 five-county model estimates annual activity losses of $4.38–$4.87 million for about 3,043 acres lost annually. A separate Bessemer study models prospective annual output reductions of $8.4 million under current-production assumptions and $17 million under future-production assumptions. These models cannot be added. The 2027 water-law change and statewide institutional purchasing awards create measurable policy checkpoints. Household access, farm viability and supply continuity require separate local measurements. Census values describe 2022, not 2026 conditions. The initiating advocacy text has no verified author or bibliography in this edition. No claim is made that a local organization has failed, that water transfers alone caused all losses, or that current food availability is known.
+
+Historical forensic autopsy
+USDA records show the Pueblo farm count declined 10% and land in farms declined 7% from 2017 to 2022. The May 2026 CSU study reports a decline of more than 120,000 irrigated acres across Pueblo, Bent, Crowley, Otero and Prowers counties over 1978–2022. Its modeled coefficient varies with the crop mix: $1,439–$1,601 of annual regional economic activity per acre. A November 9 CPR report points to a newly published water-transfer story map; its cumulative estimates require separate reconciliation before use. Do not equate gross economic output with farm profit, tax revenue or statewide net loss. Retrieve historical decrees, parcel-independent aggregate records, irrigation histories and mitigation reports to establish causation.
+
+Bessemer and urban-rural dependencies
+The Bessemer study describes a prospective 5,141-acre dry-up across St. Charles Mesa, Vineland and Avondale associated with municipal supply. The study estimates $8.4 million annual reduction under then-current production assumptions and $17 million under a prospective future-production case. These are not documented realized losses; reconcile decree, actual dry-up, mitigation, county 1041 permit and urban water benefits before judging outcomes. Alternatives include retaining the highest-value land, precision irrigation and voluntary water-sharing, subject to water law, return flows, rights, cost and consent.
+
+Comparison without false equivalence
+El Paso County recorded 1,207 farms, 490,740 farm acres and 4,537 irrigated acres in 2022. Sales were $24.546 million, expenses $43.079 million and net cash farm income −$11.513 million. Both counties reported a 10% farm-count decrease since 2017. Differences are a research question, not proof of a causal relationship. Never apply the Lower Arkansas Valley coefficient to El Paso as a whole. El Paso County's 2022 public-health assessment identified price and transportation as major food-access barriers.
+
+2027 law, public purchasing and governance
+HB26-1340 became law and addresses qualifying changes of agricultural irrigation rights to other uses in Water Division 2 from January 1, 2027, with site-specific criteria, third-party reviews and financial assurance or timing controls. It does not bar transfers or preserve all irrigation. CDE reports more than $15.4 million in statewide 2026–27 Local Food Program funding for 145 sponsors. Awards are not payments to farms. Trace award, contract, invoice, disbursement and producer receipt. Pueblo Food Project already has a community food action plan; coordinate research without claiming affiliation.
+
+Infrastructure and market-power research
+Assess storage, meat/dairy/produce processing, milling, refrigerated transport, power, labor, maintenance and working capital. Measure actual and rated throughput, buyer concentration for a defined commodity and catchment, contracts, rejection rates and payment time. Do not infer market power solely from a small number of facilities. Compare public, private, cooperative and no-build alternatives with operating viability and affordability. Track ownership and competition without collecting individual confidential financial data.
+
+Emergency continuity and household access
+Connect to emergency management and Aspen Acres lessons on access and recovery. Test a hypothetical interruption of road access, power, refrigeration or supplier availability with aggregate capacities only. Coverage in days is usable accessible stock divided by daily demand; compatible foods, safe temperatures, transport and special diets matter. Serial system throughput is bounded by the lowest available stage. Do not disclose sensitive locations or claim an emergency plan is operational. Measure food affordability, travel barriers, assistance access and nutrition separately from producer revenue. Use existing agencies and food banks, not duplicate emergency command.
+
+KOS leap: feasible choices and tradeoffs
+Compare voluntary cooperative aggregation, prompt-payment procurement, appropriately sized contract lots, shared storage and processing, alternative sourcing, rotational fallowing and working-land succession. Require a baseline, capital and lifetime operating costs, throughput, workforce, energy/water budgets, producer share, household cost, legal authority, and a no-build comparison. A proposed facility is not usable capacity; an awarded grant is not a paid invoice; greater local purchasing is not automatically a net economic gain. No recommendation of a specific capital investment is justified until costs and demand are verified.
+
+Metrics and evidence gaps
+Known census indicators: farm count, acreage, sales, expenses, net cash income. Unknown in this edition: current farm closures, actual water-transfer acreage, household food insecurity, public procurement producer share, payment days, buyer concentration, active throughput, stock, emergency feeding coverage, succession and public returns. Unknown is not zero. Request dated aggregate records from water court and county land use, CDE and districts, public health and emergency management, CSU Extension and agricultural agencies. Preserve corrections and counterevidence; proposed review on new census, decree, grant/payment, facility or emergency exercise.
+
+Scenario model and limitations
+Illustrative five-county CSU sensitivities only: 0 acres = $0; 100 acres = $143,900–$160,100; 1,000 acres = $1,439,000–$1,601,000; 3,043 acres = $4,378,877–$4,871,843. Multiply acreage by either published coefficient; no compounding, no individual-farm forecast, no El Paso estimate. Producer share = verified producer payments / actual program food expenditure, null if denominator is absent or nonpositive. Buyer HHI = sum of squared buyer volume shares for a defined market. KOS/TSLP reference v1.0.0 is a static method, not a running AI, emergency or policy authority.
+
+SOURCES
+USDA Pueblo 2022 county profile: https://www.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08101.pdf
+USDA El Paso 2022 county profile: https://data.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08041.pdf
+CSU REDI, May 2026: https://csuredi.org/redi_reports/economic-impacts-of-irrigated-acreage-loss-in-colorados-lower-arkansas-river-valley/
+Bessemer economic impact study (prospective scenarios): https://www.fws.gov/sites/default/files/documents/2025-03/bessemer-eia_executive-summary_final_digital.pdf
+Colorado enacted HB26-1340: https://leg.colorado.gov/bills/hb26-1340
+CDE Local Food Program: https://ed.cde.state.co.us/nutrition/manage-program-operations/source-local-food
+CDE award funding: https://ed.cde.state.co.us/nutrition/manage-program-operations/reimbursement-and-funding
+Pueblo Food Project: https://pueblofoodproject.org/
+El Paso County Public Health 2022 Food System Assessment: https://epc-assets.elpasoco.com/wp-content/uploads/sites/18/2024/02/FSA-Report_FINAL_11.09.22-2.pdf
+CPR November 9, 2026 (secondary signal): https://www.cpr.org/2026/11/09/economic-impact-water-transfers-arkansas-river-valley-front-range/

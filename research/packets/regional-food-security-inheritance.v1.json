@@ -1,0 +1,14 @@
+{
+  "schema": "q.family.inheritance.receipt.v1",
+  "method": "regional-food-security",
+  "version": "1.0.0",
+  "sourceGitBlob": "69660fab83c0b13aadd4fc7bfc66cf860fec6e95",
+  "localScope": "Pueblo County",
+  "projectionPath": "public/v2/research/food-water-security-2026.html",
+  "compatibility": "static local projection; content identity checked by Git blob on readback",
+  "review": "pending independent local review",
+  "authorityGranted": false,
+  "releaseAuthorized": false,
+  "automaticFeed": false,
+  "rollback": "revert local integration commit; retain publication approval and live readback boundary"
+}
