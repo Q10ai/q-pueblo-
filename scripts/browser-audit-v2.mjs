@@ -14,6 +14,7 @@ const routes=[
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
  ,{name:"library",path:"/v2/library.html",h1:"Ask Q Pueblo"}
  ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Explore Pueblo research records"}
+ ,{name:"empowerment",path:"/v2/research/civic-learning-empowerment-2026.html",h1:"From information to agency: Q Pueblo's civic learning and empowerment architecture"}
 ];
 const widths=[390,768,1440],out=[],errors=[],offline=[];
 fs.mkdirSync("release-audit/screenshots",{recursive:true});
@@ -173,7 +174,24 @@ try{
        if(!await page.locator('#ask-kos-paper-consent').count())issues.push('kos-service-consent-contract-missing');
        if(pageErrors.length)issues.push('answer-search-runtime-javascript-errors');
      }
-     if(r.name==="now"){
+     if(r.name==="empowerment"){
+      const result=page.locator('#empowerment-result'),input=page.locator('#empowerment-value'),choice=page.locator('#empowerment-case');
+      await input.fill('2');
+      if(!(await result.textContent()).includes('-$1,193,400.00'))issues.push('county-scenario-arithmetic');
+      await choice.selectOption('jail');await input.fill('3650');
+      if(!(await result.textContent()).includes('$23,031.50'))issues.push('jail-scenario-arithmetic');
+      await choice.selectOption('falcon');await input.fill('80');
+      if(!(await result.textContent()).includes('$64,846.42'))issues.push('falcon-scenario-arithmetic');
+      await input.fill('0');if(!(await result.textContent()).includes('valid hypothetical value'))issues.push('invalid-scenario-accepted');
+      await input.fill('80');await page.locator('#empowerment-note').fill('My hypothetical learning reflection.');
+      const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#empowerment-save').click()]);
+      const local=await download.path();
+      const exported=fs.readFileSync(local,'utf8');
+      if(!exported.includes('My hypothetical learning reflection.')||!exported.includes('not verified evidence; not submitted')||!exported.includes('Boundary:'))issues.push('scenario-export-provenance');
+      await page.locator('#empowerment-clear').click();
+      if(await page.locator('#empowerment-note').inputValue())issues.push('scenario-notes-clear');
+    }
+    if(r.name==="now"){
       if(await page.locator(".change-card").count()!==10)issues.push("now-feature-count");
        if(await page.locator(".change-card .answer-eyebrow").count()!==20)issues.push("now-missing-clear-answers-and-impact");
        if(await page.locator(".change-card details").count()!==10)issues.push("now-missing-optional-source-details");
@@ -216,13 +234,14 @@ try{
  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
  const manifest=JSON.parse(fs.readFileSync('public/v2/publication-build.v1.json','utf8'));
  const paths=manifest.generatedFiles.filter(x=>x.file.startsWith('v2/read/')&&x.file.endsWith('.html')).map(x=>'/'+x.file);
- for(const route of [...paths,'/v2/now.html','/v2/library.html']){
+ for(const route of [...paths,'/v2/now.html','/v2/library.html','/v2/research/civic-learning-empowerment-2026.html']){
   const page=await nojs.newPage();
   try{const r=await page.goto(base+route);assert(r?.ok());assert.equal(await page.locator('h1').count(),1);
    if(route.includes('/read/issue-')){assert(await page.locator('#sources a').count());assert(await page.locator('#story').textContent());
     const disclosure=page.locator('.reading-detail').first();await disclosure.locator('summary').focus();await page.keyboard.press('Enter');assert(await disclosure.evaluate(d=>d.open));}
    if(route==='/v2/now.html')assert.equal(await page.locator('.change-card').count(),10);
    if(route==='/v2/library.html')assert(await page.locator('#collections a').count()>=8);
+   if(route.includes('/civic-learning-empowerment-'))assert(await page.getByRole('link',{name:'Download the complete research paper'}).count());
    offline.push({route,pass:true});
   }catch(e){errors.push({route,reason:'no-JavaScript: '+String(e).slice(0,300)});offline.push({route,pass:false});}
   await page.close();

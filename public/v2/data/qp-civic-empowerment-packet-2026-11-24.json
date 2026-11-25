@@ -1,0 +1,216 @@
+{
+  "schema": "qp.civic-empowerment.research-packet.v1",
+  "edition": "2026-11-24",
+  "state": "REVIEW_CANDIDATE",
+  "paper": {
+    "id": "paper:civic-learning-empowerment-2026",
+    "route": "/v2/research/civic-learning-empowerment-2026.html",
+    "download": "/v2/research/civic-learning-empowerment-2026.txt",
+    "exactTextVerified": true,
+    "sourceCount": 20
+  },
+  "sourceRegister": [
+    {
+      "title": "UK Government Digital Service — measuring service success",
+      "url": "https://www.gov.uk/service-manual/measuring-success/measuring-the-success-of-your-service",
+      "id": "S1",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "UK Government Digital Service — measuring completion",
+      "url": "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate",
+      "id": "S2",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "CAST — Universal Design for Learning 3.0",
+      "url": "https://udlguidelines.cast.org/",
+      "id": "S3",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "CAST — research evidence and learner variability",
+      "url": "https://udlguidelines.cast.org/more/research-evidence/",
+      "id": "S4",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "OpenStax — generative learning principle",
+      "url": "https://openstax.org/books/algebra-1/pages/generative-learning-principle",
+      "id": "S5",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "OpenStax — learning science research",
+      "url": "https://openstax.org/research",
+      "id": "S6",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "Digital Inquiry Group — Civic Online Reasoning research",
+      "url": "https://cor.inquirygroup.org/research/",
+      "id": "S7",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "Digital Inquiry Group — lateral reading lesson",
+      "url": "https://cor.inquirygroup.org/curriculum/lessons/lateral-reading-with-fact-checking-websites/",
+      "id": "S8",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "Solutions Journalism Network — four pillars",
+      "url": "https://www.solutionsjournalism.org/learning-lab/toolkits-guides/curriculum-builder/essentials-teaching-solutions-journalism/4-pillars",
+      "id": "S9",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "Northwestern Knight Lab — journalism tools",
+      "url": "https://knightlab.northwestern.edu/projects/",
+      "id": "S10",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "Code for America — benefits playbook",
+      "url": "https://codeforamerica.org/resources/benefits-playbook/",
+      "id": "S11",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "W3C — Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "id": "S12",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "iCivics — teaching resources",
+      "url": "https://ed.icivics.org/",
+      "id": "S13",
+      "class": "external comparative practice",
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+    },
+    {
+      "title": "County budget working paper",
+      "url": "https://qpueblo.pages.dev/v2/research/county-budget-recovery-2026.html",
+      "id": "S14",
+      "class": "local prior edition",
+      "boundary": "Existing dated research; not a new source certification"
+    },
+    {
+      "title": "Municipal jail research",
+      "url": "https://qpueblo.pages.dev/v2/research/municipal-jail-2026-11-24.html",
+      "id": "S15",
+      "class": "local prior edition",
+      "boundary": "Existing dated research; not a new source certification"
+    },
+    {
+      "title": "Falcon lifecycle",
+      "url": "https://qpueblo.pages.dev/v2/research/project-falcon-2026-11-24.html",
+      "id": "S16",
+      "class": "local prior edition",
+      "boundary": "Existing dated research; not a new source certification"
+    },
+    {
+      "title": "Production portfolio",
+      "url": "https://qpueblo.pages.dev/v2/research/pueblo-production-falcon-2026.html",
+      "id": "S17",
+      "class": "local prior edition",
+      "boundary": "Existing dated research; not a new source certification"
+    },
+    {
+      "title": "Update to the Moment ledger",
+      "url": "https://qpueblo.pages.dev/v2/data/qp-update-to-moment-2026-11-24.json",
+      "id": "S18",
+      "class": "local prior edition",
+      "boundary": "Existing dated research; not a new source certification"
+    },
+    {
+      "title": "Legacy Learning",
+      "url": "https://qpueblo.pages.dev/v2/kos/history.html",
+      "id": "S19",
+      "class": "local prior edition",
+      "boundary": "Existing dated research; not a new source certification"
+    },
+    {
+      "title": "LEAP readiness",
+      "url": "https://qpueblo.pages.dev/v2/leap.html",
+      "id": "S20",
+      "class": "local prior edition",
+      "boundary": "Existing dated research; not a new source certification"
+    }
+  ],
+  "caseModels": [
+    {
+      "id": "county",
+      "formula": "1260000-122670000*pct/100",
+      "inputs": "0–20 percent",
+      "example": {
+        "pct": 1,
+        "residualUSD": 33300
+      }
+    },
+    {
+      "id": "jail",
+      "formula": "beds*(83.47-77.16)",
+      "inputs": "0–36500 integer bed-days",
+      "example": {
+        "beds": 3650,
+        "deltaUSD": 23031.5
+      }
+    },
+    {
+      "id": "falcon",
+      "formula": "15200000/(293*pct/100)",
+      "inputs": "1–100 percent",
+      "example": {
+        "pct": 80,
+        "jobEquivalents": 234.4,
+        "usdPerJobEquivalent": 64846.41638225256
+      }
+    }
+  ],
+  "assurance": {
+    "method": "TSLP — Test, Simulate, Learn, Patch",
+    "seed": 20261124,
+    "plannedOracleCases": 12000,
+    "result": "PENDING_EXACT_REVISION_CI",
+    "unitHarness": "rebuild/tests/civic-empowerment-tslp.test.mjs",
+    "browserHarness": "scripts/browser-audit-v2.mjs",
+    "fieldLearningOutcomes": "NOT_MEASURED"
+  },
+  "integration": {
+    "legacyLearning": "/v2/kos/history.html",
+    "kos": "/v2/kos/kos.html",
+    "utm": "/v2/kos/kos.html#update-to-the-moment",
+    "ask": "/v2/kos/ask.html",
+    "leap": "/v2/leap.html",
+    "localProduct": "/v2/research/civic-learning-empowerment-2026.html#practice"
+  },
+  "controls": {
+    "automaticPublication": false,
+    "serverAI": false,
+    "telemetry": false,
+    "personalNotePersistence": false,
+    "decisionAuthority": "HUMAN",
+    "originalPaperImmutable": true
+  },
+  "remaining": [
+    "Confirm exact-revision automated and browser tests",
+    "Verify full clean package and current production rollback",
+    "Genuine release-specific human editorial/privacy approval",
+    "Protected publication and exact public readback",
+    "Separate consented real-user evaluation, translation and additional subject coverage"
+  ]
+}
