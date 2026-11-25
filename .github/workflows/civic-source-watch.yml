@@ -18,6 +18,8 @@ jobs:
         run: node scripts/civic-source-watch.mjs
       - name: Collect issue, contract and entity source candidates across full public inventory
         run: node scripts/kos-public-evidence-agents.mjs
+      - name: Route source observations and due UTM items into human review
+        run: node scripts/kos-utm-review-bridge.mjs
       - name: Preserve source availability and KOS evidence candidates for controlled synthesis
         if: always()
         uses: actions/upload-artifact@v4
