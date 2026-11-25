@@ -31,19 +31,42 @@
   }
   return null;
  }
- function build({kind,question,doc=null,featured=null,record=null,paper=null,related=[],asOf='',comparisonPlace='',sourceLeads=[]}){
+ function build({kind,question,doc=null,featured=null,record=null,paper=null,related=[],asOf='',comparisonPlace='',sourceLeads=[],moment=null}){
   const ctx=record&&record.id===doc?.id?record:null;
   if(featured?.id!==doc?.id)featured=null;
 
   const q=clean(question,180);
   if(!q)return {state:'QUESTION_REQUIRED',text:''};
-  const kinds={mini:'mini-report',brief:'research brief',prompt:'research prompt',learn:'learning guide',prepare:'preparation guide',options:'options comparison',paper:'complete research paper'};
+  const kinds={mini:'mini-report',brief:'research brief',prompt:'research prompt',learn:'learning guide',prepare:'preparation guide',options:'options comparison',paper:'complete research paper',update:'dated update brief'};
   if(!Object.prototype.hasOwnProperty.call(kinds,kind))return {state:'PRODUCT_KIND_REQUIRED',text:''};
   if(kind==='paper'){
    if(!paper||paper.id!==doc?.id||typeof paper.text!=='string'||!paper.abstract)return {state:'EVIDENCE_GAP',text:'No authored full research paper is matched to this question in this edition. No report was fabricated.'};
    return {state:'AUTHORED_PAPER',text:paper.text};
   }
   const lines=['Q Pueblo / Q10ASI — Qified '+kinds[kind],'Question: '+q];
+  // Dated, relevant update records are supplied by the browser-local UTM reader.
+  // A matched delta is not a live verification or independent corroboration.
+  const momentRows=moment?.schema==='qp.kos.update-to-moment.v1'&&/^\d{4}-\d{2}-\d{2}$/.test(moment.edition||'')&&Array.isArray(moment.updates)
+   ?moment.updates.filter(r=>/^[a-z0-9-]+$/.test(r.id||'')&&typeof r.change==='string'&&typeof r.unknown==='string').slice(0,4):[];
+  function appendMoment(){
+   if(!momentRows.length)return;
+   lines.push('UPDATE TO THE MOMENT — recorded source check '+moment.edition+' (Mountain Time). These are dated changes, not live verification. The original research remains intact.');
+   for(const r of momentRows){
+    lines.push(clean(r.title,250)+' | Evidence state: '+clean(r.state,120),
+     'Recorded change: '+clean(r.change,1800),'Still unknown: '+clean(r.unknown,1800),
+     'Responsible institution: '+clean(r.authority,250),'Next research: '+clean(r.leap,1200),
+     'Recheck target: '+clean(r.reviewDue,40)+(asOf&&asOf>=r.reviewDue?' — due; do not assume current.':' — target only, not a completed check.'));
+    const refs=(Array.isArray(r.sourceIds)?r.sourceIds:[]).map(id=>moment.sources?.[id]).filter(s=>s&&link(s.url));
+    if(refs.length)lines.push('Dated source references:\n'+refs.map(s=>'- '+clean(s.publisher,200)+' ('+clean(s.type,100)+') — '+link(s.url)).join('\n'));
+    lines.push('Read this update: https://qpueblo.pages.dev/v2/kos/kos.html#delta-'+r.id);
+   }
+  }
+  if(kind==='update'){
+   if(!momentRows.length)return {state:'EVIDENCE_GAP',text:'No relevant dated UTM record was matched. This does not establish that nothing has changed. Check the original sources or choose another research product.'};
+   appendMoment();
+   lines.push('Product state: recorded update brief; no new live research, automated decision, or publication.');
+   return {state:'DATED_UPDATE_BRIEF',text:lines.join('\n\n')};
+  }
   const choices=(items,max=8)=>Array.isArray(items)?items.filter(x=>typeof x==='string'&&x.trim()).slice(0,max):[];
   const bullets=(title,items,max=8)=>{const list=choices(items,max);if(list.length)lines.push(title+':\n'+list.map(x=>'- '+clean(x,1200)).join('\n'));};
   const options=Array.isArray(featured?.leap?.possiblePaths)?featured.leap.possiblePaths.slice(0,6):[];
@@ -54,10 +77,11 @@
    if(comparisonPlace)lines.push('Comparison preference: '+clean(comparisonPlace,100)+'. Find real comparable evidence; do not assume similarity.');
    if(ctx)for(const s of ctx.sources||[])if(link(s.url))lines.push('Original source lead: '+clean(s.title,300)+' — '+link(s.url));
    if(featured)for(const s of featured.sources||[])if(link(s.url))lines.push('Original source lead: '+clean(s.title,300)+' — '+link(s.url));
+   appendMoment();
    lines.push('Return a source-linked answer or report, not merely a list of searches. If evidence is incomplete, explain the precise gap.');
    return {state:'PORTABLE_PROMPT',text:lines.join('\n\n')};
   }
-  if(!doc){lines.push('Evidence gap: no matching published reading was found. No factual report was generated. A more specific question or a personalized research request may help.');return {state:'EVIDENCE_GAP',text:lines.join('\n\n')};}
+  if(!doc){lines.push('Evidence gap: no matching published baseline reading was found. No factual report was generated. A more specific question or a personalized research request may help.');appendMoment();return {state:'EVIDENCE_GAP',text:lines.join('\n\n')};}
   lines.push('Published reading: '+clean(doc.title,300),'Edition: '+clean(doc.edition||featured?.asOf||'Not recorded',80)+' | '+clean(doc.status||featured?.stateLabel||'Prior reading; review status not established',300));
   if(paper?.id===doc.id&&typeof paper.abstract==='string'){
    lines.push('Abstract of the authored research: '+paper.abstract);
@@ -109,6 +133,7 @@
   if(['brief','learn','prepare','options'].includes(kind)&&related.length)lines.push('Related readings (relevance is not independent corroboration):\n'+related.filter(d=>link(d.url)).slice(0,12).map(d=>'- '+clean(d.title,250)+' — '+link(d.url)).join('\n'));
   if(['brief','learn','prepare','options'].includes(kind)&&sourceLeads.length)lines.push('Additional discovery leads (not proof of this claim):\n'+sourceLeads.filter(s=>link(s.url)).slice(0,7).map(s=>'- '+clean(s.title,250)+' — '+link(s.url)).join('\n'));
   if(comparisonPlace)lines.push('Requested comparative scope: '+clean(comparisonPlace,100)+'. No new comparative research was executed in this local product.');
+  appendMoment();
   lines.push('Product state: provisional browser-assembled reading product. No new source verification, private Q Core execution, external model call, or public publication.');
   return {state:'PROVISIONAL_LOCAL_PRODUCT',text:lines.join('\n\n')};
  }

@@ -148,6 +148,7 @@ const staticNow=section('featured','Top 10 Pueblo developments',
  '</details></article>').join('')+'</div>'+
  '<p>'+a('Council Watch: November 23 decisions, R5 and R8','/v2/council-watch-2026-11-23.html')+'</p>'+
  '<p>'+a('Community signals: November 23 council meeting and public discussion coverage','/v2/civic-signals.html')+'</p>'+
+ "<details class=\"reading-detail\" id=\"now-local-research\"><summary>Other local projects and learning</summary><ul><li id=\"now-wildfire-resilience\"><a href=\"/v2/rye-mountain-park.html\">Rye Mountain Park wildfire mitigation</a> — additional development, county-reported completion; final acceptance and costs unverified.</li><li id=\"ll-current-infrastructure\"><a href=\"/v2/ll-infrastructure-financing.html\">Infrastructure financing: lessons from other Colorado cities</a> · <a href=\"/pueblo-boulevard-pura-repayment.html\">Earlier Pueblo findings</a></li><li><a href=\"/v2/research/south-pueblo-traffic-2026.html\">South Pueblo traffic and funding</a></li></ul></details>"+
  '<p>'+a('Ask Q Pueblo any other question','/v2/library.html')+'</p>');
 now=now.replace(/<div id="now-root" aria-live="off">[\s\S]*?<\/div><\/main>/,'<div id="now-root" aria-live="off">'+staticNow+'</div></main>');
 put('v2/now.html',now);

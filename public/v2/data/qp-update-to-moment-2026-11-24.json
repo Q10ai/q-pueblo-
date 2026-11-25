@@ -1,0 +1,297 @@
+{
+  "schema": "qp.kos.update-to-moment.v1",
+  "edition": "2026-11-24",
+  "timezone": "America/Denver",
+  "baselineCommit": "60e3a91fe56c3ef06c886b51f0b3c3f72c93057e",
+  "mode": "MANUAL_SOURCE_PASS_NOT_LIVE_CRAWLER",
+  "publication": "REVIEW_CANDIDATE",
+  "sources": {
+    "cityNews": {
+      "publisher": "KKTV",
+      "url": "https://www.kktv.com/video/2026/11/24/pueblo-budget/",
+      "type": "reporting",
+      "published": "2026-11-23",
+      "access": "indexed report"
+    },
+    "cityRecords": {
+      "publisher": "City of Pueblo",
+      "url": "https://pueblo.granicus.com/ViewPublisher.php?view_id=4",
+      "type": "official verification route",
+      "access": "final ordinance and vote not obtained"
+    },
+    "countyBudget": {
+      "publisher": "Pueblo County",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "type": "official directory",
+      "access": "retrieved; adopted section empty"
+    },
+    "countyHearing": {
+      "publisher": "NoticeRegistry",
+      "url": "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195",
+      "type": "public notice mirror",
+      "access": "indexed notice"
+    },
+    "countyWork": {
+      "publisher": "Pueblo County",
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working",
+      "type": "official dashboard",
+      "access": "indexed source"
+    },
+    "jail": {
+      "publisher": "KRDO",
+      "url": "https://krdo.com/news/2026/11/23/pueblo-city-council-postpones-vote-on-proposal-that-wouldve-allowed-for-jail-time-for-low-level-criminal-offenders/",
+      "type": "reporting",
+      "published": "2026-11-23",
+      "access": "indexed report; final motion unavailable"
+    },
+    "agenda": {
+      "publisher": "GovMeet",
+      "url": "https://govmeet.us/meeting/1730489",
+      "type": "agenda mirror",
+      "access": "indexed agenda; not minutes"
+    },
+    "portfolio": {
+      "publisher": "MyTown",
+      "url": "https://mytown.theboringparts.com/roundup/gr-pueblo/",
+      "type": "agenda aggregation",
+      "access": "indexed summary; not vote evidence"
+    },
+    "sheriff": {
+      "publisher": "KRDO",
+      "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+      "type": "reporting",
+      "published": "2026-11-18",
+      "access": "indexed earlier report"
+    },
+    "union": {
+      "publisher": "Citizen Portal",
+      "url": "https://citizenportal.ai/articles/12262903/colorado/pueblo-county/union-warns-of-sheriffs-office-layoffs-as-county-officials-defend-budget-cuts",
+      "type": "secondary meeting summary",
+      "access": "indexed account; not proof of allegations"
+    },
+    "energy": {
+      "publisher": "Kiowa County Press",
+      "url": "https://kiowacountypress.net/content/utilities-commission-hear-public-comment-black-hills-electric-rate-increase-canon-city-and",
+      "type": "reporting",
+      "access": "indexed hearing details"
+    },
+    "energyProvider": {
+      "publisher": "Black Hills Energy",
+      "url": "https://www.blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review?PageSpeed=noscript",
+      "type": "provider proposal",
+      "access": "indexed provider filing summary"
+    },
+    "housing": {
+      "publisher": "Housing Authority of the City of Pueblo",
+      "url": "https://hapueblo.org/2026/11/17/public-notice-to-open-waiting-lists-2/",
+      "type": "official notice",
+      "published": "2026-11-17",
+      "access": "indexed official notice; attachments not reviewed"
+    }
+  },
+  "updates": [
+    {
+      "id": "city-budget-2027",
+      "title": "City budget",
+      "state": "REPORTED_ADOPTION",
+      "change": "KKTV reports that Council passed the 2027 budget on November 23. The earlier proposal-only research edition is a historical baseline.",
+      "unknown": "Final amended ordinance, individual votes and adopted amounts not obtained.",
+      "authority": "City Council / Finance",
+      "reviewDue": "2026-11-25",
+      "sourceIds": [
+        "cityNews",
+        "cityRecords"
+      ],
+      "subjects": [
+        "money",
+        "governance",
+        "now"
+      ],
+      "routes": [
+        "/v2/now.html#issue-city-budget-2027",
+        "/v2/council-watch-2026-11-23.html"
+      ],
+      "leap": "Reconcile final appropriations, reserves, staffing and amendments with the proposal."
+    },
+    {
+      "id": "county-budget-2027",
+      "title": "County budget and audit",
+      "state": "PRIMARY_RECHECK",
+      "change": "The official 2027 budget page lists preliminary documents and no adopted budget link; the public notice anticipates a December 10 adoption hearing.",
+      "unknown": "Final budget, filed audit opinion, actual cash and November 24 meeting outcomes not established.",
+      "authority": "County Board / Budget and Finance",
+      "reviewDue": "2026-11-25",
+      "sourceIds": [
+        "countyBudget",
+        "countyHearing",
+        "countyWork"
+      ],
+      "subjects": [
+        "money",
+        "governance",
+        "now"
+      ],
+      "routes": [
+        "/v2/research/county-budget-recovery-2026.html",
+        "/v2/now.html#issue-county-budget-2027"
+      ],
+      "leap": "Reconcile actual receipts, obligations, audit results and service impacts."
+    },
+    {
+      "id": "municipal-jail",
+      "title": "Municipal jail agreement",
+      "state": "REPORTED_POSTPONEMENT",
+      "change": "KRDO reports Council postponed the November 23 vote; the existing investigation records January 25, 2027 as the reported return date.",
+      "unknown": "Official motion, next agenda, executed agreement and reconciled rates not verified.",
+      "authority": "City Council / County / Sheriff / Municipal Court",
+      "reviewDue": "2026-11-25",
+      "sourceIds": [
+        "jail",
+        "cityRecords"
+      ],
+      "subjects": [
+        "safety",
+        "governance",
+        "now"
+      ],
+      "routes": [
+        "/v2/research/municipal-jail-2026-11-24.html"
+      ],
+      "leap": "Compare lawful booking, capacity, transport, rates, staffing and alternatives."
+    },
+    {
+      "id": "regional-jobs-coordination-2027",
+      "title": "Falcon, Little Leaf and production",
+      "state": "AGENDA_ONLY",
+      "change": "November 23 agenda coverage includes a proposed $6,169,600 Little Leaf appropriation; the existing Falcon paper tracks the MOU's return to Council.",
+      "unknown": "Final votes, executed obligations, public disbursements and delivered employment not established.",
+      "authority": "City Council / economic development partners",
+      "reviewDue": "2026-11-25",
+      "sourceIds": [
+        "agenda",
+        "portfolio",
+        "cityRecords"
+      ],
+      "subjects": [
+        "economy",
+        "money",
+        "now"
+      ],
+      "routes": [
+        "/v2/research/project-falcon-2026-11-24.html",
+        "/v2/research/pueblo-production-falcon-2026.html"
+      ],
+      "leap": "Track land control, enforceable terms, infrastructure, clawbacks and realized jobs."
+    },
+    {
+      "id": "energy-rate-2027",
+      "title": "Electric rates",
+      "state": "REPORTED_UPCOMING_HEARING",
+      "change": "Reporting identifies December 1 in Cañon City and December 2 in Pueblo for public comment on Black Hills Electric's proposal; Pueblo session reported as 4:30–6:30 p.m.",
+      "unknown": "Official hearing notice not retrieved; confirm schedule and location with the regulator. No approved increase inferred.",
+      "authority": "Colorado PUC / Black Hills Electric",
+      "reviewDue": "2026-11-30",
+      "sourceIds": [
+        "energy",
+        "energyProvider"
+      ],
+      "subjects": [
+        "energy",
+        "money",
+        "now"
+      ],
+      "routes": [
+        "/v2/now.html#issue-energy-rate-2027"
+      ],
+      "leap": "Reconcile customer-class rates, testimony, regulatory order and actual bills."
+    },
+    {
+      "id": "public-trust-transition-2027",
+      "title": "Public trust and financial oversight",
+      "state": "EXISTING_SIGNAL_RECHECK",
+      "change": "Earlier secondary meeting coverage describes a union request for budget briefings and an independent audit; the county dashboard documents ongoing financial reporting work.",
+      "unknown": "No independent finding of misconduct or new audit opinion established.",
+      "authority": "County Board / Finance / auditors",
+      "reviewDue": "2026-11-25",
+      "sourceIds": [
+        "countyWork",
+        "union"
+      ],
+      "subjects": [
+        "governance",
+        "money",
+        "safety"
+      ],
+      "routes": [
+        "/v2/now.html#issue-public-trust-transition-2027",
+        "/v2/research/county-budget-recovery-2026.html"
+      ],
+      "leap": "Trace document release, audit authority, findings and corrective actions."
+    },
+    {
+      "id": "sheriff-staffing-2027",
+      "title": "Sheriff staffing",
+      "state": "EXISTING_REPORT_RECHECK",
+      "change": "November 18 reporting describes possible layoffs and county budget pressure; this remains relevant to detention capacity and service continuity.",
+      "unknown": "No new confirmed layoff roster, count or implementation date found.",
+      "authority": "Sheriff / County Board / HR",
+      "reviewDue": "2026-11-25",
+      "sourceIds": [
+        "sheriff",
+        "union"
+      ],
+      "subjects": [
+        "safety",
+        "money",
+        "now"
+      ],
+      "routes": [
+        "/v2/now.html#issue-sheriff-staffing-2027"
+      ],
+      "leap": "Track actual staffing, vacancies, overtime, coverage and capacity."
+    },
+    {
+      "id": "housing-waitlists",
+      "title": "Housing assistance",
+      "state": "OFFICIAL_UPCOMING_NOTICE",
+      "change": "Housing Authority notice announces waiting-list opening for Richmond Senior Apartments and Union Plaza Apartments on November 30 at 8 a.m.",
+      "unknown": "Eligibility, attachments, closing date and available units not reviewed. Not a guarantee of housing.",
+      "authority": "Housing Authority of the City of Pueblo",
+      "reviewDue": "2026-11-25",
+      "sourceIds": [
+        "housing"
+      ],
+      "subjects": [
+        "housing",
+        "help",
+        "now"
+      ],
+      "routes": [
+        "/v2/kos/housing.html"
+      ],
+      "leap": "Recheck the original notice before opening and expire the upcoming label after the event."
+    }
+  ],
+  "coverage": {
+    "notReverified": [
+      "medicaid-2027",
+      "csac-2027",
+      "pueblo-west-infrastructure-2027",
+      "ai-records-transition-2027",
+      "Rye Mountain Park",
+      "South Pueblo infrastructure",
+      "schools",
+      "airport",
+      "water and wastewater"
+    ],
+    "boundary": "Not reverified does not mean unchanged. Earlier editions remain available."
+  },
+  "policy": {
+    "appendOnly": true,
+    "originalEvidencePreserved": true,
+    "automaticPublication": false,
+    "reviewDueIsRecheckTarget": true,
+    "signalIsNotFinding": true,
+    "precedence": "Display dated delta beside older baseline; only supersede a claim when evidence warrants; preserve conflicts and provenance."
+  }
+}
