@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {projectKnowledge} from '../../scripts/project-public-knowledge.mjs';
+test('public research projection preserves actual canonical and living editions with exact subject links',()=>{
+ const root=path.resolve('public'),out=fs.mkdtempSync(path.join(os.tmpdir(),'qp-knowledge-test-'));
+ try{
+  const read=p=>fs.readFileSync(path.join(out,p),'utf8');
+  const write=(p,s)=>{const to=path.join(out,p);fs.mkdirSync(path.dirname(to),{recursive:true});fs.writeFileSync(to,s);};
+  fs.cpSync(path.join(root,'v2','kos'),path.join(out,'v2','kos'),{recursive:true});
+  const c=JSON.parse(fs.readFileSync(path.join(root,'data/qp-current-reports.json'),'utf8'));
+  const l=JSON.parse(fs.readFileSync(path.join(root,'data/qp-living-research-discovery-2026-11-19.json'),'utf8'));
+  for(const f of [...c.reports.map(r=>'report-'+r.slug+'.html'),...l.rows.map(r=>r.route)]){
+   assert(fs.existsSync(path.join(root,f)),'Original report exists '+f);write(f,'Preserved prior public route');
+  }
+  const receipt=projectKnowledge({sourceRoot:root,stageRoot:out,read,write});
+  assert.equal(receipt.canonicalEditions,18);assert.equal(receipt.livingEditions,53);
+  assert.equal(receipt.existingAuthoredPapers,7);assert.equal(receipt.aspenPacketEditions,94);
+  assert.equal(receipt.distinctEditionIdentities,172);
+  assert(receipt.mappedSubtopics>35);assert.equal(receipt.privateFilesImported,false);
+  const registry=JSON.parse(read('v2/research/knowledge-editions.v1.json'));
+  assert.equal(registry.papers.length,71);
+  for(const p of registry.papers){
+   const [file,id]=p.url.slice(1).split('#');assert(read(file).includes('id="'+id+'"'));
+   assert.equal(read(p.download.slice(1)),p.text);assert(p.text.includes(p.title));assert(p.text.length>350);
+  }
+  const budget=registry.papers.find(p=>p.id==='paper:canonical-budget-2026');
+  assert(budget.text.includes('$128,202,143'));assert(budget.text.includes('$43,655,487'));
+  assert(budget.text.includes('not evidence that every appropriated dollar has been paid'));
+  const energy=registry.papers.find(p=>p.id==='paper:living-energy-rates');
+  assert(energy.text.includes('$26,663,479'));assert(energy.text.includes('$10.90'));
+  assert(read('v2/kos/money.html').includes('What our research already establishes'));
+  assert(read('v2/kos/money.html').includes('paper%3Acanonical-budget-2026'));
+ }finally{fs.rmSync(out,{recursive:true,force:true});}
+});

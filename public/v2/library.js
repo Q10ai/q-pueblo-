@@ -88,6 +88,9 @@
   papers=authored?.schema==='qp.kos.authored-papers.v1'&&Array.isArray(authored.papers)?authored.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'):[];
    const packetIndex=await fetch("/v2/research/aspen-acres-packets.v1.json",{credentials:"omit"}).then(r=>r.ok?r.json():null).catch(()=>null);
    if(packetIndex?.schema==="qp.aspen.public-packets.v1"&&Array.isArray(packetIndex.papers))papers.push(...packetIndex.papers.filter(p=>/^paper:aspen-[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/aspen-acres\.html#packet-[a-z0-9-]+$/.test(p.url)&&/^\/v2\/research\/aspen-packets\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==="string"&&typeof p.text==="string"));
+
+   const recovered=await fetch('/v2/research/knowledge-editions.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null);
+   if(recovered?.schema==='qp.public-knowledge-editions.v1'&&Array.isArray(recovered.papers))papers.push(...recovered.papers.filter(p=>/^paper:(?:canonical|living)-[a-z0-9-]+$/.test(p.id)&&/^\/v2\/kos\/[a-z0-9-]+\.html#knowledge-(?:canonical|living)-[a-z0-9-]+$/.test(p.url)&&/^\/v2\/research\/knowledge-editions\/(?:canonical|living)-[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'));
   documents=QPLibrarySearch.prepare([...index.documents,...supplement,...papers.map(p=>({...p,text:p.keywords+' '+p.abstract+' '+p.text}))]);featured=watch.items;
   if(supplement.length)for(const opt of collection.options){
    if(['living','pages'].includes(opt.value)){

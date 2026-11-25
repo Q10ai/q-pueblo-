@@ -834,3 +834,16 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  .ar-packet-actions a{flex:1 1 100%;justify-content:center}
 }
 @media(max-width:360px){#explore .featured-entry .subject-tile.story-entry{grid-template-columns:minmax(70px,27%) minmax(0,1fr)}#explore .featured-entry .story-entry .tile-body{padding:.65rem .55rem}}
+
+/* Public research recovery: actual dated findings, optional full-depth reading. */
+.qp-knowledge-stack{display:grid;gap:.8rem;margin:1rem 0 1.4rem}
+.qp-knowledge-stack .qp-knowledge-kicker{font-size:.95rem;color:#ffe5b0;margin:0}
+.qp-knowledge-reading{min-width:0;padding:1rem;border:1px solid #8d7ba8;border-radius:10px;background:rgba(36,27,67,.58);overflow-wrap:anywhere}
+.qp-knowledge-reading h4{margin:0 0 .45rem;color:#ffe5b0;font-size:1.12rem;line-height:1.35}
+.qp-knowledge-reading .micro{font-size:.86rem;line-height:1.5}
+.qp-knowledge-reading details{margin:.8rem 0}
+.qp-knowledge-reading summary{min-height:44px;cursor:pointer;font-weight:700}
+.qp-knowledge-reading .qp-authored-body{white-space:pre-wrap;overflow-wrap:anywhere}
+.qp-knowledge-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;line-height:1.5}
+.qp-knowledge-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .55rem;border:1px solid #a397bf;border-radius:6px}
+@media(max-width:650px){.qp-knowledge-reading{padding:.8rem}.qp-knowledge-actions a{flex:1 1 100%;justify-content:center}.qp-knowledge-reading h4{font-size:1rem}}

@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {validateApproval} from './publication-approval.mjs';
 import {cleanHistoricPage} from './clean-historical-reader.mjs';
 import {projectHomepage} from './project-homepage.mjs';
+import {projectKnowledge} from './project-public-knowledge.mjs';
 
 const ROOT=path.resolve('public');
 const arg=key=>{const i=process.argv.indexOf(key);return i<0?null:process.argv[i+1]};
@@ -207,6 +208,8 @@ if(fs.existsSync(path.join(out,'topics.html'))){
  const block='<p>The eight earlier cross-system learning entryways and the ten historical issue-library categories are different organizational schemes. The current Q Pueblo homepage has 26 topic entrances.</p>';
  write('topics.html',read('topics.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
+// Bring the actual existing public research into the reader and KOS before release verification.
+const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write});
 // Normalize actual Home controls without rewriting deep navigation or provenance.
 for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html')&&x.path!=='v2/index.html')){
  const page=read(f.path);

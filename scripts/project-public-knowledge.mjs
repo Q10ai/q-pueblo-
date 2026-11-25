@@ -1,0 +1,205 @@
+// Publish existing PUBLIC research without substituting generated conclusions.
+// Run inside the clean release builder; no network, private archive, or live decision.
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const decode=s=>String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(raw,k)=>{
+ const dict={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',ldquo:'“',rdquo:'”',lsquo:'‘',rsquo:'’',hellip:'…',bull:'•',times:'×',le:'≤',ge:'≥'};
+ if(dict[k.toLowerCase()])return dict[k.toLowerCase()];
+ let n=k[0]==='#'?(k[1].toLowerCase()==='x'?parseInt(k.slice(2),16):parseInt(k.slice(1),10)):0;
+ return n>31&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):raw;
+});
+const sha=s=>createHash('sha256').update(s).digest('hex');
+const date=s=>String(s||'').match(/\d{4}-\d{2}-\d{2}/)?.[0]||'Earlier public edition; exact date in text';
+const clean=s=>decode(String(s).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
+const readJSON=(root,p)=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const privatePattern=/-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}\b|\bgithub_pat_[A-Za-z0-9_]{35,}\b|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b|\bsk-proj-[A-Za-z0-9_-]{40,}\b|(?:sandbox:\/mnt\/data\/|file:\/\/\/|\/workspace\/scratch\/|\/home\/oai\/share\/)|\bQ10ai\b|\bq10-core\b|\bq10agi@gmail\.com\b/i;
+function publicURL(raw){
+ try{const u=new URL(decode(raw));if(u.protocol!=='https:'||u.username||u.password||/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(u.hostname)||/\.(local|internal)$/i.test(u.hostname)||[...u.searchParams.keys()].some(k=>/^(token|key|api_key|secret|signature|password|access_token|sig|auth)$/i.test(k)))return null;return u.href;}catch{return null;}
+}
+function historicalText(source){
+ let raw=source.match(/<main\b[^>]*>([\s\S]*?)<\/main\s*>/i)?.[1];
+ assert(raw,'Earlier source must have identifiable main content');
+ raw=raw.replace(/<!--[\s\S]*?-->/g,'').replace(/<(script|style|noscript|template|svg|iframe|object|embed|form|button|select|textarea|canvas|video|audio|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ').replace(/<input\b[^>]*>/gi,' ');
+ // Maintain the reading order of the source. Details are intentionally expanded in text.
+ const body=decode(raw.replace(/<\/(?:td|th)>/gi,' | ').replace(/<\/?(?:h[1-6]|p|li|section|article|div|tr|blockquote|details|summary|figure|figcaption|br|hr)\b[^>]*>/gi,'\n').replace(/<[^>]*>/g,' '))
+  .split(/\n+/).map(s=>s.replace(/[ \t\r\f\v]+/g,' ').trim()).filter(Boolean).join('\n\n');
+ assert(body.length>=100&&body.length<=400000,'Substantive bounded historical text required');
+ const sources=[...new Set([...raw.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)].map(m=>publicURL(m[1])).filter(Boolean))].map(url=>({title:url,url}));
+ // Quote the source's own lead. A first paragraph is not a newly verified finding.
+ const explicit=raw.match(/<p\b[^>]*class=["'][^"']*(?:qp-nov-lead|story-intro)[^"']*["'][^>]*>([\s\S]*?)<\/p>/i)?.[1];
+ const all=[...raw.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>clean(m[1]));
+ const substantive=all.filter(s=>s.length>=100&&!/^(?:Independent|Evidence boundary|Q Pueblo working paper|Living research|Publication status|Print this page|Read the|Source edition|Earlier public edition)/i.test(s));
+ const lead=explicit?clean(explicit):(substantive[0]||all.find(s=>s.length>=60)||body.slice(0,400));
+ return {body,lead,sources};
+}
+const label=k=>k.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[-_]/g,' ').replace(/^./,c=>c.toUpperCase());
+function structuredText(o,depth=0){
+ return Object.entries(o).map(([k,v])=>{
+  if(v==null)return label(k)+': Not recorded';
+  if(Array.isArray(v)){
+   if(!v.length)return label(k)+': None recorded';
+   return label(k)+':\n'+v.map(x=>typeof x==='object'&&x!==null?structuredText(x,depth+1):'• '+String(x)).join('\n\n');
+  }
+  return typeof v==='object'?label(k)+':\n'+structuredText(v,depth+1):label(k)+': '+String(v);
+ }).join('\n\n');
+}
+// Explicit editorial navigation crosswalk. Topic numbers reference the versioned subject
+// registry, and are verified against the exact on-page heading. No causal links implied.
+const canon={
+ 'budget-2026':['money:1','governance:1'],
+ 'half-cent-2026':['money:8','economy:9'],
+ 'csac-2027':['money:3','help:4','social:3'],
+ 'county-priorities-2026':['governance:2','infrastructure:6'],
+ 'city-mill-levy-2026':['money:2','housing:2'],
+ 'permits-jurisdiction':['housing:4','governance:3','places:6','infrastructure:7'],
+ 'wastewater-2026':['water:6','healthcare:3','environment:4','infrastructure:4'],
+ 'housing-pipeline':['housing:4','economy:8'],
+ 'aspen-recovery':['environment:3','safety:5','help:2','history:4'],
+ 'lime-road-costs':['infrastructure:1','economy:8','money:4'],
+ 'water-budget-evidence':['water:5','money:1'],
+ 'records-request':['governance:5','law:3','media:3'],
+ 'pueblo-flood-history':['history:4','infrastructure:4','culture:1'],
+ 'pueblo-boulevard-agenda':['infrastructure:1','money:4','economy:8'],
+ 'county-budget-2027':['money:1','governance:2'],
+ 'food-assistance':['help:1','social:4','agriculture:4'],
+ 'd60-preschool-2026':['education:1','social:3'],
+ 'aspen-recovery-costs':['money:3','environment:3','safety:5']
+};
+const living={
+ 'county-fiscal':['money:1','governance:2'], 'civic-finance':['money:5','governance:5'],
+ 'council-attorney':['money:7','law:5','governance:1'], 'nonprofit':['money:3','help:4','social:3'],
+ 'pura':['money:4','infrastructure:1','economy:9'], 'municipal-jail':['safety:3','money:5','law:8'],
+ 'preparedness':['safety:5'], 'energy-rates':['energy:3','money:2'], 'energy-governance':['energy:3','governance:3'],
+ 'economic-development':['economy:7','money:8','governance:11'], 'tract-367':['economy:8','places:2','housing:4'],
+ 'transparency':['governance:5','media:3'], 'entity-observatory':['governance:3','kos:3'],
+ 'community-input':['governance:4','solutions:1'], 'air-service':['infrastructure:2','economy:3'],
+ 'museums':['culture:1','history:6','recreation:6'], 'ai':['ai:1','education:4','ai-rights:2'],
+ 'mountain-park':['environment:5','recreation:3'], 'county-fiscal-20261118':['money:1'],
+ 'jail-lifecycle':['safety:3','money:5','infrastructure:6'], 'municipal-enforcement-20261118':['safety:3','law:8'],
+ 'sheriff-workforce':['safety:1','economy:5'], 'school-safety':['education:2','safety:1'],
+ 'tif-accountability':['economy:9','money:8'], 'north-elizabeth':['infrastructure:1','housing:5'],
+ 'aspen-five-year':['environment:3','history:4','housing:6'], 'burn-scar':['environment:3','water:6'],
+ 'regional-shock':['safety:5','solutions:5','kos:7'], 'spill-infrastructure':['infrastructure:4','water:6'],
+ 'wastewater-health':['healthcare:3','water:6','environment:4'], 'water-drought':['water:4','environment:6','agriculture:6'],
+ 'water-users':['water:2','agriculture:3','economy:8'], 'community-signals-18':['media:5','governance:7'],
+ 'year-end-county':['money:1'], 'year-end-sheriff':['safety:1'], 'year-end-jail':['safety:3'],
+ 'year-end-offenses':['safety:2','law:8'], 'year-end-sheriff-transition':['governance:9','safety:1'],
+ 'year-end-city-budget':['money:1'], 'year-end-ai':['ai-rights:2','ai:9'], 'year-end-leap':['solutions:2','kos:5'],
+ 'desert-hawk':['money:5','water:5'], 'county-budget-explanation':['money:1'],
+ 'county-public-safety':['safety:1','education:2'], 'transition-2027':['governance:9','state-federal:6'],
+ 'county-financial-transparency':['governance:5','money:5'], 'commissioner-compensation':['governance:2','economy:5'],
+ 'county-audit':['money:7','governance:5'], 'county-financial-review':['money:1','money:5'],
+ 'county-pension':['money:5','economy:5'], 'regional-fragmentation':['governance:12','ai:7','kos:7'],
+ 'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
+};
+const authored={
+ 'paper:county-budget-recovery-2026':['money:1','governance:2'],
+ 'paper:project-falcon-2026-11-24':['economy:9','money:8','infrastructure:7'],
+ 'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5'],
+ 'paper:pueblo-production-falcon-2026':['economy:2','economy:6','agriculture:4'],
+ 'paper:atlas-visual-intelligence-2026-11-24':['places:4','ai:4','kos:3'],
+ 'paper:civic-learning-empowerment-2026':['education:6','solutions:6','ai-rights:2','kos:1'],
+ 'paper:aspen-acres':['environment:3','history:4','safety:5','housing:6','places:3']
+};
+const aspenSubjects={
+ research:['history:4'],money:['money:3'],cascade:['safety:5','solutions:5'],households:['help:1','housing:6'],
+ people:['social:3','healthcare:5','help:5'],animals:['agriculture:2'],environment:['environment:3','water:6','infrastructure:1'],
+ information:['media:5','ai:7'],ai:['ai:7','kos:4'],business:['economy:4'],stories:['history:6'],
+ governance:['governance:5'],products:['solutions:2','ai:8'],learning:['education:6']
+};
+export function projectKnowledge({sourceRoot,stageRoot,read,write}){
+ const canonical=readJSON(sourceRoot,'data/qp-current-reports.json'),earlier=readJSON(sourceRoot,'data/qp-living-research-discovery-2026-11-19.json');
+ const subjects=readJSON(sourceRoot,'v2/subjects.v1.json').subjects;
+ const topicMap=new Map();
+ const paths=new Map();
+ for(const subject of subjects){
+  const file='v2/kos/'+subject.slug+'.html';
+  const html=read(file);
+  const articles=[...html.matchAll(/<article id="(topic-[^"]+)" class="kos-topic-panel"><h3>([\s\S]*?)<\/h3>/g)];
+  assert.equal(articles.length,subject.subtopics.length,'Subtopic count changed: '+subject.slug);
+  articles.forEach((m,i)=>{assert.equal(clean(m[2]),subject.subtopics[i],'Subtopic title changed: '+subject.slug);topicMap.set(subject.slug+':'+(i+1),{file,anchor:m[1],title:subject.subtopics[i]});});
+  paths.set(subject.slug,file);
+ }
+ assert.equal(canonical.reports.length,Object.keys(canon).length,'Review new canonical reports before mapping');
+ assert.equal(earlier.rows.length,Object.keys(living).length,'Review new historical editions before mapping');
+ const editions=[],all=[],receipts=[];
+ function register({id,title,summary,body,status,edition,sourcePath,sourceHash,refs,targets,kind,originalRoute}){
+  assert(targets?.length&&targets.every(t=>topicMap.has(t)),'Missing reviewed subject crosswalk: '+id);
+  const primary=topicMap.get(targets[0]);
+  const safeID=id.replace(/^paper:/,'');
+  const anchor='knowledge-'+safeID;
+  const url='/'+primary.file+'#'+anchor;
+  const download='/v2/research/knowledge-editions/'+safeID+'.txt';
+  const text=title+'\n\nQ Pueblo — preserved public research edition\nOriginal edition: '+edition+'\n'+status+'\n\n'+body+'\n\nOriginal reading: https://qpueblo.pages.dev'+originalRoute+'\n\nOriginal public references (not rechecked):\n'+refs.map(x=>x.title+' — '+x.url).join('\n')+'\n';
+  assert(!privatePattern.test(text),'Restricted material in edition; review privately');
+  const record={id,title,url,download,edition:date(edition),editionMeaning:'Original dated public research; migrated for reading, not freshly verified',status,collections:['living','curated','pages'],abstract:summary,keywords:title+' '+targets.map(t=>topicMap.get(t).title).join(' '),text,sources:refs,originalRoute,sourceKind:kind};
+  write(download.slice(1),text);
+  editions.push(record);all.push({record,targets,primary:true});
+  receipts.push({id,kind,originalRoute,sourcePath,sourceSha256:sourceHash,publicTextSha256:sha(text),bodyCharacters:body.length,targets,edition});
+ }
+ for(const r of canonical.reports){
+  const originalRoute='/report-'+r.slug+'.html';
+  assert(fs.existsSync(path.join(stageRoot,originalRoute.slice(1))),'Missing original canonical public route '+r.slug);
+  const refs=(r.sources||[]).map(s=>({title:s.title,url:publicURL(s.url)})).filter(s=>s.url);
+  assert(typeof r.summary==='string'&&r.summary.length>80&&refs.length,'Incomplete structured record '+r.slug);
+  register({id:'paper:canonical-'+r.slug,title:r.title,summary:r.summary,body:structuredText(r),status:'Original source-attributed explanatory analysis, '+r.date+'; '+r.review+' Original review dates remain; not a new verification.',edition:r.date,sourcePath:'data/qp-current-reports.json#'+r.id,sourceHash:sha(JSON.stringify(r)),refs,targets:canon[r.slug],kind:'canonical-structured-report',originalRoute});
+ }
+ for(const r of earlier.rows){
+  assert(/^(?:research\/)?[a-z0-9][a-z0-9_.-]+\.html$/.test(r.route),'Invalid original report route');
+  assert(fs.existsSync(path.join(stageRoot,r.route)),'Missing historical migration '+r.route);
+  const source=fs.readFileSync(path.join(sourceRoot,r.route),'utf8'),x=historicalText(source);
+  register({id:'paper:living-'+r.id,title:r.title,summary:x.lead,body:x.body,status:'Earlier public living research text; '+r.edition+'. '+(r.review||r.status||'Original limitations remain in the text.')+' Original forms, scripts and dynamic tools are not restored by this text migration. Not reverified.',edition:r.edition||earlier.asOf,sourcePath:r.route,sourceHash:sha(source),refs:x.sources,targets:living[r.id],kind:'living-public-text',originalRoute:'/'+r.route});
+ }
+ for(const r of readJSON(sourceRoot,'v2/research-papers.v1.json').papers){
+  assert(authored[r.id]?.every(t=>topicMap.has(t)),'Unmapped authored research '+r.id);
+  all.push({record:r,targets:authored[r.id],primary:false});
+ }
+ for(const r of readJSON(sourceRoot,'v2/research/aspen-acres-packets.v1.json').papers){
+  const group=r.id.replace(/^paper:aspen-/,'').replace(/-\d+$/,'');
+  const targets=aspenSubjects[group];
+  assert(targets?.every(t=>topicMap.has(t)),'Unmapped Aspen packet '+r.id);
+  all.push({record:r,targets,primary:false});
+ }
+ assert.equal(new Set(all.map(x=>x.record.id)).size,all.length,'Repeated edition identity');
+ // One detailed body per new edition, and substantive lead at each relevant subtopic.
+ // Existing authored papers already have dedicated full reading pages.
+ const perTopic=new Map();
+ for(const x of all)for(const t of x.targets){
+  const items=perTopic.get(t)||[];
+  items.push(x);perTopic.set(t,items);
+ }
+ let rendered=0,topicCount=0;
+ for(const subject of subjects){
+  const file=paths.get(subject.slug);let html=read(file);
+  for(let i=1;i<=subject.subtopics.length;i++){
+   const key=subject.slug+':'+i,target=topicMap.get(key),rows=perTopic.get(key)||[];
+   if(!rows.length)continue;topicCount++;
+   const cards=rows.map(({record:r,targets,primary})=>{
+    const exact='/v2/kos/ask.html?q='+encodeURIComponent(r.title.slice(0,180))+'&amp;record='+encodeURIComponent(r.id);
+    const main=primary&&targets[0]===key;
+    const ref=main?' id="knowledge-'+esc(r.id.replace(/^paper:/,''))+'"':'';
+    const detail=main?'<details><summary>Read the complete available research edition</summary><div class="qp-authored-body">'+esc(r.text)+'</div></details>':'';
+    const original=r.originalRoute?'<a href="'+esc(r.originalRoute)+'">Earlier source edition</a> · ':'';
+    return '<div class="qp-knowledge-reading"'+ref+'><h4>'+esc(r.title)+'</h4><p class="micro">'+esc(r.edition)+' · '+esc(r.status)+'</p><p>'+esc(r.abstract)+'</p>'+detail+'<p class="qp-knowledge-actions">'+(main?'':'<a href="'+esc(r.url)+'">Complete research</a> · ')+original+'<a href="'+esc(r.download)+'" download>Download research</a> · <a href="'+exact+'">Open exact finding in KOS</a></p></div>';
+   }).join('');
+   const marker='<article id="'+target.anchor+'" class="kos-topic-panel"><h3>'+esc(target.title)+'</h3>';
+   // Entity spelling in existing HTML can differ; use exact anchor and heading span.
+   const re=new RegExp('(<article id="'+target.anchor+'" class="kos-topic-panel"><h3>[\\s\\S]*?<\\/h3>)');
+   assert(re.test(html),'Missing exact insertion anchor '+target.anchor);
+   html=html.replace(re,'$1<div class="qp-knowledge-stack" data-knowledge-topic="'+esc(key)+'"><h4 class="qp-knowledge-kicker">What our research already establishes</h4>'+cards+'</div>');
+   rendered+=rows.length;
+  }
+  write(file,html);
+ }
+ const registry={schema:'qp.public-knowledge-editions.v1',edition:'2026-11-25',boundary:'Preserved earlier public research. Original dates, unresolved findings and review limits remain; no private archive, new live research or autonomous authority.',papers:editions};
+ write('v2/research/knowledge-editions.v1.json',JSON.stringify(registry)+'\n');
+ const receipt={schema:'qp.public-knowledge-projection-receipt.v1',canonicalEditions:canonical.reports.length,livingEditions:earlier.rows.length,existingAuthoredPapers:all.filter(x=>!x.primary&&!x.record.id.startsWith('paper:aspen-')).length+1,aspenPacketEditions:all.filter(x=>!x.primary&&/^paper:aspen-.+-\d+$/.test(x.record.id)).length,subjectCount:subjects.length,mappedSubtopics:topicCount,allSubtopics:subjects.reduce((n,s)=>n+s.subtopics.length,0),renderedPlacements:rendered,distinctEditionIdentities:all.length,privateFilesImported:false,toolsReactivated:false,recordedEditions:receipts,boundary:'Counts overlap as investigations; only edition identities are distinct. Historical text is not fresh verification. Unmapped subtopics, unavailable private originals and dynamic tools remain separate recovery work.'};
+ // Preserve the seven-paper count from the actual registry, not the title heuristic.
+ receipt.existingAuthoredPapers=readJSON(sourceRoot,'v2/research-papers.v1.json').papers.length;
+ write('v2/research/knowledge-projection-receipt.v1.json',JSON.stringify(receipt,null,2)+'\n');
+ console.log('Q_PUEBLO_KNOWLEDGE_PROJECTION '+JSON.stringify({...receipt,recordedEditions:undefined}));
+ return receipt;
+}
