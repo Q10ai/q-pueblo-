@@ -1,0 +1,62 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "148dbebff1b4d8b5b661bb619498af114a75cad1",
+  "reviewDate": "2026-11-25",
+  "scope": "Owner accepted publication of the exact validated expanded Aspen Acres and mobile correction in the conversation. Review is an assistant-assisted source-lineage and scope review, not independent comprehensive factual, privacy, legal or professional certification.",
+  "predecessor": {
+    "commit": "954f01558279675be73041416262fcf9ab557cff",
+    "receipt": "docs/releases/2026-11-25-aspen-acres-source-review-954f0155.json"
+  },
+  "sourceLineage": "Original July 6–22 recovery and continuity research; August 15 historical autopsy; November 10 wildfire recovery and November 19 human continuity work; original source dates retained. The earlier public-source recheck is not represented as a new recheck of all 94 packets.",
+  "checks": [
+    "Read original research materials during expansion and derived dated analytical explanations and explicitly hypothetical examples.",
+    "Verified packet registry contains 94 individual records, all with related public references; read back the exact financial, historical and household product sample texts.",
+    "Checked that Aspen Acres packet texts contain no college-initiative or partnership promotion; kept private implementation and individual records outside public packets.",
+    "Confirmed historical financial estimates, correction of the destroyed-home count, PA versus IA distinctions and no inference of current closure, eligibility or payments.",
+    "Public packet references support related context rather than independent verification of every historical or modeled assertion. Full original private archives and comprehensive independent review remain outstanding."
+  ],
+  "sources": [
+    {
+      "url": "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance",
+      "result": "County dashboard supports historical 101,965 acres on August 10, 453 households served, 81 state requests and $321,833.63 identified direct costs; not live totals."
+    },
+    {
+      "url": "https://pueblopermits.com/aspen-acres-fire-recovery-resources/",
+      "result": "October 19 edition confirms public infrastructure and debris assistance and denial of additional individual and mitigation portions; subsequent appeal outcome not established."
+    },
+    {
+      "url": "https://www.codot.gov/news/2026/july2026news/aspen-acres-fire-co165-bridge-rebuild",
+      "result": "July 2 CDOT release confirms temporary bridge restored in under 11 hours."
+    },
+    {
+      "url": "https://www.codot.gov/news/2026/october-2026-news/co165-bridge-replacement-begin-nov2",
+      "result": "October 26 announcement schedules permanent bridge work November 2; completion not established."
+    },
+    {
+      "url": "https://www.govinfo.gov/app/details/FR-2026-09-11/2026-18519",
+      "result": "Federal Register indexed official notice confirms September 1 Public Assistance Only declaration FEMA-4944-DR; full detail page did not render."
+    },
+    {
+      "url": "https://gazette.com/2026/07/17/latest-damage-assessment-of-aspen-acres-fire-lowers-total-homes-destroyed-containment-hits-61/",
+      "result": "Indexed excerpt confirms reported correction from 337 to 319; full page blocked; later reporting varies, no final count inferred."
+    }
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45601513947/artifacts/15015941484",
+    "digest": "sha256:1a19ff068c0a84b952a07fb3a4c1abd3e04927b84332ebae5713233d0b3c887b",
+    "allSixWorkflowsPassed": true,
+    "testsPassed": 193,
+    "unresolvedReferences": 0,
+    "candidateFiles": 438,
+    "archivalSourceErrors": 0,
+    "browserRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45601514069"
+  },
+  "rollback": {
+    "commit": "954f01558279675be73041416262fcf9ab557cff",
+    "liveMarkerChecked": "2026-11-25",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45597715258/artifacts/15014740200",
+    "digest": "sha256:03e11d102ab501f1dcd57fe41d251dfeb966d3dca9b56b4a053bac0e5c321b55",
+    "previousVerifiedFiles": 344,
+    "previousMismatches": 0
+  }
+}
