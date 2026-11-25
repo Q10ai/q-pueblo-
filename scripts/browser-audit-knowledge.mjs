@@ -22,7 +22,7 @@ try{
   const card=page.locator('#knowledge-canonical-budget-2026');
   assert.equal(await card.count(),1);
   assert((await card.innerText()).includes('$128,202,143'));
-  await card.locator('details summary').click();
+  if(!await card.locator('details').evaluate(d=>d.open))await card.locator('details summary').click();
   assert((await card.locator('.qp-authored-body').innerText()).includes('$43,655,487'));
   const link=await card.locator('a[download]').getAttribute('href');
   const download=await fetch(base+link);
@@ -33,6 +33,14 @@ try{
  }
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
+ await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ assert.equal(await page.locator('main > section').first().getAttribute('id'),'rrr','Ask Q must be the first homepage tile');
+ await page.locator('#rrr-query').fill('What happened at Aspen Acres?');
+ await page.locator('#rrr-form button[type=submit]').click();
+ await page.waitForURL('**/v2/kos/ask.html?**');
+ await page.waitForFunction(()=>document.querySelector('#ask-kos-results')?.textContent.includes('319'),{},{timeout:20000});
+ assert((await page.locator('#qified-output').inputValue()).includes('319'),'First tile automatically supplies research');
+ reports.push({rrrFirstTile:true,oneSubmitAnswer:true});
  const link=base+'/v2/kos/ask.html?q='+encodeURIComponent('Pueblo’s 2026 adopted budget: what the ordinance actually authorizes')+'&record='+encodeURIComponent('paper:canonical-budget-2026');
  await page.goto(link,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.querySelector('#ask-kos-results')?.textContent.includes('$128,202,143'),{},{timeout:20000});

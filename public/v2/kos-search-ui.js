@@ -42,7 +42,7 @@
   const top=ranked[0],authoredHit=ranked.find(x=>papers.some(p=>p.id===x.doc.id)&&top&&x.score>=top.score-5);
   const original=exactRequested?selected:(authoredHit||top)?.doc;const matched=window.QPAnswerDelivery?.rank(papers,q,topic,exactRequested?exact:'')||[];const first=matched[0]||original;
   productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related:ranked.map(x=>x.doc).filter(d=>d.id!==first?.id),paper:papers.find(p=>p.id===first?.id)||null,relatedPapers:matched.slice(1),asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
-  if(output){output.value='';copy.disabled=true;save.disabled=true;productStatus.textContent='Choose a product to assemble from the available reading.';}
+  if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;productStatus.textContent='Assembling the available research…';}
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here is the best available information.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
   if(exactRequested)status.textContent=first.id===exact?'Opened the exact published record.':'Opened the exact published record with related published research; index metadata remains distinct.';
