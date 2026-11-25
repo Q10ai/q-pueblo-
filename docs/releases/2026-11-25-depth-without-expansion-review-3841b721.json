@@ -1,0 +1,57 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "3841b72159292ed4a87f5cbff4512e21b55ae271",
+  "reviewDate": "2026-11-25",
+  "scope": "Owner explicitly requested Publish, affirmed I approved, and directed Complete for the described Q Pueblo release. Assistant-assisted bounded source/exposure review and serialization of the owner decision, not independent human factual, legal, professional or comprehensive privacy certification.",
+  "review": [
+    "Exact source is now an ancestor of main; merge commit 268077494fb96e475cad84dc7137d9cb0551aee4 has no file differences from the reviewed source.",
+    "Reviewed the dated educational edition, existing prompt-builder changes, and public homepage projection. The guide describes research methods, not current financial findings or live inference. Original research links and uncertainty remain explicit. No new current civic allegation is asserted by the prompt-depth edition.",
+    "Compared the actual production rollback revision and candidate. Intervening public-knowledge recovery code preserves earlier public records with original dates and explicit limitations; inspected mapping, restricted-content checks and browser-local calculator restoration controls. Restricted-content scanning and assistant review are not comprehensive privacy audits. Earlier civic claims have not been freshly fact-checked.",
+    "Six reported candidate workflows succeeded, including reproducibility, integrity, public beta, browser accessibility, offline reading, KOS retrieval and restored calculator examples. Candidate staging log reports 562 files, 140 historical text-only pages, zero unresolved references and zero archival source errors. The browser audit's synthetic merge revision has the same content as the integrated candidate; exact source CI and package verification are enforced again by the protected release workflow.",
+    "Existing owner accountability roles are retained from the current production approval record; these roles identify the accountable publisher/review owner and are not independent human audit findings. User authorization is transcribed, not an invented signature. TEN_SUMMARY_STREAM with ten summaries and no secondary items requires no per-issue review rows under the existing validator. No live AI or autonomous publication authority is granted."
+  ],
+  "sourceInputs": [
+    {
+      "path": "docs/DEPTH_WITHOUT_EXPANSION_PUBLIC_EDITION.md"
+    },
+    {
+      "path": "public/v2/index.html"
+    },
+    {
+      "path": "public/v2/prompt-builder.js"
+    },
+    {
+      "path": "scripts/project-public-knowledge.mjs"
+    },
+    {
+      "path": "scripts/restore-public-tools.mjs"
+    },
+    {
+      "path": "docs/research/PUBLIC-KNOWLEDGE-RECOVERY-WAVE-2.md"
+    }
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45625023110/artifacts/15026623591",
+    "digest": "sha256:d66cbc0f1abc2f88c6ba7acb299abc2b21cd00804bb24ae1e8e9c25fe0615aa5",
+    "allSixWorkflowsPassed": true,
+    "candidateFiles": 562,
+    "unresolvedReferences": 0,
+    "browserRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45625022909",
+    "runs": [
+      45625022640,
+      45625022834,
+      45625022575,
+      45625022684,
+      45625023110,
+      45625022909
+    ]
+  },
+  "rollback": {
+    "commit": "e1aa93175969d26bfd0f8456b37f50c352ba369b",
+    "liveMarkerChecked": "2026-11-25",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45606376984/artifacts/15018345511",
+    "digest": "sha256:a270938874d5d86ac67f8cd9d5ba8f274c51b7be6e85ce8a84b5ae30c916ac9c",
+    "previousVerifiedFiles": 512,
+    "previousMismatches": 0
+  }
+}
