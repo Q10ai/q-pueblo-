@@ -189,7 +189,7 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
    // Entity spelling in existing HTML can differ; use exact anchor and heading span.
    const re=new RegExp('(<article id="'+target.anchor+'" class="kos-topic-panel"><h3>[\\s\\S]*?<\\/h3>)');
    assert(re.test(html),'Missing exact insertion anchor '+target.anchor);
-   html=html.replace(re,'$1<div class="qp-knowledge-stack" data-knowledge-topic="'+esc(key)+'"><h4 class="qp-knowledge-kicker">What our research already establishes</h4>'+cards+'</div>');
+   html=html.replace(re,(_match,heading)=>heading+'<div class="qp-knowledge-stack" data-knowledge-topic="'+esc(key)+'"><h4 class="qp-knowledge-kicker">Findings and analysis from our research</h4>'+cards+'</div>');
    rendered+=rows.length;
   }
   write(file,html);
