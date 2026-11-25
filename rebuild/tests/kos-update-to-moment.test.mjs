@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=p=>fs.readFileSync('public'+p,'utf8');
+const data=JSON.parse(read('/v2/data/qp-update-to-moment-2026-11-24.json'));
+test('KOS update layer preserves historical baseline, dated evidence and uncertainty',()=>{const page=read('/v2/kos/kos.html'); assert.equal(data.updates.length,8);assert.equal(data.policy.automaticPublication,false);assert.equal(data.mode,'MANUAL_SOURCE_PASS_NOT_LIVE_CRAWLER');assert(page.indexOf('id="update-to-the-moment"')>page.indexOf('id="methods"'));assert(page.includes('/v2/data/qp-update-to-moment-2026-11-24.json'));for(const r of data.updates){assert(r.unknown&&r.authority&&r.leap&&r.reviewDue>=data.edition);assert(r.sourceIds.every(id=>data.sources[id]));assert(page.includes('id="delta-'+r.id+'"'));for(const route of r.routes)assert(fs.existsSync('public'+route.split('#')[0]),route);}assert.equal(data.updates.find(x=>x.id==='city-budget-2027').state,'REPORTED_ADOPTION');assert.equal(data.updates.find(x=>x.id==='county-budget-2027').state,'PRIMARY_RECHECK');});
+test('Update navigation preserves ten featured summaries and does not manufacture a new homepage entrance',()=>{const now=read('/v2/now.html');assert(now.includes('/v2/kos/kos.html#update-to-the-moment'));assert.equal((now.match(/class="change-card answer-card"/g)||[]).length,10);assert(read('/v2/kos/history.html').includes('/v2/kos/kos.html#update-to-the-moment'));assert(read('/v2/kos/ask.html').includes('/v2/kos/kos.html#update-to-the-moment'));});
