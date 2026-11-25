@@ -168,6 +168,13 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  const current=read(f.path); const patched=current.replaceAll('href="/'+jailLegacy+'"','href="/'+jailCurrent+'"');
  if(patched!==current)write(f.path,patched);
 }
+// Preserve the legacy source texts and add navigation only in the public projection.
+for(const legacy of ['be-ready-pueblo.html','report-aspen-recovery.html','report-aspen-recovery-costs.html','now.html']){
+ if(!fs.existsSync(path.join(out,legacy)))continue;
+ const page=read(legacy);
+ const block='<section><h2>Aspen Acres: Beyond the Fire</h2><p>Explore the major regional historical event, ongoing recovery, preparedness and AI learning.</p><p><a href="/v2/research/aspen-acres.html">Open the complete historical investigation</a></p></section>';
+ write(legacy,page.replace('</main>',block+'</main>'));
+}
 // Add a consistent Qified product entry to published subject and reading pages.
 for(const f of fileHashes(path.join(out,'v2')).filter(x=>/^(?:v2\/kos\/|v2\/read\/)[a-z0-9-]+\.html$/.test(x.path)&&!['v2/kos/ask.html','v2/kos/index.html','v2/kos/sources.html'].includes(x.path))){
  const page=read(f.path);

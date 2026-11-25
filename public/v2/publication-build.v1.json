@@ -136,11 +136,11 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "33b2a363bd0380c128e86adf62ef2799d1d8bc86552fe9829beb3379a352e1b1"
+      "sha256": "05250c1d75d4ebd1935f543a132ca0288622a342192650a86959974b5d41a361"
     },
     {
       "file": "v2/now.html",
-      "sha256": "4ab964aa07050099e234283521ec5b2202ecd9963140174fa1c179ef14a7ff8e"
+      "sha256": "dbd8923beaeb31e823d3d411cb2665fcb5bba9defeb52598783bab32977e29e6"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
@@ -157,6 +157,10 @@
     {
       "file": "v2/research/municipal-jail-2026-11-24.html",
       "sha256": "ffc83f5df1aa7d201c1ab414b5c7c96eab96a7c0e76fabe1e9b77891f4148817"
+    },
+    {
+      "file": "v2/research/aspen-acres.html",
+      "sha256": "b98442ecfb4f0ceee13a5f5a4900ea56e5d6f1ab8b3f641ae9cd0dba746f1b9b"
     }
   ]
 }
