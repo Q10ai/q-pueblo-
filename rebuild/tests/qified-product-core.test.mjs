@@ -30,3 +30,5 @@ test('UTM briefs carry relevant source states, dated gaps and recheck status wit
  const paper={id:doc.id,text:'Exact authored research bytes.\n',abstract:'Original abstract'};
  assert.equal(build({kind:'paper',question:'budget',doc,paper,moment}).text,paper.text);
 });
+
+test('missing UTM update retains available full baseline',()=>{const doc={id:'paper:aspen-acres',title:'Aspen Acres',url:'/v2/research/aspen-acres.html',edition:'2026-11-25'};const paper={...doc,abstract:'Dated recovery findings',text:'Complete historical recovery analysis.',download:'/v2/research/aspen-acres.txt'};const r=build({kind:'update',question:'Aspen Acres',doc,paper,moment:{schema:'qp.kos.update-to-moment.v1',edition:'2026-11-24',updates:[]}});assert.equal(r.state,'DATED_BASELINE_ONLY');assert.match(r.text,/Complete historical recovery analysis/);assert.match(build({kind:'mini',question:'Aspen Acres',doc,paper}).text,/Complete historical recovery analysis/);});

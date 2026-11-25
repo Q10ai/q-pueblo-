@@ -1,0 +1,39 @@
+/* Answer-first selection of existing public research, not live research. */
+(function(root){
+'use strict';
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const stop=new Set('a an and are about at can could did do does for from get has have how i in is it me more much my of on or our please show tell the their this to was were what when where which who why will with would you your pueblo regional research report information latest current update know'.split(' '));
+const words=s=>[...new Set(norm(s).split(' ').filter(x=>x.length>2&&!stop.has(x)))];
+const valid=p=>p&&/^paper:[a-z0-9-]+$/.test(p.id)&&typeof p.title==='string'&&typeof p.abstract==='string'&&typeof p.text==='string'&&/^\/v2\/(?:research|kos)\/[a-z0-9/-]+\.html(?:#[a-z0-9-]+)?$/.test(p.url)&&/^\/v2\/research\/[a-z0-9/-]+\.txt$/.test(p.download);
+const exact={'connected:reg-025':['paper:aspen-acres','paper:aspen-research-02','paper:aspen-cascade-01','paper:aspen-money-01','paper:aspen-products-01'],'connected:reg-007':['paper:project-falcon-2026-11-24','paper:pueblo-production-falcon-2026'],'connected:safe-006':['paper:municipal-jail-2026-11-24','paper:living-jail-lifecycle'],'connected:fisc-001':['paper:county-budget-recovery-2026','paper:living-county-fiscal'],'connected:heal-001':['paper:living-gap-healthcare-4','paper:living-gap-healthcare-6']};
+const families=[[/\baspen acres\b|\bburn scar\b/,p=>/^paper:aspen-/.test(p.id)||/aspen|burn scar/i.test(p.title)],[/\bfalcon\b|\blittle leaf\b/,p=>/falcon|little leaf|production/i.test(p.title)],[/\bjail\b|\bdetention\b/,p=>/jail|detention|municipal enforcement/i.test(p.title)],[/\bcounty\b.*\b(budget|fiscal|pension|audit)\b/,p=>/county.*(budget|fiscal|pension|financial|audit)|commissioner/i.test(p.title)],[/\bblack hills\b|\belectricity\b|\belectric rates\b/,p=>/energy|electric|black hills|utility/i.test(p.title)]];
+function rank(papers,q,topic='',id=''){
+ const pool=papers.filter(valid),by=new Map(pool.map(p=>[p.id,p]));
+ if(by.has(id))return [by.get(id)];
+ const fixed=(exact[id]||[]).map(k=>by.get(k)).filter(Boolean);if(fixed.length)return fixed;
+ const t=families.find(([re])=>re.test(norm(q+' '+topic)))?.[1],query=words(q),context=words(topic);
+ if(!query.length&&!context.length)return [];
+ const hits=(t?pool.filter(t):pool).map(p=>{
+  const title=new Set(words(p.title)),a=new Set(words(p.abstract)),k=new Set(words(p.keywords));
+  const h=query.filter(w=>title.has(w)).length,b=query.filter(w=>a.has(w)).length,c=context.filter(w=>title.has(w)).length;
+  if(!t&&id&&h<Math.min(2,query.length))return null;
+  if(!t&&!id&&h+b<Math.max(1,Math.ceil(query.length*.6)))return null;
+  if(!t&&!id&&!h&&b<2)return null;
+  const score=h*12+b*3+query.filter(w=>k.has(w)).length+c*2+(norm(p.title)===norm(q)?100:0);
+  return {p,score};
+ }).filter(x=>x&&x.score>0).sort((a,b)=>b.score-a.score||a.p.title.localeCompare(b.p.title));
+ if(/\baspen acres\b/.test(norm(q))&&query.every(w=>['aspen','acres','fire','long','term','recovery','shock','absorption'].includes(w))&&by.has('paper:aspen-acres'))return [by.get('paper:aspen-acres'),...hits.filter(x=>x.p.id!=='paper:aspen-acres').map(x=>x.p)].slice(0,5);
+ return hits.filter(x=>x.score>=hits[0]?.score*.55).slice(0,5).map(x=>x.p);
+}
+async function loadPapers(fetcher=fetch){
+ const defs=[['/v2/research-papers.v1.json','qp.kos.authored-papers.v1'],['/v2/research/aspen-acres-packets.v1.json','qp.aspen.public-packets.v1'],['/v2/research/knowledge-editions.v1.json','qp.public-knowledge-editions.v1']];
+ const items=await Promise.all(defs.map(async ([url,schema])=>{try{const r=await fetcher(url,{credentials:'omit'});if(!r.ok)return [];const j=await r.json();return j.schema===schema&&Array.isArray(j.papers)?j.papers.filter(valid):[];}catch{return [];}}));
+ return [...new Map(items.flat().map(p=>[p.id,p])).values()];
+}
+function updates(ledger,q,topic,docs=[]){
+ const aliases={'city-budget-2027':/\bcity budget\b|\bcity of pueblo budget\b/,'county-budget-2027':/\bcounty\b.*\b(budget|fiscal|audit)\b/,'municipal-jail':/\bjail\b|\bdetention\b/,'regional-jobs-coordination-2027':/\bfalcon\b|\blittle leaf\b/,'energy-rate-2027':/\bblack hills\b|\belectric\b|\belectricity\b/,'public-trust-transition-2027':/\bpublic trust\b|\bcounty audit\b|\bfinancial oversight\b/,'sheriff-staffing-2027':/\bsheriff\b.*\b(staff|layoffs|workforce|budget)\b/,'housing-waitlists':/\bhousing\b.*\b(assistance|waiting|waitlist|apartments)\b/};
+ const routes=new Set(docs.filter(d=>d?.url).map(p=>p.url.split('#')[0]));
+ return (ledger?.updates||[]).filter(r=>Array.isArray(r.routes)&&(r.routes.some(u=>routes.has(u.split('#')[0])&&u.includes('/research/'))||aliases[r.id]?.test(norm(q+' '+topic)))).slice(0,4);
+}
+const api={rank,loadPapers,updates};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
+})(typeof window==='undefined'?globalThis:window);

@@ -22,11 +22,11 @@
  const status=(name,value)=>{const p=el('p');p.append(el('strong',name+': '),el('span',value||'Not established in this record'));root.append(p);};
  const section=(name)=>add(root,'h2',name);
  if(!okay){view('Choose a Pueblo research record','Use the public list to open an issue or organization.');const p=el('p');link(p,'/v2/index.html#pueblo-index','Browse available public records');root.append(p);return;}
- const [kind,id]=key.split(':');
+ const [kind,id]=key.split(':');const loadResearch=window.QPAnswerDelivery?.loadPapers()||Promise.resolve([]);
  Promise.all([
   fetch('/data/q-pueblo-issue-index-2026-11-09.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('historical record unavailable');return r.json();}),
   fetch('/data/qp-three-hop-2026-11-13.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw Error('connected records unavailable');return r.json();})
- ]).then(([historical,connected])=>{
+ ]).then(async ([historical,connected])=>{
   if(historical.schema!=='qp-issue-index-v1'||!Array.isArray(historical.issues)||!Array.isArray(connected.issues)||!Array.isArray(connected.entities))throw Error('Unsupported register');
   if(kind==='historical'){
    const r=historical.issues.find(x=>x.id===id);if(!r)throw Error('No matching record');
@@ -58,6 +58,11 @@
    add(root,'p','An indexed association is not proof that this group controls the issue or made a decision. Check dated public records for a specific role.');
    ask(r.name);
   }
-  const d=el('details'),s=el('summary','Technical record key');d.append(s,el('p',key));root.append(d);
+  const papers=await loadResearch;const matches=window.QPAnswerDelivery?.rank(papers,h.textContent,'',key)||[];
+  const old=el('details');old.append(el('summary','Earlier index metadata, source leads and outstanding evidence'),...root.childNodes);
+  const form=el('form');form.className='qp-followup-form';form.action='/v2/kos/ask.html';form.method='get';const label=el('label','Ask about this topic');const input=el('input');input.type='search';input.name='q';input.maxLength=180;input.required=true;input.placeholder='What else would you like to know?';label.append(input);const context=el('input');context.type='hidden';context.name='topic';context.value=h.textContent.slice(0,180);const button=el('button','Ask Q');button.type='submit';form.append(label,context,button);root.append(form);
+  if(matches.length){add(root,'h2','What our research already establishes');add(root,'p','Related dated Q Pueblo findings supplement this earlier index; they do not certify its premises.');for(const [i,p] of matches.entries()){const a=el('article');a.className='qp-knowledge-reading';add(a,'h3',p.title);add(a,'p',p.abstract);add(a,'p',p.edition+' · '+p.status).className='micro';if(i===0)add(a,'div',p.text).className='qp-authored-body';else{const d=el('details');const b=el('div',p.text);b.className='qp-authored-body';d.append(el('summary','Full related research'),b);a.append(d);}const refs=el('p');link(refs,p.url,'Supporting research');refs.append(document.createTextNode(' · '));link(refs,p.download,'Download research');a.append(refs);root.append(a);}}
+  else add(root,'p','No substantive published reading is confidently mapped to this exact index entry. No finding is invented.');
+  root.append(old);const d=el('details'),s=el('summary','Technical record key');d.append(s,el('p',key));root.append(d);
  }).catch(()=>{view('Research record unavailable','The original public dataset or this exact record could not be opened. We have not invented missing information.');const p=el('p');link(p,'/v2/library.html','Search the published research library');root.append(p);});
 })();

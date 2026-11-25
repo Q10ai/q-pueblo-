@@ -27,9 +27,9 @@
  const shownCategories=new Set();
  function run(){
   if(!ready)return;
-  const q=input.value.trim().slice(0,180);
+  const q=input.value.trim().slice(0,180);const topic=(params.get('topic')||'').slice(0,180);
   local.replaceChildren();wide.replaceChildren();
-  if(!q){productContext=null;if(output){output.value='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
+  if(!q){productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
   const hits=window.QPLibrarySearch.search(research,q,'',18);
   const exact=params.get('record');
   const exactRequested=Boolean(exact&&input.value.trim()===(params.get('q')||'').trim());
@@ -40,19 +40,19 @@
   const ranked=hits.hits.slice().sort((a,b)=>(b.score+(relevant(b.doc)?5:0))-(a.score+(relevant(a.doc)?5:0)));
   // Prefer an authored paper only if it matched the search and is close to the best relevance score.
   const top=ranked[0],authoredHit=ranked.find(x=>papers.some(p=>p.id===x.doc.id)&&top&&x.score>=top.score-5);
-  const first=exactRequested?selected:(authoredHit||top)?.doc;
-  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related:ranked.map(x=>x.doc).filter(d=>d.id!==first?.id),paper:papers.find(p=>p.id===first?.id)||null,asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
+  const original=exactRequested?selected:(authoredHit||top)?.doc;const matched=window.QPAnswerDelivery?.rank(papers,q,topic,exactRequested?exact:'')||[];const first=matched[0]||original;
+  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related:ranked.map(x=>x.doc).filter(d=>d.id!==first?.id),paper:papers.find(p=>p.id===first?.id)||null,relatedPapers:matched.slice(1),asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
   if(output){output.value='';copy.disabled=true;save.disabled=true;productStatus.textContent='Choose a product to assemble from the available reading.';}
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here is the best available information.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
-  if(exactRequested)status.textContent='Opened the exact published record.';
-  if(!first){renderMoment(q,null);return;}
+  if(exactRequested)status.textContent=first.id===exact?'Opened the exact published record.':'Opened the exact published record with related published research; index metadata remains distinct.';
+  if(!first){renderMoment(q,null);refreshProduct();return;}
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const paper=papers.find(x=>x.id===first.id);
   const answer=section('What Q Pueblo knows');
   if(paper){
    answer.append(el('p',paper.abstract),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
-   if(!paper.id.startsWith('paper:aspen-')){const detail=el('details');detail.append(el('summary','Read the complete authored research here'));const body=el('div',paper.text);body.className='qp-authored-body';detail.append(body);answer.append(detail);}
+   const body=el('div',paper.text,'qp-authored-body');answer.append(body);
    const p=el('p');p.append(link(paper.url,'Read the full research paper'));p.append(document.createTextNode(' · '));p.append(link(paper.download,'Download the complete paper'));answer.append(p);
   }else if(featuredAnswer?.publicAnswer){
    answer.append(el('p',featuredAnswer.publicAnswer.answer));
@@ -66,7 +66,7 @@
     const li=el('li');li.append(link(src.url,src.title+' — '+src.publisher,true));sources.append(li);
    }
    evidence.append(el('h3','Original sources'),sources);
-   const detail=el('details'),summary=el('summary','Evidence and sources');detail.append(summary,evidence);answer.append(detail);
+   answer.append(evidence);
    answer.append(el('p','Published research edition: '+featuredAnswer.asOf+' · '+featuredAnswer.stateLabel,'micro'));
   }else if(productContext.record){
    const r=productContext.record;
@@ -81,7 +81,10 @@
    answer.append(el('p','This result is an indexed reading, not an authored answer. Open the original publication to read its available substantive findings.'));
    answer.append(el('p','Earlier record, not a new live fact-check.','micro'));
   }
+  const follow=el('form',undefined,'qp-followup-form');follow.action='/v2/kos/ask.html';follow.method='get';const label=el('label','Ask another question about this topic');const field=el('input');field.type='search';field.name='q';field.required=true;field.maxLength=180;field.placeholder='Costs, history, consequences, alternatives…';label.append(field);const context=el('input');context.type='hidden';context.name='topic';context.value=(topic||first.title).slice(0,180);const submit=el('button','Ask Q');submit.type='submit';follow.append(label,context,submit);answer.insertBefore(follow,answer.children[1]||null);
+  if(matched.length>1){const more=section('Connected findings');for(const p of matched.slice(1)){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('p',p.abstract));const d=el('details');d.append(el('summary','Full related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));more.append(article);}}
   const record=el('p');record.append(link(first.url,'Read the matching information'));answer.append(record);
+  if(exactRequested&&original&&original.id!==first.id)answer.append(link(original.url,'Earlier index record and source leads'));
   if(productContext.related.length){
    const related=section('Other related information'),ul=el('ul');
    for(const doc of productContext.related.slice(0,7)){const li=el('li');li.append(link(doc.url,doc.title));ul.append(li);}
@@ -93,28 +96,20 @@
    for(const row of sourceLeads){const li=el('li');li.append(link(row.url,row.title+' — '+row.publisher,true));ul.append(li);}
    d.append(ul);sec.append(d);
   }
-  renderMoment(q,first);
+  renderMoment(q,first);refreshProduct();
  }
  function renderMoment(q,first){
   if(!utm)return;
-  const hits=window.QPLibrarySearch.search(utmSearch,q,'',4).hits;
-  const matches=new Map(hits.map(x=>[x.doc.id,utm.updates.find(r=>r.id===x.doc.id)]));
-  if(first){
-   const issue=String(first.id||'').split(':').pop();
-   for(const r of utm.updates){
-    if(r.id===issue||r.routes.includes(first.url)||r.routes.some(u=>u.split('#')[0]===first.url&&u.includes('/research/')))matches.set(r.id,r);
-   }
-  }
-  const rows=[...matches.values()].filter(Boolean).slice(0,4);
-  if(!rows.length)return;
+  const rows=window.QPAnswerDelivery?.updates(utm,q,params.get('topic')||'',[first,...(productContext?.relatedPapers||[])].filter(Boolean))||[];
   if(productContext)productContext.moment={...utm,updates:rows};
+  if(!rows.length){const sec=section('Update to the Moment');sec.append(el('p','No topic-specific change is recorded in the '+utm.edition+' update ledger. The dated research above is the available baseline; this does not establish that nothing has changed.'));return;}
   const sec=section('Update to the Moment');
   sec.append(el('p','Dated update edition: '+utm.edition+' (Mountain Time). These are the last recorded source checks, not live retrieval. Older research remains available.'));
   const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const date=Object.fromEntries(day.map(p=>[p.type,p.value]));
   const today=date.year+'-'+date.month+'-'+date.day;
   for(const row of rows){
-   const detail=el('details');detail.append(el('summary',row.title+' — '+row.state.toLowerCase().replaceAll('_',' ')));
+   const detail=el('details');detail.open=true;detail.append(el('summary',row.title+' — '+row.state.toLowerCase().replaceAll('_',' ')));
    detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Next research: '+row.leap));
    detail.append(el('p',today>=row.reviewDue?'Recheck due: '+row.reviewDue+'; do not assume this is current.':'Recheck target: '+row.reviewDue,'micro'));
    const p=el('p');p.append(link('/v2/kos/kos.html#delta-'+row.id,'Read dated evidence and source links'));detail.append(p);sec.append(detail);
@@ -149,7 +144,6 @@
     shownCategories.add(c.id);
     const option=el('option',c.label);option.value=c.id;category.append(option);
    }
-   ready=true;run();
    // Optional, locally published, revisioned update ledger. Never blocks ordinary search.
    try{
     const index=await fetch('/v2/data/qp-update-to-moment-index.v1.json',{credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null);
@@ -163,7 +157,7 @@
    // Reuse public registers; missing enrichment must not break ordinary search.
    const optional=[['historical','/data/q-pueblo-issue-index-2026-11-09.json'],['graph','/data/qp-three-hop-2026-11-13.json'],['subjects','/v2/subjects.v1.json']];
    await Promise.allSettled(optional.map(async ([key,url])=>{const res=await fetch(url,{credentials:'omit'});if(res.ok)recordData[key]=await res.json();}));
-   if(!output?.value)run();
+   ready=true;run();
   }catch{status.textContent='Published research is temporarily unavailable. Q Pueblo will not invent an answer.';}
  }
  form.addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);run();});
@@ -204,15 +198,11 @@
    wide.replaceChildren();wide.append(el('p','External source metadata could not be retrieved. No findings were generated.'));
   }finally{discover.disabled=false;}
  });
+ function refreshProduct(){if(!output||!window.QPQifiedProduct||!productContext)return;const p=window.QPQifiedProduct.build({...productContext,question:input.value,kind:$('qified-kind').value});output.value=p.text;copy.disabled=save.disabled=!p.text;const readable=$('qified-readable');if(readable)readable.textContent=p.text;productStatus.textContent=p.state==='DATED_BASELINE_ONLY'?'Latest available research baseline; no topic-specific update recorded.':p.state==='EVIDENCE_GAP'?'Evidence gap; no factual report invented.':p.text?'Ready to read, copy or download.':'Enter a question first.';}
  if(output&&window.QPQifiedProduct){
-  $('qified-build').addEventListener('click',()=>{
-   if(!ready){productStatus.textContent='Published readings are not available yet.';return;}
-   clearTimeout(timer);run();
-   const product=window.QPQifiedProduct.build({...productContext,question:input.value,kind:$('qified-kind').value});
-   output.value=product.text;copy.disabled=save.disabled=!product.text;
-   productStatus.textContent=product.state==='DATED_UPDATE_BRIEF'?'Dated update brief ready to copy or download.':product.state==='PORTABLE_PROMPT'?'Reusable prompt ready. You choose where to use it.':product.state==='EVIDENCE_GAP'?'Evidence gap recorded; no factual report invented.':product.text?'Provisional product ready to copy or download.':'Enter a question first.';
-  });
-  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.value);productStatus.textContent='Product copied.';}catch{output.focus();output.select();productStatus.textContent='Use your browser’s Copy command.';}});
+  $('qified-build').addEventListener('click',()=>{if(!ready){productStatus.textContent='Published research is loading.';return;}clearTimeout(timer);run();});
+  $('qified-kind').addEventListener('change',refreshProduct);
+  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.value);productStatus.textContent='Product copied.';}catch{output.hidden=false;output.focus();output.select();productStatus.textContent='Use your browser’s Copy command.';}});
   save.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='qified-pueblo-product.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
  }
  load();

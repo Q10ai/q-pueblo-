@@ -31,7 +31,7 @@
   }
   return null;
  }
- function build({kind,question,doc=null,featured=null,record=null,paper=null,related=[],asOf='',comparisonPlace='',sourceLeads=[],moment=null}){
+ function build({kind,question,doc=null,featured=null,record=null,paper=null,related=[],asOf='',comparisonPlace='',sourceLeads=[],moment=null,relatedPapers=[]}){
   const ctx=record&&record.id===doc?.id?record:null;
   if(featured?.id!==doc?.id)featured=null;
 
@@ -62,7 +62,11 @@
    }
   }
   if(kind==='update'){
-   if(!momentRows.length)return {state:'EVIDENCE_GAP',text:'No relevant dated UTM record was matched. This does not establish that nothing has changed. Check the original sources or choose another research product.'};
+   if(!momentRows.length){
+    if(!paper&&!featured?.publicAnswer)return {state:'EVIDENCE_GAP',text:'No relevant dated UTM record or substantive published baseline was matched. This does not establish that nothing has changed.'};
+    const base=build({kind:'brief',question,doc,featured,record,paper,related,relatedPapers,asOf,comparisonPlace,sourceLeads,moment:null});
+    return {state:'DATED_BASELINE_ONLY',text:'LATEST AVAILABLE RESEARCH BASELINE — no topic-specific change is recorded'+(moment?.edition?' in the '+moment.edition+' update ledger':'')+'. This is not a live check and does not establish that nothing has changed.\n\n'+base.text};
+   }
    appendMoment();
    lines.push('Product state: recorded update brief; no new live research, automated decision, or publication.');
    return {state:'DATED_UPDATE_BRIEF',text:lines.join('\n\n')};
@@ -86,7 +90,7 @@
   if(paper?.id===doc.id&&typeof paper.abstract==='string'){
    lines.push('Findings from the authored research: '+paper.abstract);
    lines.push('Complete research paper: '+link(paper.url),'Download: '+link(paper.download));
-   if(['brief','learn','prepare','options'].includes(kind))lines.push('Complete available authored content:\n'+paper.text);
+   if(['mini','brief','learn','prepare','options'].includes(kind))lines.push('Complete available authored content:\n'+paper.text);
   }else if(featured?.id===doc.id&&featured.publicAnswer){
    const a=featured.publicAnswer;
    lines.push('Answer: '+clean(a.answer),'Why it matters: '+clean(a.impact));
@@ -129,6 +133,7 @@
   if(kind==='options'&&!hasOptions&&!paper){
    lines.push('Comparison gap: the matched published reading does not contain structured, source-linked alternatives. No options or rankings have been invented. To compare real choices, collect authority, costs, expected benefits, downsides, dependencies and evidence for each.');
   }
+  if(relatedPapers.length){lines.push('Connected findings:');for(const p of relatedPapers.slice(0,4))if(typeof p.abstract==='string'&&link(p.url))lines.push(clean(p.title,300)+'\n'+p.abstract+'\n'+link(p.url));}
   if(link(doc.url))lines.push('Read the complete published entry: '+link(doc.url));
   if(['brief','learn','prepare','options'].includes(kind)&&related.length)lines.push('Related readings (relevance is not independent corroboration):\n'+related.filter(d=>link(d.url)).slice(0,12).map(d=>'- '+clean(d.title,250)+' — '+link(d.url)).join('\n'));
   if(['brief','learn','prepare','options'].includes(kind)&&sourceLeads.length)lines.push('Additional discovery leads (not proof of this claim):\n'+sourceLeads.filter(s=>link(s.url)).slice(0,7).map(s=>'- '+clean(s.title,250)+' — '+link(s.url)).join('\n'));
