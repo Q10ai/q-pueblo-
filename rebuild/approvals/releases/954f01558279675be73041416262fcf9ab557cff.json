@@ -1,0 +1,15 @@
+{
+  "schema": "qp.human-publication-approval.v1",
+  "commit": "954f01558279675be73041416262fcf9ab557cff",
+  "decision": "APPROVED",
+  "publisher": "Cindy",
+  "editorialReviewer": "Cindy",
+  "privacyReviewer": "Cindy",
+  "rollbackOwner": "Cindy",
+  "approvedAt": "2026-11-25T10:43:01Z",
+  "rollbackCommit": "8592b86289a0573f95007ef8a19269f07f06e94f",
+  "rollbackReadbackReceipt": "sha256:d68c7b322418069bdc11ebbf200a3a1aafb2cdc98350a6a6f2fe6cbe43c64c7d",
+  "engineeringReceipt": "sha256:5d9a5a2d29a9b4179fdd7b57f5d7b162d0fad6f736c3b15096cbbee7d37fe5e5",
+  "sourceReviewReceipt": "sha256:d89d0d0fb7c94704c7cee0b1c2844f0559910b3fec84b962ecb3bd87f1d04859",
+  "issueReviews": []
+}
