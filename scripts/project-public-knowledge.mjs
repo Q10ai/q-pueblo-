@@ -110,6 +110,58 @@ const aspenSubjects={
  information:['media:5','ai:7'],ai:['ai:7','kos:4'],business:['economy:4'],stories:['history:6'],
  governance:['governance:5'],products:['solutions:2','ai:8'],learning:['education:6']
 };
+// Recovered public editions, not new factual verification. Explicit subtopic mappings.
+const supplemental=[
+ ['ai-education','AI in Education','Pueblo has documented educational AI initiatives',['education:3','education:5','ai:4','ai-rights:3']],
+ ['ai-learn','AI, QIFY and the Future: Learning Center','AI produces model outputs',['ai:2','ai:5','ai:3','education:6','ai-rights:3']],
+ ['ai-citizen-learning','AI Education for Everyone','Follow school rules',['education:6','ai:5','social:6']],
+ ['ai-readiness','Is Pueblo ready for the AI era?',"Pueblo County's emergency management office",['ai:6','ai:2','energy:5']],
+ ['ai-world','AI and Our World','Ask who authorizes a system',['ai-rights:4','ai-rights:1','ai:6','state-federal:1']],
+ ['culture-learning','Learn Pueblo through its culture','Earlier research traces the Leonardo funding proposal',['culture:1','culture:5','solutions:3','solutions:4']],
+ ['museums-culture','Pueblo Museums and Culture: regional institutions and public value',"Pueblo is facing two connected decisions",['culture:1','culture:3','culture:4','culture:5','culture:6','infrastructure:3']],
+ ['learn-pueblo','Learn Pueblo: regional history, people and landscape',"Pueblo's history did not begin",['history:1','history:2','history:3','history:5','places:1','environment:2']],
+ ['regional-assurance','Regional resilience and knowledge center','Distinguish ordinances',['law:1','law:2','law:4','housing:3','housing:1','safety:4']],
+ ['report-black-hills-rate-case-2026','Black Hills Energy: rate case and household affordability','The proposed rate change is not approved',['energy:6','energy:3']],
+ ['surveillance-accountability','Surveillance in Pueblo: technology, costs and oversight','The records describe more than one technology arrangement',['safety:6','ai-rights:1','law:2','governance:10']],
+ ['water-security','Water: rights, drought and infrastructure','Understand your own utility',['water:1','water:3','water:4']],
+ ['digital-twins','Digital Twins: real systems, models and feedback','A digital twin represents a real asset',['ai:2','ai:6','places:4']],
+ ['who-governs','Who governs? Offices and responsibilities','Find the people serving in public and professional roles',['governance:6','state-federal:5']],
+ ['creative-future','Pueblo Marketing and Creative Suite','Concept roadmap',['economy:10','culture:6']],
+ ['resilience','Regional resilience and future readiness','From the 2026 Aspen Acres fire',['state-federal:3','state-federal:4','social:2','energy:5']]
+];
+const caseTargets={
+ 'case-fiber':['infrastructure:5','media:4','ai:3'],
+ 'case-library-ai':['ai-rights:1','education:6','ai:4'],
+ 'case-library-finance':['money:1','infrastructure:3'],
+ 'case-rail':['infrastructure:2','history:3'],
+ 'case-rail-fire':['environment:1','environment:4'],
+ 'case-school-governance':['education:2','governance:3'],
+ 'case-trail':['recreation:5','infrastructure:1'],
+ 'case-wastewater':['water:6','healthcare:3']
+};
+// Exact existing article headings, not newly written research. Keep source text and links.
+const chapterTargets=[
+ ['learn-pueblo','Before the trading post','indigenous-history',['history:1']],
+ ['learn-pueblo','1842–1854 • El Pueblo','trading-post',['history:2']],
+ ['learn-pueblo','Four towns become Pueblo','four-towns',['history:2','places:1']],
+ ['learn-pueblo','1872 • Railroads and the State Fair','rail-state-fair',['history:3','culture:6']],
+ ['learn-pueblo','Industry, migration and workers','industry-labor',['history:3','economy:5']],
+ ['learn-pueblo','Workers and families','workers-families',['history:5']],
+ ['learn-pueblo','Historic neighborhoods and homes','historic-neighborhoods',['places:1','history:5']],
+ ['learn-pueblo','River and wetland habitats','wetland-habitats',['environment:2','water:1']],
+ ['learn-pueblo','Prairie and pollinators','prairie-pollinators',['environment:2','agriculture:6']],
+ ['museums-culture','Chile & Frijoles Festival','chile-festival',['agriculture:1','culture:6']],
+ ['museums-culture','Colorado State Fair & Fiesta Day','state-fair',['culture:4','culture:6']],
+ ['museums-culture','Pueblo Municipal Band','municipal-band',['culture:3']],
+ ['museums-culture','Slovenian heritage and Saint Mary\'s Slovenian Society','slovenian-heritage',['culture:2','culture:4']],
+ ['museums-culture','Buell Children’s Museum','children-museum',['recreation:1','culture:1']],
+ ['museums-culture','Nature & Wildlife Discovery Center (related science asset)','nature-center',['recreation:5','environment:2']],
+ ['ai-learn','AI in healthcare','ai-healthcare',['healthcare:1','ai:2']],
+ ['ai-learn','College and career learners','college-careers',['education:3','ai:5']],
+ ['ai-learn','Families and children','ai-families',['ai-rights:3','education:6']],
+ ['ai-learn','AI infrastructure, energy and water','ai-infrastructure',['energy:4','infrastructure:8']]
+];
+
 export function projectKnowledge({sourceRoot,stageRoot,read,write}){
  const canonical=readJSON(sourceRoot,'data/qp-current-reports.json'),earlier=readJSON(sourceRoot,'data/qp-living-research-discovery-2026-11-19.json');
  const subjects=readJSON(sourceRoot,'v2/subjects.v1.json').subjects;
@@ -153,6 +205,40 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
   const source=fs.readFileSync(path.join(sourceRoot,r.route),'utf8'),x=historicalText(source);
   register({id:'paper:living-'+r.id,title:r.title,summary:x.lead,body:x.body,status:'Earlier public living research text; '+r.edition+'. '+(r.review||r.status||'Original limitations remain in the text.')+' Original forms, scripts and dynamic tools are not restored by this text migration. Not reverified.',edition:r.edition||earlier.asOf,sourcePath:r.route,sourceHash:sha(source),refs:x.sources,targets:living[r.id],kind:'living-public-text',originalRoute:'/'+r.route});
  }
+ // Verify the earlier Qified collection is already represented by its canonical successors.
+ const qified=readJSON(sourceRoot,'data/q-pueblo-qified-reports-v2-2026-11-09.json');
+ for(const q of qified.reports)assert.deepEqual(q,canonical.reports.find(r=>r.id===q.id),'Earlier Qified edition differs; reconcile rather than overwrite');
+ const oldCase=readJSON(sourceRoot,'data/q-pueblo-public-case-summaries.json');
+ for(const c of oldCase.caseSummaries){
+  assert(/^archive\/case-[a-z-]+-q10asi-2026-11-10\.md$/.test(c.localDownload),'Unexpected public case path');
+  const source=fs.readFileSync(path.join(sourceRoot,c.localDownload),'utf8');
+  assert(source.includes(c.storySummary)&&source.length>1000,'Case capture differs from its recorded story');
+  const refs=[...new Set([...source.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map(m=>publicURL(m[1])).filter(Boolean))].map(url=>({title:url,url}));
+  register({id:'paper:living-'+c.slug,title:c.title,summary:c.storySummary,body:source,status:'Previously public captured case. Original source dates and review limits apply; not a new investigation or current verification.',edition:c.storyEvidence||c.captured,sourcePath:c.localDownload,sourceHash:sha(source),refs,targets:caseTargets[c.slug],kind:'captured-public-case',originalRoute:'/packets.html#'+c.slug});
+ }
+ const sourceCache=new Map();
+ const getEarlier=slug=>{
+  if(!sourceCache.has(slug)){const route=slug+'.html';assert(fs.existsSync(path.join(stageRoot,route)),'Missing preserved route '+route);sourceCache.set(slug,fs.readFileSync(path.join(sourceRoot,route),'utf8'));}
+  return sourceCache.get(slug);
+ };
+ for(const [slug,title,needle,targets] of supplemental){
+  const source=getEarlier(slug),x=historicalText(source);
+  const paras=[...source.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>clean(m[1]));
+  const lead=paras.find(p=>p.includes(needle))||x.lead;
+  register({id:'paper:living-extra-'+slug,title,summary:lead,body:x.body,status:'Preserved earlier public research or educational reading. Original dates and limitations apply; tools are not activated by the text edition.',edition:'Earlier public edition; original dates retained',sourcePath:slug+'.html',sourceHash:sha(source),refs:x.sources,targets,kind:'supplemental-public-reading',originalRoute:'/'+slug+'.html'});
+ }
+ for(const [slug,title,id,targets] of chapterTargets){
+  const source=getEarlier(slug);
+  const cards=[...source.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi)].map(m=>m[0]);
+  const card=cards.find(x=>clean(x.match(/<h[34][^>]*>([\s\S]*?)<\/h[34]>/i)?.[1]||'')===title);
+  assert(card,'Missing original research chapter '+title);
+  const x=historicalText('<main>'+card+'</main>');
+  const p=[...card.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>clean(m[1])).filter(t=>t.length>80);
+  const lead=p.find(t=>!/^Why it matters:|^What is not established:/.test(t))||x.lead;
+  const anchor=card.match(/^<article\b[^>]*\bid="([^"]+)"/i)?.[1];
+  register({id:'paper:living-chapter-'+id,title,summary:lead,body:x.body,status:'Exact earlier public educational or cultural research chapter; original claims and source boundaries retained. Not reverified.',edition:'Earlier public edition; original dates retained',sourcePath:slug+'.html#'+(anchor||title),sourceHash:sha(card),refs:x.sources,targets,kind:'preserved-public-chapter',originalRoute:'/'+slug+'.html'+(anchor?'#'+anchor:'')});
+ }
+
  for(const r of readJSON(sourceRoot,'v2/research-papers.v1.json').papers){
   assert(authored[r.id]?.every(t=>topicMap.has(t)),'Unmapped authored research '+r.id);
   all.push({record:r,targets:authored[r.id],primary:false});
@@ -196,7 +282,7 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
  }
  const registry={schema:'qp.public-knowledge-editions.v1',edition:'2026-11-25',boundary:'Preserved earlier public research. Original dates, unresolved findings and review limits remain; no private archive, new live research or autonomous authority.',papers:editions};
  write('v2/research/knowledge-editions.v1.json',JSON.stringify(registry)+'\n');
- const receipt={schema:'qp.public-knowledge-projection-receipt.v1',canonicalEditions:canonical.reports.length,livingEditions:earlier.rows.length,existingAuthoredPapers:all.filter(x=>!x.primary&&!x.record.id.startsWith('paper:aspen-')).length+1,aspenPacketEditions:all.filter(x=>!x.primary&&/^paper:aspen-.+-\d+$/.test(x.record.id)).length,subjectCount:subjects.length,mappedSubtopics:topicCount,allSubtopics:subjects.reduce((n,s)=>n+s.subtopics.length,0),renderedPlacements:rendered,distinctEditionIdentities:all.length,privateFilesImported:false,toolsReactivated:false,recordedEditions:receipts,boundary:'Counts overlap as investigations; only edition identities are distinct. Historical text is not fresh verification. Unmapped subtopics, unavailable private originals and dynamic tools remain separate recovery work.'};
+ const receipt={schema:'qp.public-knowledge-projection-receipt.v1',canonicalEditions:canonical.reports.length,livingEditions:earlier.rows.length,existingAuthoredPapers:all.filter(x=>!x.primary&&!x.record.id.startsWith('paper:aspen-')).length+1,aspenPacketEditions:all.filter(x=>!x.primary&&/^paper:aspen-.+-\d+$/.test(x.record.id)).length,supplementalEditions:supplemental.length,archivedCaseEditions:oldCase.caseSummaries.length,chapterEditions:chapterTargets.length,duplicateQifiedEditionsPreservedByCanonical:qified.reports.length,subjectCount:subjects.length,mappedSubtopics:topicCount,allSubtopics:subjects.reduce((n,s)=>n+s.subtopics.length,0),renderedPlacements:rendered,distinctEditionIdentities:all.length,privateFilesImported:false,toolsReactivated:false,unmappedSubtopics:[...topicMap.entries()].filter(([key])=>!perTopic.has(key)).map(([key,v])=>({id:key,title:v.title,url:'/'+v.file+'#'+v.anchor})),recordedEditions:receipts,boundary:'Counts overlap as investigations; only edition identities are distinct. Historical text is not fresh verification. Unmapped subtopics, unavailable private originals and dynamic tools remain separate recovery work.'};
  // Preserve the seven-paper count from the actual registry, not the title heuristic.
  receipt.existingAuthoredPapers=readJSON(sourceRoot,'v2/research-papers.v1.json').papers.length;
  write('v2/research/knowledge-projection-receipt.v1.json',JSON.stringify(receipt,null,2)+'\n');

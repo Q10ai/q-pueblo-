@@ -12,16 +12,17 @@ test('public research projection preserves actual canonical and living editions 
   fs.cpSync(path.join(root,'v2','kos'),path.join(out,'v2','kos'),{recursive:true});
   const c=JSON.parse(fs.readFileSync(path.join(root,'data/qp-current-reports.json'),'utf8'));
   const l=JSON.parse(fs.readFileSync(path.join(root,'data/qp-living-research-discovery-2026-11-19.json'),'utf8'));
-  for(const f of [...c.reports.map(r=>'report-'+r.slug+'.html'),...l.rows.map(r=>r.route)]){
+  for(const f of [...c.reports.map(r=>'report-'+r.slug+'.html'),...l.rows.map(r=>r.route),'packets.html',...['ai-education','ai-learn','ai-citizen-learning','ai-readiness','ai-world','culture-learning','museums-culture','learn-pueblo','regional-assurance','report-black-hills-rate-case-2026','surveillance-accountability','water-security','digital-twins','who-governs','creative-future','resilience'].map(s=>s+'.html')]){
    assert(fs.existsSync(path.join(root,f)),'Original report exists '+f);write(f,'Preserved prior public route');
   }
   const receipt=projectKnowledge({sourceRoot:root,stageRoot:out,read,write});
   assert.equal(receipt.canonicalEditions,18);assert.equal(receipt.livingEditions,53);
   assert.equal(receipt.existingAuthoredPapers,7);assert.equal(receipt.aspenPacketEditions,94);
-  assert.equal(receipt.distinctEditionIdentities,172);
+  assert.equal(receipt.supplementalEditions,16);assert.equal(receipt.archivedCaseEditions,8);assert.equal(receipt.chapterEditions,19);assert.equal(receipt.duplicateQifiedEditionsPreservedByCanonical,14);
+  assert.equal(receipt.distinctEditionIdentities,215);assert(receipt.mappedSubtopics>93);assert.equal(receipt.unmappedSubtopics.length,176-receipt.mappedSubtopics);
   assert(receipt.mappedSubtopics>35);assert.equal(receipt.privateFilesImported,false);
   const registry=JSON.parse(read('v2/research/knowledge-editions.v1.json'));
-  assert.equal(registry.papers.length,71);
+  assert.equal(registry.papers.length,114);
   for(const p of registry.papers){
    const [file,id]=p.url.slice(1).split('#');assert(read(file).includes('id="'+id+'"'));
    assert.equal(read(p.download.slice(1)),p.text);assert(p.text.includes(p.title));assert(p.text.length>350);
