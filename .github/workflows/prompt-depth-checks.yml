@@ -1,0 +1,20 @@
+name: Prompt depth testbed checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/check-prompt-depth-*.mjs'
+      - '.github/workflows/prompt-depth-checks.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run bounded reference checks
+        run: |
+          node scripts/check-prompt-depth-fixtures.mjs
+          node scripts/check-prompt-depth-fiscal-evidence.mjs
