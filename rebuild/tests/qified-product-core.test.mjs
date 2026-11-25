@@ -17,3 +17,16 @@ test('exact historical and connected records retain original sources without upg
  assert.doesNotMatch(build({kind:'mini',question:'Example',doc,record:{...context,id:'connected:other'}}).text,/Quarterly records/);
  const h=recordContext({id:'historical:REG-001'},{historical:{issues:[{id:'REG-001',title:'Historical question',availableSourceUrls:['https://example.org/history']}]}});assert.equal(h.sources[0].url,'https://example.org/history');
 });
+
+
+test('UTM briefs carry relevant source states, dated gaps and recheck status without claiming live verification',()=>{
+ const doc={id:'qp:change:city-budget-2027',title:'City budget',url:'/v2/now.html#issue-city-budget-2027'};
+ const moment={schema:'qp.kos.update-to-moment.v1',edition:'2026-11-24',sources:{news:{publisher:'Example news',type:'reporting',url:'https://example.org/news'}},updates:[{id:'city-budget-2027',title:'City budget',state:'REPORTED_ADOPTION',change:'Passage reported',unknown:'Final ordinance not obtained',authority:'Council',leap:'Reconcile adopted amounts',reviewDue:'2026-11-25',sourceIds:['news']}]};
+ for(const kind of ['update','mini','learn','prepare','options','brief','prompt']){
+  const r=build({kind,question:'City budget',doc,moment,asOf:'2026-11-25'});
+  assert.match(r.text,/Passage reported/);assert.match(r.text,/Final ordinance not obtained/);assert.match(r.text,/REPORTED_ADOPTION/);assert.match(r.text,/https:\/\/example.org\/news/);assert.match(r.text,/due; do not assume current/);
+ }
+ assert.equal(build({kind:'update',question:'budget'}).state,'EVIDENCE_GAP');
+ const paper={id:doc.id,text:'Exact authored research bytes.\n',abstract:'Original abstract'};
+ assert.equal(build({kind:'paper',question:'budget',doc,paper,moment}).text,paper.text);
+});

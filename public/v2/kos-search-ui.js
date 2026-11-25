@@ -106,6 +106,7 @@
   }
   const rows=[...matches.values()].filter(Boolean).slice(0,4);
   if(!rows.length)return;
+  if(productContext)productContext.moment={...utm,updates:rows};
   const sec=section('Update to the Moment');
   sec.append(el('p','Dated update edition: '+utm.edition+' (Mountain Time). These are the last recorded source checks, not live retrieval. Older research remains available.'));
   const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -203,7 +204,7 @@
    clearTimeout(timer);run();
    const product=window.QPQifiedProduct.build({...productContext,question:input.value,kind:$('qified-kind').value});
    output.value=product.text;copy.disabled=save.disabled=!product.text;
-   productStatus.textContent=product.state==='PORTABLE_PROMPT'?'Reusable prompt ready. You choose where to use it.':product.state==='EVIDENCE_GAP'?'Evidence gap recorded; no factual report invented.':product.text?'Provisional product ready to copy or download.':'Enter a question first.';
+   productStatus.textContent=product.state==='DATED_UPDATE_BRIEF'?'Dated update brief ready to copy or download.':product.state==='PORTABLE_PROMPT'?'Reusable prompt ready. You choose where to use it.':product.state==='EVIDENCE_GAP'?'Evidence gap recorded; no factual report invented.':product.text?'Provisional product ready to copy or download.':'Enter a question first.';
   });
   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.value);productStatus.textContent='Product copied.';}catch{output.focus();output.select();productStatus.textContent='Use your browser’s Copy command.';}});
   save.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([output.value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='qified-pueblo-product.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
