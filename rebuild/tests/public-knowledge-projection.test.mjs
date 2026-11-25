@@ -19,10 +19,14 @@ test('public research projection preserves actual canonical and living editions 
   assert.equal(receipt.canonicalEditions,18);assert.equal(receipt.livingEditions,53);
   assert.equal(receipt.existingAuthoredPapers,7);assert.equal(receipt.aspenPacketEditions,94);
   assert.equal(receipt.supplementalEditions,16);assert.equal(receipt.archivedCaseEditions,8);assert.equal(receipt.chapterEditions,19);assert.equal(receipt.duplicateQifiedEditionsPreservedByCanonical,14);
-  assert.equal(receipt.distinctEditionIdentities,215);assert(receipt.mappedSubtopics>93);assert.equal(receipt.unmappedSubtopics.length,176-receipt.mappedSubtopics);
+  assert.equal(receipt.distinctEditionIdentities,246);assert.equal(receipt.gapClosureEditions,31);assert.equal(receipt.mappedSubtopics,176);assert.equal(receipt.editionIntegrityRecords,246);assert.equal(receipt.unmappedSubtopics.length,176-receipt.mappedSubtopics);
   assert(receipt.mappedSubtopics>35);assert.equal(receipt.privateFilesImported,false);
   const registry=JSON.parse(read('v2/research/knowledge-editions.v1.json'));
-  assert.equal(registry.papers.length,114);
+  assert.equal(registry.papers.length,145);
+  const integrity=JSON.parse(read('v2/research/edition-integrity.v1.json'));
+  assert.equal(integrity.records.length,246);assert(integrity.records.every(r=>r.checks.textPresent&&r.checks.answerPresent&&r.checks.mapped));
+  assert(registry.papers.find(p=>p.id==='paper:living-gap-places-5').text.includes('168,162'));
+  assert(registry.papers.find(p=>p.id==='paper:living-gap-help-3').text.includes('ROI multiples lack independently verified'));
   for(const p of registry.papers){
    const [file,id]=p.url.slice(1).split('#');assert(read(file).includes('id="'+id+'"'));
    assert.equal(read(p.download.slice(1)),p.text);assert(p.text.includes(p.title));assert(p.text.length>350);

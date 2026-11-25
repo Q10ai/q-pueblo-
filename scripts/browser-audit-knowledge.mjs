@@ -12,8 +12,9 @@ try{
  const receipt=await res.json();
  assert.equal(receipt.canonicalEditions,18);
  assert.equal(receipt.livingEditions,53);
- assert.equal(receipt.distinctEditionIdentities,215);
- assert(receipt.mappedSubtopics>93);
+ assert.equal(receipt.distinctEditionIdentities,246);
+ assert.equal(receipt.mappedSubtopics,176);
+ assert.equal(receipt.unmappedSubtopics.length,0);
  for(const width of [360,390,768]){
   const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false});
   const page=await ctx.newPage();

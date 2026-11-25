@@ -1,0 +1,3 @@
+# Research gap closure and per-edition integrity
+
+The 31 remaining unmapped subtopics receive separate actual reading editions, integrating dated existing analysis and newly located public service references. No claim of complete archive recovery or independently verified civic outcomes. Each reading has its answer, explanation, limitations, source links, original lineage, download and exact KOS record. Caregiver counts and ROI estimates with missing support are excluded, and no controlled document or personal records are published. The projection fails if any of the 176 topics lacks a reading, and emits a per-edition integrity receipt for content and mappings. This is a narrow engineering TSLP check, not comprehensive research validation.

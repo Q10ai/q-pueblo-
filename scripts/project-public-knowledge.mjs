@@ -239,6 +239,22 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
   register({id:'paper:living-chapter-'+id,title,summary:lead,body:x.body,status:'Exact earlier public educational or cultural research chapter; original claims and source boundaries retained. Not reverified.',edition:'Earlier public edition; original dates retained',sourcePath:slug+'.html#'+(anchor||title),sourceHash:sha(card),refs:x.sources,targets,kind:'preserved-public-chapter',originalRoute:'/'+slug+'.html'+(anchor?'#'+anchor:'')});
  }
 
+
+ // Fill the remaining exact topic gaps with actual readings, preserving evidence boundaries.
+ const gapEdition=readJSON(sourceRoot,'v2/research/gap-closure.v1.json');
+ assert.equal(gapEdition.schema,'qp.research-gap-closure.v1');
+ assert.equal(gapEdition.records.length,31);
+ assert.equal(new Set(gapEdition.records.map(x=>x.key)).size,31);
+ const priorTargets=new Set(all.flatMap(x=>x.targets));
+ // Authored/Aspen targets are registered below; the final coverage assertion checks the combined set.
+ for(const g of gapEdition.records){
+  assert(topicMap.has(g.key)&&g.answer.length>100&&g.detail.length>150&&g.limits.length>35,'Incomplete answer-first reading '+g.key);
+  const refs=g.sources.map(s=>({title:s.title,url:publicURL(s.url)})).filter(s=>s.url);
+  assert(refs.length,'Missing public sources '+g.key);
+  const body='Findings\n'+g.answer+'\n\nExplanation and practical implications\n'+g.detail+'\n\nEvidence limits\n'+g.limits+'\n\nResearch lineage\n'+g.lineage+(g.originalText?'\n\nPreserved related research excerpt\n'+g.originalText:'');
+  register({id:'paper:living-gap-'+g.key.replace(':','-'),title:g.title,summary:g.answer,body,status:'Public research synthesis and educational reference, 2026-11-25. Dated findings, source boundaries and unresolved evidence retained. Not independent certification.',edition:gapEdition.edition,sourcePath:'v2/research/gap-closure.v1.json#'+g.key,sourceHash:sha(JSON.stringify(g)),refs,targets:[g.key],kind:'gap-closure-research',originalRoute:g.originalRoute});
+ }
+
  for(const r of readJSON(sourceRoot,'v2/research-papers.v1.json').papers){
   assert(authored[r.id]?.every(t=>topicMap.has(t)),'Unmapped authored research '+r.id);
   all.push({record:r,targets:authored[r.id],primary:false});
@@ -280,9 +296,14 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
   }
   write(file,html);
  }
- const registry={schema:'qp.public-knowledge-editions.v1',edition:'2026-11-25',boundary:'Preserved earlier public research. Original dates, unresolved findings and review limits remain; no private archive, new live research or autonomous authority.',papers:editions};
+ assert.equal(topicCount,subjects.reduce((n,s)=>n+s.subtopics.length,0),'All subject entrances must have a substantive mapped reading');
+ // Per-edition integrity receipts: byte identity and mapping are not independent factual review.
+ const integrity=all.map(({record:r,targets})=>({id:r.id,contentSha256:sha(r.text),abstractSha256:sha(r.abstract),edition:r.edition,targets,sourceCount:(r.sources||[]).length,checks:{textPresent:typeof r.text==='string'&&r.text.length>100,answerPresent:typeof r.abstract==='string'&&r.abstract.length>40,mapped:targets.every(t=>topicMap.has(t)),sourceLinksPresent:Array.isArray(r.sources)&&r.sources.length>0},independentFactCheck:'not certified by projection',humanOutcomeValidation:'not established'}));
+ assert(integrity.every(x=>x.checks.textPresent&&x.checks.answerPresent&&x.checks.mapped),'Incomplete per-edition integrity record');
+ write('v2/research/edition-integrity.v1.json',JSON.stringify({schema:'qp.edition-integrity.v1',edition:gapEdition.edition,boundary:'TSLP projection checks for content, lineage and mapping only; source links do not establish truth, operational fitness or independent review.',records:integrity},null,2)+'\n');
+ const registry={schema:'qp.public-knowledge-editions.v1',edition:'2026-11-25',boundary:'Preserved public research and additional bounded explanatory readings. Original dates, unresolved findings and review limits remain; no controlled archive or autonomous authority.',papers:editions};
  write('v2/research/knowledge-editions.v1.json',JSON.stringify(registry)+'\n');
- const receipt={schema:'qp.public-knowledge-projection-receipt.v1',canonicalEditions:canonical.reports.length,livingEditions:earlier.rows.length,existingAuthoredPapers:all.filter(x=>!x.primary&&!x.record.id.startsWith('paper:aspen-')).length+1,aspenPacketEditions:all.filter(x=>!x.primary&&/^paper:aspen-.+-\d+$/.test(x.record.id)).length,supplementalEditions:supplemental.length,archivedCaseEditions:oldCase.caseSummaries.length,chapterEditions:chapterTargets.length,duplicateQifiedEditionsPreservedByCanonical:qified.reports.length,subjectCount:subjects.length,mappedSubtopics:topicCount,allSubtopics:subjects.reduce((n,s)=>n+s.subtopics.length,0),renderedPlacements:rendered,distinctEditionIdentities:all.length,privateFilesImported:false,toolsReactivated:false,unmappedSubtopics:[...topicMap.entries()].filter(([key])=>!perTopic.has(key)).map(([key,v])=>({id:key,title:v.title,url:'/'+v.file+'#'+v.anchor})),recordedEditions:receipts,boundary:'Counts overlap as investigations; only edition identities are distinct. Historical text is not fresh verification. Unmapped subtopics, unavailable private originals and dynamic tools remain separate recovery work.'};
+ const receipt={schema:'qp.public-knowledge-projection-receipt.v1',canonicalEditions:canonical.reports.length,livingEditions:earlier.rows.length,existingAuthoredPapers:all.filter(x=>!x.primary&&!x.record.id.startsWith('paper:aspen-')).length+1,aspenPacketEditions:all.filter(x=>!x.primary&&/^paper:aspen-.+-\d+$/.test(x.record.id)).length,supplementalEditions:supplemental.length,archivedCaseEditions:oldCase.caseSummaries.length,chapterEditions:chapterTargets.length,duplicateQifiedEditionsPreservedByCanonical:qified.reports.length,gapClosureEditions:gapEdition.records.length,editionIntegrityRecords:integrity.length,subjectCount:subjects.length,mappedSubtopics:topicCount,allSubtopics:subjects.reduce((n,s)=>n+s.subtopics.length,0),renderedPlacements:rendered,distinctEditionIdentities:all.length,privateFilesImported:false,toolsReactivated:false,unmappedSubtopics:[...topicMap.entries()].filter(([key])=>!perTopic.has(key)).map(([key,v])=>({id:key,title:v.title,url:'/'+v.file+'#'+v.anchor})),recordedEditions:receipts,boundary:'Counts overlap as investigations; only edition identities are distinct. Historical text is not fresh verification. All navigation subtopics have a mapped reading; source gaps, unavailable private originals, further analytical depth and dynamic tools remain separate recovery work.'};
  // Preserve the seven-paper count from the actual registry, not the title heuristic.
  receipt.existingAuthoredPapers=readJSON(sourceRoot,'v2/research-papers.v1.json').papers.length;
  write('v2/research/knowledge-projection-receipt.v1.json',JSON.stringify(receipt,null,2)+'\n');
