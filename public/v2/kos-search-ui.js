@@ -19,7 +19,7 @@
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
  let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0;
- let productContext=null,recordData={};
+ let productContext=null,recordData={},utm=null,utmSearch=[];
  const output=$('qified-output'),productStatus=$('qified-status'),copy=$('qified-copy'),save=$('qified-save');
  const nowDay=()=>{
   const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -46,7 +46,7 @@
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here is the best available information.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
   if(exactRequested)status.textContent='Opened the exact published record.';
-  if(!first)return;
+  if(!first){renderMoment(q,null);return;}
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const paper=papers.find(x=>x.id===first.id);
   const answer=section('What Q Pueblo knows');
@@ -92,6 +92,32 @@
    for(const row of sourceLeads){const li=el('li');li.append(link(row.url,row.title+' — '+row.publisher,true));ul.append(li);}
    d.append(ul);sec.append(d);
   }
+  renderMoment(q,first);
+ }
+ function renderMoment(q,first){
+  if(!utm)return;
+  const hits=window.QPLibrarySearch.search(utmSearch,q,'',4).hits;
+  const matches=new Map(hits.map(x=>[x.doc.id,utm.updates.find(r=>r.id===x.doc.id)]));
+  if(first){
+   const issue=String(first.id||'').split(':').pop();
+   for(const r of utm.updates){
+    if(r.id===issue||r.routes.includes(first.url)||r.routes.some(u=>u.split('#')[0]===first.url&&u.includes('/research/')))matches.set(r.id,r);
+   }
+  }
+  const rows=[...matches.values()].filter(Boolean).slice(0,4);
+  if(!rows.length)return;
+  const sec=section('Update to the Moment');
+  sec.append(el('p','Dated update edition: '+utm.edition+' (Mountain Time). These are the last recorded source checks, not live retrieval. Older research remains available.'));
+  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const date=Object.fromEntries(day.map(p=>[p.type,p.value]));
+  const today=date.year+'-'+date.month+'-'+date.day;
+  for(const row of rows){
+   const detail=el('details');detail.append(el('summary',row.title+' — '+row.state.toLowerCase().replaceAll('_',' ')));
+   detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Next research: '+row.leap));
+   detail.append(el('p',today>=row.reviewDue?'Recheck due: '+row.reviewDue+'; do not assume this is current.':'Recheck target: '+row.reviewDue,'micro'));
+   const p=el('p');p.append(link('/v2/kos/kos.html#delta-'+row.id,'Read dated evidence and source links'));detail.append(p);sec.append(detail);
+  }
+  const p=el('p');p.append(link('/v2/kos/kos.html#update-to-the-moment','Open the complete update layer'));sec.append(p);
  }
  async function load(){
   try{
@@ -117,6 +143,16 @@
     const option=el('option',c.label);option.value=c.id;category.append(option);
    }
    ready=true;run();
+   // Optional, locally published, revisioned update ledger. Never blocks ordinary search.
+   try{
+    const index=await fetch('/v2/data/qp-update-to-moment-index.v1.json',{credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null);
+    if(index?.schema==='qp.kos.update-to-moment-index.v1'&&/^\/v2\/data\/qp-update-to-moment-\d{4}-\d{2}-\d{2}\.json$/.test(index.latest)){
+     const candidate=await fetch(index.latest,{credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null);
+     if(candidate?.schema==='qp.kos.update-to-moment.v1'&&Array.isArray(candidate.updates)&&candidate.updates.every(r=>/^[a-z0-9-]+$/.test(r.id)&&['title','state','change','unknown','leap','reviewDue'].every(k=>typeof r[k]==='string')&&Array.isArray(r.routes))){
+      utm=candidate;utmSearch=window.QPLibrarySearch.prepare(utm.updates.map(r=>({id:r.id,title:r.title,text:r.change+' '+r.unknown+' '+r.authority,collections:['current']})));
+     }
+    }
+   }catch{/* Optional update layer unavailable; retain dated baseline. */}
    // Reuse public registers; missing enrichment must not break ordinary search.
    const optional=[['historical','/data/q-pueblo-issue-index-2026-11-09.json'],['graph','/data/qp-three-hop-2026-11-13.json'],['subjects','/v2/subjects.v1.json']];
    await Promise.allSettled(optional.map(async ([key,url])=>{const res=await fetch(url,{credentials:'omit'});if(res.ok)recordData[key]=await res.json();}));

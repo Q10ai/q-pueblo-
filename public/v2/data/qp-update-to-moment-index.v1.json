@@ -1,0 +1,12 @@
+{
+  "schema": "qp.kos.update-to-moment-index.v1",
+  "latest": "/v2/data/qp-update-to-moment-2026-11-24.json",
+  "editions": [
+    {
+      "edition": "2026-11-24",
+      "path": "/v2/data/qp-update-to-moment-2026-11-24.json",
+      "state": "REVIEW_CANDIDATE"
+    }
+  ],
+  "policy": "Append dated editions; retain prior packets. This is a publication pointer, not a live feed."
+}
