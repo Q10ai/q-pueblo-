@@ -1,0 +1,40 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "96adbbb0bdd751aba8b02df11c049ed14452a25f",
+  "reviewDate": "2026-11-25",
+  "scope": "Owner approved completion and publication of this candidate. Assistant-assisted limited source and projection review; not independent comprehensive factual, privacy, legal or professional certification.",
+  "checks": [
+    "Read back all 31 new readings and their evidence limits. The recovered October caregiver report is adapted rather than published wholesale; unverified child counts, provider roster and ROI estimates excluded.",
+    "Rechecked Census city and county 2020 counts and 2020-2024 median household incomes, Colorado SB26-107 legislative disposition, Pueblo County health assessment priorities, Catholic Charities kinship navigation, Colorado Kinnected and veteran support pathways against public source results. This is a targeted recheck, not verification of all source links or every analytical assertion.",
+    "Verified all six exact-revision workflows passed; 194 regression tests passed; all 176 subtopics mapped, 246 edition integrity records and 496 placements. Mobile and exact KOS browser checks and three calculator worked-example checks passed.",
+    "Original dates, unresolved facts and hypothetical scenario limits retained. No full independent archive recovery, field validation or private implementation release claimed."
+  ],
+  "sources": [
+    "https://www.census.gov/quickfacts/fact/table/pueblocountycolorado/HSD310224",
+    "https://www.census.gov/quickfacts/fact/table/pueblocitycolorado/PST040224",
+    "https://leg.colorado.gov/bills/SB26-107",
+    "https://county.pueblo.org/public-health-department/community-health-assessment",
+    "https://www.ccsoco.org/kinship",
+    "https://preventionservices.acf.hhs.gov/programs/1017/show",
+    "https://www.pueblocounty.gov/human-services-department/foster-care-and-adoption",
+    "https://county.pueblo.org/human-services-department/veteran-services",
+    "https://www.va.gov/pueblo-vet-center/"
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45628944171/artifacts/15030830031",
+    "digest": "sha256:c26fcc54e5429727a7157de6150d401abe0794b5168fea2aa63fe79135a8c9e2",
+    "allSixWorkflowsPassed": true,
+    "testsPassed": 194,
+    "candidateFiles": 595,
+    "unresolvedReferences": 0,
+    "browserRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45628944195"
+  },
+  "rollback": {
+    "commit": "3841b72159292ed4a87f5cbff4512e21b55ae271",
+    "liveMarkerChecked": "2026-11-25",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45626006656/artifacts/15027864064",
+    "digest": "sha256:f88cbe32414d66a6b6e583883f21eb7bda36e8e71902b7db04cc0618b8bf4694",
+    "previousVerifiedFiles": 563,
+    "previousFinalMismatches": 0
+  }
+}
