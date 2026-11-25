@@ -1,0 +1,57 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "954f01558279675be73041416262fcf9ab557cff",
+  "reviewDate": "2026-11-25",
+  "scope": "Limited assistant-assisted source recheck and owner-approved publication decision; not independent comprehensive factual, legal or privacy certification. Existing research dates and evidence limitations retained.",
+  "sources": [
+    {
+      "url": "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance",
+      "result": "County dashboard supports historical 101,965 acres on August 10, 453 households served, 81 state requests and $321,833.63 identified direct costs; not live totals."
+    },
+    {
+      "url": "https://pueblopermits.com/aspen-acres-fire-recovery-resources/",
+      "result": "October 19 edition confirms public infrastructure and debris assistance and denial of additional individual and mitigation portions; subsequent appeal outcome not established."
+    },
+    {
+      "url": "https://www.codot.gov/news/2026/july2026news/aspen-acres-fire-co165-bridge-rebuild",
+      "result": "July 2 CDOT release confirms temporary bridge restored in under 11 hours."
+    },
+    {
+      "url": "https://www.codot.gov/news/2026/october-2026-news/co165-bridge-replacement-begin-nov2",
+      "result": "October 26 announcement schedules permanent bridge work November 2; completion not established."
+    },
+    {
+      "url": "https://www.govinfo.gov/app/details/FR-2026-09-11/2026-18519",
+      "result": "Federal Register indexed official notice confirms September 1 Public Assistance Only declaration FEMA-4944-DR; full detail page did not render."
+    },
+    {
+      "url": "https://gazette.com/2026/07/17/latest-damage-assessment-of-aspen-acres-fire-lowers-total-homes-destroyed-containment-hits-61/",
+      "result": "Indexed excerpt confirms reported correction from 337 to 319; full page blocked; later reporting varies, no final count inferred."
+    },
+    {
+      "url": "https://citizenportal.ai/source/12077303/board-of-county-commissioners-work-session-11102026",
+      "result": "Secondary AI-generated meeting coverage reports watershed design and debris contract progress; not signed contracts or independent verification."
+    },
+    {
+      "url": "https://citizenportal.ai/articles/12089254/colorado/pueblo-county/be-ready-pueblo-plans-disaster-preparedness-fair-dec-5",
+      "result": "Secondary indexed coverage describes student initiative arising from disaster and planned December 5 event; organizer details previously supplied; no partnership implied."
+    }
+  ],
+  "reviewLimits": "Historical private archive, conflicting scenario estimates and missing early records are not certified. The current release also includes existing dated civic-learning and UTM work; prior source review boundaries are unchanged. No new allegation of liability or live emergency guidance. Human owner explicitly authorized publication, editorial and privacy boundaries and rollback in the conversation on November 25; assistant did not independently certify those decisions.",
+  "engineering": {
+    "auditArtifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45596991439/artifacts/15012834771",
+    "digest": "sha256:5d9a5a2d29a9b4179fdd7b57f5d7b162d0fad6f736c3b15096cbbee7d37fe5e5",
+    "testsPassed": 193,
+    "unresolvedReferences": 0,
+    "packageFiles": 343,
+    "allSixWorkflowsPassed": true
+  },
+  "rollback": {
+    "commit": "8592b86289a0573f95007ef8a19269f07f06e94f",
+    "liveMarkerChecked": "2026-11-25",
+    "readbackArtifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45510709912/artifacts/14975094478",
+    "digest": "sha256:d68c7b322418069bdc11ebbf200a3a1aafb2cdc98350a6a6f2fe6cbe43c64c7d",
+    "priorReadbackFiles": 333,
+    "priorReadbackFailures": 0
+  }
+}
