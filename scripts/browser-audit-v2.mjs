@@ -14,9 +14,10 @@ const routes=[
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
  ,{name:"library",path:"/v2/library.html",h1:"Ask Q Pueblo"}
  ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Explore Pueblo research records"}
+ ,{name:"aspen",path:"/v2/research/aspen-acres.html",h1:"Aspen Acres: Beyond the Fire"}
  ,{name:"empowerment",path:"/v2/research/civic-learning-empowerment-2026.html",h1:"From information to agency: Q Pueblo's civic learning and empowerment architecture"}
 ];
-const widths=[390,768,1440],out=[],errors=[],offline=[];
+const widths=[360,390,768,1440],out=[],errors=[],offline=[];
 fs.mkdirSync("release-audit/screenshots",{recursive:true});
 try{
  for(const width of widths){
@@ -52,7 +53,15 @@ try{
     if(pageErrors.length)issues.push("javascript-errors");
     if(failedRequests.length)issues.push("failed-local-requests");
     if(violations.some(v=>["critical","serious"].includes(v.severity)))issues.push("serious-axe");
+    if(r.name==="aspen"){
+      if(await page.locator('.ar-packet').count()!==94)issues.push('aspen-independent-packets-missing');
+      if(await page.locator('.ar-packet a[download]').count()!==94)issues.push('aspen-packet-downloads-missing');
+      if(await page.locator('.ar-packet').evaluateAll(cards=>cards.some(c=>c.querySelectorAll(':scope > p').length<3||c.querySelector('p').textContent.length<100)))issues.push('aspen-packet-not-substantive');
+      if(await page.getByText(/Be Ready Pueblo|Pueblo Community College/i).count())issues.push('unrelated-initiative-in-aspen-research');
+    }
     if(r.name==="home"){
+      const featureLayout=await page.locator('#explore .featured-entry a.story-entry').evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return {width:b.width,body:t.width,left:t.left,right:t.right,cl:c.getBoundingClientRect().left,cr:c.getBoundingClientRect().right};}));
+      if(featureLayout.some(c=>c.body<c.width*.55||c.left<c.cl-2||c.right>c.cr+2))issues.push('featured-tile-copy-squeezed-or-clipped');
       const count=await page.locator("[data-entry-card]").count();
       if(count!==26)issues.push("missing-entry-tiles");
       const builder=page.locator('#qp-prompt-form'),promptOut=page.locator('#qp-prompt-output');

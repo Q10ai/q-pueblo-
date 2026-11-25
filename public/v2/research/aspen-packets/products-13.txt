@@ -1,0 +1,20 @@
+Aspen operator toolset
+Q Pueblo — Aspen Acres independent research packet
+Edition: 2026-11-25 | Dated Q Pueblo synthesis; educational adaptation or worked example, not certified deployment.
+
+FINDINGS
+The July operator inventory contains an advisory workbook, field dictionary, guidance, source-refresh structure, privacy/interface specifications and tests across 18 domains.
+
+CONTEXT, IMPLICATIONS AND APPLICATION
+The public deliverable is the explanatory packet and local educational tools, not the controlled system or raw records. Official readiness and partner clearance were not established.
+
+RESEARCH BASIS
+November 19 Human Continuity v0.2 controlled designs; public-safe educational adaptations, not private implementation.
+
+RELATED PUBLIC REFERENCES (not independent corroboration of every analytical statement)
+CDC emergency water — https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
+Sheriff preparedness — https://www.pueblosheriff.com/191/Personal-Preparedness
+County rebuilding guidance — https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+Official emergency status — https://www.pueblosheriff.org/394/Pueblo-Emergency-Status-Board
+
+Full research center: https://qpueblo.pages.dev/v2/research/aspen-acres.html#packet-products-13

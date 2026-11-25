@@ -84,9 +84,9 @@
   if(!doc){lines.push('Evidence gap: no matching published baseline reading was found. No factual report was generated. A more specific question or a personalized research request may help.');appendMoment();return {state:'EVIDENCE_GAP',text:lines.join('\n\n')};}
   lines.push('Published reading: '+clean(doc.title,300),'Edition: '+clean(doc.edition||featured?.asOf||'Not recorded',80)+' | '+clean(doc.status||featured?.stateLabel||'Prior reading; review status not established',300));
   if(paper?.id===doc.id&&typeof paper.abstract==='string'){
-   lines.push('Abstract of the authored research: '+paper.abstract);
+   lines.push('Findings from the authored research: '+paper.abstract);
    lines.push('Complete research paper: '+link(paper.url),'Download: '+link(paper.download));
-   if(kind==='brief')lines.push('This is the abstract, not the full report. Select Complete research paper to export the entire authored product.');
+   if(['brief','learn','prepare','options'].includes(kind))lines.push('Complete available authored content:\n'+paper.text);
   }else if(featured?.id===doc.id&&featured.publicAnswer){
    const a=featured.publicAnswer;
    lines.push('Answer: '+clean(a.answer),'Why it matters: '+clean(a.impact));
@@ -119,14 +119,14 @@
    lines.push('Available earlier indexed reading. No authored finding has been mapped to this entry. Raw index text is not a research answer.');
    lines.push('Evidence gap: the local index alone does not establish a newly verified answer to this exact question. The original reading and its evidence status remain available.');
   }
-  if(kind==='learn'){
+  if(kind==='learn'&&!paper){
    lines.push('Learn actively: explain the answer in your own words; distinguish the facts, interpretation and unknowns; trace a claim back to an original dated source.');
   }
-  if(kind==='prepare'){
+  if(kind==='prepare'&&!paper){
    lines.push('Preparation checklist (general, not a prediction): confirm the latest decision status and effective date; identify the responsible institution; identify what affects you; choose a reversible next step; revisit if the official record changes.');
    if(!featured)lines.push('This reading does not establish a current decision or deadline. Confirm with the responsible institution before acting.');
   }
-  if(kind==='options'&&!hasOptions){
+  if(kind==='options'&&!hasOptions&&!paper){
    lines.push('Comparison gap: the matched published reading does not contain structured, source-linked alternatives. No options or rankings have been invented. To compare real choices, collect authority, costs, expected benefits, downsides, dependencies and evidence for each.');
   }
   if(link(doc.url))lines.push('Read the complete published entry: '+link(doc.url));

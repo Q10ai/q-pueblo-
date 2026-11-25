@@ -1,0 +1,21 @@
+Business continuity workbench
+Q Pueblo — Aspen Acres independent research packet
+Edition: 2026-11-25 | Dated Q Pueblo synthesis; educational adaptation or worked example, not certified deployment.
+
+FINDINGS
+A continuity packet distinguishes essential functions, owners, minimum service, tolerated outage, dependencies and independently usable alternatives. A business can be disrupted even if its building survives.
+
+CONTEXT, IMPLICATIONS AND APPLICATION
+Example: communication needs accessible contacts, fulfillment needs staff and transport, accounting needs authorized records. A fallback for one function does not prove the others work.
+
+RESEARCH BASIS
+August economic recovery analysis; November 19 human continuity research.
+
+RELATED PUBLIC REFERENCES (not independent corroboration of every analytical statement)
+County recovery dashboard — https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance
+CDOT July bridge update — https://www.codot.gov/news/2026/july2026news/aspen-acres-fire-co165-bridge-rebuild
+CDOT October project announcement — https://www.codot.gov/news/2026/october-2026-news/co165-bridge-replacement-begin-nov2
+July 17 damage reassessment reporting — https://gazette.com/2026/07/17/latest-damage-assessment-of-aspen-acres-fire-lowers-total-homes-destroyed-containment-hits-61/
+County rebuilding guidance — https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+
+Full research center: https://qpueblo.pages.dev/v2/research/aspen-acres.html#packet-business-01

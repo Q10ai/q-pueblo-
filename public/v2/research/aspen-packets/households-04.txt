@@ -1,0 +1,20 @@
+Recovery planner
+Q Pueblo — Aspen Acres independent research packet
+Edition: 2026-11-25 | Dated Q Pueblo synthesis; historical evidence and analytical interpretation; no live status inferred.
+
+FINDINGS
+A private recovery ledger distinguishes an incurred expense, receipt date, claim reference, request, approved amount and actual receipt.
+
+CONTEXT, IMPLICATIONS AND APPLICATION
+Example: $800 temporary lodging with a receipt and pending reimbursement is an expense plus a pending request, not money received. Document damage only when safe and authorized. Do not submit personal claims to Q Pueblo.
+
+RESEARCH BASIS
+July recovery watch; November 19 household preparedness and human continuity designs.
+
+RELATED PUBLIC REFERENCES (not independent corroboration of every analytical statement)
+CDC emergency water — https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
+Sheriff preparedness — https://www.pueblosheriff.com/191/Personal-Preparedness
+County rebuilding guidance — https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+Official emergency status — https://www.pueblosheriff.org/394/Pueblo-Emergency-Status-Board
+
+Full research center: https://qpueblo.pages.dev/v2/research/aspen-acres.html#packet-households-04

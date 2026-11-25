@@ -1,0 +1,20 @@
+Civic resilience report
+Q Pueblo — Aspen Acres independent research packet
+Edition: 2026-11-25 | Dated Q Pueblo synthesis; educational adaptation or worked example, not certified deployment.
+
+FINDINGS
+Public civic report format: service, authority, affected groups, access channels, expenditure, fallback, restoration and evidence gap. Worked finding: 453 historical lodging households establish reach, not permanent recovery.
+
+CONTEXT, IMPLICATIONS AND APPLICATION
+Report both measures separately rather than interpreting service delivery as full recovery. The product is reusable for water, roads, schools and other public services.
+
+RESEARCH BASIS
+November 19 Human Continuity v0.2 controlled designs; public-safe educational adaptations, not private implementation.
+
+RELATED PUBLIC REFERENCES (not independent corroboration of every analytical statement)
+CDC emergency water — https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
+Sheriff preparedness — https://www.pueblosheriff.com/191/Personal-Preparedness
+County rebuilding guidance — https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+Official emergency status — https://www.pueblosheriff.org/394/Pueblo-Emergency-Status-Board
+
+Full research center: https://qpueblo.pages.dev/v2/research/aspen-acres.html#packet-products-03

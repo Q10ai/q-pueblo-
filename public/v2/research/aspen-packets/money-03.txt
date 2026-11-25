@@ -1,0 +1,19 @@
+Reconstruction model
+Q Pueblo — Aspen Acres independent research packet
+Edition: 2026-11-25 | Dated Q Pueblo synthesis; historical evidence and analytical interpretation; no live status inferred.
+
+FINDINGS
+The August housing scenario was $115–215 million for 319 destroyed homes, equivalent to about $360,500–674,000 per home if allocated equally. Other structures were modeled separately at $25–75 million.
+
+CONTEXT, IMPLICATIONS AND APPLICATION
+These are planning estimates, not appraisals or insurance settlements. Site work, utilities, debris and construction must be defined without overlap. Conflicting aggregate estimates in the original archive are not summed.
+
+RESEARCH BASIS
+August 15 financial scenarios; November 10 recovery finance and November 19 preparedness research; historical dashboard snapshots.
+
+RELATED PUBLIC REFERENCES (not independent corroboration of every analytical statement)
+County recovery dashboard — https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance
+County rebuilding guidance — https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+Federal declaration notice — https://www.govinfo.gov/app/details/FR-2026-09-11/2026-18519
+
+Full research center: https://qpueblo.pages.dev/v2/research/aspen-acres.html#packet-money-03

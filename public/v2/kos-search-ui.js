@@ -52,6 +52,7 @@
   const answer=section('What Q Pueblo knows');
   if(paper){
    answer.append(el('p',paper.abstract),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
+   if(!paper.id.startsWith('paper:aspen-')){const detail=el('details');detail.append(el('summary','Read the complete authored research here'));const body=el('div',paper.text);body.className='qp-authored-body';detail.append(body);answer.append(detail);}
    const p=el('p');p.append(link(paper.url,'Read the full research paper'));p.append(document.createTextNode(' · '));p.append(link(paper.download,'Download the complete paper'));answer.append(p);
   }else if(featuredAnswer?.publicAnswer){
    answer.append(el('p',featuredAnswer.publicAnswer.answer));
@@ -135,6 +136,8 @@
       data[2].schema!=='qp.kos.public-search-categories.v1'||!Array.isArray(data[3]?.items))throw Error('Source manifest mismatch');
    const authored=await fetch('/v2/research-papers.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null);
    papers=authored?.schema==='qp.kos.authored-papers.v1'&&Array.isArray(authored.papers)?authored.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'):[];
+   const packetIndex=await fetch("/v2/research/aspen-acres-packets.v1.json",{credentials:"omit"}).then(r=>r.ok?r.json():null).catch(()=>null);
+   if(packetIndex?.schema==="qp.aspen.public-packets.v1"&&Array.isArray(packetIndex.papers))papers.push(...packetIndex.papers.filter(p=>/^paper:aspen-[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/aspen-acres\.html#packet-[a-z0-9-]+$/.test(p.url)&&/^\/v2\/research\/aspen-packets\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==="string"&&typeof p.text==="string"));
    research=window.QPLibrarySearch.prepare([...data[0].documents,...papers.map(p=>({...p,text:p.keywords+' '+p.abstract+' '+p.text}))]);
    resources=data[1].resources.filter(r=>window.QPKOSResearch.safeUri(r.url));
    categories=data[2].categories;featured=data[3].items;

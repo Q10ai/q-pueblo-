@@ -1,0 +1,20 @@
+Offline information
+Q Pueblo — Aspen Acres independent research packet
+Edition: 2026-11-25 | Dated Q Pueblo synthesis; historical evidence and analytical interpretation; no live status inferred.
+
+FINDINGS
+An offline pack combines dated emergency sources, important documents, authorized contacts and a way to retrieve information if a cloud service is unavailable.
+
+CONTEXT, IMPLICATIONS AND APPLICATION
+A backup is only useful if authorized people can read it without the failed service. Keep a protected local copy, a paper contact card and current dates. Private documents remain private.
+
+RESEARCH BASIS
+July recovery watch; November 19 household preparedness and human continuity designs.
+
+RELATED PUBLIC REFERENCES (not independent corroboration of every analytical statement)
+CDC emergency water — https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
+Sheriff preparedness — https://www.pueblosheriff.com/191/Personal-Preparedness
+County rebuilding guidance — https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+Official emergency status — https://www.pueblosheriff.org/394/Pueblo-Emergency-Status-Board
+
+Full research center: https://qpueblo.pages.dev/v2/research/aspen-acres.html#packet-households-06

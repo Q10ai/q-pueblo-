@@ -1,0 +1,20 @@
+No Wrong Door
+Q Pueblo — Aspen Acres independent research packet
+Edition: 2026-11-25 | Dated Q Pueblo synthesis; historical evidence and analytical interpretation; no live status inferred.
+
+FINDINGS
+The autopsy identified repeated paperwork and retelling of the same loss across institutions with different eligibility rules. A consent-based referral can reduce repetition without creating an unrestricted centralized database.
+
+CONTEXT, IMPLICATIONS AND APPLICATION
+Minimum referral information is requested service, responsible provider, status and authorized contact. Only necessary data is shared; providers retain eligibility authority. This is a proposed architecture, not a deployed case system.
+
+RESEARCH BASIS
+July recovery watch, August autopsy and November human continuity research.
+
+RELATED PUBLIC REFERENCES (not independent corroboration of every analytical statement)
+CDC emergency water — https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
+Sheriff preparedness — https://www.pueblosheriff.com/191/Personal-Preparedness
+County rebuilding guidance — https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+Official emergency status — https://www.pueblosheriff.org/394/Pueblo-Emergency-Status-Board
+
+Full research center: https://qpueblo.pages.dev/v2/research/aspen-acres.html#packet-people-06

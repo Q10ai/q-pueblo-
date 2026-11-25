@@ -1,0 +1,21 @@
+Damage and correction history
+Q Pueblo — Aspen Acres independent research packet
+Edition: 2026-11-25 | Dated Q Pueblo synthesis; historical evidence and analytical interpretation; no live status inferred.
+
+FINDINGS
+The initial July 10 assessment of 337 homes was revised July 17 to 319, a decrease of 18 (5.3%). The archived August report attributed 241 homes to Pueblo County and 78 to Custer County. Wider structure counts have a different scope.
+
+CONTEXT, IMPLICATIONS AND APPLICATION
+Keep both dated versions: home count is not population displaced, and the revision does not establish the final reconciled total. Financial calculations using 337 must retain their original denominator or be recomputed.
+
+RESEARCH BASIS
+August 15 public 46-section assessment; November 25 historical source review.
+
+RELATED PUBLIC REFERENCES (not independent corroboration of every analytical statement)
+County recovery dashboard — https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance
+CDOT July bridge update — https://www.codot.gov/news/2026/july2026news/aspen-acres-fire-co165-bridge-rebuild
+CDOT October project announcement — https://www.codot.gov/news/2026/october-2026-news/co165-bridge-replacement-begin-nov2
+July 17 damage reassessment reporting — https://gazette.com/2026/07/17/latest-damage-assessment-of-aspen-acres-fire-lowers-total-homes-destroyed-containment-hits-61/
+County rebuilding guidance — https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+
+Full research center: https://qpueblo.pages.dev/v2/research/aspen-acres.html#packet-research-03
