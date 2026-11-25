@@ -5,6 +5,9 @@ on:
     paths:
       - 'public/**'
       - 'scripts/browser-audit.mjs'
+      - 'scripts/browser-audit-knowledge.mjs'
+      - 'scripts/project-public-knowledge.mjs'
+      - 'rebuild/tests/public-knowledge-projection.test.mjs'
       - 'scripts/prepare-clean-v2-publication.mjs'
       - 'scripts/prepare-v2-publication.mjs'
       - '.github/workflows/publish-v2-approved.yml'
@@ -18,6 +21,9 @@ on:
     paths:
       - 'public/**'
       - 'scripts/browser-audit.mjs'
+      - 'scripts/browser-audit-knowledge.mjs'
+      - 'scripts/project-public-knowledge.mjs'
+      - 'rebuild/tests/public-knowledge-projection.test.mjs'
       - 'scripts/prepare-clean-v2-publication.mjs'
       - 'scripts/prepare-v2-publication.mjs'
       - '.github/workflows/publish-v2-approved.yml'
@@ -50,6 +56,14 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory public > "$RUNNER_TEMP/qp-server.log" 2>&1 &
           for n in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break || sleep 1; done
           node scripts/browser-audit.mjs
+      - name: Test actual projected research release on mobile and in KOS
+        env:
+          AUDIT_TOOLS: ${{ runner.temp }}/qp-audit
+        run: |
+          node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-knowledge-audit"
+          python -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/qp-knowledge-audit" > "$RUNNER_TEMP/qp-knowledge-server.log" 2>&1 &
+          for n in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8766/ -o /dev/null && break || sleep 1; done
+          node scripts/browser-audit-knowledge.mjs
       - name: Enforce the 25-tile and 10-featured-plus-secondary v2 contract
         shell: bash
         run: |

@@ -847,3 +847,16 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .qp-knowledge-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;line-height:1.5}
 .qp-knowledge-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .55rem;border:1px solid #a397bf;border-radius:6px}
 @media(max-width:650px){.qp-knowledge-reading{padding:.8rem}.qp-knowledge-actions a{flex:1 1 100%;justify-content:center}.qp-knowledge-reading h4{font-size:1rem}}
+
+/* On a phone, preserve the chronology as readable stacked rows instead of
+   three compressed columns. Desktop tables remain unchanged. */
+@media(max-width:650px){
+ #historical-record .ar-table table,#journey .ar-table table{display:block;width:100%;min-width:0}
+ #historical-record .ar-table thead,#journey .ar-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #historical-record .ar-table tbody,#journey .ar-table tbody{display:block;width:100%}
+ #historical-record .ar-table tr,#journey .ar-table tr{display:block;padding:.55rem;margin:0 0 .65rem;border:1px solid #aa8dbd;border-radius:8px}
+ #historical-record .ar-table th,#historical-record .ar-table td,#journey .ar-table th,#journey .ar-table td{display:block;width:100%;padding:.5rem .35rem;border:0;font-size:1rem;text-align:left}
+ #historical-record .ar-table th,#journey .ar-table th{color:#ffe4aa;font-weight:750}
+ #historical-record .ar-table td+td,#journey .ar-table td+td{border-top:1px solid #aa8dbd66}
+ .ar-main .ar-work label,.ar-main .ar-work input,.ar-main .ar-work textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+}
