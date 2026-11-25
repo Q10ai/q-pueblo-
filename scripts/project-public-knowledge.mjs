@@ -96,6 +96,7 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:food-water-security-2026':['agriculture:2','agriculture:3','agriculture:4','agriculture:5','water:2','water:4','money:4','economy:10','help:1','safety:5','healthcare:3','infrastructure:6'],
  'paper:county-budget-recovery-2026':['money:1','governance:2'],
  'paper:project-falcon-2026-11-24':['economy:9','money:8','infrastructure:7'],
  'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5'],
