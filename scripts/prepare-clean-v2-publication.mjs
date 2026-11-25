@@ -9,6 +9,7 @@ import {validateApproval} from './publication-approval.mjs';
 import {cleanHistoricPage} from './clean-historical-reader.mjs';
 import {projectHomepage} from './project-homepage.mjs';
 import {projectKnowledge} from './project-public-knowledge.mjs';
+import {restorePublicTools} from './restore-public-tools.mjs';
 
 const ROOT=path.resolve('public');
 const arg=key=>{const i=process.argv.indexOf(key);return i<0?null:process.argv[i+1]};
@@ -210,6 +211,7 @@ if(fs.existsSync(path.join(out,'topics.html'))){
 }
 // Bring the actual existing public research into the reader and KOS before release verification.
 const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write});
+restorePublicTools({sourceRoot:ROOT,stageRoot:out,read,write});
 // Normalize actual Home controls without rewriting deep navigation or provenance.
 for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html')&&x.path!=='v2/index.html')){
  const page=read(f.path);

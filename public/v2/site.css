@@ -860,3 +860,13 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  #historical-record .ar-table td+td,#journey .ar-table td+td{border-top:1px solid #aa8dbd66}
  .ar-main .ar-work label,.ar-main .ar-work input,.ar-main .ar-work textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 }
+
+/* Restored browser-local products: keep form fields in reading order on phones. */
+.qp-restored-tool section,.qp-restored-tool form,.qp-restored-product{min-width:0;max-width:100%;margin:1rem 0;padding:1rem;border:1px solid #a99bbb;border-radius:10px}
+.qp-restored-tool label{display:block;line-height:1.55;margin:.5rem 0}
+.qp-restored-tool input[type=number]{display:block;box-sizing:border-box;width:100%;max-width:28rem;min-width:0;padding:.65rem;font:inherit;font-size:16px}
+.qp-restored-tool fieldset{min-width:0;max-width:100%;border:1px solid #aa98bf;padding:.8rem;margin:.75rem 0}
+.qp-restored-tool button,.qp-restored-product a{min-height:44px;padding:.5rem .8rem;margin:.35rem .15rem;border-radius:6px;font:inherit}
+.qp-restored-tool output,.qp-restored-tool [data-result],.qp-restored-tool #results{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.qp-worked-example{border-left:4px solid #cdb47b;padding:.75rem;line-height:1.6}
+@media(max-width:650px){.qp-restored-tool section,.qp-restored-tool form,.qp-restored-product{padding:.7rem}.qp-restored-tool button{max-width:100%}}

@@ -39,5 +39,23 @@ try{
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'KOS mobile horizontal overflow');
  await ctx.close();
  reports.push({exactKOS:true,edition:'paper:canonical-budget-2026'});
+ const toolsReceipt=await fetch(base+'/v2/tools/restoration-receipt.v1.json').then(r=>r.json());
+ assert.equal(toolsReceipt.calculatorForms,12);
+ const checks=[
+  ['resilience-tools','form[data-rs-tool="recovery-gap"]','output','$5,000.00'],
+  ['regional-transition-tools','form[data-regional-model="budget"]','[data-result]','$33,300'],
+  ['museums-culture-tools','#culture-calc','#results','$950,000']
+ ];
+ const tc=await browser.newContext({viewport:{width:360,height:850}});
+ for(const [slug,form,result,expected] of checks){
+  const p=await tc.newPage();await p.goto(base+'/v2/tools/'+slug+'.html',{waitUntil:'domcontentloaded'});
+  await p.locator(form+' button[type=submit]').click();
+  const resultNode=slug==='museums-culture-tools'?p.locator(result):p.locator(form+' '+result);
+  assert((await resultNode.innerText()).includes(expected),slug+' worked result mismatch: '+await resultNode.innerText());
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Restored tool mobile overflow: '+slug);
+  reports.push({restoredTool:slug,workedExample:true,width:360});
+  await p.close();
+ }
+ await tc.close();
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
