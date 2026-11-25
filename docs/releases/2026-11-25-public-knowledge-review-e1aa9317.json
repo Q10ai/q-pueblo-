@@ -1,0 +1,48 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "e1aa93175969d26bfd0f8456b37f50c352ba369b",
+  "reviewDate": "2026-11-25",
+  "scope": "Owner directed publication of the validated integration. Assistant-assisted source preservation and release review, not independent factual, legal, professional or comprehensive privacy certification.",
+  "review": [
+    "Inspected actual canonical registry and living research register and projection code. The source collection contains 18 structured reports and 53 earlier public living reports.",
+    "The exact revision's regression and staging receipts verify 71 new downloadable editions, 7 existing authored papers, 94 existing independent Aspen packets, 93 mapped subtopics, and 352 placements. Original source dates and limits are preserved; migration is not new fact checking.",
+    "The exact revision's projected browser audit verified mobile reading, download equality and exact KOS retrieval. Existing production controls and rollback remain intact.",
+    "Only earlier public materials and previously approved authored packets are used. No private archive was imported or operational tool reactivated. Common restricted content scan is not a comprehensive privacy audit.",
+    "83 remaining subtopics, private and missing research, original attachments and legacy tools remain outstanding; this release does not claim total recovery."
+  ],
+  "sourceInputs": [
+    {
+      "path": "public/data/qp-current-reports.json",
+      "count": 18
+    },
+    {
+      "path": "public/data/qp-living-research-discovery-2026-11-19.json",
+      "count": 53
+    },
+    {
+      "path": "public/v2/research-papers.v1.json",
+      "count": 7
+    },
+    {
+      "path": "public/v2/research/aspen-acres-packets.v1.json",
+      "count": 94
+    }
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45604287964/artifacts/15017650238",
+    "digest": "sha256:486590cebc381913e2e378ad2c27a4c9ee68c3bfa44e8d55c5f6c17b6b1efe8d",
+    "allSixWorkflowsPassed": true,
+    "testsPassed": 194,
+    "candidateFiles": 511,
+    "unresolvedReferences": 0,
+    "browserRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45604287947"
+  },
+  "rollback": {
+    "commit": "148dbebff1b4d8b5b661bb619498af114a75cad1",
+    "liveMarkerChecked": "2026-11-25",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45603555108/artifacts/15016213972",
+    "digest": "sha256:acf59842350532c27a118046456e6adc775f1762997f0126ca42e48fe198ea24",
+    "previousVerifiedFiles": 439,
+    "previousMismatches": 0
+  }
+}
