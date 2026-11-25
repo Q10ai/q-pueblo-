@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/check-prompt-depth-*.mjs'
+      - 'public/v2/prompt-builder.js'
       - '.github/workflows/prompt-depth-checks.yml'
 permissions:
   contents: read
@@ -18,3 +19,4 @@ jobs:
         run: |
           node scripts/check-prompt-depth-fixtures.mjs
           node scripts/check-prompt-depth-fiscal-evidence.mjs
+          node scripts/check-prompt-depth-browser.mjs

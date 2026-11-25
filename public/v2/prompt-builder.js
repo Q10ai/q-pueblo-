@@ -51,6 +51,7 @@
    'Output: '+formats[field.format.value],
    field.sources.checked?'Evidence standard: Identify original sources, links, dates and jurisdictions when available. Clearly separate observed facts, interpretations, disputed claims and unknowns. If you have no source access or a citation cannot be verified, say so; never invent evidence.':'Accuracy standard: State assumptions, uncertainties and limitations. Do not present invented facts or citations.',
    field.perspectives.checked?'Alternatives: Include relevant competing explanations, reasonable options, positive and negative effects, and what evidence could distinguish them.':'Scope: Focus on the question and avoid unrelated speculation.',
+   ['research','verify','compare','plan','code','q10'].includes(field.goal.value)?'Depth without expansion: Preserve my objective and scope. Identify the important expert checks I may have missed, original records or reproducible inputs, and suitable methods. Define measurable acceptance criteria before work. Verify against independent sources or executable tests; report blocked checks and limit repair attempts. Do not treat model agreement as proof. Avoid unnecessary work.':null,
    'Start with the best supported answer rather than a list of work for me to perform. Ask one clarifying question only when genuinely essential; otherwise proceed with labeled assumptions.',
    'Human control: Provide recommendations as options, not commands. Do not claim to perform a real-world action unless it was actually performed and verified.'
   ].filter(Boolean);
