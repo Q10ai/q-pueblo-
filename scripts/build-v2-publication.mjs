@@ -27,6 +27,144 @@ const living=load(inv.registers.living),canonical=load(inv.registers.canonical);
 const issueURL=s=>'/v2/now.html#issue-'+s,subjectURL=s=>'/v2/read/subject-'+s+'.html';
 const shell=(title,description,body,route,script='')=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Q Pueblo</title><meta name="description" content="${esc(description).slice(0,300)}"><link rel="canonical" href="https://qpueblo.pages.dev/${esc(route)}"><link rel="icon" href="/assets/pueblo-mark.webp"><link rel="stylesheet" href="/v2/site.css">${script}</head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/v2/index.html"><img src="/assets/pueblo-mark.webp" alt="" width="57" height="48">Q Pueblo</a><nav class="nav-links" aria-label="Main navigation"><a class="qp-home-link" href="/v2/index.html">Home</a><a href="/v2/now.html">What’s Happening</a><a href="/v2/index.html#explore">Explore</a><a href="/v2/kos/ask.html">Ask a question</a></nav></div></header><main class="wrap story-shell" id="main"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/v2/index.html">Home</a> / <a href="/v2/library.html">Research library</a></nav>${body}</main><footer class="site-footer"><div class="wrap footer-cols"><div><strong>Q Pueblo</strong><p>Independent regional research and learning. People retain decision and publication authority.</p></div><div><p>Dated source-linked review edition · ${esc(watch.asOf)}. Original dates and gaps remain visible. This is not a live alert or AI answer service.</p><a href="/v2/reconciliation.html">Collections and research gaps</a> · <a href="/v2/legal.html">Evidence standards</a> · <a href="/participate.html">Suggest a correction</a></div></div></footer></body></html>\n`;
 const put=(route,content)=>outputs.set(route,content);
+const subjectPracticalExamples = {
+  "governance": [
+    "A board authorizes a project but has not signed a contract. Check the motion, vote and agreement separately.",
+    "A vote is not proof of payment or completion."
+  ],
+  "ai": [
+    "A fictional search assistant confidently uses an outdated notice. Checking the original date reveals the error.",
+    "A fluent answer is not proof; review consequential findings."
+  ],
+  "money": [
+    "A fictional fund receives 100 units and spends 90. The remaining 10 may be committed or restricted.",
+    "Do not equate a budget variance with available cash."
+  ],
+  "water": [
+    "A fictional reservoir supplies 100 units and demand rises from 90 to 105. Its margin changes from +10 to -5.",
+    "Storage, water rights and seasonal peaks matter."
+  ],
+  "energy": [
+    "A household uses 500 fictional energy units at 10 cents each plus a $15 fixed charge: $65 before other fees.",
+    "Reducing usage to 400 units lowers this example bill to $55; actual rates vary."
+  ],
+  "help": [
+    "Two fictional families ask for the same service but have different eligibility circumstances.",
+    "Check current criteria and available capacity; no eligibility determination is implied."
+  ],
+  "economy": [
+    "A fictional company announces 100 jobs and later fills 60.",
+    "Distinguish planned investment, actual jobs, wages and public obligations."
+  ],
+  "housing": [
+    "A fictional renter pays $1,000 from $3,000 monthly income: one third of income.",
+    "Utilities, deposits and household size change affordability."
+  ],
+  "healthcare": [
+    "A fictional clinic has 20 appointments and 30 requests; ten need another slot or referral.",
+    "This does not establish local capacity or recommend delaying urgent care."
+  ],
+  "social": [
+    "A fictional caregiver working weekdays needs childcare, transport and appointments at the same time.",
+    "A service listing does not establish availability or eligibility."
+  ],
+  "education": [
+    "A student compares two fictional programs: one takes six months, another twelve.",
+    "Compare cost, completion, accreditation where applicable and outcomes; duration alone is not quality."
+  ],
+  "safety": [
+    "A fictional agency has eight staffed positions and ten scheduled positions.",
+    "Coverage depends on duties, workload and resources; no local figure is asserted."
+  ],
+  "law": [
+    "Two fictional court documents describe a complaint and a final judgment.",
+    "A complaint contains allegations; check the docket and actual order."
+  ],
+  "infrastructure": [
+    "A fictional bus trip takes 30 minutes plus a 15-minute wait. A change reducing the wait to five minutes saves ten minutes.",
+    "Actual schedules, accessibility and costs require local records."
+  ],
+  "agriculture": [
+    "A fictional grower harvests 100 boxes but loses 10 to transport delays.",
+    "Compare storage, shipping and spoilage costs before choosing a solution."
+  ],
+  "environment": [
+    "Two fictional neighborhoods report different smoke readings on the same day.",
+    "Compare time, location, instrument and weather before attributing cause."
+  ],
+  "state-federal": [
+    "A fictional state award provides 100 units to a city, but only 60 have been reimbursed.",
+    "Separate award, obligation, reimbursement and implementation."
+  ],
+  "recreation": [
+    "A fictional recreation center has 20 slots for 30 applicants.",
+    "Compare waitlists, accessibility, staffing and alternatives."
+  ],
+  "culture": [
+    "A fictional museum receives an artifact with two conflicting descriptions.",
+    "Compare accession records, historical sources and community knowledge; respect cultural rights."
+  ],
+  "history": [
+    "Two fictional documents disagree about when a building opened.",
+    "A dedication program and contemporary records can help resolve the difference; preserve uncertainty."
+  ],
+  "places": [
+    "A fictional map uses a city boundary while a population chart covers the county.",
+    "Compare geographic units and dates before drawing conclusions."
+  ],
+  "media": [
+    "A fictional headline says a proposal passed, but the minutes show it was referred for review.",
+    "Check sources and corrections; do not infer motive."
+  ],
+  "solutions": [
+    "A fictional town can repair a road for 100 units now or spend 30 units annually for four years.",
+    "Compare lifecycle costs, safety and timing, not upfront price alone."
+  ],
+  "ai-rights": [
+    "A fictional application stores a query after a person expected it to be private.",
+    "Check consent, retention, access and deletion controls; do not expose personal data."
+  ],
+  "kos": [
+    "A fictional resident finds a proposal, a signed contract and an invoice.",
+    "Connect the sources without treating the three stages as the same outcome."
+  ]
+};
+const subjectDocumentedExamples = {
+  "water": [
+    "Colorado Springs City Council's 2014 ordinance record describes drought-response policy in place since 2002.",
+    "Comparison, not Pueblo law or proof of current restrictions.",
+    "https://coloradosprings.legistar.com/LegislationDetail.aspx?GUID=EA42E758-F37B-46AA-97CA-42962F81140E&ID=1695673&Options=&Search=",
+    "Colorado Springs City Council, file 14-0077 (2014)"
+  ],
+  "places": [
+    "The 2020 Census counted 111,876 residents in Pueblo city and 168,162 in Pueblo County.",
+    "The city is within the county; do not add these counts or treat them as current estimates.",
+    "https://www.census.gov/quickfacts/fact/table/pueblocitycolorado/PST040224",
+    "U.S. Census Bureau, Pueblo city (2020 Census)",
+    "https://www.census.gov/quickfacts/fact/table/pueblocountycolorado/INC110222",
+    "U.S. Census Bureau, Pueblo County (2020 Census)"
+  ],
+  "money": [
+    "GAO's 2025 federal subaward report examined audit findings and selected programs to understand oversight.",
+    "Federal findings do not establish a Pueblo violation.",
+    "https://www.gao.gov/products/gao-25-107315",
+    "U.S. GAO, GAO-25-107315 (2025)"
+  ],
+  "environment": [
+    "Boulder County provides a map of funded wildfire mitigation projects and their purposes.",
+    "A transparency comparison, not proof of Pueblo's risk or mitigation outcomes.",
+    "https://bouldercounty.gov/disasters/wildfires/mitigation/strategic-fuels-mitigation-grant-program/",
+    "Boulder County, Strategic Fuels Mitigation Grant Program (accessed November 26, 2026)"
+  ],
+  "ai": [
+    "The National Archives uses its Electronic Records Archives system for federal retention schedules and permanent-record transfers.",
+    "This concerns federal records management, not AI accuracy or a Pueblo mandate.",
+    "https://www.archives.gov/era/records-mgmt",
+    "National Archives, Electronic Records Archives (accessed November 26, 2026)"
+  ]
+};
+if(subjects.some(s=>!subjectPracticalExamples[s.slug])||Object.keys(subjectPracticalExamples).length!==subjects.length)throw Error('Missing or stale subject example');
+const subjectExample = slug=>{const e=subjectPracticalExamples[slug],d=subjectDocumentedExamples[slug];return detail('Practical example — illustrative, not local evidence',p(e[0])+p(e[1]))+(d?detail('Documented example — source and limits',p(d[0])+p(d[1])+'<p>'+a(d[3],d[2])+(d[4]?' · '+a(d[5],d[4]):'')+'</p>'):'');};
 for(const s of subjects){
  const route='v2/read/subject-'+s.slug+'.html',entry=entries.find(x=>x.slug===s.slug);
  const connected=issues.filter(x=>x.subjects.includes(s.slug));
@@ -34,6 +172,7 @@ for(const s of subjects){
  body+=(entry?'<h2>'+esc(entry.question)+'</h2>'+p(entry.story):p(s.description));
  body+=section('story','The answer so far',p(s.overview)+p('Q Pueblo connects public evidence across this subject. Current outcomes are described only when dated records establish them.'));
  body+=section('issues','Related Pueblo developments',connected.length?'<ul>'+connected.map(i=>'<li>'+a(i.title,issueURL(i.slug))+' — '+esc(i.publicAnswer?.answer||i.lead)+'</li>').join('')+'</ul>':p('No feature on this subject is in the current Top 10. Other related information remains searchable.'));
+ body+=subjectExample(s.slug);
  body+=section('topics','Topics included',ul(s.subtopics));
  body+=section('library','More published information','<p>'+a('See related research and records','/v2/library.html?q='+encodeURIComponent(s.title.split(' & ')[0]))+'</p>');
  body+=section('related','Connected subjects','<ul>'+s.related.map(slug=>'<li>'+a(subjects.find(x=>x.slug===slug)?.title||slug,subjectURL(slug))+'</li>').join('')+'</ul>');
