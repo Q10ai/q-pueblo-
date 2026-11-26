@@ -12,7 +12,10 @@ try{
  const receipt=await res.json();
  assert.equal(receipt.canonicalEditions,18);
  assert.equal(receipt.livingEditions,53);
- assert.equal(receipt.distinctEditionIdentities,247);assert.equal(receipt.existingAuthoredPapers,8);
+ const authored=await fetch(base+'/v2/research-papers.v1.json').then(r=>{assert(r.ok);return r.json();});
+ assert.equal(receipt.existingAuthoredPapers,authored.papers.length);
+ assert.equal(receipt.distinctEditionIdentities,239+authored.papers.length);
+ assert(authored.papers.some(p=>p.id==='paper:contracts-public-assets'));
  assert.equal(receipt.mappedSubtopics,176);
  assert.equal(receipt.unmappedSubtopics.length,0);
  for(const width of [360,390,768]){
@@ -35,6 +38,14 @@ try{
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('main > section').first().getAttribute('id'),'rrr','Ask Q must be the first homepage tile');
+ assert.equal(await page.locator('#contracts-public-assets h2 a').getAttribute('href'),'/v2/research/contracts-public-assets.html');
+ await page.locator('#contracts-public-assets h2 a').click();
+ assert((await page.locator('h1').innerText()).includes('Contracts & Public Assets'));
+ assert.equal(await page.locator('#cases article').count(),7);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Contracts hub mobile overflow');
+ await page.goto(base+'/v2/research/pueblo-airport-hangar-2026-11-26.html',{waitUntil:'domcontentloaded'});
+ assert((await page.locator('h1').innerText()).includes('Pueblo Memorial Airport'));
+ await page.goto(base+'/',{waitUntil:'domcontentloaded'});
  await page.locator('#rrr-query').fill('What happened at Aspen Acres?');
  await page.locator('#rrr-form button[type=submit]').click();
  await page.waitForURL('**/v2/kos/ask.html?**');
