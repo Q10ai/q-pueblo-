@@ -1,0 +1,148 @@
+November 26, 2026 · Developing research · Dated evidence review candidate
+
+Pueblo Memorial Airport: leases, litigation and the future of aviation
+
+What happened to the hangar leases, what has the dispute cost, and what can other airports teach Pueblo about resolution?
+
+The answer so far
+
+The November 23 agenda, R11, lists lease templates for city-owned hangars at 430 and 449 Skyway Street. An Airport Users Group statement supplied November 26 reports a 5–2 approval, staff and tenant attorney participation, and a November 25 mayoral veto. The signed vote record, final agreement and veto objections remain unverified. The group's anticipated December 14 veto consideration date is not a confirmed agenda item. Separate from the reported veto, October 26 meeting reporting indicates three airport rules, standards and rates ordinances were postponed to December 14. No mayoral motive or violation is established.
+
+Historical and legal reconstruction
+
+2002: original API ground lease, according to the Colorado Pilots Association. A 2008 city resolution documents consent to partial assignment; original instruments and amendments remain needed.
+
+November 19, 2024: default notice reported; underlying inspection and cure records needed. August 2025: outside counsel retained, according to local reporting.
+
+January 2, 2026: termination notice reported by the pilots association.
+
+January 22: federal complaint filed. February 6: preliminary injunction denied; February 20: reconsideration denied. March 11: voluntary dismissal. Fee proceedings continued through at least July 9 in the available federal docket mirror. This is not a final decision on all lease rights.
+
+September–October: reported approval and October 13 reversal of Resolution 16441, a $300,000 transfer, by a 1–5 vote. The October 5 work-session agenda references state litigation; complete state case and current fee status needed.
+
+November 23–25: agenda item and reported passage/veto. Written objections and official disposition needed before determining the next action.
+
+Authority and entity crosswalk
+
+Under the City Charter, distinguish council's legislative contract and appropriation role from the mayor's executive and veto functions. Staff negotiation does not eliminate executive review. Verify the operative charter and veto procedure; five votes are the reported override threshold, not proof of an override. Aviation manages facilities and inspections; finance reconciles expenditure and funding; city and outside counsel handle legal issues. API, individual tenants and the users group have potentially different legal interests. Courts decide disputed claims; FAA oversees applicable federal sponsor obligations; CDOT provides planning and economic data.
+
+FAA obligations include reasonable nondiscriminatory access, retaining sponsor powers, appropriate revenue use and facility compliance. See grant assurances, compliance manual, hangar-use guidance and complaint routes. 14 CFR 16.21 generally requires good-faith informal resolution efforts before a formal complaint. A contract dispute alone is not a federal violation.
+
+Financial autopsy
+
+October 5 local investigative reporting describes nearly $500,000 in outstanding outside legal bills by May and a proposed $700,000 package: $300,000 from an airport capital project account and $400,000 from the airport general fund. The reported reversal of the $300,000 transfer does not establish the disposition of other funding. The actual aggregate cost is unknown. Do not add outstanding balances across periods or add appropriations to invoices.
+
+Reconcile invoice ID, matter, service dates, vendor, authorization, encumbrance, actual payment, credits, balance and grant/fund restrictions. Separately track internal time, future litigation, maintenance, vacancy, rent, tenant expenses, insurance and recoveries. Compare future costs rather than using sunk cost as a reason to accept or reject any outcome.
+
+Illustrative cost-of-delay scenarios, not forecasts or actual expenditureScenario | Public per month | Private per month (4 tenants) | Months | Gross added exposure |
+
+Low | $10,000 | $2,000 | 3 | $36,000 |
+
+Middle | $40,000 | $4,000 | 6 | $264,000 |
+
+High | $75,000 | $10,000 | 12 | $1,020,000 |
+
+Formula: months multiplied by combined incremental monthly public and private cost. Excludes sunk costs, recoveries, settlement payments and service losses; tenant count is hypothetical. For a real decision use documented cash flows, a common horizon and a disclosed discount rate.
+
+Economic and human impacts (EE / EH)
+
+The 2025 Colorado aviation impact study estimates Pueblo Memorial Airport supports 838 jobs, $60.8 million payroll, $118.5 million value added and $226.1 million business revenue using 2023 activity. These are modeled airport-wide indicators, not losses caused by the hangar dispute. Do not add overlapping measures.
+
+Measure vacancy days, lawful tenancy continuity, rental receipts, aircraft relocations, actual investments, service availability, maintenance backlog and safety. Record anonymized tenant disruption and training interruptions where evidenced. Crosswalk industrial land, aviation maintenance training, emergency response, agricultural aviation and airport rail without asserting they have been harmed.
+
+Real-world comparisons and lessons learned
+
+Airport and source | Documented result or practice | Transferable mechanism |
+
+Heber City, Utah (2023) | Settlement following litigation dating to 2017; 50-year renewal and new hangar development. | Comprehensive settlement and investment commitments; no universal lease duration. |
+
+Cottonwood, Arizona | 15-year renewal option added; FAA director found relevant obligations met. | Targeted amendment and investment amortization review. |
+
+Van Nuys, California (2005) | Settlement provided 30-month lease, potential extension and mutual dismissal. | Transitional occupancy with settlement, subject to authority and safety. |
+
+Adams County, Colorado | FAA director found legitimate compliance grounds and rejected relevant discrimination claims. | Document consistent standards and inspection enforcement. |
+
+Clarion County, Pennsylvania | FAA did not find rent differences or code-of-conduct requirement unjustly discriminatory. | Compare similar facility, use, investment and timing. |
+
+St. Clair, Missouri | Failure to reach agreement alone was not a grant-assurance violation. | Separate failed negotiations from proven denial of access. |
+
+Centennial Airport, Colorado (2009) | Federal litigation record documents mediation-before-arbitration clause. | Predefine escalation; procedural order not proof of final settlement. |
+
+Ogden, Utah (2023) | Standard settlement addendum; 2024 legislative audit reported continuing hangar litigation. | Standard forms plus independent review; not all disputes necessarily resolved. |
+
+Boulder, Colorado | Published hangar rates and waitlist procedures. | Transparent allocation and predictable fee schedules. |
+
+Grand County, Colorado | Published hangar application process. | Transparent intake and ground-lease pathway. |
+
+Steamboat Springs, Colorado (1998) | Appellate dispute examined governmental capacity and airport operating contract. | Check charter contracting formalities and delegated authority. |
+
+Denver-area airport dispute (2026) | Reported rent litigation and FAA inquiry; outcome not established here. | Review intermediary contracts and sponsor accountability. |
+
+These precedents illustrate mechanisms, not legal findings about Pueblo. Some are summaries or secondary reporting rather than complete case files.
+
+TSLP: possible resolution pathways
+
+Pathway | Benefit and constraint |
+
+Council override | May restore negotiated terms; unresolved legal or financial objections may persist. |
+
+Targeted amendments | Crosswalk written objections against clauses; preserve prior work but requires consent and approval. |
+
+Neutral mediation | Authorized parties, independent facilitator and defined milestones; no guaranteed settlement. |
+
+Interim occupancy | Time-limited lawful agreements, inspections, rent and insurance; respect orders and existing rights. |
+
+Comprehensive settlement | Resolve claims, terms, ownership, maintenance and releases; requires valuation and legal review. |
+
+Adjudication | Determines remaining disputed rights; time and expense uncertain. |
+
+Structural prevention | Permanent transparent lease, fiscal and escalation controls; does not adjudicate prior rights. |
+
+Compare lawful options on prospective cost, safety, operational continuity, nondiscriminatory access, public asset value and legal enforceability. No political outcome is selected.
+
+LEAP: prevent recurrence
+
+Publish nonprivileged lease inventory, term and renewal, permitted use, improvement ownership, reversion, insurance and maintenance responsibility. Establish written negotiation delegation, legal and finance sign-off, transparent rent appraisal and comparables, consistent cure and escalation mechanisms, a lease amendment register, and separate reporting of authorized, incurred, paid and outstanding legal costs. Track FAA grant restrictions. Audit outcomes against baseline after resolution.
+
+Illustrative planning milestones: first 30 days reconcile records and authority; next 30 days perform financial and engineering review and scope mediation; by 90 days document decisions and lawful implementation. Not city commitments.
+
+Evidence gaps and update triggers
+
+Priority records: signed veto and objections, R11 vote and final lease/Schedule A, official December agenda, state case and updated federal fee docket, original lease and amendments, default and termination notices, inspection and cure evidence, signed counsel engagement, actual appropriations and payments, grant restrictions and FAA correspondence, rent comparables and tenancy records. Request nonprivileged public records and protect tenant personal information. Recheck upon publication of those documents or new decisions. Retain original provenance, amendments and corrections. No automatic monitoring is claimed. The stakeholder statement was supplied without a public URL; mayoral response has not been located in the November 26 recheck. The agenda, docket mirror and selected case and fiscal sources were reopened; not all original documents have been independently reviewed.
+
+Connected research and reusable model
+
+Download complete research · Transportation and infrastructure · South Pueblo infrastructure · Industrial investment · Ask Q.
+
+Reusable civic research model: asset → authority → lease lifecycle → compliance → fiscal ledger → dispute → impact → alternatives → outcome → audit. Applicable to Q10 and QCS as a proposed reference template, not an activated private capability.
+
+SOURCE LINKS
+
+November 23 agenda, R11: https://govmeet.us/meeting/1730489
+October 26 meeting reporting: https://coloradorecord.org/pueblo/meetings/2193a8e5-fde8-4843-a5d7-2b4d0c0c68eb
+Colorado Pilots Association: https://coloradopilots.org/advocacy-and-safety/kpub/
+2008 city resolution: https://docs.pueblo.us/WebLink/DocView.aspx?dbid=0&id=13716&repo=Pueblo
+federal docket mirror: https://dockets.justia.com/docket/colorado/codce/1:2026cv00260/250919
+October 13 reversal of Resolution 16441: https://coloradorecord.org/pueblo/meetings/401ee4d9-b897-4966-aacf-9b6ef98850b7
+October 5 work-session agenda: https://puebloco.portal.civicclerk.com/event/1653/overview
+City Charter: https://www.pueblo.us/DocumentCenter/View/21743/CityCharter
+grant assurances: https://www.faa.gov/airports/aip/grant_assurances
+compliance manual: https://www.faa.gov/airports/resources/publications/orders/compliance_5190_6
+hangar-use guidance: https://www.faa.gov/airports/airport_compliance/hangar_use
+complaint routes: https://www.faa.gov/airports/airport_compliance/complaints
+14 CFR 16.21: https://www.law.cornell.edu/cfr/text/14/16.21
+October 5 local investigative reporting: https://hartbeatofthecity.substack.com/p/pueblos-airport-legal-bill-exceeds-half-a-million-dollars
+2025 Colorado aviation impact study: https://www.coloradoaviationsystem.com/wp-content/uploads/2025/05/2025-CEIS-Final-Report_052225_accessible.pdf
+Heber City, Utah (2023): https://www.kpcw.org/heber-city/2023-07-06/ok3-air-heber-city-settle-lawsuit-reach-50-year-partnership-agreement
+Cottonwood, Arizona: https://crp.trb.org/acrplrd21/minch-v-cottonwood-municipal-airport-no-16-17-05/
+Van Nuys, California (2005): https://www.latimes.com/archives/la-xpm-2005-jan-11-me-vannuys11-story.html
+Adams County, Colorado: https://crp.trb.org/acrplrd21/dr-douglas-haynes-v-board-of-county-commissioners-of-adams-county-colorado/
+Clarion County, Pennsylvania: https://crp.trb.org/acrplrd21/david-e-mealy-et-al-v-clarion-county-airport-authority-no-16-18-06-2/
+St. Clair, Missouri: https://crp.trb.org/acrplrd21/jim-de-vries-et-al-v-city-of-st-clair-missouri-no-16-12-07/
+Centennial Airport, Colorado (2009): https://law.justia.com/cases/federal/district-courts/colorado/codce/1%3A2008cv01774/108965/14/
+Ogden, Utah (2023): https://www.ogdencity.gov/DocumentCenter/View/23908/FORM---Addendum-of-Private-Hangar-Lease---Settlement--Final-00103431xA467D-February-16-2023
+2024 legislative audit: https://le.utah.gov/interim/2024/pdf/00002002.pdf
+Boulder, Colorado: https://bouldercolorado.gov/services/airport-hangar-and-tie-down-leasing
+Grand County, Colorado: https://www.co.grand.co.us/1553/Hangars
+Steamboat Springs, Colorado (1998): https://law.justia.com/cases/colorado/court-of-appeals/1998/96ca1669-0.html
+Denver-area airport dispute (2026): https://aopa.org/news-and-media/all-news/2026/july/30/denver-pilots-fight-hangar-rent-hike-in-court
