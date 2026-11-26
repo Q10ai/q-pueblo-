@@ -1,0 +1,52 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "09816d62cc837f9992f2ac19b633321d38c95429",
+  "reviewDate": "2026-11-26",
+  "scope": "Assistant-assisted targeted source, arithmetic, public-boundary and release-evidence review. Not independent comprehensive factual, legal, privacy, or professional certification. This receipt does not itself authorize release.",
+  "checks": [
+    "Compared the merged source to the six-pass PR head e482e7554fbc90ae84466bd13351b16a0808af4c: no file differences. Both new public readings inspected at the exact merged SHA.",
+    "November 23 R11 agenda reproduced in indexed GovMeet result; direct fetch timed out. October 13 reconsideration of $300,000 transfer corroborated in local meeting summary (AI-generated transcript/summary warning) and separately in October 5 local investigation update. October 26 postponement of airport regulations to December 14 corroborated in meeting reporting; not confirmation of a veto-override hearing.",
+    "Colorado Pilots Association account supports 2002 ground lease, November 2024 default and January 2026 termination timeline. Federal docket mirror confirms January 22 filing and July 9 last retrieval. Signed November 25 veto, final lease and official 5-2 vote remain unverified; stakeholder attribution retained and no wrongdoing or motive inferred. State litigation and actual paid legal costs outstanding.",
+    "October 5 financial reporting supports the attributed outstanding-bill and $700,000 proposed funding figures, not an actual audited total. CDOT study indexed original-report table corroborates airport-wide 838 jobs, $60.8M payroll, $118.5M value added and $226.1M revenues; 2023 activity basis corroborated. No causal loss estimate attributed to lease dispute. FAA official sponsor and hangar-use guidance supports general compliance boundaries, not an adjudication.",
+    "Arithmetic checked: (10000+2000)*3=36000; (40000+4000)*6=264000; (75000+10000)*12=1020000; illustrative asset cash flow 20000-12000=8000 and 8000-15000=-7000. Inputs are hypothetical, not city data.",
+    "Contracts hub contains educational categories, seven existing research links and proposed register fields, not a verified public inventory. Both texts preserve dated uncertainties and avoid publishing tenant identities or personal financial records. No new private data, credentials, live agents, surveillance, or official authority added. Not a comprehensive independent privacy audit.",
+    "Prior comparative sources remain in the dated report; not every original document or external URL was re-reviewed in this closeout. Publication as a developing, attributed research edition does not certify those claims."
+  ],
+  "sources": [
+    "https://govmeet.us/meeting/1730489",
+    "https://coloradorecord.org/pueblo/meetings/401ee4d9-b897-4966-aacf-9b6ef98850b7",
+    "https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-10-26-6ae11d31328dc7b98fa7fcb2",
+    "https://coloradopilots.org/advocacy-and-safety/kpub/",
+    "https://dockets.justia.com/docket/colorado/codce/1:2026cv00260/250919",
+    "https://hartbeatofthecity.substack.com/p/pueblos-airport-legal-bill-exceeds-half-a-million-dollars",
+    "https://www.coloradoaviationsystem.com/wp-content/uploads/2025/05/2025-CEIS-Final-Report_052225_accessible.pdf",
+    "https://www.faa.gov/airports/airport_compliance/hangar_use",
+    "https://www.faa.gov/airports/aip/grant_assurances"
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45892788402/artifacts/15151374965",
+    "digest": "sha256:bad16479eac50e9a96d0855e516b206452aec63d4c7ff868833d2c136cb17380",
+    "testsPassed": 198,
+    "testsFailed": 0,
+    "editionIdentities": 249,
+    "mappedSubtopics": 176,
+    "cleanCandidateFiles": 606,
+    "unresolvedReferences": 0,
+    "candidateHTTPReadbackFiles": 617,
+    "candidateHTTPReadbackFailures": 0,
+    "exactMainBrowserRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45892788459",
+    "exactMainBrowserStatusAtReview": "completed",
+    "exactMainBrowserConclusionAtReview": "success",
+    "allSixPRWorkflowsPassed": true,
+    "exactMainReleaseWorkflowMustCheckAllRequiredCI": true
+  },
+  "rollback": {
+    "commit": "3ebac44c72de86a72904337c20b2392cd7c54310",
+    "liveMarker": "Observed via fresh production deployment-revision.json retrieval, HTTP 200, 2026-11-26",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45812369553/artifacts/15112913652",
+    "digest": "sha256:d024ee1f2a6aa859be5c4616b4df203ad78cf61a501130e4668bd50827d86ce8",
+    "successfulProtectedRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45812369553",
+    "predeployMarkerRecheckRequired": true
+  },
+  "ownerDecision": "Owner expressly requested publication of the airport research after the report and its uncertainty disclosures, then directed completion of the dedicated Contracts & Public Assets section and the remaining work. Previous public approval identifies accountable owner roles; this receipt does not attest that the owner independently checked every source or performed separate professional legal/privacy review."
+}
