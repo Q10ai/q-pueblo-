@@ -1,0 +1,59 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "a5d1712d6d19397721a4c208431e10718140050c",
+  "reviewDate": "2026-11-26",
+  "scope": "Assistant-assisted bounded review of example disclosures and exact release evidence; not independent professional, legal, privacy or comprehensive factual certification. No new local allegations or substantive revisions to existing issue findings are authorized by this receipt.",
+  "checks": [
+    "Exact merged source introduces 10 featured-issue and 25 subject-guide illustrative disclosures; all are explicitly labeled, with limitations; five additional documented examples are separate. The changed files are the disclosure component, standard, generated reading pages, generation manifest and two generation/test scripts. Existing issue source ledgers are not modified.",
+    "Colorado Springs legislative file 14-0077 supports 2002 drought-response policy history; comparison does not assert current restrictions or applicability to Pueblo.",
+    "U.S. Census Bureau QuickFacts verifies 2020 counts of 111,876 (Pueblo city) and 168,162 (Pueblo County), not additive populations or current estimates.",
+    "GAO-25-107315 supports the federal subaward audit and program oversight example; no local violation inferred.",
+    "Boulder County Strategic Fuels Mitigation Grant Program describes its public interactive project map and funding purposes; not a local risk or outcome claim.",
+    "NARA Electronic Records Archives records-management page supports federal retention schedule and permanent transfer transactions; no AI performance claim or local mandate.",
+    "Examples use fictional generic households, organizations and quantities; no new named private persons, confidential records or personal identifiers identified in the changed material. Structural checks and public-exposure tests passed. No claim of separate independent human privacy audit.",
+    "Arithmetic spot checks: 100-95=5, 90-95=-5, 10*12=120, 100-105=-5, 500*0.10+15=65, 400*0.10+15=55, 45-35=10, 30*4=120. Prior dated source claims remain dated and have not been comprehensively re-reviewed."
+  ],
+  "sources": [
+    "https://coloradosprings.legistar.com/LegislationDetail.aspx?GUID=EA42E758-F37B-46AA-97CA-42962F81140E&ID=1695673&Options=&Search=",
+    "https://www.census.gov/quickfacts/fact/table/pueblocitycolorado/PST040224",
+    "https://www.census.gov/quickfacts/fact/table/pueblocountycolorado/HSD310224",
+    "https://www.gao.gov/products/gao-25-107315",
+    "https://bouldercounty.gov/disasters/wildfires/mitigation/strategic-fuels-mitigation-grant-program/",
+    "https://www.archives.gov/era/records-mgmt"
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45911846132/artifacts/15161155197",
+    "digest": "sha256:3d2391c93674f057732f9671c99d1f3c5ba47e1d0705eb8ada153f8e1dfe92f4",
+    "testsPassed": 198,
+    "testsFailed": 0,
+    "generatedReadingPages": 25,
+    "staleGeneratedFiles": 0,
+    "cleanCandidateFiles": 606,
+    "unresolvedReferences": 0,
+    "v2BrowserScreenshots": 36,
+    "v2BrowserFailures": 0,
+    "v2BrowserSeriousAccessibilityViolations": 0,
+    "candidateHTTPReadbackFiles": 618,
+    "candidateHTTPReadbackFailures": 0,
+    "exactMainSuccessfulRuns": [
+      45911846153,
+      45911846241,
+      45911846146,
+      45911846157,
+      45911846132,
+      45911846195
+    ],
+    "legacyDeployJob": "skipped; not publication"
+  },
+  "rollback": {
+    "commit": "09816d62cc837f9992f2ac19b633321d38c95429",
+    "liveMarker": "Fresh HTTP 200 retrieval of public deployment-revision.json, 2026-11-26, confirmed exact prior source",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45893125434/artifacts/15152661779",
+    "digest": "sha256:fecaecde5198a795a53be0cc9586949e994bf0154b90e3b6793d86a95e9b02af",
+    "successfulProtectedRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45893125434",
+    "files": 607,
+    "failures": 0,
+    "predeployMarkerRecheckRequired": true
+  },
+  "ownerDecision": "Owner expressly requested integration and publication of the example standard, later requested completion in one pass, and reiterated that approval was given throughout. Existing accountable owner roles are retained from the prior public release record for this project. This record is an assistant-prepared transcription of the owner's publication direction and scoped evidence review, not a human signature or an assertion that the owner independently performed all technical or professional checks. The protected production environment remains controlling."
+}
