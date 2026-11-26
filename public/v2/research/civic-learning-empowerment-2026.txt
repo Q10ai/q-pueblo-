@@ -58,7 +58,7 @@ References (external comparative practice, reviewed November 24)
 [10] Northwestern Knight Lab — journalism tools — https://knightlab.northwestern.edu/projects/
 [11] Code for America — benefits playbook — https://codeforamerica.org/resources/benefits-playbook/
 [12] W3C — Web Content Accessibility Guidelines 2.2 — https://www.w3.org/TR/WCAG22/
-[13] iCivics — teaching resources — https://ed.icivics.org/
+[13] iCivics — teaching resources — https://vision.icivics.org/how-to-use/lesson-plans/
 
 Local research baseline (prior source editions, not fresh independent certification)
 County budget working paper — https://qpueblo.pages.dev/v2/research/county-budget-recovery-2026.html
@@ -68,3 +68,5 @@ Production portfolio — https://qpueblo.pages.dev/v2/research/pueblo-production
 Update to the Moment ledger — https://qpueblo.pages.dev/v2/data/qp-update-to-moment-2026-11-24.json
 Legacy Learning — https://qpueblo.pages.dev/v2/kos/history.html
 LEAP readiness — https://qpueblo.pages.dev/v2/leap.html
+
+Source access amendment — November 24, 2026: the iCivics teaching resource homepage returned an access error on direct retrieval; the specific publisher lesson-plan guide was located and substituted as a more direct reference. No analytical conclusion changed. Original draft retained at prior repository revision.

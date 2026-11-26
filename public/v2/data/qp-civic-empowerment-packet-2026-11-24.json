@@ -96,10 +96,11 @@
     },
     {
       "title": "iCivics — teaching resources",
-      "url": "https://ed.icivics.org/",
+      "url": "https://vision.icivics.org/how-to-use/lesson-plans/",
       "id": "S13",
       "class": "external comparative practice",
-      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes"
+      "boundary": "Transferable design precedent, not proof of Q Pueblo outcomes",
+      "accessAmendment": "Publisher-specific lesson-plan guide substituted; original homepage returned access error; earlier edition preserved."
     },
     {
       "title": "County budget working paper",
@@ -185,10 +186,21 @@
     "method": "TSLP — Test, Simulate, Learn, Patch",
     "seed": 20261124,
     "plannedOracleCases": 12000,
-    "result": "PENDING_EXACT_REVISION_CI",
+    "result": "NEW_AMENDMENT_REQUIRES_EXACT_REVISION_CI",
     "unitHarness": "rebuild/tests/civic-empowerment-tslp.test.mjs",
     "browserHarness": "scripts/browser-audit-v2.mjs",
-    "fieldLearningOutcomes": "NOT_MEASURED"
+    "fieldLearningOutcomes": "NOT_MEASURED",
+    "priorValidatedRevision": {
+      "commit": "dba9041fca1e288257b1ecda25a6f9d93039c704",
+      "regressionTests": 193,
+      "syntheticCases": 12000,
+      "generalBrowserCases": 105,
+      "v2BrowserChecks": 24,
+      "allSixWorkflows": "PASS",
+      "cleanFiles": 340,
+      "unresolvedReferences": 0,
+      "engineeringArtifactDigest": "sha256:cff2761fe0774c6f2da6c607acfb820507942a9e527809d975c05bfa9ce2b68d"
+    }
   },
   "integration": {
     "legacyLearning": "/v2/kos/history.html",

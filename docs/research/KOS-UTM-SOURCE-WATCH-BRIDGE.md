@@ -1,0 +1,3 @@
+# UTM source-watch review bridge
+
+Connects the existing bounded source-watch batch to the dated public UTM ledger, using exact URL identity only. Produces a metadata-only review queue in the existing Actions artifact; no public file changes, no new network requests, no automatic certification or publication. A scheduled review date triggers a queue entry even if no URL was checked. An optional prior observation can classify a body-hash difference; the current workflow does not download a prior artifact and therefore reports first observations, not inferred changes. Unmatched sources remain hashed review leads. Schedule execution is not guaranteed. Source verification, crosswalk expansion, and publication remain separate human-governed stages.
