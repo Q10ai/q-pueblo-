@@ -1,0 +1,41 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "3ebac44c72de86a72904337c20b2392cd7c54310",
+  "reviewDate": "2026-11-26",
+  "scope": "Assistant-assisted targeted source and public-boundary review in response to the owner's express publication instruction. Not an independent comprehensive factual, privacy, legal or professional certification. This receipt does not itself authorize release.",
+  "checks": [
+    "Compared 30 changed files between the last live-readback source and candidate. Candidate includes resilience guidance, answer-first/RRR improvements and a preliminary food/water synthesis; original dates and unknowns preserved. No local resilience score or emergency-response capability asserted.",
+    "Rechecked USDA 2022 Pueblo county profile through indexed original-source excerpt (direct PDF retrieval failed), El Paso county profile text (image retrieval failed), CSU May 2026 five-county modeled losses and coefficients, Bessemer prospective estimates through original-report indexed excerpt and FWS summary, HB26-1340 legislative summary, and CDE award count and total through official source results. These support the specified numerical and legal summary claims within their stated scope, not every statement or source link.",
+    "Read the food-water text and structured packet; model estimates are not realized losses, not additive, and not transferred to El Paso; awards are not payments; unresolved local metrics remain null. No fresh individual outcomes or attribution of wrongdoing certified.",
+    "Inspected the new answer-delivery core, RRR entry and relevant projection changes. Same-origin public resource retrieval uses credentials omitted; search uses same-origin GET, which is not a private or confidential channel. No comprehensive telemetry/network/privacy certification claimed. Two existing KOS functions staged with default-off boundary; no authority expansion authorized.",
+    "All six exact-head validation jobs passed, 198 regression tests passed, 247 distinct edition identities retained, 176 subtopics mapped, 616 search entries, generated files current, clean package 602 files and zero unresolved references. Candidate local readback 613 files zero failures. Browser validation passed; this is not live production readback."
+  ],
+  "sources": [
+    "https://www.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08101.pdf",
+    "https://data.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08041.pdf",
+    "https://csuredi.org/redi_reports/economic-impacts-of-irrigated-acreage-loss-in-colorados-lower-arkansas-river-valley/",
+    "https://www.fws.gov/sites/default/files/documents/2025-03/bessemer-eia_executive-summary_final_digital.pdf",
+    "https://leg.colorado.gov/bills/hb26-1340",
+    "https://ed.cde.state.co.us/nutrition/manage-program-operations/source-local-food",
+    "https://ed.cde.state.co.us/nutrition/manage-program-operations/reimbursement-and-funding"
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45809440478/artifacts/15112860332",
+    "digest": "sha256:4aa746b6dd43cac1eb971336887a759588479ec3f728a6cb34d0e10af3e5df52",
+    "allSixWorkflowsPassed": true,
+    "testsPassed": 198,
+    "cleanCandidateFiles": 602,
+    "unresolvedReferences": 0,
+    "browserRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/45809440538"
+  },
+  "rollback": {
+    "commit": "96adbbb0bdd751aba8b02df11c049ed14452a25f",
+    "lastLiveReadbackUTC": "2026-11-25T23:36:52Z",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/45722673250/artifacts/15073235719",
+    "digest": "sha256:5ac0641591793098b5852703bbb5ece21ef51611397c65e469a668096f35c3b3",
+    "verifiedFiles": 596,
+    "mismatches": 0,
+    "currentLiveMarker": "Must be rechecked by existing protected release workflow before deployment; direct observer retrieval unavailable."
+  },
+  "ownerDecision": "Explicit request to publish and complete remaining work in this conversation. Existing accountable owner names are carried from the last public approval; no claim of separately performed independent human review."
+}
