@@ -134,12 +134,58 @@ if(!landing.includes('id="full-library"'))landing=landing.replace('<section clas
 if(!landing.includes('rel="canonical"'))landing=landing.replace('<title>','<link rel="canonical" href="https://qpueblo.pages.dev/v2/"><link rel="icon" href="/assets/pueblo-mark.webp"><title>');
 put('v2/index.html',landing);
 let now=read('v2/now.html');
+const practicalExamples = {
+  "public-trust-transition-2027": [
+    "Imagine two public reports list 100 and 90 units for the same project. Before alleging misuse, check whether the reports use different dates or accounting categories.",
+    "If the dates and categories match and the gap remains, seek the original ledger and reconciliation. A difference alone does not prove wrongdoing."
+  ],
+  "regional-jobs-coordination-2027": [
+    "A fictional company announces 100 jobs, builds a facility and later fills 60 positions. The announcement and the actual hiring are different milestones.",
+    "Compare promised jobs, funded infrastructure, contracts and verified hires. The example is not a claim about any Pueblo employer."
+  ],
+  "county-budget-2027": [
+    "A fictional county expects 100 units of revenue and plans 95 in spending. A 10-unit revenue shortfall would turn the planned 5-unit margin into a 5-unit deficit if costs stay fixed.",
+    "A budget is authorization and a plan, not evidence of cash on hand or actual spending."
+  ],
+  "city-budget-2027": [
+    "A city sets aside 20 fictional units for road work but completes only 12 units of work in the period. The remaining 8 may be committed or restricted.",
+    "Compare the adopted budget, contract, expenditure and completed project rather than treating authorization as delivery."
+  ],
+  "energy-rate-2027": [
+    "A fictional household paying $100 a month would pay $110 after a flat $10 increase, or $120 more per year if unchanged.",
+    "Real bills depend on approved tariffs, usage, fixed charges and the effective date. This is not a predicted Pueblo bill."
+  ],
+  "medicaid-2027": [
+    "Two fictional adults receive different eligibility notices because their circumstances differ. One needs to provide documentation while the other may qualify for an exemption.",
+    "Do not infer eligibility from this scenario. Check the individual's official notice and current state guidance; no particular exemption or outcome is asserted."
+  ],
+  "sheriff-staffing-2027": [
+    "A fictional agency schedules 10 positions and can staff only 8. It may face choices about shift coverage, overtime and service priorities.",
+    "The actual impact depends on duties, workload and staffing decisions. A warning is not evidence that any particular position was eliminated."
+  ],
+  "csac-2027": [
+    "Three fictional nonprofits request 30 units each and only 60 units are available. Equal awards of 20 units are one option; prioritizing services is another.",
+    "Requests are not awards. Compare eligibility, official award criteria, signed agreements and actual payments."
+  ],
+  "pueblo-west-infrastructure-2027": [
+    "A fictional water system supplies 100 units while demand is 90. If supply falls to 80 and demand stays 90, the shortfall is 10.",
+    "Storage, conservation, additional supply and costs can change the result; these figures are not Pueblo West data."
+  ],
+  "ai-records-transition-2027": [
+    "A records search returns a fictional old permit after a corrected permit was issued. The old result looks convincing but is no longer current.",
+    "Keep the original document date, revision and correction history. Compare the result with the authoritative current record before relying on it."
+  ]
+};
+if (watch.items.some(i=>!practicalExamples[i.slug]) || Object.keys(practicalExamples).length!==watch.items.length) throw Error('Missing or stale practical example: review the Top 10');
+const practicalExample = i => '<details class="reading-detail"><summary>Practical example — illustrative, not local evidence</summary>'+p(practicalExamples[i.slug][0])+p(practicalExamples[i.slug][1])+'</details>';
+
 const staticNow=section('featured','Top 10 Pueblo developments',
  p('Ten featured examples from our published research. Ask Q Pueblo about these or any other topic; the full research library is not limited to this list.')+
  '<div class="change-grid">'+watch.items.map((i,n)=>'<article class="change-card answer-card" id="issue-'+esc(i.slug)+'"><p class="eyeline">Topic '+(n+1)+' · '+esc(i.category)+'</p><h2>'+esc(i.title)+'</h2>'+
  '<h3 class="answer-eyebrow">The answer</h3>'+p(i.publicAnswer?.answer||i.lead)+
  '<h3 class="answer-eyebrow">Why it matters</h3>'+p(i.publicAnswer?.impact||'The local impact is not yet established.')+
  '<p class="answer-date">Research edition: '+esc(i.asOf)+' · '+esc(i.stateLabel)+'</p>'+
+ practicalExample(i)+
  '<details class="reading-detail"><summary>Show the evidence and sources</summary>'+
  '<h3>What the records establish</h3>'+ul(i.publicAnswer?.facts||[])+
  '<h3>What is still unknown</h3>'+p(i.publicAnswer?.unknown||'The final outcome is not established by these records.')+
