@@ -203,7 +203,13 @@ try{
     if(r.name==="now"){
       if(await page.locator(".change-card").count()!==10)issues.push("now-feature-count");
        if(await page.locator(".change-card .answer-eyebrow").count()!==20)issues.push("now-missing-clear-answers-and-impact");
-       if(await page.locator(".change-card details").count()!==10)issues.push("now-missing-optional-source-details");
+       const cards=page.locator(".change-card");
+       for(const card of await cards.all()){
+        const source=card.locator("details").filter({has:page.getByText("Show the evidence and sources",{exact:true})});
+        const example=card.locator("details").filter({has:page.getByText("Practical example — illustrative, not local evidence",{exact:true})});
+        if(await source.count()!==1||await source.locator("a[href]").count()===0)issues.push("now-missing-optional-source-details");
+        if(await example.count()!==1||await example.locator("p").count()<2)issues.push("now-missing-labeled-practical-example");
+       }
       if(await page.getByRole("heading",{name:"Other developments to follow"}).count())issues.push("now-secondary-issues-must-be-under-subject");
       if(await page.locator('a[href*="issue-ag-overtime-2027.html"]').count())issues.push("agricultural-report-must-not-be-featured");
     }
