@@ -103,7 +103,8 @@ const authored={
  'paper:pueblo-production-falcon-2026':['economy:2','economy:6','agriculture:4'],
  'paper:atlas-visual-intelligence-2026-11-24':['places:4','ai:4','kos:3'],
  'paper:civic-learning-empowerment-2026':['education:6','solutions:6','ai-rights:2','kos:1'],
- 'paper:aspen-acres':['environment:3','history:4','safety:5','housing:6','places:3']
+ 'paper:aspen-acres':['environment:3','history:4','safety:5','housing:6','places:3'],
+ 'paper:pueblo-airport-hangar-2026-11-26':['infrastructure:2','infrastructure:6','money:7','governance:4','law:5','economy:11']
 };
 const aspenSubjects={
  research:['history:4'],money:['money:3'],cascade:['safety:5','solutions:5'],households:['help:1','housing:6'],
