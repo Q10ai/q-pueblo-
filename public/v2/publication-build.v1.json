@@ -20,103 +20,103 @@
   "generatedFiles": [
     {
       "file": "v2/read/subject-governance.html",
-      "sha256": "9b4adfb6405d8fa8ebaafaa0e49201c41609996f2b16f4698affee8881236a28"
+      "sha256": "684c3100059cb89a06217c2cd96feea40207f878ec8bb5db1f0ad1403e333551"
     },
     {
       "file": "v2/read/subject-ai.html",
-      "sha256": "f38b12f25b600e3e39eb0300d6977fc1913b043337018fb72fd10815061dcc3a"
+      "sha256": "9ef62993bf949733024b3b3fc9dce0c5de59e114385553a0e2dee8ae15489435"
     },
     {
       "file": "v2/read/subject-money.html",
-      "sha256": "b5eebd4c5ac46fefca18295ca65feef55b39077a2525bb5ea37bf9b70d37c82b"
+      "sha256": "1e0ec7f88c2a78b497f7cf07e73ba882a5081fcccf198f902e7a4b5c3c9e5b39"
     },
     {
       "file": "v2/read/subject-water.html",
-      "sha256": "33613f76035f470c35b44fad3d0cf85398a07405a8da2d50fee69139423fa153"
+      "sha256": "0fb02c28b138b11a83323e1825e28e4f84ebd7932bb2a9875221b4ed11d8967a"
     },
     {
       "file": "v2/read/subject-energy.html",
-      "sha256": "424cdc036467986e0b31d517bcc0b37ba474f31f9d404c84d7f0bcb64f921e61"
+      "sha256": "956becac04db29a767d00de50a523d394f02928fffe18e068cb771637503f4ef"
     },
     {
       "file": "v2/read/subject-help.html",
-      "sha256": "3a913e844565935e59eac2617ea52904f020bd123a7d1d719a30eca4a807e6a5"
+      "sha256": "485b976afe254fa215dfd516ee1b99edd7c83942999be2548f35725e5c82b4a8"
     },
     {
       "file": "v2/read/subject-economy.html",
-      "sha256": "83e9b5b93450233902cf5973a978602f2ba5d49341edba2a09534a98d736077e"
+      "sha256": "5e23558f3d7348dedb51feeed4e9bda589e14030efbc012c30d46998dc2972b8"
     },
     {
       "file": "v2/read/subject-housing.html",
-      "sha256": "a04a605a842cd3c360a83251e02662f9af8ab4f28a7ea22e5a4fdb7ce530696b"
+      "sha256": "72eb2b6bac6f10fc7f3c263a44384b1dd8226e795887b160a2db48eaddfff827"
     },
     {
       "file": "v2/read/subject-healthcare.html",
-      "sha256": "32f838feb863f08dd4e5273877e10bded6c53ad28cf35185605e30b4358ff0be"
+      "sha256": "2787f91aceacf8bb485adbe4e01ae133a2ab6acf3bc675260e3d73c6773992f7"
     },
     {
       "file": "v2/read/subject-social.html",
-      "sha256": "6b00a5db7d383088d00274a17d1618a238d1f761ee3c3b94e1be12a933542296"
+      "sha256": "1e0edfe3f56eab6d44321140f858a5a01dfa6f905b67e50aa25cd16bf096ca72"
     },
     {
       "file": "v2/read/subject-education.html",
-      "sha256": "d20f752eefd59ef78c8d1992aec8856a5cda7f92305cd3fd5fa2ffa1bbf84f5f"
+      "sha256": "e9d54f5b88aea6fcc3e14ab6509d1f833ac96dadec5cc622dd94e00429111834"
     },
     {
       "file": "v2/read/subject-safety.html",
-      "sha256": "4af8295f1494cb40edb400aca3591bd0859770d1bc24ab73b79b363c7f167526"
+      "sha256": "b2f08bd6cde9d3917253cc3915da35e8547449c1ece91c7311c1139cbe70dfc1"
     },
     {
       "file": "v2/read/subject-law.html",
-      "sha256": "a379d1fb7327b9cf87200222126619006bed59f25b19500026f0420a4d646a09"
+      "sha256": "262030572aa15c71616c5f9e6a71822991675c0cc9390ac0a224a8389d080daa"
     },
     {
       "file": "v2/read/subject-infrastructure.html",
-      "sha256": "07506eb4e23d93701c90a046d17ee48f99703c91c9e61db221b90d4ce7e93753"
+      "sha256": "08c3f218aa93f3ff20a2d8af568ecec08d3baba63d5c72b285eb07808d9b4205"
     },
     {
       "file": "v2/read/subject-agriculture.html",
-      "sha256": "5e62864f4f3dc347a886618919638a6f92e594f61ea5305815bec9bf786a5af1"
+      "sha256": "120f6a3bac0054167bf43919ef092413eb4654064efb45bbc4169816d6c0a4a5"
     },
     {
       "file": "v2/read/subject-environment.html",
-      "sha256": "7d24a46ec5cf7f664860cdcc3b0c9fee768af2fda28b408d702c6ef50678935a"
+      "sha256": "2dfe2f2ac98b0aa2bd9e6f29c03ae058423bef72acce9cc2ffdb78f1e8c292d2"
     },
     {
       "file": "v2/read/subject-state-federal.html",
-      "sha256": "45f3f2cefd8aaf5b01d2064012ca1f323e0c43bd7b977fba8eadd4d5646b733e"
+      "sha256": "1ad65b61be16abf243fbb4b63a3de771964a1e0a24e5e967b21527f8fc4b873a"
     },
     {
       "file": "v2/read/subject-recreation.html",
-      "sha256": "3ae1fa15aef1764aa9ebc679c1a575310fc7cb1546526e0e262ff116fbd6feb7"
+      "sha256": "ac0db76a1c1affed6bd133993428f307f15280d542431de95b746b4c749199aa"
     },
     {
       "file": "v2/read/subject-culture.html",
-      "sha256": "2c46cdb411ef832b457ff445de4f05a09bc73f8c05482bdfd4ab8c2c130cfad3"
+      "sha256": "76fdaf7aea96cdc6d6ea7b7a8d6b3dc7c662549901088990873cade9b1abdbd1"
     },
     {
       "file": "v2/read/subject-history.html",
-      "sha256": "2e03c733fae24fb07ddedbd99b307962422011f70755e8a42431e2689e1292a7"
+      "sha256": "26adf16ef2b5eaa5fbbf87f674692bc29113bc0361e5f8e035d49260c3c9d61f"
     },
     {
       "file": "v2/read/subject-places.html",
-      "sha256": "940ea08205cfe2b74f4c419a015e42a8e389d62c893afa55858f7e1511f0cf2b"
+      "sha256": "6cabfe79058813bfd512e7eda27698d9b4af8eca3e9d40b76e7932c3404f4b6c"
     },
     {
       "file": "v2/read/subject-media.html",
-      "sha256": "e90b93cfb1a65c909f39196f8e68d76de0a506bf2494db60e5cbf5f016c948a6"
+      "sha256": "ce97f0661a508e3b6d0da141abd69cb101d4d4fffb094ebdcc9dda8209feb44c"
     },
     {
       "file": "v2/read/subject-solutions.html",
-      "sha256": "55a87cdf6d6a4c030e3b644959941f5cc92abcd7c4edce2a811ed991d1952696"
+      "sha256": "51a783ff8af00ef98dd9b33a70803639c4bc0f1f530b108f32c115712595086b"
     },
     {
       "file": "v2/read/subject-ai-rights.html",
-      "sha256": "7804a0dc0c764a9cfdc263ddc115c760ba1521699d5a15bb708c99e64cd77862"
+      "sha256": "8061e8bca9bb24f413787c50170558f7ca805eaa22899830ac459d2a56f28169"
     },
     {
       "file": "v2/read/subject-kos.html",
-      "sha256": "358bf1b86b99c6fbe793c53e7572339fb087a8fd9a00affd11827b63d46d7a68"
+      "sha256": "aaf135550e5c39ad88e0282b109226f108da08f5a7187694a3f5ea204628fa9a"
     },
     {
       "file": "v2/library-index.v1.json",
@@ -140,7 +140,7 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "dbd8923beaeb31e823d3d411cb2665fcb5bba9defeb52598783bab32977e29e6"
+      "sha256": "669b721c4fb3b87db2c1efaea138779fb2470f392a8cd3bc72cdd8c9a8a2cb61"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
