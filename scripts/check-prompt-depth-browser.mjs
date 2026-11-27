@@ -14,3 +14,7 @@ assert.doesNotMatch(build('learn','What is a budget?'),/Depth without expansion/
 get('qp-prompt-context').value='c'.repeat(220);get('qp-prompt-constraints').value='x'.repeat(600);
 const max=build('q10','q'.repeat(1600));assert.ok(max.length<=4900);assert.match(max,/Human control/);
 console.log('PASS browser-logic prompt checks; DOM shim, not browser certification');
+
+for(const id of ["reverse_engineer","connect","forecast","blindspots","framework","expertise","simulate","opportunities"]){const p=build(id,'  Check budget\ncarefully  ');assert.ok(p.includes('  Check budget\ncarefully  ')&&p.includes('Human control')&&p.includes('Depth without expansion'));}
+for(const id of ['constructor','__proto__','/PUBLISH','bad'])assert.equal(build(id,'Test'),'');
+for(const q of ['', ' ', 'x'.repeat(1601)])assert.equal(build('learn',q),'');
