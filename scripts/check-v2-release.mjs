@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
 const root=path.resolve("public"),v2=path.join(root,"v2");
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 const json=file=>JSON.parse(read(file));
@@ -91,7 +93,10 @@ assert(read("v2/kos/ask.html").includes("id=\"ask-kos-consent\""),"Public provid
 assert(read("v2/kos/ask.html").includes("id=\"ask-kos-paper-consent\""),"Missing separate governed-report consent");
 assert(read("v2/kos/ask.html").includes("/v2/kos-paper-ui.js"),"Governed Q report reader not linked");
 assert(json("v2/kos/public-search-categories.v1.json").sourceFamilyCount===61,"Missing existing public source-family coverage");
-assert(json("v2/public-resources.v1.json").indexedResourceCount===35,"Missing existing curated source projection");
+const resources=json('v2/public-resources.v1.json'),canonicalResources=require('../public/data/qp-resource-registry.js').items;
+assert.equal(resources.indexedResourceCount,canonicalResources.length,'Curated source count must match canonical registry');
+assert(resources.indexedResourceCount>=35,'Original source coverage must remain');
+assert.deepEqual(resources.resources,canonicalResources,'Preserve source provenance and evidence states');
 assert(json("v2/kos/source-boundaries.v1.json").sourceFamilies.length>=7,"Source registry is incomplete");
 
 const guide=json("v2/kos/search-guide.v1.json");
