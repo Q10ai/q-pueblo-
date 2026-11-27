@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {score,disruption,economics,releasePreflight,data}=require('../../public/v2/research/risa-model.js');
+const dims=data.dimensions, tasks=data.network.tasks, scenarios=data.network.scenarios, econInput=data.economics.input;
+const observations=dims.map(d=>({id:d.id,n:20,k:16,source:'synthetic',asOf:'2026-11-27',reviewed:true})),partial=score(observations.slice(0,6),dims),results=scenarios.map(s=>({...s,...disruption(tasks,s.lost)})),econ=economics(econInput);
+const near=(a,b)=>Math.abs(a-b)<1e-8, throws=f=>{try{f();return false}catch{return true}};
+const tests=[["unmeasured",score([],dims).overall===null],["complete synthetic",near(score(observations,dims).overall,.8)],["partial",partial.overall===null&&near(partial.coverage,.6)],["bounds",near(partial.missingnessBounds[0],.48)&&near(partial.missingnessBounds[1],.88)],["invalid counts",throws(()=>score([{...observations[0],k:21}],dims))],["duplicate",throws(()=>score([observations[0],observations[0]],dims))],["small sample",score([{...observations[0],n:5,k:5}],dims).dimensions[0].status==='INSUFFICIENT_SAMPLE'],["unreviewed",score([{...observations[0],reviewed:false}],dims).dimensions[0].status==='UNREVIEWED'],["baseline",near(results[0].retention,1)],["internet",near(results[2].retention,13/14)],["compound",near(results[5].retention,10/14)],["shared authority",results[6].failedTasks.includes('official-alert')],["invalid economics",throws(()=>economics({...econInput,years:0}))],["economics",near(econ.net,1800000)],["approval missing",releasePreflight({revision:'a'.repeat(40),checks:[]}).state==='HOLD'],["wrong revision",releasePreflight({revision:'a'.repeat(40),checks:[{name:'validate.yml',revision:'b'.repeat(40),conclusion:'success'}]}).gaps.includes('CI:validate.yml')]];
+for(const [name,pass] of tests)test('RISA '+name,()=>assert.ok(pass));

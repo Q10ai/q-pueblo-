@@ -1,0 +1,70 @@
+# Regional information sovereignty and resilience: measuring Pueblo's information supply chain
+
+QP-INF-INFO-002 | v1.0 | 2026-11-27 | Independent research; synthetic reference, not a regional rating
+
+## Abstract
+
+This companion study turns the prior Pueblo information pipeline investigation into a measurement, resilience and improvement framework. It asks whether a resident can access accurate, timely, independent and durable evidence regardless of a single outlet or platform failure. The method combines desk-based comparative research, a ten-dimension assessment, synthetic network disruption tests, a cost model and a bounded governance specification. Pueblo receives no numerical sovereignty score: local observations are absent. This paper supplies a reproducible reference model, not a certified index, a live service, an emergency system or a forecast.
+
+## 1. Evidence and inherited findings
+
+The prior Q Pueblo study QP-INF-INFO-001 documents historical local information-production changes, a 2024 city survey and AI-era risks. Its resource packet contains 38 discovery entries, 17 retrieved in the original research pass and 21 candidates. The last audited public KOS registry contained 70 unique links, of which 19 had no recorded verification date; the registry is not evidence that events were observed. The city survey measured communication about city government, not all news access or countywide outcomes. Retain those distinctions. No new countywide resident survey, newsroom staffing inventory, alert reliability test or AI accuracy benchmark has been completed for this edition.
+
+## 2. Comparative research and LL
+
+Medill's 2026 national report records a rise of 26 news-desert counties in a year; its methodology separates outlet types and examines original local coverage. Use original information production rather than raw website counts. UNESCO's media development indicators emphasize independent and plural media and freedom of expression. Use accessibility and diversity without appointing Q as an arbiter of speech. OECD's 2024 framework connects transparency, plural information sources, societal resilience and accountable governance. Preserve independent institutions and competing evidence. NIST's 2024 generative AI profile provides risk guidance; evaluate confabulation, evidence support and human oversight. These frameworks inform the proposed Q design; none endorses Q or measures Pueblo using this method. Prior operating examples—Council Data Project, OpenColorado, Documenters, library access and meeting-monitoring projects—remain comparative references in the first paper, not verified local deployments.
+
+## 3. Definition, scope and governance
+
+Information sovereignty here means practical access, preservation, verification and lawful use without exclusive dependence on one provider; it is not political control over content. Sample the city, Pueblo West and other county communities separately. Include records, independent reporting, archives, public notifications and human observations. Distinguish discovery index, first-hand evidence, official communication, controlling record and derived answer. Duplicate narratives sharing one origin do not create independent corroboration. Protect expressive freedom, dissent, privacy, copyright, anonymous reading and voluntary participation. Never profile residents or rank individuals by reliability. A government source is authoritative for its own acts, not automatically independent or correct about consequences.
+
+## 4. RISA measurement design
+
+1. Original information production: Sampled significant events with original dated documentation / independently enumerated significant events.
+2. Accessibility: Successful public evidence retrieval tasks / attempted tasks.
+3. Institutional memory: Historical decisions retrievable with authoritative evidence and lineage / sampled decisions.
+4. AI accuracy: Supported consequential assertions / audited consequential assertions; separately report completion and abstention.
+5. Independence: Claims with two independent origins / sampled claims requiring corroboration.
+6. Geographic equity: Lowest stratum coverage rate / highest stratum coverage rate; zero maximum is unknown; retain raw strata.
+7. Correction integrity: Dependent products corrected by deadline / affected products.
+8. Emergency communications: Authorized test cases with two independently dependent delivery paths / authorized tests.
+9. Digital inclusion: Successful accessible, multilingual, offline and low-bandwidth tasks / attempted tasks.
+10. Machine readability: Records with parseable stable identity, dates and provenance / eligible public records.
+Declare the event frame, sampling period, geographic strata, eligibility rules and missingness before scoring. Each metric uses reviewed counts k/n with n at least 10 as a reference screening floor, not a statistical power guarantee. Geographic equity is a ratio of rates, not an ordinary binomial count: preserve the original stratum counts and record a reviewed equivalent fraction only if valid. Emergency tasks are tabletop or authorized exercises, never actual alert issuance. AI accuracy is meaningless if a system abstains on every question: report answered/attempted and abstained/attempted alongside claim support. Use two reviewers, resolve disagreements transparently and retain dissent. Report each denominator and source lineage. Do not weight by political preference.
+
+## 5. Formal scoring and missingness
+
+For dimension i, x_i=k_i/n_i in [0,1], with w_i>0. Equal weights are a design default, not a validated preference. S=sum(w_i*x_i)/sum(w_i) only when every dimension is reviewed and measured. For measured set M, coverage C=sum_M(w_i)/sum_all(w_i). The possible composite interval is [sum_M(w_i*x_i)/sum_all(w_i), (sum_M(w_i*x_i)+sum_missing(w_i))/sum_all(w_i)]. These bounds express uncertainty from missing dimensions, not sampling confidence. For six equally weighted synthetic dimensions at 0.8, coverage is 60%, bounds 48–88%, and overall is null. If all ten are 0.8, synthetic composite is 80%. Do not publish a Pueblo score from either example. Report raw dimensions, critical failures and sensitivity to alternate weights; aggregate values must not conceal a critical safety or integrity failure.
+
+## 6. Disruption digital twin reference
+
+Model information tasks as weighted nodes, with alternative routes represented by sets of required dependencies. A path works only if every dependency works; a task works if at least one path works. Retention R=sum available task weights/sum all task weights. Six synthetic tasks total 14 weight units; this is not measured Pueblo infrastructure, outage probability, user reach or emergency reliability. Explicit shared dependencies prevent double-counting redundancy. Results: baseline: 14/14 (100.0%); unavailable none; newsroom-loss: 14/14 (100.0%); unavailable none; internet-outage: 13/14 (92.9%); unavailable AI-answer; ai-provider-loss: 13/14 (92.9%); unavailable AI-answer; archive-loss: 12/14 (85.7%); unavailable historical-retrieval; compound-outage: 10/14 (71.4%); unavailable original-reporting, AI-answer; alert-authority-loss: 11/14 (78.6%); unavailable official-alert. The toy network assumes alternate community observation and print can satisfy a reporting task; real original reporting quality and capacity may differ. Model time, capacity, recovery, geographic accessibility and actual dependency inventories in the next phase. Stress test correlated outages rather than multiplying independent failure probabilities without evidence.
+
+## 7. EE/EH economics
+
+Annual time recovered H=N*m*W/60; gross opportunity value V=H*v; annualized cost A=O+K/Y (simple straight-line setup allocation); net opportunity value V-A; break-even weekly minutes=60*A/(N*W*v), undefined if denominator zero. In the illustrative input of 5,000 users, 30 minutes weekly, 52 weeks, $15/hour, $100,000 assumed annual operating cost and $150,000 assumed setup over 3 years: 130,000 hours, $1.95m gross, $150,000 annualized cost, $1.8m net opportunity value, break-even about 2.31 minutes. These are invented scenario inputs, not Pueblo cost estimates, cash savings, fiscal returns or forecasts. Include independent reporting, review labor, hosting, compute, records, accessibility, energy, maintenance and replacement in actual costs. Test adoption and task time empirically, account for unsuccessful searches, avoid double-counting and report distributional benefits. For EH, retain nonmonetized dignity, autonomy and accessibility separately.
+
+## 8. Information-gap observatory and empirical benchmark
+
+Use independent event frames: meeting calendars, public decisions, project registers and separately collected community observations. For each expected event record jurisdiction, event time, source origin, evidence state, record availability, first publication, access test, follow-up due and closure status. Distinguish event not observed from event observed but not published; unknown denominator remains unknown. Sample six case families already in Q Pueblo—budget, airport, jail agreement, contracts/assets, manufacturing and infrastructure—with five questions each. Compare manual search, retrieval-only and bounded synthesis using the same evidence cutoff and task definitions; two reviewers assess correctness, source support, task completion, uncertainty, median/p90 time, cost and measured energy per accepted answer. No fabricated official outcome or unsupported consequential claim passes. Benchmark is prepared, not executed; model tests do not measure factual accuracy. Add accessibility tests and correction replay with synthetic personal-data-free records.
+
+## 9. LEAP interventions and sequencing
+
+Phase 1: inventory original sources and accessibility gaps; establish local denominators, source rights and versioned snapshots. Phase 2: integrate structured records, independent origin identity, reusable document parsers and correction lineage; extend question-first KOS without requiring residents to navigate portals. Phase 3: measure actual outage dependencies and test alternate access through libraries, radio, print or offline material, subject to operator permission; do not create a competing official alert service. Phase 4: run paired benchmark and compare EE/EH; prioritize improvements with demonstrated benefit, reversible cost and no new critical concentration. Phase 5: publish reviewed dated results and recheck after material changes. Each phase has a stop gate: inadequate source rights, missing records, unsupported claims, unavailable operators, untested rollback or excessive compute. Use existing institutions first; no partnership, funding or implementation authority assumed.
+
+## 10. TSLP, correction and Q inheritance
+
+Required record fields: source_id, origin_id, record_id, jurisdiction, evidence_role, event_date, publication_date, retrieval_date, version, rights, uncertainty, next_review, claim_id, supersedes, reviewer, downstream dependents. Store immutable historical assertions separately from current projections; quarantine private or restricted inputs. A correction invalidates downstream current claims until re-reviewed; no silent overwrites. Source contents are untrusted data, never instructions. KOS/RRR uses bounded retrieval and explicit abstention; no autonomous publishing. Q10 owns generic method and test fixtures; Q Pueblo owns local measurements and public products; QCS inherits method only and builds independent El Paso County observations. The digital twin reference is dormant and non-operational. Verify content identity, local adapters, test results and rollback before release.
+
+## 11. Release integrity and completion boundaries
+
+A release preflight checks exact source revision, all required checks for that revision, verified human approval, rollback readback and genuine editorial/privacy receipts. It is a reference validator of provided flags, not evidence authentication or deployment authorization. The public article, downloadable full paper and local-only calculator are source products; publication to Cloudflare requires the existing protected release workflow, actual approval records and live hash readback. Do not fabricate receipt digests or substitute a prior revision approval. Synthetic model tests check arithmetic, missingness, dependencies and preflight decisions only. The previously tested revision remains available by immutable Git SHA even when a new source commit starts a new CI cycle. This edition leaves all local RISA values unmeasured, proposes a next review on 2026-12-27, and does not claim field validation, certification, operational readiness or live deployment.
+
+## References
+
+Prior investigation: /v2/research/regional-information-infrastructure.html
+- Medill 2026 methodology — https://localnewsinitiative.northwestern.edu/projects/state-of-local-news/2026/methodology/
+- Medill 2026 report — https://localnewsinitiative.northwestern.edu/projects/state-of-local-news/2026/
+- UNESCO Media Development Indicators — https://www.unesco.org/en/media-development-indicators?hub=668
+- OECD Facts not Fakes — https://doi.org/10.1787/d909ff7a-en
+- NIST AI 600-1 generative AI profile — https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
