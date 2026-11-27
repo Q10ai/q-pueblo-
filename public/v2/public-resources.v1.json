@@ -2,7 +2,7 @@
   "schema": "qp.v2.public-resources-projection.v1",
   "source": "public/data/qp-resource-registry.js",
   "originStatus": "EXISTING_PUBLIC_SOURCE_REGISTRY",
-  "indexedResourceCount": 35,
+  "indexedResourceCount": 70,
   "scope": "Curated public discovery links from existing Q Pueblo research. Not exhaustive web search; URLs not newly verified or permissioned for republication.",
   "resources": [
     {
@@ -110,7 +110,8 @@
       "description": "Official links to platforms, documents and notifications. Individual posts require date and context.",
       "tags": [
         "government",
-        "money"
+        "money",
+        "information"
       ],
       "checked": "2026-11-14",
       "reviewBy": "2026-12-14",
@@ -217,7 +218,8 @@
       "tags": [
         "history",
         "culture",
-        "economy"
+        "economy",
+        "information"
       ],
       "checked": "2026-11-14",
       "reviewBy": "2026-12-14",
@@ -419,7 +421,8 @@
         "government",
         "money",
         "health",
-        "economy"
+        "economy",
+        "information"
       ],
       "checked": "2026-11-14",
       "reviewBy": "2026-12-14",
@@ -642,6 +645,706 @@
       "reviewBy": "2026-12-01",
       "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
       "evidenceBoundary": "Original source collection or decision record; review specific claims."
+    },
+    {
+      "id": "info-survey",
+      "title": "2024 City of Pueblo Community Survey",
+      "publisher": "ETC Institute / City of Pueblo",
+      "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5094",
+      "role": "official_record",
+      "format": "report",
+      "description": "City communication baseline; Q20–21, pp. 111–112; text extracted, page-image fetch failed.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-cjr",
+      "title": "For Pueblo",
+      "publisher": "Columbia Journalism Review",
+      "url": "https://www.cjr.org/special_report/for-pueblo.php",
+      "role": "journalism",
+      "format": "article",
+      "description": "Historical local reporting capacity and PULP.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-printing",
+      "title": "Future of Printing working group",
+      "publisher": "Colorado Media Project",
+      "url": "https://coloradomediaproject.com/the-future-of-printing-findings-and-solutions-from-a-collaborative-working-group/",
+      "role": "research",
+      "format": "report",
+      "description": "Regional production dependency and alternatives.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-press",
+      "title": "Southern Colorado Press Club closure",
+      "publisher": "COLab",
+      "url": "https://colabnews.co/projects/inside-the-news-press-club-shuts-down-in-southern-colorado-citing-a-decline-in-participation/",
+      "role": "journalism",
+      "format": "article",
+      "description": "Participation and professional network loss.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-state",
+      "title": "State of News Colorado 2026",
+      "publisher": "COLab",
+      "url": "https://colabnews.co/state-of-news-colorado-2026/",
+      "role": "research",
+      "format": "report",
+      "description": "Statewide reporting capacity; not Pueblo staffing.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-finance",
+      "title": "Financing Dies in Darkness?",
+      "publisher": "Gao, Lee and Murphy",
+      "url": "https://ideas.repec.org/a/eee/jfinec/v135y2020i2p445-467.html",
+      "role": "research",
+      "format": "article",
+      "description": "Municipal borrowing cost association; not a local estimate.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-pew",
+      "title": "Google searches with AI summaries",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+      "role": "research",
+      "format": "report",
+      "description": "Observed link clicking and source traffic risk.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-ebu",
+      "title": "News Integrity in AI Assistants",
+      "publisher": "EBU / BBC",
+      "url": "https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants",
+      "role": "research",
+      "format": "report",
+      "description": "Cross-language AI news evaluation.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-sunshine",
+      "title": "Sunshine Meetings corrections",
+      "publisher": "Sunshine Meetings",
+      "url": "https://sunshinemeetings.org/updates",
+      "role": "method_example",
+      "format": "website",
+      "description": "Provider-reported extraction and vote corrections.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-cdp",
+      "title": "Council Data Project",
+      "publisher": "Council Data Project",
+      "url": "https://councildataproject.org/",
+      "role": "method_example",
+      "format": "website",
+      "description": "Open-source civic records infrastructure.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-openco",
+      "title": "OpenColorado",
+      "publisher": "OpenColorado",
+      "url": "https://arapahoecounty.myopencolorado.org/about",
+      "role": "method_example",
+      "format": "website",
+      "description": "Provider-described time-linked meeting transcripts.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-townpost",
+      "title": "TownPost",
+      "publisher": "TownPost",
+      "url": "https://www.townpost.io/about",
+      "role": "method_example",
+      "format": "website",
+      "description": "AI-assisted Longmont information aggregation.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-sunlight",
+      "title": "Civic Sunlight",
+      "publisher": "Civic Sunlight",
+      "url": "https://civicsunlight.ai/",
+      "role": "method_example",
+      "format": "website",
+      "description": "Meeting processing tools from Maine.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-moab",
+      "title": "Moab Sun News AI policies",
+      "publisher": "Moab Sun News",
+      "url": "https://moabsunnews.com/policies/",
+      "role": "method_example",
+      "format": "website",
+      "description": "AI-assisted public-record work and editorial boundaries.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-libraryai",
+      "title": "Pueblo Library AI initiative",
+      "publisher": "KRDO",
+      "url": "https://krdo.com/news/2026/09/02/pueblo-library-district-partners-with-ai-platform-boodlebox/",
+      "role": "journalism",
+      "format": "article",
+      "description": "Reported BoodleBox initiative; current access details require checking.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-library",
+      "title": "Library research and databases",
+      "publisher": "Pueblo City-County Library",
+      "url": "https://www.pueblolibrary.org/databases_cards",
+      "role": "archive",
+      "format": "website",
+      "description": "Archive and access pathways.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Retrieved in this research pass; verify individual claims against controlling records; no endorsement.",
+      "status": "retrieved"
+    },
+    {
+      "id": "info-county",
+      "title": "County commissioner records",
+      "publisher": "Pueblo County",
+      "url": "https://pueblocounty.gov/board-county-commissioners/board-county-commissioners",
+      "role": "official_record",
+      "format": "website",
+      "description": "Local controlling-record discovery candidate.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-citizenportal",
+      "title": "Citizen Portal Pueblo",
+      "publisher": "Citizen Portal",
+      "url": "https://citizenportal.ai/feed/4964/pueblo?type=meetings",
+      "role": "secondary_index",
+      "format": "website",
+      "description": "AI civic discovery; verify against minutes.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-documenters",
+      "title": "Documenters Network",
+      "publisher": "City Bureau / Documenters",
+      "url": "https://www.documenters.org/",
+      "role": "method_example",
+      "format": "website",
+      "description": "Structured human meeting observation.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-ldrs",
+      "title": "UK local democracy reporting",
+      "publisher": "UK Government",
+      "url": "https://www.gov.uk/government/publications/local-news-provision-and-local-public-service-performance/local-news-provision-and-local-public-service-performance",
+      "role": "method_example",
+      "format": "report",
+      "description": "Shared reporting capacity research.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-yle",
+      "title": "Digital News Report Finland",
+      "publisher": "Reuters Institute",
+      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/finland",
+      "role": "method_example",
+      "format": "report",
+      "description": "AI-assisted municipal document discovery candidate.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-cityrecord",
+      "title": "City Record developer resources",
+      "publisher": "The City Record",
+      "url": "https://thecityrecord.org/developers",
+      "role": "method_example",
+      "format": "website",
+      "description": "Machine-readable civic information candidate.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-medill",
+      "title": "State of Local News",
+      "publisher": "Medill Local News Initiative",
+      "url": "https://localnewsinitiative.northwestern.edu/projects/state-of-local-news/2025/",
+      "role": "research",
+      "format": "report",
+      "description": "National comparison candidate.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-cmp",
+      "title": "Local news as a public good",
+      "publisher": "Colorado Media Project",
+      "url": "https://coloradomediaproject.org/local-news-is-a-public-good/",
+      "role": "research",
+      "format": "report",
+      "description": "Public-interest information capacity candidate.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-chieftain",
+      "title": "Pueblo Chieftain",
+      "publisher": "Pueblo Chieftain",
+      "url": "https://www.chieftain.com/",
+      "role": "journalism",
+      "format": "website",
+      "description": "Local reporting discovery.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-star",
+      "title": "Pueblo Star Journal",
+      "publisher": "Pueblo Star Journal",
+      "url": "https://pueblostarjournal.org/",
+      "role": "journalism",
+      "format": "website",
+      "description": "Nonprofit local reporting discovery.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-cucaracha",
+      "title": "La Cucaracha News",
+      "publisher": "La Cucaracha News",
+      "url": "https://lacucarachanews.com/",
+      "role": "journalism",
+      "format": "website",
+      "description": "Community reporting candidate; verify active status.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-pnn",
+      "title": "Pueblo News Network",
+      "publisher": "Pueblo News Network",
+      "url": "https://pueblonewsnetwork.com/",
+      "role": "journalism",
+      "format": "website",
+      "description": "Local outlet candidate; verify active status.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-goodday",
+      "title": "Good Day Pueblo",
+      "publisher": "Good Day Pueblo",
+      "url": "https://gooddaypueblo.com/",
+      "role": "secondary_index",
+      "format": "website",
+      "description": "Discovery candidate; verify active status.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-cpr",
+      "title": "Colorado Public Radio",
+      "publisher": "CPR",
+      "url": "https://www.cpr.org/",
+      "role": "journalism",
+      "format": "website",
+      "description": "State and regional context.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-koaa",
+      "title": "KOAA",
+      "publisher": "KOAA",
+      "url": "https://www.koaa.com/",
+      "role": "journalism",
+      "format": "website",
+      "description": "Broadcast discovery.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-krdo",
+      "title": "KRDO",
+      "publisher": "KRDO",
+      "url": "https://krdo.com/",
+      "role": "journalism",
+      "format": "website",
+      "description": "Broadcast discovery.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-fox",
+      "title": "FOX21",
+      "publisher": "FOX21",
+      "url": "https://www.fox21news.com/",
+      "role": "journalism",
+      "format": "website",
+      "description": "Broadcast discovery.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-history",
+      "title": "Pueblo Historical Society",
+      "publisher": "Pueblo Historical Society",
+      "url": "https://pueblohistory.org/",
+      "role": "archive",
+      "format": "website",
+      "description": "Historical resource candidate.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
+    },
+    {
+      "id": "info-newsbank",
+      "title": "Chieftain archives",
+      "publisher": "NewsBank",
+      "url": "https://chieftain.newsbank.com/",
+      "role": "archive",
+      "format": "website",
+      "description": "Archive candidate; access terms apply.",
+      "tags": [
+        "information",
+        "government",
+        "education",
+        "history"
+      ],
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "rights": "LINK_ONLY_ITEM_RIGHTS_UNVERIFIED",
+      "evidenceBoundary": "Inherited candidate; link and scope not independently rechecked this pass; discovery only.",
+      "status": "candidate"
     }
   ]
 }
