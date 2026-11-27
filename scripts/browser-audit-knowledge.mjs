@@ -80,6 +80,22 @@ try{
   reports.push({restoredTool:slug,workedExample:true,width:360});
   await p.close();
  }
+
+ const cp=await tc.newPage();
+ await cp.goto(base+'/v2/tools/civic-figures.html',{waitUntil:'domcontentloaded'});
+ await cp.waitForFunction(()=>document.querySelector('#cf-count')?.textContent.includes('121 matching figures'));
+ await cp.locator('#cf-search').fill('Police');
+ assert((await cp.locator('#cf-records').innerText()).includes('43,655,487'));
+ assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Civic figures mobile overflow');
+ await cp.goto(base+'/v2/tools/civic-math.html',{waitUntil:'domcontentloaded'});
+ assert.equal(await cp.locator('#tool option').count(),11);
+ await cp.locator('#example').click();
+ await cp.locator('#calc button[type=submit]').click();
+ assert((await cp.locator('#output').innerText()).includes('Practice / hold'));
+ assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Civic math mobile overflow');
+ await cp.close();
+ reports.push({civicFigures:121,civicCalculators:11,practiceHold:true,width:360});
+
  await tc.close();
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
