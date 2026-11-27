@@ -31,3 +31,17 @@
 .atlas-studio input[type=file],.atlas-studio select,.atlas-studio button{min-width:0;max-width:100%;white-space:normal}
 .atlas-studio fieldset{margin-inline:0}.atlas-studio legend{max-width:100%;white-space:normal}.atlas-studio .studio-layer-list{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
 @media(max-width:600px){.atlas-studio .studio-layer-list{grid-template-columns:minmax(0,1fr)}.atlas-studio input[type=file]{width:100%;font-size:.85rem}.atlas-studio .studio-toolbar>*{min-width:0}}
+
+
+/* Atlas professional research panel */
+.atlas-research{margin:1.5rem 0;padding:clamp(1rem,3vw,1.8rem);border:1px solid currentColor;border-radius:12px;min-width:0}
+.atlas-research .ar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;align-items:start}
+.atlas-research .ar-panel{min-width:0;padding:1rem;border:1px solid #87969b;border-radius:8px}
+.atlas-research label{display:block;font-weight:600;margin:.7rem 0 .25rem}
+.atlas-research input,.atlas-research select{box-sizing:border-box;width:100%;max-width:100%;font:inherit;padding:.35rem}
+.atlas-research button{font:inherit;min-height:44px;margin:.35rem .25rem .35rem 0;cursor:pointer}
+.atlas-research a,.atlas-research li{overflow-wrap:anywhere}
+.atlas-research svg{display:block;width:100%;height:auto;max-height:150px}
+.atlas-research dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .75rem}
+.atlas-research dd{margin:0;font-weight:700;text-align:right}
+.atlas-research [hidden]{display:none!important}
