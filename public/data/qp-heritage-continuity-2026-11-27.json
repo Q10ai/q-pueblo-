@@ -1,0 +1,265 @@
+{
+  "id": "QP-HERITAGE-001",
+  "version": "1.0-web-adaptation",
+  "as_of": "2026-11-27",
+  "status": "research_proposal",
+  "production": "not_verified",
+  "route": "/heritage-continuity.html",
+  "case_count": 15,
+  "options": [
+    {
+      "id": "A",
+      "title": "Protected renewable lease",
+      "conditions": "Lowest immediate acquisition burden; sale survival, capital obligations and grant eligibility need enforceable terms."
+    },
+    {
+      "id": "B",
+      "title": "Subdivision and acquisition",
+      "conditions": "Independent parcel appraisal, space program, engineering, shared systems, easements and cash coverage."
+    },
+    {
+      "id": "C",
+      "title": "Conditional nonprofit transfer",
+      "conditions": "Public-purpose legal review, financing, covenants, reserve and succession."
+    },
+    {
+      "id": "D",
+      "title": "Mixed-use master lease",
+      "conditions": "Test demand, management costs, mission safeguards and access."
+    },
+    {
+      "id": "E",
+      "title": "Preservation intermediary",
+      "conditions": "Qualified willing owner, independent governance and funded obligations."
+    },
+    {
+      "id": "F",
+      "title": "Bridge lease with purchase option",
+      "conditions": "No assumption of extension; funding and option deadline tracked."
+    },
+    {
+      "id": "G",
+      "title": "Relocation fallback",
+      "conditions": "Secure suitable space, conservation, moving, insurance, reopening and access."
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Stable lease",
+      "revenue": 200,
+      "operating": 170,
+      "reserve": 20,
+      "debt": 0,
+      "balance": 10,
+      "unit": "illustrative USD thousands/year"
+    },
+    {
+      "name": "Ownership",
+      "revenue": 200,
+      "operating": 185,
+      "reserve": 30,
+      "debt": 0,
+      "balance": -15,
+      "unit": "illustrative USD thousands/year"
+    },
+    {
+      "name": "Ownership with debt",
+      "revenue": 200,
+      "operating": 185,
+      "reserve": 30,
+      "debt": 20,
+      "balance": -35,
+      "unit": "illustrative USD thousands/year"
+    },
+    {
+      "name": "Lease revenue down 20%",
+      "revenue": 160,
+      "operating": 170,
+      "reserve": 20,
+      "debt": 0,
+      "balance": -30,
+      "unit": "illustrative USD thousands/year"
+    },
+    {
+      "name": "Combined shock",
+      "revenue": 160,
+      "operating": 203.5,
+      "reserve": 30,
+      "debt": 20,
+      "balance": -93.5,
+      "unit": "illustrative USD thousands/year"
+    },
+    {
+      "name": "Mixed use",
+      "revenue": 240,
+      "operating": 185,
+      "reserve": 20,
+      "debt": 0,
+      "balance": 35,
+      "unit": "illustrative USD thousands/year"
+    }
+  ],
+  "inheritance": [
+    "KOS",
+    "Twin City",
+    "Contracts & Assets",
+    "Q10",
+    "QCS",
+    "TSLP",
+    "RRR"
+  ],
+  "review_triggers": [
+    "written property action",
+    "title or appraisal",
+    "grant terms",
+    "financial or engineering evidence",
+    "consent or correction",
+    "30 days"
+  ],
+  "sources": [
+    {
+      "title": "Colorado Public Radio — Nov 11 property reporting",
+      "url": "https://www.cpr.org/2026/11/11/pueblo-heritage-center-building-future-unclear/"
+    },
+    {
+      "title": "City of Pueblo — Nov 17 Mayor's Mixtape episode 80",
+      "url": "https://www.buzzsprout.com/2455789/episodes/20139550-the-mayor-s-mixtape-episode-80"
+    },
+    {
+      "title": "Pueblo County Historical Society — Heritage Museum",
+      "url": "https://pueblohistory.org/pueblo-heritage-museum/"
+    },
+    {
+      "title": "Montrose Historical Society",
+      "url": "https://www.montrosehistory.org/who-we-are-and-what-we-do"
+    },
+    {
+      "title": "Montrose roof grant announcement (indexed; direct fetch failed in paper research)",
+      "url": "https://cityofmontrose.org/CivicAlerts.aspx?AID=1133&ARC=1784"
+    },
+    {
+      "title": "Cheyenne Depot renovations",
+      "url": "https://www.cheyennedepotmuseum.org/renovations"
+    },
+    {
+      "title": "Culpeper station case",
+      "url": "https://www.greatamericanstations.com/why-invest/case-studies/tourism-growth-culpeper-va/"
+    },
+    {
+      "title": "Museum of Culpeper History",
+      "url": "https://culpepermuseum.com/visitthemuseum/"
+    },
+    {
+      "title": "Charles Allis nonprofit acquisition",
+      "url": "https://urbanmilwaukee.com/2026/04/23/charles-allis-museum-nonprofit-acquires-historic-east-side-building/"
+    },
+    {
+      "title": "The Peale history",
+      "url": "https://thepeale.org/history/"
+    },
+    {
+      "title": "Norman cultural space",
+      "url": "https://www.greatamericanstations.com/why-invest/case-studies/cultural-space-and-museums-norman-ok/"
+    },
+    {
+      "title": "Tehachapi Depot",
+      "url": "https://tehachapidepot.com/about"
+    },
+    {
+      "title": "Laramie Depot",
+      "url": "https://www.laramiedepot.org/"
+    },
+    {
+      "title": "Martha's Vineyard Museum fundraising case",
+      "url": "https://www.hellerfundraisinggroup.com/case-study-marthas-vineyard-museum"
+    },
+    {
+      "title": "High Plains Library archives",
+      "url": "https://www.mylibrary.us/archive/"
+    },
+    {
+      "title": "Goodnight Barn council agenda",
+      "url": "https://puebloco.portal.civicclerk.com/event/1492/overview"
+    },
+    {
+      "title": "Durand Station lease update (one party's account)",
+      "url": "https://www.durandstation.org/leaseupdate"
+    },
+    {
+      "title": "Hanford Carnegie Museum 2020 closure",
+      "url": "https://www.kvpr.org/arts-culture/2020-10-01/pandemic-forces-closure-of-already-struggling-hanford-carnegie-museum"
+    },
+    {
+      "title": "Englewood litigation (allegations, not findings)",
+      "url": "https://denverite.com/2022/10/06/englewood-sold-an-abandoned-depot-to-a-letterpress-museums-owners-now-the-city-is-suing-the-nonprofit-over-fraud/"
+    },
+    {
+      "title": "Colorado Springs auditorium pause",
+      "url": "https://www.cpr.org/2023/08/30/colorado-springs-historic-city-auditorium-renovations-paused/"
+    },
+    {
+      "title": "Colorado Municipal League — public purpose",
+      "url": "https://www.cml.org/home/publications-news/article-detail/research-corner-considerations-for-municipal-donations-to-private-entities"
+    },
+    {
+      "title": "History Colorado grants",
+      "url": "https://www.historycolorado.org/competitive-grants"
+    },
+    {
+      "title": "Colorado Historical Foundation",
+      "url": "https://cohf.org/support-collaboration/"
+    },
+    {
+      "title": "IMLS Inspire",
+      "url": "https://www.imls.gov/find-funding/funding-opportunities/grant-programs/inspire-grants-for-small-museums"
+    },
+    {
+      "title": "IMLS Museums for America",
+      "url": "https://www.imls.gov/find-funding/funding-opportunities/grant-programs/museums-for-america"
+    },
+    {
+      "title": "Greenwood Fund",
+      "url": "https://denverfoundation.org/funding-opportunity/greenwood-fund/"
+    },
+    {
+      "title": "CWAM grants",
+      "url": "https://www.cwam-us.org/services/grants/"
+    },
+    {
+      "title": "Colorado Connector plan",
+      "url": "https://coloradoconnector.com/plan/"
+    },
+    {
+      "title": "Plains to Peaks Collective",
+      "url": "https://www.coloradovirtuallibrary.org/digital-colorado/plains-to-peaks/"
+    },
+    {
+      "title": "AAM stewardship",
+      "url": "https://www.aam-us.org/programs/ethics-standards-and-professional-practices/collections-stewardship-standards/"
+    },
+    {
+      "title": "AAM facilities and risk",
+      "url": "https://www.aam-us.org/programs/ethics-standards-and-professional-practices/facilities-and-risk-management-standards/"
+    },
+    {
+      "title": "NPS Museum Handbook",
+      "url": "https://www.nps.gov/subjects/museums/mh-introduction.htm"
+    },
+    {
+      "title": "Conflicting Nov 27 report (excluded from baseline)",
+      "url": "https://pueblocounty.news/article/pueblo-heritage-museum-faced-eviction-now-the-city-wants-to-buy-its-building-for-006ef5"
+    },
+    {
+      "title": "Colorado Newsline — railroad agreements",
+      "url": "https://coloradonewsline.com/2026/11/06/colorado-connector-railroad-agreements/"
+    }
+  ],
+  "restrictions": [
+    "No deployment assertion",
+    "No partner consent assumed",
+    "No private collection data",
+    "No live AI activation"
+  ],
+  "full_paper_sha256": "80c650aa8db64c777bd3c7e8f6740f7d483793df0ad1d4b18c95611d069840a9",
+  "full_paper_note": "Exact longer Markdown source is in the separate local release packet; this is a web adaptation."
+}
