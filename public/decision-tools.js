@@ -17,16 +17,3 @@ bind('cr-form','cr-output',()=>{const scores=Array.from({length:5},(_,i)=>Number
 bind('en-form','en-output',()=>{const rows=resources.flatMap(([name,unit],i)=>{if(!f('en-on'+i))return [];const r=resource(v('en-base'+i),v('en-next'+i));return [name+': '+fmt(r.delta)+' '+unit+' difference'+(r.percent===null?' (no percentage; baseline zero)':' ('+fmt(r.percent)+'%)')];});output('en-output',[0,1,2].every(i=>f('en-g'+i))?'Illustrative resource comparison':'Provisional differences — safeguards not established',rows.length?rows.concat(['Other resources: not assessed. Only compare equivalent outcome and scope.']):['No resources selected.']);for(let i=0;i<resources.length;i++){if(!f('en-on'+i))continue;const [name,unit]=resources[i],a=Number(v('en-base'+i)),b=Number(v('en-next'+i));window.QPToolVisual?.bar($('en-output'),name+' — '+unit,[{label:'Before',value:a,display:fmt(a)},{label:'Alternative',value:b,display:fmt(b)}],'Separate scale per resource; compare the same service and period.');}});
 bind('tr-form','tr-output',()=>{const applicable=kinds.flatMap(([name],i)=>f('tr-on'+i)?[{name,value:Number(v('tr-'+i))}]:[]),r=review(applicable.map(x=>x.value),[0,1,2,3].map(i=>f('tr-g'+i)));output('tr-output',r.disposition,[r.count+' applicable perspectives; '+r.unknown+' not assessed; '+r.weak+' limited or partial; '+r.strong+' supported.',...applicable.map(x=>x.name+': '+names[x.value]),'No aggregate truth score. Record the source, contrary evidence and uncertainty separately.'])});
 })();
-
-// Public educational projection of Q anticipatory readiness v0.1; no private data or network.
-(()=>{
-function readiness(review,permit,work,inspect,deadline,delay){
- const v=[review,permit,work,inspect,deadline,delay];
- if(!v.every(x=>Number.isInteger(x)&&x>=0&&x<=3650))throw new RangeError("Use whole days from 0 to 3650.");
- const base=review+permit+work+inspect, delayed=base+delay;
- return {base,delayed,baseMargin:deadline-base,delayedMargin:deadline-delayed};
-}
-if(typeof document==="undefined")return;
-const form=document.getElementById("q-readiness-form");if(!form)return;
-form.addEventListener("submit",event=>{event.preventDefault();const out=document.getElementById("q-readiness-result");try{const values=Array.from(form.querySelectorAll("input")).map(el=>el.valueAsNumber);const r=readiness(...values);const margin=n=>n<0?Math.abs(n)+" days late":n+" days of preparation margin";out.textContent="Base scenario: "+r.base+" days; "+margin(r.baseMargin)+". Delay scenario: "+r.delayed+" days; "+margin(r.delayedMargin)+". These are calculations, not predictions.";}catch(e){out.textContent=e.message;}});
-})();
