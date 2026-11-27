@@ -112,10 +112,18 @@
   local.forEach((l,i)=>{
    const label=document.createElement('label'),checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=l.visible;
    checkbox.addEventListener('change',()=>{l.visible=checkbox.checked;renderGeo();});
-   label.append(checkbox,document.createTextNode(' Local layer '+(i+1)+' ('+l.features.length+' features)'));
+   label.append(checkbox,document.createTextNode(' Local layer '+(i+1)+(l.name?' — '+l.name:'')+' ('+l.features.length+' features)'));
    const opacity=document.createElement('input');opacity.type='range';opacity.min='0';opacity.max='100';opacity.value=String(l.opacity*100);opacity.setAttribute('aria-label','Opacity for local layer '+(i+1));
    opacity.addEventListener('input',()=>{l.opacity=Number(opacity.value)/100;renderGeo();});
-   const item=document.createElement('li');item.append(label,opacity);list.append(item);
+   const item=document.createElement('li');item.append(label,opacity);
+   function action(title,disabled,fn){
+    const button=document.createElement('button');button.type='button';button.textContent=title;button.disabled=disabled;button.setAttribute('aria-label',title+' local layer '+(i+1));
+    button.addEventListener('click',()=>{if(loading)return;fn();refreshLocal();renderGeo();const current=list.querySelectorAll('li')[Math.min(i,local.length-1)];(current?.querySelector('input[type=checkbox]')||$('studio-files')).focus();$('studio-local-status').textContent=local.length+' local layers. Data stays in this tab.';});
+    item.append(button);
+   }
+   action('Move backward',i===0,()=>{[local[i-1],local[i]]=[local[i],local[i-1]];});
+   action('Move forward',i===local.length-1,()=>{[local[i+1],local[i]]=[local[i],local[i+1]];});
+   action('Remove',false,()=>{local.splice(i,1);});list.append(item);
   });
  }
  function download(text,type,name){
@@ -145,8 +153,8 @@
   try{
    const files=Array.from($('studio-files').files||[]);if(!files.length)return;
    if(files.length+local.length>4)throw Error('At most four local layers.');
-   const incoming=[];for(const f of files){if(f.size>1000000)throw Error('Each file must be at most 1 MB.');incoming.push(geo(JSON.parse(await f.text())));}
-   const merged=[...local,...incoming.map((g,i)=>({...g,visible:true,opacity:0.8,color:palette[local.length+i]}))];
+   const incoming=[];for(const f of files){if(f.size>1000000)throw Error('Each file must be at most 1 MB.');incoming.push({...geo(JSON.parse(await f.text())),name:f.name.slice(0,100)});}
+   const free=palette.filter(color=>!local.some(l=>l.color===color));const merged=[...local,...incoming.map((g,i)=>({...g,visible:true,opacity:0.8,color:free[i]}))];
    project(merged);local.splice(0,local.length,...merged);mode='local';$('studio-mode').value=mode;refreshLocal();render();
    $('studio-local-status').textContent=local.length+' local layers. Attributes discarded. Data stays in this browser tab.';
   }catch(e){$('studio-local-status').textContent='Import rejected: '+e.message.slice(0,160);}
