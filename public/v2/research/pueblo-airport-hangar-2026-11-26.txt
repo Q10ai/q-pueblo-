@@ -8,6 +8,13 @@ The answer so far
 
 The November 23 agenda, R11, lists lease templates for city-owned hangars at 430 and 449 Skyway Street. An Airport Users Group statement supplied November 26 reports a 5–2 approval, staff and tenant attorney participation, and a November 25 mayoral veto. The signed vote record, final agreement and veto objections remain unverified. The group's anticipated December 14 veto consideration date is not a confirmed agenda item. Separate from the reported veto, October 26 meeting reporting indicates three airport rules, standards and rates ordinances were postponed to December 14. No mayoral motive or violation is established.
 
+Public questions — November 26
+
+The supplied screenshots show selected comments asking for the veto rationale, override procedure and governance changes. The same reaction header (one named reaction plus 34 others) and 29 shares appears on both images; do not add them. These are qualitative signals, not a survey. Names and raw images are excluded. Charter Article 3 provides for written objections and a five-member override at the next regular meeting. The official roll call, written veto and December 14 agenda remain unverified.
+
+Charter text: https://library.municode.com/co/pueblo/codes/code_of_ordinances?nodeId=CH_ART3CICO
+Structured claim ledger: https://qpueblo.pages.dev/v2/research/airport-contract-evidence-2026-11-26.json (candidate route, not verified live)
+
 Historical and legal reconstruction
 
 2002: original API ground lease, according to the Colorado Pilots Association. A 2008 city resolution documents consent to partial assignment; original instruments and amendments remain needed.
