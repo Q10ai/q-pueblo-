@@ -939,6 +939,17 @@
       "calibratedTwin": false,
       "nativePowerPointExport": false,
       "publicationAuthorized": false
+    },
+    "research": {
+      "schema": "qp.atlas.research.v0.1",
+      "classification": "PROFESSIONAL_RESEARCH_CANDIDATE",
+      "url": "https://qpueblo.pages.dev/v2/maps.html#atlas-research",
+      "sourceCount": 62,
+      "sourceAccess": "link-only",
+      "localOverlay": "existing authorized local GeoJSON viewer with layer ordering and removal",
+      "crosswalk": "synthetic count allocation only",
+      "calibratedTwin": false,
+      "publicationAuthorized": false
     }
   }
 }
