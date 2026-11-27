@@ -1,0 +1,134 @@
+{
+  "schema": "q10.civic-evidence.v1",
+  "authority": "advisory_only",
+  "edition": "2026-11-26",
+  "case_id": "QP-AIRPORT-LEASE-20261126",
+  "jurisdiction": "City of Pueblo",
+  "subjects": [
+    "contracts-public-assets",
+    "transportation",
+    "governance",
+    "public-finance"
+  ],
+  "sources": [
+    {
+      "id": "agenda",
+      "kind": "secondary",
+      "locator": "https://govmeet.us/meeting/1730489",
+      "observed_at": "2026-11-26",
+      "public_summary_allowed": true
+    },
+    {
+      "id": "charter",
+      "kind": "primary",
+      "locator": "https://library.municode.com/co/pueblo/codes/code_of_ordinances?nodeId=CH_ART3CICO",
+      "observed_at": "2026-11-26",
+      "public_summary_allowed": true
+    },
+    {
+      "id": "group",
+      "kind": "stakeholder",
+      "locator": "User-supplied Airport Users Group statement; original post URL not supplied",
+      "observed_at": "2026-11-26",
+      "public_summary_allowed": true
+    },
+    {
+      "id": "comments",
+      "kind": "community_signal",
+      "locator": "User-supplied screenshots; anonymized themes only; original post URL not supplied",
+      "observed_at": "2026-11-26",
+      "public_summary_allowed": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "agenda",
+      "status": "documented",
+      "statement": "The November 23 agenda mirror lists R11 for lease templates covering city-owned hangars at 430 and 449 Skyway Street.",
+      "sources": [
+        "agenda"
+      ],
+      "public": true,
+      "review_due": "2026-12-14"
+    },
+    {
+      "id": "vote",
+      "status": "reported",
+      "statement": "The Airport Users Group reports a 5–2 council approval and a November 25 mayoral veto; official roll call and veto letter not obtained.",
+      "sources": [
+        "group"
+      ],
+      "public": true,
+      "review_due": "2026-12-14"
+    },
+    {
+      "id": "negotiation",
+      "status": "reported",
+      "statement": "The group says city staff and tenant attorneys negotiated the lease. Staff authority and final terms are not independently established.",
+      "sources": [
+        "group"
+      ],
+      "public": true,
+      "review_due": "2026-12-14"
+    },
+    {
+      "id": "override",
+      "status": "documented",
+      "statement": "The charter text provides for written veto objections and a five-member override at the next regular council meeting.",
+      "sources": [
+        "charter"
+      ],
+      "public": true,
+      "review_due": "2026-12-14"
+    },
+    {
+      "id": "next",
+      "status": "reported",
+      "statement": "The group anticipates December 14 reconsideration; official agenda not confirmed.",
+      "sources": [
+        "group"
+      ],
+      "public": true,
+      "review_due": "2026-12-14"
+    },
+    {
+      "id": "sentiment",
+      "status": "observed",
+      "statement": "Supplied comments ask why the veto occurred, whether override is possible, and criticize governance. This selected sample is not a poll.",
+      "sources": [
+        "comments"
+      ],
+      "public": true,
+      "review_due": "2026-12-14"
+    },
+    {
+      "id": "objections",
+      "status": "pending",
+      "statement": "Specific objections and legal or fiscal rationale are unknown.",
+      "sources": [],
+      "public": true,
+      "review_due": "2026-12-14",
+      "next_evidence": "Written veto and official receipt"
+    },
+    {
+      "id": "cost",
+      "status": "pending",
+      "statement": "Total dispute cost and actual payments are unknown.",
+      "sources": [],
+      "public": true,
+      "review_due": "2026-12-14",
+      "next_evidence": "Invoices, appropriations, payment register, grant restrictions"
+    },
+    {
+      "id": "execution",
+      "status": "pending",
+      "statement": "Lease effectiveness and tenant occupancy status remain unverified.",
+      "sources": [],
+      "public": true,
+      "review_due": "2026-12-14",
+      "next_evidence": "Final ordinance, signed lease, implementation records"
+    }
+  ],
+  "release_state": "candidate_not_independently_approved",
+  "raw_evidence_public": false
+}

@@ -212,6 +212,15 @@ for(const row of inv.rows.filter(r=>r.route!=='404.html')){
  const html=read(row.route),lr=living.rows.find(x=>x.route===row.route),cr=canonical.reports.find(x=>'report-'+x.slug+'.html'===row.route);
  documents.push({id:'route:'+row.route,title:row.title,url:'/'+row.route,collections:['pages',...(lr?['living']:[]),...(cr?['curated']:[])],edition:cr?.date||lr?.edition||inv.asOf,editionMeaning:cr?'Report edition':lr?'Research edition':'Inventory date; not a factual review date',status:cr?.stage||lr?.status||'Dated public page; check its source status',recordIds:[...(lr?['living:'+lr.id]:[]),...(cr?['report:'+cr.id]:[])],text:text(html),input:row.route,inputSHA256:hash(html)});
 }
+// Explicit dated case routes outside the legacy inventory; no private source data indexed.
+for(const [route,title] of [
+ ['v2/research/pueblo-airport-hangar-2026-11-26.html','Pueblo Memorial Airport: leases, litigation and the future of aviation'],
+ ['v2/research/contracts-public-assets.html','Contracts & Public Assets: who owns, who pays, what Pueblo receives']
+]) {
+ if(documents.some(d=>d.url==='/'+route))continue;
+ const html=read(route);
+ documents.push({id:'route:'+route,title,url:'/'+route,collections:['pages'],edition:'2026-11-26',editionMeaning:'Research edition',status:'Dated candidate; consult evidence gaps',recordIds:[],text:text(html),input:route,inputSHA256:hash(html)});
+}
 for(const issue of issues)documents.push({id:issue.id,title:issue.title,url:issueURL(issue.slug),collections:['current'],edition:issue.asOf,editionMeaning:'Research edition',status:issue.stateLabel,recordIds:[issue.id],text:issueSearchText(issue),input:'v2/now-2027.json'});
 for(const s of subjects)documents.push({id:'subject:'+s.slug,title:s.title,url:subjectURL(s.slug),collections:['subjects'],edition:watch.asOf,editionMeaning:'Guide edition',status:'Educational subject guide',recordIds:['subject:'+s.slug],text:subjectSearchText(s),input:'v2/subjects.v1.json'});
 for(const i of historical.issues)documents.push({id:'historical:'+i.id,title:i.title,url:'/v2/record.html?id='+encodeURIComponent('historical:'+i.id),collections:['historical'],edition:i.lastReviewed||null,editionMeaning:'Historical recorded review; not fresh verification',status:i.status,recordIds:['historical:'+i.id],text:[i.domain,i.category,i.geography,...(i.availableSourceUrls||[])].join(' '),input:inv.registers.historical});
@@ -344,11 +353,13 @@ put('v2/research/project-falcon-2026-11-24.html',read('v2/research/project-falco
 put('v2/research/municipal-jail-2026-11-24.html',read('v2/research/municipal-jail-2026-11-24.html'));
 // The Aspen Acres investigation is a standalone historical feature, not a subject entrance.
 put('v2/research/aspen-acres.html',read('v2/research/aspen-acres.html'));
+// Explicit civic contract research routes; dated claim ledger remains a separate static JSON record.
+for(const route of ['v2/research/pueblo-airport-hangar-2026-11-26.html','v2/research/contracts-public-assets.html'])put(route,read(route));
 // Include every generated read in the sitemap without altering legacy entries.
 let sitemap=read('sitemap.xml').replace(/<url><loc>https:\/\/qpueblo\.pages\.dev\/v2[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>\s*/g,'');
 const southPueblo={route:'v2/research/south-pueblo-traffic-2026.html',lastmod:load('v2/data/qp-south-pueblo-traffic-2026-11-23.json').effective_as_of};
 if(!fs.existsSync(path.join(root,southPueblo.route)))throw Error('Missing declared South Pueblo case');
-sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+(route==='v2/research/aspen-acres.html'?'2026-11-25':route==='v2/council-watch-2026-11-23.html'||route==='v2/research/project-falcon-2026-11-24.html'||route==='v2/research/municipal-jail-2026-11-24.html'?'2026-11-24':watch.asOf)+'</lastmod></url>').concat('<url><loc>https://qpueblo.pages.dev/'+southPueblo.route+'</loc><lastmod>'+southPueblo.lastmod+'</lastmod></url>').join('\n')+'\n</urlset>');
+sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+(route==='v2/research/pueblo-airport-hangar-2026-11-26.html'||route==='v2/research/contracts-public-assets.html'?'2026-11-26':route==='v2/research/aspen-acres.html'?'2026-11-25':route==='v2/council-watch-2026-11-23.html'||route==='v2/research/project-falcon-2026-11-24.html'||route==='v2/research/municipal-jail-2026-11-24.html'?'2026-11-24':watch.asOf)+'</lastmod></url>').concat('<url><loc>https://qpueblo.pages.dev/'+southPueblo.route+'</loc><lastmod>'+southPueblo.lastmod+'</lastmod></url>').join('\n')+'\n</urlset>');
 put('sitemap.xml',sitemap);
 const manifest={schema:'qp.v2.publication-build.v1',asOf:watch.asOf,automaticPublication:false,humanEditorialApproval:'PENDING',engineeringBuild:'STATIC_REVIEW_CANDIDATE',generatedReadingPages:subjects.length,topTenSummaries:issues.length,searchEntries:documents.length,counts:inv.counts,collectionBoundary:index.countBoundary,generatedFiles:[...outputs].filter(([p])=>p!=='sitemap.xml').map(([file,content])=>({file,sha256:hash(content)}))};
 put('v2/publication-build.v1.json',JSON.stringify(manifest,null,2)+'\n');

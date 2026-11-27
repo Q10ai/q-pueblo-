@@ -76,6 +76,10 @@ Compare options over the same horizon: incremental cash expenditure plus documen
 
 Illustrative lease only: $20,000 annual rent minus $12,000 annual owner maintenance yields $8,000 annual net cash before other costs. A $15,000 one-time repair in year one would make the first-year cash result negative $7,000. This is not a Pueblo lease or actual city revenue; it demonstrates why term, capital obligations and timing matter.
 
+EVIDENCE CONTROLS — AIRPORT PILOT
+
+The dated airport claim ledger separates documented agenda and charter text, stakeholder-reported decisions, qualitative public signals and pending records. Review dates are checkpoints, not automatic monitoring or approval. Candidate route: https://qpueblo.pages.dev/v2/research/airport-contract-evidence-2026-11-26.json (not verified live).
+
 NEXT VERIFICATION
 
 Prioritize executed instruments and amendments, approval records, asset ownership and restrictions, payment ledger, deliverable acceptance and independent review. Recheck at bid award, vote, signature, funding change, material amendment, milestone, default, renewal or disposition. Maintain a documented right of reply, redact protected data, and use the official records process rather than treating missing online evidence as proof of misconduct.
