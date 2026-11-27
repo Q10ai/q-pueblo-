@@ -97,6 +97,7 @@ const living={
 };
 const authored={
  'paper:regional-information-infrastructure':['ai:7','ai:8','ai:9','governance:5','education:6','history:6','kos:2','kos:4','kos:7','kos:8'],
+ 'paper:regional-information-sovereignty':['ai:7','ai:8','ai:9','governance:5','education:6','kos:2','kos:4','kos:7','kos:8'],
  'paper:library-ai-governed-intelligence':['ai:2','ai:3','ai:4','ai:5','ai:7','ai:8','ai:9','ai-rights:1','ai-rights:2','ai-rights:3','ai-rights:5','ai-rights:6','education:6','governance:5','governance:7','governance:10','kos:2','kos:4','kos:5','solutions:6'],
  'paper:food-water-security-2026':['agriculture:2','agriculture:3','agriculture:4','agriculture:5','water:2','water:4','money:4','economy:10','help:1','safety:5','healthcare:3','infrastructure:6'],
  'paper:county-budget-recovery-2026':['money:1','governance:2'],
