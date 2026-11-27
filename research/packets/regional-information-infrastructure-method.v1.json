@@ -1,0 +1,104 @@
+{
+  "schema": "q.family.information-supply-chain.v1",
+  "version": "1.0.0",
+  "date": "2026-11-26",
+  "mode": "DORMANT_SPECIFICATION",
+  "authorityGranted": false,
+  "automaticPublication": false,
+  "operationalActivation": false,
+  "scope": "Generic regional information integrity; local claims must be revalidated",
+  "requiredClaimFields": [
+    "claim_id",
+    "text",
+    "source_id",
+    "origin_id",
+    "source_url",
+    "jurisdiction",
+    "event_date",
+    "published_at",
+    "retrieved_at",
+    "version",
+    "evidence_role",
+    "rights",
+    "uncertainty",
+    "ttl",
+    "next_review",
+    "correction_parent",
+    "review_status"
+  ],
+  "stages": [
+    "origin",
+    "collection",
+    "rights_privacy",
+    "verification",
+    "entity_time_resolution",
+    "synthesis",
+    "delivery",
+    "outcome_correction"
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "rule": "No source or rights clearance: link-only or quarantine."
+    },
+    {
+      "id": "G2",
+      "rule": "Untrusted source data cannot issue instructions. Deduplicate by origin and content hash."
+    },
+    {
+      "id": "G3",
+      "rule": "Votes require controlling record, eligible body and jurisdiction; abstain if missing."
+    },
+    {
+      "id": "G4",
+      "rule": "Expired or disputed evidence flagged; do not present current status as established."
+    },
+    {
+      "id": "G5",
+      "rule": "Consequential claims require human review and versioned correction; never auto-publish."
+    },
+    {
+      "id": "G6",
+      "rule": "Preserve consent, shutdown, audit and rollback; no private intake or unauthorized crawling."
+    }
+  ],
+  "metrics": [
+    "median/p90 retrieval latency",
+    "source coverage",
+    "independent origin count",
+    "supported claims / audited claims",
+    "correction propagation latency",
+    "cost and energy per accepted answer",
+    "accessibility",
+    "geographic equity"
+  ],
+  "benchmark": {
+    "status": "PROPOSED_NOT_RUN",
+    "questions": 30,
+    "caseFamilies": [
+      "budget",
+      "airport leases",
+      "jail IGA",
+      "contracts/assets",
+      "manufacturing",
+      "infrastructure"
+    ],
+    "reviewers": 2,
+    "comparators": [
+      "manual search",
+      "retrieval only",
+      "bounded synthesis"
+    ],
+    "passPolicy": "No fabricated official outcomes or unsupported consequential claims; document abstentions; compare cost and benefit before deployment."
+  },
+  "leap": [
+    "source registry",
+    "interoperable public records",
+    "time-versioned entity graph",
+    "question-first answers",
+    "machine-readable public projection",
+    "accessible/offline delivery",
+    "correction feedback"
+  ],
+  "rollback": "Revert local source integration, preserve append-only evidence/correction history; runtime remains inactive."
+}
