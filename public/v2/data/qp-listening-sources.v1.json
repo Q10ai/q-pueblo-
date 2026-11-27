@@ -1,0 +1,195 @@
+{
+  "schema": "qp.regional-listening.sources.v1",
+  "edition": "2026-11-27",
+  "scope": "publisher-provided public video/news feeds only; comments disabled; no population inference",
+  "sources": [
+    {
+      "id": "city-video",
+      "title": "City of Pueblo",
+      "platform": "YouTube",
+      "origin": "pueblo-city",
+      "url": "https://www.youtube.com/channel/UC0PbGIkez20fnU7uGqFOrkg",
+      "feed": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UC0PbGIkez20fnU7uGqFOrkg",
+      "mode": "authorized-feed",
+      "approved": true,
+      "permissionBasis": "Publisher-documented video update feed; metadata only; no comments",
+      "basis": "https://developers.google.com/youtube/data/guides/push_notifications"
+    },
+    {
+      "id": "county-video",
+      "title": "Pueblo County Government",
+      "platform": "YouTube",
+      "origin": "pueblo-county",
+      "url": "https://www.youtube.com/channel/UCMLaexm1s6jUQbf8U4BzBLQ",
+      "feed": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCMLaexm1s6jUQbf8U4BzBLQ",
+      "mode": "authorized-feed",
+      "approved": true,
+      "permissionBasis": "Publisher-documented video update feed; metadata only; no comments",
+      "basis": "https://developers.google.com/youtube/data/guides/push_notifications"
+    },
+    {
+      "id": "west-video",
+      "title": "Pueblo West Metro",
+      "platform": "YouTube",
+      "origin": "pueblo-west",
+      "url": "https://www.youtube.com/channel/UCwvQdZVRg46nJSYQ3nydHbQ",
+      "feed": "https://www.youtube.com/xml/feeds/videos.xml?channel_id=UCwvQdZVRg46nJSYQ3nydHbQ",
+      "mode": "authorized-feed",
+      "approved": true,
+      "permissionBasis": "Publisher-documented video update feed; metadata only; no comments",
+      "basis": "https://developers.google.com/youtube/data/guides/push_notifications"
+    },
+    {
+      "id": "koaa-feed",
+      "title": "KOAA News5",
+      "platform": "RSS",
+      "origin": "koaa",
+      "url": "https://www.koaa.com/news/rss",
+      "feed": "https://www.koaa.com/news.rss",
+      "mode": "authorized-feed",
+      "approved": true,
+      "permissionBasis": "Publisher advertises this feed URL; metadata only",
+      "basis": "https://www.koaa.com/news/rss"
+    },
+    {
+      "id": "city-feeds",
+      "title": "City of Pueblo RSS directory",
+      "platform": "RSS",
+      "origin": "pueblo-city",
+      "url": "https://www.pueblo.us/rss.aspx",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "west-feeds",
+      "title": "Pueblo West RSS directory",
+      "platform": "RSS",
+      "origin": "pueblo-west",
+      "url": "https://pueblowestmetro.us/Rss.aspx",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "county-social",
+      "title": "Pueblo County social directory",
+      "platform": "Multiple",
+      "origin": "pueblo-county",
+      "url": "https://county.pueblo.org/connect-us",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "west-social",
+      "title": "Pueblo West social directory",
+      "platform": "Multiple",
+      "origin": "pueblo-west",
+      "url": "https://www.pueblowestmetro.us/1626/Social-Media",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "police-social",
+      "title": "Police social directory",
+      "platform": "Multiple",
+      "origin": "pueblo-city-police",
+      "url": "https://www.pueblo.us/1828/Social-Media",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "sheriff-emergency",
+      "title": "Sheriff emergency board",
+      "platform": "Multiple",
+      "origin": "pueblo-county-sheriff",
+      "url": "https://www.pueblosheriff.org/394/Pueblo-Emergency-Status-Board",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "beulah-news",
+      "title": "Beulah news",
+      "platform": "Community",
+      "origin": "beulah",
+      "url": "https://www.beulah.town/news/",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "share-pueblo",
+      "title": "Share Pueblo",
+      "platform": "Media",
+      "origin": "pueblo-city-county",
+      "url": "https://sharepueblo.com/",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "reddit-pueblo",
+      "title": "r/Pueblo",
+      "platform": "Reddit",
+      "origin": "reddit",
+      "url": "https://www.reddit.com/r/pueblo/",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "council-facebook",
+      "title": "Council meeting discussion",
+      "platform": "Facebook",
+      "origin": "pueblo-city",
+      "url": "https://www.facebook.com/share/v/18u4HQAdtb/",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "pueblo-network",
+      "title": "Pueblo News Network",
+      "platform": "News",
+      "origin": "pueblo-news-network",
+      "url": "https://pueblonewsnetwork.com/",
+      "mode": "manual",
+      "approved": false,
+      "permissionBasis": "Link discovery only; automated collection not admitted"
+    },
+    {
+      "id": "meta-comments",
+      "title": "Facebook Instagram Threads public content",
+      "platform": "Meta",
+      "origin": "meta-comments",
+      "url": "https://developers.facebook.com/documentation/meta-content-library",
+      "mode": "disabled",
+      "approved": false,
+      "permissionBasis": "Access, purpose and retention review required"
+    },
+    {
+      "id": "youtube-comments",
+      "title": "YouTube comments and replies",
+      "platform": "YouTube",
+      "origin": "youtube-comments",
+      "url": "https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list",
+      "mode": "disabled",
+      "approved": false,
+      "permissionBasis": "Access, purpose and retention review required"
+    },
+    {
+      "id": "reddit-research",
+      "title": "Reddit research",
+      "platform": "Reddit",
+      "origin": "reddit-research",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy",
+      "mode": "disabled",
+      "approved": false,
+      "permissionBasis": "Access, purpose and retention review required"
+    }
+  ]
+}

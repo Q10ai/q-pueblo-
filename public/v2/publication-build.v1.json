@@ -120,7 +120,7 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "f2b9f75dc70f23a9e526da08f787616605a3f69a1503b1bdb9652ffdf1c6aba7"
+      "sha256": "e89eb383ecf70caf5dda0ad08615e45d0dae114ca6fb1911864133f49c682848"
     },
     {
       "file": "v2/library.html",
@@ -136,11 +136,11 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "edd954cad454431964d920cd5af9221c74a54c6ac2768e5c66e0cb5e48c89e8b"
+      "sha256": "0fdb57284a2b0a8d2fd485b5c5e04f1aac0c308b12b24fc3da90301420e1b883"
     },
     {
       "file": "v2/now.html",
-      "sha256": "669b721c4fb3b87db2c1efaea138779fb2470f392a8cd3bc72cdd8c9a8a2cb61"
+      "sha256": "e0c7b318f4be4bc87d57afcd7b87b1b29936cf6a24580ba127806cd145f52d96"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
@@ -149,6 +149,10 @@
     {
       "file": "v2/civic-signals.html",
       "sha256": "f87751b0848074c99d1e3b5b8c8dfff0daccfe2f15435b60d1dcada5434079bc"
+    },
+    {
+      "file": "v2/regional-pulse-2026-11-27.html",
+      "sha256": "09c8960dd5626b0741975cba7cdaa36c70af9534c98bf532b142f0cc71026354"
     },
     {
       "file": "v2/research/project-falcon-2026-11-24.html",
