@@ -12,7 +12,8 @@ const subjects=JSON.parse(fs.readFileSync('public/v2/subjects.v1.json','utf8'));
 const families=new Set(cats.categories.flatMap(c=>c.sourceFamilyIds));
 
 test('all 61 existing public source-family lanes remain mapped to 25 subjects',()=>{
- assert.equal(sources.indexedResourceCount,35);
+ assert.equal(sources.indexedResourceCount,70); // Reviewed catalog expansion: 70 distinct records, still source leads only.
+ assert.equal(sources.resources.length,sources.indexedResourceCount);
  assert.equal(cats.sourceFamilyCount,61);
  assert.equal(cats.categories.length,22);
  assert.equal(families.size,61);
@@ -22,7 +23,7 @@ test('all 61 existing public source-family lanes remain mapped to 25 subjects',(
   assert(c.relatedTileSlugs.every(t=>tiles.has(t)));
   assert.equal(c.scope,'DISCOVERY_LANE_NOT_VERIFIED_PROVIDER_CONNECTION');
  }
- assert.equal(new Set(sources.resources.map(x=>x.id)).size,35);
+ assert.equal(new Set(sources.resources.map(x=>x.id)).size,70);
 });
 
 test('source leads are evidence leads, not a public-web completeness claim',()=>{
