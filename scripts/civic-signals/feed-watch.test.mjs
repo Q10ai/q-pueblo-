@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {collect} from './feed-watch.mjs';
+const feed='https://www.youtube.com/xml/feeds/videos.xml?channel_id=UC0PbGIkez20fnU7uGqFOrkg';
+const row={id:'video',origin:'city',mode:'authorized-feed',approved:true,feed};
+const now=()=> '2026-11-27T14:00:00Z';
+const xml='<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Test</title></entry></feed>';
+let requests=0;const ok=async()=>{requests++;return new Response(xml,{headers:{'content-type':'application/atom+xml'}})};
+const a=await collect([row],{fetcher:ok,now});assert.equal(a.candidates.length,1);assert.equal(a.publicationAuthorized,false);assert.equal(a.commentCollection,false);assert.ok(!JSON.stringify(a).includes('Test'));
+const b=await collect([row],{fetcher:ok,now,cursor:a.cursor});assert.equal(b.candidates.length,0);
+const c=await collect([row],{fetcher:async()=>new Response('',{status:403}),now,cursor:a.cursor});assert.equal(c.gaps.length,1);assert.deepEqual(c.cursor,a.cursor);
+const d=await collect([{...row,approved:false}],{fetcher:ok,now});assert.equal(d.details.length,0);
+const e=await collect([{...row,feed:'https://example.org/feed'}],{fetcher:ok,now});assert.equal(e.gaps.length,1);assert.equal(requests,2);
+const f=await collect([row],{fetcher:async()=>new Response('<html/>',{headers:{'content-type':'text/html'}}),now});assert.equal(f.gaps.length,1);
+const g=await collect([row],{fetcher:async()=>new Response('x'.repeat(524289),{headers:{'content-type':'application/xml'}}),now});assert.equal(g.gaps.length,1);
+console.log('7 feed scenarios passed; no network');
