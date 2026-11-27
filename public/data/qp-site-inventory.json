@@ -1,10 +1,10 @@
 {
   "schema": "qp-site-inventory-v1",
-  "asOf": "2026-11-20",
+  "asOf": "2026-11-27",
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 142,
+    "htmlRoutes": 144,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -558,6 +558,17 @@
       "canonicalIssueIds": []
     },
     {
+      "route": "civic-figures.html",
+      "title": "Public financial figures and budget comparisons",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "civic-figures.js"
+      ]
+    },
+    {
       "route": "civic-finance-observatory.html",
       "title": "Civic Finance Observatory",
       "group": "fiscal",
@@ -566,6 +577,19 @@
       "canonicalIssueIds": [],
       "supportingFiles": [
         "civic-finance-observatory.js"
+      ]
+    },
+    {
+      "route": "civic-math.html",
+      "title": "Civic math and public money calculators",
+      "group": "tools",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "civic-math.js",
+        "civic-math-ui.js",
+        "civic-math.css"
       ]
     },
     {
