@@ -16,3 +16,4 @@ jobs:
       - run: node scripts/civic-signals/test.mjs
 
       - run: node scripts/civic-signals/source-triage.test.mjs
+      - run: node scripts/civic-signals/feed-watch.test.mjs
