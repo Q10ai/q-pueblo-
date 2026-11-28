@@ -261,5 +261,9 @@
     "No live AI activation"
   ],
   "full_paper_sha256": "80c650aa8db64c777bd3c7e8f6740f7d483793df0ad1d4b18c95611d069840a9",
-  "full_paper_note": "Exact longer Markdown source is in the separate local release packet; this is a web adaptation."
+  "full_paper_note": "Original Markdown is preserved in Git with matching archived blob hash; the full-length HTML reading is derived from it. The overview is a separate adaptation.",
+  "full_paper_route": "/heritage-continuity-full.html",
+  "full_paper_source": "/research/QP-HERITAGE-001.md",
+  "full_paper_git_blob": "5aaf2f5e0c6bbfc63a92e4bc50317398e0e66b2a",
+  "protocol_route": "/data/qp-institutional-continuity-v1.json"
 }
