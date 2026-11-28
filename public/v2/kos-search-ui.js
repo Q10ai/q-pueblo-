@@ -46,7 +46,7 @@
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here is the best available information.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
   if(exactRequested)status.textContent=first.id===exact?'Opened the exact published record.':'Opened the exact published record with related published research; index metadata remains distinct.';
-  if(!first){renderMoment(q,null);refreshProduct();return;}
+  if(!first){const gap=section('What Q Pueblo can establish');gap.append(el('p','No exact answer is established in the available research. Q Pueblo retains responsibility for researching the gap; the reader does not need to perform the investigation. Live research is not currently enabled.'));const p=el('p');p.append(link('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request further research by email'));gap.append(p,el('p','This opens your email app. Nothing is sent automatically, and your question is not included unless you choose to add it. Share only public information.','micro'));renderMoment(q,null);refreshProduct();return;}
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const paper=papers.find(x=>x.id===first.id);
   const answer=section('What Q Pueblo knows');
@@ -110,7 +110,7 @@
   const today=date.year+'-'+date.month+'-'+date.day;
   for(const row of rows){
    const detail=el('details');detail.open=true;detail.append(el('summary',row.title+' — '+row.state.toLowerCase().replaceAll('_',' ')));
-   detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Next research: '+row.leap));
+   detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Q Pueblo research queue: '+row.leap));
    detail.append(el('p',today>=row.reviewDue?'Recheck due: '+row.reviewDue+'; do not assume this is current.':'Recheck target: '+row.reviewDue,'micro'));
    const p=el('p');p.append(link('/v2/kos/kos.html#delta-'+row.id,'Read dated evidence and source links'));detail.append(p);sec.append(detail);
   }
