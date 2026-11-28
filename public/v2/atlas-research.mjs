@@ -113,3 +113,139 @@ if(typeof document!=="undefined"){
  filter();refresh();recalc();
  }
 }
+
+function visualModel(){
+ const presets={
+  water:{title:"Water resource balance",unit:"fictional water units",s:[120,75,45],d:[100,90,40]},
+  energy:{title:"Energy capacity balance",unit:"fictional energy units",s:[95,125,55],d:[110,95,50]},
+  services:{title:"Service capacity balance",unit:"fictional service slots",s:[75,110,65],d:[90,100,70]}
+ };
+ const zones=["North district","Central district","South district"],views=["map","bars","timeline","flow","network","matrix","table"];
+ const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+ const num=x=>Number(x.toFixed(2)),fmt=x=>num(x).toLocaleString("en-US",{maximumFractionDigits:2});
+ const palette={ink:"#182e3a",muted:"#526873",blue:"#246a80",gold:"#a95115",light:"#e4edf0",green:"#216c54",red:"#9f3c36",paper:"#fff"};
+ function model(p){
+  if(!p||!Object.hasOwn(presets,p.domain)||!["all","0","1","2"].includes(p.zone)||!Number.isInteger(p.period)||p.period<0||p.period>4||[p.growth,p.loss,p.conservation].some(x=>typeof x!=="number"||!Number.isFinite(x)||x<0||x>50))throw Error("Invalid model parameters");
+  const preset=presets[p.domain],rows=[];
+  for(let t=0;t<5;t++)for(let i=0;i<3;i++){
+   const supply=preset.s[i]*(1-p.loss/100),baseline=preset.d[i]*(1+p.growth/100)**t,alternative=baseline*(1-p.conservation/100);
+   const served=Math.min(supply,alternative),unmet=Math.max(0,alternative-supply),spare=Math.max(0,supply-alternative);
+   rows.push({period:t,zone:String(i),district:zones[i],supply,baseline,alternative,baselineUnmet:Math.max(0,baseline-supply),served,unmet,spare});
+  }
+  const scoped=rows.filter(r=>p.zone==="all"||r.zone===p.zone),current=scoped.filter(r=>r.period===p.period);
+  const keys=["supply","baseline","alternative","baselineUnmet","served","unmet","spare"];
+  const sum=rs=>Object.fromEntries(keys.map(k=>[k,rs.reduce((s,r)=>s+r[k],0)]));
+  return {schema:"q10.atlas.visual-model.v0.2",classification:"SIMULATED_SYNTHETIC",title:preset.title,unit:preset.unit,parameters:{domain:p.domain,zone:p.zone,period:p.period,growth:p.growth,loss:p.loss,conservation:p.conservation},scope:p.zone==="all"?"All districts":zones[Number(p.zone)],rows:scoped,current,totals:sum(current),timeline:Array.from({length:5},(_,period)=>({period,...sum(scoped.filter(r=>r.period===period))})),limitations:["Fictional resource balances; no actual geography, forecast or measured relationship.","District spare capacity is not transferred between districts.","Uncertainty unknown; assumptions are not calibrated."],publicationAuthorized:false};
+ }
+ const text=(x,y,s,size=15,weight=400,fill=palette.ink,anchor="start")=>`<text x="${x}" y="${y}" font-family="system-ui,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
+ const rect=(x,y,w,h,fill,stroke="none",rx=5)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`;
+ const line=(x,y,x2,y2,stroke=palette.muted,width=1,dash="")=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':""}/>`;
+ const header=(m,title,sub)=>rect(0,0,720,400,palette.paper,"#c7d4d9",12)+text(24,30,"ATLAS / RESEARCH MODEL",12,700,palette.blue)+text(24,58,title,23,700)+text(24,80,sub,13,400,palette.muted)+line(24,92,696,92,"#c7d4d9")+text(24,378,"SIMULATED / SYNTHETIC · "+m.unit,12,700,palette.red);
+ function render(m,view,opts={}){
+  if(!views.includes(view)||view==="table")throw Error("Unsupported visual format");
+  let s=header(m,{map:"District overlay schematic",bars:"Baseline versus alternative",timeline:"Resource balance over time",flow:"Resource accounting flows",network:"Model dependency network",matrix:"District × period deficit matrix"}[view],m.scope+" · Period "+(m.parameters.period+1)+" of 5");
+  const max=Math.max(1,...m.timeline.flatMap(t=>[t.baseline,t.alternative,t.supply,t.baselineUnmet,t.unmet]));
+  if(view==="map"){
+   const colors=[palette.blue,palette.green,palette.gold];
+   for(let i=0;i<3;i++){
+    const r=m.current.find(x=>x.zone===String(i)),x=28+i*223;
+    s+=rect(x,113,211,212,r?"#eef4f6":"#f0f0f0",r?colors[i]:"#a7b3b6",10)+text(x+12,141,zones[i],16,700);
+    if(!r){s+=text(x+12,172,"Outside selection",13,400,palette.muted);continue;}
+    const layers=[["Supply",r.supply,colors[0]],["Demand",r.alternative,colors[1]],["Unmet",r.unmet,colors[2]]].filter((_,j)=>!opts.layers||opts.layers[j]);
+    layers.forEach(([name,v,c],j)=>{const y=168+j*47;s+=text(x+12,y,name+" "+fmt(v),13,600)+rect(x+12,y+9,185,11,"#d5e0e3")+rect(x+12,y+9,185*v/max,11,c);});
+   }
+   s+=text(28,347,"Schematic districts · no real locations · common scale 0–"+fmt(max),13,400,palette.muted);
+  }else if(view==="bars"){
+   const rows=[["Supply",m.totals.supply,palette.blue],["Baseline demand",m.totals.baseline,palette.muted],["Alternative demand",m.totals.alternative,palette.green],["Baseline unmet",m.totals.baselineUnmet,palette.red],["Alternative unmet",m.totals.unmet,palette.gold]];
+   rows.forEach(([name,v,c],i)=>{const y=115+i*44;s+=text(25,y+18,name,14,600)+rect(195,y,420,24,palette.light)+rect(195,y,420*v/max,24,c)+text(690,y+18,fmt(v),15,700,palette.ink,"end");});
+   s+=text(195,353,"0",12)+text(615,353,fmt(max),12,400,palette.muted,"end");
+  }else if(view==="timeline"){
+   const x=t=>70+t*145,y=v=>320-190*v/max;
+   for(let i=0;i<=4;i++){const v=max*i/4;s+=line(70,y(v),650,y(v),"#d1dde1")+text(62,y(v)+4,fmt(v),11,400,palette.muted,"end");}
+   s+=line(x(m.parameters.period),115,x(m.parameters.period),323,palette.gold,2,"5 4");
+   for(const [key,c] of [["supply",palette.blue],["baseline",palette.muted],["alternative",palette.green]]){
+    s+=`<polyline points="${m.timeline.map(t=>x(t.period)+","+y(t[key])).join(" ")}" fill="none" stroke="${c}" stroke-width="3"/>`;
+    m.timeline.forEach(t=>{s+=`<circle cx="${x(t.period)}" cy="${y(t[key])}" r="4.5" fill="${c}" stroke="#fff"><title>${esc(key)}: ${fmt(t[key])}</title></circle>`;});
+   }
+   m.timeline.forEach(t=>{s+=text(x(t.period),341,"P"+(t.period+1),13,600,palette.ink,"middle");});
+   [["Supply",palette.blue],["Baseline demand",palette.muted],["Alternative demand",palette.green]].forEach(([n,c],i)=>{s+=line(70+i*205,106,90+i*205,106,c,4)+text(96+i*205,110,n,12);});
+  }else if(view==="flow"){
+   const t=m.totals,scale=470/Math.max(1,t.supply,t.alternative);
+   const row=(name,y,total,parts)=>{
+    s+=text(28,y+18,name,17,700)+text(690,y+18,fmt(total),17,700,palette.ink,"end")+rect(190,y,470,40,palette.light);
+    let x=190;parts.forEach(([n,v,c])=>{const w=v*scale;s+=rect(x,y,w,40,c,"#fff",0);if(w>=82)s+=text(x+w/2,y+26,fmt(v),14,700,"#fff","middle");x+=w;});
+   };
+   row("Supply",136,t.supply,[["Served",t.served,palette.green],["Spare",t.spare,palette.blue]]);
+   row("Demand",236,t.alternative,[["Served",t.served,palette.green],["Unmet",t.unmet,palette.gold]]);
+   if(t.served>0)s+=rect(190,176,t.served*scale,60,"#216c5420","none",0)+line(190,176,190,236,palette.green,1,"4 4")+line(190+t.served*scale,176,190+t.served*scale,236,palette.green,1,"4 4");
+   [["Served",t.served,palette.green],["Spare",t.spare,palette.blue],["Unmet",t.unmet,palette.gold]].forEach(([n,v,c],i)=>{s+=rect(28+i*225,302,13,13,c)+text(49+i*225,314,n+" "+fmt(v),15,600);});
+   s+=text(28,347,"Common scale · supply = served + spare · demand = served + unmet",13,400,palette.muted);
+  }else if(view==="network"){
+   const nodes=[[30,125,"Supply loss",fmt(m.parameters.loss)+"%"],[30,210,"Growth",fmt(m.parameters.growth)+"%"],[30,295,"Conservation",fmt(m.parameters.conservation)+"%"],[276,140,"Available supply",fmt(m.totals.supply)],[276,270,"Adjusted demand",fmt(m.totals.alternative)],[520,204,"Unmet demand",fmt(m.totals.unmet)]];
+   [[205,151,276,166],[205,236,276,296],[205,321,276,296],[451,166,520,230],[451,296,520,230]].forEach(a=>{s+=line(...a,palette.blue,2);});
+   nodes.forEach(([x,y,n,v])=>{s+=rect(x,y,175,58,"#eef4f6",palette.blue,8)+text(x+9,y+21,n,13,700)+text(x+9,y+44,v,17,700,palette.blue);});
+   s+=text(25,360,"Equation dependencies only · no inferred real-world causation",12,400,palette.muted);
+  }else if(view==="matrix"){
+   const mx=Math.max(1,...m.rows.map(r=>r.unmet)); const rs=zones.map((z,i)=>({z,i})).filter(x=>m.parameters.zone==="all"||String(x.i)===m.parameters.zone);
+   for(let t=0;t<5;t++)s+=text(230+t*99,125,"P"+(t+1),15,700,palette.ink,"middle");
+   rs.forEach(({z,i},j)=>{const y=145+j*63;s+=text(24,y+30,z,14,600);for(let t=0;t<5;t++){const v=m.rows.find(r=>r.zone===String(i)&&r.period===t).unmet;const x=183+t*99;s+=rect(x,y,94,52,`rgb(${Math.round(248-40*v/mx)},${Math.round(241-101*v/mx)},${Math.round(222-130*v/mx)})`,t===m.parameters.period?palette.ink:"#b0bfc3",4)+text(x+47,y+32,fmt(v),15,700,palette.ink,"middle");}});
+   s+=text(24,349,"Exact values shown · darker cells indicate higher unmet demand",13,400,palette.muted);
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="${esc(view+" — "+m.title+", "+m.scope+", synthetic simulation")}"><title>${esc(m.title+" — "+view)}</title>${s}</svg>`;
+ }
+ function csv(m){return ["classification,domain,unit,period,district,supply,baseline_demand,alternative_demand,baseline_unmet,served,unmet,spare",...m.rows.map(r=>[m.classification,m.parameters.domain,m.unit,r.period+1,r.district,...["supply","baseline","alternative","baselineUnmet","served","unmet","spare"].map(k=>r[k])].join(","))].join("\n")+"\n";}
+ function spec(m){return {$schema:"https://vega.github.io/schema/vega-lite/v5.json",title:m.title+" (synthetic; "+m.unit+")",description:m.limitations.join(" "),data:{values:m.timeline.flatMap(t=>["supply","baseline","alternative"].map(k=>({period:t.period+1,measure:k,value:t[k]})))},mark:{type:"line",point:true},encoding:{x:{field:"period",type:"ordinal",title:"Synthetic period"},y:{field:"value",type:"quantitative",title:m.unit,scale:{zero:true}},color:{field:"measure",type:"nominal"}}};}
+ function table(m){return `<table><caption>Exact modeled values, ${esc(m.unit)}; period ${m.parameters.period+1}</caption><thead><tr><th scope="col">District</th><th scope="col">Supply</th><th scope="col">Baseline demand</th><th scope="col">Alternative demand</th><th scope="col">Unmet</th><th scope="col">Spare</th></tr></thead><tbody>${m.current.map(r=>`<tr><th scope="row">${esc(r.district)}</th>${["supply","baseline","alternative","unmet","spare"].map(k=>`<td>${fmt(r[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;}
+ function report(m){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'"><title>${esc(m.title)} — research model</title><style>body{font:16px/1.5 system-ui,sans-serif;color:#182e3a;max-width:900px;margin:24px auto;padding:16px}svg{width:100%;height:auto}section{margin:24px 0;break-inside:avoid}table{width:100%;border-collapse:collapse}td,th{padding:6px;text-align:left;border-bottom:1px solid #aab9bf}pre{white-space:pre-wrap}</style></head><body><h1>${esc(m.title)}</h1><p>SIMULATED / SYNTHETIC — not a forecast. ${esc(m.scope)}.</p><p>Assumptions: growth ${m.parameters.growth}% each period; supply loss ${m.parameters.loss}%; conservation ${m.parameters.conservation}%. Selected period ${m.parameters.period+1}.</p><p>${esc(m.limitations.join(" "))}</p>${views.filter(v=>v!=="table").map(v=>"<section>"+render(m,v)+"</section>").join("")}<section>${table(m)}</section><p>Model ${esc(m.schema)}. Publication authority: none.</p></body></html>`;}
+ return {model,render,csv,spec,table,report,views,presets};
+}
+export const atlasVisual=visualModel();
+
+
+/* Linked visual model UI: synthetic only, no remote requests. */
+if(typeof document!=="undefined"){
+ const root=document.getElementById("atlas-visual-model");
+ if(root){
+ const $=id=>root.querySelector("#"+id);
+ const controls=["av-domain","av-zone","av-period","av-growth","av-loss","av-conservation","av-view","av-supply","av-demand","av-unmet"];
+ let current=null,selected="map",layers=[true,true,true];
+ const names={map:"Map schematic",bars:"Comparative bars",timeline:"Time series",flow:"Resource flows",network:"Dependency network",matrix:"Deficit matrix",table:"Data table",dashboard:"All visual views"};
+ const fmt=n=>Number(n.toFixed(2)).toLocaleString(undefined,{maximumFractionDigits:2});
+ function paint(){
+  try{
+   current=atlasVisual.model({domain:$("av-domain").value,zone:$("av-zone").value,period:Number($("av-period").value),growth:$("av-growth").valueAsNumber,loss:$("av-loss").valueAsNumber,conservation:$("av-conservation").valueAsNumber});
+   selected=$("av-view").value;layers=["av-supply","av-demand","av-unmet"].map(id=>$(id).checked);
+   $("av-title").textContent=current.title+" — "+current.scope;
+   $("av-available").textContent=fmt(current.totals.supply);$("av-demand-value").textContent=fmt(current.totals.alternative);$("av-deficit").textContent=fmt(current.totals.unmet);
+   $("av-units").textContent=current.unit+" · period "+(current.parameters.period+1);
+   $("av-view-heading").textContent=names[selected];
+   $("av-layer-controls").hidden=selected!=="map"&&selected!=="dashboard";
+   const shown=selected==="dashboard"?atlasVisual.views.filter(x=>x!=="table"):selected==="table"?[]:[selected];
+   $("av-canvas").classList.toggle("av-multi",selected==="dashboard");
+   $("av-canvas").innerHTML=shown.map(v=>'<figure>'+atlasVisual.render(current,v,{layers})+'</figure>').join("");
+   $("av-table").innerHTML=atlasVisual.table(current);
+   $("av-summary").textContent="In this synthetic model, baseline unmet demand is "+fmt(current.totals.baselineUnmet)+"; alternative unmet demand is "+fmt(current.totals.unmet)+". Spare capacity is not transferred between districts. These are conditional calculations, not a regional forecast.";
+   $("av-export").disabled=false;
+  }catch(e){current=null;$("av-canvas").replaceChildren();$("av-table").replaceChildren();$("av-title").textContent="Invalid model";$("av-summary").textContent="Model blocked: "+e.message;for(const id of ["av-available","av-demand-value","av-deficit","av-units"])$(id).textContent="—";$("av-export").disabled=true;}
+ }
+ function download(data,type,name){
+  const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ $("av-export").addEventListener("click",()=>{
+  if(!current)return;
+  const form=$("av-format").value,stem="atlas-"+current.parameters.domain+"-synthetic";
+  if(form==="json")download(JSON.stringify({model:current,visualization:{view:selected,layers}},null,2),"application/json",stem+".json");
+  else if(form==="csv")download(atlasVisual.csv(current),"text/csv;charset=utf-8",stem+".csv");
+  else if(form==="svg")download(atlasVisual.render(current,["dashboard","table"].includes(selected)?"bars":selected,{layers}),"image/svg+xml",stem+"-"+(["dashboard","table"].includes(selected)?"bars":selected)+".svg");
+  else if(form==="html")download(atlasVisual.report(current),"text/html;charset=utf-8",stem+".html");
+  else if(form==="vega")download(JSON.stringify(atlasVisual.spec(current),null,2),"application/json",stem+"-vega-lite.json");
+  else if(form==="print"){const html=atlasVisual.report(current);download(html,"text/html;charset=utf-8",stem+"-print.html");}
+ });
+ $("av-reset").addEventListener("click",()=>{
+  for(const [id,value] of Object.entries({"av-domain":"water","av-zone":"all","av-period":"2","av-growth":"8","av-loss":"20","av-conservation":"15","av-view":"dashboard"}))$(id).value=value;
+  ["av-supply","av-demand","av-unmet"].forEach(id=>$(id).checked=true);paint();
+ });
+ controls.forEach(id=>$(id).addEventListener("input",paint));paint();
+ }
+}
