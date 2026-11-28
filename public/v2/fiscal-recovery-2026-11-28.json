@@ -1,0 +1,281 @@
+{
+  "id": "qp-fiscal-recovery-2026-11-28",
+  "version": "1.0.0",
+  "asOf": "2026-11-28",
+  "status": "preliminary; not adopted; editorial review pending",
+  "unit": "USD millions",
+  "sources": {
+    "S1": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf",
+    "S2": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Financial%20Update%20Final.pdf",
+    "S3": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+    "S4": "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working",
+    "S5": "https://www.gfoa.org/materials/achieving-a-structurally-balanced-budget",
+    "S6": "https://www.gfoa.org/materials/fund-balance-guidelines-for-the-general-fund",
+    "S7": "https://pueblocounty.news/article/pueblo-county-sheriff-warns-of-layoffs-as-10-million-budget-gap-forces-departmen-001568",
+    "S8": "https://citizenportal.ai/articles/11882404/Pueblo-County/Colorado/BOCC-authorizes-up-to-37-million-in-leasepurchase-financing-split-into-two-series-to-reimburse-jail-costs-fund-capital-projects",
+    "S9": "https://www.epa.gov/statelocalenergy/performance-contracting-and-energy-service-agreements",
+    "S10": "https://county.pueblo.org/budget-and-finance-department/opengov"
+  },
+  "baseline": {
+    "revenue": 122.67,
+    "starting": 131.21,
+    "target": 9.81,
+    "spending": 121.4,
+    "reportedSurplus": 1.26,
+    "opening": 0.9,
+    "ending": 2.16,
+    "eligiblePersonnel": 66.96,
+    "rate": 0.15,
+    "assetSaleAssumption": 7,
+    "copAssumption": 15,
+    "debtServiceBeforeCuts": 21.35,
+    "procurementScreeningBase": 38.92,
+    "utilities": 3.17
+  },
+  "departments": [
+    [
+      "Sheriff",
+      46.33,
+      4.89,
+      41.44
+    ],
+    [
+      "District Attorney",
+      6.42,
+      0.84,
+      5.58
+    ],
+    [
+      "Facilities",
+      6.73,
+      0.68,
+      6.06
+    ],
+    [
+      "Clerk",
+      5.88,
+      0.6,
+      5.28
+    ],
+    [
+      "Planning and Development",
+      3.91,
+      0.49,
+      3.43
+    ],
+    [
+      "IT",
+      6.21,
+      0.48,
+      5.72
+    ],
+    [
+      "Assessor",
+      2.49,
+      0.29,
+      2.2
+    ],
+    [
+      "Human Resources",
+      2.1,
+      0.26,
+      1.85
+    ],
+    [
+      "Parks",
+      2.29,
+      0.25,
+      2.05
+    ],
+    [
+      "Budget and Finance",
+      1.73,
+      0.18,
+      1.55
+    ],
+    [
+      "County Attorney",
+      1.58,
+      0.18,
+      1.4
+    ],
+    [
+      "Treasurer",
+      2.06,
+      0.17,
+      1.89
+    ],
+    [
+      "Administrative Operations",
+      5.36,
+      0.12,
+      5.23
+    ],
+    [
+      "Coroner",
+      1.83,
+      0.12,
+      1.71
+    ],
+    [
+      "CSU Extension",
+      1.17,
+      0.11,
+      1.06
+    ],
+    [
+      "Commissioners",
+      1.01,
+      0.06,
+      0.95
+    ],
+    [
+      "Fleet",
+      1.72,
+      0.05,
+      1.67
+    ],
+    [
+      "Correctional Services",
+      4.13,
+      0.05,
+      4.08
+    ],
+    [
+      "Surveyor",
+      0.01,
+      0,
+      0.01
+    ],
+    [
+      "Other Administration",
+      25.08,
+      0,
+      25.08
+    ],
+    [
+      "Utilities",
+      3.17,
+      0,
+      3.17
+    ]
+  ],
+  "funds": [
+    [
+      "General Fund",
+      0.9,
+      122.67,
+      121.4,
+      2.16
+    ],
+    [
+      "Road and Bridge",
+      -5.48,
+      19.72,
+      19.34,
+      -5.1
+    ],
+    [
+      "Human Services",
+      0,
+      54.3,
+      54.79,
+      -0.5
+    ],
+    [
+      "Retirement",
+      0.39,
+      5.99,
+      5.99,
+      0.39
+    ],
+    [
+      "E911",
+      4.23,
+      1.8,
+      1.12,
+      4.91
+    ]
+  ],
+  "portfolios": [
+    [
+      "A Personnel benchmark",
+      9.81,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "B Diversified",
+      5.5,
+      1.5,
+      1,
+      0.31,
+      1.5
+    ],
+    [
+      "C Workforce retention",
+      3,
+      2.5,
+      1.5,
+      0.31,
+      2.5
+    ],
+    [
+      "D Shared services",
+      4.5,
+      1.5,
+      2.5,
+      0.31,
+      1
+    ],
+    [
+      "E Revenue recovery",
+      4,
+      1.5,
+      1,
+      0.31,
+      3
+    ]
+  ],
+  "portfolioColumns": [
+    "scenario",
+    "personnel",
+    "procurement",
+    "sharedServices",
+    "netEnergy",
+    "recurringRevenue"
+  ],
+  "notes": [
+    "S1 pp 4–9; S2 slide 13 and final slide. Rounded figures retain reported totals.",
+    "All portfolios are illustrative target allocations, not feasible or approved savings.",
+    "Fund balance is not unrestricted cash; grants and financing cannot be presumed interchangeable.",
+    "S7 is secondary reporting; S8 is a meeting summary, not signed resolution or closing evidence."
+  ],
+  "crosswalk": [
+    "budget",
+    "jail",
+    "municipal enforcement",
+    "roads",
+    "workforce",
+    "agriculture",
+    "energy",
+    "manufacturing",
+    "public safety",
+    "human services",
+    "disaster preparedness"
+  ],
+  "review": {
+    "next": "on adoption or material amendment; otherwise weekly",
+    "unresolved": [
+      "full 2027 budget book",
+      "2025 audit reconciliation",
+      "signed financing resolution and actual issuance",
+      "departmental target worksheets",
+      "asset sales and cash forecast",
+      "service floors and overtime",
+      "restricted fund recovery"
+    ]
+  }
+}
