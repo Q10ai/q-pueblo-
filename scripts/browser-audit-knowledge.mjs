@@ -13,8 +13,16 @@ try{
  assert.equal(receipt.canonicalEditions,18);
  assert.equal(receipt.livingEditions,53);
  const authored=await fetch(base+'/v2/research-papers.v1.json').then(r=>{assert(r.ok);return r.json();});
- assert.equal(receipt.existingAuthoredPapers,authored.papers.length);
- assert.equal(receipt.distinctEditionIdentities,239+authored.papers.length);
+ // The financial supplement is appended after the knowledge projection. Preserve both edition counts.
+ const supplements=authored.papers.filter(p=>p.id==='paper:budget-evidence-2026-11-28');
+ assert.equal(supplements.length,1,'Expected the separately staged financial supplement');
+ assert.equal(new Set(authored.papers.map(p=>p.id)).size,authored.papers.length,'Duplicate authored edition');
+ const sourceAuthored=authored.papers.filter(p=>p.id!=='paper:budget-evidence-2026-11-28');
+ assert.equal(receipt.existingAuthoredPapers,sourceAuthored.length);
+ assert.equal(receipt.distinctEditionIdentities,239+sourceAuthored.length);
+ const supplement=await fetch(base+supplements[0].url);assert(supplement.ok,'Financial supplement route missing');
+ const supplementDownload=await fetch(base+supplements[0].download);assert(supplementDownload.ok,'Financial supplement download missing');
+ assert.equal(await supplementDownload.text(),supplements[0].text,'Financial supplement download drift');
  assert(authored.papers.some(p=>p.id==='paper:contracts-public-assets'));
  assert.equal(receipt.mappedSubtopics,176);
  assert.equal(receipt.unmappedSubtopics.length,0);
