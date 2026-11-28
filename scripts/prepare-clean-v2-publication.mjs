@@ -12,7 +12,7 @@ import {projectKnowledge} from './project-public-knowledge.mjs';
 import {restorePublicTools} from './restore-public-tools.mjs';
 import {projectAnswerDelivery} from './project-answer-delivery.mjs';
 import {projectAnswerExtensions} from './project-answer-extensions.mjs';
-import {projectIntelligenceCompletion} from './project-intelligence-completion.mjs';
+import {projectIntelligenceCompletion,createPaper} from './project-intelligence-completion.mjs';
 import {projectInformationHub} from './project-information-hub.mjs';
 
 const ROOT=path.resolve('public');
@@ -214,7 +214,7 @@ if(fs.existsSync(path.join(out,'topics.html'))){
  write('topics.html',read('topics.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 // Bring the actual existing public research into the reader and KOS before release verification.
-const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write});
+const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write,additionalAuthoredPapers:[createPaper()]});
 restorePublicTools({sourceRoot:ROOT,stageRoot:out,read,write});
 projectInformationHub({read,write});
 projectIntelligenceCompletion({read,write});

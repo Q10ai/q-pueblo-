@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import {createPaper} from '../../scripts/project-intelligence-completion.mjs';
 import {projectKnowledge} from '../../scripts/project-public-knowledge.mjs';
 test('public research projection preserves actual canonical and living editions with exact subject links',()=>{
  const root=path.resolve('public'),out=fs.mkdtempSync(path.join(os.tmpdir(),'qp-knowledge-test-'));
@@ -15,9 +16,10 @@ test('public research projection preserves actual canonical and living editions 
   for(const f of [...c.reports.map(r=>'report-'+r.slug+'.html'),...l.rows.map(r=>r.route),'packets.html',...['ai-education','ai-learn','ai-citizen-learning','ai-readiness','ai-world','culture-learning','museums-culture','learn-pueblo','regional-assurance','report-black-hills-rate-case-2026','surveillance-accountability','water-security','digital-twins','who-governs','creative-future','resilience'].map(s=>s+'.html')]){
    assert(fs.existsSync(path.join(root,f)),'Original report exists '+f);write(f,'Preserved prior public route');
   }
-  const receipt=projectKnowledge({sourceRoot:root,stageRoot:out,read,write});
+  const newPaper=createPaper();
+  const receipt=projectKnowledge({sourceRoot:root,stageRoot:out,read,write,additionalAuthoredPapers:[newPaper]});
   assert.equal(receipt.canonicalEditions,18);assert.equal(receipt.livingEditions,53);
-  const authored=JSON.parse(fs.readFileSync(path.join(root,'v2/research-papers.v1.json'),'utf8')).papers;
+  const authored=[...JSON.parse(fs.readFileSync(path.join(root,'v2/research-papers.v1.json'),'utf8')).papers,newPaper];
   assert.equal(receipt.existingAuthoredPapers,authored.length);assert(authored.length>=10);assert.equal(receipt.aspenPacketEditions,94);
   assert.equal(receipt.supplementalEditions,16);assert.equal(receipt.archivedCaseEditions,8);assert.equal(receipt.chapterEditions,19);assert.equal(receipt.duplicateQifiedEditionsPreservedByCanonical,14);
   assert.equal(receipt.distinctEditionIdentities,239+authored.length);assert.equal(receipt.gapClosureEditions,31);assert.equal(receipt.mappedSubtopics,176);assert.equal(receipt.editionIntegrityRecords,239+authored.length);assert.equal(receipt.unmappedSubtopics.length,176-receipt.mappedSubtopics);
@@ -25,7 +27,7 @@ test('public research projection preserves actual canonical and living editions 
   const registry=JSON.parse(read('v2/research/knowledge-editions.v1.json'));
   assert.equal(registry.papers.length,145);
   const integrity=JSON.parse(read('v2/research/edition-integrity.v1.json'));
-  assert.equal(integrity.records.length,239+authored.length);assert(integrity.records.some(r=>r.id==='paper:food-water-security-2026'),'New authored food/water edition must retain its identity');assert(integrity.records.some(r=>r.id==='paper:pueblo-airport-hangar-2026-11-26'&&r.targets.includes('infrastructure:2')&&r.targets.includes('money:7')),'Airport investigation must retain its identity and exact mappings');assert(read('v2/kos/infrastructure.html').includes('paper%3Apueblo-airport-hangar-2026-11-26'));assert(integrity.records.some(r=>r.id==='paper:contracts-public-assets'&&r.targets.includes('money:4')&&r.targets.includes('governance:10')));assert(read('v2/kos/money.html').includes('paper%3Acontracts-public-assets'));assert(integrity.records.every(r=>r.checks.textPresent&&r.checks.answerPresent&&r.checks.mapped));
+  assert.equal(integrity.records.length,239+authored.length);assert(integrity.records.some(r=>r.id===newPaper.id&&r.targets.includes('money:1')&&r.targets.includes('kos:5')));assert(read('v2/kos/money.html').includes(encodeURIComponent(newPaper.id)));assert(integrity.records.some(r=>r.id==='paper:food-water-security-2026'),'New authored food/water edition must retain its identity');assert(integrity.records.some(r=>r.id==='paper:pueblo-airport-hangar-2026-11-26'&&r.targets.includes('infrastructure:2')&&r.targets.includes('money:7')),'Airport investigation must retain its identity and exact mappings');assert(read('v2/kos/infrastructure.html').includes('paper%3Apueblo-airport-hangar-2026-11-26'));assert(integrity.records.some(r=>r.id==='paper:contracts-public-assets'&&r.targets.includes('money:4')&&r.targets.includes('governance:10')));assert(read('v2/kos/money.html').includes('paper%3Acontracts-public-assets'));assert(integrity.records.every(r=>r.checks.textPresent&&r.checks.answerPresent&&r.checks.mapped));
   assert(registry.papers.find(p=>p.id==='paper:living-gap-places-5').text.includes('168,162'));
   assert(registry.papers.find(p=>p.id==='paper:living-gap-help-3').text.includes('ROI multiples lack independently verified'));
   for(const p of registry.papers){
