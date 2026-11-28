@@ -1,0 +1,141 @@
+{
+  "schema": "q.food-security.test-receipt.v1",
+  "date": "2026-11-28",
+  "execution": "Direct deterministic JavaScript reference-function checks in authoring environment; no repository CI or operational validation implied",
+  "passed": 20,
+  "total": 20,
+  "tests": [
+    {
+      "name": "zero acreage",
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "1000 acres",
+      "actual": [
+        1439000,
+        1601000
+      ],
+      "expected": [
+        1439000,
+        1601000
+      ],
+      "pass": true
+    },
+    {
+      "name": "reject El Paso",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "negative acreage",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "overflow",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "producer share",
+      "actual": 0.25,
+      "expected": 0.25,
+      "pass": true
+    },
+    {
+      "name": "unknown denominator",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "receipts exceed spend",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "missing receipt",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "stock coverage",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "name": "zero demand",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "zero stock",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "bottleneck",
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "name": "missing stage",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "single buyer",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "four equal buyers",
+      "actual": 0.25,
+      "expected": 0.25,
+      "pass": true
+    },
+    {
+      "name": "incomplete shares",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "break-even",
+      "actual": 40000,
+      "expected": 40000,
+      "pass": true
+    },
+    {
+      "name": "negative margin",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "invalid input",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    }
+  ]
+}
