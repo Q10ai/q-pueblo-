@@ -127,3 +127,22 @@ Publish source-backed observations independently of pending research. No transac
 - PURA minutes and agendas: https://puebloura.org/about/minutes-agendas/
 - County election index: https://pueblocounty.gov/clerk-and-recorder-department/election-results-november-2026
 - November 13 unofficial PDF, pages 1 and 16: https://pueblocounty.gov/sites/default/files/2026-11/2026%20November%20Unofficial%20Results%20-%20Novemer%2013,2026%209th%20Day%20Update.pdf
+
+## November 28 research amendment (supersedes earlier chronology and election status)
+
+### Abstract
+This living case study connects municipal incentives, infrastructure reimbursement, public assets, procurement and fiscal resilience. Official election results and meeting-index records establish a dated evidence baseline; they do not establish contract execution or payment. The analysis distinguishes authorization, obligation, disbursement and observed benefit.
+
+### Findings
+The November 24 official canvass (pp. 1, 16) records 69,917 voters, 60.17% turnout; 2A rejected (14,044 yes; 24,683 no), 2B passed (23,671 yes; 15,392 no). The November 23 Council recording is indexed November 24, duration 5h14m. Both agenda viewers failed. PURA lists November 10 materials and October 26 latest minutes. Next listed Council session December 14.
+
+### Analytical models and alternatives
+For applicable taxable sales of $100m, 2B at exactly one-sixth percent implies $166,667 theoretical annual gross revenue; legal rate and exemptions control. Rejected 2A is excluded from approved incremental revenue. Compare no action, phased spending, performance-based incentives, alternative financing and service redesign against recurring fiscal balance, net present cost and service outcomes. For incentive evaluation use verified sustained jobs as denominator; if zero or missing, report undefined. For reimbursements subtract only verified receipts from verified outlays; preserve authorization and obligation separately. Asset evaluation includes maintenance, replacement and residual value. Procurement compares lifecycle cost and competition. Distributional and child impacts remain hypotheses until measured.
+
+### Crosswalk and release limits
+KOS: entity/evidence links; TSLP: reproducible research; Twin: scenarios; Contracts & Assets: obligation lifecycle; Legacy Learning: retained earlier versions; Q10/QCS: reusable method. These are integration mappings, not verified deployed engines. No private staging data used. No actual payments established. Full comparative empirical study and individual votes remain incomplete.
+
+### Original sources
+- https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Official%20Results%20-%20Canvass_0.pdf
+- https://pueblo.granicus.com/ViewPublisher.php?view_id=4
+- https://puebloura.org/about/minutes-agendas/
