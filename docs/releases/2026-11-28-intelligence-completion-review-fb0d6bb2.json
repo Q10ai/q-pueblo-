@@ -1,0 +1,53 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "fb0d6bb2d9d9a7c0eb67a4be437b8933a12e57c9",
+  "reviewDate": "2026-11-28",
+  "scope": "Assistant-assisted source and engineering review for the owner's explicit request to integrate and publish the complete research edition. This is not a separate independent human factual, legal or privacy audit or a claim that all remaining investigations are complete.",
+  "checks": [
+    "Combined previously tested intelligence paper with the separately published story-first and financial evidence changes; retained both source trees and browser assertions. Exact candidate merged in PR 191. Later main additions are retained in source but are not included in this candidate.",
+    "Reopened county October proposed budget slides 8–9 and City Ordinance 11075 section 2, visually checked the original PDF images. County reported surplus $1.26M, projected General Fund ending balance $2.16M, Road and Bridge negative $5.10M, Human Services negative $0.50M, and $7M property-sale plus $15M anticipated COP receipts in the opening projection. City ordinance confirms FY2026 $128,202,143 appropriation and $10,311,008 reserves. The preliminary county book is listed; adopted section was empty. The later city proposal comparison is secondary reporting, not signed 2027 schedules.",
+    "Reopened local secondary reporting: Colorado Record explicitly warns that AI-assisted summaries may err; it reports budget passage on reconsideration, jail deferral and Little Leaf incentive approval. KRDO indexed report supports the reported January 25 return; La Cucaracha reports up to 30 beds at $77.16 per day. Good Day Pueblo attributes 212 projected jobs and average salary above $58,000 to the Chieftain. No executed jail billing agreement, delivered jobs or actual payments are certified.",
+    "Reopened OCDS primer, GAO subaward oversight study, Performance.gov framework, GOV.UK service measurement and NIST generative AI profile description. These are comparative methods, not local evidence or compliance certification. USAspending guide page returned a shell in this recheck; its distinction remains an earlier indexed reference.",
+    "The complete authored paper, structured facts, nine modeled cases and four dated amendments are generated from the exact committed module. Browser audit verifies the catalog/download text identity. Recovered public editions are linked by original route and subject identity; relationship and source boundaries remain. No new live research, publishing authority, secret handling or external processing is activated.",
+    "Exact candidate: six successful workflows, 241 tests passed, zero test failures; 212 extension routes, 135 answer products, 71 recovered original routes, 50 reviewed subject routes, 8 explicit issue routes; 37 pages and 72 plain-block candidates remain for assessment. Clean browser package: 769 files, zero unresolved references; separate exact-candidate local readback 638 files, zero failures. Counts differ by staged package scope. 105 automated browser cases passed. This is engineering evidence, not a complete accessibility or security certification."
+  ],
+  "sources": [
+    "https://county.pueblo.org/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf",
+    "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+    "https://www.pueblo.us/DocumentCenter/View/39357/Ordinance11075-Adopted-Budget",
+    "https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county/",
+    "https://coloradorecord.org/pueblo/meetings/2026-11-24-city-council-regular-session-nov-24-2026-46d081be-235d-4caa-881a-1e833d677333",
+    "https://krdo.com/news/2026/11/23/pueblo-city-council-postpones-vote-on-proposal-that-wouldve-allowed-for-jail-time-for-low-level-criminal-offenders/",
+    "https://lacucarachanews.com/2026/11/20/quality-of-life-crimes-on-city-council-agenda/",
+    "https://gooddaypueblo.com/local-news/editions/11-26-2026",
+    "https://standard.open-contracting.org/latest/en/primer/how/",
+    "https://www.gao.gov/products/gao-25-107315",
+    "https://www.performance.gov/about/performance-framework/",
+    "https://www.gov.uk/service-manual/measuring-success/measuring-the-success-of-your-service",
+    "https://doi.org/10.6028/NIST.AI.600-1"
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/46142153761/artifacts/15261952774",
+    "digest": "sha256:3e176d8185a487d426445add44b13fc2bc1b76b0d137d6c86231911f9dc746e2",
+    "allSixWorkflowsPassed": true,
+    "testsPassed": 241,
+    "browserRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/46142153726",
+    "mergeCommit": "b5990010b8b4406a8f229f0ca988b578664c0c5f"
+  },
+  "rollback": {
+    "commit": "91ea92267833834f3c0be6589a244abd82456611",
+    "lastLiveReadbackUTC": "2026-11-28T11:55:30Z",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/46142079220/artifacts/15262156621",
+    "digest": "sha256:5058edaabcf8b6a24f1af58ab8fd751e96394c2e262d1a1918e9eee77c77ac7f",
+    "verifiedFiles": 659,
+    "mismatches": 0,
+    "currentLiveMarker": "Direct observer request unavailable; protected workflow must confirm current production before any deployment."
+  },
+  "ownerDecision": "The owner explicitly requested the integrated paper and build be published in one sweep. This receipt documents that direction and the assistant-assisted review; it is not itself an independent human editorial/privacy certification or a substitute for the required accountable approval.",
+  "remaining": [
+    "Individual review of 37 pages and 72 candidate blocks",
+    "Full adopted budget and actual transaction reconciliation",
+    "Live KOS research remains disabled; no new operational authority",
+    "Newer main fiscal model and archive additions require separate exact-revision validation and publication where applicable"
+  ]
+}
