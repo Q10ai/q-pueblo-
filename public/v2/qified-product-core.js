@@ -31,7 +31,7 @@
   }
   return null;
  }
- function build({kind,question,doc=null,featured=null,record=null,paper=null,related=[],asOf='',comparisonPlace='',sourceLeads=[],moment=null,relatedPapers=[]}){
+ function build({kind,question,doc=null,featured=null,record=null,paper=null,related=[],asOf='',comparisonPlace='',sourceLeads=[],moment=null,relatedPapers=[],extension=null}){
   const ctx=record&&record.id===doc?.id?record:null;
   if(featured?.id!==doc?.id)featured=null;
 
@@ -132,6 +132,13 @@
   }
   if(kind==='options'&&!hasOptions&&!paper){
    lines.push('Comparison gap: the matched published reading does not contain structured, source-linked alternatives. No options or rankings have been invented. Q Pueblo has not established a complete comparison of authority, cost, benefit, downside, dependency and supporting evidence.');
+  }
+  if(extension&&typeof extension==='object'){
+   for(const [label,items] of [['References',extension.refs],['Entities and earlier role associations',extension.entities],['Connected issue crosswalk',extension.crosswalk],['Extensions of information',extension.related],['Resources',extension.resources]]){
+    if(!Array.isArray(items)||!items.length)continue;
+    const rows=items.filter(x=>x&&link(x.url)).slice(0,18).map(x=>'- '+clean(x.title||x.name,350)+' — '+link(x.url)+(x.role?' | '+clean(x.role,350):'')+(x.state?' | '+clean(x.state,350):'')+(x.abstract?' | '+clean(x.abstract,1800):''));
+    if(rows.length)lines.push(label+':\n'+rows.join('\n'));
+   }
   }
   if(relatedPapers.length){lines.push('Connected findings:');for(const p of relatedPapers.slice(0,4))if(typeof p.abstract==='string'&&link(p.url))lines.push(clean(p.title,300)+'\n'+p.abstract+'\n'+link(p.url));}
   if(link(doc.url))lines.push('Read the complete published entry: '+link(doc.url));

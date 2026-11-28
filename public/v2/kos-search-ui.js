@@ -100,6 +100,7 @@
  }
  function renderExtensions(first){
   const route=String(first?.url||'').split('#')[0],x=answerExtensions[route];if(!x)return;
+  if(productContext)productContext.extension=x;
   const sec=section('Qified products, entities and connected information');
   if(x.product&&/^\/v2\/research\/answer-products\/[a-z0-9-]+\.txt$/.test(x.product)){const p=el('p');p.append(link(x.product,'Download the available answer brief'));sec.append(p);}
   for(const [heading,items] of [['References',x.refs],['Entities and roles (earlier associations)',x.entities],['Connected issue crosswalk',x.crosswalk],['Extensions of information',x.related],['Resources',x.resources]]){

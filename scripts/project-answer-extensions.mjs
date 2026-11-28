@@ -34,16 +34,17 @@ const researchNouns=/\b(ledger|line items?|appropriation|audited|budget|expendit
 const preserve=/\b(emergency|911|overdose|dispatcher|medical advice|doctor|counsel before|official advice|before acting|water contact|eligibility|your|you|exercise|example|worksheet|download|button|choose|click|enter|practice|simulation)\b/i;
 export function ownResearchLanguage(html){
  let changed=0;
- const out=html.replace(/<p(\s[^>]*)?>([^<>]{10,1800})<\/p>/gi,(all,attrs='',body)=>{
+ const out=html.replace(/<(p|li)(\s[^>]*)?>([^<>]{10,1800})<\/\1>/gi,(all,tag,attrs='',body)=>{
   const parts=body.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g);if(!parts||parts.join('')!==body)return all;
   const revised=parts.map(sentence=>{
    const raw=sentence.trim(),m=raw.match(verbs);
    if(!m||!researchNouns.test(m[2])||preserve.test(raw))return sentence;
    changed++;
-   const subject=m[1].toLowerCase()+' '+m[2].replace(/[.!?]+$/,'');
-   return (sentence.match(/^\s*/)?.[0]||'')+'Q Pueblo research scope: '+subject+'. The available edition does not certify that this work is complete.';
+   const nouns={reconcile:'reconciliation of',retrieve:'retrieval of',trace:'tracing of',obtain:'acquisition of',reconstruct:'reconstruction of',itemize:'itemization of',audit:'audit of',compare:'comparison of',verify:'verification of',confirm:'confirmation of',evaluate:'evaluation of',establish:'establishment of',track:'tracking of',examine:'examination of',request:'request for'};
+   const subject=nouns[m[1].toLowerCase()]+' '+m[2].replace(/[.!?]+$/,'');
+   return (sentence.match(/^\s*/)?.[0]||'')+'Q Pueblo’s research scope includes '+subject+'. Completion is not established by this edition.';
   }).join('');
-  return '<p'+attrs+'>'+revised+'</p>';
+  return '<'+tag+attrs+'>'+revised+'</'+tag+'>';
  });
  return {html:out,changed};
 }
@@ -69,7 +70,7 @@ export function projectAnswerExtensions({stageRoot,read,write,graph}){
   const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];
   if(main){const out=ownResearchLanguage(main);html=html.replace(main,()=>out.html);rephrased+=out.changed;}
   const localRefs=[...html.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>({url:m[1].replace(/&amp;/g,'&'),title:clean(m[2])})).filter(x=>x.title&&external(x.url));
-  const refs=[...new Map([...(paper?.sources||[]),...localRefs].filter(x=>safe(x.url)).map(x=>[x.url,x])).values()].slice(0,18);
+  const refs=[...new Map([...(exact?.sources||[]),...localRefs].filter(x=>safe(x.url)).map(x=>[x.url,x])).values()].slice(0,18);
   const relatedPapers=[...new Set([...(f?.related||[]),...(paper&&!exact?[paper.id.slice(6)]:[])])].map(id=>byPaper.get('paper:'+id)).filter(p=>p&&isLocal(p.url)&&p.url!=='/'+route);
   const issueRows=(f?.issues||[]).map(id=>issues.get(id)).filter(Boolean);
   const entityRows=[...new Map(issueRows.flatMap(i=>(i.edges||[]).map(e=>({id:e.entity_id,issue:i.title,role:e.role,entity:entities.get(e.entity_id)}))).filter(e=>e.entity).map(e=>[e.id+'|'+e.issue,e])).values()];
@@ -96,7 +97,7 @@ export function projectAnswerExtensions({stageRoot,read,write,graph}){
    '<p>'+href('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request missing research or contribute a correction')+' — optional; opens email, nothing is submitted automatically.</p></section>'
   ];
   html=html.replace('</main>',()=>blocks.join('')+'</main>');write(route,html);
-  routes['/'+route]={title,product:canProduct?'/'+productPath:null,refs:refs.map(r=>({title:r.title,url:r.url})),entities:entityRows.map(e=>({name:e.entity.name,role:e.role,issue:e.issue,url:record('entity',e.id)})),crosswalk:issueRows.map(i=>({title:i.title,url:record('connected',i.id),state:i.state})),related:relatedPapers.map(p=>({title:p.title,url:p.url,abstract:p.abstract})),resources:res.map(r=>({title:r.title,url:r.url,publisher:r.publisher}))};covered.push(route);
+  routes['/'+route]={title,findings,product:canProduct?'/'+productPath:null,refs:refs.map(r=>({title:r.title,url:r.url})),entities:entityRows.map(e=>({name:e.entity.name,role:e.role,issue:e.issue,url:record('entity',e.id)})),crosswalk:issueRows.map(i=>({title:i.title,url:record('connected',i.id),state:i.state})),related:relatedPapers.map(p=>({title:p.title,url:p.url,abstract:p.abstract})),resources:res.map(r=>({title:r.title,url:r.url,publisher:r.publisher}))};covered.push(route);
  }
  write('v2/research/answer-extensions.v1.json',JSON.stringify({schema:'qp.answer-extensions.v1',boundary:'Exact route mappings, earlier associations, references not newly checked. No live verification.',routes},null,2)+'\n');
  console.log(JSON.stringify({answerExtensionRoutes:covered.length,researchScopeRephrased:rephrased,mappedRoutes:covered.filter(r=>routeFamily[r]).length}));
