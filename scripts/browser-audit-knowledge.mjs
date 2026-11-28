@@ -48,7 +48,9 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- assert.equal(await page.locator('#rrr + #q10-prompt-builder').count(),1,'Ask Q must immediately precede Prompt Builder');
+ assert.equal(await page.locator('main > section').first().getAttribute('id'),'rrr','RRR must be the first homepage tile');
+ assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
+ assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
  assert.equal(await page.locator('a.qp-hero-secondary').getAttribute('href'),'#rrr','Top Ask Q shortcut must remain available');
  assert.equal(await page.locator('.qp-community-tile').count(),2,'Both news entrances must be tiles');
  assert.equal(await page.locator('.qp-news-pulse svg').count(),1);assert.equal(await page.locator('.qp-news-media svg').count(),1);assert.notEqual(await page.locator('.qp-news-pulse svg').innerHTML(),await page.locator('.qp-news-media svg').innerHTML());

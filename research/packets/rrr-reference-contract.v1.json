@@ -1,0 +1,39 @@
+{
+  "schema": "qp.rrr.reference-contract.v1",
+  "version": "2026-11-28",
+  "entry": {
+    "position": "first main section",
+    "mandatoryInputs": [
+      "question"
+    ],
+    "optional": [
+      "guided examples",
+      "prompt builder"
+    ],
+    "submission": "local retrieval via Ask Q"
+  },
+  "stages": [
+    "resolve question and context",
+    "retrieve exact/related public editions",
+    "attach dated updates or baseline",
+    "render answer and supporting research",
+    "offer contextual followup and products"
+  ],
+  "states": [
+    "MATCHED_PUBLISHED_RESEARCH",
+    "DATED_BASELINE_ONLY",
+    "EVIDENCE_GAP"
+  ],
+  "gates": [
+    "first-tile ordering",
+    "exact identity retained",
+    "no invented update",
+    "unknown stays unknown",
+    "source/download parity",
+    "mobile reflow",
+    "human release approval",
+    "rollback verification"
+  ],
+  "inheritance": "Portable design reference, not deployed to other sites",
+  "liveResearch": false
+}
