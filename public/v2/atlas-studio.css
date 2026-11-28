@@ -75,3 +75,11 @@
 .atlas-visual-model caption{text-align:left;font-weight:700;padding:.5rem}
 @media(max-width:760px){.atlas-visual-model .av-layout{grid-template-columns:1fr}.atlas-visual-model .av-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.atlas-visual-model .av-metrics{grid-template-columns:1fr}.atlas-visual-model .av-controls{padding:.65rem}}
+
+/* Atlas is intentionally a light analytical workspace inside the regional theme. */
+.atlas-visual-model{color-scheme:light;color:#182e3a}
+.atlas-visual-model h2,.atlas-visual-model h3,.atlas-visual-model h4,.atlas-visual-model legend,.atlas-visual-model caption,.atlas-visual-model th,.atlas-visual-model td,.atlas-visual-model label{color:#182e3a}
+.atlas-visual-model .eyebrow{color:#24596a}
+.atlas-visual-model a{color:#14556a}
+.atlas-visual-model a:hover{color:#183b49}
+.atlas-visual-model input[type=file]::file-selector-button{background:#24596a;color:#fff;border:1px solid #24596a;border-radius:4px;padding:.5rem}
