@@ -169,6 +169,27 @@
       2.16
     ],
     [
+      "Excess marijuana tax",
+      0.54,
+      1.4,
+      1,
+      0.94
+    ],
+    [
+      "1A community projects",
+      0,
+      2,
+      0,
+      2
+    ],
+    [
+      "American Rescue Plan",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
       "Road and Bridge",
       -5.48,
       19.72,
@@ -190,11 +211,74 @@
       0.39
     ],
     [
+      "County Housing",
+      0.7,
+      0,
+      0,
+      0.7
+    ],
+    [
+      "Conservation Trust",
+      0.19,
+      0.91,
+      1,
+      0.1
+    ],
+    [
       "E911",
       4.23,
       1.8,
       1.12,
       4.91
+    ],
+    [
+      "Subdivision park fee",
+      0.13,
+      0,
+      0,
+      0.13
+    ],
+    [
+      "Fire hydrant impact fee",
+      0.12,
+      0,
+      0,
+      0.12
+    ],
+    [
+      "Excise tax",
+      1.08,
+      2,
+      1.1,
+      1.98
+    ],
+    [
+      "Capital expenditure",
+      1.72,
+      0,
+      0,
+      1.72
+    ],
+    [
+      "Capital projects",
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "Desert Hawk",
+      1.29,
+      1.82,
+      1.55,
+      1.56
+    ],
+    [
+      "Detention commissary",
+      0.43,
+      0.17,
+      0.19,
+      0.41
     ]
   ],
   "portfolios": [
@@ -251,7 +335,8 @@
     "S1 pp 4–9; S2 slide 13 and final slide. Rounded figures retain reported totals.",
     "All portfolios are illustrative target allocations, not feasible or approved savings.",
     "Fund balance is not unrestricted cash; grants and financing cannot be presumed interchangeable.",
-    "S7 is secondary reporting; S8 is a meeting summary, not signed resolution or closing evidence."
+    "S7 is secondary reporting; S8 is a meeting summary, not signed resolution or closing evidence.",
+    "S1 slide 4 labels grant decline $12.64M; endpoints imply $12.43M. Displayed total sources imply $19.06M vs reported $19.07M. Exact worksheets unresolved."
   ],
   "crosswalk": [
     "budget",
