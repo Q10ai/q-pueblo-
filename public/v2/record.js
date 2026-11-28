@@ -18,7 +18,7 @@
   else p.textContent='A directly linked original public document has not been identified in this index.';
   root.append(p);
  };
- const ask=(title)=>{const p=el('p'),url='/v2/kos/ask.html?q='+encodeURIComponent(title.slice(0,160))+'&record='+encodeURIComponent(key);link(p,url,'Read the exact record in Ask Q');p.append(document.createTextNode(' · '));link(p,url+'#qified','Make a Qified product from this record');root.append(p);};
+ const ask=(title)=>{const p=el('p'),url='/v2/kos/ask.html?q='+encodeURIComponent(title.slice(0,160))+'&record='+encodeURIComponent(key);link(p,url,'Read the exact record in Ask Q');p.append(document.createTextNode(' · '));link(p,url+'#qified','Open Qified products for this record');root.append(p);};
  const status=(name,value)=>{const p=el('p');p.append(el('strong',name+': '),el('span',value||'Not established in this record'));root.append(p);};
  const section=(name)=>add(root,'h2',name);
  if(!okay){view('Choose a Pueblo research record','Use the public list to open an issue or organization.');const p=el('p');link(p,'/v2/index.html#pueblo-index','Browse available public records');root.append(p);return;}
@@ -55,7 +55,7 @@
    const issues=connected.issues.filter(x=>(x.edges||[]).some(e=>e.entity_id===id));
    section('Issues where this name appears');if(!issues.length)add(root,'p','No related issue is recorded in this edition.');else{
     const ul=el('ul');for(const r of issues){const li=el('li');link(li,param('connected',r.id),r.title);ul.append(li);}root.append(ul);}
-   add(root,'p','An indexed association is not proof that this group controls the issue or made a decision. Check dated public records for a specific role.');
+   add(root,'p','An indexed association is not proof that this group controls the issue or made a decision. Q Pueblo has not verified a specific role from dated public records.');
    ask(r.name);
   }
   const papers=await loadResearch;const matches=window.QPAnswerDelivery?.rank(papers,h.textContent,'',key)||[];
