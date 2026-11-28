@@ -291,7 +291,7 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
     const ref=main?' id="knowledge-'+esc(r.id.replace(/^paper:/,''))+'"':'';
     const detail=main?'<details><summary>Read the complete available research edition</summary><div class="qp-authored-body">'+esc(r.text)+'</div></details>':'';
     const original=r.originalRoute?'<a href="'+esc(r.originalRoute)+'">Earlier source edition</a> · ':'';
-    return '<div class="qp-knowledge-reading"'+ref+'><h4>'+esc(r.title)+'</h4><p class="micro">'+esc(r.edition)+' · '+esc(r.status)+'</p><p>'+esc(r.abstract)+'</p>'+detail+'<p class="qp-knowledge-actions">'+(main?'':'<a href="'+esc(r.url)+'">Complete research</a> · ')+original+'<a href="'+esc(r.download)+'" download>Download research</a> · <a href="'+exact+'">Open exact finding in KOS</a></p></div>';
+    return '<div class="qp-knowledge-reading"'+ref+'><h4>'+esc(r.title)+'</h4><p class="micro">'+esc(r.edition)+' · '+esc(r.status)+'</p><p class="qp-story-summary"><strong>Abstract.</strong> '+esc(r.abstract)+'</p>'+detail+'<p class="qp-knowledge-actions">'+(main?'':'<a href="'+esc(r.url)+'">Complete research</a> · ')+original+'<a href="'+esc(r.download)+'" download>Download research</a> · <a href="'+exact+'">Open exact finding in KOS</a></p></div>';
    }).join('');
    const marker='<article id="'+target.anchor+'" class="kos-topic-panel"><h3>'+esc(target.title)+'</h3>';
    // Entity spelling in existing HTML can differ; use exact anchor and heading span.

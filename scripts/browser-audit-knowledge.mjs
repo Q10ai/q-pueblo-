@@ -40,6 +40,7 @@ try{
  assert.equal(await page.locator('#rrr + #q10-prompt-builder').count(),1,'Ask Q must immediately precede Prompt Builder');
  assert.equal(await page.locator('a.qp-hero-secondary').getAttribute('href'),'#rrr','Top Ask Q shortcut must remain available');
  assert.equal(await page.locator('.qp-community-tile').count(),2,'Both news entrances must be tiles');
+ assert.equal(await page.locator('.qp-news-pulse svg').count(),1);assert.equal(await page.locator('.qp-news-media svg').count(),1);assert.notEqual(await page.locator('.qp-news-pulse svg').innerHTML(),await page.locator('.qp-news-media svg').innerHTML());
  assert.equal(await page.locator('.qp-community-tile[href="/v2/regional-pulse-2026-11-27.html"]').count(),1);
  assert.equal(await page.locator('.qp-community-tile[href="/v2/research/news-media-information-infrastructure.html"]').count(),1);
  assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo','Community contacts must finish the homepage');
@@ -74,6 +75,8 @@ try{
  assert((await page.locator('#qified-output').inputValue()).includes('$128,202,143'));
  await page.goto(base+'/v2/record.html?id=connected%3Areg-025',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#record-body')?.textContent.includes('What our research already establishes'),{},{timeout:20000});assert((await page.locator('#record-body').innerText()).includes('319'));assert.equal(await page.locator('#record-body .qp-followup-form').count(),1);
  await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('Aspen Acres long-term recovery and regional shock absorption')+'&record=connected%3Areg-025',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#ask-kos-results')?.textContent.includes('319'),{},{timeout:20000});await page.locator('#qified-kind').selectOption('update');assert((await page.locator('#qified-output').inputValue()).includes('LATEST AVAILABLE RESEARCH BASELINE'));assert((await page.locator('#qified-output').inputValue()).includes('319'));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Aspen mobile overflow');
+ await page.goto(base+'/municipal-jail-community-safety.html',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.qp-story-abstract').count(),1);assert((await page.locator('#qp-jail-baseline').innerText()).includes('$591,431.40'));assert.equal(await page.locator('.archive-text > details').count(),1);assert.equal(await page.locator('.archive-text > details').evaluate(d=>d.open),false);
+ await page.goto(base+'/v2/research/regional-information-infrastructure.html',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('[data-story-abstract="true"]').count(),1);
  await page.goto(base+'/v2/research/county-budget-recovery-2026.html',{waitUntil:'domcontentloaded'});assert((await page.locator('.qp-scenario-table').innerText()).includes('0.7020M'));assert.equal(await page.locator('.qp-followup-form').count(),1);
  await ctx.close();
  reports.push({exactKOS:true,edition:'paper:canonical-budget-2026',aspenRecord:true,automaticProduct:true,datedFallback:true,budgetScenarios:true});
