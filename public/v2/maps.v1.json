@@ -949,7 +949,36 @@
       "localOverlay": "existing authorized local GeoJSON viewer with layer ordering and removal",
       "crosswalk": "synthetic count allocation only",
       "calibratedTwin": false,
-      "publicationAuthorized": false
+      "publicationAuthorized": false,
+      "visualModel": {
+        "version": "0.2.0",
+        "classification": "SIMULATED_SYNTHETIC",
+        "domains": [
+          "water",
+          "energy",
+          "services"
+        ],
+        "periods": 5,
+        "views": [
+          "map",
+          "bars",
+          "timeline",
+          "flow",
+          "network",
+          "matrix",
+          "table"
+        ],
+        "formats": [
+          "JSON",
+          "CSV",
+          "SVG",
+          "HTML",
+          "Vega-Lite JSON",
+          "print-ready HTML"
+        ],
+        "scope": "fictional resource balance; no real geography, transfer or calibrated forecast",
+        "publicationAuthorized": false
+      }
     }
   }
 }
