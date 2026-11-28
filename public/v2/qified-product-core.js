@@ -54,7 +54,7 @@
    for(const r of momentRows){
     lines.push(clean(r.title,250)+' | Evidence state: '+clean(r.state,120),
      'Recorded change: '+clean(r.change,1800),'Still unknown: '+clean(r.unknown,1800),
-     'Responsible institution: '+clean(r.authority,250),'Next research: '+clean(r.leap,1200),
+     'Responsible institution: '+clean(r.authority,250),'Q Pueblo research scope (not completed by this product): '+clean(r.leap,1200),
      'Recheck target: '+clean(r.reviewDue,40)+(asOf&&asOf>=r.reviewDue?' — due; do not assume current.':' — target only, not a completed check.'));
     const refs=(Array.isArray(r.sourceIds)?r.sourceIds:[]).map(id=>moment.sources?.[id]).filter(s=>s&&link(s.url));
     if(refs.length)lines.push('Dated source references:\n'+refs.map(s=>'- '+clean(s.publisher,200)+' ('+clean(s.type,100)+') — '+link(s.url)).join('\n'));
@@ -85,7 +85,7 @@
    lines.push('Return a source-linked answer or report, not merely a list of searches. If evidence is incomplete, explain the precise gap.');
    return {state:'PORTABLE_PROMPT',text:lines.join('\n\n')};
   }
-  if(!doc){lines.push('Evidence gap: no matching published baseline reading was found. No factual report was generated. A more specific question or a personalized research request may help.');appendMoment();return {state:'EVIDENCE_GAP',text:lines.join('\n\n')};}
+  if(!doc){lines.push('Evidence gap: no matching published baseline reading was found. No factual report was generated. Q Pueblo retains responsibility for the missing investigation; live research is not enabled.');appendMoment();return {state:'EVIDENCE_GAP',text:lines.join('\n\n')};}
   lines.push('Published reading: '+clean(doc.title,300),'Edition: '+clean(doc.edition||featured?.asOf||'Not recorded',80)+' | '+clean(doc.status||featured?.stateLabel||'Prior reading; review status not established',300));
   if(paper?.id===doc.id&&typeof paper.abstract==='string'){
    lines.push('Findings from the authored research: '+paper.abstract);
@@ -103,13 +103,13 @@
    if(kind==='learn'){
     if(featured.learning?.historic)lines.push('Historical learning: '+clean(featured.learning.historic));
     bullets('Try these learning exercises',featured.learning?.exercises);
-    bullets('What to verify',featured.learning?.verification);
+    bullets('Q Pueblo evidence gaps (not resident assignments)',featured.learning?.verification);
    }
    if(kind==='prepare'){
     for(const [label,value] of [['Recorded effective date',featured.effectiveAt],['Recorded decision date',featured.decisionAt],['Scheduled review date',featured.reviewDue]])if(typeof value==='string'&&value.trim())lines.push(label+' (check for changes): '+clean(value,200));
-    bullets('What to follow from this edition',featured.follow);
+    bullets('Q Pueblo follow-up scope',featured.follow);
     bullets('Risks to consider',featured.risks);
-    bullets('Next evidence to verify',featured.leap?.nextVerification);
+    bullets('Q Pueblo outstanding evidence',featured.leap?.nextVerification);
    }
    if(a.unknown)lines.push('Unresolved questions: '+clean(a.unknown));
    const sources=(featured.sources||[]).filter(s=>link(s.url));if(sources.length)lines.push('Original source links from this edition:\n'+sources.map(s=>'- '+clean(s.title,300)+' — '+link(s.url)).join('\n'));
@@ -124,14 +124,14 @@
    lines.push('Evidence gap: the local index alone does not establish a newly verified answer to this exact question. The original reading and its evidence status remain available.');
   }
   if(kind==='learn'&&!paper){
-   lines.push('Learn actively: explain the answer in your own words; distinguish the facts, interpretation and unknowns; trace a claim back to an original dated source.');
+   lines.push('Learning context: facts, interpretation and unknowns have different evidence status. The cited records and dated findings accompany this answer. Optional practice is separate.');
   }
   if(kind==='prepare'&&!paper){
-   lines.push('Preparation checklist (general, not a prediction): confirm the latest decision status and effective date; identify the responsible institution; identify what affects you; choose a reversible next step; revisit if the official record changes.');
+   lines.push('Preparation findings: the dated decision status, effective date and responsible institution are provided where available. A missing item remains Q Pueblo’s evidence gap. Personal next steps are optional and depend on current official guidance.');
    if(!featured)lines.push('This reading does not establish a current decision or deadline. Confirm with the responsible institution before acting.');
   }
   if(kind==='options'&&!hasOptions&&!paper){
-   lines.push('Comparison gap: the matched published reading does not contain structured, source-linked alternatives. No options or rankings have been invented. To compare real choices, collect authority, costs, expected benefits, downsides, dependencies and evidence for each.');
+   lines.push('Comparison gap: the matched published reading does not contain structured, source-linked alternatives. No options or rankings have been invented. Q Pueblo has not established a complete comparison of authority, cost, benefit, downside, dependency and supporting evidence.');
   }
   if(relatedPapers.length){lines.push('Connected findings:');for(const p of relatedPapers.slice(0,4))if(typeof p.abstract==='string'&&link(p.url))lines.push(clean(p.title,300)+'\n'+p.abstract+'\n'+link(p.url));}
   if(link(doc.url))lines.push('Read the complete published entry: '+link(doc.url));

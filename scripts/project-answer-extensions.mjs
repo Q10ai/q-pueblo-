@@ -1,0 +1,103 @@
+// Exact-route public answer extensions. No fuzzy association is treated as fact.
+import fs from 'node:fs';
+import path from 'node:path';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const record=(kind,id)=>'/v2/record.html?id='+encodeURIComponent(kind+':'+id);
+const research='/v2/research/';
+const families={
+ county:{paper:'county-budget-recovery-2026',issues:['fisc-001'],resources:['county-meetings','info-county'],related:['municipal-jail-2026-11-24','contracts-public-assets']},
+ city:{issues:['fisc-002'],resources:['city-meetings','ledger'],related:['contracts-public-assets','south-pueblo-traffic-2026']},
+ jail:{paper:'municipal-jail-2026-11-24',issues:['safe-005','safe-006'],resources:['city-meetings','county-meetings','police-social'],related:['county-budget-recovery-2026']},
+ aspen:{paper:'aspen-acres',issues:['reg-025'],resources:['county-gis','county-meetings','health-social'],related:['food-water-security-2026']},
+ water:{paper:'food-water-security-2026',issues:['reg-021'],resources:['usgs-water-school','csu-research','county-gis'],related:['pueblo-production-falcon-2026']},
+ spill:{issues:['case-wastewater'],resources:['city-meetings','health-data'],related:[]},
+ health:{resources:['health-data','health-social'],related:[]},
+ falcon:{paper:'project-falcon-2026-11-24',issues:['reg-007','work-012','econ-005'],resources:['city-meetings','county-meetings'],related:['pueblo-production-falcon-2026','contracts-public-assets','food-water-security-2026']},
+ ai:{paper:'library-ai-governed-intelligence',issues:['case-library-ai'],resources:['info-libraryai','nist-ai-learning','library-databases'],related:['civic-learning-empowerment-2026','regional-information-sovereignty']},
+ leap:{paper:'civic-learning-empowerment-2026',resources:['openlearn','nist-ai-learning'],related:['library-ai-governed-intelligence','county-budget-recovery-2026']},
+ news:{paper:'regional-information-infrastructure',resources:['info-survey','info-state','info-cdp','info-chieftain','info-cucaracha','info-koaa','info-krdo'],related:['regional-information-sovereignty','library-ai-governed-intelligence']},
+ airport:{paper:'pueblo-airport-hangar-2026-11-26',resources:['city-meetings','city-gis'],related:['contracts-public-assets']}
+};
+const routeFamily={
+ 'year-end-01-county-financial-crisis.html':'county','year-end-02-sheriff-staffing.html':'county','year-end-05-sheriff-transition.html':'county','year-end-06-city-budget.html':'city','year-end-03-new-jail.html':'jail','year-end-04-municipal-offenses.html':'jail','year-end-07-ai-governance.html':'ai','year-end-08-leap-2027.html':'leap','resilience-aspen-five-year.html':'aspen','resilience-regional-shock.html':'aspen','resilience-burn-scar-mitigation.html':'aspen','resilience-water-drought-budget.html':'water','resilience-water-users-industry.html':'water','resilience-spill-infrastructure.html':'spill','resilience-wastewater-health.html':'health','community-signals-2026-11-18.html':'news','v2/regional-pulse-2026-11-27.html':'news','v2/research/news-media-information-infrastructure.html':'news','v2/research/pueblo-production-falcon-2026.html':'falcon','v2/research/regional-information-sovereignty.html':'news','v2/leap.html':'leap','municipal-jail-community-safety.html':'jail'
+};
+for(const [key,v] of Object.entries(families))if(v.paper)routeFamily['v2/research/'+v.paper+'.html']=key;
+const optional=(read,p)=>{try{return JSON.parse(read(p));}catch{return null;}};
+const external=u=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password&&!/(^localhost$|\.local$|\.internal$)/i.test(x.hostname)&&! /^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(x.hostname)&&![...x.searchParams.keys()].some(k=>/^(token|secret|password|key|api_key|access_token|signature|sig)$/i.test(k));}catch{return false;}};
+const href=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
+const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+// Reframe only plainly research-directed sentences, retaining their actual scope.
+// Do not rewrite instructions for safety, procedures, optional learning, or user controls.
+const verbs=/^(Reconcile|Retrieve|Trace|Obtain|Reconstruct|Itemize|Audit|Compare|Verify|Confirm|Evaluate|Establish|Track|Examine|Request)\s+(.+)$/i;
+const researchNouns=/\b(ledger|line items?|appropriation|audited|budget|expenditure|contract|invoice|staffing|roster|fund balance|funding|records?|source|vote|ordinance|procurement|meter|flow|capacity|cost|financial|outcomes?|evidence|allocation|revenue|scope|agreements?)\b/i;
+const preserve=/\b(emergency|911|overdose|dispatcher|medical advice|doctor|counsel before|official advice|before acting|water contact|eligibility|your|you|exercise|example|worksheet|download|button|choose|click|enter|practice|simulation)\b/i;
+export function ownResearchLanguage(html){
+ let changed=0;
+ const out=html.replace(/<p(\s[^>]*)?>([^<>]{10,1800})<\/p>/gi,(all,attrs='',body)=>{
+  const parts=body.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g);if(!parts||parts.join('')!==body)return all;
+  const revised=parts.map(sentence=>{
+   const raw=sentence.trim(),m=raw.match(verbs);
+   if(!m||!researchNouns.test(m[2])||preserve.test(raw))return sentence;
+   changed++;
+   const subject=m[1].toLowerCase()+' '+m[2].replace(/[.!?]+$/,'');
+   return (sentence.match(/^\s*/)?.[0]||'')+'Q Pueblo research scope: '+subject+'. The available edition does not certify that this work is complete.';
+  }).join('');
+  return '<p'+attrs+'>'+revised+'</p>';
+ });
+ return {html:out,changed};
+}
+export function projectAnswerExtensions({stageRoot,read,write,graph}){
+ const papers=optional(read,'v2/research-papers.v1.json')?.papers||[],resources=optional(read,'v2/public-resources.v1.json')?.resources||[];
+ const byPaper=new Map(papers.map(p=>[p.id,p])),byResource=new Map(resources.map(r=>[r.id,r]));
+ const issues=new Map((graph?.issues||[]).map(i=>[i.id,i])),entities=new Map((graph?.entities||[]).map(e=>[e.id,e]));
+ const isLocal=u=>typeof u==='string'&&/^\/[a-zA-Z0-9_./%-]+(?:#[a-zA-Z0-9_-]+)?$/.test(u)&&!u.includes('..')&&fs.existsSync(path.join(stageRoot,u.split('#')[0].slice(1)));
+ const safe=u=>isLocal(u)||external(u);
+ const routes={},covered=[];
+ const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):e.isFile()&&e.name.endsWith('.html')?[path.relative(stageRoot,path.join(dir,e.name)).replaceAll(path.sep,'/')]:[]);
+ let rephrased=0;
+ for(const route of walk(stageRoot)){
+  if(['index.html','v2/index.html','404.html','v2/kos/ask.html','v2/record.html','v2/library.html'].includes(route))continue;
+  let html=read(route);
+  const key=routeFamily[route],f=families[key],exact=papers.find(p=>p.url==='/'+route),related=f?.paper?byPaper.get('paper:'+f.paper):null;
+  const paper=exact||related;
+  const title=clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
+  if(!title||!html.includes('</main>'))continue;
+  // Only research/archival reading surfaces; leave standalone procedural tools intact.
+  const reading=Boolean(f||exact||html.includes('class="archive-text"')||/^v2\/(?:research|read|kos)\/.*\.html$/.test(route));
+  if(!reading)continue;
+  const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];
+  if(main){const out=ownResearchLanguage(main);html=html.replace(main,()=>out.html);rephrased+=out.changed;}
+  const localRefs=[...html.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>({url:m[1].replace(/&amp;/g,'&'),title:clean(m[2])})).filter(x=>x.title&&external(x.url));
+  const refs=[...new Map([...(paper?.sources||[]),...localRefs].filter(x=>safe(x.url)).map(x=>[x.url,x])).values()].slice(0,18);
+  const relatedPapers=[...new Set([...(f?.related||[]),...(paper&&!exact?[paper.id.slice(6)]:[])])].map(id=>byPaper.get('paper:'+id)).filter(p=>p&&isLocal(p.url)&&p.url!=='/'+route);
+  const issueRows=(f?.issues||[]).map(id=>issues.get(id)).filter(Boolean);
+  const entityRows=[...new Map(issueRows.flatMap(i=>(i.edges||[]).map(e=>({id:e.entity_id,issue:i.title,role:e.role,entity:entities.get(e.entity_id)}))).filter(e=>e.entity).map(e=>[e.id+'|'+e.issue,e])).values()];
+  const res=(f?.resources||[]).map(id=>byResource.get(id)).filter(r=>r&&external(r.url));
+  const query='/v2/kos/ask.html?q='+encodeURIComponent(title.slice(0,180))+(exact?'&record='+encodeURIComponent(exact.id):'');
+  const findingsBlock=html.match(/<section class="qp-knowledge-reading" id="qp-(?:available-findings|city-budget-findings)">[\s\S]*?<\/section>/)?.[0];
+  // Local answer product carries the actual page findings; do not substitute a related paper.
+  const findings=exact?.abstract||clean(findingsBlock||'');
+  const productPath='v2/research/answer-products/'+route.replace(/\.html$/,'').replace(/[^a-z0-9-]/g,'-')+'.txt';
+  const canProduct=Boolean(findings);
+  if(canProduct){
+   const body=[title,'Qified source-bounded answer brief',findings,'Research edition: '+(exact?.edition||'2026-11-27 synthesis of earlier dated records'),'No new live research or independent verification.',...refs.map(r=>r.title+' — '+r.url),...entityRows.map(e=>e.entity.name+' | '+e.role+' | '+e.issue),...relatedPapers.map(p=>p.title+' — '+p.url),...res.map(r=>r.title+' — '+r.url)];
+   write(productPath,body.join('\n\n')+'\n');
+  }
+  const blocks=[
+   '<section class="qp-knowledge-reading" id="qp-answer-extensions"><h2>Answers, products and connected information</h2>',
+   '<p>Q Pueblo retains responsibility for investigating missing evidence. These resources extend the available answer; they are not research assignments.</p>',
+   '<h3>Qified products</h3><p>'+[canProduct?href('/'+productPath,'Download the available answer brief'):null,exact&&isLocal(exact.download)?href(exact.download,'Download complete authored research'):null,href(query+'#qified','Open Qified report, comparison and learning products')].filter(Boolean).join(' · ')+'</p>',
+   '<h3>References and evidence</h3>'+(refs.length?list(refs.map(r=>href(r.url,r.title))):'<p>No source reference is mapped to this extension yet; that is a Q Pueblo evidence gap.</p>'),
+   '<h3>Entities and crosswalk</h3>'+(issueRows.length?list(issueRows.map(i=>href(record('connected',i.id),i.title)+' — earlier connected issue, '+esc(i.state||'status not established'))):'<p>No exact connected-issue mapping is established for this extension.</p>'),
+   entityRows.length?list(entityRows.map(e=>href(record('entity',e.id),e.entity.name)+' — '+esc(e.role||'role unconfirmed')+'; '+esc(e.issue))):'<p>No verified entity-role crosswalk is mapped here. Associations never establish legal responsibility.</p>',
+   '<h3>Extensions of information</h3>'+(relatedPapers.length?list(relatedPapers.map(p=>href(p.url,p.title)+' — '+esc(p.abstract))):'<p>'+href('/v2/library.html','Available research library')+' · '+href(query,'Ask Q about this subject')+'</p>'),
+   '<h3>Resources</h3>'+(res.length?list(res.map(r=>href(r.url,r.title)+' — '+esc(r.publisher)+'; catalog lead, not independent claim verification')):'<p>'+href('/v2/kos/sources.html','Public source catalog and evidence boundaries')+'</p>'),
+   '<p>'+href('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request missing research or contribute a correction')+' — optional; opens email, nothing is submitted automatically.</p></section>'
+  ];
+  html=html.replace('</main>',()=>blocks.join('')+'</main>');write(route,html);
+  routes['/'+route]={title,product:canProduct?'/'+productPath:null,refs:refs.map(r=>({title:r.title,url:r.url})),entities:entityRows.map(e=>({name:e.entity.name,role:e.role,issue:e.issue,url:record('entity',e.id)})),crosswalk:issueRows.map(i=>({title:i.title,url:record('connected',i.id),state:i.state})),related:relatedPapers.map(p=>({title:p.title,url:p.url,abstract:p.abstract})),resources:res.map(r=>({title:r.title,url:r.url,publisher:r.publisher}))};covered.push(route);
+ }
+ write('v2/research/answer-extensions.v1.json',JSON.stringify({schema:'qp.answer-extensions.v1',boundary:'Exact route mappings, earlier associations, references not newly checked. No live verification.',routes},null,2)+'\n');
+ console.log(JSON.stringify({answerExtensionRoutes:covered.length,researchScopeRephrased:rephrased,mappedRoutes:covered.filter(r=>routeFamily[r]).length}));
+}

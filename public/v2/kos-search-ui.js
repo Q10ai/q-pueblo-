@@ -19,7 +19,7 @@
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
  let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0;
- let productContext=null,recordData={},utm=null,utmSearch=[];
+ let productContext=null,recordData={},utm=null,utmSearch=[],answerExtensions={};
  const output=$('qified-output'),productStatus=$('qified-status'),copy=$('qified-copy'),save=$('qified-save');
  const nowDay=()=>{
   const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -96,7 +96,18 @@
    for(const row of sourceLeads){const li=el('li');li.append(link(row.url,row.title+' — '+row.publisher,true));ul.append(li);}
    d.append(ul);sec.append(d);
   }
-  renderMoment(q,first);refreshProduct();
+  renderExtensions(first);renderMoment(q,first);refreshProduct();
+ }
+ function renderExtensions(first){
+  const route=String(first?.url||'').split('#')[0],x=answerExtensions[route];if(!x)return;
+  const sec=section('Qified products, entities and connected information');
+  if(x.product&&/^\/v2\/research\/answer-products\/[a-z0-9-]+\.txt$/.test(x.product)){const p=el('p');p.append(link(x.product,'Download the available answer brief'));sec.append(p);}
+  for(const [heading,items] of [['References',x.refs],['Entities and roles (earlier associations)',x.entities],['Connected issue crosswalk',x.crosswalk],['Extensions of information',x.related],['Resources',x.resources]]){
+   if(!Array.isArray(items)||!items.length)continue;
+   const d=el('details');d.append(el('summary',heading));const ul=el('ul');
+   for(const item of items){if(!item?.url||(!item.url.startsWith('/')&&!window.QPKOSResearch.safeUri(item.url))||item.url.startsWith('//'))continue;const li=el('li');li.append(link(item.url,item.title||item.name||'Related reading',item.url.startsWith('https:')));if(item.role||item.state||item.abstract||item.publisher)li.append(el('p',item.role||item.state||item.abstract||item.publisher));ul.append(li);}
+   d.append(ul);sec.append(d);
+  }
  }
  function renderMoment(q,first){
   if(!utm)return;
@@ -157,6 +168,7 @@
    // Reuse public registers; missing enrichment must not break ordinary search.
    const optional=[['historical','/data/q-pueblo-issue-index-2026-11-09.json'],['graph','/data/qp-three-hop-2026-11-13.json'],['subjects','/v2/subjects.v1.json']];
    await Promise.allSettled(optional.map(async ([key,url])=>{const res=await fetch(url,{credentials:'omit'});if(res.ok)recordData[key]=await res.json();}));
+   try{const r=await fetch('/v2/research/answer-extensions.v1.json',{credentials:'omit'});if(r.ok){const j=await r.json();if(j.schema==='qp.answer-extensions.v1')answerExtensions=j.routes||{};}}catch{/* optional related information */}
    ready=true;run();
   }catch{status.textContent='Published research is temporarily unavailable. Q Pueblo will not invent an answer.';}
  }
