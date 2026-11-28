@@ -48,46 +48,63 @@ export function ownResearchLanguage(html){
  });
  return {html:out,changed};
 }
-export function projectAnswerExtensions({stageRoot,read,write,graph}){
+export function projectAnswerExtensions({stageRoot,read,write,graph,sourceRoot}){
  const papers=optional(read,'v2/research-papers.v1.json')?.papers||[],resources=optional(read,'v2/public-resources.v1.json')?.resources||[];
- const byPaper=new Map(papers.map(p=>[p.id,p])),byResource=new Map(resources.map(r=>[r.id,r]));
+ const recovered=optional(read,'v2/research/knowledge-editions.v1.json')?.papers||[];
+ const inventory=sourceRoot?optional(p=>fs.readFileSync(path.join(sourceRoot,p),'utf8'),'data/qp-site-inventory.json'):null;
+ const identity=sourceRoot?optional(p=>fs.readFileSync(path.join(sourceRoot,p),'utf8'),'data/qp-issue-identity-crosswalk-2026-11-19.json'):null;
+ const integrity=optional(read,'v2/research/edition-integrity.v1.json')?.records||[];
+ const byRoute=new Map((inventory?.rows||[]).map(r=>[r.route,r]));
+ const exactOriginal=new Map();for(const p of recovered){if(!p.originalRoute||p.originalRoute.includes('#'))continue;const arr=exactOriginal.get(p.originalRoute)||[];arr.push(p);exactOriginal.set(p.originalRoute,arr);}
+ const bySubject=new Map();for(const r of integrity){for(const slug of new Set((r.targets||[]).map(x=>x.split(':')[0]))){const arr=bySubject.get(slug)||[];arr.push(r.id);bySubject.set(slug,arr);}}
+ const byPaper=new Map([...papers,...recovered].map(p=>[p.id,p])),byResource=new Map(resources.map(r=>[r.id,r]));
  const issues=new Map((graph?.issues||[]).map(i=>[i.id,i])),entities=new Map((graph?.entities||[]).map(e=>[e.id,e]));
  const isLocal=u=>typeof u==='string'&&/^\/[a-zA-Z0-9_./%-]+(?:#[a-zA-Z0-9_-]+)?$/.test(u)&&!u.includes('..')&&fs.existsSync(path.join(stageRoot,u.split('#')[0].slice(1)));
  const safe=u=>isLocal(u)||external(u);
  const routes={},covered=[];
  const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):e.isFile()&&e.name.endsWith('.html')?[path.relative(stageRoot,path.join(dir,e.name)).replaceAll(path.sep,'/')]:[]);
- let rephrased=0;
+ let rephrased=0,recoveredRoutes=0,subjectRoutes=0,exactIssueRoutes=0,products=0;
  for(const route of walk(stageRoot)){
   if(['index.html','v2/index.html','404.html','v2/kos/ask.html','v2/record.html','v2/library.html'].includes(route))continue;
   let html=read(route);
   const key=routeFamily[route],f=families[key],exact=papers.find(p=>p.url==='/'+route),related=f?.paper?byPaper.get('paper:'+f.paper):null;
   const paper=exact||related;
+  const originals=(exactOriginal.get('/'+route)||[]).filter(p=>p.sourceKind==='canonical-structured-report'||p.sourceKind==='living-public-text');
+  const subject=route.match(/^v2\/(?:kos\/|read\/subject-)([a-z0-9-]+)\.html$/)?.[1];
+  const subjectPapers=(bySubject.get(subject)||[]).map(id=>byPaper.get(id)).filter(Boolean);
+  const exactIds=byRoute.get(route)?.canonicalIssueIds||[];
+  const directIssueIds=exactIds.flatMap(id=>issues.has(id)?[id]:(identity?.rows||[]).filter(x=>x.historicalId===id&&x.graphId&&x.state==='id-title-match-candidate').map(x=>x.graphId));
+  if(originals.length)recoveredRoutes++;
+  if(subjectPapers.length)subjectRoutes++;
+  if(directIssueIds.length)exactIssueRoutes++;
   const title=clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
   if(!title||!html.includes('</main>'))continue;
   // Only research/archival reading surfaces; leave standalone procedural tools intact.
-  const reading=Boolean(f||exact||html.includes('class="archive-text"')||/^v2\/(?:research|read|kos)\/.*\.html$/.test(route));
+  const reading=Boolean(f||exact||originals.length||subjectPapers.length||html.includes('class="archive-text"')||/^v2\/(?:research|read|kos)\/.*\.html$/.test(route));
   if(!reading)continue;
   const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];
   if(main){const out=ownResearchLanguage(main);html=html.replace(main,()=>out.html);rephrased+=out.changed;}
   const localRefs=[...html.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>({url:m[1].replace(/&amp;/g,'&'),title:clean(m[2])})).filter(x=>x.title&&external(x.url));
-  const refs=[...new Map([...(exact?.sources||[]),...localRefs].filter(x=>safe(x.url)).map(x=>[x.url,x])).values()].slice(0,18);
-  const relatedPapers=[...new Set([...(f?.related||[]),...(paper&&!exact?[paper.id.slice(6)]:[])])].map(id=>byPaper.get('paper:'+id)).filter(p=>p&&isLocal(p.url)&&p.url!=='/'+route);
-  const issueRows=(f?.issues||[]).map(id=>issues.get(id)).filter(Boolean);
+  const refs=[...new Map([...(exact?.sources||[]),...originals.flatMap(p=>p.sources||[]),...subjectPapers.slice(0,6).flatMap(p=>p.sources||[]),...localRefs].filter(x=>safe(x.url)).map(x=>[x.url,x])).values()].slice(0,18);
+  const relatedPapers=[...new Map([...originals,...subjectPapers.slice(0,6),...[...new Set([...(f?.related||[]),...(paper&&!exact?[paper.id.slice(6)]:[])])].map(id=>byPaper.get('paper:'+id))].filter(p=>p&&isLocal(p.url)&&p.url.split('#')[0]!=='/'+route).map(p=>[p.id,p])).values()].slice(0,10);
+  const issueRows=[...new Set([...(f?.issues||[]),...directIssueIds])].map(id=>issues.get(id)).filter(Boolean);
   const entityRows=[...new Map(issueRows.flatMap(i=>(i.edges||[]).map(e=>({id:e.entity_id,issue:i.title,role:e.role,entity:entities.get(e.entity_id)}))).filter(e=>e.entity).map(e=>[e.id+'|'+e.issue,e])).values()];
   const res=(f?.resources||[]).map(id=>byResource.get(id)).filter(r=>r&&external(r.url));
   const query='/v2/kos/ask.html?q='+encodeURIComponent(title.slice(0,180))+(exact?'&record='+encodeURIComponent(exact.id):'');
   const findingsBlock=html.match(/<section class="qp-knowledge-reading" id="qp-(?:available-findings|city-budget-findings)">[\s\S]*?<\/section>/)?.[0];
   // Local answer product carries the actual page findings; do not substitute a related paper.
-  const findings=exact?.abstract||clean(findingsBlock||'');
+  const findings=exact?.abstract||clean(findingsBlock||'')||originals.map(p=>p.edition+' — '+p.abstract).join('\n\n')||subjectPapers.slice(0,6).map(p=>p.edition+' — '+p.title+': '+p.abstract).join('\n\n');
   const productPath='v2/research/answer-products/'+route.replace(/\.html$/,'').replace(/[^a-z0-9-]/g,'-')+'.txt';
   const canProduct=Boolean(findings);
-  if(canProduct){
+  if(canProduct){products++;
    const body=[title,'Qified source-bounded answer brief',findings,'Research edition: '+(exact?.edition||'2026-11-27 synthesis of earlier dated records'),'No new live research or independent verification.',...refs.map(r=>r.title+' — '+r.url),...entityRows.map(e=>e.entity.name+' | '+e.role+' | '+e.issue),...relatedPapers.map(p=>p.title+' — '+p.url),...res.map(r=>r.title+' — '+r.url)];
    write(productPath,body.join('\n\n')+'\n');
   }
   const blocks=[
    '<section class="qp-knowledge-reading" id="qp-answer-extensions"><h2>Answers, products and connected information</h2>',
    '<p>Q Pueblo retains responsibility for investigating missing evidence. These resources extend the available answer; they are not research assignments.</p>',
+   (originals.length&&!findingsBlock&&!exact?'<h3>Available original-route findings</h3>'+originals.map(p=>'<p>'+esc(p.edition+' — '+p.abstract)+'</p>').join(''):''),
+   (subjectPapers.length?'<p>Related subject readings below are curated navigation from the existing topic map, not proof of a new causal or authority relationship.</p>':''),
    '<h3>Qified products</h3><p>'+[canProduct?href('/'+productPath,'Download the available answer brief'):null,exact&&isLocal(exact.download)?href(exact.download,'Download complete authored research'):null,href(query+'#qified','Open Qified report, comparison and learning products')].filter(Boolean).join(' · ')+'</p>',
    '<h3>References and evidence</h3>'+(refs.length?list(refs.map(r=>href(r.url,r.title))):'<p>No source reference is mapped to this extension yet; that is a Q Pueblo evidence gap.</p>'),
    '<h3>Entities and crosswalk</h3>'+(issueRows.length?list(issueRows.map(i=>href(record('connected',i.id),i.title)+' — earlier connected issue, '+esc(i.state||'status not established'))):'<p>No exact connected-issue mapping is established for this extension.</p>'),
@@ -97,8 +114,14 @@ export function projectAnswerExtensions({stageRoot,read,write,graph}){
    '<p>'+href('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request missing research or contribute a correction')+' — optional; opens email, nothing is submitted automatically.</p></section>'
   ];
   html=html.replace('</main>',()=>blocks.join('')+'</main>');write(route,html);
-  routes['/'+route]={title,findings,product:canProduct?'/'+productPath:null,refs:refs.map(r=>({title:r.title,url:r.url})),entities:entityRows.map(e=>({name:e.entity.name,role:e.role,issue:e.issue,url:record('entity',e.id)})),crosswalk:issueRows.map(i=>({title:i.title,url:record('connected',i.id),state:i.state})),related:relatedPapers.map(p=>({title:p.title,url:p.url,abstract:p.abstract})),resources:res.map(r=>({title:r.title,url:r.url,publisher:r.publisher}))};covered.push(route);
+  routes['/'+route]={title,findings,linkage:originals.length?'ORIGINAL_ROUTE_IDENTITY':subjectPapers.length?'REVIEWED_SUBJECT_NAVIGATION':f?'EDITORIAL_ROUTE_MAPPING':'PAGE_REFERENCES_ONLY',product:canProduct?'/'+productPath:null,refs:refs.map(r=>({title:r.title,url:r.url})),entities:entityRows.map(e=>({name:e.entity.name,role:e.role,issue:e.issue,url:record('entity',e.id)})),crosswalk:issueRows.map(i=>({title:i.title,url:record('connected',i.id),state:i.state})),related:relatedPapers.map(p=>({title:p.title,url:p.url,abstract:p.abstract})),resources:res.map(r=>({title:r.title,url:r.url,publisher:r.publisher}))};covered.push(route);
  }
  write('v2/research/answer-extensions.v1.json',JSON.stringify({schema:'qp.answer-extensions.v1',boundary:'Exact route mappings, earlier associations, references not newly checked. No live verification.',routes},null,2)+'\n');
- console.log(JSON.stringify({answerExtensionRoutes:covered.length,researchScopeRephrased:rephrased,mappedRoutes:covered.filter(r=>routeFamily[r]).length}));
+ // Review candidates after public projection; this is not a manual verdict.
+ const candidates=[];
+ for(const route of covered){const html=read(route),main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0]||'';const flags=[...main.matchAll(/<(?:p|li)\b[^>]*>([\s\S]*?)<\/(?:p|li)>/gi)].map(m=>clean(m[1])).filter(s=>verbs.test(s)&&researchNouns.test(s)&&!preserve.test(s)).length;if(flags)candidates.push({route,count:flags});}
+ const receipt={schema:'qp.answer-recovery-receipt.v1',edition:'2026-11-28',answerExtensionRoutes:covered.length,researchScopeRephrased:rephrased,mappedRoutes:covered.filter(r=>routeFamily[r]).length,recoveredOriginalRoutes:recoveredRoutes,reviewedSubjectRoutes:subjectRoutes,exactIssueRoutes,answerProducts:products,remainingPlainBlockCandidates:candidates.length,remainingCandidateParagraphs:candidates.reduce((n,x)=>n+x.count,0),boundary:'Counts can overlap. Review heuristic is not comprehensive editorial assessment or factual verification; historical authored text is preserved. No live research.'};
+ write('v2/research/answer-recovery-receipt.v1.json',JSON.stringify(receipt,null,2)+'\n');
+ fs.mkdirSync('release-audit',{recursive:true});fs.writeFileSync('release-audit/answer-recovery-post-projection.json',JSON.stringify({...receipt,candidates},null,2)+'\n');
+ console.log(JSON.stringify(receipt));
 }

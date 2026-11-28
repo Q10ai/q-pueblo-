@@ -58,7 +58,7 @@
      'Recheck target: '+clean(r.reviewDue,40)+(asOf&&asOf>=r.reviewDue?' — due; do not assume current.':' — target only, not a completed check.'));
     const refs=(Array.isArray(r.sourceIds)?r.sourceIds:[]).map(id=>moment.sources?.[id]).filter(s=>s&&link(s.url));
     if(refs.length)lines.push('Dated source references:\n'+refs.map(s=>'- '+clean(s.publisher,200)+' ('+clean(s.type,100)+') — '+link(s.url)).join('\n'));
-    lines.push('Read this update: https://qpueblo.pages.dev/v2/kos/kos.html#delta-'+r.id);
+    lines.push('Read this update: https://qpueblo.pages.dev/v2/kos/kos.html#'+(/^delta-[a-z0-9-]+$/.test(r.anchor||'')?r.anchor:'delta-'+r.id));
    }
   }
   if(kind==='update'){
