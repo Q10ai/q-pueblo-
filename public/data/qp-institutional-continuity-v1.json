@@ -1,0 +1,154 @@
+{
+  "schema": "q.institutional-continuity.v1",
+  "version": "1.0.0",
+  "state": "design_candidate",
+  "activation": false,
+  "source": {
+    "id": "QP-HERITAGE-001",
+    "edition": "2026-11-27",
+    "sha256": "80c650aa8db64c777bd3c7e8f6740f7d483793df0ad1d4b18c95611d069840a9",
+    "git_blob": "5aaf2f5e0c6bbfc63a92e4bc50317398e0e66b2a",
+    "public_reference": "https://github.com/Q10ai/q-pueblo-/pull/186"
+  },
+  "scope": "Generic institutional preservation decision support; not an authorization or property instrument.",
+  "decision_authority": "Named authorized humans; no automated execution",
+  "status_values": [
+    "unknown",
+    "proposed",
+    "verified",
+    "disputed",
+    "failed",
+    "expired"
+  ],
+  "gates": [
+    {
+      "id": "stabilize",
+      "requires": [
+        "authorized_contacts",
+        "notice_protocol",
+        "life_safety_review"
+      ],
+      "stop": "No unapproved standstill or extension asserted"
+    },
+    {
+      "id": "evidence",
+      "requires": [
+        "title_and_rights",
+        "occupancy_instruments",
+        "grant_restrictions",
+        "appraisal",
+        "financials",
+        "facility_condition"
+      ],
+      "stop": "Missing critical rights or financial evidence"
+    },
+    {
+      "id": "design",
+      "requires": [
+        "alternative_analysis",
+        "collections_safety",
+        "accessible_occupancy",
+        "engineering_feasibility",
+        "cost_plan",
+        "fallback"
+      ],
+      "stop": "Unsafe or inadequate space or unfunded liabilities"
+    },
+    {
+      "id": "finance_contract",
+      "requires": [
+        "committed_funding",
+        "lifecycle_reserve",
+        "legal_review",
+        "public_benefit",
+        "authorized_approvals"
+      ],
+      "stop": "Funding gap or unresolved rights"
+    },
+    {
+      "id": "execute",
+      "requires": [
+        "executed_instrument",
+        "insurance",
+        "funded_transition",
+        "collection_continuity",
+        "human_execution_authority"
+      ],
+      "stop": "No move, transfer or automated execution without authorization"
+    },
+    {
+      "id": "operate",
+      "requires": [
+        "maintenance_review",
+        "cash_coverage_review",
+        "grant_compliance",
+        "access_review",
+        "archive_restore_test",
+        "succession_review"
+      ],
+      "stop": "Corrective action or contingency on failure"
+    }
+  ],
+  "options": [
+    "protected_lease",
+    "subdivision_acquisition",
+    "conditional_transfer",
+    "mixed_use_master_lease",
+    "preservation_intermediary",
+    "bridge_lease_option",
+    "relocation_fallback"
+  ],
+  "evaluation": {
+    "weights": {
+      "continuity": 0.3,
+      "solvency": 0.25,
+      "public_fiscal_result": 0.2,
+      "education_access": 0.15,
+      "adaptability": 0.1
+    },
+    "unknown_is_not_zero": true,
+    "hard_gates_override_scores": true,
+    "weights_are_proposed": true,
+    "formula": "unrestricted recurring receipts - operating costs - lifecycle reserve contributions - debt service",
+    "separate_ledgers": [
+      "institution",
+      "public_owner",
+      "noncash_public_benefit"
+    ],
+    "currency": "local nominal currency with disclosed units"
+  },
+  "custody": {
+    "master_immutable": true,
+    "custodian_consent_required": true,
+    "public_metadata_only_by_permission": true,
+    "restricted_training": false,
+    "restricted_publication": false,
+    "minimum_copies": 3,
+    "offsite_independent_copy": true,
+    "record_fields": [
+      "record_id",
+      "custodian_id",
+      "accession_id",
+      "source_uri",
+      "rights_status",
+      "consent_record",
+      "access_tier",
+      "sha256",
+      "version",
+      "derived_from",
+      "review_status",
+      "reviewer",
+      "last_verified_at",
+      "next_review_at"
+    ]
+  },
+  "review_triggers": [
+    "material_decision",
+    "new_evidence",
+    "consent_change",
+    "correction",
+    "30_day_review"
+  ],
+  "rollback": "Preserve prior versions, allow human correction and withdrawal subject to rights and legal retention; no silent overwrite.",
+  "localization": "Validate local laws, partners, rights, financial inputs, consent and publication before local adoption."
+}
