@@ -146,3 +146,17 @@ Boulder, Colorado: https://bouldercolorado.gov/services/airport-hangar-and-tie-d
 Grand County, Colorado: https://www.co.grand.co.us/1553/Hangars
 Steamboat Springs, Colorado (1998): https://law.justia.com/cases/colorado/court-of-appeals/1998/96ca1669-0.html
 Denver-area airport dispute (2026): https://aopa.org/news-and-media/all-news/2026/july/30/denver-pilots-fight-hangar-rent-hike-in-court
+
+NOVEMBER 26 AMENDMENT: CITIZEN QUESTIONS ABOUT VETO AUTHORITY
+
+Two supplied screenshots of the Airport Users Group discussion show questions about the mayor's reasoning and whether a veto can be overridden. They are qualitative stakeholder feedback, not representative polling or evidence of a mayoral motive.
+
+The current online Charter Article 3 text describes a five-member council vote at the next regular meeting to override an ordinance veto. The reported original 5–2 vote would meet that numerical threshold if repeated in a procedurally eligible override. This does not establish that an override has occurred or will occur. Verify whether the instrument at R11 is an ordinance or resolution and apply its operative procedure; obtain the signed veto, written objections, vote and final agreement. No confirmed override agenda or outcome is supplied. The existing comparative cases, FAA obligations and cost-of-delay analysis remain unchanged.
+
+Related fiscal controls are in /v2/research/contracts-public-assets.html. The county sheriff litigation authorization is a different jurisdiction and matter; no causal connection is established.
+
+Amendment sources:
+Pueblo Charter, Article 3, ordinance veto procedure — https://library.municode.com/co/pueblo/codes/code_of_ordinances?nodeId=CH_ART3CICO
+
+November 28 primary-source recheck: City Charter §3-21 (printed C-17) requires written objections on return of a disapproved ordinance and allows five council members to override at the next regular meeting. The City Clerk’s recorded instrument, date of receipt and official action remain controlling. This is a procedural answer, not a finding about the mayor's motive.
+City Charter §3-21, printed p. C-17 — https://www.pueblo.us/DocumentCenter/View/21743/CityCharter
