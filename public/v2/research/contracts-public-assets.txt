@@ -99,3 +99,23 @@ Colorado Office of the State Auditor — audit authority and requests: https://c
 FAA airport sponsor grant assurances: https://www.faa.gov/airports/aip/grant_assurances
 
 City of Pueblo public records request information: https://www.pueblo.us/169/Open-Records-Request-CORA
+
+NOVEMBER 26 AMENDMENT: SEPARATE AUTHORIZATION, OBLIGATION AND PAYMENT
+
+Cross-reference existing airport and county recovery investigations rather than opening duplicate cases. Public questions in supplied screenshots identify four record types: airport veto and written objections; sheriff labor agreement and pension plan; legal representation funding and invoice ledger; detention capital and recurring staffing obligations. These are separate legal entities, instruments and fiscal scopes.
+
+For the sheriff labor litigation, indexed March 4, 2025 reporting establishes $45,000 in outside-counsel authorizations ($25,000 plus $20,000); actual payment and remaining liabilities are unverified. Do not aggregate this with airport legal costs or treat a historic authorization as available future savings. For the August 2026 collective agreement, reported approval is not a substitute for the signed agreement and amendments.
+
+Maintain a stable claim key for each instrument, dated source and decision stage, distinguish stakeholder reports from independently supported records, and link every amendment to the existing report. Do not publish private commenters, individual personnel records or unverified associations; separate regulatory investigations unless a documented contract, authority or payment supplies a specific connection. Retain prior versions and no inferred wrongdoing.
+
+Connected case amendments: /v2/research/pueblo-airport-hangar-2026-11-26.html and /v2/research/county-budget-recovery-2026.html. Reusable KOS/TSLP/EE/EH pattern: evidence delta → entity and instrument resolution → nonoverlapping financial reconciliation → service and human impacts → feasible alternatives → accountable decision → dated outcome.
+
+Amendment sources:
+Colorado Newsline, March 4, 2025: legal funding authorization (indexed report) — https://coloradonewsline.com/2025/03/04/pueblo-county-sheriff-legal-fees-lawsuit-union/
+Colorado Newsline, August 28, 2026: collective bargaining agreement approval (indexed report) — https://coloradonewsline.com/2026/08/28/county-contract-pueblo-sheriff-union/
+Pueblo County Pension Plan, 2021 restatement, section 4.5, printed pp. 14–15 — https://county.pueblo.org/sites/default/files/2022-03/Plan%20Doc%202021.pdf
+Pueblo Charter, Article 3, ordinance veto procedure — https://library.municode.com/co/pueblo/codes/code_of_ordinances?nodeId=CH_ART3CICO
+
+November 28 source upgrade: the City Charter §3-21 and August 27 Sheriff’s Office release are primary sources for procedural authority and approval of the collective agreement respectively. Neither verifies individual lease execution, actual legal disbursements or final workforce actions.
+Sheriff’s Office official August 27, 2026 release, page 1 — https://pueblosheriff.com/DocumentCenter/View/3975
+City Charter §3-21, printed p. C-17 — https://www.pueblo.us/DocumentCenter/View/21743/CityCharter
