@@ -51,11 +51,11 @@
   const paper=papers.find(x=>x.id===first.id);
   const answer=section('What Q Pueblo knows');
   if(paper){
-   answer.append(el('p',paper.abstract),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
-   const body=el('div',paper.text,'qp-authored-body');answer.append(body);
+   answer.append(el('h3','Abstract'),el('p',paper.abstract,'qp-story-summary'),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
+   const body=el('div',paper.text,'qp-authored-body'),full=el('details',undefined,'qp-full-research');full.open=true;full.append(el('summary','Read the complete research'),body);answer.append(full);
    const p=el('p');p.append(link(paper.url,'Read the full research paper'));p.append(document.createTextNode(' · '));p.append(link(paper.download,'Download the complete paper'));answer.append(p);
   }else if(featuredAnswer?.publicAnswer){
-   answer.append(el('p',featuredAnswer.publicAnswer.answer));
+   answer.append(el('h3','Abstract'),el('p',featuredAnswer.publicAnswer.answer,'qp-story-summary'));
    answer.append(el('h3','Why it matters'),el('p',featuredAnswer.publicAnswer.impact));
    const evidence=el('div');
    evidence.append(el('h3','What the records establish'));
@@ -70,7 +70,7 @@
    answer.append(el('p','Published research edition: '+featuredAnswer.asOf+' · '+featuredAnswer.stateLabel,'micro'));
   }else if(productContext.record){
    const r=productContext.record;
-   answer.append(el('p',r.summary));
+   answer.append(el('h3','Abstract of the earlier record'),el('p',r.summary,'qp-story-summary'));
    const detail=el('details');detail.append(el('summary','Record context and original source leads'));
    for(const [label,value] of r.details)if(value)detail.append(el('p',label+': '+value));
    if(r.sources.length){const ul=el('ul');for(const s of r.sources){const li=el('li');li.append(link(s.url,s.title,true));ul.append(li);}detail.append(ul);}
@@ -81,8 +81,10 @@
    answer.append(el('p','This result is an indexed reading, not an authored answer. Open the original publication to read its available substantive findings.'));
    answer.append(el('p','Earlier record, not a new live fact-check.','micro'));
   }
-  const follow=el('form',undefined,'qp-followup-form');follow.action='/v2/kos/ask.html';follow.method='get';const label=el('label','Ask another question about this topic');const field=el('input');field.type='search';field.name='q';field.required=true;field.maxLength=180;field.placeholder='Costs, history, consequences, alternatives…';label.append(field);const context=el('input');context.type='hidden';context.name='topic';context.value=(topic||first.title).slice(0,180);const submit=el('button','Ask Q');submit.type='submit';follow.append(label,context,submit);answer.insertBefore(follow,answer.children[1]||null);
-  if(matched.length>1){const more=section('Connected findings');for(const p of matched.slice(1)){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('p',p.abstract));const d=el('details');d.append(el('summary','Full related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));more.append(article);}}
+  const follow=el('form',undefined,'qp-followup-form');follow.action='/v2/kos/ask.html';follow.method='get';const label=el('label','Ask another question about this topic');const field=el('input');field.type='search';field.name='q';field.autocomplete='off';field.required=true;field.maxLength=180;field.placeholder='Costs, history, consequences, alternatives…';label.append(field);const context=el('input');context.type='hidden';context.name='topic';context.value=(topic||first.title).slice(0,180);const submit=el('button','Ask Q');submit.type='submit';follow.append(label,context,submit);const guidance=window.QPAnswerDelivery?.questionHelp(document,topic||first.title);const full=answer.querySelector('.qp-full-research');if(guidance)answer.insertBefore(guidance,full||null);answer.insertBefore(follow,full||null);
+  if(paper?.id==='paper:municipal-jail-2026-11-24'){const supplement=el('p','November 28 supplement: dated crime indicators, historical jail populations and illustrative costs are available; actual municipal agreement outcomes remain unverified.');supplement.append(document.createTextNode(' '),link('/v2/research/municipal-jail-2026-11-24.html#qp-jail-baseline','Read the evidence and worked costs'));answer.insertBefore(supplement,full||null);}
+  if(/budget|finance|fiscal|public money|sheriff staffing|audit|desert hawk/i.test(q+' '+topic+' '+first.title)){const financial=el('p','November 28 budget evidence: the county presentation shows the full department and fund tables. City and County are separate budgets.');financial.append(document.createTextNode(' '),link('/v2/research/county-budget-recovery-2026.html#qp-finance-story','Read the county figures and explanations'),document.createTextNode(' · '),link('/year-end-06-city-budget.html#qp-city-budget-story','Read the city figures and reported amendments'));answer.insertBefore(financial,full||null);}
+  if(matched.length>1){const more=section('Connected findings');for(const p of matched.slice(1)){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('h4','Abstract'),el('p',p.abstract,'qp-story-summary'));const d=el('details');d.append(el('summary','Read the complete related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));more.append(article);}}
   const record=el('p');record.append(link(first.url,'Read the matching information'));answer.append(record);
   if(exactRequested&&original&&original.id!==first.id)answer.append(link(original.url,'Earlier index record and source leads'));
   if(productContext.related.length){

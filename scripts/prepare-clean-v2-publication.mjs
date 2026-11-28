@@ -13,6 +13,8 @@ import {restorePublicTools} from './restore-public-tools.mjs';
 import {projectAnswerDelivery} from './project-answer-delivery.mjs';
 import {projectAnswerExtensions} from './project-answer-extensions.mjs';
 import {projectIntelligenceCompletion,createPaper} from './project-intelligence-completion.mjs';
+import {projectStoryPresentation} from './project-story-publication.mjs';
+import {projectBudgetEvidence} from './project-financial-story.mjs';
 import {projectInformationHub} from './project-information-hub.mjs';
 
 const ROOT=path.resolve('public');
@@ -220,6 +222,8 @@ projectInformationHub({read,write});
 projectIntelligenceCompletion({read,write});
 projectAnswerDelivery({stageRoot:out,read,write});
 projectAnswerExtensions({stageRoot:out,read,write,graph:readingContext.graph,sourceRoot:ROOT});
+projectStoryPresentation({stageRoot:out,read,write});
+projectBudgetEvidence({read,write});
 write('v2/site.css',read('v2/site.css')+'\n'+read('v2/answer-delivery.css'));
 // Normalize actual Home controls without rewriting deep navigation or provenance.
 for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html')&&x.path!=='v2/index.html')){
