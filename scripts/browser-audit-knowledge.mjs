@@ -24,6 +24,9 @@ try{
  const supplementDownload=await fetch(base+supplements[0].download);assert(supplementDownload.ok,'Financial supplement download missing');
  assert.equal(await supplementDownload.text(),supplements[0].text,'Financial supplement download drift');
  assert(authored.papers.some(p=>p.id==='paper:contracts-public-assets'));
+ const completion=authored.papers.find(p=>p.id==='paper:regional-intelligence-completion-2026-11-28');assert(completion,'Integrated synthesis catalog record');
+ const completeText=await fetch(base+completion.download);assert(completeText.ok);assert.equal(await completeText.text(),completion.text,'Published paper bytes match catalog');
+ const completePage=await fetch(base+completion.url);assert(completePage.ok);assert((await completePage.text()).includes('regional outcomes'));
  assert.equal(receipt.mappedSubtopics,176);
  assert.equal(receipt.unmappedSubtopics.length,0);
  for(const width of [360,390,768]){
