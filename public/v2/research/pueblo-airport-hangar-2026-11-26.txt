@@ -8,6 +8,24 @@ The answer so far
 
 The November 23 agenda, R11, lists lease templates for city-owned hangars at 430 and 449 Skyway Street. An Airport Users Group statement supplied November 26 reports a 5–2 approval, staff and tenant attorney participation, and a November 25 mayoral veto. The signed vote record, final agreement and veto objections remain unverified. The group's anticipated December 14 veto consideration date is not a confirmed agenda item. Separate from the reported veto, October 26 meeting reporting indicates three airport rules, standards and rates ordinances were postponed to December 14. No mayoral motive or violation is established.
 
+Research abstract — November 28 amendment
+
+This living case study reconstructs Pueblo’s airport lease dispute, assesses public financial exposure and legal authority, compares twelve aviation cases or practices and seven resolution pathways, and proposes contract lifecycle controls. The November 28 source recheck adds secondary corroboration of the reported 5–2 vote and possible lease amendments, while the veto letter, certified roll call, signed agreement and actual total cost remain missing. Public reaction is treated as qualitative input, not representative evidence.
+
+November 28 evidence recheck and public questions
+
+Open Publica's AI-assisted meeting summary also reports a 5–2 approval of R11 and describes amendments reducing insurance from $1 million to $100,000 and removing immediate building-code compliance language while retaining later enforcement. These are reported provisions, not independently verified final lease clauses. The page is dated November 24 but identifies the meeting as November 23; do not treat it as a separate vote. Colorado Record's AI-assisted issue summary describes a rate of 35 cents per square foot and a term through 2042. The rate period, precise area definition, adjustments, subletting terms and execution status require the actual agreement; do not infer revenue or treat the summary as proof of an effective lease. Both summaries may derive from the same city recording.
+
+The supplied social-media comments ask for the mayor's rationale, the override procedure and governance accountability. They are not representative opinion or evidence of misconduct; raw screenshots and commenter identities are excluded. Under Charter Article 3, five council members can override the veto at the next regular meeting. December 14 remains a stakeholder-anticipated date, not a confirmed veto agenda item. The written objections were not located in this recheck.
+
+Clause-by-clause decision controls: compare insurance type, limits, claims exposure and affordability; distinguish mandatory safety/code obligations from permissible transitions; verify rent units, frequency, area, escalation, maintenance and FAA obligations; review subletting consent and sponsor control. These are review targets, not documented veto reasons. If comparable, $100,000 is one tenth of $1 million; this is not a premium estimate or liability recommendation. Safety and legal requirements are hard constraints.
+
+Sources: https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-11-24-6b089b4e9df5e35570e80173
+https://coloradorecord.org/pueblo/issues/airport-hangar-dispute-and-legal-costs
+https://library.municode.com/co/pueblo/codes/code_of_ordinances?nodeId=CH_ART3CICO
+
+Structured case update: /v2/research/airport-contract-evidence-2026-11-28.json
+
 Historical and legal reconstruction
 
 2002: original API ground lease, according to the Colorado Pilots Association. A 2008 city resolution documents consent to partial assignment; original instruments and amendments remain needed.
