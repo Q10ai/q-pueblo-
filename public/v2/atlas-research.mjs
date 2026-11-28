@@ -249,3 +249,83 @@ if(typeof document!=="undefined"){
  controls.forEach(id=>$(id).addEventListener("input",paint));paint();
  }
 }
+
+function researchData(){
+ const id=x=>typeof x==="string"&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,39}$/.test(x);
+ const label=(x,n)=>typeof x==="string"&&x.trim().length>0&&x.length<=n&&!/[\x00-\x1f\x7f]/.test(x);
+ const fail=m=>{throw Error(m)};
+ const escape=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+ const fmt=v=>v===null?"Unknown":Number(v.toPrecision(7)).toLocaleString("en-US",{maximumFractionDigits:8});
+ const period=x=>typeof x==="string"&&(/^\d{4}$/.test(x)||(/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x));
+ function validate(x){
+  if(!x||x.schema!=="q10.atlas.local-research.v1"||!id(x.datasetId)||!label(x.source,240)||!label(x.concept,80)||!label(x.unit,40)||!["LOCAL_ONLY","PUBLIC_REUSE"].includes(x.rights))fail("Required metadata is missing or invalid.");
+  if(!Array.isArray(x.entities)||x.entities.length<1||x.entities.length>12||!Array.isArray(x.periods)||x.periods.length<1||x.periods.length>12||!Array.isArray(x.observations)||x.observations.length>144)fail("Dataset exceeds bounds.");
+  const ids=new Set(),entities=x.entities.map(e=>{if(!e||!id(e.id)||e.id==="all"||!label(e.label,60)||ids.has(e.id))fail("Invalid or duplicate entity.");ids.add(e.id);return{id:e.id,label:e.label};});
+  if(x.periods.some(p=>!period(p)||p.length!==x.periods[0].length)||new Set(x.periods).size!==x.periods.length)fail("Invalid or mixed periods.");
+  const periods=[...x.periods].sort(),ps=new Set(periods),seen=new Map();
+  for(const o of x.observations){if(!o||!ids.has(o.entity)||!ps.has(o.period)||(o.value!==null&&(typeof o.value!=="number"||!Number.isFinite(o.value)||Math.abs(o.value)>1e12)))fail("Invalid observation.");const k=o.entity+"|"+o.period;if(seen.has(k))fail("Duplicate observation.");seen.set(k,o.value);}
+  return{schema:x.schema,datasetId:x.datasetId,source:x.source,concept:x.concept,unit:x.unit,rights:x.rights,classification:"USER_SUPPLIED_UNVERIFIED",publicationAuthorized:false,entities,periods,observations:entities.flatMap(e=>periods.map(p=>({entity:e.id,period:p,value:seen.has(e.id+"|"+p)?seen.get(e.id+"|"+p):null})))};
+ }
+ function select(d,entity,p){
+  if((entity!=="all"&&!d.entities.some(e=>e.id===entity))||!d.periods.includes(p))fail("Invalid selection.");
+  const entities=d.entities.filter(e=>entity==="all"||e.id===entity),rows=d.observations.filter(r=>entities.some(e=>e.id===r.entity));
+  return{datasetId:d.datasetId,source:d.source,concept:d.concept,unit:d.unit,rights:d.rights,classification:d.classification,publicationAuthorized:false,entities,periods:d.periods,period:p,rows,current:rows.filter(r=>r.period===p)};
+ }
+ const textAt=(x,y,v,size=13,anchor="start")=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="#182e3a" font-family="system-ui,sans-serif">${escape(v)}</text>`;
+ const line=(x,y,X,Y,c="#a4b5ba",w=1)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}"/>`;
+ const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${c}" rx="3"/>`;
+ const short=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
+ const colors=["#216a7f","#a14c16","#256b51","#85549d","#95524f","#38568e"];
+ function svg(m,view){
+  if(!["comparison","timeline","matrix"].includes(view))fail("Unknown view.");
+  const h=view==="timeline"?400:Math.max(260,150+m.entities.length*33);
+  let s=rect(0,0,760,h,"#fff")+textAt(20,28,"ATLAS / LOCAL RESEARCH",12)+textAt(20,53,short(m.concept,64),20)+textAt(20,75,short(m.unit,40)+" · "+m.period+" · USER SUPPLIED / UNVERIFIED",12);
+  const vals=m.rows.map(r=>r.value).filter(v=>v!==null),lo=Math.min(0,...vals),hi=Math.max(0,...vals),span=hi-lo||1;
+  if(!vals.length)s+=textAt(20,95,"All selected observations are unknown.",12);
+  if(view==="comparison"){
+   const x=v=>225+(v-lo)/span*395;
+   s+=line(x(0),96,x(0),h-25,"#526873",2)+textAt(225,95,fmt(lo),11)+textAt(620,95,fmt(hi),11,"end");
+   m.entities.forEach((e,i)=>{const v=m.current.find(r=>r.entity===e.id).value,y=111+i*33;s+=textAt(20,y+17,short(e.label,24));if(v!==null)s+=rect(Math.min(x(0),x(v)),y,Math.abs(x(v)-x(0)),21,v>=0?colors[0]:colors[1]);s+=textAt(740,y+17,fmt(v),13,"end");});
+  }else if(view==="timeline"){
+   const x=i=>m.periods.length===1?400:100+i*605/(m.periods.length-1),y=v=>310-(v-lo)/span*200;
+   for(let k=0;k<=4;k++){const v=lo+span*k/4;s+=line(100,y(v),705,y(v))+textAt(92,y(v)+4,fmt(v),10,"end");}
+   s+=line(100,y(0),705,y(0),"#526873",2);
+   m.periods.forEach((p,i)=>{s+=textAt(x(i),337,m.periods.length>6?String(i+1):p,11,"middle");if(p===m.period)s+=line(x(i),100,x(i),310,"#d6a363",2);});
+   m.entities.forEach((e,j)=>{let last=null;const c=colors[j%colors.length];m.periods.forEach((p,i)=>{const v=m.rows.find(r=>r.entity===e.id&&r.period===p).value;if(v===null){last=null;return;}const pt=[x(i),y(v)];if(last)s+=line(last[0],last[1],pt[0],pt[1],c,2);s+=`<circle cx="${pt[0]}" cy="${pt[1]}" r="4" fill="${c}"><title>${escape(e.label+" · "+p+" · "+fmt(v))}</title></circle>`;last=pt;});});
+   s+=textAt(20,370,"Unknown observations break lines. Dates and values are in the table.",12);
+  }else{
+   const cw=535/m.periods.length,max=Math.max(1,...vals.map(Math.abs));
+   m.periods.forEach((p,i)=>{s+=textAt(205+(i+.5)*cw,105,m.periods.length>6?String(i+1):p,10,"middle");});
+   m.entities.forEach((e,j)=>{const y=114+j*33;s+=textAt(20,y+19,short(e.label,23),12);m.periods.forEach((p,i)=>{const v=m.rows.find(r=>r.entity===e.id&&r.period===p).value,a=v===null?0:Math.abs(v)/max;const c=v===null?"#e8e8e8":v>=0?`rgb(${Math.round(235-78*a)},${Math.round(245-53*a)},${Math.round(248-35*a)})`:`rgb(${Math.round(252-20*a)},${Math.round(239-72*a)},${Math.round(226-70*a)})`;s+=rect(205+i*cw,y,cw-3,29,c)+textAt(205+(i+.5)*cw,y+19,v===null?"?":short(fmt(v),cw<65?6:12),cw<65?9:11,"middle");});});
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 ${h}" role="img" aria-label="${escape(view+" for "+m.concept+"; user supplied, unverified")}"><title>${escape(m.concept+" — "+view)}</title>${s}</svg>`;
+ }
+ function table(m){
+  const head=m.periods.map(p=>`<th scope="col">${escape(p)}</th>`).join("");
+  const rows=m.entities.map(e=>{const cells=m.periods.map(p=>`<td>${escape(fmt(m.rows.find(r=>r.entity===e.id&&r.period===p).value))}</td>`).join("");return`<tr><th scope="row">${escape(e.label)}</th>${cells}</tr>`;}).join("");
+  return`<table><caption>${escape(m.concept+" ("+m.unit+") — user supplied, unverified")}</caption><thead><tr><th scope="col">Entity</th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+ }
+ function csv(m){const q=v=>'"'+String(v).replace(/^\s*[=+\-@]/,"'$&").replaceAll('"','""')+'"';return["classification,dataset_id,source,concept,unit,entity_id,entity_label,period,value",...m.rows.map(r=>[m.classification,m.datasetId,m.source,m.concept,m.unit,r.entity,m.entities.find(e=>e.id===r.entity).label,r.period].map(q).join(",")+","+(r.value===null?"":r.value))].join("\n")+"\n";}
+ function template(){return{schema:"q10.atlas.local-research.v1",datasetId:"illustrative-example",source:"Fictional starter values — replace with your own authorized source",concept:"Example measurement",unit:"example units",rights:"LOCAL_ONLY",entities:[{id:"a",label:"Area A"},{id:"b",label:"Area B"}],periods:["2024","2025","2026"],observations:[{entity:"a",period:"2024",value:10},{entity:"a",period:"2025",value:null},{entity:"a",period:"2026",value:14},{entity:"b",period:"2024",value:7},{entity:"b",period:"2025",value:12},{entity:"b",period:"2026",value:9}]};}
+ return{validate,select,svg,table,csv,template};
+}
+export const atlasResearchData=researchData();
+
+
+/* Local research observations. No network, persistence or automatic publication. */
+if(typeof document!=="undefined"){
+ const root=document.getElementById("atlas-local-research");
+ if(root){
+ const $=id=>root.querySelector("#"+id);
+ let data=null,current=null,epoch=0;
+ const save=(body,type,name)=>{const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ function clear(msg){epoch++;data=null;current=null;$("al-file").value="";$("al-rights").checked=false;$("al-tools").hidden=true;$("al-canvas").replaceChildren();$("al-table").replaceChildren();$("al-source").textContent="";$("al-status").textContent=msg;}
+ function update(){if(!data)return;current=atlasResearchData.select(data,$("al-entity").value,$("al-period").value);const view=$("al-view").value;$("al-canvas").innerHTML=view==="table"?"":atlasResearchData.svg(current,view);$("al-table").innerHTML=atlasResearchData.table(current);$("al-export").disabled=!$("al-rights").checked;}
+ function options(id,values){const el=$(id);el.replaceChildren(...values.map(([v,n])=>{const o=document.createElement("option");o.value=v;o.textContent=n;return o;}));}
+ $("al-file").addEventListener("change",async()=>{const file=$("al-file").files?.[0];if(!file)return;const run=++epoch;try{if(file.size>131072)throw Error("File exceeds 128 KiB.");const raw=JSON.parse(await file.text());if(run!==epoch)return;data=atlasResearchData.validate(raw);$("al-rights").checked=false;options("al-entity",[["all","All entities"],...data.entities.map(e=>[e.id,e.label])]);options("al-period",data.periods.map(p=>[p,p]));$("al-period").value=data.periods.at(-1);$("al-source").textContent="Source: "+data.source+" | Unit: "+data.unit+" | Declared rights: "+data.rights+" | User supplied, unverified."; $("al-tools").hidden=false;$("al-status").textContent="Dataset loaded in this tab. Missing observations are unknown, not zero. No automatic aggregation.";update();}catch(e){if(run===epoch)clear("Import rejected: "+e.message);}});
+ $("al-template").addEventListener("click",()=>save(JSON.stringify(atlasResearchData.template(),null,2),"application/json","atlas-research-template.json"));
+ $("al-clear").addEventListener("click",()=>clear("Local dataset cleared."));
+ ["al-entity","al-period","al-view","al-rights"].forEach(id=>$(id).addEventListener("input",update));
+ $("al-export").addEventListener("click",()=>{if(!current||!$("al-rights").checked)return;const fmt=$("al-format").value;if(fmt==="csv")save(atlasResearchData.csv(current),"text/csv;charset=utf-8","atlas-local-unverified.csv");else save(JSON.stringify({schema:"q10.atlas.local-research-export.v1",selection:current,publicationAuthorized:false},null,2),"application/json","atlas-local-unverified.json");});
+ }
+}
