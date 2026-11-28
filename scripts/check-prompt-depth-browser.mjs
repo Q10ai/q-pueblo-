@@ -9,7 +9,7 @@ const source=readFileSync(new URL('../public/v2/prompt-builder.js',import.meta.u
 runInNewContext(source,{document:{getElementById:get},navigator:{},URL});
 function build(goal,q){get('qp-prompt-goal').value=goal;get('qp-prompt-question').value=q;f.events.submit({preventDefault(){}});return out.value;}
 const p=build('research','Check a city budget');
-assert.match(p,/Depth without expansion/);assert.match(p,/Check a city budget/);assert.match(p,/measurable acceptance criteria/);assert.match(p,/independent sources or executable tests/);assert.match(p,/Human control/);
+assert.match(p,/Depth without expansion/);assert.match(p,/Check a city budget/);assert.match(p,/measurable acceptance criteria/);assert.match(p,/independent sources or executable tests/);assert.match(p,/Human control/);assert.match(p,/Meaning checks: Define the metric or concept/);
 assert.doesNotMatch(build('learn','What is a budget?'),/Depth without expansion/);
 get('qp-prompt-context').value='c'.repeat(220);get('qp-prompt-constraints').value='x'.repeat(600);
 const max=build('q10','q'.repeat(1600));assert.ok(max.length<=4900);assert.match(max,/Human control/);
