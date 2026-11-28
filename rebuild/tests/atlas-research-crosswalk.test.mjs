@@ -55,3 +55,19 @@ test("linked model representations and exports",()=>{assert.deepEqual(checkVisua
 const visualHtml=fs.readFileSync(new URL("../../public/v2/maps.html",import.meta.url),"utf8");
 for(const id of ["atlas-visual-model","av-domain","av-zone","av-period","av-view","av-format","av-export","av-table","av-canvas"])assert.equal(visualHtml.split('id="'+id+'"').length-1,1);
 assert.ok(visualHtml.includes('not measured regional conditions'));});
+
+function checkResearch(api){
+ let n=0;const ok=x=>{if(!x)throw Error("test "+n);n++};const reject=f=>{let bad=false;try{f()}catch{bad=true}ok(bad);};
+ const x=api.template(),d=api.validate(x),m=api.select(d,"all","2025");
+ ok(d.classification==="USER_SUPPLIED_UNVERIFIED");ok(d.observations.length===6);ok(m.current[0].value===null);ok(!m.publicationAuthorized);ok(api.select(d,"a","2024").rows.length===3);
+ reject(()=>api.validate({...x,observations:[x.observations[0],x.observations[0]]}));reject(()=>api.validate({...x,periods:["2024","2024"]}));reject(()=>api.validate({...x,periods:["2024","2024-01-01"]}));reject(()=>api.validate({...x,periods:["2024-02-31"]}));reject(()=>api.validate({...x,source:""}));reject(()=>api.validate({...x,rights:"UNKNOWN"}));reject(()=>api.validate({...x,observations:[{entity:"a",period:"2024",value:NaN}]}));reject(()=>api.select(d,"bad","2025"));
+ const clean=api.validate({...x,source:"=1+2",concept:"<script>alert(1)</script>",entities:[{id:"a",label:"<img onerror=alert(1)>"},{id:"b",label:"B"}]});const s=api.select(clean,"all","2025");
+ ok(!api.svg(s,"comparison").includes("<script>"));ok(!api.table(s).includes("<img "));ok(api.csv(s).includes("\"'=1+2\""));
+ for(const v of ["comparison","timeline","matrix"]){const chart=api.svg(m,v);ok(chart.includes("USER SUPPLIED / UNVERIFIED"));ok(!/NaN|Infinity/.test(chart));}
+ ok(api.table(m).includes("Unknown"));ok(api.csv(m).trim().split("\n").length===7);
+ const missing=api.select(api.validate({...x,observations:[]}),"all","2024");ok(missing.current.every(r=>r.value===null));ok(api.svg(missing,"timeline").includes("All selected observations are unknown"));
+ return{assertions:n,failures:0};
+}
+
+
+test("local research data validation and unknown values",()=>{assert.deepEqual(checkResearch(api.atlasResearchData),{assertions:26,failures:0});});
