@@ -74,6 +74,19 @@ try{
    if(fmt==='html'||fmt==='print')assert.equal((data.match(/<svg /g)||[]).length,6);
    if(fmt==='vega')assert.equal(JSON.parse(data).data.values.length,15);
   }
+  const local=page.locator('#atlas-local-research');
+  const fixture={schema:'q10.atlas.local-research.v1',datasetId:'browser-fixture',source:'Synthetic audit only',concept:'Audit measurement',unit:'units',rights:'LOCAL_ONLY',entities:[{id:'a',label:'Area A'},{id:'b',label:'Area B'}],periods:['2024','2025'],observations:[{entity:'a',period:'2024',value:12},{entity:'b',period:'2025',value:9}]};
+  await local.locator('#al-file').setInputFiles({name:'audit.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
+  await local.locator('#al-tools').waitFor({state:'visible'});
+  assert.match(await local.locator('#al-table').textContent(),/Unknown/);
+  for(const v of ['comparison','timeline','matrix','table']){await local.locator('#al-view').selectOption(v);assert.equal(await local.locator('#al-canvas svg').count(),v==='table'?0:1);}
+  assert(await local.locator('#al-export').isDisabled());
+  await local.locator('#al-rights').check();
+  const [localDownload]=await Promise.all([page.waitForEvent('download'),local.locator('#al-export').click()]);
+  const localData=JSON.parse(fs.readFileSync(await localDownload.path(),'utf8'));
+  assert.equal(localData.selection.classification,'USER_SUPPLIED_UNVERIFIED');
+  assert.equal(localData.selection.rows.filter(r=>r.value===null).length,2);
+  await local.locator('#al-clear').click();assert(await local.locator('#al-tools').isHidden());
   await page.evaluate(axe.source);
   const audit=await page.evaluate(async()=>window.axe.run(document.querySelector('#atlas-visual-model'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
   const serious=audit.violations.filter(v=>['serious','critical'].includes(v.impact));
