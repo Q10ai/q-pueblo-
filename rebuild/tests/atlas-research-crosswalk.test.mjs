@@ -32,3 +32,26 @@ test("professional source picker and overlay editor preserved",()=>{
  const editor=fs.readFileSync(new URL("../../public/v2/atlas-studio.js",import.meta.url),"utf8");
  assert.ok(editor.includes("Move backward")&&editor.includes("Move forward")&&editor.includes("local.splice(i,1)"));
 });
+
+
+function checkVisual(api){
+ let count=0;const ok=x=>{if(!x)throw Error("check "+count);count++};const bad=f=>{let rejected=false;try{f()}catch{rejected=true}ok(rejected)};
+ const base={domain:"water",zone:"all",period:0,growth:10,loss:20,conservation:10};
+ const m=api.model(base);ok(m.rows.length===15);ok(m.current.length===3);ok(m.timeline.length===5);ok(m.classification==="SIMULATED_SYNTHETIC");ok(m.publicationAuthorized===false);
+ ok(m.totals.unmet>Math.max(0,m.totals.alternative-m.totals.supply));
+ ok(api.model({...base,zone:"1"}).rows.length===5);bad(()=>api.model({...base,loss:NaN}));bad(()=>api.model({...base,period:5}));bad(()=>api.model({...base,domain:"__proto__"}));bad(()=>api.model({...base,zone:"other"}));bad(()=>api.model({...base,growth:-1}));
+ for(const v of api.views.filter(x=>x!=="table")){const svg=api.render(m,v);ok(svg.startsWith("<svg"));ok(svg.includes("SIMULATED / SYNTHETIC"));ok(!/NaN|Infinity/.test(svg));}
+ ok(api.csv(m).trim().split("\n").length===16);ok(api.spec(m).data.values.length===15);ok(api.report(m).includes("default-src 'none'"));ok(api.report(m).match(/<svg /g).length===6);ok(api.table(m).includes("Exact modeled values"));ok(api.render(m,"flow").includes("supply = served + spare"));
+ let seed=2345678;const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<1000;i++){const p={...base,domain:["water","energy","services"][i%3],zone:["all","0","1","2"][i%4],period:i%5,growth:rand()*50,loss:rand()*50,conservation:rand()*50},r=api.model(p);
+  for(const row of r.rows){ok(Math.abs(row.served+row.spare-row.supply)<1e-9);ok(Math.abs(row.served+row.unmet-row.alternative)<1e-9);ok(row.unmet<=row.baselineUnmet+1e-9);}
+  ok(Math.abs(r.current.reduce((s,x)=>s+x.unmet,0)-r.totals.unmet)<1e-9);ok(r.timeline[r.parameters.period].unmet===r.totals.unmet);ok(JSON.stringify(r)===JSON.stringify(api.model(p)));
+ }
+ return {assertions:count,seededCases:1000,failures:0};
+}
+
+
+test("linked model representations and exports",()=>{assert.deepEqual(checkVisual(api.atlasVisual),{assertions:25536,seededCases:1000,failures:0});
+const visualHtml=fs.readFileSync(new URL("../../public/v2/maps.html",import.meta.url),"utf8");
+for(const id of ["atlas-visual-model","av-domain","av-zone","av-period","av-view","av-format","av-export","av-table","av-canvas"])assert.equal(visualHtml.split('id="'+id+'"').length-1,1);
+assert.ok(visualHtml.includes('not measured regional conditions'));});
