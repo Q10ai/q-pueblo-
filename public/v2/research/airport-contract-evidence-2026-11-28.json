@@ -1,0 +1,134 @@
+{
+  "schema": "qp.airport-case-update.v1",
+  "asOf": "2026-11-28",
+  "authority": "advisory_only",
+  "caseId": "QP-AIRPORT-LEASE-20261126",
+  "sourceBoundary": "No original post URL or certified minutes, final lease or written veto; secondary summaries may share a recording",
+  "sources": [
+    {
+      "id": "agenda",
+      "kind": "agenda_mirror",
+      "url": "https://govmeet.us/meeting/1730489"
+    },
+    {
+      "id": "summary1",
+      "kind": "ai_assisted_secondary",
+      "url": "https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-11-24-6b089b4e9df5e35570e80173",
+      "independenceGroup": "nov23-meeting-recording"
+    },
+    {
+      "id": "summary2",
+      "kind": "ai_assisted_secondary",
+      "url": "https://coloradorecord.org/pueblo/issues/airport-hangar-dispute-and-legal-costs",
+      "independenceGroup": "nov23-meeting-recording"
+    },
+    {
+      "id": "charter",
+      "kind": "primary_legal_text",
+      "url": "https://library.municode.com/co/pueblo/codes/code_of_ordinances?nodeId=CH_ART3CICO"
+    },
+    {
+      "id": "stakeholder",
+      "kind": "supplied_statement",
+      "publicRaw": false
+    },
+    {
+      "id": "signal",
+      "kind": "supplied_comments",
+      "publicRaw": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "agenda",
+      "status": "documented_agenda_listing",
+      "statement": "R11 lease templates listed",
+      "sources": [
+        "agenda"
+      ]
+    },
+    {
+      "id": "vote",
+      "status": "reported_corroborated_secondary",
+      "statement": "5–2 passage reported; certified roll call missing",
+      "sources": [
+        "stakeholder",
+        "summary1"
+      ]
+    },
+    {
+      "id": "veto",
+      "status": "stakeholder_reported",
+      "statement": "November 25 veto reported; written objections missing",
+      "sources": [
+        "stakeholder"
+      ]
+    },
+    {
+      "id": "insurance",
+      "status": "secondary_reported",
+      "statement": "Insurance limits reported changed from 1M to 100k; type and executed clause unknown",
+      "sources": [
+        "summary1"
+      ]
+    },
+    {
+      "id": "code",
+      "status": "secondary_reported",
+      "statement": "Immediate building-code compliance wording reportedly removed; scope unknown",
+      "sources": [
+        "summary1"
+      ]
+    },
+    {
+      "id": "rate",
+      "status": "secondary_reported",
+      "statement": "35 cents per square foot; frequency and signed terms unknown",
+      "sources": [
+        "summary2"
+      ]
+    },
+    {
+      "id": "term",
+      "status": "secondary_reported",
+      "statement": "Term through 2042; execution unknown",
+      "sources": [
+        "summary2"
+      ]
+    },
+    {
+      "id": "override",
+      "status": "documented_legal_mechanism",
+      "statement": "Five members can override at next regular meeting",
+      "sources": [
+        "charter"
+      ]
+    },
+    {
+      "id": "next",
+      "status": "stakeholder_reported",
+      "statement": "December 14 anticipated; agenda confirmation needed",
+      "sources": [
+        "stakeholder"
+      ]
+    },
+    {
+      "id": "pulse",
+      "status": "qualitative_observation",
+      "statement": "Questions about rationale, override and governance; nonrepresentative",
+      "sources": [
+        "signal"
+      ]
+    },
+    {
+      "id": "cost",
+      "status": "pending",
+      "statement": "Actual net public cost unknown",
+      "sources": [],
+      "required": "Invoice, disbursement and appropriation reconciliation"
+    }
+  ],
+  "reviewDue": "2026-12-14",
+  "publicationState": "candidate",
+  "rawSocialImagesPublished": false
+}
