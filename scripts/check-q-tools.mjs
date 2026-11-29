@@ -28,3 +28,6 @@ assert(!/\bfetch\(|XMLHttpRequest|localStorage|sessionStorage|sendBeacon/.test(j
 assert(!/<script(?![^>]*src=)/i.test(html),'Inline scripts violate CSP');
 for(const p of ['public/index.html','public/workbench.html','public/launch.html']) assert(readFileSync(p,'utf8').includes('href="q-tools.html"'),p+' missing Q Tools link');
 console.log('PASS Q Tools math, holds, lifecycle, local-only privacy, navigation, controls, and CSP boundary.');
+import {execFileSync} from 'node:child_process';
+execFileSync(process.execPath,['scripts/check-civic-figures.cjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['--test','scripts/check-civic-math.cjs'],{stdio:'inherit'});

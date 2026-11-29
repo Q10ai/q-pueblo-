@@ -54,3 +54,49 @@ export function restorePublicTools({sourceRoot,stageRoot,read,write}){
  console.log('Q_PUEBLO_RESTORED_TOOLS '+JSON.stringify({pages:receipt.length,calculatorForms:record.calculatorForms}));
  return record;
 }
+
+ 
+// Explicit civic-math allowlist. The legacy site runtime is never imported.
+export function restoreCivicMath({sourceRoot,stageRoot,read,write}){
+ const routes=['civic-figures.html','civic-math.html'];
+ const scripts=['civic-figures.js','civic-math.js','civic-math-ui.js'];
+ const styles=['civic-math.css','evidence-desk.css'];
+ const hashes={};
+ for(const name of [...scripts,...styles]){
+  const bytes=fs.readFileSync(path.join(sourceRoot,name));
+  const s=bytes.toString('utf8');
+  assert(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|sk-proj-[A-Za-z0-9]|ghp_[A-Za-z0-9]/.test(s),'Credential-like content');
+  if(name.endsWith('.js'))assert(!/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval|Function)\s*(?:\(|\.)|\.cookie\b/.test(s),'Network or storage capability '+name);
+  else assert(!/@import\b|url\s*\(/i.test(s),'External CSS reference '+name);
+  write('v2/tools/'+name,bytes);hashes[name]=digest(bytes);
+ }
+ for(const name of routes){
+  const original=fs.readFileSync(path.join(sourceRoot,name),'utf8');
+  const bodyMatch=original.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  assert(bodyMatch,'Missing civic tool body');
+  let body=bodyMatch[1];
+  body=body.replace(/<a\b[^>]*href=['"]([^'"]+)['"][^>]*>([\s\S]*?)<\/a>/gi,(_m,href,label)=>{
+   if(/^https:\/\//.test(href)){const u=new URL(href);assert(!u.username&&!u.password);return '<a href="'+safe(href)+'">'+label+'</a>';}
+   if(href.startsWith('#'))return '<a href="'+safe(href)+'">'+label+'</a>';
+   const [file]=href.split('#');
+   if(file==='index.html')return '<a href="/">'+label+'</a>';
+   if(routes.includes(file))return '<a href="/v2/tools/'+safe(href)+'">'+label+'</a>';
+   if(/^[a-z0-9-]+\.html$/.test(file)&&fs.existsSync(path.join(stageRoot,file)))return '<a href="/'+safe(href)+'">'+label+'</a>';
+   return label+' (see original source)';
+  });
+  assert(!/<(?:script|iframe|object|embed|img|video|audio|link|style)\b|\bon[a-z]+\s*=|\b(?:action|formaction|method)\s*=|\b(?:javascript|data):/i.test(body),'Unsafe civic markup '+name);
+  body=body.replace(/<form\b/g,'<form inert');
+  const css=name==='civic-figures.html'?['civic-math.css','evidence-desk.css']:['civic-math.css'];
+  const js=name==='civic-figures.html'?['civic-figures.js']:['civic-math.js','civic-math-ui.js','enable-local-forms.js'];
+  const title=name==='civic-figures.html'?'Find and compare public financial figures':'Public money and civic math calculators';
+  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe(title)+' | Q Pueblo</title><link rel="icon" href="/assets/pueblo-mark.webp">'+css.map(x=>'<link rel="stylesheet" href="/v2/tools/'+x+'">').join('')+'</head><body><a href="#main">Skip to content</a><main id="main" class="qp-restored-tool '+(name==='civic-figures.html'?'desk-wrap':'')+'"><p><a href="/">Q Pueblo home</a> · <a href="/v2/kos/money.html">Money and budgets</a> · <a href="/v2/tools/'+(name==='civic-figures.html'?'civic-math.html':'civic-figures.html')+'">'+(name==='civic-figures.html'?'Advanced calculators':'Source-backed figures')+'</a></p>'+body+(name==='civic-math.html'?'<noscript><p>JavaScript is required for calculations. The form stays disabled and no data is sent.</p></noscript>':'')+'</main>'+js.map(x=>'<script defer src="/v2/tools/'+x+'"></script>').join('')+'</body></html>';
+  write('v2/tools/'+name,html);
+  const archive=read(name);assert(archive.includes('</main>'));write(name,archive.replace('</main>','<section><h2>Interactive civic mathematics</h2><p><a href="/v2/tools/'+name+'">Open the working tool</a></p></section></main>'));
+  hashes[name]=digest(original);
+ }
+ const card='<section class="qp-restored-product"><h2>Find public figures and calculate</h2><p>121 dated source-attributed records, including provisional October half-cent figures, and 11 browser-local civic calculators. Unknown actuals remain unknown.</p><p><a href="/v2/tools/civic-figures.html">Search and compare financial figures</a> · <a href="/v2/tools/civic-math.html">Budget, debt, cash and audit calculators</a></p></section>';
+ for(const file of ['v2/kos/money.html','v2/kos/governance.html','v2/read/subject-money.html','v2/read/subject-governance.html','follow-money.html','evidence-desk.html','q-tools.html']){
+  const page=read(file);assert(page.includes('</main>'),'Missing target '+file);write(file,page.replace('</main>',card+'</main>'));
+ }
+ write('v2/tools/civic-restoration-receipt.v1.json',JSON.stringify({schema:'qp.civic.math.restoration.v1',records:121,calculators:11,sourceHashes:hashes,networkSubmission:false,officialAudit:false,provisionalOctober:true},null,2)+'\n');
+}

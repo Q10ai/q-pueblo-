@@ -1,0 +1,57 @@
+{
+  "scope": "Local Chromium DOM replay of offline v0.3 HTML only; not live deployment or full accessibility audit",
+  "checks": [
+    {
+      "width": 360,
+      "layout": {
+        "w": 360,
+        "scroll": 360
+      },
+      "figure_count": 121,
+      "source_stage_hold": true,
+      "unknown_hold": true,
+      "legacy_math": true,
+      "cash_discrepancy_visible": true,
+      "page_errors": []
+    },
+    {
+      "width": 390,
+      "layout": {
+        "w": 390,
+        "scroll": 390
+      },
+      "figure_count": 121,
+      "source_stage_hold": true,
+      "unknown_hold": true,
+      "legacy_math": true,
+      "cash_discrepancy_visible": true,
+      "page_errors": []
+    },
+    {
+      "width": 768,
+      "layout": {
+        "w": 768,
+        "scroll": 768
+      },
+      "figure_count": 121,
+      "source_stage_hold": true,
+      "unknown_hold": true,
+      "legacy_math": true,
+      "cash_discrepancy_visible": true,
+      "page_errors": []
+    },
+    {
+      "width": 1280,
+      "layout": {
+        "w": 1280,
+        "scroll": 1280
+      },
+      "figure_count": 121,
+      "source_stage_hold": true,
+      "unknown_hold": true,
+      "legacy_math": true,
+      "cash_discrepancy_visible": true,
+      "page_errors": []
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import {validateApproval} from './publication-approval.mjs';
 import {cleanHistoricPage} from './clean-historical-reader.mjs';
 import {projectHomepage} from './project-homepage.mjs';
 import {projectKnowledge} from './project-public-knowledge.mjs';
-import {restorePublicTools} from './restore-public-tools.mjs';
+import {restorePublicTools,restoreCivicMath} from './restore-public-tools.mjs';
 import {projectAnswerDelivery} from './project-answer-delivery.mjs';
 import {projectAnswerExtensions} from './project-answer-extensions.mjs';
 import {projectIntelligenceCompletion,createPaper} from './project-intelligence-completion.mjs';
@@ -218,6 +218,7 @@ if(fs.existsSync(path.join(out,'topics.html'))){
 // Bring the actual existing public research into the reader and KOS before release verification.
 const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write,additionalAuthoredPapers:[createPaper()]});
 restorePublicTools({sourceRoot:ROOT,stageRoot:out,read,write});
+restoreCivicMath({sourceRoot:ROOT,stageRoot:out,read,write});
 projectInformationHub({read,write});
 projectIntelligenceCompletion({read,write});
 projectAnswerDelivery({stageRoot:out,read,write});

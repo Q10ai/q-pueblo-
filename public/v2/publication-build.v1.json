@@ -6,9 +6,9 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 617,
+  "searchEntries": 619,
   "counts": {
-    "htmlRoutes": 142,
+    "htmlRoutes": 144,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -120,15 +120,15 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "3df76d4fd03f41417ec48b0bc651d5ff267d69324fbe5d146d3d07404dc91eee"
+      "sha256": "e89eb383ecf70caf5dda0ad08615e45d0dae114ca6fb1911864133f49c682848"
     },
     {
       "file": "v2/library.html",
-      "sha256": "482c31f2a373d951c5aa9ce50a6aba0c322f0ec97102a9df6cafcc1038c0b4a2"
+      "sha256": "ad6df8ff022339ba490e2b75f833e54b8d218507df0ba64575b1a0866a56f280"
     },
     {
       "file": "v2/reconciliation.v1.json",
-      "sha256": "63acce8bca578592a74337e941b42c9164ae91edeadc5dfb8880bd5c4560a294"
+      "sha256": "4a75d19d219ddc5614845970909c5f21f8993f6994164747fb4affb550f94d79"
     },
     {
       "file": "v2/reconciliation.html",
