@@ -96,6 +96,7 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:ecoasis-2026-11-30':['agriculture:2','agriculture:3','agriculture:4','water:2','water:4','energy:5','economy:9','infrastructure:7','governance:5','money:8'],
  'paper:rrr-answer-first-2026-11-28':['kos:1','kos:2','kos:4','kos:5','kos:6','solutions:6','ai-rights:2','education:6'],
  'paper:regional-intelligence-completion-2026-11-28':['money:1','governance:5','economy:7','kos:5','solutions:2'],
  'paper:regional-information-infrastructure':['ai:7','ai:8','ai:9','governance:5','education:6','history:6','kos:2','kos:4','kos:7','kos:8','media:1','media:3','media:4','media:5','media:6'],
