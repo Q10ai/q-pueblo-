@@ -136,7 +136,7 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "878686d0cd87528d1b5991238566b8991a7a71738fb5a47010f377a8cb40a62a"
+      "sha256": "feed3f5da023a7c818c985957a6a1557f4c4cd8eeb2f79bf6f6f93350ce541da"
     },
     {
       "file": "v2/now.html",
@@ -157,6 +157,10 @@
     {
       "file": "v2/research/project-falcon-2026-11-24.html",
       "sha256": "ca7675044fb434b5a9e73dec30392c27a220211be2aa8d39ddb4a1dc49b134e8"
+    },
+    {
+      "file": "v2/research/ecoasis-2026-11-30.html",
+      "sha256": "d073a4d251886c709a7779cec490adcf7e3ed480b59329abad3620921e3f34c0"
     },
     {
       "file": "v2/research/municipal-jail-2026-11-24.html",
