@@ -1,12 +1,42 @@
-November 26, 2026 · Developing research · Dated evidence review candidate
+November 26, 2026 · Updated November 30, 2026 · Developing research
 
 Pueblo Memorial Airport: leases, litigation and the future of aviation
 
-What happened to the hangar leases, what has the dispute cost, and what can other airports teach Pueblo about resolution?
+The mayor’s veto statement supplied November 30 adds the administration’s position to the Airport Users Group’s earlier report of a 5–2 Council approval of R11. The $4,374,289.92 fourteen-year gross rental differential is arithmetically correct, but is not a verified net taxpayer loss. Signed instruments, market appraisal, maintenance allocations, legal exposure and the official override agenda remain outstanding. This investigation preserves twelve comparative cases and seven resolution pathways.
 
 The answer so far
 
-The November 23 agenda, R11, lists lease templates for city-owned hangars at 430 and 449 Skyway Street. An Airport Users Group statement supplied November 26 reports a 5–2 approval, staff and tenant attorney participation, and a November 25 mayoral veto. The signed vote record, final agreement and veto objections remain unverified. The group's anticipated December 14 veto consideration date is not a confirmed agenda item. Separate from the reported veto, October 26 meeting reporting indicates three airport rules, standards and rates ordinances were postponed to December 14. No mayoral motive or violation is established.
+The November 23 agenda, R11, lists lease templates for city-owned hangars at 430 and 449 Skyway Street. An Airport Users Group statement supplied November 26 reports a 5–2 approval, staff and tenant attorney participation, and a November 25 mayoral veto. The signed vote record and final agreement remain unverified; see the November 30 update for the supplied mayoral objections. The group's anticipated December 14 veto consideration date is not a confirmed agenda item. Separate from the reported veto, October 26 meeting reporting indicates three airport rules, standards and rates ordinances were postponed to December 14. No mayoral motive or violation is established.
+
+NOVEMBER 30, 2026 UPDATE — MAYOR'S VETO AND FISCAL ANALYSIS
+
+What changed on November 30
+
+The mayor’s veto letter, supplied as text on November 30, cites Charter sections 3-21 and 4-10. She says the revised agreement allows repeated transfers or subleases for private gain while the city retains ownership, insurance and major maintenance obligations, and lacks a tenant obligation to bring facilities into code compliance. She previously supported a one-transfer limit. She disputes city responsibility for payments made to API or Jack Cox and reports a hangar door replacement exceeding $100,000 earlier in 2026. These are attributed claims, not independently audited findings. The earlier users group statement reports negotiations and a 5–2 vote; its claimed legacy rights and the city's position must both be assessed against actual instruments. Neither supplied statement has an authenticated public URL in this update. The signed veto, official vote, final lease and current court disposition are not independently verified.
+
+Fiscal reconciliation
+
+Mayor's figures: $18,366.60 proposed annual receipts versus $330,815.88 estimated annual market rent; difference $312,449.28. Over 14 years: $257,132.40 versus $4,631,422.32; difference $4,374,289.92 (94.45% of estimated market gross). These calculations assume constant rates, full collection and the stated horizon, not discounted value. The proposed receipts are about 5.55% of the estimated market figure. No independent appraisal or budget ledger is supplied.
+
+Reconcile the claim of free occupancy with positive annual receipts (ground rent versus building rent or fees); confirm square footage, actual commencement, expiration and escalation. Secondary accounts describe $0.35 per square foot, expiration in 2042, insurance changes and removal of an immediate code-compliance clause; these are reported terms, not verified clauses. Reconcile 2042 with the 14-year model. A contractual change does not automatically waive statutory fire/building requirements. Determine ownership of improvements, enforceable maintenance allocation, liability, reversion and insurance coverage.
+
+The earlier reported legal invoice balances and appropriations are distinct, not additive. The October 5 investigation reported outstanding balances of $136,709.95 in March, $302,101.59 in April and $496,284.56 in May. Verify invoices and payments; past sunk cost is not a prospective decision cost. Include avoidable future counsel, settlement, vacancy, transition and capital costs; do not count common costs twice.
+
+FAA obligations and taxpayer exposure
+
+FAA hangar-use guidance, compliance manual and grant assurances (linked below in the original research) distinguish aeronautical from non-aeronautical leases. Aeronautical rates generally recover airport costs and may be below fair market value; non-aeronautical rates generally require fair market value subject to exceptions. Verify which obligations and uses apply. Airport revenue is generally restricted to eligible airport or airport-system purposes. Increased airport income might reduce General Fund transfers, but gross market rent is not automatically available for unrelated municipal services. Establish the airport fund's actual subsidy, allowable revenue uses and operating/capital costs.
+
+Decision model and sensitivity
+
+Illustrative undiscounted incremental advantage of market leasing = 14 × ($330,815.88 × occupancy × achievable rate fraction − $18,366.60 − incremental annual cost) − additional one-time legal/transition cost. Only compare incremental costs relative to the negotiated alternative. Positive values favor market leasing on these limited assumptions, not on legal or economic grounds. Full occupancy and full rate with no incremental costs reproduces the mayor's differential. At 85% occupancy, 80% achievable rate, $50,000 incremental annual cost and $300,000 one-time cost, the advantage is $1,892,234.78. At 50% occupancy, 50% rate, $75,000 annual incremental costs and $500,000 one-time cost, it is -$649,276.82. Assumptions are hypothetical, not an airport forecast. For an actual decision use verified time-dependent cash flows, a disclosed discount rate, common horizon, legally achievable possession, maintenance reserve, risk ranges and residual asset value.
+
+Compare graduated rents, documented cost recovery, investment credits where legally supportable, transfer revenue-sharing, capped transfer rights and independent mediation with the existing seven pathways and twelve comparisons below. Test legal enforceability, consistent treatment, economic activity, vacancy, safety, capital condition and airport solvency. Do not treat modeled regional airport employment or business revenue as losses attributable to R11.
+
+Governance and evidence gates
+
+Charter section 3-21 provides a five-vote override threshold at the next regular meeting after veto; check the operative charter and formal notice. The reported original 5–2 approval is not a separate override. December 14 is the anticipated next regular meeting, not confirmation R11 will be heard or that any override occurred.
+
+Institutional evidence register: City Clerk — signed veto, roll call, final redlines and 2002 lease/amendments; Finance — independent market appraisal, airport fund transfers, payment ledger and lifecycle forecast; Aviation — condition assessments, occupancy, waitlist, repair and insurance records; Building and Fire — inspections and cure history; City Attorney — publicly releasable litigation status, expenses and authority; FAA — applicable grant obligations and restrictions; API and tenants — documented historical investments, assignments and claims. These are records held by responsible entities, not records that Q Pueblo claims to have acquired or requested. Preserve both perspectives, source dates and corrections; no conclusion of misconduct or preferred political outcome.
 
 Historical and legal reconstruction
 
@@ -20,7 +50,7 @@ January 22: federal complaint filed. February 6: preliminary injunction denied; 
 
 September–October: reported approval and October 13 reversal of Resolution 16441, a $300,000 transfer, by a 1–5 vote. The October 5 work-session agenda references state litigation; complete state case and current fee status needed.
 
-November 23–25: agenda item and reported passage/veto. Written objections and official disposition needed before determining the next action.
+November 23–25: agenda item and reported passage/veto. The November 30 update includes the supplied written objections; authenticated filing and official disposition remain needed.
 
 Authority and entity crosswalk
 
@@ -108,7 +138,7 @@ Illustrative planning milestones: first 30 days reconcile records and authority;
 
 Evidence gaps and update triggers
 
-Priority records: signed veto and objections, R11 vote and final lease/Schedule A, official December agenda, state case and updated federal fee docket, original lease and amendments, default and termination notices, inspection and cure evidence, signed counsel engagement, actual appropriations and payments, grant restrictions and FAA correspondence, rent comparables and tenancy records. Request nonprivileged public records and protect tenant personal information. Recheck upon publication of those documents or new decisions. Retain original provenance, amendments and corrections. No automatic monitoring is claimed. The stakeholder statement was supplied without a public URL; mayoral response has not been located in the November 26 recheck. The agenda, docket mirror and selected case and fiscal sources were reopened; not all original documents have been independently reviewed.
+Priority records: signed veto and objections, R11 vote and final lease/Schedule A, official December agenda, state case and updated federal fee docket, original lease and amendments, default and termination notices, inspection and cure evidence, signed counsel engagement, actual appropriations and payments, grant restrictions and FAA correspondence, rent comparables and tenancy records. Request nonprivileged public records and protect tenant personal information. Recheck upon publication of those documents or new decisions. Retain original provenance, amendments and corrections. No automatic monitoring is claimed. The stakeholder statement was supplied without a public URL; mayoral response had not been located in the November 26 recheck; a copy of the mayor's veto statement was supplied November 30 and is analyzed in the dated update. The agenda, docket mirror and selected case and fiscal sources were reopened; not all original documents have been independently reviewed.
 
 Connected research and reusable model
 
