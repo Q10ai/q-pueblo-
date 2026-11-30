@@ -1,0 +1,116 @@
+{
+  "schema": "qp.public-asset-accountability.v1",
+  "id": "QP-FIN-2026-1129",
+  "version": "1.0",
+  "edition": "2026-11-30",
+  "reviewBy": "2026-12-14",
+  "state": "living",
+  "publicSignals": {
+    "countScreenshots": 6,
+    "classification": "issue discovery, not findings",
+    "identitiesPublished": false
+  },
+  "financialFacts": {
+    "countyGolf2024": {
+      "operatingRevenue": 1531007,
+      "operatingExpenses": 1292447,
+      "operatingIncome": 238560,
+      "netPosition": -1667877,
+      "operatingCash": 340307,
+      "endingCash": 277275,
+      "source": "S1"
+    },
+    "district2025": {
+      "notes": 7613306,
+      "landOption": 457000,
+      "waterNotes": 1279828,
+      "annualRepaymentCap": 500000,
+      "source": "S2"
+    },
+    "county2027": {
+      "status": "preliminary",
+      "reductionTarget": 9810000,
+      "source": "S3,S4"
+    }
+  },
+  "openQuestions": [
+    "Full asset inventory and appraisals",
+    "Final county budget and actual savings",
+    "Current IGA and repayment capacity",
+    "Updated incorporation feasibility",
+    "Anonymized workforce and service impacts"
+  ],
+  "sources": [
+    {
+      "title": "Pueblo County 2024 ACFR, printed pp. 9, 24–26, 66",
+      "url": "https://county.pueblo.org/sites/default/files/2025-11/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202024.pdf"
+    },
+    {
+      "title": "Pueblo West 2025 ACFR, printed p. 26",
+      "url": "https://www.pueblowestmetro.us/Archive.aspx?ADID=114"
+    },
+    {
+      "title": "Pueblo County October 2026 financial outlook",
+      "url": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Financial%20Update%20Final.pdf"
+    },
+    {
+      "title": "Pueblo County preliminary 2027 budget",
+      "url": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf"
+    },
+    {
+      "title": "Pueblo West 2019 fiscal sustainability study",
+      "url": "https://www.pueblowestmetro.us/AgendaCenter/ViewFile/Item/2761?fileID=6240"
+    },
+    {
+      "title": "Pueblo West water agreement explanation, May 2026",
+      "url": "https://www.pueblowestmetro.us/Blog.aspx?IID=10"
+    },
+    {
+      "title": "Pueblo West Desert Hawk strategic plan",
+      "url": "https://pueblowestmetro.us/1751/3-Desert-Hawk-Golf-Course"
+    },
+    {
+      "title": "County budget directory",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget"
+    },
+    {
+      "title": "Pueblo West annual financial reports",
+      "url": "https://www.pueblowestmetro.us/548/Budget-and-Annual-Financial-Reports"
+    },
+    {
+      "title": "Desert Hawk management board",
+      "url": "https://pueblocounty.granicus.com/boards/w/0b77065d49fd192c/boards/39696"
+    }
+  ],
+  "related": [
+    {
+      "title": "Contracts & Public Assets",
+      "url": "/v2/research/contracts-public-assets.html"
+    },
+    {
+      "title": "County budget recovery",
+      "url": "/v2/research/county-budget-recovery-2026.html"
+    },
+    {
+      "title": "Desert Hawk financial statements",
+      "url": "/desert-hawk-public-finances.html"
+    },
+    {
+      "title": "Fiscal recovery alternatives",
+      "url": "/v2/fiscal-recovery-2026-11-28.html"
+    },
+    {
+      "title": "Public money",
+      "url": "/v2/kos/money.html"
+    },
+    {
+      "title": "County pension and workforce",
+      "url": "/county-pension-and-workforce.html"
+    },
+    {
+      "title": "Municipal jail",
+      "url": "/v2/research/municipal-jail-2026-11-24.html"
+    }
+  ],
+  "publicationBoundary": "Public-source synthesis only; no individual allegations, automated collection or official determinations."
+}
