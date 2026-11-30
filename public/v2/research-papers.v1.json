@@ -1175,6 +1175,73 @@
           "url": "https://doi.org/10.6028/NIST.AI.600-1"
         }
       ]
+    },
+    {
+      "id": "paper:mycolorado-cybersecurity-2026-11-30",
+      "title": "myColorado cybersecurity incident: what Pueblo residents need to know",
+      "url": "/v2/research/mycolorado-cybersecurity-2026-11-30.html",
+      "edition": "2026-11-30",
+      "editionMeaning": "Dated state disclosure and historical audit review",
+      "status": "Active incident; editorial candidate",
+      "collections": [
+        "living",
+        "curated",
+        "pages"
+      ],
+      "abstract": "Colorado reports unauthorized access to uploaded myColorado documents and about 100,000 affected users statewide. The app was offline in the November 28 update; individual notices were expected to start November 30. Local victim counts are unavailable. This dated review connects resident protection, service continuity, historical cybersecurity audit findings and legislative oversight.",
+      "keywords": "myColorado digital ID cyber cybersecurity breach identity theft passport password data privacy credit freeze Pueblo state audit OIT outage notification assistance",
+      "text": "myColorado cybersecurity incident: what Pueblo residents need to know\n\nEdition 2026-11-30.1 | Editorial review candidate\n\nABSTRACT\nColorado reports unauthorized access to uploaded myColorado documents and about 100,000 affected users statewide. The app was offline in the November 28 update; individual notices were expected to start November 30. Local victim counts are unavailable. This dated review connects resident protection, service continuity, historical cybersecurity audit findings and legislative oversight.\n\nProtect your identity now\nUse physical ID and official agency alternatives. Change reused passwords, particularly on email, banking and mobile accounts; use unique passwords and multifactor authentication. Consider free credit freezes, monitor accounts and report identity misuse at IdentityTheft.gov. Freezes do not prevent all fraud. Verify notices independently at myColorado.gov, and never send private documents, passwords or verification codes to Q Pueblo. [1,8–11]\n\nTimeline and current status\nNov. 18: OIT detected abnormal activity and suspended the app. Nov. 23: public disclosure, initial 50,000–150,000 potential affected individuals. Nov. 25: about 100,000 estimated, uploaded documents identified as principal category. Nov. 28: individual notices expected to start Nov. 30. Reviewed Nov. 30: restoration date and notification completion unverified. Five days between detection and disclosure warrants explanation but is not proof of a statutory violation. [1–3,12]\n\nData scope\nState identifies uploaded PDFs and photographs such as passports, registrations and insurance cards; it says payment data was not involved. Passwords, other credentials, document-specific Social Security numbers, copying or exfiltration scope and root cause are not conclusively resolved in the reviewed disclosures. Document categories do not establish individual exposure. [1,3]\n\nPueblo County impact and uncertainty\nNo confirmed county victim count. An illustration only: multiplying the statewide low, revised central and initial high counts by 169,277 / 6,012,561 (July 2025 Census populations) yields roughly 1,408 / 2,815 / 4,223. This assumes equal per-resident exposure, which is untested. Actual app uptake and document use may differ. These are hypothetical scenarios, not local victim estimates or confidence bounds; do not allocate assistance solely from them. [1,2,6,7]\n\nAudit and legislative accountability\nThe January 2026 audit assessed 71 prior recommendations as of June 30, 2025: 10 implemented, 53 partially implemented and 8 not implemented. SB26-185 creates additional security reporting and legislative audit mechanisms. Neither establishes incident causation or the November 2026 status of specific controls. Seek non-sensitive incident-specific remediation evidence and independent testing results. [4,5]\n\nAccess to public services\nUse myDMV for licensing and registration and Colorado PEAK for benefits. For air travel use acceptable physical ID and check current TSA rules. Libraries and human services could offer accessible navigation and referrals, subject to capacity and privacy safeguards. No local breach-specific program is established by this review. [1,10,11]\n\nRegional roles and public costs\nOIT leads state response; state auditors and legislators provide oversight. City and county can inventory dependent services; police and sheriff can route fraud reports; libraries, colleges and banks could assist residents. These are proposed roles, not commitments. Separately track authorized remediation, actual payments, insurance recovery and resident assistance. Costs remain unknown.\n\nUnresolved evidence and oversight questions\nSeek aggregate county counts, notification completion, non-sensitive root cause, independent restoration testing, audit applicability, continuity arrangements, insurance and remediation costs and assistance terms. Q Pueblo provides research and links; residents and agencies retain responsibility for obtaining records and decisions. No sensitive logs or private victim information belong in the public repository.\n\nResilient infrastructure and metrics\nCompare data minimization, optional device-held credentials, selective disclosure, retention limits, independent validation and permanent physical alternatives. These are proposed designs, not current system facts. Test revocation, device loss, recovery, accessibility, vendor outage and restore integrity. Track containment and notice intervals, service alternatives, restore tests, aggregate assistance demand and costs. Preserve consent, choice, audit and rollback.\n\nLiving record\nEdition 2026-11-30.1; next manual recheck due December 1. A due date is not automated monitoring. Append corrections rather than overwriting historical editions. No personal data collection, autonomous alerts, twin activation or public KOS activation. Human editorial review and exact release verification are pending.\n\nSOURCES\n[1] myColorado official November 28 update and FAQ: https://mycolorado.gov/\n[2] OIT November 23 statement (republished): https://www.pubt.io/view/AC0ADAEF9F426D6F1FE31D6B96EAD3FEACB8ADAC\n[3] OIT November 25 update (republished): https://pubt.io/view/3171EC6B1F1D32E9EC2EDA81C371220CD4BD4263\n[4] State Auditor January 2026 cybersecurity audit 2551P-IT: https://content.leg.colorado.gov/content/cybersecurity-resiliency-public-report\n[5] Colorado SB26-185: https://leg.colorado.gov/bills/sb26-185\n[6] Census QuickFacts Pueblo County: https://www.census.gov/quickfacts/fact/table/pueblocountycolorado/POP715224\n[7] Census QuickFacts Colorado: https://www.census.gov/quickfacts/table/PST045216/08\n[8] FTC identity theft recovery: https://identitytheft.gov/\n[9] USA.gov credit freezes: https://www.usa.gov/credit-freeze\n[10] Colorado DMV: https://mydmv.colorado.gov/\n[11] Colorado PEAK benefits: https://peak.my.site.com/\n[12] KOAA November 30 reporting: https://www.koaa.com/news/local-news/mycolorado-app-users-to-be-notified-monday-if-information-was-breached-after-security-incident\n",
+      "download": "/v2/research/mycolorado-cybersecurity-2026-11-30.txt",
+      "sources": [
+        {
+          "title": "myColorado official November 28 update and FAQ",
+          "url": "https://mycolorado.gov/"
+        },
+        {
+          "title": "OIT November 23 statement (republished)",
+          "url": "https://www.pubt.io/view/AC0ADAEF9F426D6F1FE31D6B96EAD3FEACB8ADAC"
+        },
+        {
+          "title": "OIT November 25 update (republished)",
+          "url": "https://pubt.io/view/3171EC6B1F1D32E9EC2EDA81C371220CD4BD4263"
+        },
+        {
+          "title": "State Auditor January 2026 cybersecurity audit 2551P-IT",
+          "url": "https://content.leg.colorado.gov/content/cybersecurity-resiliency-public-report"
+        },
+        {
+          "title": "Colorado SB26-185",
+          "url": "https://leg.colorado.gov/bills/sb26-185"
+        },
+        {
+          "title": "Census QuickFacts Pueblo County",
+          "url": "https://www.census.gov/quickfacts/fact/table/pueblocountycolorado/POP715224"
+        },
+        {
+          "title": "Census QuickFacts Colorado",
+          "url": "https://www.census.gov/quickfacts/table/PST045216/08"
+        },
+        {
+          "title": "FTC identity theft recovery",
+          "url": "https://identitytheft.gov/"
+        },
+        {
+          "title": "USA.gov credit freezes",
+          "url": "https://www.usa.gov/credit-freeze"
+        },
+        {
+          "title": "Colorado DMV",
+          "url": "https://mydmv.colorado.gov/"
+        },
+        {
+          "title": "Colorado PEAK benefits",
+          "url": "https://peak.my.site.com/"
+        },
+        {
+          "title": "KOAA November 30 reporting",
+          "url": "https://www.koaa.com/news/local-news/mycolorado-app-users-to-be-notified-monday-if-information-was-breached-after-security-incident"
+        }
+      ]
     }
   ]
 }
