@@ -35,5 +35,19 @@ function updates(ledger,q,topic,docs=[]){
  const routes=new Set(docs.filter(d=>d?.url).map(p=>p.url.split('#')[0]));
  return (ledger?.updates||[]).filter(r=>Array.isArray(r.routes)&&(r.routes.some(u=>routes.has(u.split('#')[0])&&u.includes('/research/'))||aliases[r.id]?.test(norm(q+' '+topic)))).slice(0,4);
 }
-const api={rank,loadPapers,updates};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
+function questionChoices(topic){
+ const t=String(topic||'Pueblo').slice(0,100),n=norm(t);
+ if(/jail|detention/.test(n))return ['What happened with the municipal jail agreement?','What would jail beds cost Pueblo?','What are the alternatives to detention?','What crime and public safety data is available?'];
+ if(/housing|homeless|veteran/.test(n))return ['What services are available for '+t+'?','What does the research show about '+t+'?','What assistance and housing options are documented?','What evidence is missing about '+t+'?'];
+ if(/budget|fiscal|finance/.test(n))return ['What is the budget gap for '+t+'?','What cuts and alternatives are documented for '+t+'?','What is proposed versus approved for '+t+'?','How might services be affected by '+t+'?'];
+ return ['What does Q Pueblo know about '+t+'?','Why does '+t+' matter to residents?','What are the costs and decisions about '+t+'?','What options and outcomes are documented for '+t+'?'];
+}
+function questionHelp(doc,topic){
+ const d=doc.createElement('details');d.className='qp-question-help';
+ const s=doc.createElement('summary');s.textContent='Need help? Choose a suggested question';d.append(s);
+ const ul=doc.createElement('ul');
+ for(const q of questionChoices(topic)){const li=doc.createElement('li'),a=doc.createElement('a');a.textContent=q;a.href='/v2/kos/ask.html?q='+encodeURIComponent(q.slice(0,180))+'&topic='+encodeURIComponent(String(topic||'').slice(0,180));li.append(a);ul.append(li);}
+ d.append(ul);return d;
+}
+const api={rank,loadPapers,updates,questionChoices,questionHelp};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
 })(typeof window==='undefined'?globalThis:window);

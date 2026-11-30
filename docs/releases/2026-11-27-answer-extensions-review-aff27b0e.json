@@ -1,0 +1,54 @@
+{
+  "schema": "qp.release-source-review-receipt.v1",
+  "sourceCommit": "aff27b0ee63ea52ab1d49aab8b307dcf3ed3fa1a",
+  "reviewDate": "2026-11-27",
+  "scope": "Assistant-assisted targeted source and public-boundary review for the owner's explicit instruction to publish the exact tested consolidated release. Not an independent comprehensive factual, privacy, legal or professional certification. No claim of completed review of every public sentence or investigation.",
+  "checks": [
+    "Compared candidate against last production-readback revision; 14 changed files, including one existing release-control record. Ten-summary publication mode and issue identities unchanged. Reviewed answer projections, Qified products, typed source/entity/issue mappings, public-scope rephrasing and packaging. Related records do not establish authority or independent corroboration.",
+    "Reopened official October county presentation; visually inspected slides 6–9. It supports $46.33M sheriff preliminary, $4.89M reductions, $41.44M after, $9.81M total reductions, $121.40M expenditures, $122.67M resources, reported $1.26M surplus (rounded), $2.16M projected ending balance and $7M anticipated asset sale plus $15M anticipated COP. These are proposal amounts, not adopted budget, layoff counts, or closed transactions.",
+    "Reopened Pueblo Ledger November 14 budget article and City Finance and ACFR directories. The reported city proposal figures support the arithmetic and reserve breakdown. The 37.6 MB primary budget PDF exceeded retrieval limit; final signed ordinance and account-level ledger remain unverified. Colorado Record November 24 meeting summary reports 5–2 passage on reconsideration but explicitly labels its AI-assisted reporting potentially erroneous; not official roll call.",
+    "Rechecked county November priorities page: approximately $18M watershed grant agreement accepted September 24, not completed work or payment. Sheriff official July 11 transition announcement and KOAA report support move and design bed count, not staffed availability. September 14 City wastewater update and August 28 KRDO report distinguish approximately 3M gallon flow discrepancy and reported 4.25M gallon spill estimate; no current water safety finding.",
+    "Other numerical and historical findings retain earlier dated research basis; no comprehensive independent re-verification claimed. Generated answer products carry source-boundary notices; exact authored research editions preserved. Public source URLs and earlier associations are not blanket verification. Scope rephrasing does not equal completion of investigations.",
+    "Inspected relevant same-origin browser delivery and download code; no new external model, secret handling, intake endpoint, automatic publishing authority or live research activation. Optional email is user-sent, not a confidential channel. No independent privacy or security certification claimed.",
+    "Exact candidate six CI workflows passed; 228 tests passed, 0 failed; 229 question entrances, 211 answer-extension routes, 250 scope rephrasings, 31 specific mapped routes; source scan 231 HTML pages, 101 flagged for subsequent editorial assessment (not post-projection defect count). Local package readback 635 files, zero mismatches. Merge commit has no file differences from exact tested head. Not production readback."
+  ],
+  "sources": [
+    "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+    "https://county.pueblo.org/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf",
+    "https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county/",
+    "https://www.pueblo.us/92/Finance",
+    "https://www.pueblo.us/178/Annual-Comprehensive-Financial-Report",
+    "https://coloradorecord.org/pueblo/meetings/2026-11-24-city-council-regular-session-nov-24-2026-46d081be-235d-4caa-881a-1e833d677333",
+    "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working",
+    "https://www.sheriff.co.pueblo.co.us/m/newsflash/Home/Detail/637",
+    "https://www.koaa.com/news/local-news/pueblo-county-sheriffs-office-successfully-transfers-inmates-to-new-facility",
+    "https://www.pueblo.us/m/newsflash/home/detail/5002",
+    "https://krdo.com/news/2026/08/28/around-4-25-million-gallons-of-untreated-sewage-enter-arkansas-river-near-pueblo/"
+  ],
+  "engineering": {
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/46103868676/artifacts/15245664736",
+    "digest": "sha256:ea736df0a69b7d8f52bcd9142cffb527a06f8ba327f1041d96d8ce655db3184e",
+    "allSixWorkflowsPassed": true,
+    "testsPassed": 228,
+    "localReadbackFiles": 635,
+    "localReadbackMismatches": 0,
+    "browserRun": "https://github.com/Q10ai/q-pueblo-/actions/runs/46103868543",
+    "mergeCommit": "dc1b38f058fecc804909f4052af33d3ae5d734e1"
+  },
+  "rollback": {
+    "commit": "4476772b16f224582a10620f505fde2e30b42fc6",
+    "lastLiveReadbackUTC": "2026-11-28T03:29:58Z",
+    "artifact": "https://github.com/Q10ai/q-pueblo-/actions/runs/46103046621/artifacts/15246407842",
+    "digest": "sha256:078403e99b80f22e1617eb3a914251481c82ac7c894c189a71fb21aa49c77b11",
+    "verifiedFiles": 622,
+    "mismatches": 0,
+    "currentLiveMarker": "Direct observer retrieval unavailable; protected workflow must confirm live revision before deploy."
+  },
+  "ownerDecision": "Owner explicitly instructed publication of the consolidated release after being informed of exact revision, test results, remaining editorial scope and inactive live KOS service. Accountable roles carried from previous release record; no separately performed independent human review is asserted.",
+  "remaining": [
+    "Full editorial review of source flags and actual missing investigations",
+    "Expand evidence-grounded crosswalk coverage beyond initial mapped routes",
+    "Configure authorized upstream research processor, rate and cost bindings; live research stays off",
+    "Exact production readback after protected deployment"
+  ]
+}

@@ -96,6 +96,8 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:rrr-answer-first-2026-11-28':['kos:1','kos:2','kos:4','kos:5','kos:6','solutions:6','ai-rights:2','education:6'],
+ 'paper:regional-intelligence-completion-2026-11-28':['money:1','governance:5','economy:7','kos:5','solutions:2'],
  'paper:regional-information-infrastructure':['ai:7','ai:8','ai:9','governance:5','education:6','history:6','kos:2','kos:4','kos:7','kos:8','media:1','media:3','media:4','media:5','media:6'],
  'paper:regional-information-sovereignty':['ai:7','ai:8','ai:9','governance:5','education:6','kos:2','kos:4','kos:7','kos:8','media:1','media:3','media:4','media:5','media:6'],
  'paper:library-ai-governed-intelligence':['ai:2','ai:3','ai:4','ai:5','ai:7','ai:8','ai:9','ai-rights:1','ai-rights:2','ai-rights:3','ai-rights:5','ai-rights:6','education:6','governance:5','governance:7','governance:10','kos:2','kos:4','kos:5','solutions:6'],
@@ -168,7 +170,7 @@ const chapterTargets=[
  ['ai-learn','AI infrastructure, energy and water','ai-infrastructure',['energy:4','infrastructure:8']]
 ];
 
-export function projectKnowledge({sourceRoot,stageRoot,read,write}){
+export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuthoredPapers=[]}){
  const canonical=readJSON(sourceRoot,'data/qp-current-reports.json'),earlier=readJSON(sourceRoot,'data/qp-living-research-discovery-2026-11-19.json');
  const subjects=readJSON(sourceRoot,'v2/subjects.v1.json').subjects;
  const topicMap=new Map();
@@ -261,7 +263,8 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
   register({id:'paper:living-gap-'+g.key.replace(':','-'),title:g.title,summary:g.answer,body,status:'Public research synthesis and educational reference, 2026-11-25. Dated findings, source boundaries and unresolved evidence retained. Not independent certification.',edition:gapEdition.edition,sourcePath:'v2/research/gap-closure.v1.json#'+g.key,sourceHash:sha(JSON.stringify(g)),refs,targets:[g.key],kind:'gap-closure-research',originalRoute:g.originalRoute});
  }
 
- for(const r of readJSON(sourceRoot,'v2/research-papers.v1.json').papers){
+ const authoredRows=[...readJSON(sourceRoot,'v2/research-papers.v1.json').papers,...additionalAuthoredPapers];
+ for(const r of authoredRows){
   assert(authored[r.id]?.every(t=>topicMap.has(t)),'Unmapped authored research '+r.id);
   all.push({record:r,targets:authored[r.id],primary:false});
  }
@@ -291,7 +294,7 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
     const ref=main?' id="knowledge-'+esc(r.id.replace(/^paper:/,''))+'"':'';
     const detail=main?'<details><summary>Read the complete available research edition</summary><div class="qp-authored-body">'+esc(r.text)+'</div></details>':'';
     const original=r.originalRoute?'<a href="'+esc(r.originalRoute)+'">Earlier source edition</a> · ':'';
-    return '<div class="qp-knowledge-reading"'+ref+'><h4>'+esc(r.title)+'</h4><p class="micro">'+esc(r.edition)+' · '+esc(r.status)+'</p><p>'+esc(r.abstract)+'</p>'+detail+'<p class="qp-knowledge-actions">'+(main?'':'<a href="'+esc(r.url)+'">Complete research</a> · ')+original+'<a href="'+esc(r.download)+'" download>Download research</a> · <a href="'+exact+'">Open exact finding in KOS</a></p></div>';
+    return '<div class="qp-knowledge-reading"'+ref+'><h4>'+esc(r.title)+'</h4><p class="micro">'+esc(r.edition)+' · '+esc(r.status)+'</p><p class="qp-story-summary"><strong>Abstract.</strong> '+esc(r.abstract)+'</p>'+detail+'<p class="qp-knowledge-actions">'+(main?'':'<a href="'+esc(r.url)+'">Complete research</a> · ')+original+'<a href="'+esc(r.download)+'" download>Download research</a> · <a href="'+exact+'">Open exact finding in KOS</a></p></div>';
    }).join('');
    const marker='<article id="'+target.anchor+'" class="kos-topic-panel"><h3>'+esc(target.title)+'</h3>';
    // Entity spelling in existing HTML can differ; use exact anchor and heading span.
@@ -311,7 +314,7 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write}){
  write('v2/research/knowledge-editions.v1.json',JSON.stringify(registry)+'\n');
  const receipt={schema:'qp.public-knowledge-projection-receipt.v1',canonicalEditions:canonical.reports.length,livingEditions:earlier.rows.length,existingAuthoredPapers:all.filter(x=>!x.primary&&!x.record.id.startsWith('paper:aspen-')).length+1,aspenPacketEditions:all.filter(x=>!x.primary&&/^paper:aspen-.+-\d+$/.test(x.record.id)).length,supplementalEditions:supplemental.length,archivedCaseEditions:oldCase.caseSummaries.length,chapterEditions:chapterTargets.length,duplicateQifiedEditionsPreservedByCanonical:qified.reports.length,gapClosureEditions:gapEdition.records.length,editionIntegrityRecords:integrity.length,subjectCount:subjects.length,mappedSubtopics:topicCount,allSubtopics:subjects.reduce((n,s)=>n+s.subtopics.length,0),renderedPlacements:rendered,distinctEditionIdentities:all.length,privateFilesImported:false,toolsReactivated:false,unmappedSubtopics:[...topicMap.entries()].filter(([key])=>!perTopic.has(key)).map(([key,v])=>({id:key,title:v.title,url:'/'+v.file+'#'+v.anchor})),recordedEditions:receipts,boundary:'Counts overlap as investigations; only edition identities are distinct. Historical text is not fresh verification. All navigation subtopics have a mapped reading; source gaps, unavailable private originals, further analytical depth and dynamic tools remain separate recovery work.'};
  // Preserve the seven-paper count from the actual registry, not the title heuristic.
- receipt.existingAuthoredPapers=readJSON(sourceRoot,'v2/research-papers.v1.json').papers.length;
+ receipt.existingAuthoredPapers=authoredRows.length;
  write('v2/research/knowledge-projection-receipt.v1.json',JSON.stringify(receipt,null,2)+'\n');
  console.log('Q_PUEBLO_KNOWLEDGE_PROJECTION '+JSON.stringify({...receipt,recordedEditions:undefined}));
  return receipt;

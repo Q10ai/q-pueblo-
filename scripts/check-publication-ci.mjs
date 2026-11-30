@@ -3,6 +3,8 @@
 // main-branch workflows. Inventory-only repairs may otherwise omit browser and
 // Pages validation runs. A new candidate must obtain its own exact-SHA results;
 // earlier green runs cannot be transferred to a repaired revision.
+// The guided-homepage audit repair is a release candidate too: this shared
+// trigger ensures the otherwise path-filtered v2 and Pages checks run together.
 const sha=process.env.QP_SOURCE_SHA,token=process.env.GH_TOKEN;
 if(!/^[a-f0-9]{40}$/.test(sha||'')||!token)throw Error('Exact source revision and read-only GitHub token required');
 const required=['validate-v2-rebuild.yml','browser-audit.yml','validate.yml','launch-checks.yml','pages-deployment.yml'];

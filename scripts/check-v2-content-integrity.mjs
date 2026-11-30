@@ -66,3 +66,19 @@ fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(path.join(dir,"v2-review-queue.json"),JSON.stringify({schema:"qp.v2.review-queue.v1",asOf:latest,queue},null,2)+"\n");
 fs.writeFileSync(path.join(dir,"v2-readiness.json"),JSON.stringify(report,null,2)+"\n");
 console.log(JSON.stringify({result:report.verdict,entrances:26,issues:10,uniqueSources:sourceURLs.size,overdue,soonestReviewDue:queue[0]?.reviewDue},null,2));
+
+// Research-assignment detection is a review aid, not an automatic rewrite.
+// Scan the complete public HTML source tree; retain only paths/counts in CI artifacts.
+const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):e.isFile()&&e.name.endsWith('.html')?[path.join(dir,e.name)]:[]);
+const publicRoot=path.resolve('public');
+const candidates=walk(publicRoot).map(file=>{
+ const source=fs.readFileSync(file,'utf8').replace(/<(?:script|style|nav|footer|header)\b[^>]*>[\s\S]*?<\/(?:script|style|nav|footer|header)>/gi,' ');
+ const main=source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||'';
+ const blocks=[...main.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>m[1].replace(/<[^>]*>/g,' ').trim());
+ const flags=blocks.filter(p=>/^(?:reconcile|retrieve|trace|obtain|compare|request|confirm|verify|stress-test|reconstruct|itemize|evaluate|establish|track|audit|examine)\b/i.test(p)).length;
+ return {route:path.relative(publicRoot,file).replaceAll(path.sep,'/'),candidateInstructionParagraphs:flags};
+});
+const flagged=candidates.filter(x=>x.candidateInstructionParagraphs>0).sort((a,b)=>b.candidateInstructionParagraphs-a.candidateInstructionParagraphs||a.route.localeCompare(b.route));
+const researchAudit={schema:'qp.answer-first.editorial-review-queue.v1',asOf:latest,scope:'Public HTML source only; not rendered-page review or a factual audit',pagesScanned:candidates.length,pagesFlagged:flagged.length,rows:flagged,automaticRewriting:false,requiresEditorialReview:true,warning:'Educational instructions, safety guidance and historical text may be legitimate; a flag is not proof of a defect.'};
+fs.writeFileSync(path.join(dir,'answer-first-review-queue.json'),JSON.stringify(researchAudit,null,2)+'\n');
+console.log(JSON.stringify({answerFirstPagesScanned:candidates.length,answerFirstPagesFlagged:flagged.length,automaticRewrite:false}));
