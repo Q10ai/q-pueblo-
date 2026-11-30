@@ -1,0 +1,66 @@
+The cost of public governance: Pueblo County, Pueblo West and Desert Hawk
+
+Living synthesis · 2026-11-30 · QP-FIN-2026-1129
+
+Public concern about spending, county property and Desert Hawk exposes a regional accountability question: how can governments preserve services while managing debt and public assets? Existing audited research establishes $7,613,306 in district-side golf-course loans plus a $457,000 land option at year-end 2025, while county 2024 statements report positive golf operating income. The county's preliminary 2027 General Fund reductions are $9.81 million. This living synthesis separates public signals, historical audits, proposals, simulations and unknowns.
+
+PUBLIC SIGNALS AND EVIDENCE BOUNDARY
+
+A supplied resident post and six follow-up screenshots from the November 29–30 research intake raise concerns about fiscal responsibility, Desert Hawk, two county property purchases, potential incorporation, law-enforcement continuity, workforce reductions, transition coordination and hostile or anonymous participation. These are issue-discovery signals, not representative polling or independent proof. Names and personal allegations are omitted. The second building remains unidentified. No misconduct, favoritism or bankruptcy finding is made.
+
+COUNTY FISCAL HISTORY
+
+The October 2026 county outlook reports governmental capital spending of $10.9M, $21.2M, $36.8M and $118.8M for 2021–24, and annual debt service of $9M, $9.7M, $17M and $19.8M respectively. Marijuana tax revenue declined from $14.3M in 2021 to an unaudited $5.4M in 2025. The county attributes pressure to debt, revenue decline and costs; this does not establish fault by an individual or prove that capital investment was wasteful. Reconstruct approvals, financing, actual payments, delivered outcomes and forecasts for 2011–27. [S3; prior chat synthesis; confirm original tables before consequential reuse.]
+
+BUDGET AND SERVICE CAPACITY
+
+The existing county budget research reports preliminary FY2027 General Fund resources of $122.67M, expenditures $121.40M, $9.81M reduction targets and a reported $1.26M surplus (rounded). The sheriff reduction target is about $4.89M. The forecast assumes $7M asset-sale and $15M financing receipts in 2026; these are not confirmed cash receipts. Track final adoption, vacancies, service measures and realized savings. County and district funds are legally distinct. [S3,S4,S8; existing county budget paper.]
+
+DESERT HAWK: TWO FINANCIAL PERSPECTIVES
+
+County 2024 golf enterprise statements report $1,531,007 operating revenue, $1,292,447 operating expenses, $238,560 operating income, negative $1,667,877 net position, $340,307 operating cash flow, $45,322 transfers in, $580,000 original financing principal repaid and $277,275 ending cash. Original acquisition refinancing was retired in 2024. Separate loans survive. District 2025 notes: $6,078,478 operating/debt service, $255,000 capital and other advances, $1,279,828 historical water loans; total $7,613,306. Add the distinct $457,000 land option for $8,070,306 recorded exposure. Do not add overlapping county-side liabilities to the district receivable. Historical water loans are not an ordinary delinquent water bill; district reports payment under agreement terms since 2011. Positive operating income does not prove full lifecycle solvency. [S1,S2,S6,S7]
+
+REPAYMENT AND LIFECYCLE OPTIONS
+
+The agreement conditions repayment on excess cash and caps applicable annual payments at $500,000. At constant payments of $50k, $100k, $200k, $250k and $500k, the notes require 153, 77, 39, 31 and 16 annual payments respectively. Zero available cash yields no modeled end date. Excludes the land option and new advances; not an approved payment schedule. Compare retention with reinvestment, amended IGA, unified ownership, concession, sale or alternate land use after independent appraisal, legal restrictions, water costs, capital needs and public recreation value. Recoveries to the district Water Fund are not automatically county General Fund resources. [S1,S2,S7]
+
+COUNTY ASSETS AND CONTRACTS
+
+Review the former Wells Fargo building (201 W. 8th St.; prior synthesis identifies about $5.5M acquisition in 2020, original instrument still needed), judicial complex, jail, administrative and Human Services facilities, vacant land, leased properties and fleet. These are research categories, not a verified surplus inventory. Register owner, acquisition and approval, financing, restrictions, occupancy, actual cost, valuation, public value, maintenance, disposition and replacement costs. Net sale proceeds equal sale price minus settlement costs, transaction/remediation costs and restricted proceeds (deduplicate). Distinguish one-time cash from recurring savings. [S1,S3,S4; existing Contracts & Public Assets guide.]
+
+PUEBLO WEST GOVERNANCE AND PUBLIC SAFETY
+
+The 2019 study modeled unmodified district, sustainable district and incorporation alternatives, with illustrative monthly property taxes of $31.22, $60.93 and $71.99 on a $259,000 property. Mill levies were 20.2300, 39.4848 and 46.6484. These are historical assumptions, not current projections; original study must be checked for tax scope and additional sales taxes. County sheriff coverage does not automatically cease without incorporation. Compare present service arrangements, enhanced shared services, incorporation and an independent police model against current taxable base, staffing, reserves, transition and legal requirements. Financial stress does not itself establish Chapter 9 eligibility. [S5]
+
+WORKFORCE, RESIDENTS AND PUBLIC TRUST
+
+Budget reduction targets are not layoffs counts. Review anonymized selection criteria, before/after positions, statutory duties, realized savings, transition and service impacts. Preserve privacy and right of correction; no names or unverified individual allegations published. Model conditional effects on public safety, retiree healthcare, water affordability, roads, and household access rather than attributing every problem to one cause.
+
+RECOVERY LABORATORY AND EVIDENCE REQUIREMENTS
+
+Compare administrative consolidation, contract renegotiation, property operating savings, debt-service restructuring, non-personnel reductions and additional recurring net revenue. One-time asset proceeds stay separate. Residual recurring target = max(0, $9.81M minus independently validated net recurring improvement). Start hypothetical inputs at zero. Prevent double counting and include transition expenses, lost revenue, service levels and fund restrictions. Debt-service relief can increase total long-term cost. No savings estimate or recommendation is asserted.
+
+LIVING RESEARCH, KOS AND TSLP
+
+Use stable ID QP-FIN-2026-1129; version 1.0; intake November 29–30; source editions retained. Reopen at final county budget, next audited reports, any IGA change, disposal, updated incorporation analysis or verified personnel/service records. Review due December 14, 2026; expiry marks source freshness, not deletion or suppression of available knowledge. Cross-reference contracts/assets, county budget, Desert Hawk, public safety, workforce, water and regional finance. Q provides public-source research and conditional models, not official audits, records acquisition, administrative decisions or automatic actions. Unknown remains unknown.
+
+RELATED RESEARCH
+Contracts & Public Assets: https://qpueblo.pages.dev/v2/research/contracts-public-assets.html
+County budget recovery: https://qpueblo.pages.dev/v2/research/county-budget-recovery-2026.html
+Desert Hawk financial statements: https://qpueblo.pages.dev/desert-hawk-public-finances.html
+Fiscal recovery alternatives: https://qpueblo.pages.dev/v2/fiscal-recovery-2026-11-28.html
+Public money: https://qpueblo.pages.dev/v2/kos/money.html
+County pension and workforce: https://qpueblo.pages.dev/county-pension-and-workforce.html
+Municipal jail: https://qpueblo.pages.dev/v2/research/municipal-jail-2026-11-24.html
+
+SOURCES (carried forward from prior research; not independently re-downloaded in this integration)
+S1: Pueblo County 2024 ACFR, printed pp. 9, 24–26, 66: https://county.pueblo.org/sites/default/files/2025-11/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202024.pdf
+S2: Pueblo West 2025 ACFR, printed p. 26: https://www.pueblowestmetro.us/Archive.aspx?ADID=114
+S3: Pueblo County October 2026 financial outlook: https://county.pueblo.org/sites/default/files/2026-10/2027%20Financial%20Update%20Final.pdf
+S4: Pueblo County preliminary 2027 budget: https://county.pueblo.org/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf
+S5: Pueblo West 2019 fiscal sustainability study: https://www.pueblowestmetro.us/AgendaCenter/ViewFile/Item/2761?fileID=6240
+S6: Pueblo West water agreement explanation, May 2026: https://www.pueblowestmetro.us/Blog.aspx?IID=10
+S7: Pueblo West Desert Hawk strategic plan: https://pueblowestmetro.us/1751/3-Desert-Hawk-Golf-Course
+S8: County budget directory: https://county.pueblo.org/budget-and-finance-department/2027-budget
+S9: Pueblo West annual financial reports: https://www.pueblowestmetro.us/548/Budget-and-Annual-Financial-Reports
+S10: Desert Hawk management board: https://pueblocounty.granicus.com/boards/w/0b77065d49fd192c/boards/39696

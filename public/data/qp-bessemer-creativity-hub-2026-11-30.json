@@ -1,0 +1,104 @@
+{
+  "id": "QP-CD-BESSEMER-ARTS-20261130",
+  "version": "0.1",
+  "asOf": "2026-11-30",
+  "reviewBy": "2026-12-30",
+  "title": "Bessemer Creativity Hub",
+  "status": "community_proposal_unapproved",
+  "source": {
+    "type": "community_submission",
+    "author": "unverified",
+    "originalUrl": null,
+    "received": "2026-11-30",
+    "rights": "paraphrase_only"
+  },
+  "location": {
+    "name": "Swartz Block / Odd Fellows Hall",
+    "address": "1143 East Evans Avenue, Pueblo, Colorado",
+    "ownership": null,
+    "availability": null,
+    "parcelEligibility": null
+  },
+  "description": "Graduate-class concept for a gallery, affordable rental studios, shared arts classroom, café and outdoor creative space; inspired by Elizabeth Currid's The Warhol Economy.",
+  "topics": [
+    "creative economy",
+    "historic preservation",
+    "community development",
+    "PURA",
+    "environmental health",
+    "youth access",
+    "accessibility",
+    "public finance"
+  ],
+  "sources": [
+    {
+      "name": "Historic Pueblo register",
+      "url": "https://www.historicpueblo.org/historic-places/pueblo-register-of-historic-places",
+      "supports": "building name and address"
+    },
+    {
+      "name": "PURA Colorado Smelter Urban Renewal Area",
+      "url": "https://puebloura.org/projects/colorado-smelter/",
+      "supports": "area redevelopment context, not parcel eligibility"
+    },
+    {
+      "name": "City revitalization",
+      "url": "https://www.pueblo.us/2596/Colorado-Smelter-Revitalization",
+      "supports": "existing neighborhood planning"
+    },
+    {
+      "name": "County revitalization",
+      "url": "https://www.pueblocounty.gov/public-health/CSRP",
+      "supports": "History and Art Walk and neighborhood context"
+    },
+    {
+      "name": "EPA Colorado Smelter",
+      "url": "https://www.epa.gov/co-smelter",
+      "supports": "area contamination, not parcel finding"
+    },
+    {
+      "name": "Colorado HB24-1295",
+      "url": "https://leg.colorado.gov/bills/hb24-1295",
+      "supports": "potential tax credit, no award"
+    }
+  ],
+  "illustrativeModel": {
+    "studios": 10,
+    "monthlyRent": 350,
+    "occupancy": 0.8,
+    "monthlyWorkshops": 1500,
+    "monthlyOther": 2500,
+    "annualOperatingCosts": 144000,
+    "annualRevenue": 81600,
+    "annualGap": 62400,
+    "fullOccupancyGap": 54000,
+    "exclusions": [
+      "acquisition",
+      "rehabilitation",
+      "financing",
+      "capital reserves"
+    ],
+    "forecast": false
+  },
+  "gates": [
+    "resident and originator engagement",
+    "property control and independent due diligence",
+    "environmental and accessibility clearance",
+    "cost and funding validation",
+    "permits and phased operation"
+  ],
+  "unknowns": [
+    "author and original source URL",
+    "property ownership and availability",
+    "building condition and cost",
+    "parcel eligibility",
+    "partner commitments",
+    "market demand",
+    "funding and approval"
+  ],
+  "related": [
+    "museums-culture.html",
+    "museums-culture-research.html"
+  ],
+  "role": "Independent civic information only; no endorsement, commitment or organizer role."
+}
