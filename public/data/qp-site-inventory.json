@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 142,
+    "htmlRoutes": 143,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -1171,6 +1171,17 @@
       "supportingFiles": [
         "data/qp-pueblo-mountain-park-2026-11-19.json",
         "research/pueblo-mountain-park-2026-11-19.md"
+      ]
+    },
+    {
+      "route": "pueblo-west-finance-october-2026.html",
+      "title": "Pueblo West October 2026 finances: budget, spending and accountability",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-pueblo-west-finance-2026-11-30.json"
       ]
     },
     {
