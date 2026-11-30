@@ -103,6 +103,7 @@
     out.push(link("Browse what this covers","See all of the subject's available topics",url+"#topics"));
     if(related.length)out.push(link("Read connected 2027 stories",related.length+" dated issue"+(related.length===1?"":"s")+" linked to this subject",url+"#issues"));
     out.push(link("Other published research","Read what else is available on this subject",url+"#library"));
+    if(["governance","money","ai","ai-rights","infrastructure","economy","solutions"].includes(slug))out.push(link("Who controls Pueblo’s technology?","Technology contracts, ownership, vendor lock-in, recovery and lifetime costs","/v2/technology-independence.html"));
     out.push(link("Explore related subjects","Follow other Pueblo topics that may help explain it",url+"#related"));
     out.push(link("Where answers come from","Understand source dates and what is not confirmed","/v2/kos/sources.html"));
    }
