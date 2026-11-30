@@ -34,3 +34,6 @@ This correction improves archive continuity only: it does not certify all-year o
 
 
 - **QP-INF-INFO-001** — [paper](../../public/regional-information-infrastructure.md), [public article](../../public/regional-information-infrastructure.html), [structured resources](../../public/data/regional-information-infrastructure.json). Dated explanatory research, local empirical validation and live release pending.
+
+### Ecoasis November 30 amendment
+[QP-ECON-2026-ECOASIS-001 v0.2.0 — expanded public reading candidate](../../public/v2/research/ecoasis-2026-11-30.html) · [text](../../public/v2/research/ecoasis-2026-11-30.txt). Open, evolving; earlier packet retained; not a production deployment receipt.
