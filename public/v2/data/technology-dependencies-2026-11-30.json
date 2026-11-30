@@ -22,20 +22,22 @@
       "jurisdiction": "Statewide, including southeast Colorado",
       "product": "SAP ECC; proposed S/4HANA Cloud migration",
       "function": "ERP and financial operations",
-      "state": "Agency proposal; approval and final cost not verified",
-      "asOf": "2026-11-18",
+      "state": "Commission approved $6.3 million budget increase on November 19, 2026; contract and actual spending unverified",
+      "asOf": "2026-11-19",
       "source": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2026-supporting-documents/november-2026-meeting-materials/november-2026-tc-packet-reduced-size.pdf#page=34",
       "amounts": [
         {
           "usd": 6300000,
-          "type": "Phase 1 new indirect funding request"
+          "type": "Approved Phase 1 indirect budget increase (Resolution 20261111); not actual spending",
+          "source": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2026-supporting-documents/november-2026-meeting-materials/november-2026-signed-resolutions/tc_res_20261111_fy27-budget-amendment.pdf"
         },
         {
           "usd": 15100000,
           "type": "Project estimate in commission presentation, not final expenditure"
         }
       ],
-      "unknown": "Executed contract, RISE terms, final approval, actual payment, local allocation, Phase 2 refined estimates"
+      "unknown": "Executed contract, RISE terms, actual payment, local allocation, implementation acceptance, Phase 2 refined estimates",
+      "additional": "https://www.codot.gov/about/transportation-commission/documents-and-resolutions/commission-materials/2026-supporting-documents/november-2026-meeting-materials/november-2026-signed-resolutions/tc_res_20261111_fy27-budget-amendment.pdf"
     },
     {
       "id": "city",
