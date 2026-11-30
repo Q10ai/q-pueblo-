@@ -34,3 +34,5 @@ This correction improves archive continuity only: it does not certify all-year o
 
 
 - **QP-INF-INFO-001** — [paper](../../public/regional-information-infrastructure.md), [public article](../../public/regional-information-infrastructure.html), [structured resources](../../public/data/regional-information-infrastructure.json). Dated explanatory research, local empirical validation and live release pending.
+
+- **QP-2026-CYBER-001** — [dated research](../../public/v2/research/mycolorado-cybersecurity-2026-11-30.html), [paper](../../public/v2/research/mycolorado-cybersecurity-2026-11-30.txt), [evidence ledger](../../public/v2/data/qp-mycolorado-cybersecurity-2026-11-30.json). Active incident; editorial review pending; no automatic alert or twin activation.

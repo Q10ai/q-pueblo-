@@ -1,0 +1,177 @@
+{
+  "schema": "qp.civic-incident.evidence.v1",
+  "id": "QP-2026-CYBER-001",
+  "version": "1.0.0",
+  "asOf": "2026-11-30",
+  "reviewDue": "2026-12-01",
+  "jurisdiction": "Colorado; Pueblo County relevance",
+  "status": "ACTIVE_INCIDENT_REVIEW_CANDIDATE",
+  "sources": [
+    {
+      "title": "myColorado official November 28 update and FAQ",
+      "url": "https://mycolorado.gov/"
+    },
+    {
+      "title": "OIT November 23 statement (republished)",
+      "url": "https://www.pubt.io/view/AC0ADAEF9F426D6F1FE31D6B96EAD3FEACB8ADAC"
+    },
+    {
+      "title": "OIT November 25 update (republished)",
+      "url": "https://pubt.io/view/3171EC6B1F1D32E9EC2EDA81C371220CD4BD4263"
+    },
+    {
+      "title": "State Auditor January 2026 cybersecurity audit 2551P-IT",
+      "url": "https://content.leg.colorado.gov/content/cybersecurity-resiliency-public-report"
+    },
+    {
+      "title": "Colorado SB26-185",
+      "url": "https://leg.colorado.gov/bills/sb26-185"
+    },
+    {
+      "title": "Census QuickFacts Pueblo County",
+      "url": "https://www.census.gov/quickfacts/fact/table/pueblocountycolorado/POP715224"
+    },
+    {
+      "title": "Census QuickFacts Colorado",
+      "url": "https://www.census.gov/quickfacts/table/PST045216/08"
+    },
+    {
+      "title": "FTC identity theft recovery",
+      "url": "https://identitytheft.gov/"
+    },
+    {
+      "title": "USA.gov credit freezes",
+      "url": "https://www.usa.gov/credit-freeze"
+    },
+    {
+      "title": "Colorado DMV",
+      "url": "https://mydmv.colorado.gov/"
+    },
+    {
+      "title": "Colorado PEAK benefits",
+      "url": "https://peak.my.site.com/"
+    },
+    {
+      "title": "KOAA November 30 reporting",
+      "url": "https://www.koaa.com/news/local-news/mycolorado-app-users-to-be-notified-monday-if-information-was-breached-after-security-incident"
+    }
+  ],
+  "claims": [
+    {
+      "date": "2026-11-18",
+      "status": "STATE_REPORTED",
+      "claim": "App suspended after unauthorized activity detected",
+      "sources": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "status": "HISTORICAL_ESTIMATE",
+      "low": 50000,
+      "high": 150000,
+      "sources": [
+        2
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "status": "STATE_ESTIMATE",
+      "value": 100000,
+      "sources": [
+        1,
+        3
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "status": "STATE_REPORTED",
+      "claim": "Uploaded documents involved; payment information excluded per state",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "status": "EXPECTED_NOT_VERIFIED_COMPLETE",
+      "claim": "Individual notices expected to begin",
+      "sources": [
+        1,
+        12
+      ]
+    },
+    {
+      "date": "2025-06-30",
+      "status": "HISTORICAL_AUDIT",
+      "implemented": 10,
+      "partial": 53,
+      "notImplemented": 8,
+      "total": 71,
+      "causationEstablished": false,
+      "sources": [
+        4
+      ]
+    },
+    {
+      "status": "UNKNOWN",
+      "claim": "Pueblo County victim count",
+      "value": null
+    }
+  ],
+  "scenario": {
+    "status": "HYPOTHETICAL_NOT_OBSERVED",
+    "formula": "statewide_count * county_population / state_population",
+    "countyPopulation": 169277,
+    "statePopulation": 6012561,
+    "denominatorDate": "2025-07-01",
+    "inputs": [
+      50000,
+      100000,
+      150000
+    ],
+    "outputs": [
+      1408,
+      2815,
+      4223
+    ],
+    "limitations": "Untested equal per-resident exposure; not local victim counts."
+  },
+  "entities": [
+    "Colorado OIT",
+    "Colorado Office of the State Auditor",
+    "Colorado General Assembly",
+    "Pueblo County",
+    "City of Pueblo",
+    "Pueblo City-County Library District",
+    "CSU Pueblo",
+    "Pueblo Community College"
+  ],
+  "tags": [
+    "cybersecurity",
+    "identity theft",
+    "service continuity",
+    "privacy",
+    "governance",
+    "public finance"
+  ],
+  "openQuestions": [
+    "root cause",
+    "credential exposure",
+    "local counts",
+    "notification completion",
+    "restoration",
+    "costs",
+    "insurance",
+    "audit applicability"
+  ],
+  "privacy": {
+    "collectPersonalData": false
+  },
+  "activation": {
+    "alerts": false,
+    "twin": false,
+    "automaticPublication": false
+  },
+  "amendments": []
+}
