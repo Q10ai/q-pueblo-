@@ -1,0 +1,127 @@
+{
+  "schema": "qp.pueblo-west-finance-edition.v1",
+  "id": "qp:edition:pueblo-west-finance:2026-10",
+  "version": 1,
+  "edition": "2026-11-30",
+  "periodEnd": "2026-10-31",
+  "entity": "Pueblo West Metropolitan District",
+  "parentWatchKey": "pueblo-west-infrastructure-2027",
+  "relatedWatchKeys": [
+    "county-budget-2027",
+    "public-trust-transition-2027",
+    "energy-rate-2027"
+  ],
+  "subjects": [
+    "money",
+    "governance",
+    "water",
+    "infrastructure"
+  ],
+  "status": "DISTRICT_REPORTED_UNAUDITED",
+  "sourceStatus": {
+    "october": "User-supplied district-attributed meeting preview; linked packet not retrieved; approval not confirmed",
+    "audit2025": "Official ACFR pages viii, 5, 46, 54 visually checked on 2026-11-30"
+  },
+  "meeting": {
+    "date": "2026-11-30",
+    "agendaItem": "G-2",
+    "decision": null
+  },
+  "usd": {
+    "adoptedBudget": 91700000,
+    "ytdExpenditures": 41740000,
+    "ytdRevenue": 44550000,
+    "majorFundExpenditures": {
+      "water": 16100000,
+      "general": 14120000,
+      "wastewater": 5450000,
+      "fireSalesTax": 3050000,
+      "capitalProjects": 2100000
+    },
+    "octoberPaymentsApprox": 4410000,
+    "highlightedPayments": {
+      "waterLease": 1400000,
+      "fryingPanTenderfoot": 663755,
+      "purcellBoulevard": 99349,
+      "wastewaterInfiltrationInflowStudy": 82170,
+      "wastewaterUVUpgrade": 44386
+    }
+  },
+  "derived": {
+    "ytdRevenueLessExpenditures": 2810000,
+    "unspentOriginalAppropriation": 49960000,
+    "expenditureBudgetUsedPct": 45.5,
+    "otherNotItemizedApprox": 920000,
+    "utilityExpenditures": 21550000,
+    "highlightedPaymentsTotal": 2289660,
+    "otherPaymentsApprox": 2120340
+  },
+  "historical2025": {
+    "source": "2025 ACFR, printed pp. 5, 54; auditor report p. viii and note 18 p. 46",
+    "governmentalFundBalances": 26178098,
+    "generalFundBeginning": 12747861,
+    "generalFundEnding": 10253619,
+    "generalFundChange": -2494242,
+    "generalFundTransfersOut": 5691822,
+    "capitalProjectsFundEnding": 11662414,
+    "fireSalesTaxEnding": 3201938,
+    "waterCapitalBudget": 32570595,
+    "waterCapitalActual": 6985530,
+    "waterCapitalVariance": 25585065,
+    "documentClarification": "Unmodified opinion; emphasis-of-matter refers to restatement in Note 18, but Note 18 in this edition covers subsequent events. Ask district/auditor for clarification; not evidence of misconduct."
+  },
+  "scenarios": {
+    "unit": "USD",
+    "method": "October YTD difference + Nov-Dec revenues - Nov-Dec spending; illustrative, not a forecast or fund-level solvency test",
+    "additionalRevenue": 8910000,
+    "baselineAdditionalSpending": 8348000,
+    "baselineDifference": 3372000,
+    "additionalCapitalStress": [
+      {
+        "additional": 5000000,
+        "result": -1628000
+      },
+      {
+        "additional": 10000000,
+        "result": -6628000
+      },
+      {
+        "additional": 20000000,
+        "result": -16628000
+      }
+    ]
+  },
+  "questions": [
+    "Reconcile fund-level actuals, revenues, amended appropriations, transfers, reserve balances and outstanding commitments.",
+    "Confirm November 30 G-2 disposition and October payment ledger.",
+    "Trace water lease counterparty, volume, term, contract and remaining obligations; project payments to scope, schedule and completion.",
+    "Compare proposed 2027 utility rates and staffing to adopted decisions and cost-of-service evidence.",
+    "Clarify auditor Note 18 reference and nature and financial impact of restatement."
+  ],
+  "sources": [
+    {
+      "id": "october-packet",
+      "url": "https://cleargov.com/colorado/pueblo/metropolitan-district/pueblo-west/dashboards/2933/2026-board-of-director-meeting-videos,-minutes,-and-packets",
+      "status": "PACKET_NOT_RETRIEVED"
+    },
+    {
+      "id": "audit-2025",
+      "url": "https://www.pueblowestmetro.us/ArchiveCenter/ViewFile/Item/114",
+      "status": "SELECTED_PAGES_VERIFIED",
+      "pages": [
+        "viii",
+        "5",
+        "46",
+        "54"
+      ]
+    },
+    {
+      "id": "finance-hub",
+      "url": "https://www.pueblowestmetro.us/548/Budget-and-Annual-Financial-Reports",
+      "status": "FOLLOW_UP_LINK_NOT_RECHECKED"
+    }
+  ],
+  "reviewDue": "2026-12-15",
+  "amendmentPolicy": "Preserve this dated edition; append source-specific corrections and decisions as later editions. A review due date is a research cue, not automatic expiration or live monitoring.",
+  "publicBoundary": "No allegation of fraud or missing funds; no independent October audit, legal deficit determination, or confirmed board vote. Q Pueblo is informational only; original records remain with responsible entities."
+}
