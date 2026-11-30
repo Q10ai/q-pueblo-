@@ -97,3 +97,8 @@ needs_named_human_signoff: true
 **Related Q-Pueblo themes:** economic development; agricultural technology; food resilience; water; energy and grid; climate/environment; workforce and education; land use; infrastructure; follow-the-money; procurement; Child Zero; QRX issue links.
 
 **Source review date:** 2026-11-10. **Amendment rule:** append dated revisions, do not overwrite past claims. **Disposition:** handover-ready research candidate, **not** fact-checked publication or operational digital twin.
+
+
+## November 30, 2026 amendment — v0.2.0
+
+Preserve the original November 10 edition above. [Expanded public reading candidate](../../public/v2/research/ecoasis-2026-11-30.html) and [complete text](../../public/v2/research/ecoasis-2026-11-30.txt). HortiDaily and KRDO now report the November 16 session and proposed acreage, heat reuse, workforce and schedule. City planning minutes A-15-02 (2015) establish an earlier greenhouse proposal in the area, not parcel or entity continuity. RJH documents reservoir work for steel operations, not Ecoasis water rights. Utility costs, final PUD, water, power and employment agreements remain unresolved. Community comments are paraphrased as leads, not published as identities or source screenshots. No operational twin or automatic publication. Human editorial review and protected production readback remain required.
