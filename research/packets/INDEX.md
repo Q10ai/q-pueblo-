@@ -34,3 +34,5 @@ This correction improves archive continuity only: it does not certify all-year o
 
 
 - **QP-INF-INFO-001** — [paper](../../public/regional-information-infrastructure.md), [public article](../../public/regional-information-infrastructure.html), [structured resources](../../public/data/regional-information-infrastructure.json). Dated explanatory research, local empirical validation and live release pending.
+
+- **QP-REG-FISCAL-20261130** — [regional research packet](QP-REG-FISCAL-20261130.md), [reader article](../../public/v2/regional-fiscal-2026-11-30.html), [structured evidence](../../public/v2/regional-fiscal-2026-11-30.json). November 30 consolidated regional successor candidate; source revalidation and editorial approval pending; no live deployment or twin activation.
