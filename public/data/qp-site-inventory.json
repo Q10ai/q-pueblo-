@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 142,
+    "htmlRoutes": 143,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -548,6 +548,14 @@
         "data/qp-be-ready-pueblo-2026-11-19.json",
         "research/be-ready-pueblo-2026-11-19.md"
       ]
+    },
+    {
+      "route": "bessemer-creativity-hub.html",
+      "title": "Bessemer Creativity Hub — community proposal",
+      "group": "culture",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": []
     },
     {
       "route": "case-library.html",
