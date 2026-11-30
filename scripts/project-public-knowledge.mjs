@@ -110,6 +110,7 @@ const authored={
  'paper:civic-learning-empowerment-2026':['education:6','solutions:6','ai-rights:2','kos:1'],
  'paper:aspen-acres':['environment:3','history:4','safety:5','housing:6','places:3'],
  'paper:pueblo-airport-hangar-2026-11-26':['infrastructure:2','infrastructure:6','money:7','governance:4','law:5','economy:11'],
+ 'paper:pueblo-public-asset-accountability-2026-11-30':["money:4","money:5","money:7","governance:10","governance:11","governance:12","law:5"],
  'paper:contracts-public-assets':['infrastructure:2','infrastructure:6','money:4','money:5','money:7','governance:10','governance:11','law:5','economy:9']
 };
 const aspenSubjects={
