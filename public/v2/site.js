@@ -109,3 +109,5 @@
 
 
 // The primary navigation is authored in HTML. Do not append duplicate search links.
+
+(()=>{const form=document.getElementById("subject-jump-form"),select=document.getElementById("subject-jump");if(!form||!select)return;form.addEventListener("submit",event=>{const route=select.selectedOptions[0]?.dataset.route;if(!route||!/^\/v2\/kos\/[a-z0-9-]+\.html$/.test(route))return;event.preventDefault();location.assign(route);});})();
