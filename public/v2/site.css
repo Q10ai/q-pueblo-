@@ -1220,3 +1220,10 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .qp-source-reader .qp-source-paragraph{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;max-width:85ch}
 .qp-source-reader :is(h2,h3){margin-top:1.4rem}
 .qp-source-reader article{min-width:0;max-width:85ch}
+
+.qp-source-reader .qp-source-table-scroll{max-width:100%;overflow-x:auto;margin:1rem 0}
+.qp-source-reader table{border-collapse:collapse;width:100%;min-width:0;line-height:1.45}
+.qp-source-reader :is(th,td){border:1px solid #7889a7;padding:.55rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.qp-source-reader th{background:#253955;color:#ffe5b0}
+.qp-source-reader :is(li,code){overflow-wrap:anywhere;line-height:1.55}
+.qp-source-reader a{overflow-wrap:anywhere}
