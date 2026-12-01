@@ -224,7 +224,7 @@ projectInformationHub({read,write});
 projectIntelligenceCompletion({read,write});
 projectAnswerDelivery({stageRoot:out,read,write});
 projectAnswerExtensions({stageRoot:out,read,write,graph:readingContext.graph,sourceRoot:ROOT});
-projectStoryPresentation({stageRoot:out,read,write});
+projectStoryPresentation({stageRoot:out,read,write,sourceRoot:ROOT});
 projectBudgetEvidence({read,write});
 projectIllustratedStories({stageRoot:out,read,write});
 write('v2/site.css',read('v2/site.css')+'\n'+read('v2/answer-delivery.css'));
