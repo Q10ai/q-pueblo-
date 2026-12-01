@@ -134,6 +134,10 @@ for(const e of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  const body=read(e.path);
  for(const m of body.matchAll(/\b(?:href|src)=[\"'](\/data\/[a-zA-Z0-9._-]+\.(?:json|csv|txt))[\"']/g))
   refs.add(m[1].slice(1));
+ // Explicit historical research download referenced by the data-center analysis.
+ // Preserve the previously public source, not a directory of legacy working files.
+ if(/\bhref=["']\/energy-governance-supplement-2026\.md["']/.test(body))
+  refs.add('energy-governance-supplement-2026.md');
 }
 for(const name of [...refs].sort()){
  const original=path.join(ROOT,name);
