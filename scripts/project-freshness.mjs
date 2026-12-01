@@ -6,7 +6,7 @@ const require=createRequire(import.meta.url);
 const {validDay,partition,mountainDay}=require('../public/v2/freshness-core.js');
 export function createFreshnessRecords(watch,updates,extras=[]){
  const rows=watch.items.map(i=>({id:i.id,kind:'featured',title:i.title,asOf:i.asOf,reviewDue:i.reviewDue,subjects:[...new Set([...i.subjects,'now'])],route:'/v2/now.html#issue-'+i.slug,anchor:'issue-'+i.slug}));
- for(const r of updates.updates||[])rows.push({id:'update:'+r.id,kind:'update',title:r.title,asOf:r.sourceCheck||r.asOf||'2026-11-24',reviewDue:r.reviewDue,subjects:r.subjects,route:'/v2/kos/kos.html#'+(r.anchor||'delta-'+r.id)});
+ for(const r of updates.updates||[])rows.push({id:'update:'+r.id,kind:'update',title:r.title,asOf:r.sourceCheck||r.asOf||updates.edition,reviewDue:r.reviewDue,subjects:r.subjects,route:'/v2/kos/kos.html#'+(r.anchor||'delta-'+r.id)});
  for(const r of extras)rows.push(r);
  for(const r of rows)if(!validDay(r.asOf)||!validDay(r.reviewDue)||r.reviewDue<r.asOf||!r.route.startsWith('/v2/')||!Array.isArray(r.subjects))throw Error('Invalid freshness record: '+r.id);
  return rows;
