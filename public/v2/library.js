@@ -39,7 +39,10 @@
   }else if(featuredMatch?.publicAnswer){
    panel.append(el('p',featuredMatch.publicAnswer.answer));
    const why=el('p');why.append(el('strong','Why it matters: '),el('span',featuredMatch.publicAnswer.impact));panel.append(why);
-   panel.append(el('p','Information edition: '+featuredMatch.asOf+' · '+featuredMatch.stateLabel));
+   const date=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+   const day=date.year+'-'+date.month+'-'+date.day;
+   const expired=typeof featuredMatch.reviewDue==='string'&&day>featuredMatch.reviewDue;
+   panel.append(el('p',(expired?'Last known: ':'Information date: ')+featuredMatch.asOf+' · '+featuredMatch.stateLabel+(expired?' · Review date passed; later status unknown.':'')));
    const evidence=el('div');
    evidence.append(el('h3','What the records establish'));
    const facts=el('ul');for(const fact of featuredMatch.publicAnswer.facts)facts.append(el('li',fact));evidence.append(facts);
