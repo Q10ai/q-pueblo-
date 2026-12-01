@@ -8,7 +8,7 @@
  const okay=/^(?:historical:REG-[0-9]{3}|connected:[a-z0-9-]{2,80}|entity:ent-[a-z0-9-]{6,50})$/i.test(key);
  const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=String(txt);return n;};
  const add=(container,tag,txt)=>{const n=el(tag,txt);container.append(n);return n;};
- const link=(container,url,label)=>{const a=el('a',label);a.href=url;container.append(a);return a;};
+ const link=(container,url,label)=>{const a=el('a',label);a.href=url;if(/^\/(?!\/)/.test(url)&&/\.(?:txt|md|json|csv)(?:[?#]|$)/i.test(url)){a.download='';if(!/\bdownload\b/i.test(label))a.textContent='Download '+label;}container.append(a);return a;};
  const safeExternal=url=>{try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.length>2;}catch{return false;}};
  const param=(type,id)=>'/v2/record.html?id='+encodeURIComponent(type+':'+id);
  const view=(name,subtitle)=>{h.textContent=name;root.replaceChildren();add(root,'p',subtitle).className='story-intro';};
