@@ -136,11 +136,11 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "878686d0cd87528d1b5991238566b8991a7a71738fb5a47010f377a8cb40a62a"
+      "sha256": "e684c2119b84a091650968d90370409b00516d3e3c14ef7fe138047da2539fef"
     },
     {
       "file": "v2/now.html",
-      "sha256": "e0c7b318f4be4bc87d57afcd7b87b1b29936cf6a24580ba127806cd145f52d96"
+      "sha256": "48569e569f867be33baa304595b4fc179068ed613b74086a2743d797fd30dcf1"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
@@ -161,6 +161,14 @@
     {
       "file": "v2/research/municipal-jail-2026-11-24.html",
       "sha256": "ffc83f5df1aa7d201c1ab414b5c7c96eab96a7c0e76fabe1e9b77891f4148817"
+    },
+    {
+      "file": "v2/research/ecoasis-2026-11-30.html",
+      "sha256": "765701f1d13829491e790b816cb829e453851721524910179866ee99e6a0ddc9"
+    },
+    {
+      "file": "v2/research/regional-resource-economy-2026-11-30.html",
+      "sha256": "4d365d39be37539b5c278c85c1f444888a16d1f7d33ebd98dc41f14e5f09f590"
     },
     {
       "file": "v2/research/aspen-acres.html",

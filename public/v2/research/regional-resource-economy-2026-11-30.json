@@ -1,0 +1,161 @@
+{
+  "schema": "qp.regional-resource-economy.v1",
+  "id": "QP-REG-RESOURCE-20261130",
+  "edition": "2026-11-30",
+  "version": "0.1.0",
+  "status": "living_research_not_certified",
+  "boundary": "Separate operators, jurisdictions and project stages; shared regional resource analysis only.",
+  "projectRecords": [
+    {
+      "id": "ecoasis",
+      "status": "proposal",
+      "waterAF": null,
+      "peakMW": null,
+      "annualMWh": null,
+      "verifiedJobs": null,
+      "localPayroll": null,
+      "netPublicFiscalEffect": null
+    },
+    {
+      "id": "little-leaf",
+      "status": "separate development",
+      "waterAF": null,
+      "peakMW": null,
+      "annualMWh": null,
+      "verifiedJobs": null
+    },
+    {
+      "id": "falcon",
+      "status": "separate prospect",
+      "waterAF": null,
+      "peakMW": null,
+      "annualMWh": null,
+      "verifiedJobs": null
+    },
+    {
+      "id": "other-data-center-prospects",
+      "status": "PEDCO dated prospect list; legal entities and sites unverified",
+      "waterAF": null,
+      "peakMW": null,
+      "annualMWh": null,
+      "verifiedJobs": null
+    },
+    {
+      "id": "cloudbreak",
+      "status": "separate grid infrastructure; not attributed to Ecoasis"
+    }
+  ],
+  "resources": [
+    "water",
+    "electricity",
+    "thermal",
+    "land",
+    "workforce",
+    "housing",
+    "transportation",
+    "public services",
+    "fiscal resources"
+  ],
+  "model": {
+    "residualCapacity": "firmAvailable - baseline - coincidentIncrementalDemand + verifiedAdditions; null propagates",
+    "netPublicFiscalEffect": "incrementalRevenue - incrementalCosts - contingentLiabilities; transfers deduplicated",
+    "scenarios": [
+      "no build",
+      "phased",
+      "simultaneous",
+      "delay",
+      "drought/outage"
+    ],
+    "unknownIsZero": false
+  },
+  "sources": [
+    {
+      "title": "PEDCO — primary jobs, process and dated prospect list",
+      "url": "https://www.pedco.org/how-pedco-grows-pueblos-economy/"
+    },
+    {
+      "title": "PEDCO — history and mission",
+      "url": "https://www.pedco.org/about-pedco/"
+    },
+    {
+      "title": "PEDCO — workforce and infrastructure resources",
+      "url": "https://www.pedco.org/workforce/"
+    },
+    {
+      "title": "PEDCO — market study grant announcement",
+      "url": "https://www.pedco.org/news/pedco-awarded-market-study-grant-through-the-colorado-chips-community-support-program/"
+    },
+    {
+      "title": "PEDCO — incentives",
+      "url": "https://www.pedco.org/incentives/"
+    },
+    {
+      "title": "Ecoasis developer interview (HortiDaily)",
+      "url": "https://www.hortidaily.com/article/9894962/160-acre-colorado-greenhouse-park-to-run-on-waste-heat-from-a-co-located-data-center/"
+    },
+    {
+      "title": "Pueblo County Planning and Development",
+      "url": "https://county.pueblo.org/planning-and-development-department/planning-and-development"
+    },
+    {
+      "title": "Pueblo Water",
+      "url": "https://pueblowater.org/"
+    },
+    {
+      "title": "Colorado PUC",
+      "url": "https://puc.colorado.gov/"
+    },
+    {
+      "title": "Black Hills transmission projects",
+      "url": "https://www.blackhillsenergy.com/transmission-rates-and-planning/transmission-projects"
+    }
+  ],
+  "related": [
+    {
+      "url": "/v2/research/ecoasis-2026-11-30.html",
+      "title": "Ecoasis: amended research and original PDF"
+    },
+    {
+      "url": "/v2/research/project-falcon-2026-11-24.html",
+      "title": "Project Falcon"
+    },
+    {
+      "url": "/v2/made-in-pueblo.html",
+      "title": "Made in Pueblo"
+    },
+    {
+      "url": "/v2/kos/water.html",
+      "title": "Water"
+    },
+    {
+      "url": "/v2/kos/energy.html",
+      "title": "Energy"
+    },
+    {
+      "url": "/v2/kos/economy.html",
+      "title": "Jobs and income"
+    },
+    {
+      "url": "/v2/kos/money.html",
+      "title": "Public finances"
+    },
+    {
+      "url": "/v2/kos/infrastructure.html",
+      "title": "Infrastructure"
+    },
+    {
+      "url": "/v2/research/county-budget-recovery-2026.html",
+      "title": "County fiscal recovery"
+    },
+    {
+      "url": "/v2/kos/sources.html",
+      "title": "Evidence standards"
+    },
+    {
+      "url": "/participate.html",
+      "title": "Suggest corrections"
+    }
+  ],
+  "privacy": "No individual information or private correspondence published",
+  "automation": false
+}
