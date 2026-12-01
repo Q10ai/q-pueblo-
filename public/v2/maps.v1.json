@@ -939,6 +939,155 @@
       "calibratedTwin": false,
       "nativePowerPointExport": false,
       "publicationAuthorized": false
+    },
+    "entryViews": {
+      "access": "external-link-only",
+      "views": [
+        {
+          "name": "Street map",
+          "description": "Find roads, addresses and places.",
+          "url": "https://www.google.com/maps/search/?api=1&query=Pueblo%2C%20Colorado"
+        },
+        {
+          "name": "Satellite",
+          "description": "Look down on buildings, fields and rivers.",
+          "url": "https://www.google.com/maps/@?api=1&map_action=map&center=38.2688683%2C-104.6111576&zoom=12&basemap=satellite"
+        },
+        {
+          "name": "Street-level view",
+          "description": "See the area from the ground, where photos exist.",
+          "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=38.2688683%2C-104.6111576"
+        },
+        {
+          "name": "Terrain & elevation",
+          "description": "See hills, valleys and contours; choose layers in the viewer.",
+          "url": "https://www.usgs.gov/tools/national-map-viewer"
+        },
+        {
+          "name": "Property & zoning",
+          "description": "Find parcels and land-use rules; confirm legal boundaries separately.",
+          "url": "https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services"
+        },
+        {
+          "name": "City zoning",
+          "description": "Look up city zoning and city limits.",
+          "url": "https://www.arcgis.com/home/item.html?id=a3926a0d77d24a039e2b43f94b3051e9"
+        },
+        {
+          "name": "Water & rivers",
+          "description": "Explore water layers in the Colorado map viewer.",
+          "url": "https://gis.colorado.gov/viewer/?dlg=information&page=Map-View&views=Tools%2CWater"
+        },
+        {
+          "name": "Flood maps",
+          "description": "Find official flood hazard mapping, not a live flood forecast.",
+          "url": "https://msc.fema.gov/"
+        },
+        {
+          "name": "Trails & outdoors",
+          "description": "Explore trails and permitted uses; check local closures.",
+          "url": "https://trails.colorado.gov/"
+        },
+        {
+          "name": "Bus & transportation",
+          "description": "Explore local transit information and route maps.",
+          "url": "https://www.pueblo.us/492/Bus-Schedules"
+        },
+        {
+          "name": "Weather & Earth",
+          "description": "View satellite weather imagery and other Earth layers.",
+          "url": "https://www.nesdis.noaa.gov/imagery/satellite-maps"
+        },
+        {
+          "name": "Earth through time",
+          "description": "Explore dated Earth-observation imagery.",
+          "url": "https://worldview.earthdata.nasa.gov/"
+        },
+        {
+          "name": "Schools & community",
+          "description": "Find city GIS maps and community resources.",
+          "url": "https://www.pueblo.us/1715/GIS-Portal"
+        },
+        {
+          "name": "Space & planets",
+          "description": "Explore NASA's interactive space viewers.",
+          "url": "https://science.nasa.gov/eyes/"
+        }
+      ],
+      "practicePresets": [
+        {
+          "id": "all",
+          "name": "All layers",
+          "layers": [
+            "terrain",
+            "habitat",
+            "zones",
+            "parcels",
+            "flood",
+            "roads",
+            "water",
+            "services"
+          ]
+        },
+        {
+          "id": "streets",
+          "name": "Streets & places",
+          "layers": [
+            "roads",
+            "water",
+            "services"
+          ]
+        },
+        {
+          "id": "nature",
+          "name": "Nature & hills",
+          "layers": [
+            "terrain",
+            "habitat",
+            "water"
+          ]
+        },
+        {
+          "id": "water",
+          "name": "Water & flood example",
+          "layers": [
+            "terrain",
+            "flood",
+            "water",
+            "roads"
+          ]
+        },
+        {
+          "id": "land",
+          "name": "Land & buildings",
+          "layers": [
+            "zones",
+            "parcels",
+            "roads",
+            "water"
+          ]
+        },
+        {
+          "id": "services",
+          "name": "Community services",
+          "layers": [
+            "roads",
+            "services",
+            "zones"
+          ]
+        },
+        {
+          "id": "compare",
+          "name": "Before & after",
+          "layers": [
+            "roads",
+            "parcels",
+            "zones",
+            "water"
+          ]
+        }
+      ],
+      "note": "External providers supply real geographic maps. Practice views use fictional SVG; no basemap integration."
     }
   }
 }

@@ -93,3 +93,12 @@ test('Atlas research is registered and directly accessible from studio',()=>{
  const html=read('public'+paper.url);assert.ok(html.includes('id="section-15"'));assert.ok(html.includes('id="sources"'));
  assert.ok(read('public/v2/maps.html').includes('href="'+paper.url+'"'));
 });
+
+test('Atlas leads with real external map choices and keeps practice distinct',()=>{
+ const page=read('public/v2/maps.html'),meta=JSON.parse(read('public/v2/maps.v1.json')).atlas.entryViews;
+ assert(page.indexOf('id="atlas-real-views"')<page.indexOf('id="atlas-studio"'));
+ assert.equal(meta.views.length,14);assert.equal(meta.practicePresets.length,7);
+ for(const v of meta.views){assert.equal(new URL(v.url).protocol,'https:');assert(page.includes(v.url.replaceAll('&','&amp;')));}
+ for(const p of meta.practicePresets)assert(page.includes('data-studio-preset="'+p.id+'"'));
+ assert.match(page,/id="studio-empty-map"/);assert.match(page,/id="studio-import"/);
+});

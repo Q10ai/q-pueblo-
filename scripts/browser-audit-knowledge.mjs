@@ -138,5 +138,19 @@ try{
   await p.close();
  }
  await tc.close();
+ for(const width of [320,390,768,1024,1440]){
+ const ac=await browser.newContext({viewport:{width,height:850}});const ap=await ac.newPage();
+ await ap.goto(base+'/v2/maps.html',{waitUntil:'domcontentloaded'});
+ assert.equal(await ap.locator('.qp-atlas-view').count(),14);assert.equal(await ap.locator('[data-studio-preset]').count(),7);
+ assert.equal(await ap.locator('#studio-model > details').evaluate(d=>d.open),false);
+ await ap.locator('[data-studio-preset="water"]').click();
+ assert.equal(await ap.locator('#studio-layer-flood').getAttribute('display'),'inline');
+ assert.equal(await ap.locator('#studio-layer-parcels').getAttribute('display'),'none');
+ await ap.locator('#studio-data-options summary').click();await ap.locator('#studio-mode').selectOption('local');
+ assert(await ap.locator('#studio-empty-map').isVisible());assert.equal(await ap.locator('#studio-import').evaluate(d=>d.open),true);
+ await ap.locator('[data-studio-preset="all"]').click();assert.equal(await ap.locator('#studio-layer-parcels').getAttribute('display'),'inline');
+ assert(await ap.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Atlas overflow '+width);
+ await ac.close();reports.push({width,atlasSimpleViews:14,practicePresets:7,localEmptyState:true});
+ }
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}

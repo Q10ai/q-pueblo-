@@ -31,3 +31,19 @@
 .atlas-studio input[type=file],.atlas-studio select,.atlas-studio button{min-width:0;max-width:100%;white-space:normal}
 .atlas-studio fieldset{margin-inline:0}.atlas-studio legend{max-width:100%;white-space:normal}.atlas-studio .studio-layer-list{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
 @media(max-width:600px){.atlas-studio .studio-layer-list{grid-template-columns:minmax(0,1fr)}.atlas-studio input[type=file]{width:100%;font-size:.85rem}.atlas-studio .studio-toolbar>*{min-width:0}}
+
+/* Atlas first: real source views and simple practice presets; existing controls stay available. */
+.qp-atlas-view-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.65rem}
+.qp-atlas-view{display:flex;flex-direction:column;gap:.35rem;min-width:0;min-height:44px;padding:.8rem;border:1px solid #9ddad9;border-top:3px solid #9ddad9;border-radius:12px;background:linear-gradient(140deg,#233c53,#252c4d);color:#f2f8ff;text-decoration:none;overflow-wrap:anywhere}
+.qp-atlas-view:nth-child(3n+2){border-color:#efd292;background:linear-gradient(140deg,#41374a,#242e49)}
+.qp-atlas-view:nth-child(3n+3){border-color:#d9b1ed;background:linear-gradient(140deg,#3c315b,#233850)}
+.qp-atlas-view strong{font-size:1.12rem;color:#ffe4a5}.qp-atlas-icon{font-size:1.55rem}.qp-atlas-action{font-weight:700;color:#b8f3ed;margin-top:auto}
+.qp-atlas-jumps,.studio-presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}.qp-atlas-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .7rem;border:1px solid #a5dcd6;border-radius:8px;background:#234851;color:#f1fffc}
+.qp-atlas-start :focus-visible{outline:3px solid #ffe0a0;outline-offset:2px}
+.atlas-studio .studio-presets button{min-height:44px;flex:1 1 135px;background:#234851;border-color:#a0d8d3}
+.atlas-studio .studio-presets button[aria-pressed=true]{background:#f0d291;color:#18283b;border-color:#f0d291;font-weight:750}
+.atlas-studio summary{min-height:44px;box-sizing:border-box;padding:.4rem 0;line-height:1.5}
+.atlas-studio .studio-shell{padding:clamp(.65rem,2vw,1.4rem)}
+.atlas-studio #studio-empty-map{border:1px solid #efd292;border-radius:8px;padding:.65rem}
+@media(max-width:480px){.qp-atlas-view-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.qp-atlas-view{padding:.55rem;font-size:.88rem}.qp-atlas-view strong{font-size:1rem}.atlas-studio .studio-presets button{flex:1 1 40%;min-width:0}}
+@media(max-width:350px){.qp-atlas-view-grid{grid-template-columns:minmax(0,1fr)}}

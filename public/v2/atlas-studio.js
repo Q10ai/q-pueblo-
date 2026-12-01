@@ -56,6 +56,9 @@
  const svg=$('studio-map'),synthetic=$('studio-fiction'),actual=$('studio-geography'),ns='http://www.w3.org/2000/svg';
  const controls=Array.from(root.querySelectorAll('[data-studio-layer]'));
  const local=[],palette=['#78e4dd','#f9bb70','#b6a9ff','#f18da0'];
+ const presets={"all":["terrain","habitat","zones","parcels","flood","roads","water","services"],"streets":["roads","water","services"],"nature":["terrain","habitat","water"],"water":["terrain","flood","water","roads"],"land":["zones","parcels","roads","water"],"services":["roads","services","zones"],"compare":["roads","parcels","zones","water"]};
+ const presetButtons=Array.from(root.querySelectorAll('[data-studio-preset]'));
+ let activePreset='all';
  let mode='synthetic',page=0,loading=false;
  const steps=['Region and baseline','Selected layers','TwinSIM scenario','Alternatives and limitations'];
  function inputs(){return {growth:Number($('studio-growth').value),reduction:Number($('studio-reduction').value),conservation:Number($('studio-conservation').value),layers:controls.filter(c=>c.checked).map(c=>({id:c.dataset.studioLayer,opacity:Number($('studio-opacity-'+c.dataset.studioLayer).value)/100})),effect:$('studio-effect').value,stage:Number($('studio-stage').value)};}
@@ -76,6 +79,8 @@
  }
  function render(){
   const s=inputs(),r=water(s.growth,s.reduction,s.conservation);
+  $('studio-empty-map').hidden=mode!=='local'||local.length>0;
+  for(const b of presetButtons)b.setAttribute('aria-pressed',String(mode==='synthetic'&&activePreset===b.dataset.studioPreset));
   synthetic.setAttribute('display',mode==='synthetic'?'inline':'none');actual.setAttribute('display',mode==='local'?'inline':'none');
   $('studio-mode-label').textContent=mode==='synthetic'?'FICTIONAL SCHEMATIC — NOT PUEBLO GEOGRAPHY':'LOCAL USER DATA — UNVERIFIED GEOMETRY';
   svg.setAttribute('aria-label',mode==='synthetic'?'Illustrative layered map; no real geography':'User-supplied geometry in a shared approximate local projection; no basemap');
@@ -139,7 +144,9 @@
   ];
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; style-src &apos;unsafe-inline&apos;; base-uri &apos;none&apos;"><title>TwinSIM — Water under pressure</title><style>body{margin:0;background:#102633;color:#eff7fa;font:18px/1.5 system-ui,sans-serif}nav{padding:16px;text-align:center}nav a{color:#b7eafd;margin:8px}section{box-sizing:border-box;min-height:90vh;max-width:1100px;margin:20px auto;padding:clamp(20px,5vw,64px);background:#193747;border:1px solid #739ba7;border-radius:16px}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1}h2{font-size:clamp(1.8rem,4vw,3rem)}.kicker,.foot{color:#ffda9b;font-size:.85rem}.metric{font-size:clamp(2rem,7vw,4rem);font-weight:bold;color:#ffda9b}.lead{font-size:1.35rem}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%}th,td{padding:.4rem;text-align:left;border-bottom:1px solid #90aab4}@media print{nav{display:none}section{min-height:0;break-after:page;max-width:none;margin:0;color:#111;background:white;border:0}.metric,.kicker,.foot{color:#163b53}}</style></head><body><nav aria-label="Slides">'+slides.map((_,i)=>'<a href="#slide-'+(i+1)+'">Slide '+(i+1)+'</a>').join('')+'</nav>'+slides.map((x,i)=>'<section id="slide-'+(i+1)+'">'+x+'</section>').join('')+'</body></html>';
  }
- $('studio-mode').addEventListener('change',()=>{mode=$('studio-mode').value;render();});
+ function choosePreset(id){if(!Object.hasOwn(presets,id))return;mode='synthetic';activePreset=id;$('studio-mode').value=mode;controls.forEach(c=>{c.checked=presets[id].includes(c.dataset.studioLayer);$('studio-opacity-'+c.dataset.studioLayer).value='80';});$('studio-effect').value=id==='compare'?'compare':'immersive';$('studio-stage').value='50';$('studio-preset-help').textContent=(id==='compare'?'Use the before-and-after slider in individual layer settings. ':presets[id].length+' layers shown. ')+'This is a fictional drawing, not Pueblo geography.';if(id==='compare')$('studio-synthetic-controls').querySelector('details').open=true;render();}
+ for(const b of presetButtons)b.addEventListener('click',()=>choosePreset(b.dataset.studioPreset));
+ $('studio-mode').addEventListener('change',()=>{mode=$('studio-mode').value;if(mode==='local'){activePreset=null;$('studio-import').open=true;}render();});
  $('studio-files').addEventListener('change',async()=>{
   if(loading)return;loading=true;$('studio-files').disabled=true;
   try{
@@ -153,7 +160,7 @@
   finally{loading=false;$('studio-files').value='';$('studio-files').disabled=false;}
  });
  $('studio-clear').addEventListener('click',()=>{if(loading)return;local.length=0;refreshLocal();render();$('studio-local-status').textContent='Local geometries cleared.';});
- for(const el of root.querySelectorAll('[data-studio-update]'))el.addEventListener('input',render);
+ for(const el of root.querySelectorAll('[data-studio-update]'))el.addEventListener('input',()=>{if(el.matches('[data-studio-layer]')||el.id.startsWith('studio-opacity-')||el.id==='studio-effect'){activePreset=null;$('studio-preset-help').textContent='Custom layer settings. This is a fictional drawing.';}render();});
  $('studio-prev').addEventListener('click',()=>{page=Math.max(0,page-1);render();});
  $('studio-next').addEventListener('click',()=>{page=Math.min(steps.length-1,page+1);render();});
  $('studio-export').addEventListener('click',()=>{if(mode==='synthetic')download(JSON.stringify(frame(inputs()),null,2),'application/json','twinsim-story.json');});
@@ -161,6 +168,6 @@
   download(schematicSVG(),'image/svg+xml','atlas-illustrative-map.svg');
  }});
  $('studio-html').addEventListener('click',()=>{if(mode==='synthetic')download(storyDocument(),'text/html','twinsim-water-story.html');});
- $('studio-reset').addEventListener('click',()=>{if(loading)return;mode='synthetic';$('studio-mode').value=mode;controls.forEach(c=>{c.checked=true;$('studio-opacity-'+c.dataset.studioLayer).value='80';});$('studio-growth').value='15';$('studio-reduction').value='20';$('studio-conservation').value='10';$('studio-stage').value='50';$('studio-effect').value='immersive';page=0;render();});
+ $('studio-reset').addEventListener('click',()=>{if(loading)return;mode='synthetic';$('studio-mode').value=mode;controls.forEach(c=>{c.checked=true;$('studio-opacity-'+c.dataset.studioLayer).value='80';});$('studio-growth').value='15';$('studio-reduction').value='20';$('studio-conservation').value='10';$('studio-stage').value='50';$('studio-effect').value='immersive';page=0;activePreset='all';$('studio-preset-help').textContent='All eight practice layers are visible. The drawing is fictional.';render();});
  render();
 })();
