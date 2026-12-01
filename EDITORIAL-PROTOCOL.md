@@ -15,6 +15,14 @@
 - Preserve human consent, review, override, shutdown and rollback.
 - Protected private data, sensitive allegations, minors, credentials and confidential submissions must not enter public GitHub issues or the public repository.
 
+## Site-wide evidence cutoff and access standard (2026-11-30)
+
+- Every edition reports only information actually accessible and assessed at its stated cutoff; distinguish document date, reporting period, access date and publication date.
+- Label primary record reviewed, attributed reporting, derived/modelled, located but unread, unavailable/restricted/paid, disputed and superseded. A link is not evidence of review; an inaccessible record is not proof of concealment, noncompliance or a zero amount.
+- For consequential gaps, identify likely custodian, access link, specific record, fee or restriction when known, and request status. Do not claim a request was made unless actually submitted. No expenditure without separate authorization.
+- Preserve dated snapshots and visible amendments. Ongoing updates mean review when evidence becomes available, not automatic monitoring or a live feed.
+- Apply equally to all organizations, individuals and subjects. Public guide: [Evidence and records access](public/v2/records-access.html).
+
 ## First-release limits
 
 The repository contains a client-side source directory and research navigation. It does not import unreviewed Q10 ledger assertions, run autonomous AI agents, accept private intake, or claim a real-time source feed. A named human editorial process and independent privacy/security review are prerequisites to enabling those capabilities.
