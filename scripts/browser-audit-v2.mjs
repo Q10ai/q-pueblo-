@@ -14,7 +14,7 @@ const routes=[
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
  ,{name:"library",path:"/v2/library.html",h1:"Ask Q Pueblo"}
  ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Explore Pueblo research records"}
- ,{name:"aspen",path:"/v2/research/aspen-acres.html",h1:"Aspen Acres: Beyond the Fire"}
+ ,{name:"aspen",path:"/v2/research/aspen-acres.html",h1:"Aspen Acres Fire — Recovery and Regional Impact"}
  ,{name:"empowerment",path:"/v2/research/civic-learning-empowerment-2026.html",h1:"From information to agency: Q Pueblo's civic learning and empowerment architecture"}
 ];
 const widths=[360,390,768,1440],out=[],errors=[],offline=[];
