@@ -323,6 +323,7 @@ const staticNow=section('featured','Top 10 Pueblo developments',
  '<div class="change-grid">'+watch.items.map((i,n)=>'<article class="change-card answer-card" id="issue-'+esc(i.slug)+'"><p class="eyeline">Topic '+(n+1)+' · '+esc(i.category)+'</p><h2>'+esc(i.title)+'</h2>'+
  '<h3 class="answer-eyebrow">The answer</h3>'+p(i.publicAnswer?.answer||i.lead)+
  '<h3 class="answer-eyebrow">Why it matters</h3>'+p(i.publicAnswer?.impact||'The local impact is not yet established.')+
+ (i.researchRoute?'<p>'+a('Read the full story and research',i.researchRoute)+'</p>':'')+
  '<p class="answer-date">Research edition: '+esc(i.asOf)+' · '+esc(i.stateLabel)+'</p>'+
  practicalExample(i)+
  '<details class="reading-detail"><summary>Show the evidence and sources</summary>'+
@@ -343,6 +344,7 @@ put('v2/civic-signals.html',read('v2/civic-signals.html'));
 put('v2/regional-pulse-2026-11-27.html',read('v2/regional-pulse-2026-11-27.html'));
 put('v2/research/project-falcon-2026-11-24.html',read('v2/research/project-falcon-2026-11-24.html'));
 put('v2/research/municipal-jail-2026-11-24.html',read('v2/research/municipal-jail-2026-11-24.html'));
+put('v2/research/data-centers-2026-11-30.html',read('v2/research/data-centers-2026-11-30.html'));
 // The Aspen Acres investigation is a standalone historical feature, not a subject entrance.
 put('v2/research/aspen-acres.html',read('v2/research/aspen-acres.html'));
 // Include every generated read in the sitemap without altering legacy entries.
