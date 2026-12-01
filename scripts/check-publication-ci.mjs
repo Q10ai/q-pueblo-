@@ -1,3 +1,4 @@
+// Re-run all required gates after adapting the legacy Atlas interaction audit.
 // Atlas usability maintenance: require the same exact-revision publication checks.
 // Visual maintenance: retest the exact revision, including separate AI and social destination groups.
 // Risk-based provisional release policy still requires all five exact-revision CI workflows.
