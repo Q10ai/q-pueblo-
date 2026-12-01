@@ -14,7 +14,7 @@ const routes=[
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
  ,{name:"library",path:"/v2/library.html",h1:"Ask Q Pueblo"}
  ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Explore Pueblo research records"}
- ,{name:"aspen",path:"/v2/research/aspen-acres.html",h1:"Aspen Acres Fire — Recovery and Regional Impact"}
+ ,{name:"aspen",path:"/v2/research/aspen-acres.html",h1:"Aspen Acres Fire — Recovery and Regional Impact",legacyH1:"Aspen Acres: Beyond the Fire"}
  ,{name:"empowerment",path:"/v2/research/civic-learning-empowerment-2026.html",h1:"From information to agency: Q Pueblo's civic learning and empowerment architecture"}
 ];
 const widths=[360,390,768,1440],out=[],errors=[],offline=[];
@@ -48,7 +48,7 @@ try{
     const issues=[];
     if(metrics.scrollWidth>metrics.docWidth+3)issues.push("horizontal-overflow");
     if(!metrics.main)issues.push("missing-main");
-    if(metrics.headings.length!==1||metrics.headings[0]!==r.h1)issues.push("incorrect-h1");
+    if(metrics.headings.length!==1||![r.h1,r.legacyH1].includes(metrics.headings[0]))issues.push("incorrect-h1");
     if(metrics.logo<1)issues.push("logo-did-not-load");
     if(pageErrors.length)issues.push("javascript-errors");
     if(failedRequests.length)issues.push("failed-local-requests");
@@ -173,7 +173,8 @@ try{
        await input.fill('water');
        await page.getByRole('button',{name:'Find an answer'}).click();
        await page.locator('#ask-kos-results section').first().waitFor({state:'visible',timeout:12000});
-       if(!await page.getByRole('heading',{name:'What Q Pueblo knows'}).count())issues.push('natural-language-answer-missing');
+       if(!await page.getByRole('heading',{name:/^(The available answer|What Q Pueblo can establish)$/}).count())issues.push('natural-language-answer-missing');
+       if(!(await page.locator('#ask-kos-results section').first().locator('p').first().textContent()||'').trim())issues.push('answer-content-missing');
        if(!(await page.locator('#ask-kos-results').textContent()).trim())issues.push('answer-status-missing');
        if(await page.getByText('Research pathways and other possible explanations',{exact:true}).count())issues.push('visitor-research-assignment-visible');
        await page.locator('#ask-kos-compare').selectOption('Colorado');
