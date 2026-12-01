@@ -1327,3 +1327,16 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  #home .qp-first-discovery .qp-reading-shortcuts a{min-height:44px}
 }
 @media(max-width:340px){#home header.site .nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the established Q identity in front of the atmospheric extension. */
+#home .qp-top-masthead picture{position:relative;z-index:1}
+#home .qp-top-masthead picture img{filter:drop-shadow(0 4px 9px #050a24a8)}
+#home .qp-top-masthead::before{filter:blur(16px) brightness(.64) saturate(.9)}
+#home .qp-top-masthead{background:#101b3b}
+@media(min-width:761px){#home .qp-top-masthead picture img{max-height:300px}}
+@media(max-width:760px){
+ #home .qp-top-masthead picture img{max-height:165px;filter:drop-shadow(0 3px 9px #060c2ecc)}
+ #home .qp-top-masthead::before{filter:blur(20px) brightness(.69) saturate(.95)}
+ #home .hero .wrap.qp-compact-welcome{padding-block:.65rem}
+ #home .hero .wrap.qp-compact-welcome p:not(.eyebrow){line-height:1.43;margin:.35rem 0}
+}
