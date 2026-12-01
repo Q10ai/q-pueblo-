@@ -1125,3 +1125,18 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #record-body details.qp-record-metadata{margin:.75rem 0}
 @media(max-width:800px){#home #budget-focus .qp-community-grid{grid-template-columns:1fr}#home #contact-pueblo .qp-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){#home #budget-focus .qp-finance-feature{grid-template-columns:minmax(64px,24%) minmax(0,1fr);gap:.65rem;padding:.65rem}#home #q10-prompt-builder{width:calc(100% - 1.5rem);padding:.75rem}#home #contact-pueblo .qp-contact-grid{grid-template-columns:1fr}}
+
+/* Direct discovery: predictable reading rhythm, optional detail and no raw registry as the first destination. */
+.qp-reading-shortcuts{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.8rem 1rem;align-items:center}
+.qp-reading-shortcuts a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .7rem;border:1px solid #9bd8d3;border-radius:9px;background:#24394f;color:#e0fff6;font-weight:700;text-decoration:none;line-height:1.35}
+.qp-entity-context,.qp-entity-reader{border:1px solid #9b90b6;border-radius:12px;padding:clamp(.8rem,2vw,1.2rem);margin:1rem 0;background:#202d48}
+.qp-entity-reader[hidden]{display:none}
+.qp-entity-reader h2{margin:.3rem 0 .65rem}
+.qp-entity-reader h3{margin-top:1.1rem;font-size:1.05rem}
+.qp-entity-reader :is(p,li),.qp-entity-context :is(p,li){line-height:1.55;overflow-wrap:anywhere}
+.qp-entity-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.35rem .85rem;padding-left:1.15rem}
+#entity-find{display:block;box-sizing:border-box;width:100%;max-width:38rem;font:inherit;min-height:44px;padding:.6rem .8rem;margin:.4rem 0;border:1px solid #c1b5d9;border-radius:8px;background:#21213f;color:#fff}
+#entity-find::placeholder{color:#d6cde5}
+#entity-subjects section{margin:1.1rem 0;padding-block:.5rem;border-bottom:1px solid #7584a0}
+.qp-entity-reader,.qp-entity-context,#entity-subjects section{scroll-margin-top:5rem}
+@media(max-width:600px){.qp-reading-shortcuts{gap:.35rem}.qp-reading-shortcuts a{font-size:.9rem;padding:.35rem .55rem}.qp-entity-links{grid-template-columns:1fr;gap:.3rem}}
