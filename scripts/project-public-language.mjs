@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 const replacements=[
  [/Aspen Acres:\s*Beyond the Fire/gi,'Aspen Acres Fire — Recovery and Regional Impact'],
- [/ASPEN ACRES: BEYOND THE FIRE/g,'ASPEN ACRES FIRE — RECOVERY AND REGIONAL IMPACT'],
  [/How Q10 and AI perspectives evolved/g,'Lessons for disaster preparedness and information reliability'],
  [/AI learning history/g,'Disaster preparedness and information lessons'],
  [/July operator architecture/g,'Coordinating disaster response'],
@@ -38,11 +37,11 @@ const replacements=[
  [/Technical source files and research IDs/g,'Original sources and research references'],
  [/These files are included for auditability and do not establish current roles or conclusions\./g,'Check the original dates and scope before drawing conclusions.'],
  [/Editorial review candidate; preserve earlier edition; no private identity inference or records request submission\./g,'This research reflects the available dated evidence.'],
- [/Public-safe review candidate/g,'Independent research'],
- [/Research review candidate/g,'Independent research'],
+ [/Public-safe review candidate/g,'Preliminary research'],
+ [/Research review candidate/g,'Preliminary research'],
  [/November 30 research candidate/g,'November 30 research'],
- [/Review candidate\./g,'Independent research.'],
- [/Research candidate/g,'Independent research'],
+ [/Review candidate\./g,'Preliminary research.'],
+ [/Research candidate/g,'Preliminary research'],
  [/Q Pueblo’s remaining research includes an inventory of local sources, a coverage audit, comparison of the six case families, and measurement of cost, energy and human benefit\. These are not completed findings\. Future results will be added as dated amendments rather than replacing earlier evidence\./g,'The local coverage, cost, energy and human benefits of these approaches have not yet been measured.'],
  [/The outstanding acquisition work belongs to Q Pueblo; residents do not need to complete a checklist\./g,''],
  [/Read the original 40-section paper and historical research notes/g,'Read the original research'],
@@ -58,7 +57,7 @@ export function cleanPublicHtml(html){
   return part;
  }).join('');
 }
-const displayFields=new Set(['title','displayTitle','abstract','text','description','summary','lead','answer','impact','unknown','story','facts','status','stateLabel','label','heading','keywords','timeline','finding','findings','note','notes','method','methods','sourceBasis','provenance','context','change','lesson','body']);
+const displayFields=new Set(['title','displayTitle','abstract','text','description','summary','lead','answer','impact','unknown','story','facts','stateLabel','label','heading','keywords','timeline','finding','findings','note','notes','method','methods','context','change','lesson','body']);
 function projectJson(value,field=''){
  if(typeof value==='string')return displayFields.has(field)?cleanPublicText(value):value;
  if(Array.isArray(value))return value.map(x=>projectJson(x,field));
@@ -74,10 +73,10 @@ export function projectPublicLanguage({stageRoot,read,write}){
   if(route.endsWith('.html'))after=cleanPublicHtml(before);
   else if(route.endsWith('.json')){
    // Only data used in public answer/research readers; never manifests or control receipts.
-   if(!/^v2\/(?:research\/.*|library-index\.v1|research-papers\.v1|now-2027)\.json$/.test(route))continue;
+   if(!/^v2\/(?:research\/(?:aspen-acres-packets\.v1|knowledge-editions\.v1)|library-index\.v1|research-papers\.v1)\.json$/.test(route))continue;
    const parsed=JSON.parse(before),clean=projectJson(parsed);
    if(JSON.stringify(parsed)!==JSON.stringify(clean))after=JSON.stringify(clean,null,2)+'\n';
-  }else after=cleanPublicText(before);
+  }else if(/^v2\/research\/(?:aspen-acres(?:-packets\/[^/]+)?|aspen-packets\/[^/]+|knowledge-editions\/[^/]+|data-centers-2026-11-30|project-falcon-2026-11-24)\.(?:txt|md)$/.test(route))after=cleanPublicText(before);
   if(after!==before){write(route,after);changed.push(route);}
  }
  // Internal audit summary goes to CI logs, not public pages.
