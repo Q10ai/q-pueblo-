@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 618,
+  "searchEntries": 619,
   "counts": {
     "htmlRoutes": 143,
     "canonicalReports": 18,
@@ -20,23 +20,23 @@
   "generatedFiles": [
     {
       "file": "v2/read/subject-governance.html",
-      "sha256": "684c3100059cb89a06217c2cd96feea40207f878ec8bb5db1f0ad1403e333551"
+      "sha256": "fa1fac141620b92febe52cb0f34baa7a4a95f57b4c193b5dd62f6c6f01eff77d"
     },
     {
       "file": "v2/read/subject-ai.html",
-      "sha256": "9ef62993bf949733024b3b3fc9dce0c5de59e114385553a0e2dee8ae15489435"
+      "sha256": "1c288c7361e8f165f324c6b88fb1395a7b5362ff2780125341ad8130d0da6f28"
     },
     {
       "file": "v2/read/subject-money.html",
-      "sha256": "1e0ec7f88c2a78b497f7cf07e73ba882a5081fcccf198f902e7a4b5c3c9e5b39"
+      "sha256": "7a56f87bc5deaf937e7777e6ded615c57d2ba448017f6ae77aa52c9030e63752"
     },
     {
       "file": "v2/read/subject-water.html",
-      "sha256": "0fb02c28b138b11a83323e1825e28e4f84ebd7932bb2a9875221b4ed11d8967a"
+      "sha256": "1e2718a1fef0d102eb90a0aed23ff669a618f596402e7530a0dc82e67c87ad1c"
     },
     {
       "file": "v2/read/subject-energy.html",
-      "sha256": "956becac04db29a767d00de50a523d394f02928fffe18e068cb771637503f4ef"
+      "sha256": "6da439ba850d7867da3d1742e3d88893db187f067d13ef371f617046ce056736"
     },
     {
       "file": "v2/read/subject-help.html",
@@ -44,11 +44,11 @@
     },
     {
       "file": "v2/read/subject-economy.html",
-      "sha256": "5e23558f3d7348dedb51feeed4e9bda589e14030efbc012c30d46998dc2972b8"
+      "sha256": "0f2dfb217b15cdd7b5b6c148d29438c8ad0c0082a073e918721101fe17c9bb7d"
     },
     {
       "file": "v2/read/subject-housing.html",
-      "sha256": "72eb2b6bac6f10fc7f3c263a44384b1dd8226e795887b160a2db48eaddfff827"
+      "sha256": "afe14b4e5d57681d18e340c3f4ca1c2d5bc8730dc52b96a63fdc0f9b4c8a6729"
     },
     {
       "file": "v2/read/subject-healthcare.html",
@@ -60,7 +60,7 @@
     },
     {
       "file": "v2/read/subject-education.html",
-      "sha256": "e9d54f5b88aea6fcc3e14ab6509d1f833ac96dadec5cc622dd94e00429111834"
+      "sha256": "9fd746a6570329f1d77256a10eb467ffa55febedff95711f4ac43db42f95c496"
     },
     {
       "file": "v2/read/subject-safety.html",
@@ -68,11 +68,11 @@
     },
     {
       "file": "v2/read/subject-law.html",
-      "sha256": "262030572aa15c71616c5f9e6a71822991675c0cc9390ac0a224a8389d080daa"
+      "sha256": "6146dc8304b9ec3daeeb239a7eb6d04b081187480f168d83b1233438ff4c1fdd"
     },
     {
       "file": "v2/read/subject-infrastructure.html",
-      "sha256": "08c3f218aa93f3ff20a2d8af568ecec08d3baba63d5c72b285eb07808d9b4205"
+      "sha256": "b23a75b14a98111caf72d354d47d767f34a5375d20d504cf3df355f5a42dc49d"
     },
     {
       "file": "v2/read/subject-agriculture.html",
@@ -100,7 +100,7 @@
     },
     {
       "file": "v2/read/subject-places.html",
-      "sha256": "6cabfe79058813bfd512e7eda27698d9b4af8eca3e9d40b76e7932c3404f4b6c"
+      "sha256": "fa6e29e5062d32982fdaa387ffbc62a33af8bcb4b101750755035120829622aa"
     },
     {
       "file": "v2/read/subject-media.html",
@@ -108,7 +108,7 @@
     },
     {
       "file": "v2/read/subject-solutions.html",
-      "sha256": "51a783ff8af00ef98dd9b33a70803639c4bc0f1f530b108f32c115712595086b"
+      "sha256": "77be8b07dfecee6b7e8a749f02eb8f1287bebe960e3a6cf4651a573060168dfa"
     },
     {
       "file": "v2/read/subject-ai-rights.html",
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "64e993e4fb7036d13cea6cfbe6012dd021156ade56801d6f103150fd161f53b2"
+      "sha256": "58dacf3a024655511b9e3c3e100a158a0f67372d79a937f0d964376fb559e054"
     },
     {
       "file": "v2/library.html",
-      "sha256": "058c300726a2d17ce91141909f878e07647f956fe562d2cf873dc2ef6617e135"
+      "sha256": "b2f435d3104f8dd99210dd6694904ef385a9270cc366eea7cd136eb535c797c0"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -136,11 +136,11 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "689b0004e8e620fe62983a2d8c703f75a2e2d05e734725e7ce3a036186523a2a"
+      "sha256": "fbaeda6921187f456636d65797a4e4261c275d84d8ad05b8d52b9edbc82a850a"
     },
     {
       "file": "v2/now.html",
-      "sha256": "d4bfb11a6c685deff634a79a91cb8fbf83f68bfb8301b439aa5f9c5e468ef55e"
+      "sha256": "690320e2071e108264b44d372eaba3b5f40b20109923030216ce5635b53ab329"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
@@ -161,6 +161,10 @@
     {
       "file": "v2/research/municipal-jail-2026-11-24.html",
       "sha256": "ffc83f5df1aa7d201c1ab414b5c7c96eab96a7c0e76fabe1e9b77891f4148817"
+    },
+    {
+      "file": "v2/research/data-centers-2026-11-30.html",
+      "sha256": "0d22b4abf471d66617b5e5bde97a898a11c603105af88bedf58206cdb98dff77"
     },
     {
       "file": "v2/research/aspen-acres.html",

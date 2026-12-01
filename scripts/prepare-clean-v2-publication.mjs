@@ -1,3 +1,5 @@
+import {projectFreshness} from './project-freshness.mjs';
+import {projectPublicLanguage} from './project-public-language.mjs';
 // Q Pueblo CLEAN v2-only static release builder and migration verifier.
 // Never deploys. Old release remains an independent rollback artifact.
 // Candidate contains NO legacy public HTML, directories or research database.
@@ -133,6 +135,10 @@ for(const e of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  const body=read(e.path);
  for(const m of body.matchAll(/\b(?:href|src)=[\"'](\/data\/[a-zA-Z0-9._-]+\.(?:json|csv|txt))[\"']/g))
   refs.add(m[1].slice(1));
+ // Explicit historical research download referenced by the data-center analysis.
+ // Preserve the previously public source, not a directory of legacy working files.
+ if(/\bhref=["']\/energy-governance-supplement-2026\.md["']/.test(body))
+  refs.add('energy-governance-supplement-2026.md');
 }
 for(const name of [...refs].sort()){
  const original=path.join(ROOT,name);
@@ -248,6 +254,8 @@ const rootHome=original
 write('index.html',rootHome);
 write('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research page not yet migrated — Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><main id="main" class="wrap story-shell"><h1>This research page is being updated</h1><p>The new Q Pueblo site is a separate rebuild. This historical URL is not yet mapped to a verified replacement; the previous edition is preserved separately for recovery.</p><p><a href="/v2/library.html">Search the approved public research library</a> or <a href="/v2/index.html">browse all 25 Pueblo subjects</a>.</p></main></body></html>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://qpueblo.pages.dev/sitemap.xml\n');
+projectPublicLanguage({stageRoot:out,read,write});
+projectFreshness({stageRoot:out,read,write});
 projectLocalArt({read,write,copy:relative=>write('assets/'+relative,fs.readFileSync(path.join(ROOT,'assets',relative))),htmlRoutes:()=>fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path)});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');

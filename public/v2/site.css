@@ -783,6 +783,7 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #explore .featured-entry .subject-tile.story-entry{display:grid;grid-template-columns:minmax(95px,27%) minmax(0,1fr);align-items:center;min-height:0;gap:0;background:#172345}
 #explore .featured-entry .story-entry::before{content:none}
 #explore .featured-entry .story-entry .art,#explore .featured-entry .story-entry[data-scene="steel"] .art{position:relative;inset:auto;z-index:0;display:block;width:100%;height:auto;aspect-ratio:1;max-width:none;background-size:contain;background-repeat:no-repeat;background-position:center;opacity:1;filter:none}
+#explore .featured-entry .qp-feature-data-centers{background-image:url("/assets/subject-icons/industrial-investment.webp")}
 #explore .featured-entry .qp-feature-aspen{background-image:url("/assets/subject-icons/wildfire-recovery.webp")}
 #explore .featured-entry .qp-feature-atlas{background-image:url("/assets/subject-icons/transport.webp")}
 #explore .featured-entry .story-entry .tile-body{position:relative;width:100%;min-width:0;max-width:none;margin:0;padding:1.1rem 1.35rem;align-items:flex-start;justify-content:center;text-align:left;overflow-wrap:break-word}
@@ -1004,3 +1005,97 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .atlas-studio .studio-presets .qp-local-art{aspect-ratio:4/5;max-width:112px;object-fit:contain}
 .qp-local-art-note{font-size:.72rem;line-height:1.35}
 @media(max-width:600px){.qp-story-hero .qp-local-art{width:100%;height:auto;max-height:150px;aspect-ratio:4/5;object-fit:contain}}
+
+/* Resident-first editorial flow: compact mobile cards, readable headings, practical links. */
+#home .qp-home-linkband{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0;align-items:center}
+#home .qp-home-quick{margin:.55rem auto .9rem}
+#home .qp-home-linkband a,#home .qp-priority-top10{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.4rem .65rem;border:1px solid #83c6c6;border-radius:10px;color:#cff7ee;background:#20354c;font-weight:700;text-decoration:none;line-height:1.3;overflow-wrap:anywhere}
+#home .qp-home-linkband a:nth-child(2n){background:#3c3054;border-color:#c0a1d7;color:#f7e6ff}
+#home .qp-home-linkband a:focus-visible,#home .qp-priority-top10:focus-visible{outline:3px solid #ffe5a8;outline-offset:2px}
+#home :is(#regional-priorities,#regional-resilience) .featured-entry .story-entry{display:grid;grid-template-columns:minmax(76px,25%) minmax(0,1fr);align-items:center;min-height:0;gap:0;background:#172345}
+#home :is(#regional-priorities,#regional-resilience) .story-entry::before{content:none}
+#home :is(#regional-priorities,#regional-resilience) .art{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1;background-size:contain;background-position:center;background-repeat:no-repeat;opacity:1;filter:none}
+#home #regional-priorities .qp-feature-data-centers{background-image:url("/assets/subject-icons/industrial-investment.webp")}
+#home #regional-resilience .qp-feature-aspen{background-image:url("/assets/subject-icons/wildfire-recovery.webp")}
+#home :is(#regional-priorities,#regional-resilience) .tile-body{position:relative;width:100%;min-width:0;margin:0;padding:.8rem;align-items:flex-start;text-align:left;gap:.35rem}
+#home :is(#regional-priorities,#regional-resilience) .tile-title{font-size:clamp(1.05rem,3vw,1.65rem);line-height:1.25}
+#home :is(#regional-priorities,#regional-resilience) .tile-description{font-size:.95rem;line-height:1.5}
+#home #explore #ask-and-search{margin:.65rem 0 1rem;padding:0}
+#home #explore #ask-and-search .search{margin:0;padding:.65rem}
+#home #explore #subject-search-message{font-size:.85rem;margin:.35rem 0}
+#home .qp-tile-suggestions{margin-top:.45rem;background:transparent;border-color:#7187a0}
+#home .qp-tile-suggestions summary{font-size:.9rem;padding:.45rem 0}
+@media(max-width:600px){
+ #home .qp-home-linkband{gap:.35rem}
+ #home .qp-home-linkband a{font-size:.85rem;padding:.35rem .55rem}
+ #home .qp-research-feature .qp-research-layout{display:flow-root}
+ #home .qp-research-feature .qp-research-picture{float:inline-start;width:76px;max-height:none;height:auto;aspect-ratio:1;margin:0 .6rem .35rem 0;object-fit:contain}
+ #home .qp-research-feature .qp-research-copy h2{font-size:1.15rem;line-height:1.3}
+ #home .qp-finance-feature{grid-template-columns:78px minmax(0,1fr);align-items:start}
+ #home .qp-finance-feature .qp-research-picture{height:auto;aspect-ratio:1;max-height:none;object-fit:contain}
+ #home .qp-community-tile{display:grid;grid-template-columns:78px minmax(0,1fr);gap:.35rem;align-items:start;min-height:0;padding:.65rem}
+ #home .qp-community-tile .qp-news-art{position:relative;inset:auto;min-height:0;aspect-ratio:1;width:100%;height:auto;background-size:contain;background-repeat:no-repeat}
+ #home .qp-community-tile .qp-news-illustration{width:60%;padding:.1rem;margin:.15rem}
+ #home .qp-community-tile .tile-body{position:relative;width:100%;margin:0;padding:.25rem;min-width:0}
+ #home .qp-community-tile::before{content:none}
+ #home .qp-contact-tile{min-height:0}
+}
+
+/* First-use resident subjects and AI readiness share the same illustrated editorial language. */
+#home .qp-priority-subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.7rem 0 1rem}
+#home .qp-priority-subjects .story-entry,#home #ai-future .featured-entry .story-entry{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;min-height:0;gap:.55rem;padding:.65rem;background:linear-gradient(135deg,#1d304a,#252642);border:1px solid #bda879;border-radius:14px}
+#home .qp-priority-subjects .story-entry[hidden]{display:none}
+#home .qp-priority-subjects .story-entry::before,#home #ai-future .featured-entry .story-entry::before{content:none}
+#home .qp-priority-subjects .art,#home #ai-future .featured-entry .art{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1;opacity:1;filter:none;background-size:contain;background-position:center;background-repeat:no-repeat;border-radius:8px}
+#home .qp-priority-subjects [data-scene="safety"] .art{background-image:url("/assets/subject-icons/safety.webp")}
+#home .qp-priority-subjects [data-scene="bridge"] .art{background-image:url("/assets/subject-icons/transport.webp")}
+#home .qp-priority-subjects [data-scene="energy"] .art{background-image:url("/assets/subject-icons/utility-rates.webp")}
+#home .qp-priority-subjects [data-scene="help"] .art{background-image:url("/assets/subject-icons/community-action.webp")}
+#home .qp-priority-subjects [data-scene="industry"] .art{background-image:url("/assets/subject-icons/economy.webp")}
+#home .qp-priority-subjects [data-scene="health"] .art{background-image:url("/assets/subject-icons/healthcare.webp")}
+#home .qp-priority-subjects [data-scene="money"] .art{background-image:url("/assets/subject-icons/budgets.webp")}
+#home .qp-priority-subjects [data-scene="courthouse"] .art{background-image:url("/assets/subject-icons/government.webp")}
+#home .qp-priority-subjects [data-scene="riverwalk"] .art{background-image:url("/assets/subject-icons/elections.webp")}
+#home .qp-priority-subjects [data-scene="ai-rights"] .art{background-image:url("/assets/subject-icons/legal-accountability.webp")}
+#home #ai-future .featured-entry [data-scene="steel"] .art{background-image:url("/assets/subject-icons/future.webp")}
+#home .qp-priority-subjects .tile-body,#home #ai-future .featured-entry .tile-body{position:relative;width:100%;min-width:0;max-width:none;margin:0;padding:0;align-items:flex-start;text-align:left;gap:.25rem}
+#home .qp-priority-subjects .tile-title,#home #ai-future .featured-entry .tile-title{font-size:1.06rem;line-height:1.25;color:#ffe5b0;text-shadow:none;overflow-wrap:anywhere}
+#home .qp-priority-subjects .tile-question,#home #ai-future .featured-entry .tile-question{font-size:.85rem;line-height:1.35;text-shadow:none}
+#home .qp-priority-subjects .tile-description{font-size:.84rem;line-height:1.4;text-shadow:none}
+#home .qp-priority-subjects .tile-order,#home .qp-priority-subjects .tile-link,#home #ai-future .tile-order{display:none}
+#home #ai-future .featured-entry .story-entry{grid-template-columns:minmax(78px,25%) minmax(0,1fr);padding:.85rem}
+#home #ai-future .featured-entry .tile-description{font-size:.95rem;line-height:1.5;text-shadow:none}
+#home #ai-future .featured-entry .tile-title{font-size:clamp(1.1rem,3vw,1.5rem)}
+#home .qp-home-mission{font-size:.95rem;line-height:1.5;color:#d5f2ee}
+#home #subject-search-results{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0}
+#home #subject-search-results a{display:inline-flex;min-height:44px;align-items:center;padding:.35rem .55rem;border:1px solid #ad9fc6;border-radius:8px}
+@media(max-width:850px){#home .qp-priority-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#home .qp-priority-subjects{grid-template-columns:1fr;gap:.45rem}#home .qp-priority-subjects .story-entry{grid-template-columns:64px minmax(0,1fr);padding:.5rem;gap:.55rem}#home #resident-needs .tile-description{display:none}#home .qp-priority-subjects .tile-title{font-size:1rem}}
+
+/* Compact illustrated entrances and accessible subject picker. */
+#home .qp-community-tile{display:grid;grid-template-columns:minmax(86px,25%) minmax(0,1fr);align-items:center;gap:.75rem;padding:.8rem;min-height:0}
+#home .qp-community-tile .qp-news-art{background:none;position:relative;inset:auto;display:block;width:100%;height:auto;min-height:0;aspect-ratio:1;opacity:1;filter:none}
+#home .qp-news-picture{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:10px}
+#home .qp-community-tile::before{content:none}
+#home .qp-community-tile .tile-body{position:relative;min-width:0;width:100%;margin:0;padding:.25rem;text-align:left;align-items:flex-start;gap:.35rem}
+#home .qp-community-tile .tile-order{font-size:.7rem}
+#home .qp-community-tile .tile-title{font-size:clamp(1.05rem,2.8vw,1.55rem);line-height:1.28}
+#home .qp-community-tile .tile-description{font-size:.94rem;line-height:1.5}
+#home .qp-subject-jump{margin:0 0 .65rem}
+#home .qp-subject-jump-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;align-items:stretch}
+#home .qp-subject-jump select,#home .qp-subject-jump button{font:inherit;min-height:44px;min-width:0;padding:.45rem .6rem;border:1px solid #c8afd9;border-radius:8px}
+#home .qp-subject-jump select{color:#fff3ff;background:#221b3f;width:100%}
+#home .qp-subject-jump button{color:#182738;background:#a9e6dc;border-color:#a9e6dc;font-weight:750;cursor:pointer}
+#home .qp-subject-jump :focus-visible{outline:3px solid #ffe5a8;outline-offset:2px}
+#home .qp-optional-search-label{font-size:.86rem;margin:.3rem 0 .25rem}
+#home #explore #subject-search{min-height:44px;padding:.45rem .6rem}
+#home #explore #subject-search-results:empty{display:none}
+#home .qp-prompt-destinations a:nth-child(1){background:#21574d;border-color:#91d8c4;color:#f1fffa}
+#home .qp-prompt-destinations a:nth-child(2){background:#304b80;border-color:#a7c8ff;color:#f3f7ff}
+#home .qp-prompt-destinations a:nth-child(3){background:#65412f;border-color:#e9b292;color:#fff1e7}
+#home .qp-prompt-destinations a:nth-child(4){background:#23505a;border-color:#9bd8e1;color:#edfcff}
+#home .qp-prompt-destinations a:nth-child(5){background:#4b3a71;border-color:#c8b6f0;color:#faf3ff}
+#home .qp-prompt-destinations a:nth-child(6){background:#303744;border-color:#b5c1d4;color:#fff}
+#home .qp-prompt-destinations a:nth-child(7){background:#3b386d;border-color:#b9b3f4;color:#f5f2ff}
+#home .qp-prompt-destinations a:nth-child(8){background:#274f84;border-color:#a9c9fa;color:#f3f8ff}
+@media(max-width:600px){#home .qp-community-tile{grid-template-columns:78px minmax(0,1fr);padding:.65rem;gap:.55rem;align-items:start}#home .qp-community-tile .tile-description{font-size:.87rem}}

@@ -4,6 +4,7 @@
  const input=document.getElementById("subject-search");
  if(!input)return;
  const message=document.getElementById("subject-search-message");
+ const directResults=document.createElement("div");directResults.id="subject-search-results";if(message&&document.getElementById("resident-needs"))message.after(directResults);
  const cards=[...document.querySelectorAll("[data-entry-card]")];
  const clean=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const filler=new Set(["a","an","are","be","can","could","do","does","for","from","how","i","in","is","it","my","of","on","our","the","their","there","to","we","what","when","where","which","who","why","will","with","you"]);
@@ -67,8 +68,9 @@
   const raw=clean(input.value.slice(0,180));
   const terms=[...new Set(raw.split(" ").filter(x=>x&&!filler.has(x)))].slice(0,8);
   if(!terms.length){
+   directResults.replaceChildren();
    for(const record of records)record.card.hidden=false;
-   if(message)message.textContent="All 26 Pueblo entries are available above.";
+   if(message)message.textContent="Browse all subjects.";
    return;
   }
   const scored=records.map(record=>{
@@ -78,10 +80,11 @@
   const minimum=Math.max(1,Math.ceil(terms.length*.55));
   const matches=scored.filter(r=>r.matched>=minimum).sort((a,b)=>b.score-a.score);
   const cutoff=new Set(matches.slice(0,12).map(r=>r.card));
+  directResults.replaceChildren();if(directResults.isConnected)for(const r of matches.slice(0,12)){const a=document.createElement("a");a.href=r.card.getAttribute("href");a.textContent=r.card.querySelector(".tile-title").textContent;directResults.append(a);}
   for(const r of records)r.card.hidden=!cutoff.has(r.card);
   if(message)message.textContent=matches.length
-    ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+" above. Select a tile or use the guided choices.")
-    :"No clear match yet. Try a shorter word, another name, or the guided choices below.";
+    ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+". Select a topic or use the guided choices.")
+    :"No clear match yet. Try a shorter word, another name, or browse the guided choices.";
  };
  // The release projection moves long keyword strings out of the first HTML response.
  // The existing source/dev build still works with inline keywords. No duplicate fetch.
@@ -106,3 +109,5 @@
 
 
 // The primary navigation is authored in HTML. Do not append duplicate search links.
+
+(()=>{const form=document.getElementById("subject-jump-form"),select=document.getElementById("subject-jump");if(!form||!select)return;form.addEventListener("submit",event=>{const route=select.selectedOptions[0]?.dataset.route;if(!route||!/^\/v2\/kos\/[a-z0-9-]+\.html$/.test(route))return;event.preventDefault();location.assign(route);});})();

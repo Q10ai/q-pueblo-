@@ -1,0 +1,248 @@
+{
+  "id": "QP-INFRA-DATACENTERS-20261130",
+  "version": "0.1.0",
+  "as_of": "2026-11-30",
+  "status": "review_candidate",
+  "operational": false,
+  "public_release_ready": false,
+  "inheritance": {
+    "gate": "DATA_CENTER_PUBLIC_VALUE_GATE_v1.0",
+    "issue": "reg-023",
+    "pilot": "QP-042",
+    "source_ids": [
+      "S17",
+      "S18",
+      "S19"
+    ]
+  },
+  "projects": [
+    {
+      "id": "ecoasis",
+      "status": "proposal",
+      "it_mw": null,
+      "water_af": null,
+      "approved": null
+    },
+    {
+      "id": "prometheus-pueblo",
+      "status": "historical_lead"
+    },
+    {
+      "id": "puebloplex",
+      "status": "marketed_opportunity"
+    },
+    {
+      "id": "comanche",
+      "status": "context_only"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Prince William County, Virginia",
+      "lesson": "Rezonings void; developers withdrew challenges in 2026. Public notice and legal durability matter.",
+      "source": "S7"
+    },
+    {
+      "name": "Ohio",
+      "lesson": "Separate data-center tariff adopted in 2025; minimum demand varies by contracted capacity. Require project-specific cost allocation, security and exit charges; do not assume local tariffs match.",
+      "source": "S8,S9"
+    },
+    {
+      "name": "Finland",
+      "lesson": "Fortum began heat production at two sites May 2026; Microsoft waste heat recovery scheduled in stages in 2027. Verify delivered thermal energy, seasonal match and backup systems.",
+      "source": "S10"
+    },
+    {
+      "name": "Colorado Springs — Taurus",
+      "lesson": "Appeal postponed to April 2027; required study not commissioned as reported Nov 18. Assign independent study owner, deadline and funding.",
+      "source": "S11"
+    },
+    {
+      "name": "Colorado Springs — Primestone",
+      "lesson": "Planning Commission denied appeal 6–2 Nov 12. Chip testing is distinct from a data center; regulate physical impacts as well as use classification.",
+      "source": "S12"
+    },
+    {
+      "name": "The Dalles, Oregon",
+      "lesson": "Water records dispute settled in 2022; OPB reported substantial growth in Google's metered water use. Publish annual and peak resource data within lawful disclosure limits; verify withdrawals vs consumption.",
+      "source": "S13,S14"
+    }
+  ],
+  "gates": [
+    {
+      "name": "Firm electricity and grid adequacy",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Lawful water source, peak demand and drought",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Transmission upgrade allocation",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Ratepayer cost shift",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Net tax receipts after costs",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Auditable permanent jobs and wages",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Noise, heat, land and buffers",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Emergency services",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Environmental and cultural impacts",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Public notice and records",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Legal durability",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Community input and response",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Incentives, clawbacks and exit",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Alternative sites and no-build",
+      "state": "not_assessed"
+    },
+    {
+      "name": "Independent public-cost model",
+      "state": "not_assessed"
+    }
+  ],
+  "scenarios": {
+    "label": "illustrative only",
+    "direct_wue_l_per_it_kwh": 0.5,
+    "values": [
+      {
+        "it_mw": 10,
+        "utilization": 0.9,
+        "pue": 1.2,
+        "facility_mwh": 94608,
+        "water_af": 32
+      },
+      {
+        "it_mw": 50,
+        "utilization": 0.9,
+        "pue": 1.2,
+        "facility_mwh": 473040,
+        "water_af": 159.8
+      },
+      {
+        "it_mw": 100,
+        "utilization": 0.9,
+        "pue": 1.2,
+        "facility_mwh": 946080,
+        "water_af": 319.6
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "KRDO Ecoasis community meeting, Nov 16",
+      "url": "https://krdo.com/news/2026/11/16/greenhouse-development-could-bring-jobs-south-of-pueblo-people-still-unsure-because-of-included-data-center/"
+    },
+    {
+      "id": "S2",
+      "title": "DCD Ecoasis proposal Nov 23",
+      "url": "https://www.datacenterdynamics.com/en/news/ecoasis-agtech-park-plans-data-center-with-up-to-160-acres-of-greenhouses-in-colorado/"
+    },
+    {
+      "id": "S3",
+      "title": "HortiDaily Ecoasis project projections",
+      "url": "https://www.hortidaily.com/article/9894962/160-acre-colorado-greenhouse-park-to-run-on-waste-heat-from-a-co-located-data-center/"
+    },
+    {
+      "id": "S4",
+      "title": "County hearing notice reproduction",
+      "url": "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-237438"
+    },
+    {
+      "id": "S5",
+      "title": "TA-26-2 case reproduction",
+      "url": "https://govmeet.us/app/case/9411807"
+    },
+    {
+      "id": "S6",
+      "title": "CPR Colorado legislation Nov 30",
+      "url": "https://www.cpr.org/2026/11/30/data-center-regulations-upcoming-legislative-session/"
+    },
+    {
+      "id": "S7",
+      "title": "Prince William County official project status",
+      "url": "https://www.pwcva.gov/department/planning-office/pw-digital-gateway"
+    },
+    {
+      "id": "S8",
+      "title": "Ohio regulator tariff order",
+      "url": "https://puco.ohio.gov/news/puco-orders-aep-ohio-to-create-data-center-specific-tariff"
+    },
+    {
+      "id": "S9",
+      "title": "AEP Ohio tariff terms",
+      "url": "https://www.aepohio.com/company/about/rates/data-center-tariff/"
+    },
+    {
+      "id": "S10",
+      "title": "Fortum heat production May 6",
+      "url": "https://www.fortum.com/media/2026/05/fortum-has-started-heat-production-two-large-data-centre-sites-finland"
+    },
+    {
+      "id": "S11",
+      "title": "CPR Taurus study Nov 18",
+      "url": "https://www.cpr.org/2026/11/18/colorado-springs-project-taurus-study/"
+    },
+    {
+      "id": "S12",
+      "title": "KRDO Primestone appeal Nov 12",
+      "url": "https://krdo.com/news/2026/11/12/planning-commission-data-center-hearing/"
+    },
+    {
+      "id": "S13",
+      "title": "OPB The Dalles water Jan 23",
+      "url": "https://www.opb.org/article/2026/01/23/the-dalles-mayor-data-center-google/"
+    },
+    {
+      "id": "S14",
+      "title": "The Dalles settlement Dec 2022",
+      "url": "https://www.columbiagorgenews.com/news/the-dalles-settles-oregonian-lawsuit-releases-google-water-records/article_d3c0cb0a-7c34-11ed-8683-9713468ff834.html"
+    },
+    {
+      "id": "S15",
+      "title": "Prometheus historical pipeline lead (refresh required)",
+      "url": "https://www.prometheushyperscale.com/news/wyoming-hyperscale-becomes-prometheus-hyperscale%2C-reveals-pipeline-of-four-additional-sites"
+    },
+    {
+      "id": "S16",
+      "title": "PuebloPlex marketing lead",
+      "url": "https://puebloplex.com/faq/"
+    }
+  ],
+  "release_blockers": [
+    "primary local project records missing",
+    "historical leads require refresh",
+    "existing gate package bytes not available in core intake",
+    "no full build or deployment test"
+  ]
+}

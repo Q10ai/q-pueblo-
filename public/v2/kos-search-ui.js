@@ -36,8 +36,8 @@
    if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
    const overview=section('What’s happening in Pueblo');
    overview.append(el('p','Here are the latest available issue summaries in our published register. Each has its own source date; this is not a live news feed. Pictures are illustrations.'));
-   const list=el('div',undefined,'qp-current-briefs');
    const issueArt={'public-trust-transition-2027':'government','regional-jobs-coordination-2027':'economy','county-budget-2027':'budgets','city-budget-2027':'government','energy-rate-2027':'utility-rates','medicaid-2027':'healthcare','sheriff-staffing-2027':'safety','csac-2027':'community-action','pueblo-west-infrastructure-2027':'water-energy','ai-records-transition-2027':'future'};
+   const list=el('div',undefined,'qp-current-briefs');
    for(const [i,item] of featured.entries()){
     if(!item.publicAnswer?.answer)continue;
     const card=el('article',undefined,'qp-current-brief');const pic=el('img',undefined,'qp-editorial-thumb');pic.src='/assets/subject-icons/'+(issueArt[item.id.split(':').at(-1)]||'research-tools')+'.webp';pic.alt='';pic.width=192;pic.height=192;pic.loading='lazy';pic.decoding='async';card.append(pic,el('h3',item.title),el('p',item.publicAnswer.answer),el('p','Source edition: '+item.asOf+' · '+item.stateLabel,'micro'));
@@ -137,16 +137,19 @@
   if(productContext)productContext.moment={...utm,updates:rows};
   if(!rows.length){const sec=section('Update to the Moment');sec.append(el('p','No topic-specific change is recorded in the '+utm.edition+' update ledger. The dated research above is the available baseline; this does not establish that nothing has changed.'));return;}
   const sec=section('Update to the Moment');
-  sec.append(el('p','Dated update edition: '+utm.edition+' (Mountain Time). These are the last recorded source checks, not live retrieval. Older research remains available.'));
+  sec.append(el('p','Dated findings as of '+utm.edition+'; not live verification.'));
+  const archive=el('details');archive.append(el('summary','Last known — archived updates'));
   const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const date=Object.fromEntries(day.map(p=>[p.type,p.value]));
   const today=date.year+'-'+date.month+'-'+date.day;
   for(const row of rows){
-   const detail=el('details');detail.open=true;detail.append(el('summary',row.title+' — '+row.state.toLowerCase().replaceAll('_',' ')));
-   detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Q Pueblo research queue: '+row.leap));
-   detail.append(el('p',today>=row.reviewDue?'Recheck due: '+row.reviewDue+'; do not assume this is current.':'Recheck target: '+row.reviewDue,'micro'));
-   const p=el('p');p.append(link('/v2/kos/kos.html#'+(/^delta-[a-z0-9-]+$/.test(row.anchor||'')?row.anchor:'delta-'+row.id),'Read dated evidence and source links'));detail.append(p);sec.append(detail);
+   const expired=typeof row.reviewDue==='string'&&today>row.reviewDue;
+   const detail=el('details');detail.open=!expired;detail.append(el('summary',row.title+' — '+(expired?'Last known: ':'')+row.state.toLowerCase().replaceAll('_',' ')));
+   detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Possible next step: '+row.leap));
+   detail.append(el('p',expired?'Last known as of '+(row.sourceCheck||utm.edition)+'; review date passed '+row.reviewDue:today===row.reviewDue?'Review due today: '+row.reviewDue:'Recheck due: '+row.reviewDue,'micro'));
+   const p=el('p');p.append(link('/v2/kos/kos.html#'+(/^delta-[a-z0-9-]+$/.test(row.anchor||'')?row.anchor:'delta-'+row.id),'Read dated evidence and source links'));detail.append(p);(expired?archive:sec).append(detail);
   }
+  if(archive.children.length>1)sec.append(archive);
   const p=el('p');p.append(link('/v2/kos/kos.html#update-to-the-moment','Open the complete update layer'));sec.append(p);
  }
  async function load(){

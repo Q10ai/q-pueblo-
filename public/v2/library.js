@@ -25,7 +25,7 @@
   root.replaceChildren();
   const query=input.value.trim(),result=QPLibrarySearch.search(documents,query,collection.value,14);
   if(result.needsQuery){status.textContent='Ask about a local issue, person, organization, contract, or service.';return;}
-  status.textContent=result.total?'Found '+result.total+' related public records. Showing the most relevant available information.':'No close match in the published research library. Q Pueblo has not established an answer to this question yet.';
+  status.textContent=result.total?'Related findings and research':'No close match in the published research library. Q Pueblo has not established an answer to this question yet.';
   if(!result.hits.length)return;
   const best=result.hits[0];const authored=result.hits.find(x=>papers.some(p=>p.id===x.doc.id)&&x.score>=best.score-5);
   const first=(window.QPAnswerDelivery?.rank(papers,query)||[])[0]||(authored||best).doc;const paper=papers.find(p=>p.id===first.id);
@@ -33,13 +33,16 @@
   const panel=el('section');panel.className='direct-answer';
   panel.append(el('h2','What Q Pueblo knows'));
   if(paper){
-   panel.append(el('p',paper.abstract),el('p','Research edition: '+paper.edition+' · '+paper.status));
+   panel.append(el('p',paper.abstract),el('p','Research date: '+paper.edition));
    const b=el('div',paper.text);b.className='qp-authored-body';panel.append(b);
    panel.append(localLink(paper.url,'Read the complete research paper'),el('p',''),localLink(paper.download,'Download the complete paper'));
   }else if(featuredMatch?.publicAnswer){
    panel.append(el('p',featuredMatch.publicAnswer.answer));
    const why=el('p');why.append(el('strong','Why it matters: '),el('span',featuredMatch.publicAnswer.impact));panel.append(why);
-   panel.append(el('p','Information edition: '+featuredMatch.asOf+' · '+featuredMatch.stateLabel));
+   const date=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+   const day=date.year+'-'+date.month+'-'+date.day;
+   const expired=typeof featuredMatch.reviewDue==='string'&&day>featuredMatch.reviewDue;
+   panel.append(el('p',(expired?'Last known: ':'Information date: ')+featuredMatch.asOf+' · '+featuredMatch.stateLabel+(expired?' · Review date passed; later status unknown.':'')));
    const evidence=el('div');
    evidence.append(el('h3','What the records establish'));
    const facts=el('ul');for(const fact of featuredMatch.publicAnswer.facts)facts.append(el('li',fact));evidence.append(facts);
@@ -49,9 +52,7 @@
    evidence.append(el('h3','Original sources'),sources);
    panel.append(evidence);
   }else{
-   panel.append(el('p','We found previously published material on this subject, but the available records do not establish a single verified answer to this exact question.'));
-   panel.append(el('p','A search match is not a verified answer. The dated reading is available without turning its raw index text into a conclusion.'));
-   panel.append(el('p','This is a previously indexed record, not a live-researched conclusion.'));
+   panel.append(el('p','The available evidence does not establish a verified answer to this question. See the related research and original sources below.'));
   }
   panel.append(localLink('/v2/kos/ask.html?q='+encodeURIComponent(query)+'&topic='+encodeURIComponent(first.title),'Ask a follow-up or get a research product'));panel.append(el('p',''));panel.append(localLink(first.url,'Supporting research'));
   root.append(panel);
@@ -95,7 +96,7 @@
   if(supplement.length)for(const opt of collection.options){
    if(['living','pages'].includes(opt.value)){
     const count=index.collections.find(x=>x.id===opt.value)?.count;
-    if(Number.isSafeInteger(count))opt.textContent=(opt.value==='living'?'Living research':'Public reading pages')+' ('+(count+1)+')';
+    if(Number.isSafeInteger(count))opt.textContent=(opt.value==='living'?'Living research':'Public reading pages');
    }
   }
   render();

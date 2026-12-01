@@ -96,6 +96,16 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:pueblo-west-finance-october-2026':["money:1","money:5","water:5","governance:12"],
+ 'paper:regional-fiscal-2026-11-30':["money:1","money:5","money:7","governance:2","governance:12"],
+ 'paper:technology-independence-2026-11-30':["ai:8","ai-rights:1","ai-rights:6","money:4","money:9","infrastructure:5"],
+ 'paper:sap-pueblo-2026-11-30':["economy:2","ai:8","money:9","infrastructure:5"],
+ 'paper:data-centers-2026-11-30':["economy:7","economy:8","water:2","energy:4","infrastructure:7","money:8","governance:4"],
+ 'paper:ecoasis-2026-11-30':["agriculture:2","agriculture:3","agriculture:5","economy:7","economy:8","energy:4","water:2","infrastructure:7"],
+ 'paper:regional-resource-economy-2026-11-30':["economy:7","economy:8","economy:9","water:2","energy:4","infrastructure:8","money:8"],
+ 'paper:cccap-pueblo-2026-11-30':["education:1","social:3","money:3","economy:1"],
+ 'paper:mycolorado-cybersecurity-2026-11-30':["ai-rights:1","ai-rights:5","ai:3","governance:5"],
+ 'paper:pura-finance-2026-11-30':["money:5","money:8","governance:4","governance:5","economy:9"],
  'paper:pueblo-public-asset-accountability-2026-11-30':['money:1','money:5','governance:2','governance:5','governance:12','water:5','economy:9'],
  'paper:pueblo-economic-heritage-2026-11-30':['history:3','history:6','economy:2','economy:3','economy:6','economy:7','economy:9','economy:10','economy:12','money:4','money:5','money:8','governance:10','governance:11'],
  'paper:public-records-access-2026-11-30':['governance:5','governance:7','law:3','media:3','media:5','history:6','kos:1'],

@@ -304,8 +304,8 @@
       "category": "Jobs, employers and regional planning",
       "jurisdiction": "Pueblo city, county, Pueblo West and state agencies",
       "state": "DOCUMENTED_TRANSITION_AND_DISPUTE",
-      "stateLabel": "Partnership transition · results to verify",
-      "asOf": "2026-11-21",
+      "stateLabel": "Development proposals · public-value review",
+      "asOf": "2026-11-30",
       "effectiveAt": "2027",
       "decisionAt": null,
       "reviewDue": "2026-12-10",
@@ -323,8 +323,8 @@
         "solutions",
         "ai"
       ],
-      "title": "How can Pueblo attract major employers without losing opportunities to fragmentation?",
-      "lead": "The City, County, PEDCO and other partners are pursuing economic growth amid changed contracts, a legal dispute and separate recruitment plans. Who coordinates each step, and what actually reaches local workers?",
+      "title": "Pueblo at the Crossroads: budgets, land and the data-center opportunity",
+      "lead": "Pueblo faces budget pressures, an energy transition and competing uses of land, water and infrastructure while developers consider new industrial investments. Data centers, greenhouse heat reuse and regional recruitment bring these questions together. No project approval, public revenue or job outcome is assumed.",
       "whoDecides": "Private employers ultimately decide whether and where to invest. City Council, County Commissioners and District boards decide matters within their legal authority; City, County and state economic-development offices and independent partner organizations recruit, advise or coordinate without automatically controlling public incentives.",
       "timeline": "The City ended its PEDCO services contract at the end of 2025; PEDCO filed a lawsuit in March 2026. County officials described a proposed investment campaign in October 2026, and a City economic-development partner procurement was advertised in November. Later contracts, lawsuit outcomes and 2027 job results must be checked. A new City Economic Development Partner procurement, RFP 26-054, was released November 18, 2026 with proposals due December 23, 2026; its award status must be checked separately.",
       "sources": [
@@ -372,9 +372,20 @@
           "publisher": "City of Pueblo",
           "title": "Economic incentives and available supports",
           "url": "https://www.pueblo.us/3082/Incentives-and-Cost-Advantage"
+        },
+        {
+          "publisher": "KRDO",
+          "title": "November 16 Ecoasis proposal and community questions",
+          "url": "https://krdo.com/news/2026/11/16/greenhouse-development-could-bring-jobs-south-of-pueblo-people-still-unsure-because-of-included-data-center/"
+        },
+        {
+          "publisher": "Public hearing notice reproduction",
+          "title": "TA-26-2 proposed county data-center standards; confirm schedule with County",
+          "url": "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-237438"
         }
       ],
       "story": [
+        "Pueblo's budget pressures, Comanche transition, available industrial land and the emerging data-center proposals are interconnected planning questions. They are not evidence that fiscal pressure caused any proposal or that any development is approved. Ecoasis is a reported greenhouse and data-center concept; TA-26-2 is a separate county land-use standards case. Compare verified alternatives, costs and outcomes.",
         "Residents looking for better wages, reliable jobs and more employers need more than announcements about possible companies. A business must find a suitable site, confirm land-use permission, water and power capacity, transport, skilled workers, financing and workable costs. Different local institutions control different pieces. No single recruiter can promise an employer that every condition will be ready.",
         "Pueblo's coordination structure changed. The City ended its long-standing economic-development services contract with the Pueblo Economic Development Corporation, or PEDCO, effective at the end of 2025. PEDCO filed suit in March 2026, alleging a contract violation; City leaders stated concerns about reporting and use of funds, while PEDCO defended its compliance. The original legal documents, later motions and final outcome must be checked before deciding whether either side proved its claims. Meanwhile, the City promotes Advance Pueblo and PEDCO continues independent recruitment efforts.",
         "On November 18, 2026, the City publicly posted RFP 26-054 for an economic-development partner to assist with business attraction, workforce development, targeted marketing and business retention. The notice lists a December 23, 2026 proposal deadline. It is an advertised procurement opportunity, not an awarded contract or evidence that a new partner has started work. The RFP adds a concrete transition to follow: scope, bidding, evaluation, award if any, handoffs, contract cost and performance obligations.",
@@ -467,6 +478,7 @@
         ]
       ],
       "follow": [
+        "Obtain TA-26-2 staff report, recommendation, proposed text and final disposition; verify published hearing schedule. Request site-specific water, power, financing and incentive documents for each project.",
         "Follow City procurement RFP 26-054: December 8 question deadline, December 23 proposal deadline, addenda, evaluation, governing authorization, any eventual award, contract terms and start date; do not call a notice an award.",
         "Verify the legal and contractual status of City–PEDCO arrangements and the City's next economic-development partner selection.",
         "Inventory actual recruitment entities, active officially disclosed sites, readiness, utility and workforce constraints with assigned responsible offices.",
@@ -569,7 +581,7 @@
         "historyAndLearning": "Maintain previous project identities and original proposal versions, then compare observed project outcomes with assumptions without erasing unsuccessful efforts.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
-      "provenance": "Dated 2025–2026 City, County and PEDCO information and March 2026 dispute reporting. Site-specific performance, final lawsuit outcome and 2027 economic effect are not established.",
+      "provenance": "Dated 2025–2026 City, County and PEDCO information and March 2026 dispute reporting. Site-specific performance, final lawsuit outcome and 2027 economic effect are not established. November 30 supplemental data-center research candidate; older records retain original dates.",
       "priority": 2,
       "learning": {
         "historic": "Reconstruct the 2025–2027 economic-development partnership timeline from dated original contracts, budgets, RFPs, court records and appointment decisions; preserve superseded terms.",
@@ -589,17 +601,20 @@
         ]
       },
       "publicAnswer": {
-        "answer": "Pueblo's business recruitment is divided among several organizations. The City ended its PEDCO services contract in 2025 and advertised a new economic-development partner opportunity in November 2026. An advertised contract is not an awarded contract, and a proposed employer is not a completed job.",
+        "answer": "Pueblo's public budgets, industrial land, energy transition and development possibilities converge in the data-center debate. Ecoasis is a reported proposal, not an operating facility. County data-center land-use standards are under review. Existing City, County and PEDCO recruitment responsibilities remain separate.",
         "facts": [
           "The City's previous PEDCO agreement ended at the end of 2025; the parties dispute the legal consequences.",
           "City RFP 26-054 was advertised November 18, 2026, with proposals due December 23.",
-          "New jobs depend on viable sites, utilities, financing, training, and actual hiring."
+          "New jobs depend on viable sites, utilities, financing, training, and actual hiring.",
+          "Ecoasis is reported as a greenhouse and data-center proposal; its actual power, water, financing and jobs are not established.",
+          "TA-26-2 concerns county development standards, not a project approval."
         ],
-        "impact": "The most useful outcome for residents is lasting employment and measurable wages, compared with total public cost.",
-        "unknown": "The procurement award, legal outcome, and actual new job totals are not established here.",
-        "edition": "2026-11-21",
-        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
-      }
+        "impact": "The opportunity is durable jobs and net public revenue; the risk is long-term water, power, land and infrastructure commitments that may not deliver the expected return. Compare development and no-build alternatives before committing public resources.",
+        "unknown": "The procurement award, legal outcome, and actual new job totals are not established here. Project-level utility commitments, public costs and binding benefits remain unverified.",
+        "edition": "2026-11-30",
+        "sourceBasis": "DATED_SOURCE_SYNTHESIS_REVIEW_CANDIDATE"
+      },
+      "researchRoute": "/v2/research/data-centers-2026-11-30.html"
     },
     {
       "id": "qp:change:county-budget-2027",
@@ -1795,7 +1810,7 @@
     "neverInventCurrentStatus": true,
     "updatePolicy": "Source/review dates must be rechecked before newer status; no automatic publish.",
     "rankingContext": "Editorially curated 2027 Top 10 ranked by regional public impact and timely decisions. No audience popularity statistics have been collected or used; do not imply measured public preference.",
-    "regionalEconomy": "A lead issue among ten. Separate verified jobs and spending from proposals and announcements; Pueblo West infrastructure remains a distinct featured issue.",
+    "regionalEconomy": "Top 10 slot 2 covers regional development convergence, budgets, land, water, energy, data centers and existing employer coordination; distinct Pueblo West infrastructure and all prior issue identities are retained.",
     "transitionCoverage": "The AI-era information-transition issue is a featured issue addressing fragmentation, data quality, legacy migration, trust, accessibility and lifecycle costs without asserting AI services are live."
   },
   "secondaryItems": [],
