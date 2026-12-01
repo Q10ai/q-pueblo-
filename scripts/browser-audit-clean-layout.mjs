@@ -9,15 +9,17 @@ try{for(const width of [360,390,768,1440,1920]){
  const frame=await page.evaluate(()=>{
   const box=s=>{const e=document.querySelector(s),b=e?.getBoundingClientRect();return b?{x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}:null};
   const img=document.querySelector('.qp-top-masthead img'),banner=box('.qp-top-masthead'),art=box('.qp-top-masthead img');
-  return {banner,art,nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+  return {banner,art,background:getComputedStyle(document.querySelector('.qp-top-masthead'),'::before').backgroundImage,welcomeText:document.querySelector('.qp-compact-welcome').innerText,welcomeOrder:!!(document.querySelector('.qp-compact-welcome').compareDocumentPosition(document.querySelector('.qp-first-discovery'))&Node.DOCUMENT_POSITION_FOLLOWING),nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
  });
  assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
  assert(frame.banner.h<=246,'Masthead uses too much vertical space at '+width+': '+frame.banner.h);
  for(const k of ['nav','welcome','discovery','needs','prompt','contacts']){
-  assert(frame[k]&&Math.abs(frame[k].x-frame.banner.x)<=2&&Math.abs(frame[k].right-frame.banner.right)<=2,'Shared frame mismatch: '+k+' at '+width);
+  assert(frame[k]&&Math.abs(frame[k].x-frame.welcome.x)<=2&&Math.abs(frame[k].right-frame.welcome.right)<=2,'Shared content frame mismatch: '+k+' at '+width);
  }
- assert(frame.topic.h>=47&&frame.topic.bottom<650,'Direct subject selector must be readable and near the top');
- assert(frame.welcome.h<180,'Welcome consumes too much vertical space');
+ assert(frame.banner.w>=width-3&&frame.background.includes('pueblo-riverwalk-hero.webp'),'Extended atmospheric background missing');
+ assert(frame.welcomeOrder&&frame.welcomeText.includes('Pueblo’s story')&&frame.welcomeText.includes('people in control'),'Welcoming regional narrative and mission must precede search');
+ assert(frame.topic.h>=47&&frame.topic.bottom<950,'Direct subject selector must remain accessible near the beginning');
+ assert(frame.welcome.h<(width<=760?430:310),'Welcome consumes excessive vertical space at '+width+': '+frame.welcome.h);
  assert(frame.overflow<=3,'Horizontal page overflow at '+width);
  // No orphaned third-width card or image-above-copy in the editorial reading flow.
  const cards=await page.evaluate(()=>{
