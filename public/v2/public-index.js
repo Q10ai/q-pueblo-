@@ -42,7 +42,7 @@
      fragment.append(li);
     }
     list.replaceChildren(fragment);
-    count.textContent='— '+records.length+' '+def.title;
+    count.textContent='';
     status(message,records.length?'Select a title to see what we know, the original source leads and any related people or issues.':'No matching public entries in this edition.');
     group.dataset.loaded='true';
    }catch{status(message,'The index cannot be loaded right now. Use the full directory link below.');}
