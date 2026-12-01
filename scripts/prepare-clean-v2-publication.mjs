@@ -67,6 +67,13 @@ for(const id of subjectArt){
  write('assets/'+relative,fs.readFileSync(from));
 }
 // These files are already public illustrations; original rights and public-use rules remain unchanged.
+// Dedicated original editorial illustrations for the two separate news entrances.
+for(const name of ['qp-news-media','qp-community-pulse']){
+ const relative='story-tiles/'+name+'.webp';const from=path.join(ROOT,'assets',relative);
+ if(!fs.existsSync(from)||fs.statSync(from).size<1000)throw Error('Missing dedicated artwork '+relative);
+ write('assets/'+relative,fs.readFileSync(from));
+}
+
 
 write('_headers',fs.readFileSync('public/_headers'));
 // Retain old PUBLIC reference URLs without old scripts, style, forms or data
