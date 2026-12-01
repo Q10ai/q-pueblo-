@@ -136,16 +136,19 @@
   if(productContext)productContext.moment={...utm,updates:rows};
   if(!rows.length){const sec=section('Update to the Moment');sec.append(el('p','No topic-specific change is recorded in the '+utm.edition+' update ledger. The dated research above is the available baseline; this does not establish that nothing has changed.'));return;}
   const sec=section('Update to the Moment');
-  sec.append(el('p','Dated update edition: '+utm.edition+' (Mountain Time). These are the last recorded source checks, not live retrieval. Older research remains available.'));
+  sec.append(el('p','Dated findings as of '+utm.edition+'; not live verification.'));
+  const archive=el('details');archive.append(el('summary','Last known — archived updates'));
   const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const date=Object.fromEntries(day.map(p=>[p.type,p.value]));
   const today=date.year+'-'+date.month+'-'+date.day;
   for(const row of rows){
-   const detail=el('details');detail.open=true;detail.append(el('summary',row.title+' — '+row.state.toLowerCase().replaceAll('_',' ')));
-   detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Q Pueblo research queue: '+row.leap));
-   detail.append(el('p',today>=row.reviewDue?'Recheck due: '+row.reviewDue+'; do not assume this is current.':'Recheck target: '+row.reviewDue,'micro'));
-   const p=el('p');p.append(link('/v2/kos/kos.html#'+(/^delta-[a-z0-9-]+$/.test(row.anchor||'')?row.anchor:'delta-'+row.id),'Read dated evidence and source links'));detail.append(p);sec.append(detail);
+   const expired=typeof row.reviewDue==='string'&&today>row.reviewDue;
+   const detail=el('details');detail.open=!expired;detail.append(el('summary',row.title+' — '+(expired?'Last known: ':'')+row.state.toLowerCase().replaceAll('_',' ')));
+   detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Possible next step: '+row.leap));
+   detail.append(el('p',expired?'Last known as of '+(row.sourceCheck||utm.edition)+'; review date passed '+row.reviewDue:today===row.reviewDue?'Review due today: '+row.reviewDue:'Review due: '+row.reviewDue,'micro'));
+   const p=el('p');p.append(link('/v2/kos/kos.html#'+(/^delta-[a-z0-9-]+$/.test(row.anchor||'')?row.anchor:'delta-'+row.id),'Read dated evidence and source links'));detail.append(p);(expired?archive:sec).append(detail);
   }
+  if(archive.children.length>1)sec.append(archive);
   const p=el('p');p.append(link('/v2/kos/kos.html#update-to-the-moment','Open the complete update layer'));sec.append(p);
  }
  async function load(){
