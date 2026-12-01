@@ -11,16 +11,40 @@ function targetFor(href,page,available){
   return available.has(p)&&rawExt.test(p)?p:null;
  }catch{return null;}
 }
-export function renderTextSource(text){
- const groups=text.replace(/\r\n?/g,'\n').split('\n');
- let result='',block=[];
- const flush=()=>{if(block.length){result+='<p class="qp-source-paragraph">'+esc(block.join('\n'))+'</p>';block=[];}};
- for(const line of groups){
-  const h=line.match(/^(#{1,6})\s+(.+)$/);
-  if(h){flush();const n=Math.min(6,h[1].length+1);result+='<h'+n+'>'+esc(h[2])+'</h'+n+'>';}
-  else if(!line.trim())flush();else block.push(line);
+// Deliberately limited, escaped Markdown subset. No executable markup or remote embeds.
+function inlineText(s){
+ const re=/\[([^\]\n]+)\]\((https:\/\/[^\s<>]+?)\)(?=\s|$|[.,;:!?])|\*\*([^*\n]+)\*\*|`([^`\n]+)`/g;
+ let html='',pos=0;
+ for(const m of s.matchAll(re)){
+  html+=esc(s.slice(pos,m.index));pos=m.index+m[0].length;
+  if(m[1]!==undefined){
+   try{const u=new URL(m[2]);if(u.protocol!=='https:'||u.username||u.password)throw Error('Unsafe URL');html+='<a href="'+esc(m[2])+'" rel="noopener noreferrer">'+esc(m[1])+'</a>';}catch{html+=esc(m[0]);}
+  }else if(m[3]!==undefined)html+='<strong>'+esc(m[3])+'</strong>';
+  else html+='<code>'+esc(m[4])+'</code>';
  }
- flush();return result;
+ return html+esc(s.slice(pos));
+}
+export function renderTextSource(text){
+ const lines=text.replace(/\r\n?/g,'\n').split('\n');
+ let result='',block=[],list=null;
+ const flush=()=>{if(block.length){result+='<p class="qp-source-paragraph">'+inlineText(block.join('\n'))+'</p>';block=[];}};
+ const closeList=()=>{if(list){result+='</'+list+'>';list=null;}};
+ const cells=s=>s.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
+ const sep=s=>/^\s*\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/.test(s||'')||/^\s*\|(?:\s*:?-{3,}:?\s*\|)+\s*$/.test(s||'');
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],h=line.match(/^(#{1,6})\s+(.+)$/),li=line.match(/^\s*(?:(\d+)[.)]|[-*+])\s+(.+)$/);
+  if(h){flush();closeList();const n=Math.min(6,h[1].length+1);result+='<h'+n+'>'+inlineText(h[2])+'</h'+n+'>';}
+  else if(line.trim().startsWith('|')&&sep(lines[i+1])){
+   const heads=cells(line);let end=i+2,rows=[];
+   while(end<lines.length&&lines[end].trim().startsWith('|')&&cells(lines[end]).length===heads.length){rows.push(cells(lines[end]));end++;}
+   flush();closeList();
+   result+='<div class="qp-source-table-scroll" role="region" aria-label="Research table" tabindex="0"><table><thead><tr>'+heads.map(c=>'<th scope="col">'+inlineText(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+inlineText(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';i=end-1;
+  }else if(li){
+   flush();const kind=li[1]?'ol':'ul';if(kind!==list){closeList();list=kind;result+='<'+kind+(kind==='ol'&&Number(li[1])!==1?' start="'+Number(li[1])+'"':'')+'>';}
+   result+='<li>'+inlineText(li[2])+'</li>';
+  }else if(!line.trim()){flush();closeList();}else{closeList();block.push(line);}
+ }
+ flush();closeList();return result;
 }
 export function projectReadableDestinations({read,write,paths}){
  const available=new Set(paths),readers=new Map();let downloads=0,readingLinks=0,pagesChanged=0;
