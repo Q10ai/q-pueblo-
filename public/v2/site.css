@@ -1306,3 +1306,8 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  #home .hero .wrap.qp-compact-welcome p:not(.eyebrow){font-size:.95rem}
  #home .qp-top-masthead picture img{max-height:165px}
 }
+
+/* All priority sections use the same explicit track count, including singleton stories. */
+#home :is(#regional-priorities,#ai-future) .qp-priority-subjects{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1000px){#home :is(#regional-priorities,#ai-future) .qp-priority-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#home :is(#regional-priorities,#ai-future) .qp-priority-subjects{grid-template-columns:minmax(0,1fr)}#home .hero .wrap.qp-compact-welcome{padding:.8rem 0 .85rem}#home .hero .wrap.qp-compact-welcome p{margin:.4rem 0}}
