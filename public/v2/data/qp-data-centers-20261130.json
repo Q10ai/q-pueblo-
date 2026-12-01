@@ -237,21 +237,6 @@
       "id": "S16",
       "title": "PuebloPlex marketing lead",
       "url": "https://puebloplex.com/faq/"
-    },
-    {
-      "id": "S17",
-      "title": "Q10 controlled handover, advisory not source proof",
-      "url": "https://github.com/Q10ai/q10-core/blob/main/docs/q10/regions/pueblo/infrastructure/data-centers/Q10_DATA_CENTER_PUBLIC_VALUE_HANDOVER_v1.0-CANDIDATE.md"
-    },
-    {
-      "id": "S18",
-      "title": "Q10 Comanche decision stack, refresh-bound",
-      "url": "https://github.com/Q10ai/q10-core/blob/main/docs/q10/regions/pueblo/energy/comanche/PUEBLO_REGION_COMANCHE_TRANSITION_DECISION_STACK_v0.3.1-CONTROLLED.md"
-    },
-    {
-      "id": "S19",
-      "title": "Q10 economic capacity red team",
-      "url": "https://github.com/Q10ai/q10-core/blob/main/docs/q10/regions/pueblo/economic_capacity/PUEBLO_ECONOMIC_CAPACITY_RED_TEAM_v1.0.md"
     }
   ],
   "release_blockers": [
