@@ -36,6 +36,17 @@ export function compressReading(html,route){
  for(const m of [...forms,...helps])html=html.replace(m[0],'');
  return html.replace('</main>','<details class="qp-reading-question"><summary>Ask a question about this story</summary>'+forms[0][0]+(helps[0]?.[0]||'')+'</details></main>');
 }
+// A compact editorial thumbnail accompanies the first occurrence of a reading on a page.
+ // Repeated cross-references remain text-only; no new artwork or document claims.
+export function editorialReadings(html,route){
+ const seen=new Set();
+ return html.replace(/(<div class="qp-knowledge-reading"[^>]*>)(<h4\b[^>]*>[\s\S]*?<\/h4>)/g,(_,open,h)=>{
+  const key=h.replace(/<[^>]+>/g,'').trim();
+  if(seen.has(key))return open+h;
+  seen.add(key);
+  return open.replace('class="qp-knowledge-reading"','class="qp-knowledge-reading qp-editorial-reading"')+art(subTheme(route,h),'qp-editorial-thumb')+h;
+ });
+}
 export function illustratedPage(html,route){
  if(html.includes('data-qp-illustrated-story')||!/<main\b/i.test(html)||!/<h1\b/i.test(html))return {html,heroes:0,subcategories:0};
  let heroes=0,subcategories=0;
@@ -57,6 +68,7 @@ export function illustratedPage(html,route){
   html=html.replace('<label for="sandbox-scenario">Choose a fictional disruption</label>','<h3>1. Choose your story</h3><div class="qp-game-scenarios">'+games.map(([id,title,desc,image])=>'<button type="button" data-sandbox-choice="'+id+'" aria-pressed="'+(id==='weather')+'">'+art(image,'qp-mode-art')+'<strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span></button>').join('')+'</div><label for="sandbox-scenario">Or choose from the menu</label>');
   html=html.replace('<fieldset><legend>Allocate up to 12 whole tokens</legend>','<h3>2. Make your choices</h3><fieldset><legend>Allocate up to 12 whole tokens</legend>').replace('<p id="sandbox-status"','<h3>3. See what happened</h3><p id="sandbox-status"').replace('<details><summary>How the model works</summary>','<h3>4. What can we learn?</h3><p>Try moving tokens between services. Look for tradeoffs: helping one service may leave fewer tokens for another. These are practice results, not real forecasts.</p><details><summary>How the model works</summary>');
  }
+ html=editorialReadings(html,route);
  return {html,heroes,subcategories};
 }
 export function projectIllustratedStories({stageRoot,read,write}){

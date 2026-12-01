@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {illustratedPage,compressReading} from '../../scripts/project-illustrated-stories.mjs';
+import {illustratedPage,compressReading,editorialReadings} from '../../scripts/project-illustrated-stories.mjs';
 test('existing story headings, source text and links survive illustrated projection',()=>{
  const src=fs.readFileSync('public/v2/kos/history.html','utf8');
  const r=illustratedPage(src,'v2/kos/history.html');
@@ -25,4 +25,12 @@ test('ordinary reading has one optional question panel at the end',()=>{
  const r=compressReading(src,'v2/research/example.html');
  assert.equal((r.match(/class="qp-followup-form"/g)||[]).length,1);
  assert(r.indexOf('Evidence')<r.indexOf('qp-reading-question'));
+});
+
+test('editorial thumbnails accompany distinct readings without repeating imagery or changing text',()=>{
+ const card='<div class="qp-knowledge-reading"><h4>Water resources</h4><p>Preserved evidence.</p></div>';
+ const html=editorialReadings(card+card,'v2/kos/water.html');
+ assert.equal((html.match(/class="qp-editorial-thumb"/g)||[]).length,1);
+ assert.equal((html.match(/Preserved evidence\./g)||[]).length,2);
+ assert.match(html,/src="\/assets\/subject-icons\/water-energy.webp"/);
 });
