@@ -27,10 +27,11 @@ try{
     if(layout.scrollWidth>layout.width+2||!layout.h1||errors.length||issues.some(v=>['critical','serious'].includes(v.impact)))failures.push(route+' @'+width);
     if(route==='/v2/maps.html'){
      assert.equal(await page.locator('#studio-balance').textContent(),'-7.5 fictional units');
+     await page.locator('#studio-synthetic-controls > details > summary').click();
      const water=page.locator('[data-studio-layer="water"]');await water.uncheck();assert.equal(await page.locator('#studio-layer-water').getAttribute('display'),'none');await water.check();
      await page.locator('#studio-effect').selectOption('compare');assert.equal(await page.locator('#studio-change').getAttribute('display'),'inline');
-     await page.locator('#studio-next').click();assert.match(await page.locator('#studio-story-title').textContent(),/^2 \/ 4/);
-     await page.locator('#studio-mode').selectOption('local');assert(await page.locator('#studio-story').isHidden());assert(await page.locator('#studio-model').isHidden());
+     await page.locator('#studio-story > details > summary').click();await page.locator('#studio-next').click();assert.match(await page.locator('#studio-story-title').textContent(),/^2 \/ 4/);
+     await page.locator('#studio-data-options > summary').click();await page.locator('#studio-mode').selectOption('local');assert(await page.locator('#studio-story').isHidden());assert(await page.locator('#studio-model').isHidden());
      await page.locator('#studio-mode').selectOption('synthetic');
      assert(await page.locator('#studio-story').isVisible());assert.equal(errors.length,0);
     }
