@@ -1227,3 +1227,11 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .qp-source-reader th{background:#253955;color:#ffe5b0}
 .qp-source-reader :is(li,code){overflow-wrap:anywhere;line-height:1.55}
 .qp-source-reader a{overflow-wrap:anywhere}
+
+/* Reader-first disclosures; findings and public sources remain accessible. */
+.qp-reader-more{margin:.6rem 0;border:1px solid #7584a0;border-radius:8px;padding:.5rem .8rem;min-width:0}
+.qp-reader-more>summary{cursor:pointer;font-weight:700;min-height:32px;padding:.35rem 0;line-height:1.45;color:#ffe6b1}
+.qp-reader-more[open]>summary{margin-bottom:.45rem;border-bottom:1px solid #7584a0}
+.qp-reader-more :is(p,li){overflow-wrap:anywhere;line-height:1.55}
+.qp-reader-more .qp-followup-form{margin:.6rem 0}
+.qp-reader-more a{overflow-wrap:anywhere}
