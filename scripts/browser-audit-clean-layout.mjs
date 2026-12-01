@@ -20,6 +20,19 @@ try{for(const width of [360,390,768,1440]){
  assert(contacts.length===6&&contacts.every(x=>x>.8),'Contact card copy squeezed');
 
 
+ // Direct discovery: one link from home to named topic index and one to entity directory.
+ const direct=page.locator('nav[aria-label="Find information directly"]');
+ assert.equal(await direct.count(),1);
+ await direct.getByRole('link',{name:'Who & what is involved?'}).click();
+ await page.waitForURL('**/v2/who-what.html');
+ assert((await page.locator('[data-entity-card]').count())>=76,'Recovered entity directory missing baseline entries');
+ await page.locator('#entity-find').fill('PEDCO');
+ assert((await page.locator('[data-entity-card]:visible').count())>0,'Entity search returned no known PEDCO record');
+ await page.locator('#entity-find').fill('');
+ await page.locator('#subject-economy h3 a').click();
+ await page.waitForURL('**/v2/kos/economy.html');
+ assert.equal(await page.locator('#who-involved').count(),1,'Subject must connect directly to entities');
+ assert.equal(await page.locator('nav[aria-label="Jump to information"] a[href="#scope"]').count(),1);
  await page.close();
 }}finally{await browser.close();}
 console.log('PASS actual clean production layout at phone, tablet and desktop widths');
