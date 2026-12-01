@@ -29,7 +29,7 @@ export function projectReadableDestinations({read,write,paths}){
   const id=crypto.createHash('sha256').update(p).digest('hex').slice(0,16);
   const route='v2/source-reader/'+id+'.html';
   const source=read(p),title=source.match(/^#\s+(.+)$/m)?.[1]?.trim()||p.split('/').pop().replace(/\.(md|txt)$/i,'').replaceAll('-',' ');
-  write(route,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"><style>.qp-source-paragraph{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;max-width:85ch}.qp-source-reader h2,.qp-source-reader h3{margin-top:1.4rem}</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav class="nav-links" aria-label="Main navigation"><a href="/v2/library.html">Research library</a><a href="/v2/kos/index.html">Topics</a></nav></div></header><main id="main" class="wrap story-shell qp-source-reader"><p class="eyebrow">Original research text · readable edition</p><h1>'+esc(title)+'</h1><p>Original dated research, presented for reading. Formatting only; this is not a new finding or a fresh verification. The original file is unchanged.</p><p><a href="/'+esc(p)+'" download>Download original '+p.split('.').pop().toUpperCase()+' file</a></p><article aria-label="Original research text">'+renderTextSource(source)+'</article><p><a href="/v2/library.html">Return to the research library</a></p></main></body></html>');
+  write(route,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav class="nav-links" aria-label="Main navigation"><a href="/v2/library.html">Research library</a><a href="/v2/kos/index.html">Topics</a></nav></div></header><main id="main" class="wrap story-shell qp-source-reader"><p class="eyebrow">Original research text · readable edition</p><h1>'+esc(title)+'</h1><p>Original dated research, presented for reading. Formatting only; this is not a new finding or a fresh verification. The original file is unchanged.</p><p><a href="/'+esc(p)+'" download>Download original '+p.split('.').pop().toUpperCase()+' file</a></p><article aria-label="Original research text">'+renderTextSource(source)+'</article><p><a href="/v2/library.html">Return to the research library</a></p></main></body></html>');
   readers.set(p,route);return route;
  }
  for(const page of paths.filter(p=>p.endsWith('.html'))){
@@ -45,7 +45,7 @@ export function projectReadableDestinations({read,write,paths}){
    }
    downloads++;
    const next=/(?:^|\s)download(?:\s|=|$)/i.test(attrs)?attrs:attrs+' download';
-   const label=isDownload?body+' <span class="micro">('+ext+' file)</span>':'Download '+body+' <span class="micro">('+ext+' file)</span>';
+   const label=(isDownload?body:'Download '+body)+(/\b(?:JSON|CSV|TXT|MD|Markdown)\b/i.test(body.replace(/<[^>]*>/g,' '))?'':' <span class="micro">('+ext+' file)</span>');
    return '<a'+next+'>'+label+'</a>';
   });
   if(updated!==original){write(page,updated);pagesChanged++;}
@@ -70,6 +70,6 @@ export function projectReadableDestinations({read,write,paths}){
   }
  }
  const receipt={schema:'qp.readable-destinations.v1',pagesScanned:paths.filter(p=>p.endsWith('.html')).length,pagesChanged,readingLinks,downloads,readers:[...readers].map(([source,reader])=>({source,reader}))};
- write('readable-destinations-receipt.json',JSON.stringify(receipt,null,2)+'\n');console.log('QP_READABLE_DESTINATIONS '+JSON.stringify(receipt));
+ write('v2/readable-destinations-receipt.json',JSON.stringify(receipt,null,2)+'\n');console.log('QP_READABLE_DESTINATIONS '+JSON.stringify(receipt));
  return receipt;
 }
