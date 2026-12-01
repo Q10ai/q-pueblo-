@@ -15,6 +15,27 @@ function theme(route,heading=''){
  return 'research-tools';
 }
 function subTheme(route,heading){return theme('',heading)==='research-tools'?theme(route):theme('',heading);}
+// Put reading before optional search controls. The question page is a utility, not an article.
+export function compressReading(html,route){
+ if(route==='v2/kos/ask.html'){
+  const form=html.match(/<form id="ask-kos-form"[\s\S]*?<\/form>/)?.[0];
+  const h=html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
+  if(!form||!h)throw Error('Missing question-page compression anchors');
+  const start=html.indexOf(h),end=html.indexOf(form)+form.length;
+  const before=html.slice(start+h.length,html.indexOf(form));
+  const help=before.match(/<details class="qp-question-help">[\s\S]*?<\/details>/)?.[0]||'';
+  const extras=before.replace(help,'');
+  html=html.slice(0,start)+h+'<p class="qp-welcome">Curious about Pueblo? Find local stories, answers and the records behind them.</p>'+form+help+'<p class="micro">From dated public research, not a live news feed. Please avoid private details.</p>'+html.slice(end);
+  html=html.replace(/<section id="qified"([\s\S]*?)<\/section>/,(_,body)=>'<details class="qp-optional-products" id="qp-optional-products"><summary>Make a report, learning guide or download</summary><section id="qified"'+body+'</section></details>');
+  html=html.replace('</main>','<details class="qp-optional-products"><summary>About our research and related resources</summary>'+extras+'</details></main>');
+  return html.replace(/<p class="eyebrow">Q Pueblo · RRR[^<]*<\/p>/,'').replace('Need help? Choose a suggested question','Suggested questions');
+ }
+ const forms=[...html.matchAll(/<form class="qp-followup-form"[^>]*>[\s\S]*?<\/form>/g)];
+ if(!forms.length)return html;
+ const helps=[...html.matchAll(/<details class="qp-question-help">[\s\S]*?<\/details>/g)];
+ for(const m of [...forms,...helps])html=html.replace(m[0],'');
+ return html.replace('</main>','<details class="qp-reading-question"><summary>Ask a question about this story</summary>'+forms[0][0]+(helps[0]?.[0]||'')+'</details></main>');
+}
 export function illustratedPage(html,route){
  if(html.includes('data-qp-illustrated-story')||!/<main\b/i.test(html)||!/<h1\b/i.test(html))return {html,heroes:0,subcategories:0};
  let heroes=0,subcategories=0;
@@ -46,7 +67,7 @@ export function projectIllustratedStories({stageRoot,read,write}){
   const before=read(route);
   // Only pages using the shared Q Pueblo stylesheet; preserve independent viewers and documents.
   if(!before.includes('/v2/site.css'))continue;
-  const r=illustratedPage(before,route);if(r.html!==before){write(route,r.html);routes.push(route);heroes+=r.heroes;subcategories+=r.subcategories;}
+  const r=route==='v2/kos/ask.html'?{html:before,heroes:0,subcategories:0}:illustratedPage(before,route);const compact=compressReading(r.html,route);if(compact!==before){write(route,compact);routes.push(route);heroes+=r.heroes;subcategories+=r.subcategories;}
  }
  write('v2/research/illustrated-story-receipt.v1.json',JSON.stringify({schema:'qp.illustrated-story.v1',heroes,subcategories,routes,art:'Existing conceptual Q Pueblo illustrations; no documentary claim',scope:'Presentation only; source texts, facts, links, model logic and edition IDs retained'},null,2)+'\n');
  console.log('Q_PUEBLO_ILLUSTRATED_STORIES '+JSON.stringify({heroes,subcategories}));

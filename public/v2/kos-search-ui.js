@@ -30,6 +30,24 @@
   const q=input.value.trim().slice(0,180);const topic=(params.get('topic')||'').slice(0,180);
   local.replaceChildren();wide.replaceChildren();
   if(!q){productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
+  // Broad news questions are a dated briefing, not a search for an architecture paper.
+  if(!params.get('record')&&window.QPAnswerDelivery?.isCurrentOverview(q)){
+   productContext={question:q,doc:null,related:[],relatedPapers:[],asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:[]};
+   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
+   const overview=section('What’s happening in Pueblo');
+   overview.append(el('p','Here are the latest available issue summaries in our published register. Each has its own source date; this is not a live news feed.'));
+   const list=el('div',undefined,'qp-current-briefs');
+   for(const [i,item] of featured.entries()){
+    if(!item.publicAnswer?.answer)continue;
+    const card=el('article',undefined,'qp-current-brief');card.append(el('h3',item.title),el('p',item.publicAnswer.answer),el('p','Source edition: '+item.asOf+' · '+item.stateLabel,'micro'));
+    const detail=el('details');detail.append(el('summary','Evidence and what is still unknown'),el('p',item.publicAnswer.unknown||'See the dated issue research.'));
+    const sources=el('ul');for(const src of item.sources||[]){if(window.QPKOSResearch.safeUri(src.url)){const li=el('li');li.append(link(src.url,src.title,true));sources.append(li);}}
+    detail.append(sources);card.append(detail);list.append(card);
+   }
+   overview.append(list,link('/v2/now.html','Explore the full current-issues collection'),el('p','More dated reporting:'));
+   overview.append(link('/v2/research/pueblo-airport-hangar-2026-11-26.html','November 30 airport hangar veto research'),el('p','Regional news and perspectives:'),link('/v2/regional-pulse-2026-11-27.html','Regional news and Pulse of the People'));
+   status.textContent='Published Pueblo briefing · not a live search';return;
+  }
   const hits=window.QPLibrarySearch.search(research,q,'',18);
   const exact=params.get('record');
   const exactRequested=Boolean(exact&&input.value.trim()===(params.get('q')||'').trim());
@@ -40,19 +58,19 @@
   const ranked=hits.hits.slice().sort((a,b)=>(b.score+(relevant(b.doc)?5:0))-(a.score+(relevant(a.doc)?5:0)));
   // Prefer an authored paper only if it matched the search and is close to the best relevance score.
   const top=ranked[0],authoredHit=ranked.find(x=>papers.some(p=>p.id===x.doc.id)&&top&&x.score>=top.score-5);
-  const original=exactRequested?selected:(authoredHit||top)?.doc;const matched=window.QPAnswerDelivery?.rank(papers,q,topic,exactRequested?exact:'')||[];const first=matched[0]||original;
+  const original=exactRequested?selected:(authoredHit||top)?.doc;const matched=window.QPAnswerDelivery?.rank(papers,q,topic,exactRequested?exact:'')||[];const first=exactRequested?(selected?(matched[0]||selected):null):(matched[0]||original);
   productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related:ranked.map(x=>x.doc).filter(d=>d.id!==first?.id),paper:papers.find(p=>p.id===first?.id)||null,relatedPapers:matched.slice(1),asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;productStatus.textContent='Assembling the available research…';}
-  status.textContent=hits.total?'Found '+hits.total+' related public records. Here is the best available information.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
+  status.textContent=hits.total?'Found '+hits.total+' related public records. Here are the closest published matches; they may not answer the exact question.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
   if(exactRequested)status.textContent=first.id===exact?'Opened the exact published record.':'Opened the exact published record with related published research; index metadata remains distinct.';
   if(!first){const gap=section('What Q Pueblo can establish');gap.append(el('p','No exact answer is established in the available research. Q Pueblo retains responsibility for researching the gap; the reader does not need to perform the investigation. Live research is not currently enabled.'));const p=el('p');p.append(link('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request further research by email'));gap.append(p,el('p','This opens your email app. Nothing is sent automatically, and your question is not included unless you choose to add it. Share only public information.','micro'));renderMoment(q,null);refreshProduct();return;}
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const paper=papers.find(x=>x.id===first.id);
-  const answer=section('What Q Pueblo knows');
+  const answer=section('The available answer');
   if(paper){
    answer.append(el('h3','Abstract'),el('p',paper.abstract,'qp-story-summary'),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
-   const body=el('div',paper.text,'qp-authored-body'),full=el('details',undefined,'qp-full-research');full.open=true;full.append(el('summary','Read the complete research'),body);answer.append(full);
+   const body=el('div',paper.text,'qp-authored-body'),full=el('details',undefined,'qp-full-research');full.open=false;full.append(el('summary','Read the complete research'),body);answer.append(full);
    const p=el('p');p.append(link(paper.url,'Read the full research paper'));p.append(document.createTextNode(' · '));p.append(link(paper.download,'Download the complete paper'));answer.append(p);
   }else if(featuredAnswer?.publicAnswer){
    answer.append(el('h3','Abstract'),el('p',featuredAnswer.publicAnswer.answer,'qp-story-summary'));
@@ -81,10 +99,10 @@
    answer.append(el('p','This result is an indexed reading, not an authored answer. Open the original publication to read its available substantive findings.'));
    answer.append(el('p','Earlier record, not a new live fact-check.','micro'));
   }
-  const follow=el('form',undefined,'qp-followup-form');follow.action='/v2/kos/ask.html';follow.method='get';const label=el('label','Ask another question about this topic');const field=el('input');field.type='search';field.name='q';field.autocomplete='off';field.required=true;field.maxLength=180;field.placeholder='Costs, history, consequences, alternatives…';label.append(field);const context=el('input');context.type='hidden';context.name='topic';context.value=(topic||first.title).slice(0,180);const submit=el('button','Ask Q');submit.type='submit';follow.append(label,context,submit);const guidance=window.QPAnswerDelivery?.questionHelp(document,topic||first.title);const full=answer.querySelector('.qp-full-research');if(guidance)answer.insertBefore(guidance,full||null);answer.insertBefore(follow,full||null);
+  const full=answer.querySelector('.qp-full-research');
   if(paper?.id==='paper:municipal-jail-2026-11-24'){const supplement=el('p','November 28 supplement: dated crime indicators, historical jail populations and illustrative costs are available; actual municipal agreement outcomes remain unverified.');supplement.append(document.createTextNode(' '),link('/v2/research/municipal-jail-2026-11-24.html#qp-jail-baseline','Read the evidence and worked costs'));answer.insertBefore(supplement,full||null);}
   if(/budget|finance|fiscal|public money|sheriff staffing|audit|desert hawk/i.test(q+' '+topic+' '+first.title)){const financial=el('p','November 28 budget evidence: the county presentation shows the full department and fund tables. City and County are separate budgets.');financial.append(document.createTextNode(' '),link('/v2/research/county-budget-recovery-2026.html#qp-finance-story','Read the county figures and explanations'),document.createTextNode(' · '),link('/year-end-06-city-budget.html#qp-city-budget-story','Read the city figures and reported amendments'));answer.insertBefore(financial,full||null);}
-  if(matched.length>1){const more=section('Connected findings');for(const p of matched.slice(1)){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('h4','Abstract'),el('p',p.abstract,'qp-story-summary'));const d=el('details');d.append(el('summary','Read the complete related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));more.append(article);}}
+  if(matched.length>1){const more=section('Related research');const moreDetails=el('details');moreDetails.append(el('summary','Explore related research'));more.append(moreDetails);for(const p of matched.slice(1)){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('h4','Abstract'),el('p',p.abstract,'qp-story-summary'));const d=el('details');d.append(el('summary','Read the complete related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));moreDetails.append(article);}}
   const record=el('p');record.append(link(first.url,'Read the matching information'));answer.append(record);
   if(exactRequested&&original&&original.id!==first.id)answer.append(link(original.url,'Earlier index record and source leads'));
   if(productContext.related.length){
@@ -178,7 +196,8 @@
  form.addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);run();});
  category.addEventListener('change',run);
  compare.addEventListener('change',run);
- input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,220);});
+ // Search on submission, rather than rebuilding the entire answer for every keystroke.
+ input.addEventListener('input',()=>{clearTimeout(timer);status.textContent='Select Find an answer to search.';});
  discover.addEventListener('click',async()=>{
   wide.replaceChildren();
   const q=input.value.trim().slice(0,180);

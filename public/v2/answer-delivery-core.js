@@ -7,7 +7,12 @@ const words=s=>[...new Set(norm(s).split(' ').filter(x=>x.length>2&&!stop.has(x)
 const valid=p=>p&&/^paper:[a-z0-9-]+$/.test(p.id)&&typeof p.title==='string'&&typeof p.abstract==='string'&&typeof p.text==='string'&&/^\/v2\/(?:research|kos)\/[a-z0-9/-]+\.html(?:#[a-z0-9-]+)?$/.test(p.url)&&/^\/v2\/research\/[a-z0-9/-]+\.txt$/.test(p.download);
 const exact={'connected:reg-025':['paper:aspen-acres','paper:aspen-research-02','paper:aspen-cascade-01','paper:aspen-money-01','paper:aspen-products-01'],'connected:reg-007':['paper:project-falcon-2026-11-24','paper:pueblo-production-falcon-2026'],'connected:safe-006':['paper:municipal-jail-2026-11-24','paper:living-jail-lifecycle'],'connected:fisc-001':['paper:county-budget-recovery-2026','paper:living-county-fiscal'],'connected:heal-001':['paper:living-gap-healthcare-4','paper:living-gap-healthcare-6']};
 const families=[[/\baspen acres\b|\bburn scar\b/,p=>/^paper:aspen-/.test(p.id)||/aspen|burn scar/i.test(p.title)],[/\bfalcon\b|\blittle leaf\b/,p=>/falcon|little leaf|production/i.test(p.title)],[/\bjail\b|\bdetention\b/,p=>/jail|detention|municipal enforcement/i.test(p.title)],[/\bcounty\b.*\b(budget|fiscal|pension|audit)\b/,p=>/county.*(budget|fiscal|pension|financial|audit)|commissioner/i.test(p.title)],[/\bblack hills\b|\belectricity\b|\belectric rates\b/,p=>/energy|electric|black hills|utility/i.test(p.title)]];
+function isCurrentOverview(q){
+ const n=norm(q).replace(/\bwhat s\b/g,'whats');
+ return /^(?:whats happening(?: now)?|what is happening(?: now)?|current (?:events|news|findings)|latest (?:news|updates|developments))(?: in pueblo)?(?: current findings| today| now| in pueblo)?$/.test(n);
+}
 function rank(papers,q,topic='',id=''){
+ if(!id&&isCurrentOverview(q))return [];
  const pool=papers.filter(valid),by=new Map(pool.map(p=>[p.id,p]));
  if(by.has(id))return [by.get(id)];
  const fixed=(exact[id]||[]).map(k=>by.get(k)).filter(Boolean);if(fixed.length)return fixed;
@@ -49,5 +54,5 @@ function questionHelp(doc,topic){
  for(const q of questionChoices(topic)){const li=doc.createElement('li'),a=doc.createElement('a');a.textContent=q;a.href='/v2/kos/ask.html?q='+encodeURIComponent(q.slice(0,180))+'&topic='+encodeURIComponent(String(topic||'').slice(0,180));li.append(a);ul.append(li);}
  d.append(ul);return d;
 }
-const api={rank,loadPapers,updates,questionChoices,questionHelp};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
+const api={rank,loadPapers,updates,questionChoices,questionHelp,isCurrentOverview};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
 })(typeof window==='undefined'?globalThis:window);

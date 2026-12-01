@@ -113,7 +113,7 @@ try{
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'KOS mobile horizontal overflow');
  assert((await page.locator('#qified-output').inputValue()).includes('$128,202,143'));
  await page.goto(base+'/v2/record.html?id=connected%3Areg-025',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#record-body')?.textContent.includes('What our research already establishes'),{},{timeout:20000});assert((await page.locator('#record-body').innerText()).includes('319'));assert.equal(await page.locator('#record-body .qp-followup-form').count(),1);
- await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('Aspen Acres long-term recovery and regional shock absorption')+'&record=connected%3Areg-025',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#ask-kos-results')?.textContent.includes('319'),{},{timeout:20000});await page.locator('#qified-kind').selectOption('update');assert((await page.locator('#qified-output').inputValue()).includes('LATEST AVAILABLE RESEARCH BASELINE'));assert((await page.locator('#qified-output').inputValue()).includes('319'));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Aspen mobile overflow');
+ await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('Aspen Acres long-term recovery and regional shock absorption')+'&record=connected%3Areg-025',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#ask-kos-results')?.textContent.includes('319'),{},{timeout:20000});await page.locator('#qp-optional-products > summary').click();await page.locator('#qified-kind').selectOption('update');assert((await page.locator('#qified-output').inputValue()).includes('LATEST AVAILABLE RESEARCH BASELINE'));assert((await page.locator('#qified-output').inputValue()).includes('319'));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Aspen mobile overflow');
  await page.goto(base+'/municipal-jail-community-safety.html',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.qp-story-abstract').count(),1);assert((await page.locator('#qp-jail-baseline').innerText()).includes('$591,431.40'));assert.equal(await page.locator('.archive-text > details').count(),1);assert.equal(await page.locator('.archive-text > details').evaluate(d=>d.open),false);
  await page.goto(base+'/v2/research/regional-information-infrastructure.html',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('[data-story-abstract="true"]').count(),1);assert.equal(await page.locator('#section-9 > details').count(),1);
  await page.goto(base+'/v2/kos/money.html',{waitUntil:'domcontentloaded'});assert((await page.locator('.qp-topic-answer h2').innerText()).includes('Abstract'));assert.equal(await page.locator('#qp-budget-crosswalk').count(),1);
@@ -168,6 +168,18 @@ try{
   assert.equal(await sp.locator('#sandbox-scenario').inputValue(),'utility');
   await sp.locator('#sandbox-run').click();assert.equal(await sp.locator('#sandbox-results tr').count(),3);
   await sc.close();reports.push({width,illustratedStories:true,gameChoice:true});
+ }
+ for(const width of [320,390,768,1440]){
+ const cc=await browser.newContext({viewport:{width,height:850}}),cp=await cc.newPage();
+ await cp.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What’s Happening Now current findings'),{waitUntil:'domcontentloaded'});
+ await cp.waitForSelector('.qp-current-brief');
+ assert.equal(await cp.locator('.qp-current-brief').count(),10);
+ assert.equal(await cp.locator('#ask-kos-results .qp-followup-form').count(),0);
+ assert.equal(await cp.locator('.qp-story-hero').count(),0);
+ assert.equal(await cp.locator('#qp-optional-products').evaluate(d=>d.open),false);
+ const b=await cp.locator('#ask-kos-query').boundingBox();assert(b&&b.y<650,'Question field should be near top '+width);
+ assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Compact Ask overflow '+width);
+ await cc.close();reports.push({width,compressedAsk:true,currentOverview:true});
  }
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
