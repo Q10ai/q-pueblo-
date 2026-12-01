@@ -124,7 +124,7 @@
     },
     {
       "file": "v2/library.html",
-      "sha256": "058c300726a2d17ce91141909f878e07647f956fe562d2cf873dc2ef6617e135"
+      "sha256": "fd8d5d0e92f1a91f76234d60ba9d8001386ae24d2c1248aaf5c51c7404199163"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -136,11 +136,11 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "689b0004e8e620fe62983a2d8c703f75a2e2d05e734725e7ce3a036186523a2a"
+      "sha256": "fbaeda6921187f456636d65797a4e4261c275d84d8ad05b8d52b9edbc82a850a"
     },
     {
       "file": "v2/now.html",
-      "sha256": "d4bfb11a6c685deff634a79a91cb8fbf83f68bfb8301b439aa5f9c5e468ef55e"
+      "sha256": "bbc05e5a69514264662db6c95a22757a0a6b3098afd84bbc9400828faf7ef4e1"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
@@ -165,6 +165,10 @@
     {
       "file": "v2/research/aspen-acres.html",
       "sha256": "76f896f6069ff00131d3885167c36820db9cd9526e320ff59724b3cc01947831"
+    },
+    {
+      "file": "v2/research/data-centers-2026-11-30.html",
+      "sha256": "0d22b4abf471d66617b5e5bde97a898a11c603105af88bedf58206cdb98dff77"
     }
   ]
 }
