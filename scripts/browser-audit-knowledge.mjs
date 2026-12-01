@@ -59,7 +59,7 @@ try{
   assert.equal(await disclosure.locator('a').count(),4);assert((await disclosure.locator('a').first().getAttribute('href')).startsWith('/v2/kos/ask.html?q='));
   assert(await vp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Expanded suggestions overflow at '+width);
   await disclosure.locator('summary').click();
-  const destinations=await vp.locator('.qp-prompt-destinations a').evaluateAll(xs=>xs.map(x=>x.href));
+  const destinations=await vp.locator('.qp-prompt-panel .qp-prompt-destinations a').evaluateAll(xs=>xs.map(x=>x.href));
   assert.equal(destinations.length,8);assert.equal(new Set(destinations).size,8);
   const input=await vp.locator('#qp-prompt-destination').boundingBox();
   assert(input&&input.height>=44&&input.height<=62,'Website field must remain a compact accessible input at '+width);

@@ -46,7 +46,7 @@ function polishResearchEntrances(html){
  html=html.replace(/(<a class="subject-tile story-entry qp-finance-feature"[^>]*>)(<span class="tile-body">)/g,(_,a,b)=>a+art(budgetArts[n++])+b);
  if(n!==2)throw Error('Expected two financial feature cards');
  // De-duplicate the already-present external destinations without altering destinations or order.
- html=html.replace(/(<div class="qp-prompt-destinations">)([\s\S]*?)(<\/div>)/,(_,a,body,b)=>{
+ html=html.replace(/(<div class="qp-prompt-destinations">)([\s\S]*?)(<\/div>)/g,(_,a,body,b)=>{
   const seen=new Set();return a+body.replace(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g,(link,url)=>{if(seen.has(url))return '';seen.add(url);return link;})+b;
  });
  return html;
