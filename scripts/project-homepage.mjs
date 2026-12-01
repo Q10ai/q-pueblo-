@@ -77,6 +77,66 @@ function addResearchSuggestions(html){
  return html;
 }
 
+
+// Resident-first layout; keep stable routes, research, and catalog identities.
+export function organizeHomepage(html){
+ const take=(needle,optional=false)=>{
+  const pos=html.indexOf(needle);
+  if(pos<0){if(optional)return '';throw Error('Missing homepage section '+needle);}
+  const start=html.lastIndexOf('<section ',pos);
+  if(start<0)throw Error('Missing section start '+needle);
+  const tokens=/<section\b[^>]*>|<\/section>/g;tokens.lastIndex=start;
+  let depth=0,end=-1;
+  for(let m;(m=tokens.exec(html));){if(m[0].startsWith('</'))depth--;else depth++;if(depth===0){end=tokens.lastIndex;break;}}
+  if(end<0)throw Error('Unclosed homepage section '+needle);
+  const block=html.slice(start,end);html=html.slice(0,start)+html.slice(end);return block;
+ };
+ const before=(needle,block)=>{const pos=html.indexOf(needle);if(pos<0)throw Error('Missing placement '+needle);html=html.slice(0,pos)+block+html.slice(pos);};
+ const feature=label=>{
+  const re=new RegExp('<div class="featured-entry" aria-label="'+label+'">[\\s\\S]*?<\\/a><\\/div>');
+  const m=html.match(re);if(!m)throw Error('Missing feature '+label);
+  html=html.replace(m[0],'');return m[0];
+ };
+ const cross=feature('Pueblo at the Crossroads').replace('Top 10 · Regional development · November 30 research','November 30 · Regional development').replace('Pueblo at the Crossroads</strong>','Pueblo at the Crossroads: data centers, land &amp; resources</strong>').replace('When budgets, land, water, energy and new economic possibilities converge. Explore data centers, Ecoasis, public costs, jobs, comparative cases and the decisions ahead.','What could new data centers mean for jobs, land, water, power and public finances? Explore the evidence, costs, benefits and choices.').replace('Read the story, abstract and research','Read the investigation');
+ const aspen=feature('Aspen Acres regional resilience').replace('Major historical event · living investigation','Disaster recovery &amp; preparedness').replace('Read the historical investigation, findings, financial analysis, regional consequences, preparedness and independent research products.','Explore recovery costs, regional impacts and practical preparedness.').replace('Read the findings and products','Read the findings');
+ const finance=take('id="budget-focus"').replace('Follow Pueblo’s public money','💵 Pueblo’s public money &amp; budgets').replace('Two governments, two different budgets. Read the financial stories, complete department tables, sources, spending choices and consequences for residents.','How will City and County budgets affect roads, public safety, taxes and services? Proposed amounts are not final decisions.');
+ const financeLinks='<div class="qp-home-linkband" aria-label="More public finance research"><a href="/v2/kos/money.html">Public money &amp; finance</a><a href="/v2/research/regional-fiscal-2026-11-30.html">Regional finances</a><a href="/v2/research/pueblo-west-finance-october-2026.html">Pueblo West</a><a href="/v2/research/pura-finance-2026-11-30.html">PURA &amp; public debt</a></div>';
+ const county=take('aria-label="County financial recovery research"');
+ const contracts=take('id="contracts-public-assets"').replace('<p class="eyebrow">Dedicated research section</p>','');
+ const airport=take('id="airport-veto-briefing-20261130"').replace('<p class="eyebrow">November 30, 2026 · Developing research</p>','<p class="eyebrow">November 30 · Airport</p>').replace('November 30: both positions on the R11 veto, the $4.37 million projected gross rental difference, the reported $700,000 General Fund authorization, private capital, FAA rules and unresolved evidence. Neither projection nor authorization is an audited taxpayer loss.','Examine both positions on the hangar lease veto, projected rents, public costs, private investment and FAA rules. Projections and authorizations are not audited losses.').replace(' · <a href="/v2/kos/ask.html?q=What%20happened%20with%20the%20Pueblo%20airport%20hangar%20veto%20and%20legal%20costs%3F">Ask Q about airport finances</a>','');
+ const heritage=take('id="economic-heritage"').replace('December 2026 dated research baseline; no institutional rankings.','');
+ const pulse=take('aria-label="Regional news and community perspectives"');
+ const information=take('id="news-media-information"',true);
+ const learning=take('id="semantic-learning"');
+ const search=take('id="ask-and-search"')
+  .replace('<h2>Find a story</h2><p>Filter the illustrated subjects or browse the complete library.</p>','')
+  .replace('Search Pueblo stories','Find a Pueblo subject')
+  .replace('Try jobs, water, families, history, or a question','Jobs, water, families, history…')
+  .replace('Search the 26 tiles above, or browse by level.','Browse all subjects.')
+  .replace(/<p class="search-message"><a href="\/v2\/library.html">[\s\S]*?<\/p>/,'')
+  .replace(/<p class="search-message"><strong>More answers:[\s\S]*?<\/p>/,'')
+  .replace('aria-label="Ask Q Pueblo and search subjects"','aria-label="Filter Pueblo subjects"');
+ const rrr=take('id="rrr"');
+ const prompt=take('id="q10-prompt-builder"');
+ const major='<section class="section wrap" id="regional-priorities" aria-labelledby="regional-priorities-title"><h2 id="regional-priorities-title">🏙️ What’s happening now</h2><p>Decisions and developments shaping the Pueblo region.</p><p><a class="qp-priority-top10" href="/v2/now.html">Explore the Top 10 regional developments →</a></p>'+cross+'<div class="qp-home-linkband"><a href="/v2/research/ecoasis-2026-11-30.html">Ecoasis</a><a href="/v2/research/regional-resource-economy-2026-11-30.html">Shared regional resources</a></div></section>';
+ const quick='<nav class="qp-home-linkband qp-home-quick wrap" aria-label="Everyday needs"><a href="/v2/kos/safety.html">🛡️ Safety</a><a href="/v2/kos/infrastructure.html">🚧 Roads &amp; transport</a><a href="/v2/kos/energy.html">💡 Utility bills</a><a href="/v2/kos/help.html">🤝 Find help</a><a href="/v2/library.html">🔎 Research</a></nav>';
+ before('<section class="section wrap" id="explore">',quick+finance.replace('</section>',financeLinks+'</section>')+county+contracts+major+airport+heritage+'<section class="section wrap" id="regional-resilience">'+aspen+'</section>');
+ before('<h3 class="all-subjects-title">Featured subject: AI',search);
+ before('<section class="section wrap" id="contact-pueblo"',pulse+information+learning+rrr+prompt);
+ html=html
+  .replace('These are the main entrances to information about the Pueblo region. Each tile opens related subtopics, answers, and supporting sources. <a href="/v2/now.html">See the ten featured regional developments</a>, a starting point for wider research.','Discover the people, places and issues that shape life here.')
+  .replace('These are connected experiences and utilities, not additional homepage entry-point tiles. Follow whichever route helps you understand a subject or act on verified information.','Discover local history, interactive learning, services and ways to take part.')
+  .replace('Choose a name or issue to open its record, see available sources, and follow related subjects. Some older research topics appear in more than one list; we show them separately rather than counting them twice.','Find people, organizations, public decisions and related history.')
+  .replace('These catalogs have different source dates and overlapping records. Their counts should not be added as a total number of unique investigations. Additional earlier inventories remain subject to identity reconciliation.','Explore related records and sources.')
+  .replace('The Top 10 highlights timely regional developments. Explore other subjects for more findings.','')
+  .replace('All 26 topic categories','Choose a topic')
+  .replace('You can also <a href="#explore">browse the 26 illustrated tiles</a> or <a href="/v2/read/subject-kos.html">learn how Q Pueblo handles research</a>. This guided menu does not run a live AI search.','<a href="/v2/kos/index.html">Browse all subjects</a> or <a href="/v2/library.html">search the library</a>.')
+  .replace('Select any topic below to see its questions, answers and sources. You do not need to understand our filing system.','Choose a topic to find answers and sources.')
+  .replace('RRR — Rapid Response, Research &amp; Rendering. Uses existing dated public research. New live source verification is not enabled. Do not enter private information.','Answers use dated public research, not a live search. Do not enter private information.')
+  .replace('Help improve Q Pueblo or ask for more information. Choose a tile to open a pre-addressed email, review it and send it yourself.','Share a public source, suggest a correction or ask for information. Review your email before sending.');
+ return html;
+}
+
 export function projectHomepage(input,entries){
  const order=new Map(entries.map(e=>[e.slug,e.order]));
  if(order.size!==26)throw Error('Expected 26 stable catalog entries');
@@ -135,7 +195,7 @@ export function projectHomepage(input,entries){
  const contactTiles=contacts.map(([title,desc,subject])=>'<a class="subject-tile story-entry qp-contact-tile" href="mailto:Q10pueblo@gmail.com?subject='+encodeURIComponent(subject)+'"><span class="tile-body"><strong class="tile-title">'+title+'</strong><span class="tile-description">'+desc+'</span><span class="tile-link">Email Q Pueblo</span></span></a>').join('');
  html=html.replace('</main>',()=>'<section class="section wrap" id="contact-pueblo" aria-labelledby="contact-pueblo-title"><h2 id="contact-pueblo-title">Connect, ask &amp; contribute</h2><p>Help improve Q Pueblo or ask for more information. Choose a tile to open a pre-addressed email, review it and send it yourself.</p><div class="qp-community-grid qp-contact-grid">'+contactTiles+'</div><p class="micro">Email: Q10pueblo@gmail.com. Ordinary email is not anonymous or confidential. Please share public information only. Contributions are reviewed before publication; a response is not guaranteed.</p></section></main>');
  html=html.replace('</head>','<script defer src="/v2/rrr-entry.js"></script></head>');
- html=addResearchSuggestions(polishResearchEntrances(html));
+ html=organizeHomepage(addResearchSuggestions(polishResearchEntrances(html)));
  const keywords={},items=[];
  html=html.replace(/<a\b[^>]*\bdata-entry-card\b[^>]*>[\s\S]*?<\/a>/g,card=>{
   const href=card.match(/\bhref="(\/v2\/kos\/([a-z0-9-]+)\.html)"/);
