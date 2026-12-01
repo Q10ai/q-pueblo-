@@ -1,0 +1,113 @@
+What we know, what is missing, and where to find it
+
+Q Pueblo — edition 2026-11-30
+Site-wide methodology and records access guide; agency fees, procedures and links may change.
+
+Site-wide editorial standard · November 30, 2026
+
+What we know, what is missing, and where to find it
+
+Q Pueblo reports information accessible and assessed at the stated research cutoff. Research is ongoing as additional records become available and are reviewed. No report claims to be a complete audit, a live feed, or an exhaustive account unless the evidence supports that claim. Older editions remain historical snapshots.
+
+Evidence status · Records directory · Request a record · Reconstruct missing evidence · Corrections and updates
+
+Reading an evidence status
+
+Primary record reviewed
+
+Original document inspected; publisher, effective date, reporting period, access date and page or section identified when available.
+
+Reported by another source
+
+Attributed statement or reporting; not independent authentication of its underlying facts.
+
+Derived or modeled
+
+Arithmetic, inference or scenario with explicit inputs and assumptions; not a confirmed transaction or forecast.
+
+Located, not reviewed
+
+A link, index or citation exists; contents have not been assessed.
+
+Not located / restricted / paid access
+
+Identify the likely custodian and access route when known. Distinguish unavailable from nonexistent, withheld or not yet requested. None implies wrongdoing or a zero value.
+
+Disputed / superseded
+
+State competing supported accounts and point to the newer record without silently rewriting history.
+
+Public records and likely custodians
+
+Directory edition: November 30, 2026. Official entry points are provided; availability of individual records varies. Start with free searches. These links do not imply that a request was submitted or granted.
+
+Records | Where to look or request | Scope and conditions |
+
+City budgets, council votes, contracts, payments, permits, municipal programs | City Clerk / CORA · Legislative documents · Archives | Request specific agreements, dates, ledgers and compliance records. City lists fees under Resolution 15699. |
+
+County budgets, department operations, development, grants and services | County records policy | Contact the appropriate departmental custodian; ask for estimate and electronic records. |
+
+Deeds, liens, property transfers and recorded instruments | County Clerk and Recorder · Fee schedule | Search recording numbers and legal names. Online digitization may be incomplete; copies or certifications may cost money. |
+
+Redevelopment agreements, TIF, debt, board decisions | PURA citizen records information | Request project agreements, reimbursements, audit notes and votes. |
+
+Police and sheriff records | Pueblo County Sheriff records · City Clerk for routing | Criminal justice records have separate rules and restrictions; ask the agency. |
+
+State agency records, including education, health, energy and incentives | Colorado Attorney General records policy · Colorado agency directory | Request from the actual agency custodian, not necessarily the Attorney General. Personal health and student information may be protected. |
+
+School district records | District 70 CORA · District 60 | Budgets, board minutes, contracts and aggregate outcomes; confirm the relevant district's procedure. |
+
+Court filings and orders | Colorado Judicial Branch | Contact the court clerk; ask for case register and specific public filings first. Separate access rules and fees. |
+
+Nonprofit filings, directors and finances | IRS search · How to obtain older documents | Available returns and applicable schedules. Private records are not automatically public; donor information can be restricted. |
+
+Business registrations and name changes | Colorado Secretary of State | Search legal names and entity IDs. Registered agent is not proof of ownership. |
+
+Federal grants, contracts and agency records | USAspending · FOIA.gov | Use award IDs and agency names; federal request rules and fees differ from Colorado. |
+
+Historical newspapers, heritage, employer history | Pueblo City-County Library · Steelworks · relevant institution | Request indexes, archival collections and reproduction terms; some records require on-site research or voluntary cooperation. |
+
+Economic development, businesses and industrial property | QPueblo economic heritage directory | Institution-specific leads, public contracts and financing records; verify the legal holder. |
+
+Request missing evidence without unnecessary costs
+
+Use the Colorado General Assembly fee guidance and each custodian's current published policy. Standard public-records research generally has a free initial hour and may carry an hourly fee afterward; exceptions and separate regimes apply. Request an estimate before authorizing any billable work. Q Pueblo does not pay or submit requests on your behalf through this page.
+
+Please identify existing public records concerning [project or institution] for [date range], including executed agreements, amendments, votes, actual payments and aggregate results as applicable. Please provide electronic copies or existing links where possible. If any portion is withheld, please identify the applicable authority. Please provide a cost estimate before undertaking billable work and identify the appropriate custodian if this request belongs elsewhere.
+
+Ask for an index, then specific documents. Avoid unnecessary personal information, duplicative requests or broad searches that create costs.
+
+Reverse reconstruction
+
+Where an original instrument is missing, compare independent records: authorization, contract, cash ledger, recipient report, property deed and final compliance or recovery. Join on project ID, legal entity, parcel and date; identify missing links and avoid double counting. Derived arithmetic is not a substitute for an original contract or an independently verified payment.
+
+For each gap: record the missing document, last accessible evidence, likely custodian, access link, fee status, request status and whether a conclusion depends on the gap. Do not invent a request or assign an unverified owner.
+
+Living research and corrections
+
+Every new or revised edition should distinguish reporting period, original document date, last assessed date, publication date and correction history. Amendments record the prior statement, corrected statement, reason and source. Keep old snapshots readable and explicitly mark superseded claims. Equal standards apply to all institutions and individuals. Updates occur when new evidence is reviewed, not on an implied automated schedule.
+
+Submit a source or correction · Research method and privacy · Source directory . Do not submit private personal records or credentials.
+
+Public source links (original access conditions and review limitations apply):
+https://www.pueblo.us/169/Open-Records-Request-CORA
+https://docs.pueblo.us/
+https://www.pueblo.us/Archive.aspx
+https://pueblocounty.gov/board-county-commissioners/open-records-policy
+https://pueblocounty.gov/clerk-and-recorder-department/recording
+https://www.pueblocounty.gov/clerk-and-recorder-department/fee-schedule
+https://puebloura.org/about-redevelopment/info-for-citizens/
+https://www.sheriff.co.pueblo.co.us/280/Records-Request-Form
+https://coag.gov/media-center/colorado-open-records-act-cora/
+https://www.colorado.gov/
+https://www.district70.org/district-information/directory-of-staff/cora-request
+https://www.pueblod60.org/
+https://www.coloradojudicial.gov/
+https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations
+https://www.irs.gov/charities-non-profits/exempt-organizations-general-issues-obtaining-information-about-organizations-from-irs
+https://www.sos.state.co.us/
+https://www.usaspending.gov/
+https://www.foia.gov/
+https://www.pueblolibrary.org/
+https://www.steelworks.us/
+https://content.leg.colorado.gov/colorado-open-records-act-maximum-hourly-research-and-retrieval-fee

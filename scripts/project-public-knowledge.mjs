@@ -96,6 +96,9 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:pueblo-public-asset-accountability-2026-11-30':['money:1','money:5','governance:2','governance:5','governance:12','water:5','economy:9'],
+ 'paper:pueblo-economic-heritage-2026-11-30':['history:3','history:6','economy:2','economy:3','economy:6','economy:7','economy:9','economy:10','economy:12','money:4','money:5','money:8','governance:10','governance:11'],
+ 'paper:public-records-access-2026-11-30':['governance:5','governance:7','law:3','media:3','media:5','history:6','kos:1'],
  'paper:rrr-answer-first-2026-11-28':['kos:1','kos:2','kos:4','kos:5','kos:6','solutions:6','ai-rights:2','education:6'],
  'paper:regional-intelligence-completion-2026-11-28':['money:1','governance:5','economy:7','kos:5','solutions:2'],
  'paper:regional-information-infrastructure':['ai:7','ai:8','ai:9','governance:5','education:6','history:6','kos:2','kos:4','kos:7','kos:8','media:1','media:3','media:4','media:5','media:6'],

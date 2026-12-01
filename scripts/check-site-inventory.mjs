@@ -22,7 +22,8 @@ assert.equal(papers.schema,'qp.kos.authored-papers.v1');
 assert.ok(Array.isArray(papers.papers)&&papers.papers.length>0);
 const paperRoutes=papers.papers.map(p=>{
  assert.match(p.id,/^paper:[a-z0-9-]+$/);
- assert.match(p.url,/^\/v2\/research\/[a-z0-9-]+\.html$/);
+ const guideRoutes={'paper:pueblo-economic-heritage-2026-11-30':'/v2/economic-heritage.html','paper:public-records-access-2026-11-30':'/v2/records-access.html'};
+ if(guideRoutes[p.id])assert.equal(p.url,guideRoutes[p.id]);else assert.match(p.url,/^\/v2\/research\/[a-z0-9-]+\.html$/);
  assert.match(p.download,/^\/v2\/research\/[a-z0-9-]+\.txt$/);
  assert.equal(read(p.download.slice(1)),p.text);
  assert.ok(p.abstract&&p.sources?.length);
