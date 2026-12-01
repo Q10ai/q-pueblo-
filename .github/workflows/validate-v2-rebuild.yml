@@ -94,6 +94,9 @@ jobs:
           node scripts/browser-audit-v2.mjs
           node scripts/browser-audit-visuals.mjs
           node scripts/browser-audit-publication-root.mjs
+          python -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/qp-clean-candidate" > "$RUNNER_TEMP/qp-clean-http.log" 2>&1 &
+          for n in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8766/ -o /dev/null && break || sleep 1; done
+          node scripts/browser-audit-clean-layout.mjs
           node scripts/verify-publication.mjs --base http://127.0.0.1:8765 --root "$RUNNER_TEMP/qp-v2-candidate" --sha "$(git rev-parse HEAD)"
       - name: Preserve reviewed structure and source review reports
         if: always()
