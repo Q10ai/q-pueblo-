@@ -24,3 +24,13 @@ test('public research reading links lead to HTML; raw originals are explicit dow
  assert.equal(JSON.parse(files.get('v2/library-index.v1.json')).documents[0].url,'/'+reader);
  assert.doesNotMatch(renderTextSource('<script>alert(1)</script>'),/<script>/);
 });
+
+test('research formatting renders tables, lists and safe source references',()=>{
+ const html=renderTextSource('## Findings\n\n- **Original record**\n- [Source](https://example.org/source)\n\n1. First\n2. Second\n\n| Field | Amount |\n|---:|---:|\n| Water | 32 |\n\n<script>evil()</script>\n\n[Unsafe](javascript:alert(1))');
+ assert.match(html,/<ul><li><strong>Original record<\/strong><\/li>/);
+ assert.match(html,/<a href="https:\/\/example.org\/source" rel="noopener noreferrer">Source<\/a>/);
+ assert.match(html,/<ol><li>First<\/li><li>Second<\/li><\/ol>/);
+ assert.match(html,/<th scope="col">Field<\/th>/);
+ assert.match(html,/<td>32<\/td>/);
+ assert.doesNotMatch(html,/<script>|href="javascript:/);
+});
