@@ -1,0 +1,27 @@
+// Derive public freshness records from existing dated research, not invented deadlines.
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {validDay,partition,mountainDay}=require('../public/v2/freshness-core.js');
+export function createFreshnessRecords(watch,updates,extras=[]){
+ const rows=watch.items.map(i=>({id:i.id,kind:'featured',title:i.title,asOf:i.asOf,reviewDue:i.reviewDue,subjects:[...new Set([...i.subjects,'now'])],route:'/v2/now.html#issue-'+i.slug,anchor:'issue-'+i.slug}));
+ for(const r of updates.updates||[])rows.push({id:'update:'+r.id,kind:'update',title:r.title,asOf:r.sourceCheck||r.asOf||'2026-11-24',reviewDue:r.reviewDue,subjects:r.subjects,route:'/v2/kos/kos.html#'+(r.anchor||'delta-'+r.id)});
+ for(const r of extras)rows.push(r);
+ for(const r of rows)if(!validDay(r.asOf)||!validDay(r.reviewDue)||r.reviewDue<r.asOf||!r.route.startsWith('/v2/')||!Array.isArray(r.subjects))throw Error('Invalid freshness record: '+r.id);
+ return rows;
+}
+export function projectFreshness({stageRoot,read,write}){
+ const get=p=>JSON.parse(read(p)),watch=get('v2/now-2027.json'),idx=get('v2/data/qp-update-to-moment-index.v1.json');
+ if(!/^\/v2\/data\/qp-update-to-moment-\d{4}-\d{2}-\d{2}\.json$/.test(idx.latest))throw Error('Invalid update edition route');
+ const updates=get(idx.latest.slice(1));
+ const extra=[
+ ['v2/rye-mountain-park.v1.json','/v2/rye-mountain-park.html',['environment','safety','places']],
+ ['v2/ll-infrastructure-financing.v1.json','/v2/ll-infrastructure-financing.html',['money','infrastructure','economy']]
+ ].filter(([p])=>fs.existsSync(path.join(stageRoot,p))).map(([p,route,subjects])=>{const r=get(p);return {id:'research:'+p,kind:'research',title:r.displayTitle||r.title,asOf:r.asOf||r.edition,reviewDue:r.reviewDue,route,subjects};});
+ const records=createFreshnessRecords(watch,updates,extra);
+ write('v2/data/qp-freshness.v1.json',JSON.stringify({schema:'qp.evidence-freshness.v1',timezone:'America/Denver',policy:'Review due dates are inclusive. After that date, the information becomes last known, never automatically false, canceled or resolved. Source checks, event deadlines and effective dates are different. Historical evidence remains available.',records},null,2)+'\n');
+ const routes=['v2/now.html',...fs.readdirSync(path.join(stageRoot,'v2/kos')).filter(x=>x.endsWith('.html')).map(x=>'v2/kos/'+x)];
+ for(const route of routes){let html=read(route);if(!html.includes('/v2/freshness-core.js'))html=html.replace('</body>','<script defer src="/v2/freshness-core.js"></script><script defer src="/v2/freshness-ui.js"></script></body>');write(route,html);}
+ const state=partition(records,mountainDay());console.log('QP_FRESHNESS '+JSON.stringify({records:records.length,archive:state.archive.length,reviewWindow:state.active.length}));
+}
