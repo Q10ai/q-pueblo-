@@ -74,7 +74,8 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- assert.equal(await page.locator('main > section').first().getAttribute('id'),'rrr','RRR must be the first homepage tile');
+ assert.equal(await page.locator('main > section').first().getAttribute('class'),'hero','Welcome must lead the homepage');
+ assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
  assert.equal(await page.locator('a.qp-hero-secondary').getAttribute('href'),'#rrr','Top Ask Q shortcut must remain available');

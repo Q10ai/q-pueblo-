@@ -965,3 +965,22 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .qp-reading-question .qp-followup-form{margin:.35rem 0;padding:.6rem}
 .qp-reading-question .qp-question-help{margin:.4rem 0}
 @media(max-width:600px){.qp-story-hero{padding:.65rem;grid-template-columns:minmax(0,90px) minmax(0,1fr);gap:.65rem}.qp-story-hero .qp-story-picture{height:auto;aspect-ratio:1}.qp-story-hero h1{font-size:clamp(1.35rem,5.7vw,1.95rem)}.qp-story-eyebrow{font-size:.65rem}.qp-story-subhead{margin-bottom:.65rem}.kos-topic-panel{padding:.65rem}}
+
+/* Mobile reading rhythm: keep the original welcome, illustrated entries and natural document order. */
+#home main>.hero{margin-top:0}
+#home .hero-intro h1{max-width:26ch;line-height:1.18}
+#home .hero-intro p{max-width:66ch;line-height:1.55}
+#home .qp-hero-actions{margin-top:.35rem}
+#home .qp-research-feature .qp-research-copy p{line-height:1.55}
+#home .qp-rrr{box-shadow:none;border-width:1px}
+@media(max-width:600px){
+ #home main>.section.wrap{padding-block:1rem}
+ #home .qp-research-feature{padding:.75rem;margin-block:.6rem}
+ #home .qp-research-layout{grid-template-columns:minmax(0,92px) minmax(0,1fr);align-items:start;gap:.65rem}
+ #home .qp-research-picture{height:auto;aspect-ratio:1}
+ #home .qp-research-copy h2{font-size:clamp(1.05rem,4.6vw,1.45rem)}
+ #home .qp-research-copy p{font-size:.94rem}
+ #home .qp-finance-feature .qp-research-picture{max-height:120px}
+ #home .qp-hero-actions{gap:.45rem}
+}
+@media(max-width:350px){#home .qp-research-layout{grid-template-columns:minmax(0,1fr)}#home .qp-research-layout>.qp-research-picture{max-height:112px}}
