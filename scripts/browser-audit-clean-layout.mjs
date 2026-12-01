@@ -3,9 +3,22 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 const require=createRequire(path.join(process.env.AUDIT_TOOLS,'package.json')),{chromium}=require('playwright');
 const browser=await chromium.launch({headless:true});
-try{for(const width of [360,390,768,1440]){
+try{for(const width of [360,390,768,1440,1920]){
  const page=await browser.newPage({viewport:{width,height:900}});
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
+ const frame=await page.evaluate(()=>{
+  const box=s=>{const e=document.querySelector(s),b=e?.getBoundingClientRect();return b?{x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}:null};
+  const img=document.querySelector('.qp-top-masthead img'),banner=box('.qp-top-masthead'),art=box('.qp-top-masthead img');
+  return {banner,art,nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+ });
+ assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
+ assert(frame.banner.h<=246,'Masthead uses too much vertical space');
+ for(const k of ['nav','welcome','discovery','needs','prompt','contacts']){
+  assert(frame[k]&&Math.abs(frame[k].x-frame.banner.x)<=2&&Math.abs(frame[k].right-frame.banner.right)<=2,'Shared frame mismatch: '+k+' at '+width);
+ }
+ assert(frame.topic.h>=47&&frame.topic.bottom<650,'Direct subject selector must be readable and near the top');
+ assert(frame.welcome.h<180,'Welcome consumes too much vertical space');
+ assert(frame.overflow<=3,'Horizontal page overflow at '+width);
  const budget=page.locator('#budget-focus .qp-finance-feature');
  assert.equal(await budget.count(),2,'Two budget cards expected');
  const budgetMetrics=()=>budget.evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return {ratio:t.width/b.width,inside:t.left>=b.left&&t.right<=b.right+1,height:b.height};}));
