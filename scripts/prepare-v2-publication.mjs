@@ -38,14 +38,14 @@ const oldManifest=JSON.parse(fs.readFileSync(path.join(out,'release-manifest.jso
 const legacyReleaseId=oldManifest.releaseId;
 oldManifest.previousReleaseId=legacyReleaseId;oldManifest.releaseId=releaseId;
 oldManifest.legacyPresentation=oldManifest.presentation;
-oldManifest.presentation={edition:'story-first-v2',entryways:26,subjectGuides:25,subjectSubcategories:176,datedIssueStories:0,featuredDevelopments:10,archiveSearch:'full public reading text plus separate registry metadata',humanDecisionAuthority:true,reviewState:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':'HUMAN_APPROVAL_RECORDED'};
+oldManifest.presentation={edition:'story-first-v2',entryways:26,subjectGuides:25,subjectSubcategories:176,datedIssueStories:0,featuredDevelopments:10,archiveSearch:'full public reading text plus separate registry metadata',humanDecisionAuthority:true,reviewState:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':approval?.schema==='qp.owner-provisional-publication.v1'?'OWNER_AUTHORIZED_PROVISIONAL':'HUMAN_APPROVAL_RECORDED'};
 oldManifest.presentationUpdated=JSON.parse(fs.readFileSync(path.join(out,'v2/now-2027.json'),'utf8')).asOf;
 fs.writeFileSync(path.join(out,'release-manifest.json'),JSON.stringify(oldManifest,null,2)+'\n');
 const checker=path.join(out,'release-check.js');
 fs.writeFileSync(checker,fs.readFileSync(checker,'utf8').replaceAll(legacyReleaseId,releaseId).replace("['index.html', 'Get to Know Pueblo', 'text']","['index.html', 'Know Pueblo. Help shape its future.', 'text']").replace('const assets = [',"const assets = [\n    ['v2/library.html', 'Search Pueblo research', 'text'],\n    ['v2/reconciliation.html', 'Research collections and open gaps', 'text'],\n    ['v2/read/issue-county-budget-2027.html', 'id=\"sources\"', 'text'],"));
 const checkHTML=path.join(out,'release-check.html');
 fs.writeFileSync(checkHTML,fs.readFileSync(checkHTML,'utf8').replaceAll(legacyReleaseId,releaseId));
-fs.writeFileSync(path.join(out,'deployment-revision.json'),JSON.stringify({commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':'HUMAN_APPROVAL_RECORDED'},null,2)+'\n');
+fs.writeFileSync(path.join(out,'deployment-revision.json'),JSON.stringify({commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':approval?.schema==='qp.owner-provisional-publication.v1'?'OWNER_AUTHORIZED_PROVISIONAL':'HUMAN_APPROVAL_RECORDED'},null,2)+'\n');
 const files=walk(out).map(file=>({path:path.relative(out,file).split(path.sep).join('/'),sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')})).sort((a,b)=>a.path.localeCompare(b.path));
 // The package itself is publicly readable. Keep full reviewer attestations
 // in the durable GitHub control revision; publish only a non-reversible digest.

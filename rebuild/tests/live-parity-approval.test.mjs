@@ -19,3 +19,9 @@ test('rejects incorrect target and malformed revision',()=>{
  assert.throws(()=>resolveLiveApproval([{file:'x',approval:{...owner,target:'another'}}],SHA));
  assert.throws(()=>resolveLiveApproval([],SHA.slice(0,7)));
 });
+
+test('owner provisional publication uses exact packager and rejects pending intent',()=>{
+ const approval={schema:'qp.owner-provisional-publication.v1',commit:SHA,decision:'OWNER_AUTHORIZED_PROVISIONAL'};
+ assert.equal(resolveLiveApproval([{file:'provisional.json',approval}],SHA).mode,'full-review');
+ assert.throws(()=>resolveLiveApproval([{file:'pending.json',approval:{...approval,decision:'PENDING'}}],SHA));
+});

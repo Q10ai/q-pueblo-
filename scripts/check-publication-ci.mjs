@@ -1,3 +1,4 @@
+// Risk-based provisional release policy still requires all five exact-revision CI workflows.
 // Read-only exact-revision CI gate. No secrets or API responses are logged.
 // This shared release-gate file is intentionally covered by all five required
 // main-branch workflows. Inventory-only repairs may otherwise omit browser and

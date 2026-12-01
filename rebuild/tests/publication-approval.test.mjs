@@ -22,3 +22,10 @@ test('public GitHub approval file rejects private source links, receipts and und
  extra.internalEvidencePath='/private/q10-core/file.md';
  assert.throws(()=>validateApproval(extra,sha,watch),/Undeclared field/);
 });
+
+test('owner provisional publication is exact, bounded and cannot claim an independent audit',()=>{
+ const a={schema:'qp.owner-provisional-publication.v1',commit:sha,decision:'OWNER_AUTHORIZED_PROVISIONAL',publisher:'Fictional owner',rollbackOwner:'Fictional owner',approvedAt:'2026-01-01T00:00:00Z',rollbackCommit:'b'.repeat(40),rollbackReadbackReceipt:'sha256:'+'a'.repeat(64),engineeringReceipt:'sha256:'+'b'.repeat(64),reviewRecord:'https://github.com/Q10ai/q-pueblo-/issues/1',reviewScope:'LIMITED_ASSISTED_REVIEW_NOT_INDEPENDENT_AUDIT',riskDisposition:'NO_IDENTIFIED_UNRESOLVED_PUBLICATION_BLOCKERS',issueReviews:[]};
+ assert(validateApproval(a,sha,watch));
+ for(const patch of [{commit:'c'.repeat(40)},{rollbackCommit:sha},{engineeringReceipt:null},{reviewScope:'INDEPENDENT_AUDIT'},{riskDisposition:'UNRESOLVED'},{reviewRecord:'https://example.com/1'},{privacyReviewer:'Fabricated'},{decision:'PENDING'}])assert.throws(()=>validateApproval({...a,...patch},sha,watch));
+ assert.throws(()=>validateApproval(a,sha,{...watch,secondaryItems:[{id:'new'}]}));
+});

@@ -30,3 +30,15 @@ The repository contains a client-side source directory and research navigation. 
 ## Correction sequence
 
 Receive specific claim -> redact/quarantine unsafe input -> identify controlling source and version -> verify jurisdiction/time -> compare independent evidence -> record counterevidence -> human disposition -> append supersession note -> publish dated, reversible amendment.
+
+## Continuous risk-based publication — owner-authorized amendment, November 30, 2026
+
+Monthly editions are editorial labels, never calendar gates. Unfinished research and overdue source refreshes do not hold unrelated material. Existing release history remains intact.
+
+- Release source-linked material, technical improvements, historical records and clearly labeled developing research after exact-revision CI and a documented content-boundary screen.
+- Distinguish allegations, attributed accounts, projections, proposals and established facts. No declaration of misconduct or legal liability without appropriate evidence. Unresolved consequential unsupported allegations, private data, credentials, sensitive submissions and safety/security exposures must be withheld or separately reviewed before publication; an owner request does not make unsafe material safe.
+- Record the owner's actual publication direction, exact commit, engineering and rollback evidence and a durable public-safe review record. An assistant-assisted screen is not an independent editorial, legal, factual or privacy audit. Do not fabricate reviewer identities or review completion. The provisional record explicitly identifies its limited review scope and must not be used if a specific unresolved publication blocker is identified.
+- Keep full review for individually held claims and editions outside the bounded summary-stream route. Maintain the protected production environment, exact-revision CI, public exposure and migration checks, current-live rollback preflight, isolated deployment, gateway restrictions and full post-deployment readback.
+- Reopen only changed claims and affected dependencies; retain the original source date, missing evidence, correction history and archived editions. No autonomous publication or change to private data intake is authorized.
+
+See the deployment guide for the distinct `qp.owner-provisional-publication.v1` record. This policy does not assert that all factual or privacy risks can be detected by automation.

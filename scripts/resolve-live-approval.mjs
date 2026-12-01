@@ -12,6 +12,10 @@ export function resolveLiveApproval(rows,sha){
   if(a.sourceCommit===sha&&a.schema==='qp.owner-ui-maintenance-approval.v1'&&a.decision==='PUBLISH_WEBSITE_CORRECTIONS'&&a.target==='qpueblo'&&a.oneTime===true){
    matches.push({mode:'owner-ui',file});continue;
   }
+  // Both record types use the exact approved packager, not UI-only authorization.
+  if(a.commit===sha&&a.schema==='qp.owner-provisional-publication.v1'&&a.decision==='OWNER_AUTHORIZED_PROVISIONAL'){
+   matches.push({mode:'full-review',file});continue;
+  }
   if(a.commit===sha&&a.schema==='qp.human-publication-approval.v1'&&a.decision==='APPROVED'){
    matches.push({mode:'full-review',file});
   }

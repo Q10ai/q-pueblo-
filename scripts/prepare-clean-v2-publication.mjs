@@ -41,7 +41,7 @@ if(!candidate&&execFileSync('git',['status','--porcelain','--untracked-files=all
 let approval=null;
 if(!candidate){
  const file=arg('--approval');
- if(!file)throw Error('Explicit per-issue human approval required');
+ if(!file)throw Error('Explicit exact-revision publication authorization required');
  approval=JSON.parse(fs.readFileSync(file,'utf8'));
  validateApproval(approval,sha,JSON.parse(fs.readFileSync('public/v2/now-2027.json','utf8')));
 }
@@ -320,7 +320,7 @@ write('release-manifest.json',JSON.stringify({
  secondaryIssues:0,standaloneIssueReports:0,oldFrontendIncluded:false,archivalTextOnlyPages:historical.length,migrationStatus:status
 },null,2)+'\n');
 write('deployment-revision.json',JSON.stringify({
- commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':'HUMAN_APPROVAL_RECORDED'
+ commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':approval?.schema==='qp.owner-provisional-publication.v1'?'OWNER_AUTHORIZED_PROVISIONAL':'HUMAN_APPROVAL_RECORDED'
 },null,2)+'\n');
 const files=fileHashes(out).sort((a,b)=>a.path.localeCompare(b.path));
 const approvalRecordSha256=approval?hash(JSON.stringify(approval)):null;
