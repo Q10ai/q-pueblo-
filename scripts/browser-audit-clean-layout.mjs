@@ -12,13 +12,32 @@ try{for(const width of [360,390,768,1440,1920]){
   return {banner,art,nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
  });
  assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
- assert(frame.banner.h<=246,'Masthead uses too much vertical space');
+ assert(frame.banner.h<=246,'Masthead uses too much vertical space at '+width+': '+frame.banner.h);
  for(const k of ['nav','welcome','discovery','needs','prompt','contacts']){
   assert(frame[k]&&Math.abs(frame[k].x-frame.banner.x)<=2&&Math.abs(frame[k].right-frame.banner.right)<=2,'Shared frame mismatch: '+k+' at '+width);
  }
  assert(frame.topic.h>=47&&frame.topic.bottom<650,'Direct subject selector must be readable and near the top');
  assert(frame.welcome.h<180,'Welcome consumes too much vertical space');
  assert(frame.overflow<=3,'Horizontal page overflow at '+width);
+ // No orphaned third-width card or image-above-copy in the editorial reading flow.
+ const cards=await page.evaluate(()=>{
+  const rect=e=>e.getBoundingClientRect();
+  const groups=[...document.querySelectorAll('#regional-priorities .qp-priority-subjects,#ai-future .qp-priority-subjects')];
+  const singles=groups.filter(e=>e.children.length===1).map(e=>({width:rect(e).width,cardWidth:rect(e.firstElementChild).width}));
+  const layouts=[...document.querySelectorAll('.qp-research-feature .qp-research-layout')].map(e=>{
+   const art=rect(e.querySelector('.qp-research-picture')),copy=rect(e.querySelector('.qp-research-copy')),b=rect(e);
+   return {artWidth:art.width,copyWidth:copy.width,sideBySide:copy.left>=art.right-1&&copy.right<=b.right+1,inside:art.left>=b.left-1};
+  });
+  const featured=[...document.querySelectorAll('#regional-priorities .featured-entry>.story-entry,#regional-resilience .featured-entry>.story-entry,#ai-future .featured-entry>.story-entry')].map(e=>{
+   const art=rect(e.querySelector('.art')),copy=rect(e.querySelector('.tile-body')),b=rect(e);
+   return {artWidth:art.width,copyWidth:copy.width,sideBySide:copy.left>=art.right-1&&copy.right<=b.right+1};
+  });
+  return {singles,layouts,featured};
+ });
+ console.log('EDITORIAL_GEOMETRY',width,JSON.stringify(cards));
+ assert(cards.singles.length===2&&cards.singles.every(x=>x.cardWidth>=x.width-2),'Single topic card leaves empty grid columns');
+ assert(cards.layouts.length>=5&&cards.layouts.every(x=>x.sideBySide&&x.inside&&x.artWidth<=129&&x.copyWidth>100),'Research illustrations must sit beside readable copy');
+ assert(cards.featured.length>=3&&cards.featured.every(x=>x.sideBySide&&x.artWidth<=129&&x.copyWidth>100),'Featured stories must use consistent image and copy geometry');
  const budget=page.locator('#budget-focus .qp-finance-feature');
  assert.equal(await budget.count(),2,'Two budget cards expected');
  const budgetMetrics=()=>budget.evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return {ratio:t.width/b.width,inside:t.left>=b.left&&t.right<=b.right+1,height:b.height};}));
