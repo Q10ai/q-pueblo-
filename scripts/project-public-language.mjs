@@ -51,6 +51,8 @@ const replacements=[
 export function cleanPublicText(value){let s=String(value);for(const [re,to] of replacements)s=s.replace(re,to);return s;}
 export function cleanPublicHtml(html){
  // Do not alter executable scripts, styles, form logic, links or structural identifiers.
+ html=html.replace(/<details\b[^>]*>\s*<summary>How many public records are included\?<\/summary>[\s\S]*?<\/details>/gi,'');
+ if(/id="library-collection"/.test(html))html=html.replace(/(<option\b[^>]*>[^<]*?)\s*\(\d+\)(<\/option>)/g,'$1$2');
  return html.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]*>)/gi).map(part=>{
   if(!part.startsWith('<'))return cleanPublicText(part);
   if(/^<meta\b/i.test(part)&&/\b(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"/i.test(part))return part.replace(/(\bcontent=")([^"]*)(")/i,(_,a,b,c)=>a+cleanPublicText(b)+c);
