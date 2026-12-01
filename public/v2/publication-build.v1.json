@@ -6,9 +6,9 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 617,
+  "searchEntries": 618,
   "counts": {
-    "htmlRoutes": 142,
+    "htmlRoutes": 143,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -120,15 +120,15 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "3df76d4fd03f41417ec48b0bc651d5ff267d69324fbe5d146d3d07404dc91eee"
+      "sha256": "64e993e4fb7036d13cea6cfbe6012dd021156ade56801d6f103150fd161f53b2"
     },
     {
       "file": "v2/library.html",
-      "sha256": "482c31f2a373d951c5aa9ce50a6aba0c322f0ec97102a9df6cafcc1038c0b4a2"
+      "sha256": "058c300726a2d17ce91141909f878e07647f956fe562d2cf873dc2ef6617e135"
     },
     {
       "file": "v2/reconciliation.v1.json",
-      "sha256": "63acce8bca578592a74337e941b42c9164ae91edeadc5dfb8880bd5c4560a294"
+      "sha256": "1a50011a85812ea8513bbe93a4e1f367ae631015529d573ad5f47a530b43f501"
     },
     {
       "file": "v2/reconciliation.html",
@@ -136,15 +136,15 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "878686d0cd87528d1b5991238566b8991a7a71738fb5a47010f377a8cb40a62a"
+      "sha256": "689b0004e8e620fe62983a2d8c703f75a2e2d05e734725e7ce3a036186523a2a"
     },
     {
       "file": "v2/now.html",
-      "sha256": "e0c7b318f4be4bc87d57afcd7b87b1b29936cf6a24580ba127806cd145f52d96"
+      "sha256": "d4bfb11a6c685deff634a79a91cb8fbf83f68bfb8301b439aa5f9c5e468ef55e"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
-      "sha256": "46fedcd6c26d951ac1a9091d60fde96ea0f480976e8dd2ad3996a06cf5c8835a"
+      "sha256": "f861cc87c45de3073525711d2bd20ebce7704da9639db169f225696ee3b1ded4"
     },
     {
       "file": "v2/civic-signals.html",
