@@ -1,0 +1,151 @@
+{
+  "schema": "qp.cccap-investigation.v1",
+  "id": "cccap-pueblo-2026-11-30",
+  "edition": "2026-11-30",
+  "status": "editorial-review-pending",
+  "geography": "Colorado and Pueblo County; state totals are not county totals",
+  "sources": [
+    {
+      "id": "jbc",
+      "title": "FY 2027–28 Early Childhood staff budget briefing, Nov. 19, 2026",
+      "url": "https://content.leg.colorado.gov/sites/default/files/fy2027-28_earbrf_0.pdf",
+      "access": "Indexed extracts rechecked; full PDF blocked by bot challenge"
+    },
+    {
+      "id": "county",
+      "title": "Pueblo County CCCAP",
+      "url": "https://pueblocounty.gov/human-services-department/colorado-child-care-assistance-program"
+    },
+    {
+      "id": "csi",
+      "title": "Common Sense Institute, economic impacts of lost child care assistance, 2025",
+      "url": "https://archive.commonsenseinstituteus.org/colorado/research/workforce/the-economic-impacts-of-lost-child-care-assistance-in-colorado"
+    },
+    {
+      "id": "cfi",
+      "title": "Colorado Fiscal Institute, Pueblo's Potential, 2020",
+      "url": "https://coloradofiscal.org/pueblo-child-care-economy/"
+    },
+    {
+      "id": "ctc",
+      "title": "Pueblo County Communities That Care",
+      "url": "https://pueblocounty.gov/public-health-department/communities-care"
+    },
+    {
+      "id": "law",
+      "title": "HB26-1260",
+      "url": "https://leg.colorado.gov/bills/HB26-1260"
+    }
+  ],
+  "facts": [
+    {
+      "id": "request",
+      "value": -10716423,
+      "unit": "USD",
+      "period": "FY 2027–28",
+      "scope": "Colorado",
+      "status": "requested net reduction, not adopted",
+      "source": "jbc",
+      "page": 11
+    },
+    {
+      "id": "allocation",
+      "value": -18300000,
+      "unit": "USD",
+      "period": "FY 2026–27",
+      "scope": "Colorado county allocations combined",
+      "status": "department reduction reported by JBC",
+      "source": "jbc",
+      "page": 18
+    },
+    {
+      "id": "served",
+      "value": 20099,
+      "unit": "children",
+      "period": "FY 2025–26",
+      "scope": "Colorado",
+      "source": "jbc",
+      "page": 16
+    },
+    {
+      "id": "wait",
+      "value": 14336,
+      "unit": "children",
+      "period": "2026-10-01",
+      "scope": "Colorado",
+      "status": "waitlist or freeze",
+      "source": "jbc",
+      "page": 40
+    },
+    {
+      "id": "freeze-april",
+      "value": 84,
+      "unit": "children impacted",
+      "period": "2025-04",
+      "scope": "Pueblo County",
+      "source": "csi"
+    },
+    {
+      "id": "freeze-oct",
+      "value": 357,
+      "unit": "children impacted",
+      "period": "2025-10",
+      "scope": "Pueblo County",
+      "source": "csi"
+    },
+    {
+      "id": "expansion-impact",
+      "value": 35500000,
+      "unit": "USD",
+      "period": "2020 study",
+      "scope": "Pueblo",
+      "status": "modeled expansion benefit, not a current loss estimate",
+      "source": "cfi"
+    },
+    {
+      "id": "expansion-jobs",
+      "value": 200,
+      "unit": "jobs",
+      "period": "2020 study",
+      "scope": "Pueblo",
+      "status": "modeled upper estimate",
+      "source": "ctc"
+    }
+  ],
+  "pendingVerification": [
+    "Full JBC table and fund forecast, including category breakdown and projected FY 2030–31 deficit",
+    "Pueblo county-specific 2026–27 allocation, revised allocation, enrollment, waitlist, median wait, closure and capacity figures",
+    "Final FY 2027–28 appropriation and current eligibility rules",
+    "2026 allocation correction applicability to Pueblo and Chamber study results"
+  ],
+  "related": [
+    "fiscal",
+    "housing",
+    "education",
+    "social",
+    "economy",
+    "healthcare",
+    "state-federal"
+  ],
+  "model": {
+    "type": "illustrative sensitivity analysis",
+    "defaults": {
+      "families": 200,
+      "affectedPercent": 30,
+      "weeklyHours": 20,
+      "wage": 18,
+      "monthlyAssistance": 800
+    },
+    "formula": {
+      "affected": "round(families*affectedPercent/100)",
+      "hours": "affected*weeklyHours*52",
+      "grossWages": "hours*wage",
+      "annualAssistance": "families*monthlyAssistance*12"
+    },
+    "limitations": [
+      "Not local caseload data",
+      "No causal inference, net benefit, tax or multiplier estimate",
+      "No personal data collection"
+    ]
+  }
+}

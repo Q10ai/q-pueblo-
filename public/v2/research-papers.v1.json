@@ -1473,6 +1473,317 @@
           "url": "https://content.leg.colorado.gov/colorado-open-records-act-maximum-hourly-research-and-retrieval-fee"
         }
       ]
+    },
+    {
+      "id": "paper:ecoasis-2026-11-30",
+      "title": "Ecoasis AgTech Park: agriculture, data centers and Pueblo’s future",
+      "url": "/v2/research/ecoasis-2026-11-30.html",
+      "edition": "2026-11-30",
+      "editionMeaning": "v0.4.0 amendment; original v0.3.0 correspondence PDF retained",
+      "status": "Proposal stage; November 30 attributed PEDCO clarification; water, electrical demand, approval and fiscal outcomes unverified",
+      "collections": [
+        "living",
+        "curated",
+        "pages"
+      ],
+      "abstract": "A proposed 272-acre south Pueblo campus pairs commercial greenhouses with data center heat recovery. Examine the 2015 greenhouse record, developer projections, utility and water questions, employment, worker safety, thermal balance, resource scenarios and potential enforceable safeguards. Not a verified approval or site engineering assessment. PEDCO clarifies the distinction from Little Leaf, Cloudbreak and the 2015 land record; its closed-loop and Saudi Arabia statements remain attributed, not verified site measurements.",
+      "keywords": "Pueblo Ecoasis AgTech park greenhouse data center Stem Beach St Charles reservoir Greenhorn Drive Black Hills electricity water rights dry cooling heat recovery agriculture food jobs EMF PUD 2015 annexation 26AL-0232E",
+      "text": "# Ecoasis AgTech Park — November 30, 2026\nQP-ECON-2026-ECOASIS-001 v0.4.0 · Open living research; proposal stage.\n\n## 1. What is proposed?\nDeveloper projections, not approved or operating assets: 272 acres near I-25 and Greenhorn Drive; about 160 acres of greenhouses (58.8%); computing footprint capped near 10% (27.2 acres); the remaining 84.8 acres if both maxima are reached. Crops include tomatoes, berries and leafy greens. Proposed first construction spring 2027, initial operations first half of 2028, and a roughly four-year phased build. Approximately 1,000 permanent jobs at full build-out and 57,000 tons of annual food production are forecasts, not guaranteed outcomes. E1, E2, E5.\n\n## 2. Developers and agricultural commitment\nHortiDaily identifies Thomas Larssen and Gill van der Drift, experienced greenhouse developers, and reports that they acquired the site about 25 years ago. Larssen describes the computing facility as subordinate to agriculture: “It isn't built without the farm.” KRDO reports Ecoasis does not intend to own or invest in the computing facility itself, and would require dry cooling. Obtain legal entities, operator agreements, financing, successor obligations and actual permitting. The public information session occurred November 16; the PUD application was in preparation November 20. No accepted case number or final approval verified. E1, E2, E5.\n\n## 3. Historical development and transparency\nThe August 12, 2015 City planning minutes, page 4, case A-15-02, identify MVD Pueblo Suburban Development LLC proposing a 684-acre greenhouse annexation, approximately 1,500 projected jobs and agricultural zoning. The record describes extension of Greenhorn Drive and water/sewer infrastructure serving the Vestas plant along the western boundary. It does not identify a data center. This is a historical lead, not proof that the two projects are legally identical or that information was concealed. Compare parcel IDs, titles, annexation disposition, water entitlements, legal entities and the date computing was introduced. E3.\n\n## 4. Industrial symbiosis and resource limits\nElectricity becomes heat in computing equipment. Heat recovery can transfer useful thermal energy to greenhouses through a separate fluid circuit, possibly with heat pumps, reducing conventional heating fuel. This concept is credible but does not prove this project's economics. A 10% footprint is not a 10% electrical or water demand limit. Obtain facility-level MW and MWh, cooling design, phase-specific resource ceilings and expansion conditions. E1, E2, E9–E11.\n\n## 5. Summer heat and annual thermal balance\nAt the distribution boundary: heat from computing plus auxiliary heat equals useful heat plus rejected heat, losses and net storage charging. Illustrative 50 MW recoverable source: winter demand 50 MW implies up to 50 MW useful; summer demand 5 MW implies 45 MW surplus; extreme winter demand 80 MW implies 30 MW supplementary heating. This ignores losses, storage and heat pump power. Dry cooling, storage or other heat customers may help but impose cost and capacity constraints. Require hourly 8,760-hour local weather simulation, supply temperatures, extreme-weather and outage cases, summer noise and water use, actual metered heat recovery and net emissions savings. E9–E11.\n\n## 6. Stem Beach and St. Charles reservoirs\nCommunity comments suggest a reservoir connection. RJH documents outlet rehabilitation for EVRAZ to preserve industrial steelmaking water service; it does not establish a recent Ecoasis-specific dam improvement, reservoir transfer or water entitlement. Existing storage can have legal obligations. Verify ownership, decreed rights, permitted use, contracts, yield, return flows, competing obligations and drought reliability. E4.\n\n## 7. Water balance and closed-loop cooling\nThe developers propose sealed data center cooling, dry heat rejection and recirculated irrigation; their 95% less water per pound estimate is a comparative claim, not an absolute budget. Closed-loop does not mean zero water. Crop transpiration, humidity management, cleaning, cooling-system fill and makeup, nutrient purge and fire protection must be accounted for. Separate agricultural and data center metering. Illustrative only: 57,000 US short tons × 907.18474 kg/ton × 15 L/kg yields approximately 205 million US gallons/year, 629 acre-feet/year and 561,000 gallons/day; no actual Ecoasis consumption implied. Obtain withdrawals, consumptive use, peak demand, source, legal rights, wastewater and drought conditions. E1, E2, E5.\n\n## 8. Black Hills, grid and customer affordability\nRegional transmission projects include West Station–Greenhorn and Airport Memorial–Nyberg 115 kV rebuilds; the reported 50 MW airport battery project is a separate infrastructure lead, not generation. Verify its duration and actual status. Existing grid work is not evidence it was built for Ecoasis or charged to residents on its behalf. The separate June 12 rate filing seeks $26.7 million in annual additional revenue, with previously reported proposed residential effects of 8.8% or $10.90/month; actual approved rates and tariff class impacts must be checked. At hypothetical 90% utilization, 10/25/50/100/200 MW facilities consume 78.84/197.1/394.2/788.4/1,576.8 GWh/year respectively (facility-level, excluding greenhouse loads if separate). Demand, interconnection, generation, backup, cost allocation, stranded assets and customer protection remain unresolved. E6–E8, E11.\n\n## 9. Permanent jobs versus construction\nThe developer interview projects about half of permanent jobs in crop operations and the balance in post-harvest, quality, distribution, maintenance and technical functions. Potential examples, not vacancies: growers, harvest staff, irrigation technicians, electricians, controls and HVAC technicians, food safety specialists, warehouse workers and server/network technicians. Construction trades are economically valuable but separate from operating FTEs. Request staffing by phase, occupation, wage, benefits, local hiring, union status, training, retention, seasonality and automation. Proposed education partnerships need commitments and funding. E1, E2.\n\n## 10. Worker and community safety\nOrdinary electrical equipment produces non-ionizing fields. Low-level exposure is not established to cause adverse health effects; do not equate this with a site-specific safety certification. Assess occupational exposure near high-power equipment, arc flash, electrical shock, batteries, fire, noise, heat stress, refrigerants, agricultural chemicals, ergonomics and emergency response. No Ecoasis exposure measurements or specific injury risk established. E12, E13.\n\n## 11. Lessons from other regions\nSwedish greenhouse/data center research, Canadian heat-recovery research, Finland district heating and North American feasibility studies illustrate different potential uses of waste heat. Virginia and RISE guidance are relevant comparisons, not proof of commercial success here. Compare heat temperature, climate, grid mix, water, electricity price, market, capital and year-round offtake. E9–E11.\n\n## 12. Regional agriculture and infrastructure\nLittle Leaf Farms, Falcon and Driven Plastics are separate cases, not interchangeable commitments. Existing Q Pueblo production research describes Little Leaf's roughly $150M first-phase projection, more than 200 potential jobs, and proposed employment/incentive arrangements. Prior chat reported subsequent approval; original signed agreements and vote should be checked before updating that status. Ecoasis plus Little Leaf could exceed 1,200 jobs if forecasts materialize; no combined guarantee or current employment count. Consider cumulative water, electric, roads, housing, workforce and emergency response loads; opportunities include packaging, cold chain, automation and skilled trades.\n\n## 13. Local food security\nProximity to farms may improve availability but not automatically affordability or local distribution. Seek documented regional offtake, institutional procurement, food bank partnerships, pricing and complementary relationships with existing growers. No local share or price reduction established. E1.\n\n## 14. Fiscal exposure and ownership continuity\nSeparate private investment, capital committed, incentives, property tax, infrastructure cost, public service cost, liabilities, financing and opportunity cost. Compare discounted incremental revenues and costs under build, delay, partial build and no-build cases. Establish who owns each system and who pays if greenhouse or computing operators fail, change ownership or abandon the project. No project-specific subsidy, financial return or public liability quantified.\n\n## 15. Accountability and greenwashing test\nCommunity allegations about greenwashing are not proven. Test agricultural priority through enforceable phasing, independent financing, metered food output and useful heat, separate water accounting, maximum data center power and area, material expansion review, drought and emergency plans, workforce reporting, successor obligations, corrective action if farming stops, and funded decommissioning. Require lawful utility cost allocation. These are proposals subject to jurisdiction and legal review, not approved conditions.\n\n## 16. Missing documentation and responsible entities\nCounty: application, case number, parcel and site plan, hearing notices, decision and conditions. Developer/operators: financing, construction phases, contracts, crop and staffing plans, thermal and water budgets, lifecycle and closure plan. Water supplier/right holder: decrees, entitlements, drought and discharge. Electric provider/PUC: service capacity, tariffs, grid upgrade cost allocation. Safety and emergency agencies: relevant assessments and response capacity. Q Pueblo organizes public records; it does not submit records requests on behalf of residents or imply that missing records do not exist.\n\n## 17. Public participation\nSeparate Black Hills PUC proceeding 26AL-0232E: reported Pueblo public comment hearing December 2, 2026, 4:30–6:30 PM, Barkman Library, 1300 Jerry Murphy Road; reported virtual hearing January 19, 2027, 5–7 PM. Confirm dates and participation requirements with the PUC. The rate case is not an Ecoasis approval hearing. For development questions consult Pueblo County Planning and its official notices. E7, E8, E14, E15.\n\n## 18. Evidence status and update triggers\nDocumented: proposal and public meeting reported; historical greenhouse application; reservoir engineering work; utility rate filing; heat recovery concept. Projected: acreage, jobs, food volume, water savings and development schedule. Open: accepted PUD case and approval, parcel continuity, water source and absolute demand, computing MW, actual heat recovery, project cost allocation, signed jobs/ownership/incentive terms and safety design. Update only when original records are available; preserve prior editions and corrections. Public-comment screenshots were paraphrased without identities or private profile images; they are neither a representative poll nor factual proof.\n\n## 19. Conclusion\nPueblo can support productive development while demanding documented accountability. The distinction between a farm supported by a data center and a data center justified by a farm must be demonstrated by enforceable agreements and actual outcomes. No endorsement or opposition campaign; no wrongdoing established. Research remains open and evolving.\n\n## Sources\nE1: HortiDaily, Nov 20 — developer interview — https://www.hortidaily.com/article/9894962/160-acre-colorado-greenhouse-park-to-run-on-waste-heat-from-a-co-located-data-center/\nE2: KRDO, Nov 16 — public meeting and developer statements — https://krdo.com/news/2026/11/16/greenhouse-development-could-bring-jobs-south-of-pueblo-people-still-unsure-because-of-included-data-center/\nE3: City planning minutes, Aug 12, 2015, p.4, A-15-02 — https://www.pueblo.us/Archive.aspx?ADID=1525\nE4: RJH Consultants — reservoir rehabilitation for EVRAZ — https://www.rjh-consultants.com/services/dams/outlet-works/st-charles-reservoir-no-2/\nE5: Data Center Dynamics, Nov 23 — proposal and design status — https://www.datacenterdynamics.com/en/news/ecoasis-agtech-park-plans-data-center-with-up-to-160-acres-of-greenhouses-in-colorado/\nE6: Black Hills transmission projects — regional infrastructure, not project attribution — https://www.blackhillsenergy.com/transmission-rates-and-planning/transmission-projects\nE7: Colorado PUC summer newsletter — rate application — https://content.govdelivery.com/accounts/CODORA/bulletins/423911b\nE8: Nov 22 rate hearing report — confirm schedule before attending — https://www.kiowacountypress.net/content/utilities-commission-hear-public-comment-black-hills-electric-rate-increase-canon-city-and\nE9: Southern Virginia 2025 feasibility study — comparison, not local design — https://govirginia3.org/wp-content/uploads/2025/09/Colocating-Data-Centers-Greenhouses-Final-Report-June-2025.pdf\nE10: RISE greenhouse/data center symbiosis guidance — https://www.ri.se/en/dc-farming-a-guideline-for-implementing-data-center-and-greenhouse-symbiosis\nE11: LBNL data center research — https://eta.lbl.gov/data-centers\nE12: WHO electromagnetic fields — https://www.who.int/news-room/questions-and-answers/item/radiation-electromagnetic-fields\nE13: OSHA occupational safety — https://www.osha.gov\nE14: Colorado PUC participation — https://puc.colorado.gov/participate\nE15: County planning department — https://county.pueblo.org/planning-and-development-department/planning-and-development\nE16: Developer website — source lead — https://www.ecoasis-agtech.com\nE17: Pueblo Water — source directory — https://pueblowater.org/\n\nNOVEMBER 30 AMENDMENT — v0.4.0\nQPueblo acknowledges a stakeholder response from PEDCO received November 30. The following paraphrases are attributed, not independently confirmed engineering or land records. Original correspondence edition v0.3.0 remains available, with this amendment controlling any interpretation.\n\nSeparate projects: PEDCO states Little Leaf is a conventional greenhouse project and Ecoasis is an integrated agricultural park; no common operator, technology or project agreement is established. Compare only shared regional capacity, never substitute the engineering or finances of one project for another.\n\nBattery storage: PEDCO states that the Cloudbreak/Black Hills battery project is unrelated to Ecoasis. Treat it as separate regional grid context; no project-specific cost attribution is supported.\n\n2015 land history: PEDCO states the 2015 greenhouse land was divided and sold several years ago, was never annexed and remains in county jurisdiction. The old planning record does not establish Ecoasis parcel, entity or contractual continuity. Verify against authoritative parcel and land-use instruments if publicly available.\n\nClosed-loop design: PEDCO describes the water loop as a one-time fill and cites a similar installation in Saudi Arabia. This is attributed stakeholder information, not independent verification of the installation or measured water use. Separate cooling-loop makeup, crop irrigation, evapotranspiration, cleaning, discharge and drought contingency; no quantified Ecoasis water consumption is established.\n\nPublic benefit: PEDCO states its intention is that companies it works with do not negatively affect county residents. Intent is not a measured outcome or enforceable condition. Track employment, resource use, service impacts and costs once documented.\n\nRegional scope: each project retains its own owner, jurisdiction, resource budget, permit and decision status. The shared question is cumulative regional income, resource availability, infrastructure and household effects. The published PEDCO prospect list dated June 15–September 15, 2026 lists separate data-center opportunities. It does not establish their site, identity, approval or relation to Ecoasis.\nPublic PEDCO context: https://www.pedco.org/how-pedco-grows-pueblos-economy/\nRegional research: https://qpueblo.pages.dev/v2/research/regional-resource-economy-2026-11-30.html\n",
+      "download": "/v2/research/ecoasis-2026-11-30.txt",
+      "sources": [
+        {
+          "title": "E1: HortiDaily, Nov 20 — developer interview",
+          "url": "https://www.hortidaily.com/article/9894962/160-acre-colorado-greenhouse-park-to-run-on-waste-heat-from-a-co-located-data-center/"
+        },
+        {
+          "title": "E2: KRDO, Nov 16 — public meeting and developer statements",
+          "url": "https://krdo.com/news/2026/11/16/greenhouse-development-could-bring-jobs-south-of-pueblo-people-still-unsure-because-of-included-data-center/"
+        },
+        {
+          "title": "E3: City planning minutes, Aug 12, 2015, p.4, A-15-02",
+          "url": "https://www.pueblo.us/Archive.aspx?ADID=1525"
+        },
+        {
+          "title": "E4: RJH Consultants — reservoir rehabilitation for EVRAZ",
+          "url": "https://www.rjh-consultants.com/services/dams/outlet-works/st-charles-reservoir-no-2/"
+        },
+        {
+          "title": "E5: Data Center Dynamics, Nov 23 — proposal and design status",
+          "url": "https://www.datacenterdynamics.com/en/news/ecoasis-agtech-park-plans-data-center-with-up-to-160-acres-of-greenhouses-in-colorado/"
+        },
+        {
+          "title": "E6: Black Hills transmission projects — regional infrastructure, not project attribution",
+          "url": "https://www.blackhillsenergy.com/transmission-rates-and-planning/transmission-projects"
+        },
+        {
+          "title": "E7: Colorado PUC summer newsletter — rate application",
+          "url": "https://content.govdelivery.com/accounts/CODORA/bulletins/423911b"
+        },
+        {
+          "title": "E8: Nov 22 rate hearing report — confirm schedule before attending",
+          "url": "https://www.kiowacountypress.net/content/utilities-commission-hear-public-comment-black-hills-electric-rate-increase-canon-city-and"
+        },
+        {
+          "title": "E9: Southern Virginia 2025 feasibility study — comparison, not local design",
+          "url": "https://govirginia3.org/wp-content/uploads/2025/09/Colocating-Data-Centers-Greenhouses-Final-Report-June-2025.pdf"
+        },
+        {
+          "title": "E10: RISE greenhouse/data center symbiosis guidance",
+          "url": "https://www.ri.se/en/dc-farming-a-guideline-for-implementing-data-center-and-greenhouse-symbiosis"
+        },
+        {
+          "title": "E11: LBNL data center research",
+          "url": "https://eta.lbl.gov/data-centers"
+        },
+        {
+          "title": "E12: WHO electromagnetic fields",
+          "url": "https://www.who.int/news-room/questions-and-answers/item/radiation-electromagnetic-fields"
+        },
+        {
+          "title": "E13: OSHA occupational safety",
+          "url": "https://www.osha.gov"
+        },
+        {
+          "title": "E14: Colorado PUC participation",
+          "url": "https://puc.colorado.gov/participate"
+        },
+        {
+          "title": "E15: County planning department",
+          "url": "https://county.pueblo.org/planning-and-development-department/planning-and-development"
+        },
+        {
+          "title": "E16: Developer website — source lead",
+          "url": "https://www.ecoasis-agtech.com"
+        },
+        {
+          "title": "E17: Pueblo Water — source directory",
+          "url": "https://pueblowater.org/"
+        },
+        {
+          "title": "PEDCO public economic development context (not independent verification of stakeholder response)",
+          "url": "https://www.pedco.org/how-pedco-grows-pueblos-economy/"
+        }
+      ]
+    },
+    {
+      "id": "paper:regional-resource-economy-2026-11-30",
+      "title": "Pueblo’s shared resources: data centers, development and regional income",
+      "url": "/v2/research/regional-resource-economy-2026-11-30.html",
+      "edition": "2026-11-30",
+      "editionMeaning": "Initial living regional research method and dated institutional context",
+      "status": "Independent public-source synthesis; no validated cumulative capacity total",
+      "collections": [
+        "living",
+        "curated",
+        "pages"
+      ],
+      "abstract": "Pueblo’s economic future depends on the combined effect of separate developments on shared water, electricity, land, workforce, transportation, housing, public services and public finances. This research connects Ecoasis, other data-center prospects, Little Leaf Farms, Project Falcon and regional infrastructure without implying affiliation, equivalent engineering, approval or delivered outcomes. Current project-specific capacity and cumulative demand are incomplete; unknown values are not zero.",
+      "keywords": "data centers data centre Ecoasis PEDCO Little Leaf Falcon regional resources income economic development shared water power electricity grid workforce housing public money cumulative impacts",
+      "text": "Pueblo’s shared resources: data centers, development and regional income\n\nQP-REG-RESOURCE-20261130 · v0.1.0 · November 30, 2026 · living research; no verified regional capacity total.\n\nABSTRACT\nPueblo’s economic future depends on the combined effect of separate developments on shared water, electricity, land, workforce, transportation, housing, public services and public finances. This research connects Ecoasis, other data-center prospects, Little Leaf Farms, Project Falcon and regional infrastructure without implying affiliation, equivalent engineering, approval or delivered outcomes. Current project-specific capacity and cumulative demand are incomplete; unknown values are not zero.\n\nTHE REGIONAL QUESTION\nPueblo’s economic future depends on the combined effect of separate developments on shared water, electricity, land, workforce, transportation, housing, public services and public finances. This research connects Ecoasis, other data-center prospects, Little Leaf Farms, Project Falcon and regional infrastructure without implying affiliation, equivalent engineering, approval or delivered outcomes. Current project-specific capacity and cumulative demand are incomplete; unknown values are not zero. The purpose is to understand how net income and resource security can improve for residents, not to promote or oppose a development, organization or administration.\n\nDIFFERENT PROJECTS, COMMON RESOURCE SYSTEM\nEcoasis is a proposed integrated agricultural campus with computing heat recovery; Little Leaf Farms is a separate greenhouse development; Project Falcon is a separate industrial recruitment effort. Cloudbreak battery storage is separate grid infrastructure. PEDCO’s June 15–September 15, 2026 prospect snapshot includes two named data-center opportunities, one listing 500 estimated jobs and another with job estimates unspecified. Do not infer the unnamed legal operators, sites, committed jobs or relationships from the opportunity codes. Each project has its own lifecycle and jurisdiction. The regional resource inventory includes existing users and planned development as well as prospective projects.\n\nWATER AND LAND\nMeasure annual consumptive use in acre-feet, peak withdrawals, source rights, drought-year reliable yield, treatment, irrigation and discharge. Sum only compatible non-overlapping uses by service area and season. A closed cooling loop is not a measured whole-site water balance. Map permitted and developed parcels separately; land area is not power capacity.\n\nPOWER AND HEAT\nTrack coincident peak MW, annual MWh, existing load, firm capacity, interconnection queues, rate-class allocation, upgrade costs and reliability. Heat recovered is useful only if temperature, timing and demand match. A battery shifts energy; its MW and MWh ratings are not interchangeable with new generation or a specific project's reserved capacity. No project-specific capacity is invented.\n\nINCOME THAT STAYS IN THE REGION\nTrack export-oriented business revenues where disclosed, verified local payroll and benefits, local supplier value added and new outside investment separately. Do not add total sales to payroll or count the same transaction twice. Separate construction job-years, direct operational FTE, local hires, retained jobs and induced estimates. Increases in outside income can support the local economy but leakage, housing, commuting, childcare and workforce constraints affect household benefit.\n\nPUBLIC FINANCES AND SERVICE CAPACITY\nBy jurisdiction, compare incremental unrestricted and restricted revenue with actual incentives, operating costs, debt service, maintenance, infrastructure and contingent liabilities. Deduplicate intergovernmental transfers. Keep one-time capital receipts separate from recurring revenue. Model existing household and business bills, schools, emergency response, roads, housing and public health. Benefits in one ledger do not cancel costs in another without a documented transfer.\n\nPEDCO AND ECONOMIC DEVELOPMENT\nPEDCO’s official materials trace its formation to 1981 and voter-backed economic development sales tax to 1984. Its mission is primary job attraction, retention and expansion. It describes recruitment, site selection, proposed incentive packages and partnerships with local training institutions. Its published market-study award describes infrastructure, utility and workforce analysis for advanced industries. Institutional announcements, estimated jobs and recommended incentives are not proof of adopted agreements, disbursement, achieved employment or net benefit. City and county responsibilities remain separate; actual decisions require the appropriate public record.\n\nPRACTICAL REGIONAL MODEL\nFor each resource r, scenario and period, residual capacity equals documented available capacity minus baseline use minus incremental coincident demand plus verified capacity additions. Unknown inputs propagate as unknown. Do not treat gross capacity as allocated availability. Net incremental public fiscal effect equals documented incremental revenue minus public costs and liabilities over a consistent horizon, with shared transfers removed. Compare no-build, phase-by-phase, simultaneous-development, delay and drought/outage cases; a positive fiscal result does not establish resource sufficiency.\n\nRESEARCH INTEGRITY AND CORRECTIONS\nIndependent regional public-source research, assisted by AI, is not a certified engineering analysis, official audit, legal opinion or governmental finding. Separate dated records, attributed statements, projections, illustrative models, contradictions and unknowns. Show previous editions and amendments; invite voluntary documented corrections from any institution or resident. Do not publish private correspondence, personal information or unsupported allegations. No public endorsement, approved partnership, live monitoring or automated government action is claimed.\n\nWHAT WOULD MAKE THE RESEARCH STRONGER\nCurrent service-area demand and firm capacity; verified project phases and utilities; enforceable jobs and wage terms; public incentives and disbursements; infrastructure agreements; measured water and power; independently documented economic outcomes; workforce and household impacts. Responsible entities retain control of their records and decisions. QPueblo organizes information already publicly available or voluntarily contributed; it does not obtain private records or act for agencies.\n\nSOURCES\nPEDCO — primary jobs, process and dated prospect list — https://www.pedco.org/how-pedco-grows-pueblos-economy/\nPEDCO — history and mission — https://www.pedco.org/about-pedco/\nPEDCO — workforce and infrastructure resources — https://www.pedco.org/workforce/\nPEDCO — market study grant announcement — https://www.pedco.org/news/pedco-awarded-market-study-grant-through-the-colorado-chips-community-support-program/\nPEDCO — incentives — https://www.pedco.org/incentives/\nEcoasis developer interview (HortiDaily) — https://www.hortidaily.com/article/9894962/160-acre-colorado-greenhouse-park-to-run-on-waste-heat-from-a-co-located-data-center/\nPueblo County Planning and Development — https://county.pueblo.org/planning-and-development-department/planning-and-development\nPueblo Water — https://pueblowater.org/\nColorado PUC — https://puc.colorado.gov/\nBlack Hills transmission projects — https://www.blackhillsenergy.com/transmission-rates-and-planning/transmission-projects\n",
+      "download": "/v2/research/regional-resource-economy-2026-11-30.txt",
+      "sources": [
+        {
+          "title": "PEDCO — primary jobs, process and dated prospect list",
+          "url": "https://www.pedco.org/how-pedco-grows-pueblos-economy/"
+        },
+        {
+          "title": "PEDCO — history and mission",
+          "url": "https://www.pedco.org/about-pedco/"
+        },
+        {
+          "title": "PEDCO — workforce and infrastructure resources",
+          "url": "https://www.pedco.org/workforce/"
+        },
+        {
+          "title": "PEDCO — market study grant announcement",
+          "url": "https://www.pedco.org/news/pedco-awarded-market-study-grant-through-the-colorado-chips-community-support-program/"
+        },
+        {
+          "title": "PEDCO — incentives",
+          "url": "https://www.pedco.org/incentives/"
+        },
+        {
+          "title": "Ecoasis developer interview (HortiDaily)",
+          "url": "https://www.hortidaily.com/article/9894962/160-acre-colorado-greenhouse-park-to-run-on-waste-heat-from-a-co-located-data-center/"
+        },
+        {
+          "title": "Pueblo County Planning and Development",
+          "url": "https://county.pueblo.org/planning-and-development-department/planning-and-development"
+        },
+        {
+          "title": "Pueblo Water",
+          "url": "https://pueblowater.org/"
+        },
+        {
+          "title": "Colorado PUC",
+          "url": "https://puc.colorado.gov/"
+        },
+        {
+          "title": "Black Hills transmission projects",
+          "url": "https://www.blackhillsenergy.com/transmission-rates-and-planning/transmission-projects"
+        }
+      ]
+    },
+    {
+      "id": "paper:cccap-pueblo-2026-11-30",
+      "title": "Colorado child care funding reduction: Pueblo family stability and workforce",
+      "url": "/v2/research/cccap-pueblo-2026-11-30.html",
+      "download": "/v2/research/cccap-pueblo-2026-11-30.txt",
+      "edition": "2026-11-30",
+      "editionMeaning": "Dated investigation; indexed source extracts rechecked; full JBC PDF readback blocked",
+      "status": "Budget request, not adopted; local data gaps; editorial review pending",
+      "collections": [
+        "living",
+        "curated",
+        "pages"
+      ],
+      "abstract": "The November 19, 2026 Colorado JBC briefing describes a requested FY 2027–28 net reduction of $10,716,423, separate from $18.3 million in statewide FY 2026–27 county allocation reductions. As of October 1, 2026, 14,336 children statewide were on a waitlist or freeze. Historical Pueblo figures increased from 84 to 357 children impacted between April and October 2025. The latest local caseload, allocation, and final appropriation remain unresolved. The report connects child care access and workforce stability, offers five potential regional responses and a transparent illustrative scenario model, and provides local assistance links.",
+      "keywords": "CCCAP Colorado child care assistance program childcare daycare preschool Pueblo county early childhood child care subsidy waitlist freeze working families workforce employment federal funding budget cuts provider capacity human services poverty Medicaid disability household stability",
+      "text": "Living investigation · November 30, 2026 · Editorial review pending\nWhat would Colorado's child care funding reduction mean for Pueblo?\nColorado's FY 2027–28 budget request includes a $10.716 million net reduction connected with the Colorado Child Care Assistance Program (CCCAP). The state is attempting to align recurring expenditures with federal funding. The request is not a final appropriation, and the statewide figure is not Pueblo's share.\nAbstract\nThis study connects child care subsidies, service capacity, family stability, employers and public finance. It distinguishes published state figures, historical local data, modeled consequences and unresolved local information. A budget reduction may transfer costs to households and employers; the size and direction of any net regional effect require evidence.\nFiscal evidence\nStatewide figures unless marked Pueblo Measure Value Period / boundary\nRequested net reduction $10,716,423 FY 2027–28, proposed\nCounty allocation reductions combined $18.3 million FY 2026–27, state reported\nChildren served 20,099 FY 2025–26, statewide\nChildren on waitlist or freeze 14,336 October 1, 2026, statewide\nPueblo children impacted by freeze 84 → 357 April to October 2025, historical research; not current waitlist\nSources: November 19 JBC briefing (printed pages 11, 16, 18–19, 40); Common Sense Institute historical study . The JBC briefing was rechecked through indexed extracts, not a full PDF readback. A recurring funding mismatch is not evidence of fraud. Detailed category amounts and the reserve trajectory from the preliminary investigation require full-table reconciliation before publication as verified facts.\nPueblo's January 2025 freeze is documented in the historical study. The November 2026 briefing describes a transition to waitlist access; actual enrollment and availability require confirmation with the county. State law and payment reforms may affect eligibility, copays and provider operations; see HB26-1260 .\n\nWhy child care is workforce infrastructure\nThe Colorado Fiscal Institute's 2020 Pueblo study modeled up to $35.5 million in economic impact from expanded affordable child care. Pueblo County's summary reports up to 200 jobs. These are estimates under an expansion scenario, not measured losses from the current budget proposal. See CFI's study and the county's initiative and research summary .\nFunding limits may reduce access, constraining work schedules and income. Providers could face unstable enrollment or revenue; employers could face absenteeism and turnover. Children may experience care disruptions. Effects depend on actual enrollment, rates, supply, household alternatives and employer practices, and are not established as current Pueblo outcomes.\n\nCompare regional responses\nOption Potential mechanism Conditions / risks\nEmployer child care partnerships Share capacity and costs Demand, staffing, shift coverage, recurring funding\nLicensed home-based care Neighborhood capacity Licensing, safety, provider compensation\nShared provider administration Reduce duplicated back-office expenses Voluntary participation, privacy, actual savings\nTargeted bridge assistance Reduce short-term work disruption Eligibility, equitable access, stable funding\nPreschool and extended hours Coordinate existing services Age and schedule fit, transportation, no double billing\nOther possibilities include qualified training and apprenticeships, shared purchasing and reuse of suitable facilities. None are funded or recommended as a proven superior option by this analysis.\n\nExplore a child care and work scenario\nIllustrative assumptions only, not verified local caseloads. This browser-local calculator collects no personal data.\nFamilies needing assistance\nPercent losing work hours\nWeekly hours lost per affected family\nGross hourly wage ($)\nMonthly assistance per family ($)\nCalculate Reset Default example: 60 affected families; 62,400 annual work hours; $1,123,200 potential gross wages lost; $1,920,000 annual assistance for all 200 modeled families.\nFormulas: affected families = rounded families × percent / 100; annual hours = affected families × weekly hours × 52; gross wages = annual hours × hourly wage; assistance = all families × monthly assistance × 12. These outputs are not a net benefit calculation; they exclude tax, turnover, care quality, long-term career effects and costs of public service changes.\n\nHelp for families\nCheck the official Pueblo County CCCAP page for current application and contact instructions. Apply or manage benefits through Colorado PEAK . Child care referrals: Children First . Provider registration contact listed by the county: 719-253-7913. Assistance is not guaranteed; consult the agency regarding current eligibility and waitlist procedures.\n\nAccountability and institutional reporting gaps\nColorado Department of Early Childhood: reconcile federal awards, reserves, county allocation corrections, provider rates and proposed budget changes.\nPueblo County Human Services: publish current enrolled and waitlisted children and families, average wait, revised allocation and monthly expenditures.\nProviders and local coordinating organizations: report aggregated licensed capacity, infant care and nontraditional hours, closures and vacancy rates.\nLocal workforce and business institutions: measure work disruptions and evaluate voluntary employer partnerships; verify results of the 2026 Chamber study.\nLegislature: track actual final appropriation, rules and effective dates separately from the proposal.\nNo resident is required to collect records for Q Pueblo. Use aggregate disclosures; avoid child or household identifiers. Record dated revisions, source IDs and status changes rather than silently overwriting historical figures.\n\nConnected Q Pueblo research\nCounty fiscal recovery and service impacts\nSocial services and family stability\nEducation\nEconomy and workforce\nHousing and affordability\nHealth care and disability-related service dependencies\nState and federal policy\nDownload dated evidence and model data (JSON) · Suggest a correction\n\nOriginal sources:\nFY 2027–28 Early Childhood staff budget briefing, Nov. 19, 2026 — https://content.leg.colorado.gov/sites/default/files/fy2027-28_earbrf_0.pdf\nPueblo County CCCAP — https://pueblocounty.gov/human-services-department/colorado-child-care-assistance-program\nCommon Sense Institute, economic impacts of lost child care assistance, 2025 — https://archive.commonsenseinstituteus.org/colorado/research/workforce/the-economic-impacts-of-lost-child-care-assistance-in-colorado\nColorado Fiscal Institute, Pueblo's Potential, 2020 — https://coloradofiscal.org/pueblo-child-care-economy/\nPueblo County Communities That Care — https://pueblocounty.gov/public-health-department/communities-care\nHB26-1260 — https://leg.colorado.gov/bills/HB26-1260\n",
+      "sources": [
+        {
+          "title": "FY 2027–28 Early Childhood staff budget briefing, Nov. 19, 2026",
+          "url": "https://content.leg.colorado.gov/sites/default/files/fy2027-28_earbrf_0.pdf"
+        },
+        {
+          "title": "Pueblo County CCCAP",
+          "url": "https://pueblocounty.gov/human-services-department/colorado-child-care-assistance-program"
+        },
+        {
+          "title": "Common Sense Institute, economic impacts of lost child care assistance, 2025",
+          "url": "https://archive.commonsenseinstituteus.org/colorado/research/workforce/the-economic-impacts-of-lost-child-care-assistance-in-colorado"
+        },
+        {
+          "title": "Colorado Fiscal Institute, Pueblo's Potential, 2020",
+          "url": "https://coloradofiscal.org/pueblo-child-care-economy/"
+        },
+        {
+          "title": "Pueblo County Communities That Care",
+          "url": "https://pueblocounty.gov/public-health-department/communities-care"
+        },
+        {
+          "title": "HB26-1260",
+          "url": "https://leg.colorado.gov/bills/HB26-1260"
+        }
+      ]
+    },
+    {
+      "id": "paper:mycolorado-cybersecurity-2026-11-30",
+      "title": "myColorado cybersecurity incident: what Pueblo residents need to know",
+      "url": "/v2/research/mycolorado-cybersecurity-2026-11-30.html",
+      "edition": "2026-11-30",
+      "editionMeaning": "Dated state disclosure and historical audit review",
+      "status": "Active incident; editorial candidate",
+      "collections": [
+        "living",
+        "curated",
+        "pages"
+      ],
+      "abstract": "Colorado reports unauthorized access to uploaded myColorado documents and about 100,000 affected users statewide. The app was offline in the November 28 update; individual notices were expected to start November 30. Local victim counts are unavailable. This dated review connects resident protection, service continuity, historical cybersecurity audit findings and legislative oversight.",
+      "keywords": "myColorado digital ID cyber cybersecurity breach identity theft passport password data privacy credit freeze Pueblo state audit OIT outage notification assistance",
+      "text": "myColorado cybersecurity incident: what Pueblo residents need to know\n\nEdition 2026-11-30.1 | Editorial review candidate\n\nABSTRACT\nColorado reports unauthorized access to uploaded myColorado documents and about 100,000 affected users statewide. The app was offline in the November 28 update; individual notices were expected to start November 30. Local victim counts are unavailable. This dated review connects resident protection, service continuity, historical cybersecurity audit findings and legislative oversight.\n\nProtect your identity now\nUse physical ID and official agency alternatives. Change reused passwords, particularly on email, banking and mobile accounts; use unique passwords and multifactor authentication. Consider free credit freezes, monitor accounts and report identity misuse at IdentityTheft.gov. Freezes do not prevent all fraud. Verify notices independently at myColorado.gov, and never send private documents, passwords or verification codes to Q Pueblo. [1,8–11]\n\nTimeline and current status\nNov. 18: OIT detected abnormal activity and suspended the app. Nov. 23: public disclosure, initial 50,000–150,000 potential affected individuals. Nov. 25: about 100,000 estimated, uploaded documents identified as principal category. Nov. 28: individual notices expected to start Nov. 30. Reviewed Nov. 30: restoration date and notification completion unverified. Five days between detection and disclosure warrants explanation but is not proof of a statutory violation. [1–3,12]\n\nData scope\nState identifies uploaded PDFs and photographs such as passports, registrations and insurance cards; it says payment data was not involved. Passwords, other credentials, document-specific Social Security numbers, copying or exfiltration scope and root cause are not conclusively resolved in the reviewed disclosures. Document categories do not establish individual exposure. [1,3]\n\nPueblo County impact and uncertainty\nNo confirmed county victim count. An illustration only: multiplying the statewide low, revised central and initial high counts by 169,277 / 6,012,561 (July 2025 Census populations) yields roughly 1,408 / 2,815 / 4,223. This assumes equal per-resident exposure, which is untested. Actual app uptake and document use may differ. These are hypothetical scenarios, not local victim estimates or confidence bounds; do not allocate assistance solely from them. [1,2,6,7]\n\nAudit and legislative accountability\nThe January 2026 audit assessed 71 prior recommendations as of June 30, 2025: 10 implemented, 53 partially implemented and 8 not implemented. SB26-185 creates additional security reporting and legislative audit mechanisms. Neither establishes incident causation or the November 2026 status of specific controls. Seek non-sensitive incident-specific remediation evidence and independent testing results. [4,5]\n\nAccess to public services\nUse myDMV for licensing and registration and Colorado PEAK for benefits. For air travel use acceptable physical ID and check current TSA rules. Libraries and human services could offer accessible navigation and referrals, subject to capacity and privacy safeguards. No local breach-specific program is established by this review. [1,10,11]\n\nRegional roles and public costs\nOIT leads state response; state auditors and legislators provide oversight. City and county can inventory dependent services; police and sheriff can route fraud reports; libraries, colleges and banks could assist residents. These are proposed roles, not commitments. Separately track authorized remediation, actual payments, insurance recovery and resident assistance. Costs remain unknown.\n\nUnresolved evidence and oversight questions\nSeek aggregate county counts, notification completion, non-sensitive root cause, independent restoration testing, audit applicability, continuity arrangements, insurance and remediation costs and assistance terms. Q Pueblo provides research and links; residents and agencies retain responsibility for obtaining records and decisions. No sensitive logs or private victim information belong in the public repository.\n\nResilient infrastructure and metrics\nCompare data minimization, optional device-held credentials, selective disclosure, retention limits, independent validation and permanent physical alternatives. These are proposed designs, not current system facts. Test revocation, device loss, recovery, accessibility, vendor outage and restore integrity. Track containment and notice intervals, service alternatives, restore tests, aggregate assistance demand and costs. Preserve consent, choice, audit and rollback.\n\nLiving record\nEdition 2026-11-30.1; next manual recheck due December 1. A due date is not automated monitoring. Append corrections rather than overwriting historical editions. No personal data collection, autonomous alerts, twin activation or public KOS activation. Human editorial review and exact release verification are pending.\n\nSOURCES\n[1] myColorado official November 28 update and FAQ: https://mycolorado.gov/\n[2] OIT November 23 statement (republished): https://www.pubt.io/view/AC0ADAEF9F426D6F1FE31D6B96EAD3FEACB8ADAC\n[3] OIT November 25 update (republished): https://pubt.io/view/3171EC6B1F1D32E9EC2EDA81C371220CD4BD4263\n[4] State Auditor January 2026 cybersecurity audit 2551P-IT: https://content.leg.colorado.gov/content/cybersecurity-resiliency-public-report\n[5] Colorado SB26-185: https://leg.colorado.gov/bills/sb26-185\n[6] Census QuickFacts Pueblo County: https://www.census.gov/quickfacts/fact/table/pueblocountycolorado/POP715224\n[7] Census QuickFacts Colorado: https://www.census.gov/quickfacts/table/PST045216/08\n[8] FTC identity theft recovery: https://identitytheft.gov/\n[9] USA.gov credit freezes: https://www.usa.gov/credit-freeze\n[10] Colorado DMV: https://mydmv.colorado.gov/\n[11] Colorado PEAK benefits: https://peak.my.site.com/\n[12] KOAA November 30 reporting: https://www.koaa.com/news/local-news/mycolorado-app-users-to-be-notified-monday-if-information-was-breached-after-security-incident\n",
+      "download": "/v2/research/mycolorado-cybersecurity-2026-11-30.txt",
+      "sources": [
+        {
+          "title": "myColorado official November 28 update and FAQ",
+          "url": "https://mycolorado.gov/"
+        },
+        {
+          "title": "OIT November 23 statement (republished)",
+          "url": "https://www.pubt.io/view/AC0ADAEF9F426D6F1FE31D6B96EAD3FEACB8ADAC"
+        },
+        {
+          "title": "OIT November 25 update (republished)",
+          "url": "https://pubt.io/view/3171EC6B1F1D32E9EC2EDA81C371220CD4BD4263"
+        },
+        {
+          "title": "State Auditor January 2026 cybersecurity audit 2551P-IT",
+          "url": "https://content.leg.colorado.gov/content/cybersecurity-resiliency-public-report"
+        },
+        {
+          "title": "Colorado SB26-185",
+          "url": "https://leg.colorado.gov/bills/sb26-185"
+        },
+        {
+          "title": "Census QuickFacts Pueblo County",
+          "url": "https://www.census.gov/quickfacts/fact/table/pueblocountycolorado/POP715224"
+        },
+        {
+          "title": "Census QuickFacts Colorado",
+          "url": "https://www.census.gov/quickfacts/table/PST045216/08"
+        },
+        {
+          "title": "FTC identity theft recovery",
+          "url": "https://identitytheft.gov/"
+        },
+        {
+          "title": "USA.gov credit freezes",
+          "url": "https://www.usa.gov/credit-freeze"
+        },
+        {
+          "title": "Colorado DMV",
+          "url": "https://mydmv.colorado.gov/"
+        },
+        {
+          "title": "Colorado PEAK benefits",
+          "url": "https://peak.my.site.com/"
+        },
+        {
+          "title": "KOAA November 30 reporting",
+          "url": "https://www.koaa.com/news/local-news/mycolorado-app-users-to-be-notified-monday-if-information-was-breached-after-security-incident"
+        }
+      ]
+    },
+    {
+      "id": "paper:pura-finance-2026-11-30",
+      "title": "PURA: urban renewal, public debt and the December 1 meeting",
+      "url": "/v2/research/pura-finance-2026-11-30.html",
+      "edition": "2026-11-30",
+      "editionMeaning": "November 30 official source review; October interim data and December 1 scheduled agenda",
+      "status": "Living source-attributed research; future actions not approved",
+      "collections": [
+        "living",
+        "curated",
+        "pages"
+      ],
+      "abstract": "PURA’s December 1, 2026 meeting packet provides an October interim financial update and planned discussion of redevelopment projects. The debt summary reports $117.33 million in balances, including $82.35 million for EVRAZ, while the separate 2025 audited bond balance was $124.58 million. Fund-level restrictions, debt timing, transfers and City–PURA receivables prevent treating these figures as an unrestricted regional cash pool. The study links existing Q Pueblo TIF and reimbursement investigations, distinguishes historic audited results from interim reports and proposals, and identifies evidence needed to evaluate regional fiscal exposure and redevelopment outcomes.",
+      "keywords": "PURA Pueblo Urban Renewal Authority TIF tax increment financing EVRAZ bond debt October 2026 December 1 2026 work session public money financial accountability Convention Center RISE Pueblo Gateway Plaza Pueblo Springs housing Lake Minnequa redevelopment 2027 budget public assets reimbursement",
+      "text": "PURA: urban renewal, public debt and the December 1 meeting\nEdition 2026-11-30 | Living research | Source-attributed analysis, not an audit\n\n1. Answer first: what residents need to know\nPURA’s December 1, 2026 meeting packet provides an October interim financial update and planned discussion of redevelopment projects. The debt summary reports $117.33 million in balances, including $82.35 million for EVRAZ, while the separate 2025 audited bond balance was $124.58 million. Fund-level restrictions, debt timing, transfers and City–PURA receivables prevent treating these figures as an unrestricted regional cash pool. The study links existing Q Pueblo TIF and reimbursement investigations, distinguishes historic audited results from interim reports and proposals, and identifies evidence needed to evaluate regional fiscal exposure and redevelopment outcomes. No default, insolvency, misconduct or new approval is established. Source check November 30; next review December 2 or when official minutes become available. This supersedes the earlier observation that the December 1 packet was not posted.\n\n2. Meeting and access\nDecember 1, 2026, 2–4 p.m. Mountain Time, Pueblo Convention Center, 320 Central Main Street. The packet cover lists a conference phone 719-582-5125, conference ID 183 187 750#; confirm public dial-in access with PURA before relying on it. The supplied announcement says no livestream. December 15 regular meeting at noon and agenda setting at 1:30 p.m. are listed on PURA’s website. Public comment is ordinarily offered at regular meetings. PURA: 719-542-2577, info@puebloura.org. [1,4,5]\n\n3. Agenda: proposed discussion, not decisions\n2:25 Convention Center October financials; 2:35 PURA October financials; 2:45 RISE Pueblo presentation; 3:00 901 & 903 to RISE; 3:05 Gateway Plaza RTA improvements; 3:10 Pueblo Springs Apartments Phase II reimbursement improvements. The last three are listed under future action. 3:20 executive session concerning director evaluation, employment terms and legal reporting structure; the agenda states that formal action is not to occur in closed session. Verify actual votes, agreements and minutes afterward. [1 pp. 2–3, 52–92]\n\n4. Audited historical baseline\nAt December 31, 2025: assets approximately $84.47m; liabilities $141,436,006; bonds $124,584,598; net position −$71,918,294; annual revenue $21,875,389; expenses $26,713,450. EVRAZ bonds $87,015,000, about 69.8% of reported bonds, maturity 2045. Other balances: St Charles 2022 $13,593,226 and 2024 $701,372; RTA $7,645,000; Memorial Hall $7,396,046; Downtown Expanded $2,510,000; Convention Center $2,388,954; North Pueblo $1,850,000; Lake Minnequa $1,485,000. Negative accounting net position does not by itself establish inability to pay. Management explains redevelopment accounting commonly produces a deficit net position. The auditors’ unmodified opinion is not a guarantee of fiscal sustainability. [2]\n\n5. October 2026 interim update\nThe December packet’s October report uses accrual QuickBooks data at October 31 with bank reconciliation dated November 17. Fund summary excluding the separately reported Convention Center: revenues $16,514,180; operating expenses $2,550,551; net transfers out $5,630,664; net change $8,332,966; fund balances $27,185,747; cash/investments $27,097,572 including $9.57m held by bond trustee. Do not conflate fund balance with available cash. Debt schedule reports $117,333,659 balance, $82,345,000 EVRAZ; principal and interest columns are whole-year figures ($7,980,465 and $5,513,867 respectively), not January–October payments. Debt presentation differs from audited year-end; reconcile series and timing before treating differences as principal repaid. EVRAZ fund revenue $7,398,315 and fund balance $12,572,841; these are not necessarily unrestricted reserves. [1 pp. 43–45]\n\n6. District revenue and expiry\nThe October dashboard lists Downtown Expanded 2029; North Pueblo and South Santa Fe 2031; Lake Minnequa 2032; Saint Charles and Thunder Village P1 2033; Eastside and Union 2034; Lower Westside 2040; EVRAZ 2044; Thunder Village P2 2045; Mitchell Park South 2047; North Elizabeth Hotel, Bluffs, West Pueblo and Colorado Smelter 2049; Dillon Drive 2050. These are reported district expiry years, not bond maturities; verify legal plan and amendments. South Santa Fe and Colorado Smelter are marked decrement; four other areas are marked no increment. [1 p. 44]\n\n7. Convention Center\nThe general manager reports October gross revenue $258,285 and operating loss $109,754; January–October gross revenue $2,478,236, operating loss approximately $738,000 versus budgeted loss $816,830. Packet pp. 5 and 7 differ by $29 in the YTD loss ($737,783 versus $737,754); preserve discrepancy pending ledger reconciliation. A loss smaller than budget remains a loss; separate subsidy, transfers, depreciation and debt service. [1 pp. 5–7]\n\n8. 2027 proposed budget\nNovember 3 proposal shows $26,790,086 revenue, $21,522,567 expenditures, $15,018,742 debt-service allocations and $4,094,917 property TIF growth, of which EVRAZ contributes $4,108,672 net growth relative to prior-year property TIF. EVRAZ proposed revenue $12,085,357; proposed debt service allocation $11,761,683. These are proposal-stage amounts, with interfund flows; do not add allocations to expenditure or claim adopted budget or net surplus without final reconciliation. [3 p. 55]\n\n9. Scenario and dependency test\nIllustrative EVRAZ revenue sensitivity using the November proposal only: revenue less debt allocation is $323,674 before administration and operating costs. At a 5% uniform revenue shortfall, that difference becomes approximately −$280,594 before those costs. This is not a formal coverage ratio, prediction, reserve draw estimate or default forecast. Actual risk depends on eligible pledged revenue, cash-flow timing, bond covenants, reimbursements, reserves and any external support. [3 p. 55]\n\n10. Regional fiscal connections\nPURA is a legally separate City financial reporting component; do not add City and PURA obligations without eliminating overlapping balances. Existing Q Pueblo reimbursement research records $14,284,307 due to the City in the 2025 audit, including $12.2m Convention Center, $1,884,307 Gateway Plaza and $200,000 Boathouse. Historical receivables do not establish default; check signed note terms and receipts. Trace TIF allocations separately from county budget cuts, school and special district revenue and service demands. No causal link between PURA debt and county cuts is established. [2,6,7,8]\n\n11. Evidence and outcome framework\nFor each district preserve plan, base certification, allocation and sharing terms, bond series, pledged revenues, restricted funds, developer agreement, eligible cost, invoice, payment, clawback, expiry, and measured jobs, wages, affordable housing, infrastructure, displacement and service demand. Compare realized outcomes against a plausible no-project baseline; consider alternative use of funds and lifecycle costs. TIF can enable development that might otherwise not occur; nominal revenue growth alone does not prove that benefit.\n\n12. Outstanding verification and ownership\nPURA: adopted 2027 budget, signed reimbursement agreements, October debt schedule basis, current trustee reserves and covenant compliance, project votes, records and minutes. City finance: receivable and repayment reconciliation. County assessor/treasurer and participating taxing entities: certified increment and allocation shares. Q Pueblo organizes available evidence and links to responsible entities; it is not a government service, auditor or records custodian. No outreach, autonomous monitoring, personal participation or publication authorization is implied. Preserve source editions; recheck before consequential use.\n\nSources\n[1] PURA December 1 meeting packet (92 pages; agenda pp. 1–3, Convention Center p. 5, October fund report pp. 43–51): https://puebloura.org/wp-content/uploads/2026/11/8.-work-session-book-december-1-2026.pdf\n[2] 2025 financial statements and independent audit (MD&A and debt schedule p. vi): https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf\n[3] November 3 proposed 2027 budget, packet p. 55: https://puebloura.org/wp-content/uploads/2026/10/7.-work-session-book-november-3-2026.pdf\n[4] PURA official schedule and financial documents: https://puebloura.org/about/\n[5] PURA agenda and minutes archive: https://puebloura.org/about/minutes-agendas/\n[6] Existing TIF investigation: /nov18-tif-accountability.html\n[7] Pueblo Boulevard reimbursement investigation: /pueblo-boulevard-pura-repayment.html\n[8] Civic finance observatory: /civic-finance-observatory.html\n",
+      "download": "/v2/research/pura-finance-2026-11-30.txt",
+      "sources": [
+        {
+          "title": "PURA December 1 meeting packet (92 pages; agenda pp. 1–3, Convention Center p. 5, October fund report pp. 43–51)",
+          "url": "https://puebloura.org/wp-content/uploads/2026/11/8.-work-session-book-december-1-2026.pdf"
+        },
+        {
+          "title": "2025 financial statements and independent audit (MD&A and debt schedule p. vi)",
+          "url": "https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf"
+        },
+        {
+          "title": "November 3 proposed 2027 budget, packet p. 55",
+          "url": "https://puebloura.org/wp-content/uploads/2026/10/7.-work-session-book-november-3-2026.pdf"
+        },
+        {
+          "title": "PURA official schedule and financial documents",
+          "url": "https://puebloura.org/about/"
+        },
+        {
+          "title": "PURA agenda and minutes archive",
+          "url": "https://puebloura.org/about/minutes-agendas/"
+        },
+        {
+          "title": "Existing TIF investigation",
+          "url": "/nov18-tif-accountability.html"
+        },
+        {
+          "title": "Pueblo Boulevard reimbursement investigation",
+          "url": "/pueblo-boulevard-pura-repayment.html"
+        },
+        {
+          "title": "Civic finance observatory",
+          "url": "/civic-finance-observatory.html"
+        }
+      ]
     }
   ]
 }

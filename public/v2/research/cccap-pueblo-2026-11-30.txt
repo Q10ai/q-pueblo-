@@ -1,0 +1,66 @@
+Living investigation · November 30, 2026 · Editorial review pending
+What would Colorado's child care funding reduction mean for Pueblo?
+Colorado's FY 2027–28 budget request includes a $10.716 million net reduction connected with the Colorado Child Care Assistance Program (CCCAP). The state is attempting to align recurring expenditures with federal funding. The request is not a final appropriation, and the statewide figure is not Pueblo's share.
+Abstract
+This study connects child care subsidies, service capacity, family stability, employers and public finance. It distinguishes published state figures, historical local data, modeled consequences and unresolved local information. A budget reduction may transfer costs to households and employers; the size and direction of any net regional effect require evidence.
+Fiscal evidence
+Statewide figures unless marked Pueblo Measure Value Period / boundary
+Requested net reduction $10,716,423 FY 2027–28, proposed
+County allocation reductions combined $18.3 million FY 2026–27, state reported
+Children served 20,099 FY 2025–26, statewide
+Children on waitlist or freeze 14,336 October 1, 2026, statewide
+Pueblo children impacted by freeze 84 → 357 April to October 2025, historical research; not current waitlist
+Sources: November 19 JBC briefing (printed pages 11, 16, 18–19, 40); Common Sense Institute historical study . The JBC briefing was rechecked through indexed extracts, not a full PDF readback. A recurring funding mismatch is not evidence of fraud. Detailed category amounts and the reserve trajectory from the preliminary investigation require full-table reconciliation before publication as verified facts.
+Pueblo's January 2025 freeze is documented in the historical study. The November 2026 briefing describes a transition to waitlist access; actual enrollment and availability require confirmation with the county. State law and payment reforms may affect eligibility, copays and provider operations; see HB26-1260 .
+
+Why child care is workforce infrastructure
+The Colorado Fiscal Institute's 2020 Pueblo study modeled up to $35.5 million in economic impact from expanded affordable child care. Pueblo County's summary reports up to 200 jobs. These are estimates under an expansion scenario, not measured losses from the current budget proposal. See CFI's study and the county's initiative and research summary .
+Funding limits may reduce access, constraining work schedules and income. Providers could face unstable enrollment or revenue; employers could face absenteeism and turnover. Children may experience care disruptions. Effects depend on actual enrollment, rates, supply, household alternatives and employer practices, and are not established as current Pueblo outcomes.
+
+Compare regional responses
+Option Potential mechanism Conditions / risks
+Employer child care partnerships Share capacity and costs Demand, staffing, shift coverage, recurring funding
+Licensed home-based care Neighborhood capacity Licensing, safety, provider compensation
+Shared provider administration Reduce duplicated back-office expenses Voluntary participation, privacy, actual savings
+Targeted bridge assistance Reduce short-term work disruption Eligibility, equitable access, stable funding
+Preschool and extended hours Coordinate existing services Age and schedule fit, transportation, no double billing
+Other possibilities include qualified training and apprenticeships, shared purchasing and reuse of suitable facilities. None are funded or recommended as a proven superior option by this analysis.
+
+Explore a child care and work scenario
+Illustrative assumptions only, not verified local caseloads. This browser-local calculator collects no personal data.
+Families needing assistance
+Percent losing work hours
+Weekly hours lost per affected family
+Gross hourly wage ($)
+Monthly assistance per family ($)
+Calculate Reset Default example: 60 affected families; 62,400 annual work hours; $1,123,200 potential gross wages lost; $1,920,000 annual assistance for all 200 modeled families.
+Formulas: affected families = rounded families × percent / 100; annual hours = affected families × weekly hours × 52; gross wages = annual hours × hourly wage; assistance = all families × monthly assistance × 12. These outputs are not a net benefit calculation; they exclude tax, turnover, care quality, long-term career effects and costs of public service changes.
+
+Help for families
+Check the official Pueblo County CCCAP page for current application and contact instructions. Apply or manage benefits through Colorado PEAK . Child care referrals: Children First . Provider registration contact listed by the county: 719-253-7913. Assistance is not guaranteed; consult the agency regarding current eligibility and waitlist procedures.
+
+Accountability and institutional reporting gaps
+Colorado Department of Early Childhood: reconcile federal awards, reserves, county allocation corrections, provider rates and proposed budget changes.
+Pueblo County Human Services: publish current enrolled and waitlisted children and families, average wait, revised allocation and monthly expenditures.
+Providers and local coordinating organizations: report aggregated licensed capacity, infant care and nontraditional hours, closures and vacancy rates.
+Local workforce and business institutions: measure work disruptions and evaluate voluntary employer partnerships; verify results of the 2026 Chamber study.
+Legislature: track actual final appropriation, rules and effective dates separately from the proposal.
+No resident is required to collect records for Q Pueblo. Use aggregate disclosures; avoid child or household identifiers. Record dated revisions, source IDs and status changes rather than silently overwriting historical figures.
+
+Connected Q Pueblo research
+County fiscal recovery and service impacts
+Social services and family stability
+Education
+Economy and workforce
+Housing and affordability
+Health care and disability-related service dependencies
+State and federal policy
+Download dated evidence and model data (JSON) · Suggest a correction
+
+Original sources:
+FY 2027–28 Early Childhood staff budget briefing, Nov. 19, 2026 — https://content.leg.colorado.gov/sites/default/files/fy2027-28_earbrf_0.pdf
+Pueblo County CCCAP — https://pueblocounty.gov/human-services-department/colorado-child-care-assistance-program
+Common Sense Institute, economic impacts of lost child care assistance, 2025 — https://archive.commonsenseinstituteus.org/colorado/research/workforce/the-economic-impacts-of-lost-child-care-assistance-in-colorado
+Colorado Fiscal Institute, Pueblo's Potential, 2020 — https://coloradofiscal.org/pueblo-child-care-economy/
+Pueblo County Communities That Care — https://pueblocounty.gov/public-health-department/communities-care
+HB26-1260 — https://leg.colorado.gov/bills/HB26-1260
