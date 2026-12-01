@@ -65,7 +65,10 @@ function addResearchSuggestions(html){
  ['id="news-media-information"','Information research',['How can I verify a local claim or find original records?','How can Pueblo improve access to public information?']]
  ];
  for(const [key,label,questions] of groups){
-  const marker=html.indexOf(key);if(marker<0)throw Error('Missing suggestion group '+key);
+  const marker=html.indexOf(key);
+  // The information hub is injected by projectInformationHub in production; raw-source unit fixtures need not contain it.
+  if(marker<0&&key==='id="news-media-information"')continue;
+  if(marker<0)throw Error('Missing suggestion group '+key);
   const end=html.indexOf('</section>',marker);if(end<0)throw Error('Missing suggestion section end');
   const links=questions.map(q=>'<a href="/v2/kos/ask.html?q='+encodeURIComponent(q)+'"><span aria-hidden="true">💬</span> '+esc(q)+'</a>').join('');
   const panel='<details class="qp-tile-suggestions"><summary><span aria-hidden="true">✨</span> Explore more: '+esc(label)+'</summary><div class="qp-tile-suggestion-links">'+links+'<a href="/v2/records-access.html"><span aria-hidden="true">📂</span> Find original records and sources</a></div></details>';

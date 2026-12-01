@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {projectHomepage} from '../../scripts/project-homepage.mjs';
+import {homepageTile} from '../../scripts/project-information-hub.mjs';
 test('release homepage preserves 26 routes and keyword coverage, with one canonical identity',()=>{
  const src=fs.readFileSync('public/v2/index.html','utf8');
  const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
@@ -46,7 +47,7 @@ test('optional topic suggestions retain direct research links and native disclos
  const src=fs.readFileSync('public/v2/index.html','utf8');
  const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
  const {html}=projectHomepage(src,entries);
- const disclosures=[...html.matchAll(/<details class="qp-tile-suggestions">([\s\S]*?)<\/details>/g)];
+ const disclosures=[...projectHomepage(src.replace('</main>',homepageTile+'</main>'),entries).html.matchAll(/<details class="qp-tile-suggestions">([\s\S]*?)<\/details>/g)];
  assert.equal(disclosures.length,8);
  for(const [,body] of disclosures){assert.match(body,/<summary>/);assert.match(body,/href="\/v2\/kos\/ask.html\?q=/);assert.match(body,/href="\/v2\/records-access.html"/);}
  assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);
