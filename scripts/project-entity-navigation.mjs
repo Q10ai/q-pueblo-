@@ -73,7 +73,7 @@ export function projectEntityNavigation({sourceRoot,read,write}){
   if(!form)throw Error('Missing direct topic selector: '+route);
   const intro=html.match(/<section class="hero" aria-label="Q Pueblo identity and introduction">[\s\S]*?<\/section>/)?.[0];
   if(!intro)throw Error('Missing homepage introduction: '+route);
-  const welcome='<section class="hero" aria-label="Q Pueblo identity and introduction"><div class="wrap hero-intro qp-compact-welcome"><div><h1>Know Pueblo. Understand what matters.</h1><p>Find clear, source-linked answers about Pueblo and Southern Colorado, from everyday needs to public decisions and our future.</p><p class="qp-home-mission">Independent regional research, practical learning and responsible AI with people in control.</p></div></div></section>';
+  const welcome='<section class="hero" aria-label="Q Pueblo identity and introduction"><div class="wrap hero-intro qp-compact-welcome"><div><h1>Know Pueblo. Understand what matters.</h1><p>Independent, source-linked answers about Pueblo: everyday life, public decisions and our future.</p></div></div></section>';
   const direct='<section class="wrap qp-first-discovery" aria-label="Find a Pueblo subject">'+form.replace('Choose a subject','Find a topic')+'<nav class="qp-reading-shortcuts" aria-label="Find information directly">'+link('/v2/kos/index.html','All topics')+' '+link('/v2/who-what.html','Who & what is involved?')+' '+link('/v2/library.html','Search research')+'</nav></section>';
   write(route,html.replace(form,'').replace(intro,welcome).replace(needle,direct+needle));
  }
