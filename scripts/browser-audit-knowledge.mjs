@@ -45,6 +45,26 @@ try{
   await ctx.close();
   reports.push({width,offlineReading:true,download:true});
  }
+ // Verify the same visual maintenance across compact phones, tablets and wide desktops.
+ for(const width of [320,390,768,1024,1440]){
+  const vc=await browser.newContext({viewport:{width,height:900}});
+  const vp=await vc.newPage();
+  await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
+  assert.equal(await vp.locator('.qp-research-feature').count(),5);
+  assert.equal(await vp.locator('.qp-finance-feature .qp-research-picture').count(),2);
+  assert.equal(await vp.locator('[data-entry-card]').count(),26);
+  const destinations=await vp.locator('.qp-prompt-destinations a').evaluateAll(xs=>xs.map(x=>x.href));
+  assert.equal(destinations.length,8);assert.equal(new Set(destinations).size,8);
+  const input=await vp.locator('#qp-prompt-destination').boundingBox();
+  assert(input&&input.height>=44&&input.height<=62,'Website field must remain a compact accessible input at '+width);
+  for(const img of await vp.locator('.qp-research-picture').all()){
+   const src=await img.getAttribute('src');const asset=await fetch(base+src);assert(asset.ok,'Illustration must exist '+src);
+   const box=await img.boundingBox();assert(box&&box.width>0&&box.height>0&&box.x>=-2&&box.x+box.width<=width+2,'Illustration must fit '+width);
+   assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),'contain');
+  }
+  assert(await vp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage overflow at '+width);
+  await vc.close();reports.push({width,visualMaintenance:true,uniqueDestinations:8});
+ }
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});

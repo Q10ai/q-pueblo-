@@ -22,6 +22,36 @@ function visualPolish(html){
  return html;
 }
 
+// Match the existing illustrated tile language without reordering content or changing links.
+function polishResearchEntrances(html){
+ const art=(name)=>'<img class="qp-research-picture" src="/assets/subject-icons/'+name+'.webp" alt="" loading="lazy" decoding="async" width="192" height="192">';
+ const sections=[
+  ['id="airport-veto-briefing-20261130"','transport','✈️','aqua'],
+  ['aria-label="County financial recovery research"','budgets','📊','gold'],
+  ['id="semantic-learning"','learning','🧩','violet'],
+  ['id="economic-heritage"','heritage','🏭','gold'],
+  ['id="contracts-public-assets"','legal-accountability','📑','aqua']
+ ];
+ for(const [key,name,icon,tone] of sections){
+  const start=html.indexOf('<section class="section wrap" '+key);
+  if(start<0)throw Error('Missing illustrated section '+key);
+  const openEnd=html.indexOf('>',start),end=html.indexOf('</section>',openEnd);
+  if(end<0)throw Error('Unclosed illustrated section '+key);
+  const opening=html.slice(start,openEnd+1).replace('class="section wrap"','class="section wrap qp-research-feature qp-tone-'+tone+'"');
+  const body=html.slice(openEnd+1,end);
+  const decorated=body.replace(/(<h2(?:\s[^>]*)?>)/,'$1<span class="qp-research-symbol" aria-hidden="true">'+icon+'</span> ');
+  html=html.slice(0,start)+opening+'<div class="qp-research-layout">'+art(name)+'<div class="qp-research-copy">'+decorated+'</div></div>'+html.slice(end);
+ }
+ const budgetArts=['budgets','government'];let n=0;
+ html=html.replace(/(<a class="subject-tile story-entry qp-finance-feature"[^>]*>)(<span class="tile-body">)/g,(_,a,b)=>a+art(budgetArts[n++])+b);
+ if(n!==2)throw Error('Expected two financial feature cards');
+ // De-duplicate the already-present external destinations without altering destinations or order.
+ html=html.replace(/(<div class="qp-prompt-destinations">)([\s\S]*?)(<\/div>)/,(_,a,body,b)=>{
+  const seen=new Set();return a+body.replace(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g,(link,url)=>{if(seen.has(url))return '';seen.add(url);return link;})+b;
+ });
+ return html;
+}
+
 export function projectHomepage(input,entries){
  const order=new Map(entries.map(e=>[e.slug,e.order]));
  if(order.size!==26)throw Error('Expected 26 stable catalog entries');
@@ -72,6 +102,7 @@ export function projectHomepage(input,entries){
  const contactTiles=contacts.map(([title,desc,subject])=>'<a class="subject-tile story-entry qp-contact-tile" href="mailto:Q10pueblo@gmail.com?subject='+encodeURIComponent(subject)+'"><span class="tile-body"><strong class="tile-title">'+title+'</strong><span class="tile-description">'+desc+'</span><span class="tile-link">Email Q Pueblo</span></span></a>').join('');
  html=html.replace('</main>',()=>'<section class="section wrap" id="contact-pueblo" aria-labelledby="contact-pueblo-title"><h2 id="contact-pueblo-title">Connect, ask &amp; contribute</h2><p>Help improve Q Pueblo or ask for more information. Choose a tile to open a pre-addressed email, review it and send it yourself.</p><div class="qp-community-grid qp-contact-grid">'+contactTiles+'</div><p class="micro">Email: Q10pueblo@gmail.com. Ordinary email is not anonymous or confidential. Please share public information only. Contributions are reviewed before publication; a response is not guaranteed.</p></section></main>');
  html=html.replace('</head>','<script defer src="/v2/rrr-entry.js"></script></head>');
+ html=polishResearchEntrances(html);
  const keywords={},items=[];
  html=html.replace(/<a\b[^>]*\bdata-entry-card\b[^>]*>[\s\S]*?<\/a>/g,card=>{
   const href=card.match(/\bhref="(\/v2\/kos\/([a-z0-9-]+)\.html)"/);

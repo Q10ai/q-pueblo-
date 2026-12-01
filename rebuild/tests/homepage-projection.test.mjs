@@ -27,3 +27,17 @@ test('homepage trust and accessible navigation controls retain the agreed placem
 test('visual utility previews keep subject inventory and expose original destinations',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.equal((html.match(/<svg aria-hidden="true" focusable="false"/g)||[]).length,4);assert.equal((html.match(/class="qp-support-art"/g)||[]).length,4);assert.match(html,/class="qp-evidence-links"/);assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);const css=fs.readFileSync('public/v2/site.css','utf8');assert.match(css,/grid-column:span 5;min-height:200px/);assert.match(css,/grid-column:span 3/);assert.match(css,/grid-column:span 2/);});
 
 test('RRR leads the homepage, optional Prompt Builder remains available, contact tiles are last and news is clickable',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.match(html,/<select id="rrr-suggestion"/);assert.equal((html.match(/<optgroup /g)||[]).length,4);assert.equal((html.match(/<option value="What|<option value="Who|<option value="How/g)||[]).length>=13,true);assert.match(html,/<main id="main"><section id="rrr"/);assert.equal((html.match(/id="rrr"/g)||[]).length,1);assert.match(html,/href="#q10-prompt-builder" id="rrr-prompt-link"/);assert.match(html,/href="\/v2\/research\/rrr-answer-first-2026-11-28.html"/);assert(html.indexOf('id="rrr"')<html.indexOf('id="q10-prompt-builder"'));assert.match(html,/qp-community-tile" href="\/v2\/regional-pulse-2026-11-27.html"/);assert.equal((html.match(/qp-contact-tile"/g)||[]).length,6);assert.match(html,/<\/section><\/main>/);assert(html.lastIndexOf('id="contact-pueblo"')>html.indexOf('id="q10-prompt-builder"'));assert.match(fs.readFileSync('public/v2/rrr-entry.js','utf8'),/suggestion\?\.addEventListener\('change'/);});
+
+test('illustrated research entrances preserve destinations and unique prompt providers',()=>{
+ const src=fs.readFileSync('public/v2/index.html','utf8');
+ const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
+ const {html}=projectHomepage(src,entries);
+ assert.equal((html.match(/class="section wrap qp-research-feature /g)||[]).length,5);
+ assert.equal((html.match(/class="qp-research-picture"/g)||[]).length,7);
+ assert.match(html,/id="airport-veto-briefing-20261130"[\s\S]*?href="\/v2\/research\/pueblo-airport-hangar-2026-11-26.html/);
+ assert.match(html,/id="economic-heritage"[\s\S]*?href="\/v2\/economic-heritage.html"/);
+ const section=html.match(/<div class="qp-prompt-destinations">([\s\S]*?)<\/div>/)[1];
+ const destinations=[...section.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(destinations.length,8);assert.equal(new Set(destinations).size,8);
+ for(const m of html.matchAll(/class="qp-research-picture" src="([^"]+)"/g))assert(fs.existsSync('public'+m[1]));
+});
