@@ -1340,3 +1340,13 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  #home .hero .wrap.qp-compact-welcome{padding-block:.65rem}
  #home .hero .wrap.qp-compact-welcome p:not(.eyebrow){line-height:1.43;margin:.35rem 0}
 }
+
+/* Final color match: navy sky, crisp Q, soft edge continuity without a foreground halo. */
+#home .qp-top-masthead{background:#101a36}
+#home .qp-top-masthead::before{background-image:linear-gradient(180deg,#071b49b3 0%,#101a3633 48%,#101a3680 100%),url("/assets/pueblo-riverwalk-hero.webp");filter:blur(8px) brightness(.82) saturate(.85)}
+#home .qp-top-masthead picture img{filter:none;object-fit:contain;object-position:center;mask-image:linear-gradient(90deg,transparent 0%,#000 2%,#000 98%,transparent 100%)}
+#home .qp-top-masthead picture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#071a483d 0%,#071a4814 9%,transparent 24%);border-radius:0}
+@media(max-width:760px){
+ #home .qp-top-masthead::before{background-image:linear-gradient(180deg,#071b4999,#101a3644 58%,#101a3680),url("/assets/q-pueblo-approved-logo.jpg");filter:blur(10px) brightness(.85) saturate(.88)}
+ #home .qp-top-masthead picture img{filter:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+}
