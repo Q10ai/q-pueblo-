@@ -4,6 +4,7 @@
  const input=document.getElementById("subject-search");
  if(!input)return;
  const message=document.getElementById("subject-search-message");
+ const directResults=document.createElement("div");directResults.id="subject-search-results";if(message&&document.getElementById("resident-needs"))message.after(directResults);
  const cards=[...document.querySelectorAll("[data-entry-card]")];
  const clean=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const filler=new Set(["a","an","are","be","can","could","do","does","for","from","how","i","in","is","it","my","of","on","our","the","their","there","to","we","what","when","where","which","who","why","will","with","you"]);
@@ -67,6 +68,7 @@
   const raw=clean(input.value.slice(0,180));
   const terms=[...new Set(raw.split(" ").filter(x=>x&&!filler.has(x)))].slice(0,8);
   if(!terms.length){
+   directResults.replaceChildren();
    for(const record of records)record.card.hidden=false;
    if(message)message.textContent="Browse all subjects.";
    return;
@@ -78,6 +80,7 @@
   const minimum=Math.max(1,Math.ceil(terms.length*.55));
   const matches=scored.filter(r=>r.matched>=minimum).sort((a,b)=>b.score-a.score);
   const cutoff=new Set(matches.slice(0,12).map(r=>r.card));
+  directResults.replaceChildren();if(directResults.isConnected)for(const r of matches.slice(0,12)){const a=document.createElement("a");a.href=r.card.getAttribute("href");a.textContent=r.card.querySelector(".tile-title").textContent;directResults.append(a);}
   for(const r of records)r.card.hidden=!cutoff.has(r.card);
   if(message)message.textContent=matches.length
     ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+". Select a topic or use the guided choices.")

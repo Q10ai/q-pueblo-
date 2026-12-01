@@ -137,6 +137,39 @@ export function organizeHomepage(html){
  return html;
 }
 
+
+function arrangeResidentSubjects(html){
+ const takeCard=slug=>{
+  const cards=[...html.matchAll(/<a\b[^>]*\bdata-entry-card\b[^>]*>[\s\S]*?<\/a>/g)];
+  const matches=cards.filter(m=>m[0].includes('href="/v2/kos/'+slug+'.html"'));
+  if(matches.length!==1)throw Error('Expected unique subject '+slug);
+  const card=matches[0][0];html=html.replace(card,'');return card;
+ };
+ const resident=['safety','infrastructure','energy','help','economy','healthcare'];
+ const residentCards=resident.map(takeCard).join('');
+ const fiscalCards=['money','governance'].map(takeCard).join('');
+ const currentCard=takeCard('now');
+ const aiRights=takeCard('ai-rights');
+ const aiPattern=/<h3 class="all-subjects-title">Featured subject: AI &amp; Pueblo’s future<\/h3><div class="featured-entry" aria-label="AI and Pueblo’s future">[\s\S]*?<\/a><\/div>/;
+ const ai=html.match(aiPattern)?.[0];if(!ai)throw Error('Missing AI featured subject');
+ html=html.replace(ai,'');
+ const everyday='<section class="section wrap qp-resident-needs" id="resident-needs" aria-labelledby="resident-needs-title"><h2 id="resident-needs-title">🏡 Everyday life in Pueblo</h2><p>Start with what matters to you and your family.</p><div class="qp-priority-subjects">'+residentCards+'</div><p><a href="/v2/library.html">Find a specific topic or research report →</a></p></section>';
+ html=html.replace(/<nav class="qp-home-linkband qp-home-quick wrap" aria-label="Everyday needs">[\s\S]*?<\/nav>/,everyday);
+ html=html.replace('<div class="qp-home-linkband" aria-label="More public finance research">','<div class="qp-priority-subjects">'+fiscalCards+'</div><div class="qp-home-linkband" aria-label="More public finance research">').replace('<a href="/v2/kos/money.html">Public money &amp; finance</a>','');
+ html=html.replace('<p><a class="qp-priority-top10"','<div class="qp-priority-subjects">'+currentCard+'</div><p><a class="qp-priority-top10"');
+ const future='<section class="section wrap qp-future-section" id="ai-future" aria-labelledby="ai-future-title"><h2 id="ai-future-title">🌐 Preparing Pueblo for an AI world</h2><p>AI is already changing how people work, learn and receive services. Pueblo can prepare by improving information accuracy, digital skills, accountable governance and the ability to question or correct decisions. Evaluate benefits alongside costs, privacy, security, reliability and long-term dependence.</p>'+ai.replace('Featured subject: AI &amp; Pueblo’s future','AI &amp; Pueblo’s future')+'<div class="qp-priority-subjects">'+aiRights+'</div><div class="qp-home-linkband"><a href="/v2/research/technology-independence-2026-11-30.html">Technology costs &amp; independence</a><a href="/v2/research/sap-pueblo-2026-11-30.html">Local enterprise systems</a><a href="/v2/records-access.html">Traceable information &amp; sources</a></div><p class="micro">AI can make mistakes. People must retain authority, review consequential decisions and have a way to challenge or reverse harmful outcomes.</p></section>';
+ html=html.replace('<section class="section wrap" id="explore">',future+'<section class="section wrap" id="explore">');
+ // Stable identity and evidence stay unchanged. Display remaining subjects in resident-use order.
+ const order=['water','housing','social','education','law','environment','agriculture','state-federal','places','culture','history','recreation','media','solutions','kos'];
+ const remaining=order.map(takeCard).join('');
+ const grid='<div class="subject-grid" aria-label="Pueblo topics and 24 additional subject categories">';
+ if(!html.includes(grid))throw Error('Missing subject grid');
+ html=html.replace(grid,'<div class="subject-grid" aria-label="More Pueblo subjects">'+remaining);
+ html=html.replace('Choose one of the 26 tiles below, open any subtopic, and read the answer. Or ask a question in your own words.','Start with what matters to your family.').replace('Start with a story that interests you. Ask a question whenever you need to.','Start with everyday needs, follow local decisions and explore the evidence.');
+ html=html.replace('</p><p class="qp-how-to">','</p><p class="qp-home-mission">Preparing Pueblo for a changing world: reliable information, practical learning and responsible AI with people in control. <a href="#ai-future">Explore our future.</a></p><p class="qp-how-to">');
+ return html;
+}
+
 export function projectHomepage(input,entries){
  const order=new Map(entries.map(e=>[e.slug,e.order]));
  if(order.size!==26)throw Error('Expected 26 stable catalog entries');
@@ -195,7 +228,7 @@ export function projectHomepage(input,entries){
  const contactTiles=contacts.map(([title,desc,subject])=>'<a class="subject-tile story-entry qp-contact-tile" href="mailto:Q10pueblo@gmail.com?subject='+encodeURIComponent(subject)+'"><span class="tile-body"><strong class="tile-title">'+title+'</strong><span class="tile-description">'+desc+'</span><span class="tile-link">Email Q Pueblo</span></span></a>').join('');
  html=html.replace('</main>',()=>'<section class="section wrap" id="contact-pueblo" aria-labelledby="contact-pueblo-title"><h2 id="contact-pueblo-title">Connect, ask &amp; contribute</h2><p>Help improve Q Pueblo or ask for more information. Choose a tile to open a pre-addressed email, review it and send it yourself.</p><div class="qp-community-grid qp-contact-grid">'+contactTiles+'</div><p class="micro">Email: Q10pueblo@gmail.com. Ordinary email is not anonymous or confidential. Please share public information only. Contributions are reviewed before publication; a response is not guaranteed.</p></section></main>');
  html=html.replace('</head>','<script defer src="/v2/rrr-entry.js"></script></head>');
- html=organizeHomepage(addResearchSuggestions(polishResearchEntrances(html)));
+ html=arrangeResidentSubjects(organizeHomepage(addResearchSuggestions(polishResearchEntrances(html))));
  const keywords={},items=[];
  html=html.replace(/<a\b[^>]*\bdata-entry-card\b[^>]*>[\s\S]*?<\/a>/g,card=>{
   const href=card.match(/\bhref="(\/v2\/kos\/([a-z0-9-]+)\.html)"/);
