@@ -1,0 +1,7 @@
+# Curated Pueblo artwork — editorial standard
+
+New story images should be original, subject-specific and locally recognizable. Use real Pueblo landmarks as inspiration, verify identifiable architecture and landscapes against reference photographs before calling an illustration accurate, and do not represent generated imagery as a documentary photograph or a map. Illustrations remain conceptual until that verification is performed.
+
+Place each new image once at an explicit story header or editorial placement. No random fallback to the new images, no duplication across pages, no new question boxes. Retain current homepage art and existing tile links. Future original art should use unique asset IDs and checked placements, with responsive WebP sizes and descriptive provenance. Do not invent culturally specific Indigenous imagery or imply historical events are documented by generated scenes.
+
+This initial batch contains seven distinct, compressed illustrations, with a one-placement-per-asset release check. Previously published generic artwork is retained for now; replacing all legacy repetition requires additional original, subject-specific artwork. The generated water-infrastructure scene is used only in fictional practice, not as technical evidence.

@@ -999,3 +999,9 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home .qp-research-copy p:last-child{margin-bottom:0}
 #home .qp-research-layout + .qp-tile-suggestions{clear:both}
 @media(max-width:380px){.qp-editorial-thumb{width:72px;margin-right:.55rem}#home .qp-research-layout>.qp-research-picture{width:80px;margin-right:.55rem}}
+
+/* Individually curated Pueblo art. Preserve the portrait proportions, do not stretch. */
+.qp-story-hero .qp-local-art{aspect-ratio:4/5;height:auto;object-fit:contain;align-self:center}
+.atlas-studio .studio-presets .qp-local-art{aspect-ratio:4/5;max-width:112px;object-fit:contain}
+.qp-local-art-note{font-size:.72rem;line-height:1.35}
+@media(max-width:600px){.qp-story-hero .qp-local-art{width:100%;height:auto;max-height:150px;aspect-ratio:4/5;object-fit:contain}}
