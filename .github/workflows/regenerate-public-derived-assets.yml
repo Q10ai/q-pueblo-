@@ -1,0 +1,53 @@
+name: Regenerate public derived research assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/regenerate-public-derived-assets.yml'
+permissions:
+  contents: write
+concurrency:
+  group: qp-public-derived-assets
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild deterministic public assets
+        run: |
+          set -euo pipefail
+          node scripts/build-v2-publication.mjs
+          node scripts/build-v2-publication.mjs --check
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import assert from 'node:assert/strict';
+          const m=JSON.parse(fs.readFileSync('public/v2/publication-build.v1.json','utf8'));
+          const allow=new Set(['public/sitemap.xml','public/v2/publication-build.v1.json',...m.generatedFiles.map(x=>'public/'+x.file)]);
+          const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+          assert(changed.every(x=>allow.has(x)), 'Unexpected generated change');
+          assert.equal(execFileSync('git',['ls-files','--others','--exclude-standard'],{encoding:'utf8'}).trim(),'','Unexpected untracked output');
+          console.log('Generated paths:',changed.join(', '));
+          NODE
+      - name: Stage generated assets on separate candidate branch only
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then echo 'Derived files already synchronized'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u -- public
+          git commit -m 'Synchronize deterministic public search and publication assets'
+          branch="build/public-derived-${GITHUB_SHA:0:12}"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Candidate branch: $branch"
+          git rev-parse HEAD
+          echo 'No production deployment or approval is performed.'
