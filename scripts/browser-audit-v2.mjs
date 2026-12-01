@@ -117,6 +117,7 @@ try{
        const last=document.querySelector('#explore .subject-grid>a.subject-tile:last-of-type'),promo=document.querySelector('#explore .subject-grid>.qp-q10-service-card'),grid=document.querySelector('#explore .subject-grid');
        return {
         banner:banner?.getBoundingClientRect().toJSON(),
+        art:(()=>{const img=banner?.querySelector('img');if(!img)return null;const rect=img.getBoundingClientRect();return {width:rect.width,height:rect.height,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,fit:getComputedStyle(img).objectFit,source:img.currentSrc};})(),
         head:head?.getBoundingClientRect().toJSON(),
         intro:intro?.getBoundingClientRect().toJSON(),
         last:last?.getBoundingClientRect().toJSON(),
@@ -130,7 +131,8 @@ try{
        issues.push("panorama-not-first-at-site-top");
       if(bannerMetrics.brandLogo<48)issues.push("header-round-logo-missing");
       if(width<=650){
-       if(bannerMetrics.banner?.height<170)issues.push("mobile-banner-too-short");
+       const art=bannerMetrics.art;
+       if(!art||art.height<80||!art.naturalHeight||art.fit!=="contain"||Math.abs(art.width/art.height-art.naturalWidth/art.naturalHeight)>.03||!art.source.endsWith("pueblo-riverwalk-hero-mobile.webp"))issues.push("mobile-panorama-missing-or-distorted");
        if(!bannerMetrics.grid||!bannerMetrics.last||!bannerMetrics.promo||
           Math.abs(bannerMetrics.promo.top-bannerMetrics.last.top)>4||
           Math.abs(bannerMetrics.promo.width-bannerMetrics.last.width)>8||
