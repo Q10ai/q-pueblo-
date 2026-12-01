@@ -93,6 +93,3 @@ Compare no-build, staged, full-build and alternative land-use scenarios on the s
 - [S14 The Dalles settlement Dec 2022](https://www.columbiagorgenews.com/news/the-dalles-settles-oregonian-lawsuit-releases-google-water-records/article_d3c0cb0a-7c34-11ed-8683-9713468ff834.html)
 - [S15 Prometheus historical pipeline lead (refresh required)](https://www.prometheushyperscale.com/news/wyoming-hyperscale-becomes-prometheus-hyperscale%2C-reveals-pipeline-of-four-additional-sites)
 - [S16 PuebloPlex marketing lead](https://puebloplex.com/faq/)
-- [S17 Q10 controlled handover, advisory not source proof](https://github.com/Q10ai/q10-core/blob/main/docs/q10/regions/pueblo/infrastructure/data-centers/Q10_DATA_CENTER_PUBLIC_VALUE_HANDOVER_v1.0-CANDIDATE.md)
-- [S18 Q10 Comanche decision stack, refresh-bound](https://github.com/Q10ai/q10-core/blob/main/docs/q10/regions/pueblo/energy/comanche/PUEBLO_REGION_COMANCHE_TRANSITION_DECISION_STACK_v0.3.1-CONTROLLED.md)
-- [S19 Q10 economic capacity red team](https://github.com/Q10ai/q10-core/blob/main/docs/q10/regions/pueblo/economic_capacity/PUEBLO_ECONOMIC_CAPACITY_RED_TEAM_v1.0.md)
