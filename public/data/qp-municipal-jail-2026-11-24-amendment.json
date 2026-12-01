@@ -2,8 +2,8 @@
   "schema": "qp.living-research-amendment.v1",
   "id": "QP-JUSTICE-2026-IGA-001",
   "amendmentId": "QP-2026-1123-MUNICIPAL-JAIL-IGA",
-  "version": "1.3.0",
-  "asOf": "2026-11-24",
+  "version": "1.4.0",
+  "asOf": "2026-11-30",
   "priorEdition": "/data/qp-municipal-jail-2026-11-19.json",
   "status": "POSTPONED_REPORTED_NOT_APPROVED",
   "reviewDue": "2027-01-25",
@@ -478,6 +478,30 @@
       "title": "Pueblo Ledger November 24: preliminary city and county budgets",
       "url": "https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county/",
       "boundary": "Reports revenue and expense pressures including jail care and capital payments; not a final audit"
+    },
+    {
+      "id": "D1",
+      "title": "City of Pueblo municipal hold announcement (supplied text)",
+      "url": "https://www.pueblo.us/m/newsflash/home/detail/5036",
+      "boundary": "User supplied original announcement and URL; direct retrieval failed November 30; not an enacted agreement."
+    },
+    {
+      "id": "D2",
+      "title": "KRDO November 17 proposed booking eligibility",
+      "url": "https://krdo.com/news/2026/11/17/pueblo-considers-jail-time-for-low-level-offenders-ordinance-to-be-voted-on-monday/",
+      "boundary": "Secondary reporting corroborates proposal scope."
+    },
+    {
+      "id": "D3",
+      "title": "KRDO November 23 postponement",
+      "url": "https://krdo.com/news/2026/11/23/pueblo-city-council-postpones-vote-on-proposal-that-wouldve-allowed-for-jail-time-for-low-level-criminal-offenders/",
+      "boundary": "Rechecked November 30; anticipated January 25 return, not official roll call."
+    },
+    {
+      "id": "D4",
+      "title": "Colorado Record meeting index: municipal inmate housing",
+      "url": "https://coloradorecord.org/pueblo/issues/county-jail-beds-and-municipal-holds",
+      "boundary": "Rechecked November 30; secondary attributed 10 existing holds, 20 additional, approximately $77 rate; not final billing terms."
     }
   ],
   "links": [
@@ -741,5 +765,92 @@
       "Connect food access, transit, vacancy and neighborhood business survival without equating poverty or housing status with crime.",
       "No personal profiling, duplicate reactions, individual case lookup, or inference of representative public opinion. Preserve original source boundaries."
     ]
+  },
+  "cityAnnouncementAmendment": {
+    "edition": "2026-11-30",
+    "version": "1.4.0",
+    "status": "REPORTED_POSTPONEMENT_NOT_APPROVAL",
+    "abstract": "The city announcement proposes broader access to municipal inmate housing. Subsequent reporting confirms postponement to January 25, 2027; actual contract, staffed capacity, fiscal terms and outcomes remain unknown.",
+    "sourceIds": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "claims": [
+      [
+        "City announcement",
+        "The city release text and URL were supplied to Q Pueblo. Direct retrieval failed on November 30; November 17 contemporaneous KRDO reporting independently supports the proposal's scope. Not a signed agreement."
+      ],
+      [
+        "Proposed booking scope",
+        "Trespass, theft above $300, property damage above $300, battery, and fighting-related disorderly conduct. Distinguish lawful arrest, jail admission, conviction and sentencing; exact eligibility and exceptions need the contract and controlling law."
+      ],
+      [
+        "Legislative status",
+        "KRDO November 23 reports postponement to January 25, 2027. Colorado Record also reports postponement pending sheriff-elect input; not an official roll call or guaranteed future agenda."
+      ],
+      [
+        "Bed allocation",
+        "Secondary meeting index reports 10 existing municipal holds, 20 additional and approximately $77 per day, with sheriff discretion for operational safety. These are attributed statements, not guaranteed staffed beds."
+      ],
+      [
+        "Rates",
+        "November 20 reporting specifies $77.16; retain prior $45, $75 and $83.47 as distinct scenarios, not adopted rates. Do not silently replace conflicting evidence."
+      ],
+      [
+        "Capacity and finance",
+        "672 reported design beds are not staffed capacity. Prior research reports approximately $4.9 million proposed sheriff reduction; gross city boarding payments are not county net savings or new regional revenue."
+      ]
+    ],
+    "model": {
+      "assumptions": {
+        "days": 365,
+        "additionalBeds": 20,
+        "rate": 77.16,
+        "priorBeds": 10,
+        "priorRate": 45,
+        "rateStatus": "Reported not contractual",
+        "billing": "Illustrative occupied-day billing"
+      },
+      "rows": [
+        {
+          "occupancyPercent": 25,
+          "additionalBedDays": 1825,
+          "additionalHousingPayments": 140817
+        },
+        {
+          "occupancyPercent": 50,
+          "additionalBedDays": 3650,
+          "additionalHousingPayments": 281634
+        },
+        {
+          "occupancyPercent": 75,
+          "additionalBedDays": 5475,
+          "additionalHousingPayments": 422451
+        },
+        {
+          "occupancyPercent": 100,
+          "additionalBedDays": 7300,
+          "additionalHousingPayments": 563268
+        }
+      ],
+      "full30Beds": 844902,
+      "prior10Full": 164250,
+      "full30LessPrior10": 680652,
+      "scope": "Excludes police, courts, counsel, medical, transport, overtime and other costs; fixed-reservation billing can charge for empty capacity."
+    },
+    "crossLinks": [
+      "/municipal-jail-community-safety.html",
+      "/v2/council-watch-2026-11-23.html",
+      "/v2/research/county-budget-recovery-2026.html",
+      "/v2/now.html#issue-sheriff-staffing-2027",
+      "/v2/kos/safety.html",
+      "/v2/kos/money.html",
+      "/v2/kos/governance.html",
+      "/v2/kos/healthcare.html"
+    ],
+    "decisionGate": "Before expansion, participating institutions should disclose signed terms, lawful eligibility, funding, safe staffing, medical coverage, counsel, diversion capacity and outcome measures. Q Pueblo catalogs available evidence; no records requests or government participation are presumed.",
+    "evaluation": "Compare citation/supervision, targeted lawful detention, diversion and hybrid pilot on repeat victimization, restitution, legal compliance, staffed capacity, actual regional cost and comparable 30/90/180-day outcomes. Pilot is an option, not approved policy."
   }
 }
