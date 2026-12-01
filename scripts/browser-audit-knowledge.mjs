@@ -53,6 +53,12 @@ try{
   assert.equal(await vp.locator('.qp-research-feature').count(),5);
   assert.equal(await vp.locator('.qp-finance-feature .qp-research-picture').count(),2);
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
+  assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
+  const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
+  assert.equal(await disclosure.evaluate(d=>d.open),false);await disclosure.locator('summary').click();assert.equal(await disclosure.evaluate(d=>d.open),true);
+  assert.equal(await disclosure.locator('a').count(),4);assert((await disclosure.locator('a').first().getAttribute('href')).startsWith('/v2/kos/ask.html?q='));
+  assert(await vp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Expanded suggestions overflow at '+width);
+  await disclosure.locator('summary').click();
   const destinations=await vp.locator('.qp-prompt-destinations a').evaluateAll(xs=>xs.map(x=>x.href));
   assert.equal(destinations.length,8);assert.equal(new Set(destinations).size,8);
   const input=await vp.locator('#qp-prompt-destination').boundingBox();

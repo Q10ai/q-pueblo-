@@ -52,6 +52,28 @@ function polishResearchEntrances(html){
  return html;
 }
 
+// Optional, native disclosures sit outside primary links. No JS, hover, or extra step required.
+function addResearchSuggestions(html){
+ const groups=[
+ ['id="airport-veto-briefing-20261130"','Airport research',['What is the airport hangar veto dispute?','What is known about airport legal spending?','How do airport lease costs and FAA rules affect Pueblo?']],
+ ['aria-label="County financial recovery research"','County budget',['What are the proposed county budget reductions?','What alternatives to staffing cuts have been modeled?','What is the difference between a budget proposal and adopted spending?']],
+ ['id="semantic-learning"','Compare information',['What is the difference between proposed, approved and spent public money?','How can I verify a local claim or find original records?']],
+ ['id="economic-heritage"','Economic heritage',['How do PEDCO and Advance Pueblo differ?','How does Pueblo track public economic development investments?','What is the history of Pueblo industry and employers?']],
+ ['id="contracts-public-assets"','Public assets',['Who approves public contracts in Pueblo?','What is known about Desert Hawk finances?','Where can I find public contracts and payment records?']],
+ ['id="budget-focus"','Public money',['What does the 2027 Pueblo County budget mean for residents?','What is known about the City of Pueblo budget?']],
+ ['aria-label="Regional news and community perspectives"','Regional news',['What are the latest dated regional developments?','What questions and concerns are residents raising?']],
+ ['id="news-media-information"','Information research',['How can I verify a local claim or find original records?','How can Pueblo improve access to public information?']]
+ ];
+ for(const [key,label,questions] of groups){
+  const marker=html.indexOf(key);if(marker<0)throw Error('Missing suggestion group '+key);
+  const end=html.indexOf('</section>',marker);if(end<0)throw Error('Missing suggestion section end');
+  const links=questions.map(q=>'<a href="/v2/kos/ask.html?q='+encodeURIComponent(q)+'"><span aria-hidden="true">💬</span> '+esc(q)+'</a>').join('');
+  const panel='<details class="qp-tile-suggestions"><summary><span aria-hidden="true">✨</span> Explore more: '+esc(label)+'</summary><div class="qp-tile-suggestion-links">'+links+'<a href="/v2/records-access.html"><span aria-hidden="true">📂</span> Find original records and sources</a></div></details>';
+  html=html.slice(0,end)+panel+html.slice(end);
+ }
+ return html;
+}
+
 export function projectHomepage(input,entries){
  const order=new Map(entries.map(e=>[e.slug,e.order]));
  if(order.size!==26)throw Error('Expected 26 stable catalog entries');
@@ -102,7 +124,7 @@ export function projectHomepage(input,entries){
  const contactTiles=contacts.map(([title,desc,subject])=>'<a class="subject-tile story-entry qp-contact-tile" href="mailto:Q10pueblo@gmail.com?subject='+encodeURIComponent(subject)+'"><span class="tile-body"><strong class="tile-title">'+title+'</strong><span class="tile-description">'+desc+'</span><span class="tile-link">Email Q Pueblo</span></span></a>').join('');
  html=html.replace('</main>',()=>'<section class="section wrap" id="contact-pueblo" aria-labelledby="contact-pueblo-title"><h2 id="contact-pueblo-title">Connect, ask &amp; contribute</h2><p>Help improve Q Pueblo or ask for more information. Choose a tile to open a pre-addressed email, review it and send it yourself.</p><div class="qp-community-grid qp-contact-grid">'+contactTiles+'</div><p class="micro">Email: Q10pueblo@gmail.com. Ordinary email is not anonymous or confidential. Please share public information only. Contributions are reviewed before publication; a response is not guaranteed.</p></section></main>');
  html=html.replace('</head>','<script defer src="/v2/rrr-entry.js"></script></head>');
- html=polishResearchEntrances(html);
+ html=addResearchSuggestions(polishResearchEntrances(html));
  const keywords={},items=[];
  html=html.replace(/<a\b[^>]*\bdata-entry-card\b[^>]*>[\s\S]*?<\/a>/g,card=>{
   const href=card.match(/\bhref="(\/v2\/kos\/([a-z0-9-]+)\.html)"/);

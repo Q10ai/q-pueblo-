@@ -41,3 +41,13 @@ test('illustrated research entrances preserve destinations and unique prompt pro
  assert.equal(destinations.length,8);assert.equal(new Set(destinations).size,8);
  for(const m of html.matchAll(/class="qp-research-picture" src="([^"]+)"/g))assert(fs.existsSync('public'+m[1]));
 });
+
+test('optional topic suggestions retain direct research links and native disclosures',()=>{
+ const src=fs.readFileSync('public/v2/index.html','utf8');
+ const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
+ const {html}=projectHomepage(src,entries);
+ const disclosures=[...html.matchAll(/<details class="qp-tile-suggestions">([\s\S]*?)<\/details>/g)];
+ assert.equal(disclosures.length,8);
+ for(const [,body] of disclosures){assert.match(body,/<summary>/);assert.match(body,/href="\/v2\/kos\/ask.html\?q=/);assert.match(body,/href="\/v2\/records-access.html"/);}
+ assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);
+});
