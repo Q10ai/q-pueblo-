@@ -783,6 +783,7 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #explore .featured-entry .subject-tile.story-entry{display:grid;grid-template-columns:minmax(95px,27%) minmax(0,1fr);align-items:center;min-height:0;gap:0;background:#172345}
 #explore .featured-entry .story-entry::before{content:none}
 #explore .featured-entry .story-entry .art,#explore .featured-entry .story-entry[data-scene="steel"] .art{position:relative;inset:auto;z-index:0;display:block;width:100%;height:auto;aspect-ratio:1;max-width:none;background-size:contain;background-repeat:no-repeat;background-position:center;opacity:1;filter:none}
+#explore .featured-entry .qp-feature-data-centers{background-image:url("/assets/subject-icons/industrial-investment.webp")}
 #explore .featured-entry .qp-feature-aspen{background-image:url("/assets/subject-icons/wildfire-recovery.webp")}
 #explore .featured-entry .qp-feature-atlas{background-image:url("/assets/subject-icons/transport.webp")}
 #explore .featured-entry .story-entry .tile-body{position:relative;width:100%;min-width:0;max-width:none;margin:0;padding:1.1rem 1.35rem;align-items:flex-start;justify-content:center;text-align:left;overflow-wrap:break-word}
