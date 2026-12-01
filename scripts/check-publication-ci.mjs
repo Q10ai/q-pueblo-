@@ -1,3 +1,4 @@
+// Editorial reading refinement: retain exact-revision validation and existing artwork.
 // Align browser assertion with the revised plain-language answer heading; retain substantive answer checks.
 // Mobile-flow maintenance: exact-revision gates include welcome order, reduced duplicate forms and compact search.
 // Re-run all required gates after adapting the legacy Atlas interaction audit.

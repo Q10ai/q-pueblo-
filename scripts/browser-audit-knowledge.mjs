@@ -160,7 +160,7 @@ try{
   for(const route of ['/v2/kos/history.html','/v2/kos/ai-rights.html','/v2/maps.html']){
    await sp.goto(base+route,{waitUntil:'domcontentloaded'});
    assert.equal(await sp.locator('.qp-story-hero').count(),1);
-   if(route.includes('/kos/'))assert(await sp.locator('.qp-story-subhead').count()>0);
+   if(route.includes('/kos/')){assert(await sp.locator('.qp-story-subhead').count()>0);const thumb=sp.locator('.qp-editorial-reading .qp-editorial-thumb').first();assert(await thumb.count());assert.equal(await thumb.evaluate(e=>getComputedStyle(e).objectFit),'contain');const tb=await thumb.boundingBox();assert(tb&&tb.width>0&&tb.width<=132);}
    assert(await sp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Illustrated story overflow '+route+' '+width);
   }
   assert.equal(await sp.locator('.qp-atlas-view .qp-mode-art').count(),14);
@@ -174,7 +174,7 @@ try{
  const cc=await browser.newContext({viewport:{width,height:850}}),cp=await cc.newPage();
  await cp.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What’s Happening Now current findings'),{waitUntil:'domcontentloaded'});
  await cp.waitForSelector('.qp-current-brief');
- assert.equal(await cp.locator('.qp-current-brief').count(),10);
+ assert.equal(await cp.locator('.qp-current-brief').count(),10);assert.equal(await cp.locator('.qp-current-brief .qp-editorial-thumb').count(),10);
  assert.equal(await cp.locator('#ask-kos-results .qp-followup-form').count(),0);
  assert.equal(await cp.locator('.qp-story-hero').count(),0);
  assert.equal(await cp.locator('#qp-optional-products').evaluate(d=>d.open),false);

@@ -35,11 +35,12 @@
    productContext={question:q,doc:null,related:[],relatedPapers:[],asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:[]};
    if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
    const overview=section('What’s happening in Pueblo');
-   overview.append(el('p','Here are the latest available issue summaries in our published register. Each has its own source date; this is not a live news feed.'));
+   overview.append(el('p','Here are the latest available issue summaries in our published register. Each has its own source date; this is not a live news feed. Pictures are illustrations.'));
    const list=el('div',undefined,'qp-current-briefs');
+   const issueArt={'public-trust-transition-2027':'government','regional-jobs-coordination-2027':'economy','county-budget-2027':'budgets','city-budget-2027':'government','energy-rate-2027':'utility-rates','medicaid-2027':'healthcare','sheriff-staffing-2027':'safety','csac-2027':'community-action','pueblo-west-infrastructure-2027':'water-energy','ai-records-transition-2027':'future'};
    for(const [i,item] of featured.entries()){
     if(!item.publicAnswer?.answer)continue;
-    const card=el('article',undefined,'qp-current-brief');card.append(el('h3',item.title),el('p',item.publicAnswer.answer),el('p','Source edition: '+item.asOf+' · '+item.stateLabel,'micro'));
+    const card=el('article',undefined,'qp-current-brief');const pic=el('img',undefined,'qp-editorial-thumb');pic.src='/assets/subject-icons/'+(issueArt[item.id.split(':').at(-1)]||'research-tools')+'.webp';pic.alt='';pic.width=192;pic.height=192;pic.loading='lazy';pic.decoding='async';card.append(pic,el('h3',item.title),el('p',item.publicAnswer.answer),el('p','Source edition: '+item.asOf+' · '+item.stateLabel,'micro'));
     const detail=el('details');detail.append(el('summary','Evidence and what is still unknown'),el('p',item.publicAnswer.unknown||'See the dated issue research.'));
     const sources=el('ul');for(const src of item.sources||[]){if(window.QPKOSResearch.safeUri(src.url)){const li=el('li');li.append(link(src.url,src.title,true));sources.append(li);}}
     detail.append(sources);card.append(detail);list.append(card);
