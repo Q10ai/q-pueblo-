@@ -1235,3 +1235,130 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .qp-reader-more :is(p,li){overflow-wrap:anywhere;line-height:1.55}
 .qp-reader-more .qp-followup-form{margin:.6rem 0}
 .qp-reader-more a{overflow-wrap:anywhere}
+
+/* December welcome: edge-to-edge atmospheric art, intact logo, framed reading. */
+#home .qp-top-masthead{position:relative;isolation:isolate;width:100%;max-width:none}
+#home .qp-top-masthead::before{content:"";position:absolute;inset:-16px;z-index:-1;background:url("/assets/pueblo-riverwalk-hero.webp") center / cover no-repeat;filter:blur(14px) brightness(.65) saturate(.95)}
+#home .qp-top-masthead picture{width:var(--qp-frame);max-width:1320px}
+#home .hero.qp-welcome-scene{position:relative;isolation:isolate;background:linear-gradient(110deg,#0d1935 35%,#27284b);border-bottom:1px solid #ba9568}
+#home .hero.qp-welcome-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,23,48,.94),rgba(12,23,48,.79)),url("/assets/pueblo-riverwalk-hero.webp") center 55% / cover no-repeat}
+#home .hero .wrap.qp-compact-welcome{padding:1.15rem 0 1.2rem}
+#home .qp-compact-welcome>div{max-width:76ch}
+#home .qp-compact-welcome .eyebrow{font-size:.76rem;color:#f4dbaa;margin-bottom:.5rem;letter-spacing:.045em}
+#home .qp-compact-welcome h1{margin-bottom:.55rem}
+#home .qp-compact-welcome p{margin:.55rem 0;max-width:72ch}
+#home .qp-compact-welcome .qp-home-mission{font-size:.95rem;margin-bottom:0;color:#d5f2ee}
+#home .qp-first-discovery{padding:.85rem 0 .8rem}
+#home .qp-home-linkband>a{flex:1 1 12rem;justify-content:center;text-align:center}
+#home .qp-home-linkband{gap:.45rem;align-items:stretch}
+#home #budget-focus .qp-home-linkband{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){
+ #home .qp-top-masthead picture{width:100%;max-width:360px}
+ #home .hero .wrap.qp-compact-welcome{padding:1rem 0 1.05rem}
+ #home .qp-compact-welcome p{font-size:.95rem;line-height:1.55}
+ #home .qp-compact-welcome .qp-home-mission{font-size:.9rem}
+ #home #budget-focus .qp-home-linkband{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home #budget-focus .qp-home-linkband>a:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+/* Final desktop/mobile balance: background may bleed, content rules may not. */
+#home .qp-top-masthead{height:auto;max-height:none;min-height:0;padding:10px 0 0;border:0}
+#home .qp-top-masthead picture{height:auto;max-width:1320px;margin:0 auto}
+#home .qp-top-masthead picture img{height:auto;width:100%;max-height:300px;object-fit:contain;object-position:center}
+#home .qp-top-masthead::after{content:"";display:block;width:var(--qp-frame);height:2px;background:var(--gold);margin:auto}
+#home header.site{border-bottom:0;box-shadow:none}
+#home header.site .nav-inner{border-bottom:1px solid var(--gold)}
+#home .hero.qp-welcome-scene{border-bottom:0}
+#home .hero .wrap.qp-compact-welcome{border-bottom:1px solid #ba9568}
+#home .hero .wrap.qp-compact-welcome>div:first-child{max-width:none;width:100%;min-width:0}
+#home .hero .wrap.qp-compact-welcome :is(h1,p){max-width:none}
+#home .hero .wrap.qp-compact-welcome p:not(.eyebrow){font-size:1rem;line-height:1.5}
+#home .qp-priority-subjects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem;align-items:stretch}
+#home .qp-priority-subjects>.story-entry{grid-column:span 2;display:grid;grid-template-columns:minmax(0,80px) minmax(0,1fr);gap:.7rem;min-width:0;min-height:0;padding:.8rem;align-items:center}
+#home .qp-priority-subjects>.story-entry:only-child{grid-column:1/-1;grid-template-columns:minmax(0,112px) minmax(0,1fr)}
+#home .qp-priority-subjects>.story-entry:nth-child(3n+1):nth-last-child(2),
+#home .qp-priority-subjects>.story-entry:nth-child(3n+2):last-child{grid-column:span 3}
+#home .qp-priority-subjects>.story-entry:nth-child(3n+1):last-child{grid-column:1/-1}
+#home .qp-priority-subjects .tile-title{font-size:1.12rem;line-height:1.25}
+#home .qp-priority-subjects .tile-description{font-size:.94rem;line-height:1.45}
+#home .qp-priority-subjects .tile-question{font-size:.92rem;line-height:1.4}
+#home #budget-focus .qp-community-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#home #budget-focus .qp-finance-feature{grid-template-columns:minmax(0,108px) minmax(0,1fr);min-height:0;height:auto;align-items:center;gap:.75rem}
+#home #budget-focus .qp-finance-feature>.qp-research-picture{max-width:108px}
+#home #budget-focus .qp-finance-feature>.tile-body{justify-content:center}
+#home .qp-research-feature .qp-research-layout{align-items:center}
+#home .qp-research-feature .qp-research-layout>.qp-research-picture{max-width:128px}
+#home .qp-home-linkband>a{min-width:0}
+@media(max-width:1000px){
+ #home .qp-priority-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .qp-priority-subjects>.story-entry:nth-child(n){grid-column:span 1}
+ #home .qp-priority-subjects>.story-entry:last-child:nth-child(odd){grid-column:1/-1}
+ #home #budget-focus .qp-finance-feature{grid-template-columns:80px minmax(0,1fr)}
+}
+@media(max-width:800px){
+ #home #budget-focus .qp-community-grid{grid-template-columns:1fr}
+ #home .qp-top-masthead picture img{max-height:180px}
+}
+@media(max-width:600px){
+ #home .qp-priority-subjects{grid-template-columns:minmax(0,1fr);gap:.5rem}
+ #home .qp-priority-subjects>.story-entry:nth-child(n){grid-column:1/-1;grid-template-columns:76px minmax(0,1fr);padding:.65rem;gap:.65rem}
+ #home #budget-focus .qp-finance-feature{grid-template-columns:76px minmax(0,1fr)}
+ #home .hero .wrap.qp-compact-welcome p:not(.eyebrow){font-size:.95rem}
+ #home .qp-top-masthead picture img{max-height:165px}
+}
+
+/* All priority sections use the same explicit track count, including singleton stories. */
+#home :is(#regional-priorities,#ai-future) .qp-priority-subjects{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1000px){#home :is(#regional-priorities,#ai-future) .qp-priority-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#home :is(#regional-priorities,#ai-future) .qp-priority-subjects{grid-template-columns:minmax(0,1fr)}#home .hero .wrap.qp-compact-welcome{padding:.8rem 0 .85rem}#home .hero .wrap.qp-compact-welcome p{margin:.4rem 0}}
+
+/* One fine gold frame around the opening; the illustrated atmosphere extends outside it. */
+#home header.site .nav-inner{border-inline:1px solid #d3ad70;border-top:1px solid #d3ad70;border-radius:10px 10px 0 0;padding-inline:.65rem}
+#home .hero .wrap.qp-compact-welcome{border-inline:1px solid #d3ad70;padding-inline:.75rem}
+#home .qp-first-discovery{border:1px solid #d3ad70;border-top:0;border-radius:0 0 10px 10px;padding-inline:.75rem}
+#home .qp-top-masthead::after{background:none;height:0}
+@media(max-width:760px){
+ #home .qp-top-masthead::before{background:linear-gradient(90deg,#0c183b44,transparent,#0c183b44),url("/assets/q-pueblo-approved-logo.jpg") center / cover no-repeat;filter:blur(18px) brightness(.8) saturate(1.05)}
+ #home header.site .nav-inner{padding:.3rem .35rem;min-height:0}
+ #home header.site .nav-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem}
+ #home header.site .nav-links a{font-size:.76rem;padding:.25rem .15rem;min-height:44px;line-height:1.2}
+ #home .hero .wrap.qp-compact-welcome{padding-inline:.65rem}
+ #home .qp-first-discovery{padding:.65rem}
+ #home .qp-first-discovery .qp-reading-shortcuts a{min-height:44px}
+}
+@media(max-width:340px){#home header.site .nav-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the established Q identity in front of the atmospheric extension. */
+#home .qp-top-masthead picture{position:relative;z-index:1}
+#home .qp-top-masthead picture img{filter:drop-shadow(0 4px 9px #050a24a8)}
+#home .qp-top-masthead::before{filter:blur(16px) brightness(.64) saturate(.9)}
+#home .qp-top-masthead{background:#101b3b}
+@media(min-width:761px){#home .qp-top-masthead picture img{max-height:300px}}
+@media(max-width:760px){
+ #home .qp-top-masthead picture img{max-height:165px;filter:drop-shadow(0 3px 9px #060c2ecc)}
+ #home .qp-top-masthead::before{filter:blur(20px) brightness(.69) saturate(.95)}
+ #home .hero .wrap.qp-compact-welcome{padding-block:.65rem}
+ #home .hero .wrap.qp-compact-welcome p:not(.eyebrow){line-height:1.43;margin:.35rem 0}
+}
+
+/* Final color match: navy sky, crisp Q, soft edge continuity without a foreground halo. */
+#home .qp-top-masthead{background:#101a36}
+#home .qp-top-masthead::before{background-image:linear-gradient(180deg,#071b49b3 0%,#101a3633 48%,#101a3680 100%),url("/assets/pueblo-riverwalk-hero.webp");filter:blur(8px) brightness(.82) saturate(.85)}
+#home .qp-top-masthead picture img{filter:none;object-fit:contain;object-position:center;mask-image:linear-gradient(90deg,transparent 0%,#000 2%,#000 98%,transparent 100%)}
+#home .qp-top-masthead picture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#071a483d 0%,#071a4814 9%,transparent 24%);border-radius:0}
+@media(max-width:760px){
+ #home .qp-top-masthead::before{background-image:linear-gradient(180deg,#071b4999,#101a3644 58%,#101a3680),url("/assets/q-pueblo-approved-logo.jpg");filter:blur(10px) brightness(.85) saturate(.88)}
+ #home .qp-top-masthead picture img{filter:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+}
+
+/* Welcome and discovery form one opening frame. Read first, then choose a route. */
+#home .hero .wrap.qp-compact-welcome{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1rem,2.5vw,2.2rem);align-items:center;border:1px solid #d3ad70;border-top:0;border-radius:0 0 10px 10px;padding:1rem clamp(.75rem,2vw,1.4rem)}
+#home .qp-compact-welcome>.qp-first-discovery{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;align-items:start;border:1px solid #d3ad70;border-radius:10px;background:#101b35d9;padding:.85rem;margin:0;box-sizing:border-box}
+#home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+#home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts>a{min-width:0;min-height:44px;font-size:.9rem;padding:.45rem;overflow-wrap:break-word}
+#home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts>a[href="#rrr"]{grid-column:1/-1;background:#3e305e;color:#fff0cc;border-color:#d3ad70}
+#home .qp-compact-welcome .qp-first-discovery .qp-subject-jump label{font:700 1.3rem/1.25 Georgia,serif;color:#ffe5b0}
+@media(max-width:1000px){
+ #home .hero .wrap.qp-compact-welcome{grid-template-columns:minmax(0,1fr);gap:.75rem;padding:.8rem}
+ #home .qp-compact-welcome>.qp-first-discovery{padding:.65rem}
+}

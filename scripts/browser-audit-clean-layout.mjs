@@ -9,16 +9,37 @@ try{for(const width of [360,390,768,1440,1920]){
  const frame=await page.evaluate(()=>{
   const box=s=>{const e=document.querySelector(s),b=e?.getBoundingClientRect();return b?{x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}:null};
   const img=document.querySelector('.qp-top-masthead img'),banner=box('.qp-top-masthead'),art=box('.qp-top-masthead img');
-  return {banner,art,nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+  return {banner,art,background:getComputedStyle(document.querySelector('.qp-top-masthead'),'::before').backgroundImage,openingBorders:['header.site .nav-inner','.qp-compact-welcome','.qp-first-discovery'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.borderLeftWidth,c.borderRightWidth]}),welcomeText:document.querySelector('.qp-compact-welcome').innerText,welcomeOrder:!!(document.querySelector('.qp-compact-welcome>div').compareDocumentPosition(document.querySelector('.qp-first-discovery'))&Node.DOCUMENT_POSITION_FOLLOWING),nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),welcomeCopy:box('.qp-compact-welcome>div'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
  });
  assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
- assert(frame.banner.h<=246,'Masthead uses too much vertical space at '+width+': '+frame.banner.h);
- for(const k of ['nav','welcome','discovery','needs','prompt','contacts']){
-  assert(frame[k]&&Math.abs(frame[k].x-frame.banner.x)<=2&&Math.abs(frame[k].right-frame.banner.right)<=2,'Shared frame mismatch: '+k+' at '+width);
+ assert(frame.banner.h<=313,'Masthead uses too much vertical space at '+width+': '+frame.banner.h);
+ for(const k of ['nav','welcome','needs','prompt','contacts']){
+  assert(frame[k]&&Math.abs(frame[k].x-frame.welcome.x)<=2&&Math.abs(frame[k].right-frame.welcome.right)<=2,'Shared content frame mismatch: '+k+' at '+width);
  }
- assert(frame.topic.h>=47&&frame.topic.bottom<650,'Direct subject selector must be readable and near the top');
- assert(frame.welcome.h<180,'Welcome consumes too much vertical space');
+ assert(frame.banner.w>=width-3&&frame.background.includes(width<=760?'q-pueblo-approved-logo.jpg':'pueblo-riverwalk-hero.webp'),'Extended atmospheric background missing');
+ assert(frame.welcomeOrder&&frame.welcomeText.includes('Pueblo’s story')&&frame.welcomeText.includes('people in control'),'Welcoming regional narrative and mission must precede search');
+ assert(frame.topic.h>=47&&frame.topic.bottom<950,'Direct subject selector must remain accessible near the beginning');
+ assert(frame.welcomeCopy.h<(width<=1000?470:310),'Welcome copy consumes excessive vertical space at '+width+': '+frame.welcomeCopy.h);
+ assert(frame.discovery.x>=frame.welcome.x&&frame.discovery.right<=frame.welcome.right+1,'Ask Q panel must stay inside the welcome frame');
+ assert(width>1000?frame.discovery.x>=frame.welcomeCopy.right&&frame.discovery.y<frame.welcomeCopy.bottom:frame.discovery.y>=frame.welcomeCopy.bottom,'Ask Q must be beside the introduction on desktop and below it on mobile');
+ assert.equal(await page.locator('.qp-first-discovery a[href="#rrr"]').count(),1,'Direct Ask Q shortcut next to welcome');
+ assert(frame.openingBorders.every(b=>b.every(v=>parseFloat(v)>=1)),'Aligned opening frame missing');
  assert(frame.overflow<=3,'Horizontal page overflow at '+width);
+ const balance=await page.evaluate(()=>{
+  const rect=e=>e.getBoundingClientRect();
+  return [...document.querySelectorAll('#home .qp-priority-subjects,#home #budget-focus .qp-community-grid,#home #budget-focus .qp-home-linkband')].map(group=>{
+   const box=rect(group),rows=[];
+   for(const el of [...group.children].filter(e=>rect(e).width>0)){
+    const r=rect(el);let row=rows.find(x=>Math.abs(x.top-r.top)<3);
+    if(!row){row={top:r.top,left:r.left,right:r.right};rows.push(row);}
+    row.left=Math.min(row.left,r.left);row.right=Math.max(row.right,r.right);
+   }
+   return {id:group.closest('section')?.id,rows:rows.map(r=>({leftGap:r.left-box.left,rightGap:box.right-r.right}))};
+  });
+ });
+ console.log('ROW_BALANCE',width,JSON.stringify(balance));
+ assert(balance.length>=5&&balance.every(g=>g.rows.every(r=>Math.abs(r.leftGap)<=3&&Math.abs(r.rightGap)<=3)),'Incomplete card row at '+width+': '+JSON.stringify(balance));
+
  // No orphaned third-width card or image-above-copy in the editorial reading flow.
  const cards=await page.evaluate(()=>{
   const rect=e=>e.getBoundingClientRect();
