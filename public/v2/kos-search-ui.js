@@ -145,7 +145,7 @@
    const expired=typeof row.reviewDue==='string'&&today>row.reviewDue;
    const detail=el('details');detail.open=!expired;detail.append(el('summary',row.title+' — '+(expired?'Last known: ':'')+row.state.toLowerCase().replaceAll('_',' ')));
    detail.append(el('p',row.change),el('p','Still unknown: '+row.unknown),el('p','Possible next step: '+row.leap));
-   detail.append(el('p',expired?'Last known as of '+(row.sourceCheck||utm.edition)+'; review date passed '+row.reviewDue:today===row.reviewDue?'Review due today: '+row.reviewDue:'Review due: '+row.reviewDue,'micro'));
+   detail.append(el('p',expired?'Last known as of '+(row.sourceCheck||utm.edition)+'; review date passed '+row.reviewDue:today===row.reviewDue?'Review due today: '+row.reviewDue:'Recheck due: '+row.reviewDue,'micro'));
    const p=el('p');p.append(link('/v2/kos/kos.html#'+(/^delta-[a-z0-9-]+$/.test(row.anchor||'')?row.anchor:'delta-'+row.id),'Read dated evidence and source links'));detail.append(p);(expired?archive:sec).append(detail);
   }
   if(archive.children.length>1)sec.append(archive);
