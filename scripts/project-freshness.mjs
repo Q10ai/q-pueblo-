@@ -16,9 +16,13 @@ export function projectFreshness({stageRoot,read,write}){
  if(!/^\/v2\/data\/qp-update-to-moment-\d{4}-\d{2}-\d{2}\.json$/.test(idx.latest))throw Error('Invalid update edition route');
  const updates=get(idx.latest.slice(1));
  const extra=[
+ ['v2/data/qp-mycolorado-cybersecurity-2026-11-30.json','/v2/research/mycolorado-cybersecurity-2026-11-30.html',['ai-rights','ai','governance'],'myColorado cybersecurity incident'],
+ ['v2/data/qp-pura-finance-2026-11-30.json','/v2/research/pura-finance-2026-11-30.html',['money','economy','governance'],'PURA December 1 meeting and finances'],
+ ['v2/data/qp-pueblo-west-finance-2026-11-30.json','/v2/research/pueblo-west-finance-october-2026.html',['money','water','governance'],'Pueblo West October financial report'],
+ ['v2/data/technology-dependencies-2026-11-30.json','/v2/research/technology-independence-2026-11-30.html',['ai','money','infrastructure','ai-rights'],'Regional technology dependencies'],
  ['v2/rye-mountain-park.v1.json','/v2/rye-mountain-park.html',['environment','safety','places']],
  ['v2/ll-infrastructure-financing.v1.json','/v2/ll-infrastructure-financing.html',['money','infrastructure','economy']]
- ].filter(([p])=>fs.existsSync(path.join(stageRoot,p))).map(([p,route,subjects])=>{const r=get(p);return {id:'research:'+p,kind:'research',title:r.displayTitle||r.title,asOf:r.asOf||r.edition,reviewDue:r.reviewDue,route,subjects};});
+ ].filter(([p])=>fs.existsSync(path.join(stageRoot,p))).map(([p,route,subjects,title])=>{const r=get(p);return {id:'research:'+p,kind:'research',title:title||r.displayTitle||r.title,asOf:r.asOf||r.edition,reviewDue:r.reviewDue,route,subjects};});
  const records=createFreshnessRecords(watch,updates,extra);
  write('v2/data/qp-freshness.v1.json',JSON.stringify({schema:'qp.evidence-freshness.v1',timezone:'America/Denver',policy:'Review due dates are inclusive. After that date, the information becomes last known, never automatically false, canceled or resolved. Source checks, event deadlines and effective dates are different. Historical evidence remains available.',records},null,2)+'\n');
  const routes=['v2/now.html',...fs.readdirSync(path.join(stageRoot,'v2/kos')).filter(x=>x.endsWith('.html')).map(x=>'v2/kos/'+x)];

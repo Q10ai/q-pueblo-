@@ -1,0 +1,197 @@
+Public research and learning · November 30, 2026 · General guidance, local contracts unverified
+
+Who controls Pueblo’s technology?
+
+The answer: A technology purchase should be judged by whether it delivers reliable service at a reasonable lifetime cost while preserving lawful control of records, decisions and recovery. A low initial price is not enough. A managed provider can be a good choice when responsibilities and exit rights are clear and tested.
+
+Why this matters here
+
+New local evidence: FUJIFILM’s Pueblo facility describes SAP maintenance workflows; CDOT documents a statewide SAP migration proposal. The City and County have documented Tyler and Workday systems. Read the SAP case study, technology register and contract review tools.
+
+The City of Pueblo describes its use of OpenGov for electronic bidding and vendor management. This establishes a purchasing workflow, not a finding of harmful dependence. City bid results are preliminary; a solicitation, award, signed contract and payment are not interchangeable. See sources 1–3.
+
+No evidence reviewed for this guide establishes that Pueblo City, County, schools, utilities or hospitals use RISE with SAP, are trapped in a contract, have experienced a vendor-related outage or have violated any law. Their contracts and operational evidence must be evaluated separately.
+
+City and County: budget, payroll, permits, records and public services.
+
+Schools and healthcare: continuity, student and patient privacy, accessibility and authorized human oversight.
+
+Utilities, transportation and emergency services: reliable delivery, safe fallback and tested recovery.
+
+Businesses and households: usable exports, cancellation terms, cost changes and backup access.
+
+Research: technology independence and recoverable public services
+
+Abstract
+
+This review examines vendor dependence as a technical, contractual, operational and financial risk. It compares the advantages of managed enterprise services with the costs of migration and service interruption. It proposes an evidence-first procurement and recovery review. It is a qualitative framework, not a measurement of current Pueblo systems.
+
+Background and findings
+
+RISE with SAP is an enterprise transformation offering that includes cloud ERP migration and managed operations (sources 4–5). Consolidating operations may reduce complexity for customers, but the ability to replace a provider depends on the specific contract, configuration, staff skills and availability of alternatives. The initiating social-media screenshot raised lock-in concerns; its full video and proposed solution were not available for verification.
+
+Dependence can arise through data, software, hosting, licensing, AI models, memory and archives, identity, knowledge provenance, workflows, infrastructure, switching costs and governance. A usable export is not necessarily a functioning replacement. NIST's cybersecurity framework provides risk and recovery guidance (sources 6–7). EU cloud-switching provisions are a comparative policy example, not a finding of applicable Colorado law (source 8).
+
+Options and tradeoffs
+
+Option Benefit Risk or cost
+
+Stay with existing provider Continuity and familiar workflows Renewal exposure and dependency
+
+Renegotiate contract Clearer export, support and exit terms Negotiation cost; terms may not improve
+
+Phased migration Test critical functions before cutover Parallel costs and complexity
+
+Replace or self-host Potentially greater control Staffing, support, security and migration obligations
+
+Best-supported default: preserve service continuity, obtain the actual agreement, compare whole-life costs, and test an authorized recovery path before deciding whether to switch. No blanket recommendation to abandon any provider is supported.
+
+30 practical checks for residents, institutions and businesses
+
+These are educational checks, not a completed local audit. For each, record the document, date, responsible party and status (verified, partial, missing or not applicable).
+
+1–5 · Ownership and control
+
+Identify who legally owns records, metadata and attachments; request the contract and data-processing terms.
+
+Check whether exports include usable schemas, field definitions and relationships, not just PDFs.
+
+Determine who controls administrator identities, credentials and encryption keys; do not publish sensitive configuration.
+
+Check whether public employees retain a lawful manual override for essential services.
+
+Document whether records remain accessible after cancellation, insolvency or account suspension.
+
+6–10 · Contract and purchasing
+
+Compare the solicitation, evaluation, award, signed contract, amendments and invoices; they establish different stages.
+
+Identify renewal dates, automatic renewal provisions and cancellation notice periods.
+
+Check termination assistance, data export fees and migration obligations.
+
+Review subcontractors, cloud-hosting dependencies and incident notification commitments.
+
+Check intellectual property and licensing rights, including rights to reuse integrations and documentation.
+
+11–15 · Money and staffing
+
+Compare acquisition, subscription, support, training, integration and maintenance costs.
+
+Include parallel operation, replacement, conversion, staff time and disposal in lifecycle comparisons.
+
+Separate committed spending from actual invoices and payments.
+
+Compare managed-service savings against the cost of maintaining independent recovery capacity.
+
+Ask who is responsible for testing continuity and whether the budget provides for it.
+
+16–20 · Resilience and safety
+
+Maintain an authorized, appropriately protected independent backup of essential records.
+
+Test restoration to a clean, independent environment; a backup alone is not a recovery receipt.
+
+Define acceptable downtime and data-loss windows by service and verify them in exercises.
+
+Plan safe manual service continuity, including for people who cannot use digital channels.
+
+Identify single points of failure across identity, network, software, hosting and support.
+
+21–25 · AI and accountability
+
+Document what the AI actually does and which decisions require human approval.
+
+Check whether inputs or outputs are retained or used for training and what controls apply.
+
+Require understandable correction and appeal routes where AI affects people.
+
+Evaluate model replacement, prompt and workflow portability and independent evaluation.
+
+Record provenance, dates, model versions and evidence gaps without exposing personal data.
+
+26–30 · Public oversight and alternatives
+
+Use the City of Pueblo purchasing portal to locate relevant solicitations and awards; request disclosable contracts when needed.
+
+Ask separately about City, County, school districts, utilities and other entities; do not assume they share systems or legal duties.
+
+Compare staying, renegotiating, phased migration and replacement on cost, service continuity and rights.
+
+Consider open-source alternatives only after license, security, staffing, compatibility and support review.
+
+Report missing or withheld evidence as unknown, not misconduct; respect lawful privacy and security exemptions.
+
+Records request starting point: Please provide disclosable copies of the relevant solicitation, award, executed contract and amendments, renewal and termination terms, price schedules, and records of expenditures, with dates and responsible offices. Please identify any withheld portions and applicable legal basis. Do not request passwords, keys, sensitive technical configurations or personal records.
+
+Compare technology costs
+
+Illustrative nominal totals only; not a bid, forecast or Pueblo expenditure. Enter comparable estimates for each option over the same time horizon. Leave unavailable amounts blank; missing data prevents a total. No data is submitted or saved.
+
+Years (1–30) Stay with provider One-time implementation or conversion ($) Annual service, staffing and maintenance ($) One-time transition and parallel running ($) End-of-period exit and recovery provision ($) Change provider One-time implementation or conversion ($) Annual service, staffing and maintenance ($) One-time transition and parallel running ($) End-of-period exit and recovery provision ($) Compare costs Enter known estimates for both options, including explicit zeros where appropriate.
+
+Formula: implementation + years × annual cost + transition + exit provision. Discounting, inflation, taxes, uncertainty and service quality are not modeled. Do not use this tool as the only basis for procurement.
+
+The calculator requires JavaScript; use the formula above manually.
+
+Three ways to use the findings
+
+Quick: Ask whether you can retrieve your records and keep essential services running if a provider changes.
+
+Practical: Compare contracts, costs, data formats, accountable owners and recovery tests with the checklist.
+
+Technical: Document dependencies, data classification, export formats, recovery time and recovery point objectives, service fallback, portability tests and evidence provenance.
+
+Open-source learning candidates
+
+OpenTofu (infrastructure definitions), Velero (Kubernetes recovery), OpenTelemetry (observability), ERPNext , Odoo and Apache OFBiz (enterprise software). These are research candidates, not tested or endorsed Pueblo solutions.
+
+Connected Q Pueblo subjects
+
+Governance and accountability
+
+Public money and finance
+
+AI and Pueblo’s future
+
+AI rights and governance
+
+Infrastructure
+
+Pueblo AI-era readiness
+
+Sources and evidence boundaries
+
+Source pages reviewed November 30, 2026. Recheck local documents before drawing conclusions; proposed next review December 30, 2026. No site-wide audit or legal determination has been performed.
+
+City of Pueblo — Purchasing — City procurement portal and vendor-management process; not proof of any specific contract.
+
+City of Pueblo — Bid results — Preliminary bid-opening results are subject to review.
+
+City of Pueblo — Purchasing information and records requests — Official route for purchasing information and records-request resources.
+
+SAP — RISE with SAP — Vendor description of ERP transformation offering, not independent proof of lock-in.
+
+SAP — Managed cloud operations — Vendor description of managed services.
+
+NIST — Cybersecurity Framework resources — Risk management, supply chain and recovery guidance.
+
+NIST — Ransomware risk management profile — Security and recovery guidance, not evidence of a local incident.
+
+European Commission — Data Act explained — International comparison on cloud switching; not asserted to govern Pueblo.
+
+Original source links
+OpenTofu: https://github.com/opentofu/opentofu
+Velero: https://github.com/vmware-tanzu/velero
+OpenTelemetry: https://github.com/open-telemetry/opentelemetry-specification
+ERPNext: https://github.com/frappe/erpnext
+Odoo: https://github.com/odoo/odoo
+Apache OFBiz: https://github.com/apache/ofbiz-framework
+City of Pueblo — Purchasing: https://www.pueblo.us/105/Purchasing
+City of Pueblo — Bid results: https://www.pueblo.us/502/Bid-Results
+City of Pueblo — Purchasing information and records requests: https://www.pueblo.us/1737/Information
+SAP — RISE with SAP: https://www.sap.com/products/erp/rise.html
+SAP — Managed cloud operations: https://www.sap.com/products/erp/rise/managed-cloud-services.html
+NIST — Cybersecurity Framework resources: https://csrc.nist.gov/Projects/cybersecurity-framework/Filters
+NIST — Ransomware risk management profile: https://csrc.nist.gov/pubs/ir/8374/r1/final
+European Commission — Data Act explained: https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained

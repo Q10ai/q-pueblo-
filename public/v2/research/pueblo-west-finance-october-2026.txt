@@ -1,0 +1,104 @@
+Living research · November 30, 2026 · October 31 reporting cutoff
+
+Is Pueblo West spending within its budget?
+
+The answer so far: A District-attributed preview supplied to Q Pueblo reports $44.55 million in revenue and $41.74 million in expenditures through October 31, a positive aggregate difference of $2.81 million. It reports 45.5% of the $91.7 million adopted budget spent. These figures are unaudited; the detailed packet was not retrievable, and the board's November 30 G-2 disposition is unconfirmed. Neither the aggregate difference nor spending below budget establishes fund-level solvency or free cash.
+
+Financial snapshot
+
+District-reported figures, rounded Measure Amount
+
+Adopted budget $91.70M
+
+YTD revenue $44.55M
+
+YTD spending $41.74M
+
+Calculated difference +$2.81M
+
+Unspent original budget $49.96M
+
+The last amount is remaining original budget authority by subtraction, not necessarily cash or savings. Amended appropriations, transfer treatment, project timing and obligations require reconciliation.
+
+Major funds reported Fund YTD spending
+
+Water $16.10M
+
+General $14.12M
+
+Wastewater $5.45M
+
+Fire sales tax $3.05M
+
+Capital projects $2.10M
+
+Other / not itemized (calculated) Approx. $0.92M
+
+The announcement lists major funds, so the $920,000 difference is a reconciliation question, not evidence of missing money. Water and wastewater together account for about 51.6% of reported spending. Enterprise and governmental resources must be evaluated separately, including restrictions and interfund transfers.
+
+What October payments funded
+
+Selected payments reported in the preview Purpose Amount
+
+Water lease $1,400,000
+
+Frying Pan–Tenderfoot water main $663,755
+
+Purcell Boulevard water work $99,349
+
+Wastewater infiltration and inflow study $82,170
+
+Wastewater UV upgrade $44,386
+
+Highlighted total $2,289,660
+
+All reported October payments Approx. $4.41M
+
+A payment is not proof of completion or lifecycle value. Identify contracts, counterparties, quantities, dates, procurement, deliverables and remaining commitments. Monthly payments and YTD expenditures may follow different accounting bases; do not add them.
+
+Historical baseline: 2025 ACFR
+
+The official 2025 annual report, printed page 5, shows the General Fund ending at $10,253,619, down $2,494,242 from $12,747,861; total governmental fund balance increased to $26,178,098. General Fund transfers out were $5,691,822; the Capital Projects Fund received $5,595,168. The General Fund decline therefore cannot be interpreted in isolation.
+
+Printed page 54 reports Water Fund capital outlay of $6,985,530 against $32,570,595 budgeted, a $25,585,065 variance. The variance alone does not establish whether projects were delayed, canceled or delivered more cheaply.
+
+The independent auditor's unmodified opinion includes a restatement emphasis on page viii referring to Note 18. In the available report, Note 18 on page 46 covers subsequent events. The district or auditor can clarify the intended note and financial effect of any restatement. This is a document clarification, not evidence of wrongdoing.
+
+Read the official 2025 ACFR (selected pages visually checked November 30, 2026).
+
+Year-end sensitivity analysis
+
+Illustration only: if November–December revenue and expenditure equal twice the ten-month averages, additional revenue is $8.91M and spending $8.348M. The aggregate year-end difference would be $3.372M. With the same revenue and an additional $5M, $10M or $20M in spending above that baseline, the differences would be −$1.628M, −$6.628M and −$16.628M. These are not predictions or legal deficit determinations; lawful reserve-funded capital expenditure is possible.
+
+What this means for residents
+
+Future utility rates, staffing, infrastructure and road decisions require fund-level financing, cost-of-service analysis, household impacts, and adopted decisions. The previously supplied three-position proposal totaled $219,700 per year including estimated benefits; it is a proposal, not an established hire or adopted cost. At that constant estimate, five years would be $1,098,500 before escalation or changes. Verify the staffing motion and rate hearing from district records before relying on dates or outcomes.
+
+The District and County have distinct authorities; a positive District-wide difference neither resolves County budget pressure nor establishes that enterprise money can be redirected to county or general services.
+
+Open evidence and improvements
+
+Reconcile October fund balances, amended appropriations, revenue schedules, transfers, encumbrances and reserves.
+
+Confirm November 30 G-2 board disposition and payment details.
+
+Follow lease terms, capital project scopes, financing and service outcomes.
+
+Match proposed 2027 staffing and utility rates to approved budgets and rate schedules.
+
+Clarify the audit note reference; preserve any correction as a new dated edition.
+
+Useful reporting improvements include fund-level budget-to-actual dashboards, a contract-to-payment register, a capital project schedule, a rolling reserve forecast and an affordability analysis. These are suggested options, not adopted policy.
+
+Sources and connected research
+
+District meeting packet directory — supplied link; October packet not retrieved. District budget and audit archive — follow-up starting point, not independently rechecked this edition.
+
+Pueblo West infrastructure watch · Public money and finance · Water · County budget · Follow the Money · Machine-readable evidence record
+
+Review cue: December 15, 2026. This does not schedule automatic monitoring or invalidate the historical record. Q Pueblo provides source-linked research; institutions retain authority and original records, and residents decide whether to contact them.
+
+Original source links
+Read the official 2025 ACFR: https://www.pueblowestmetro.us/ArchiveCenter/ViewFile/Item/114
+District meeting packet directory: https://cleargov.com/colorado/pueblo/metropolitan-district/pueblo-west/dashboards/2933/2026-board-of-director-meeting-videos,-minutes,-and-packets
+District budget and audit archive: https://www.pueblowestmetro.us/548/Budget-and-Annual-Financial-Reports

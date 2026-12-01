@@ -96,6 +96,11 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:pueblo-west-finance-october-2026':["money:1","money:5","water:5","governance:12"],
+ 'paper:regional-fiscal-2026-11-30':["money:1","money:5","money:7","governance:2","governance:12"],
+ 'paper:technology-independence-2026-11-30':["ai:8","ai-rights:1","ai-rights:6","money:4","money:9","infrastructure:5"],
+ 'paper:sap-pueblo-2026-11-30':["economy:2","ai:8","money:9","infrastructure:5"],
+ 'paper:data-centers-2026-11-30':["economy:7","economy:8","water:2","energy:4","infrastructure:7","money:8","governance:4"],
  'paper:ecoasis-2026-11-30':["agriculture:2","agriculture:3","agriculture:5","economy:7","economy:8","energy:4","water:2","infrastructure:7"],
  'paper:regional-resource-economy-2026-11-30':["economy:7","economy:8","economy:9","water:2","energy:4","infrastructure:8","money:8"],
  'paper:cccap-pueblo-2026-11-30':["education:1","social:3","money:3","economy:1"],

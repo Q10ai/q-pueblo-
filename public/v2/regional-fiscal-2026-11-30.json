@@ -1,0 +1,583 @@
+{
+  "schema": "qp.regional-fiscal.research.v1",
+  "id": "QP-REG-FISCAL-20261130",
+  "version": "1.0.0",
+  "asOf": "2026-11-30",
+  "title": "Pueblo at a financial crossroads: what we own, what we owe, how we got here, and how we recover as a region",
+  "status": "editorial review pending; not deployed",
+  "predecessors": [
+    "/v2/fiscal-recovery-2026-11-28.html",
+    "/regional-financial-transition.html"
+  ],
+  "provenance": "Consolidated November 30 conversation article and prior QPueblo editions. No fresh primary-document verification in repository integration. Directory URLs are discovery paths when exact documents not available.",
+  "sources": {
+    "S1": {
+      "title": "Pueblo County preliminary 2027 budget",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget"
+    },
+    "S2": {
+      "title": "County October budget presentation",
+      "url": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf"
+    },
+    "S3": {
+      "title": "County financial update",
+      "url": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Financial%20Update%20Final.pdf"
+    },
+    "S4": {
+      "title": "County ACFR archive, 2021–2024",
+      "url": "https://pueblocounty.gov/budget-and-finance-department/annual-comprehensive-financial-report-acfr"
+    },
+    "S5": {
+      "title": "County financial stabilization priorities",
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working"
+    },
+    "S6": {
+      "title": "November 5 financing meeting summary (secondary)",
+      "url": "https://citizenportal.ai/articles/11882404/Pueblo-County/Colorado/BOCC-authorizes-up-to-37-million-in-leasepurchase-financing-split-into-two-series-to-reimburse-jail-costs-fund-capital-projects"
+    },
+    "S7": {
+      "title": "Colorado Legislative Council salary schedule",
+      "url": "https://content.leg.colorado.gov/publications/2026-and-2027-salaries-elected-county-officials"
+    },
+    "S8": {
+      "title": "Colorado compensation statute (republication)",
+      "url": "https://law.justia.com/codes/colorado/title-30/compensation-fees/article-2/section-30-2-102/"
+    },
+    "S9": {
+      "title": "Undersheriff recruitment",
+      "url": "https://www.governmentjobs.com/jobs/5559573-0/undersheriff"
+    },
+    "S10": {
+      "title": "City finance records",
+      "url": "https://www.pueblo.us/92/Finance"
+    },
+    "S11": {
+      "title": "Pueblo West budgets and annual financial reports",
+      "url": "https://www.pueblowestmetro.us/548/Budget-and-Annual-Financial-Reports"
+    },
+    "S12": {
+      "title": "Pueblo West water and sewer rates",
+      "url": "https://www.pueblowestmetro.us/1639/Water-Sewer-Rates"
+    },
+    "S13": {
+      "title": "District 60 transparency",
+      "url": "https://www.pueblod60.org/departments/business-services/financial-transparency"
+    },
+    "S14": {
+      "title": "District 70 transparency",
+      "url": "https://www.district70.org/district-information/district-departments/business-services/financial-transparency"
+    },
+    "S15": {
+      "title": "Pueblo Water financials",
+      "url": "https://pueblowater.org/our-board/financials/"
+    },
+    "S16": {
+      "title": "Library district November preliminary 2027 budget",
+      "url": "https://www.pueblolibrary.org/sites/default/files/2026-11/2027_preliminary_budget_-_november_update.pdf"
+    },
+    "S17": {
+      "title": "Census QuickFacts Pueblo County",
+      "url": "https://www.census.gov/quickfacts/pueblocountycolorado"
+    },
+    "S18": {
+      "title": "GFOA general fund reserve guidance",
+      "url": "https://www.gfoa.org/materials/fund-balance-guidelines-for-the-general-fund"
+    },
+    "S19": {
+      "title": "County transparency",
+      "url": "https://county.pueblo.org/budget-and-finance-department/opengov"
+    }
+  },
+  "records": [
+    {
+      "id": "RF-01",
+      "title": "Executive summary",
+      "entity": "All regional entities",
+      "text": "County proposed reductions $9.81M; marijuana receipts down about 62% from 2021 to 2025; 2024 governmental long-term liabilities reported at $440.39M including pension and financing adjustments. City original 2027 proposal draws $7.2M of reserves; Pueblo West 2025 audited General Fund fell $2.49M while combined governmental balances rose. Library draft 2027 balance falls about $705,000 after a capital transfer. These are not equivalent crises or additive deficits.",
+      "sourceIds": [
+        "S1",
+        "S4",
+        "S10",
+        "S11",
+        "S16"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-02",
+      "title": "County budget",
+      "entity": "Pueblo County",
+      "text": "Preliminary resources $122,666,601; spending before reduction $131,213,309; reported gap $8,546,709; target $9,811,472; after reductions $121,401,837; reported surplus $1,264,763. Exact displayed subtraction differs by $1 in places; retain reported amounts pending worksheets. Projected ending budgetary balance 2026 $897,048, 2027 $2.16M. Opening assumptions include $7M asset sales and $15M financing; neither is recurring revenue. Projected 2027 balances: Road and Bridge −$5.10M; Human Services −$499,129; Retirement $394,603; excess marijuana $938,692. Budgetary balances are not unrestricted cash.",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-03",
+      "title": "15% reduction and department exposure",
+      "entity": "Pueblo County",
+      "text": "The prior chat's detailed-book extract gives eligible personnel base $65,409,813 (15% ≈ $9,811,472); October presentation instead lists $66.96M. Keep both versions and resolve the worksheet discrepancy. Targets are dollar targets, not uniform percentages of total department costs or headcount. Reported reductions: sheriff $4.89M; DA $838,502; facilities $678,116; clerk $603,318; planning $486,486; IT $484,447; assessor $290,784; HR $256,038; parks $248,512; finance $178,099; attorney $177,003; treasurer $172,500; administrative operations $121,364; coroner $116,156; CSU extension $105,475; commissioners $63,593; fleet $51,241; correctional services $47,949. These are rounded or draft allocations, not a final layoff list. Sheriff target roughly half; later reports may reflect a different scope.",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-04",
+      "title": "Marijuana revenue",
+      "entity": "Pueblo County",
+      "text": "Reported annual receipts in millions: 2019 6; 2020 13.7; 2021 14.3; 2022 9.3; 2023 7.9; 2024 6.6; 2025 5.4 (unaudited in presentation). Peak-to-2025 difference $8.9M or 62.2% using rounded endpoints. Some tax streams are restricted. The prior ACFR review links part of marijuana sales taxes to Series 2022A repayment; confirm precise pledge and coverage in financing instruments. Decline was observable before 2026, but does not alone explain the General Fund gap.",
+      "sourceIds": [
+        "S3",
+        "S4"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-05",
+      "title": "COVID funding",
+      "entity": "Pueblo County",
+      "text": "Prior ACFR extracts report ARPA award $32,714,388; 2022 eligible project expenditure approximately $3.69M; 2024 approximately $7.34M ($5.83M projects and $1.51M capital). Water systems and enterprise software appear in historical project discussions. Reconcile all award years, obligations, expenditure categories, remaining funds and future operating costs; do not infer permanent staffing or misconduct merely from receipt of temporary funds.",
+      "sourceIds": [
+        "S1",
+        "S4"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-06",
+      "title": "Capital and lifecycle",
+      "entity": "Pueblo County",
+      "text": "Governmental capital expenditures approximately $10.9M (2021), $21.2M (2022), $36.8M (2023), $118.85M (2024); debt payments approximately $19.83M in 2024. A construction peak is not proof individual projects ran over budget. Track purchase, financing, staffing, insurance, utilities, maintenance, replacement, rehabilitation and disposition by asset.",
+      "sourceIds": [
+        "S3",
+        "S4"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-07",
+      "title": "Long-term liabilities",
+      "entity": "Pueblo County",
+      "text": "2024 ACFR Note H prior extract: COP principal $264.4M (series 2009A $21.34M; 2019 $10.685M; 2021A $50.145M; 2021B $1.815M; 2022A $126.355M; 2023A $54.06M). Carrying value about $270.56M with net premiums/discounts. Pension $145.52M; absences $9.35M; OPEB $6.01M; subscription obligations $3.93M; financed purchases $2.88M; claims $2.15M. Reported total $440,392,657; rounded components approximate. Earlier $434.24M synthesis omitted net financing adjustments; preserve historical edition. Liabilities are not all debt principal or current bills.",
+      "sourceIds": [
+        "S4"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-08",
+      "title": "Additional financing",
+      "entity": "Pueblo County",
+      "text": "November 5 secondary meeting summary reports authorization up to $37M: up to $24M detention reimbursement and $13M capital, possible maturity 2056. Authorization is not issuance or cash. Obtain signed resolution, closing, rate, security and annual debt service; reconcile earlier $15M assumption.",
+      "sourceIds": [
+        "S6",
+        "S1"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-09",
+      "title": "Budget compliance and audit",
+      "entity": "Pueblo County",
+      "text": "Prior 2024 ACFR Note B extract identifies expenditures exceeding budget: sheriff $2,857,720; assessor $690,285; employee retirement $787,081; developmental disabilities $2,652; sum $4,337,738. Marijuana Excise Tax Fund negative $812,047. These are accounting findings, not misconduct determinations. County describes accounting close, reconciliation and advisory assistance; separate advisory costs from independent audit. Updated 2025 audit and 2026 actuals remain needed.",
+      "sourceIds": [
+        "S4",
+        "S5"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-10",
+      "title": "Operating pressures",
+      "entity": "Pueblo County",
+      "text": "Reported 2023–25 increases: gross health claims/admin $2,474,379; detention medical $1,238,235; insurance $690,917; detention overtime $666,140; facilities $622,363; utilities $263,799; sum $5,955,833. Different periods and categories cannot simply be added to marijuana loss as causal attribution. Model offsets, overtime, reimbursements and service effects.",
+      "sourceIds": [
+        "S3"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-11",
+      "title": "Elected compensation and administration",
+      "entity": "Pueblo County",
+      "text": "Category I-A state salary schedule: commissioners and several offices $150,991 for terms beginning 2024–25, $158,669 for terms beginning 2026–27; sheriff $192,155 and $201,926. Approximately 5.1% difference, not a verified incumbent raise. C.R.S. 30-2-102 generally restricts midterm changes; smaller-county voluntary provision does not include I-A; obtain legal review. Commissioners office: 2025 actual $991,563, 2026 budget $956,546, 2027 preliminary $1,009,500, proposed cut $63,593, after $945,907 (6.3% versus preliminary, 1.1% versus 2026). Exact line-level cuts and individual payroll unconfirmed.",
+      "sourceIds": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-12",
+      "title": "Public safety and staffing",
+      "entity": "Pueblo County",
+      "text": "Undersheriff posting Nov 23 lists monthly $11,300–$12,231, annualized $135,600–$146,772 excluding benefits, deadline Dec 6. May be existing vacancy, not new position. Apply management and frontline review consistently; include workloads, response, overtime, training, retention, detention medical needs and statutory floors. No confirmed layoff count.",
+      "sourceIds": [
+        "S9",
+        "S1"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-13",
+      "title": "Detention and municipal agreement",
+      "entity": "City and County",
+      "text": "Earlier jail tax proposals were rejected; a marijuana tax increase passed in 2019. Rejection of particular tax measures is not a prohibition on every financing mechanism. Confirm ballot text and operational need separately. Reported municipal IGA proposal up to 30 beds at $77.16/day, postponed November 23. Gross 30 × 365 × $77.16 = $844,902; 80% occupancy gross $675,922; illustrative incremental $60/day yields $150,322 before fixed costs. City-to-county transfers are not regional new revenue. Public safety, lawful detention and individual rights must not be subordinated to revenue.",
+      "sourceIds": [
+        "S4",
+        "S10"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-14",
+      "title": "Properties and preservation",
+      "entity": "City and County",
+      "text": "Former Wells Fargo 201 W 8th reportedly acquired December 2020 for about $5.5M; city appropriations roughly $4M may overlap acquisition/remodeling/relocation and financing. Do not add without transaction records. City former PBR purchase $7M, financing authority up to $9.1M reported; distinguish city property from county obligations. Heritage Museum disposition is a separate research lead; include historic preservation, education, tourism and alternative use. Obtain executed contracts, title, appraisals, collateral and maintenance.",
+      "sourceIds": [
+        "S4",
+        "S10"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-15",
+      "title": "City financial picture",
+      "entity": "City of Pueblo",
+      "text": "Original 2027 proposal reportedly projects balance from $34.4M at end 2026 to $27.2M end 2027, $7.2M drawdown; frozen positions/no general wage increase in original version. Council adoption reported November 23 with amendments; final adopted schedules not reconciled. Planned reserve use can be intentional. Examine airport leases, procurement, police/fire, detention, buildings and economic incentives separately.",
+      "sourceIds": [
+        "S10"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-16",
+      "title": "Pueblo West",
+      "entity": "Pueblo West Metropolitan District",
+      "text": "October 2026 reported adopted budget $91.7M, YTD spending $41.74M, receipts $44.55M; 45.5% spent. 2025 audited General Fund balance from about $12.75M to $10.25M, decline about $2.49M; combined governmental funds rose $1.09M to $26.18M; capital projects balance up $4.28M. Transfers, compensation and absence of land-sale revenue matter. Outstanding-debt summary about $9.81M includes different obligation types. Reported $207M future infrastructure planning estimate is not immediately payable. Proposed first-tier consumption $2.92 to $3.07/1000 gal; 5000 gal entirely in tier adds $0.75/month excluding other charges. Proposed three positions $70,200/$65,000/$84,500, total $219,700 with benefits. Distinguish enterprise and governmental funds; adoption and scope require current readback.",
+      "sourceIds": [
+        "S11",
+        "S12"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-17",
+      "title": "Education",
+      "entity": "Districts 60 and 70",
+      "text": "D60 adopted FY2026–27 budget prior extract: General Fund ending $18.01M, all reported funds $67.30M, unassigned General Fund −$3.18M. Negative unassigned is not negative total. D70 adoption reported May 26, 2026; detailed figures unresolved. Reconcile enrollment, per-pupil funding, special education, bonds, building utilization, transportation and staffing. Neither is shown to have the same crisis as county.",
+      "sourceIds": [
+        "S13",
+        "S14"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-18",
+      "title": "Water utilities",
+      "entity": "Pueblo Water",
+      "text": "2025 audit and historical budgets are available in source directory. Full debt, rights, capital and rate reconciliation outstanding. Positive operating results do not eliminate replacement needs; capital expenditure does not alone establish insolvency. Track treatment, storage, transmission, distribution, and debt separately.",
+      "sourceIds": [
+        "S15"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-19",
+      "title": "Library district",
+      "entity": "Pueblo City-County Library District",
+      "text": "November preliminary 2027 budget prior extract: revenue $17.44M, expenses $16.00M, capital transfer $2.15M, ending balance $4.93M, decline $704,976. Approximately $1.45M surplus before transfer. A planned capital transfer is not an operating deficit. Include education, workforce, internet and community-service benefits.",
+      "sourceIds": [
+        "S16"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-20",
+      "title": "Households, employees and retirees",
+      "entity": "Regional",
+      "text": "Prior Census estimate median household income $64,010 (2020–24 in 2024 dollars); hypothetical extra $100/mo=$1,200/year ≈1.9% gross median, $200/mo=$2,400≈3.7%. Not actual household bills. Model retiree health plan changes, out-of-pocket cost, workforce transitions, local spending, service impacts and displaced costs; protect privacy, do not infer individual circumstances.",
+      "sourceIds": [
+        "S17"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-21",
+      "title": "Economic development",
+      "entity": "City and region",
+      "text": "Project Tortuga/Little Leaf Farms November 23 reporting indicates $6.17M employment incentives, projected $150M investment, over 200 anticipated jobs. At 200 jobs approx $30,850/job using rounded incentive; not actual realized benefits. Need executed terms, milestones, wage/retention, infrastructure, water, power, subsidy, tax capture and clawbacks. Compare existing business retention, manufacturing, agriculture, transport and adaptive reuse.",
+      "sourceIds": [
+        "S10"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-22",
+      "title": "Existing corrective measures",
+      "entity": "Pueblo County and region",
+      "text": "County describes stabilization policy, advisory support, reconciliations, reductions, reserves, asset sales/financing and capital planning; review exact adopted policy and milestones. Prior reported reserve targets 10% by 2031 and 16.67% by 2034; GFOA guidance generally two months unrestricted general fund operating revenues or expenditures for general-purpose government. Pueblo West utility and road coordination, city purchasing and economic development work also warrant recognition. Announcements are not verified outcomes.",
+      "sourceIds": [
+        "S5",
+        "S18",
+        "S11",
+        "S10"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-23",
+      "title": "Five scenario portfolios",
+      "entity": "Pueblo County",
+      "text": "Illustrative gap $8.546709M. A proposed cuts $9.811472M → $1.264763M. B personnel/admin 3, procurement 2, healthcare 1, facilities/shared 1.5, recurring revenue 1.5 → total 9, balance +0.453291M. C attrition 2, procurement 2, debt service 2, shared 1.5, revenue 1.5 → +0.453291M; financing relief may increase lifetime cost. D one-time asset sale 7 → −1.546709M in first year only if incremental/legal, recurring gap unchanged. E phased recurring improvements 5, then +3, then +2: annual residual −3.546709, −0.546709, +1.453291M under static baseline; bridge needed. Not forecasts or validated savings; deduct overlap, transition costs, timing and service losses.",
+      "sourceIds": [
+        "S1"
+      ],
+      "asOf": "2026-11-30",
+      "status": "illustrative",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-24",
+      "title": "Twenty recovery mechanisms",
+      "entity": "Regional",
+      "text": "Asset inventories; surplus sale/lease; debt-service review; joint procurement; contract renegotiation; administration consolidation; vacancy review; shared fleet; technology licensing; health/insurance; retention/overtime; detention efficiency; preventive maintenance; energy efficiency; grant coordination; business retention; manufacturing; agriculture/food; historic rehabilitation; conservative forecasts/reserves. Some underway; each needs authority, baseline, implementation cost, net savings, service floor and accountability.",
+      "sourceIds": [],
+      "asOf": "2026-11-30",
+      "status": "method or open research",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-25",
+      "title": "Economic and human effects (EE/EH)",
+      "entity": "Regional",
+      "text": "EE: recurring net savings, startup cost, lifetime debt, revenue, employment, business and infrastructure impact. EH: health access, employee/retiree security, affordability, safety, service access and vulnerable populations. No cross-entity double count. Test service continuity and rollback before recommending implementation.",
+      "sourceIds": [],
+      "asOf": "2026-11-30",
+      "status": "method or open research",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-26",
+      "title": "Established fiscal methods",
+      "entity": "Regional",
+      "text": "Structural balance, reserve policy, multiyear forecast, capital planning, lifecycle asset accounting, performance measures, lawful intergovernmental cooperation and independent audits. Compare available reserves with obligations; do not assume restricted funds can transfer.",
+      "sourceIds": [
+        "S18"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-27",
+      "title": "Public information infrastructure",
+      "entity": "Regional",
+      "text": "Maintain entity/fund/date/source/authority and financial state (proposed, authorized, contracted, paid, realized). Cross-link budget, debt, assets, contracts, staffing, public safety, utilities, schools, development and affordability. Track competing explanations, corrections, TTL and unresolved claims. Public-only records; no automatic ledger or twin activation.",
+      "sourceIds": [
+        "S19"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-28",
+      "title": "Unresolved evidence",
+      "entity": "Regional",
+      "text": "County 2025 audit; final 2026 financing; historical votes; complete ARPA reconciliation; property lifecycle; contract and termination costs; workforce history; retiree benefit impacts; actual detention costs; city amended adopted schedules; D70 and water detailed finances; other special districts; verified savings. Assign questions to records custodians; users/entities may submit documented evidence. QPueblo does not claim to obtain nonpublic records.",
+      "sourceIds": [],
+      "asOf": "2026-11-30",
+      "status": "method or open research",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-29",
+      "title": "Accountability and scope",
+      "entity": "Regional",
+      "text": "Separate legal entities and source versions; attribute decisions through documented authority, vote, agreement and outcomes, not officeholder identity or motive. No allegation of misconduct. Critique is welcome; corrections append and preserve earlier editions.",
+      "sourceIds": [],
+      "asOf": "2026-11-30",
+      "status": "method or open research",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-30",
+      "title": "Recovery roadmap",
+      "entity": "Regional",
+      "text": "0–90 days reconcile accounts, cash, final debt, lawful service floors and target measures; 3–12 months asset/contract inventory, workforce impacts and verified savings; 1–3 years capital coordination, maintenance and reserves; 3–10 years diversified recurring revenues and debt management; 10–30 years infrastructure and intergenerational affordability. Planning horizon, not a government commitment.",
+      "sourceIds": [],
+      "asOf": "2026-11-30",
+      "status": "method or open research",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-31",
+      "title": "Public source and calendar",
+      "entity": "Regional",
+      "text": "Prior draft lists county budget hearing Dec 10, 2026 at 9am at courthouse 215 W 10th; Pueblo West rates hearing Dec 14 at 5:30pm at 356 S McCulloch. Recheck official agenda before attendance. Source directory below provides starting points, not a substitute for exact page/line review.",
+      "sourceIds": [
+        "S1",
+        "S12"
+      ],
+      "asOf": "2026-11-30",
+      "status": "inherited research; primary readback pending",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    },
+    {
+      "id": "RF-32",
+      "title": "Editorial boundaries and conclusion",
+      "entity": "Regional",
+      "text": "One region, multiple governments, interconnected effects. This is the consolidated, unpublished article's research edition; not an audit, political endorsement or proof of wrongdoing. Source values inherited from the November 30 conversation and earlier repository editions, not independently reopened in this integration run. Additional details require source-level review and human release approval. The regional goal is sustainable services, accountable financing and household affordability, not a single preferred political outcome.",
+      "sourceIds": [],
+      "asOf": "2026-11-30",
+      "status": "method or open research",
+      "review": "on material amendment; otherwise weekly while active",
+      "operational": false
+    }
+  ],
+  "scenarios": {
+    "unit": "USD millions",
+    "gap": 8.546709,
+    "proposed": 9.811472,
+    "portfolios": [
+      {
+        "id": "A",
+        "recurring": 9.811472
+      },
+      {
+        "id": "B",
+        "recurring": 9
+      },
+      {
+        "id": "C",
+        "recurring": 9
+      },
+      {
+        "id": "D",
+        "recurring": 0,
+        "oneTime": 7
+      },
+      {
+        "id": "E",
+        "recurringByYear": [
+          5,
+          8,
+          10
+        ]
+      }
+    ],
+    "warning": "Illustrative, no verified achievable savings; baseline includes other financing assumptions."
+  },
+  "crosswalk": [
+    "county fiscal recovery",
+    "city budget",
+    "Pueblo West utilities",
+    "schools",
+    "Pueblo Water",
+    "library",
+    "retiree benefits",
+    "public safety",
+    "municipal jail",
+    "assets",
+    "economic development",
+    "civic finance observatory",
+    "EE/EH",
+    "KOS search candidate"
+  ],
+  "correctionHistory": [
+    {
+      "date": "2026-11-30",
+      "claim": "2024 governmental long-term liabilities",
+      "old": "434.24M analytical synthesis",
+      "new": "440,392,657 reported ACFR total (including net COP premiums/discounts)",
+      "status": "prior conversation extract; source readback pending"
+    }
+  ],
+  "activation": {
+    "live": false,
+    "autonomous": false,
+    "twin": false
+  },
+  "reviewGate": "Human editorial approval and exact deployment verification required"
+}
