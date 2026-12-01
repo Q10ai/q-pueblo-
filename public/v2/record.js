@@ -8,7 +8,7 @@
  const okay=/^(?:historical:REG-[0-9]{3}|connected:[a-z0-9-]{2,80}|entity:ent-[a-z0-9-]{6,50})$/i.test(key);
  const el=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=String(txt);return n;};
  const add=(container,tag,txt)=>{const n=el(tag,txt);container.append(n);return n;};
- const link=(container,url,label)=>{const a=el('a',label);a.href=url;container.append(a);return a;};
+ const link=(container,url,label)=>{const a=el('a',label);a.href=url;if(/^\/(?!\/)/.test(url)&&/\.(?:txt|md|json|csv)(?:[?#]|$)/i.test(url)){a.download='';if(!/\bdownload\b/i.test(label))a.textContent='Download '+label;}container.append(a);return a;};
  const safeExternal=url=>{try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.length>2;}catch{return false;}};
  const param=(type,id)=>'/v2/record.html?id='+encodeURIComponent(type+':'+id);
  const view=(name,subtitle)=>{h.textContent=name;root.replaceChildren();add(root,'p',subtitle).className='story-intro';};
@@ -18,7 +18,7 @@
   else p.textContent='A directly linked original public document has not been identified in this index.';
   root.append(p);
  };
- const ask=(title)=>{const p=el('p'),url='/v2/kos/ask.html?q='+encodeURIComponent(title.slice(0,160))+'&record='+encodeURIComponent(key);link(p,url,'Read the exact record in Ask Q');p.append(document.createTextNode(' · '));link(p,url+'#qified','Open Qified products for this record');root.append(p);};
+ const ask=(title)=>{const p=el('p'),url='/v2/kos/ask.html?q='+encodeURIComponent(title.slice(0,160))+'&record='+encodeURIComponent(key);link(p,url,'Explore related answers');p.append(document.createTextNode(' · '));link(p,url+'#qified','Create a report or comparison');root.append(p);};
  const status=(name,value)=>{const p=el('p');p.append(el('strong',name+': '),el('span',value||'Not established in this record'));root.append(p);};
  const section=(name)=>add(root,'h2',name);
  if(!okay){view('Choose a Pueblo research record','Use the public list to open an issue or organization.');const p=el('p');link(p,'/v2/index.html#pueblo-index','Browse available public records');root.append(p);return;}
@@ -59,10 +59,14 @@
    ask(r.name);
   }
   const papers=await loadResearch;const matches=window.QPAnswerDelivery?.rank(papers,h.textContent,'',key)||[];
-  const old=el('details');old.append(el('summary','Earlier index metadata, source leads and outstanding evidence'),...root.childNodes);
+  const old=el('details');old.append(el('summary','Sources, connections and unanswered questions'),...root.childNodes);
   const form=el('form');form.className='qp-followup-form';form.action='/v2/kos/ask.html';form.method='get';const label=el('label','Ask about this topic');const input=el('input');input.type='search';input.name='q';input.autocomplete='off';input.maxLength=180;input.required=true;input.placeholder='What else would you like to know?';label.append(input);const context=el('input');context.type='hidden';context.name='topic';context.value=h.textContent.slice(0,180);const button=el('button','Ask Q');button.type='submit';form.append(label,context,button);
   if(matches.length){add(root,'h2','What our research already establishes');add(root,'p','Related dated Q Pueblo findings supplement this earlier index; they do not certify its premises.');for(const [i,p] of matches.entries()){const a=el('article');a.className='qp-knowledge-reading';add(a,'h3',p.title);add(a,'h4','Abstract');add(a,'p',p.abstract).className='qp-story-summary';add(a,'p',p.edition+' · '+p.status).className='micro';const d=el('details');d.open=i===0;const b=el('div',p.text);b.className='qp-authored-body';d.append(el('summary','Read the complete research'),b);a.append(d);const refs=el('p');link(refs,p.url,'Supporting research');refs.append(document.createTextNode(' · '));link(refs,p.download,'Download research');a.append(refs);root.append(a);}}
-  else add(root,'p','No substantive published reading is confidently mapped to this exact index entry. No finding is invented.');
-  const guidance=window.QPAnswerDelivery?.questionHelp(document,h.textContent);root.append(old);const questionPanel=el('details');questionPanel.className='qp-reading-question';questionPanel.append(el('summary','Ask a question about this story'),form);if(guidance)questionPanel.append(guidance);root.append(questionPanel);const d=el('details'),s=el('summary','Technical record key');d.append(s,el('p',key));root.append(d);
+  else {
+   add(root,'p','Research lead — not a completed investigation. The available source and related records are below. We have not verified a finding about this specific topic.').className='qp-record-lead';
+   const nav=el('div');nav.className='qp-record-next';link(nav,'/v2/library.html?q='+encodeURIComponent(h.textContent),'Search related published research');link(nav,'/v2/index.html#pueblo-index','Browse other issues and organizations');root.append(nav);
+   old.open=true;old.className='qp-record-metadata';
+  }
+  const guidance=window.QPAnswerDelivery?.questionHelp(document,h.textContent);root.append(old);const questionPanel=el('details');questionPanel.className='qp-reading-question';questionPanel.append(el('summary','Ask an optional follow-up question'),form);if(guidance)questionPanel.append(guidance);root.append(questionPanel);const d=el('details'),s=el('summary','Record reference');d.append(s,el('p',key));root.append(d);
  }).catch(()=>{view('Research record unavailable','The original public dataset or this exact record could not be opened. We have not invented missing information.');const p=el('p');link(p,'/v2/library.html','Search the published research library');root.append(p);});
 })();

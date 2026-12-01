@@ -1,3 +1,5 @@
+import {projectReadableDestinations} from './project-readable-destinations.mjs';
+import {projectEntityNavigation} from './project-entity-navigation.mjs';
 import {projectFreshness} from './project-freshness.mjs';
 import {projectPublicLanguage} from './project-public-language.mjs';
 // Q Pueblo CLEAN v2-only static release builder and migration verifier.
@@ -264,6 +266,8 @@ write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://qpueblo.pages.dev/
 projectPublicLanguage({stageRoot:out,read,write});
 projectFreshness({stageRoot:out,read,write});
 projectLocalArt({read,write,copy:relative=>write('assets/'+relative,fs.readFileSync(path.join(ROOT,'assets',relative))),htmlRoutes:()=>fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path)});
+projectEntityNavigation({sourceRoot:ROOT,read,write});
+projectReadableDestinations({read,write,paths:fileHashes(out).map(x=>x.path)});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');

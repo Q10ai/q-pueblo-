@@ -11,7 +11,7 @@ export function projectStoryPage(html,route,paper){
  if(!html.includes('</main>'))return {html,mode:'none'};
  const h=html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0];if(!h)return {html,mode:'none'};
  const form=html.match(/<form class="qp-followup-form"[^>]*>[\s\S]*?<\/form><details class="qp-question-help">[\s\S]*?<\/details>/)?.[0]||'';
- const guidance=form?form.replace(/(<form[\s\S]*?<\/form>)(<details[\s\S]*?<\/details>)/,'$2$1'):'';
+ const guidance=form?'<details class="qp-reader-more qp-reading-question"><summary>Ask a follow-up question</summary>'+form.replace(/(<form[\s\S]*?<\/form>)(<details[\s\S]*?<\/details>)/,'$2$1')+'</details>':'';
  const existing=html.match(/<section\b[^>]*>\s*<h2[^>]*>Abstract<\/h2>[\s\S]*?<\/section>/i)?.[0];
  let mode='none';
  const subject=html.match(/<section class="qp-topic-answer"[^>]*>[\s\S]*?<\/section>/)?.[0];
