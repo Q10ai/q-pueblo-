@@ -100,18 +100,16 @@ export function projectAnswerExtensions({stageRoot,read,write,graph,sourceRoot})
    const body=[title,'Qified source-bounded answer brief',findings,'Research edition: '+(exact?.edition||'2026-11-27 synthesis of earlier dated records'),'No new live research or independent verification.',...refs.map(r=>r.title+' — '+r.url),...entityRows.map(e=>e.entity.name+' | '+e.role+' | '+e.issue),...relatedPapers.map(p=>p.title+' — '+p.url),...res.map(r=>r.title+' — '+r.url)];
    write(productPath,body.join('\n\n')+'\n');
   }
+  const more=(label,body)=>'<details class="qp-reader-more"><summary>'+esc(label)+'</summary>'+body+'</details>';
   const blocks=[
-   '<section class="qp-knowledge-reading" id="qp-answer-extensions"><h2>Answers, products and connected information</h2>',
-   '<p>Q Pueblo retains responsibility for investigating missing evidence. These resources extend the available answer; they are not research assignments.</p>',
-   (originals.length&&!findingsBlock&&!exact?'<h3>Available original-route findings</h3>'+originals.map(p=>'<p>'+esc(p.edition+' — '+p.abstract)+'</p>').join(''):''),
-   (subjectPapers.length?'<p>Related subject readings below are curated navigation from the existing topic map, not proof of a new causal or authority relationship.</p>':''),
-   '<h3>Qified products</h3><p>'+[canProduct?href('/'+productPath,'Download the available answer brief'):null,exact&&isLocal(exact.download)?href(exact.download,'Download complete authored research'):null,href(query+'#qified','Open Qified report, comparison and learning products')].filter(Boolean).join(' · ')+'</p>',
-   '<h3>References and evidence</h3>'+(refs.length?list(refs.map(r=>href(r.url,r.title))):'<p>No source reference is mapped to this extension yet; that is a Q Pueblo evidence gap.</p>'),
-   '<h3>Entities and crosswalk</h3>'+(issueRows.length?list(issueRows.map(i=>href(record('connected',i.id),i.title)+' — earlier connected issue, '+esc(i.state||'status not established'))):'<p>No exact connected-issue mapping is established for this extension.</p>'),
-   entityRows.length?list(entityRows.map(e=>href(record('entity',e.id),e.entity.name)+' — '+esc(e.role||'role unconfirmed')+'; '+esc(e.issue))):'<p>No verified entity-role crosswalk is mapped here. Associations never establish legal responsibility.</p>',
-   '<h3>Extensions of information</h3>'+(relatedPapers.length?list(relatedPapers.map(p=>href(p.url,p.title)+' — '+esc(p.abstract))):'<p>'+href('/v2/library.html','Available research library')+' · '+href(query,'Ask Q about this subject')+'</p>'),
-   '<h3>Resources</h3>'+(res.length?list(res.map(r=>href(r.url,r.title)+' — '+esc(r.publisher)+'; catalog lead, not independent claim verification')):'<p>'+href('/v2/kos/sources.html','Public source catalog and evidence boundaries')+'</p>'),
-   '<p>'+href('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request missing research or contribute a correction')+' — optional; opens email, nothing is submitted automatically.</p></section>'
+   '<section class="qp-knowledge-reading" id="qp-answer-extensions"><h2>Explore this story further</h2>',
+   (originals.length&&!findingsBlock&&!exact?'<h3>What we know</h3>'+originals.map(p=>'<p>'+esc(p.edition+' — '+p.abstract)+'</p>').join(''):''),
+   (entityRows.length||issueRows.length?more('Who is involved?', '<p>These dated connections do not establish legal responsibility.</p>'+list(entityRows.map(e=>href(record('entity',e.id),e.entity.name)+' — '+esc(e.role||'role unconfirmed')+'; '+esc(e.issue)))+list(issueRows.map(i=>href(record('connected',i.id),i.title)+' — '+esc(i.state||'status not established')))):''),
+   more('Sources and evidence',refs.length?list(refs.map(r=>href(r.url,r.title))):'<p>No original source has been linked here yet.</p>'),
+   (relatedPapers.length?more('Related stories',list(relatedPapers.map(p=>href(p.url,p.title)+' — '+esc(p.abstract)))):'<p>'+href('/v2/library.html','Find more research')+'</p>'),
+   (res.length?more('Helpful resources',list(res.map(r=>href(r.url,r.title)+' — '+esc(r.publisher)+'; catalog lead, not independent claim verification'))):''),
+   more('Save or explore the research','<p>'+[canProduct?href('/'+productPath,'Download the available answer brief'):null,exact&&isLocal(exact.download)?href(exact.download,'Download complete authored research'):null,href(query+'#qified','Create a report or comparison')].filter(Boolean).join(' · ')+'</p>'),
+   '<p>'+href('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Suggest a correction or request more information')+' — opens email.</p></section>'
   ];
   html=html.replace('</main>',()=>blocks.join('')+'</main>');write(route,html);
   routes['/'+route]={title,findings,linkage:originals.length?'ORIGINAL_ROUTE_IDENTITY':subjectPapers.length?'REVIEWED_SUBJECT_NAVIGATION':f?'EDITORIAL_ROUTE_MAPPING':'PAGE_REFERENCES_ONLY',product:canProduct?'/'+productPath:null,refs:refs.map(r=>({title:r.title,url:r.url})),entities:entityRows.map(e=>({name:e.entity.name,role:e.role,issue:e.issue,url:record('entity',e.id)})),crosswalk:issueRows.map(i=>({title:i.title,url:record('connected',i.id),state:i.state})),related:relatedPapers.map(p=>({title:p.title,url:p.url,abstract:p.abstract})),resources:res.map(r=>({title:r.title,url:r.url,publisher:r.publisher}))};covered.push(route);

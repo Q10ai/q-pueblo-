@@ -1215,3 +1215,23 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  #home :is(#regional-priorities,#ai-future) .qp-priority-subjects .tile-description,
  #home .qp-community-tile .tile-description{font-size:.9rem}
 }
+
+/* Readable original research: retain source line breaks and wrap long URLs. */
+.qp-source-reader .qp-source-paragraph{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;max-width:85ch}
+.qp-source-reader :is(h2,h3){margin-top:1.4rem}
+.qp-source-reader article{min-width:0;max-width:85ch}
+
+.qp-source-reader .qp-source-table-scroll{max-width:100%;overflow-x:auto;margin:1rem 0}
+.qp-source-reader table{border-collapse:collapse;width:100%;min-width:0;line-height:1.45}
+.qp-source-reader :is(th,td){border:1px solid #7889a7;padding:.55rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.qp-source-reader th{background:#253955;color:#ffe5b0}
+.qp-source-reader :is(li,code){overflow-wrap:anywhere;line-height:1.55}
+.qp-source-reader a{overflow-wrap:anywhere}
+
+/* Reader-first disclosures; findings and public sources remain accessible. */
+.qp-reader-more{margin:.6rem 0;border:1px solid #7584a0;border-radius:8px;padding:.5rem .8rem;min-width:0}
+.qp-reader-more>summary{cursor:pointer;font-weight:700;min-height:32px;padding:.35rem 0;line-height:1.45;color:#ffe6b1}
+.qp-reader-more[open]>summary{margin-bottom:.45rem;border-bottom:1px solid #7584a0}
+.qp-reader-more :is(p,li){overflow-wrap:anywhere;line-height:1.55}
+.qp-reader-more .qp-followup-form{margin:.6rem 0}
+.qp-reader-more a{overflow-wrap:anywhere}

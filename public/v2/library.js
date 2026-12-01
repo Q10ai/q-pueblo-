@@ -9,7 +9,7 @@
  const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=String(text);return node;};
  const localLink=(url,title)=>{
   if(!/^\/(?!\/)[a-zA-Z0-9/_.,?=&#%+-]+$/.test(url)||url.includes('..'))return el('span',title);
-  const a=el('a',title);a.href=url;return a;
+  const a=el('a',title);a.href=url;if(/\.(?:txt|md|json|csv)(?:[?#]|$)/i.test(url)){a.download='';if(!/\bdownload\b/i.test(title))a.textContent='Download '+title;}return a;
  };
  const details=(name,contents)=>{
   const d=el('details'),s=el('summary',name);d.append(s);
@@ -86,7 +86,7 @@
     rye.openItems,rye.entities?.map(e=>e.name),rye.sources?.map(s=>s.title)].flat(2).filter(Boolean).join(' ')
   }]:[];
   const authored=await fetch('/v2/research-papers.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null);
-  papers=authored?.schema==='qp.kos.authored-papers.v1'&&Array.isArray(authored.papers)?authored.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'):[];
+  papers=authored?.schema==='qp.kos.authored-papers.v1'&&Array.isArray(authored.papers)?authored.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&(/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)||['/v2/economic-heritage.html','/v2/records-access.html'].includes(p.url))&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'):[];
    const packetIndex=await fetch("/v2/research/aspen-acres-packets.v1.json",{credentials:"omit"}).then(r=>r.ok?r.json():null).catch(()=>null);
    if(packetIndex?.schema==="qp.aspen.public-packets.v1"&&Array.isArray(packetIndex.papers))papers.push(...packetIndex.papers.filter(p=>/^paper:aspen-[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/aspen-acres\.html#packet-[a-z0-9-]+$/.test(p.url)&&/^\/v2\/research\/aspen-packets\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==="string"&&typeof p.text==="string"));
 

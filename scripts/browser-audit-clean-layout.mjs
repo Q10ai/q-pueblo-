@@ -65,6 +65,19 @@ try{for(const width of [360,390,768,1440,1920]){
  await page.waitForURL('**/v2/kos/economy.html');
  assert.equal(await page.locator('#who-involved').count(),1,'Subject must connect directly to entities');
  assert.equal(await page.locator('nav[aria-label="Jump to information"] a[href="#scope"]').count(),1);
+ // Follow the reported broken destination using the actual public reading path.
+ await page.goto('http://127.0.0.1:8766/v2/research/data-centers-2026-11-30.html',{waitUntil:'networkidle'});
+ const paper=page.getByRole('link',{name:'Read the full research paper',exact:true});
+ assert.equal(await paper.count(),1,'Full data-center research reading link missing');
+ await paper.click();
+ await page.waitForURL('**/v2/source-reader/*.html');
+ assert.equal(await page.locator('article[aria-label="Original research text"]').count(),1);
+ assert.match(await page.locator('h1').innerText(),/Data Centers/i);
+ assert((await page.locator('.qp-source-reader h2,.qp-source-reader h3').count())>=6,'Research headings not rendered');
+ assert.equal(await page.locator('.qp-source-reader a[download]').count(),1,'Original file download must remain available');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'Research reader overflows viewport');
+ const receipt=await page.request.get('http://127.0.0.1:8766/v2/readable-destinations-receipt.json').then(r=>r.json());
+ assert(receipt.pagesScanned>=250&&receipt.readingLinks>=4&&receipt.downloads>0,'Site-wide source-link audit incomplete');
  await page.close();
 }}finally{await browser.close();}
 console.log('PASS actual clean production layout at phone, tablet and desktop widths');
