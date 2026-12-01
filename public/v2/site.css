@@ -1350,3 +1350,15 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  #home .qp-top-masthead::before{background-image:linear-gradient(180deg,#071b4999,#101a3644 58%,#101a3680),url("/assets/q-pueblo-approved-logo.jpg");filter:blur(10px) brightness(.85) saturate(.88)}
  #home .qp-top-masthead picture img{filter:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 }
+
+/* Welcome and discovery form one opening frame. Read first, then choose a route. */
+#home .hero .wrap.qp-compact-welcome{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1rem,2.5vw,2.2rem);align-items:center;border:1px solid #d3ad70;border-top:0;border-radius:0 0 10px 10px;padding:1rem clamp(.75rem,2vw,1.4rem)}
+#home .qp-compact-welcome>.qp-first-discovery{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;align-items:start;border:1px solid #d3ad70;border-radius:10px;background:#101b35d9;padding:.85rem;margin:0;box-sizing:border-box}
+#home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+#home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts>a{min-width:0;min-height:44px;font-size:.9rem;padding:.45rem;overflow-wrap:break-word}
+#home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts>a[href="#rrr"]{grid-column:1/-1;background:#3e305e;color:#fff0cc;border-color:#d3ad70}
+#home .qp-compact-welcome .qp-first-discovery .qp-subject-jump label{font:700 1.3rem/1.25 Georgia,serif;color:#ffe5b0}
+@media(max-width:1000px){
+ #home .hero .wrap.qp-compact-welcome{grid-template-columns:minmax(0,1fr);gap:.75rem;padding:.8rem}
+ #home .qp-compact-welcome>.qp-first-discovery{padding:.65rem}
+}
