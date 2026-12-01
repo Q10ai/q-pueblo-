@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {illustratedPage} from '../../scripts/project-illustrated-stories.mjs';
+test('existing story headings, source text and links survive illustrated projection',()=>{
+ const src=fs.readFileSync('public/v2/kos/history.html','utf8');
+ const r=illustratedPage(src,'v2/kos/history.html');
+ assert.equal(r.heroes,1);assert.equal(r.subcategories,6);
+ for(const m of src.matchAll(/<h[13]\b[^>]*>[\s\S]*?<\/h[13]>/g))assert(r.html.includes(m[0]));
+ for(const m of src.matchAll(/href="[^"]+"/g))assert(r.html.includes(m[0]));
+ assert.equal(illustratedPage(r.html,'v2/kos/history.html').html,r.html);
+});
+test('Atlas choices use existing art without replacing controls or game assumptions',()=>{
+ const src=fs.readFileSync('public/v2/maps.html','utf8');
+ const r=illustratedPage(src,'v2/maps.html');
+ assert.equal((r.html.match(/class="qp-mode-art"/g)||[]).length,26);
+ assert.equal((r.html.match(/data-sandbox-choice=/g)||[]).length,5);
+ for(const m of r.html.matchAll(/src="(\/assets\/subject-icons\/[^"]+)"/g))assert(fs.existsSync('public'+m[1]));
+ assert(r.html.includes('id="sandbox-scenario"'));assert(r.html.includes('id="studio-map"'));
+});

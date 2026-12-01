@@ -152,5 +152,22 @@ try{
  assert(await ap.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Atlas overflow '+width);
  await ac.close();reports.push({width,atlasSimpleViews:14,practicePresets:7,localEmptyState:true});
  }
+ const visualReceipt=await fetch(base+'/v2/research/illustrated-story-receipt.v1.json').then(r=>{assert(r.ok);return r.json();});
+ assert(visualReceipt.heroes>=26);assert.equal(visualReceipt.subcategories,176);
+ for(const width of [320,390,768,1024,1440]){
+  const sc=await browser.newContext({viewport:{width,height:850}}),sp=await sc.newPage();
+  for(const route of ['/v2/kos/history.html','/v2/kos/ai-rights.html','/v2/maps.html']){
+   await sp.goto(base+route,{waitUntil:'domcontentloaded'});
+   assert.equal(await sp.locator('.qp-story-hero').count(),1);
+   if(route.includes('/kos/'))assert(await sp.locator('.qp-story-subhead').count()>0);
+   assert(await sp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Illustrated story overflow '+route+' '+width);
+  }
+  assert.equal(await sp.locator('.qp-atlas-view .qp-mode-art').count(),14);
+  assert.equal(await sp.locator('[data-studio-preset] .qp-mode-art').count(),7);
+  await sp.locator('[data-sandbox-choice="utility"]').click();
+  assert.equal(await sp.locator('#sandbox-scenario').inputValue(),'utility');
+  await sp.locator('#sandbox-run').click();assert.equal(await sp.locator('#sandbox-results tr').count(),3);
+  await sc.close();reports.push({width,illustratedStories:true,gameChoice:true});
+ }
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}

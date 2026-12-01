@@ -926,3 +926,35 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home .qp-tile-suggestion-links a:nth-child(even){background:#49375c;border-color:#e2b9ef;color:#fff4ff}
 #home .qp-tile-suggestions :is(a,summary):focus-visible{outline:3px solid #fff0ba;outline-offset:2px}
 #home .qp-tile-suggestion-links a:hover{text-decoration:underline}
+
+/* Shared story tiles: existing conceptual artwork and separate text, no image stretching. */
+.qp-story-hero,.qp-story-subhead,.qp-tool-illustration{display:grid;grid-template-columns:minmax(0,clamp(96px,23%,210px)) minmax(0,1fr);align-items:center;gap:clamp(.65rem,2vw,1.2rem);padding:clamp(.65rem,1.6vw,1.2rem);border:1px solid #b69fca;border-top:3px solid #eacb87;border-radius:15px;background:linear-gradient(125deg,#203955,#32264c);box-sizing:border-box;min-width:0;margin:.75rem 0 1rem}
+.qp-story-picture,.qp-mode-art{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;object-position:center;border-radius:9px;background:#18253c;box-sizing:border-box}
+.qp-story-heading,.qp-story-subhead>div{min-width:0;overflow-wrap:anywhere}
+.qp-story-hero h1,.qp-story-subhead h3{margin:.15rem 0 .4rem;color:#ffe2a4;line-height:1.22}
+.qp-story-eyebrow{margin:0;color:#b9eee9;font:700 .76rem/1.4 system-ui,sans-serif;letter-spacing:.035em;text-transform:uppercase}
+.qp-art-note{color:#dfd5e7;font-size:.75rem}
+.qp-story-subhead{grid-template-columns:minmax(0,100px) minmax(0,1fr);border-top-color:#a9e7e1;background:linear-gradient(125deg,#253d55,#382951);margin:0 0 1rem}
+.kos-topic-panel:nth-of-type(even) .qp-story-subhead{border-top-color:#e6c3ef;background:linear-gradient(125deg,#49345b,#27354e)}
+.kos-topic-panel .qp-knowledge-kicker{color:#c5eee9;font-size:.95rem;margin:.6rem 0}
+.qp-knowledge-reading .qp-story-summary{padding:.75rem;border-left:3px solid #e8cb8f;background:#1c2d49;border-radius:0 8px 8px 0}
+.qp-knowledge-reading h4{color:#ffe1a5;line-height:1.35}
+.qp-knowledge-reading .qp-knowledge-actions a{background:#244554;border-color:#9cdbd4;color:#effffb;text-decoration:none}
+.qp-knowledge-reading .qp-knowledge-actions a:hover{text-decoration:underline}
+.kos-page .qp-topic-answer{background:linear-gradient(130deg,#213b53,#282d4d);border:1px solid #a5dcd8;border-top:3px solid #a5dcd8;border-radius:14px;padding:clamp(.8rem,2vw,1.3rem);box-sizing:border-box}
+.qp-tool-illustration{grid-template-columns:minmax(0,110px) minmax(0,1fr)}
+.qp-tool-illustration p{margin:0;line-height:1.5}
+.qp-atlas-view .qp-mode-art{width:100%;max-height:138px;aspect-ratio:auto;object-fit:contain}
+.atlas-studio .studio-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}
+.atlas-studio .studio-presets button,.qp-game-scenarios button{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center;min-width:0;min-height:44px;padding:.55rem;white-space:normal}
+.atlas-studio .studio-presets .qp-mode-art{max-width:112px}
+.qp-game-scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.65rem;margin:.7rem 0 1rem}
+.qp-game-scenarios button{border:1px solid #a8ddd5;border-top:3px solid #a8ddd5;border-radius:12px;background:linear-gradient(130deg,#25434f,#342a53);color:#f5f1ff;font:inherit;cursor:pointer}
+.qp-game-scenarios button[aria-pressed=true]{border-color:#f2d698;background:#4a3d32;color:#fff0cc;box-shadow:inset 0 0 0 1px #f2d698}
+.qp-game-scenarios button strong{color:#ffe2a5}.qp-game-scenarios button span{font-size:.88rem;line-height:1.4}
+.qp-game-scenarios button .qp-mode-art{max-width:130px}
+.qp-game-scenarios button:focus-visible{outline:3px solid #ffe4a8;outline-offset:3px}
+#atlas-sandbox h3{margin:1.1rem 0 .55rem;color:#ffe1a4}
+#atlas-sandbox #sandbox-status{padding:.7rem;border-left:3px solid #a9e7e1;background:#1b3147;border-radius:5px}
+@media(max-width:600px){.qp-story-hero{grid-template-columns:minmax(0,1fr);gap:.5rem}.qp-story-hero .qp-story-picture{height:clamp(120px,42vw,200px);aspect-ratio:auto}.qp-story-subhead{grid-template-columns:minmax(0,76px) minmax(0,1fr)}.qp-story-subhead h3{font-size:clamp(1.05rem,4.5vw,1.4rem)}.qp-tool-illustration{grid-template-columns:minmax(0,78px) minmax(0,1fr)}.qp-game-scenarios{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){.qp-game-scenarios{grid-template-columns:minmax(0,1fr)}}

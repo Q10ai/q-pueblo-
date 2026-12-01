@@ -1,0 +1,53 @@
+// Presentation only: reuse the approved conceptual Q Pueblo artwork.
+import fs from 'node:fs';
+import path from 'node:path';
+const subjects={now:'elections',governance:'government',ai:'future',energy:'utility-rates',money:'budgets',water:'water-energy',help:'community-action',economy:'economy',housing:'housing',healthcare:'healthcare',social:'winter-housing',education:'education-health',safety:'safety',law:'legal-accountability',infrastructure:'transport',agriculture:'agriculture',environment:'wildfire-recovery','state-federal':'state-federal',recreation:'learning',culture:'heritage',history:'industrial-investment',places:'passenger-rail',media:'research-tools',solutions:'twin','ai-rights':'surveillance',kos:'research-tools'};
+const viewArts=['transport','research-tools','transport','water-energy','housing','government','water-energy','water-energy','learning','transport','wildfire-recovery','research-tools','education-health','future'];
+const presets={all:'twin',streets:'transport',nature:'water-energy',water:'water-energy',land:'housing',services:'community-action',compare:'twin'};
+const games=[['weather','Severe weather','A storm disrupts a fictional town. How will you help?','safety'],['utility','Utility outage','Services stop working. Choose what to keep running.','utility-rates'],['economic','Economic shock','Resources are tight. Decide what to protect.','economy'],['health','Public health disruption','More people need help. Balance immediate and later needs.','healthcare'],['digital','Digital service interruption','Digital services fail. Plan how to keep people connected.','future']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const art=(name,cls='qp-story-picture')=>'<img class="'+cls+'" src="/assets/subject-icons/'+name+'.webp" width="192" height="192" loading="lazy" decoding="async" alt="">';
+function theme(route,heading=''){
+ const slug=route.match(/^v2\/kos\/([^/]+)\.html$/)?.[1];
+ if(slug&&subjects[slug])return subjects[slug];
+ const s=(route+' '+heading).toLowerCase();
+ for(const [re,a] of [[/atlas|map|twin|simulation|sandbox|game/,'twin'],[/budget|fiscal|finance|tax|spending|money/,'budgets'],[/water|river|flood|drought/,'water-energy'],[/airport|transport|rail|road/,'transport'],[/indigenous|heritage|histor|museum|culture|archive/,'heritage'],[/industrial|steel|manufactur|falcon|production/,'industrial-investment'],[/health|medicaid|hospital/,'healthcare'],[/school|education|learning/,'education-health'],[/housing|property|neighborhood/,'housing'],[/wildfire|aspen|resilience|disaster/,'wildfire-recovery'],[/legal|jail|court|contract/,'legal-accountability'],[/police|crime|safety/,'safety'],[/government|governance|election|council/,'government'],[/privacy|surveillance|rights/,'surveillance'],[/technology|digital|artificial.intelligence|ai-/,'future'],[/econom|business|pedco|investment/,'economy'],[/utility|energy|power/,'utility-rates'],[/farm|agricultur/,'agriculture'],[/community|help|benefit/,'community-action']])if(re.test(s))return a;
+ return 'research-tools';
+}
+function subTheme(route,heading){return theme('',heading)==='research-tools'?theme(route):theme('',heading);}
+export function illustratedPage(html,route){
+ if(html.includes('data-qp-illustrated-story')||!/<main\b/i.test(html)||!/<h1\b/i.test(html))return {html,heroes:0,subcategories:0};
+ let heroes=0,subcategories=0;
+ // Keep heading text, IDs, anchors and reading order intact. Art is illustrative, not evidence.
+ html=html.replace(/(<main\b[^>]*>[\s\S]*?)(<h1\b[^>]*>[\s\S]*?<\/h1>)/i,(_,start,heading)=>{
+  heroes++;return start+'<div class="qp-story-hero" data-qp-illustrated-story="true">'+art(theme(route,heading))+'<div class="qp-story-heading"><p class="qp-story-eyebrow">Q Pueblo · Illustrated story</p>'+heading+'<span class="qp-art-note">Concept illustration</span></div></div>';
+ });
+ html=html.replace(/(<article\b[^>]*class="kos-topic-panel"[^>]*>)(<h3\b[^>]*>[\s\S]*?<\/h3>)/g,(_,open,h)=>{
+  subcategories++;return open+'<div class="qp-story-subhead">'+art(subTheme(route,h))+'<div><p class="qp-story-eyebrow">Explore this story</p>'+h+'</div></div>';
+ });
+ if(/^v2\/kos\/[^/]+\.html$/.test(route)&&subjects[route.split('/').at(-1).slice(0,-5)]){
+  html=html.replace('Extended information by subcategory','Explore the stories by topic');
+ }
+ if(route==='v2/maps.html'){
+  let n=0;html=html.replace(/(<a class="qp-atlas-view"[^>]*>)/g,(_,a)=>a+art(viewArts[n++]||'research-tools','qp-mode-art'));
+  html=html.replace(/(<button type="button" data-studio-preset="([^"]+)"[^>]*>)/g,(_,a,id)=>a+art(presets[id]||'twin','qp-mode-art'));
+  html=html.replace(/(<section class="qp-visual-card atlas-studio" id="atlas-studio">)/,(_,a)=>a+'<div class="qp-tool-illustration">'+art('twin')+'<p><strong>See how a map tells a story.</strong> Choose a view, see what changes, then explore individual layers if you want.</p></div>');
+  html=html.replace(/(<section class="qp-visual-card" id="atlas-sandbox">)/,(_,a)=>a+'<div class="qp-tool-illustration">'+art('community-action')+'<p><strong>Imagine you are helping a fictional town.</strong> You have only 12 tokens. Which services will you protect first?</p></div>');
+  html=html.replace('<label for="sandbox-scenario">Choose a fictional disruption</label>','<h3>1. Choose your story</h3><div class="qp-game-scenarios">'+games.map(([id,title,desc,image])=>'<button type="button" data-sandbox-choice="'+id+'" aria-pressed="'+(id==='weather')+'">'+art(image,'qp-mode-art')+'<strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span></button>').join('')+'</div><label for="sandbox-scenario">Or choose from the menu</label>');
+  html=html.replace('<fieldset><legend>Allocate up to 12 whole tokens</legend>','<h3>2. Make your choices</h3><fieldset><legend>Allocate up to 12 whole tokens</legend>').replace('<p id="sandbox-status"','<h3>3. See what happened</h3><p id="sandbox-status"').replace('<details><summary>How the model works</summary>','<h3>4. What can we learn?</h3><p>Try moving tokens between services. Look for tradeoffs: helping one service may leave fewer tokens for another. These are practice results, not real forecasts.</p><details><summary>How the model works</summary>');
+ }
+ return {html,heroes,subcategories};
+}
+export function projectIllustratedStories({stageRoot,read,write}){
+ const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):e.isFile()&&e.name.endsWith('.html')?[path.relative(stageRoot,path.join(dir,e.name)).replaceAll(path.sep,'/')]:[]);
+ const routes=[];let heroes=0,subcategories=0;
+ for(const route of walk(stageRoot)){
+  if(['index.html','v2/index.html','404.html'].includes(route))continue;
+  const before=read(route);
+  // Only pages using the shared Q Pueblo stylesheet; preserve independent viewers and documents.
+  if(!before.includes('/v2/site.css'))continue;
+  const r=illustratedPage(before,route);if(r.html!==before){write(route,r.html);routes.push(route);heroes+=r.heroes;subcategories+=r.subcategories;}
+ }
+ write('v2/research/illustrated-story-receipt.v1.json',JSON.stringify({schema:'qp.illustrated-story.v1',heroes,subcategories,routes,art:'Existing conceptual Q Pueblo illustrations; no documentary claim',scope:'Presentation only; source texts, facts, links, model logic and edition IDs retained'},null,2)+'\n');
+ console.log('Q_PUEBLO_ILLUSTRATED_STORIES '+JSON.stringify({heroes,subcategories}));
+}

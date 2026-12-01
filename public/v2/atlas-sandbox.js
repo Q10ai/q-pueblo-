@@ -22,6 +22,10 @@
  if(!root)return;
  const fields=['aid','continuity','recovery'].map(x=>$('sandbox-'+x));
  const scenario=$('sandbox-scenario'),status=$('sandbox-status'),body=$('sandbox-results');
+ const choices=Array.from(root.querySelectorAll('[data-sandbox-choice]'));
+ const syncChoices=()=>choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sandboxChoice===scenario.value)));
+ for(const b of choices)b.addEventListener('click',()=>{scenario.value=b.dataset.sandboxChoice;syncChoices();status.textContent='Story selected. Choose how to distribute your tokens, then run the simulation.';});
+ scenario.addEventListener('change',syncChoices);
  let previous=null;
  function render(){
   try{
@@ -40,5 +44,5 @@
   }catch(e){body.replaceChildren();status.textContent=e.message;}
  }
  $('sandbox-run').addEventListener('click',render);
- $('sandbox-reset').addEventListener('click',()=>{scenario.value='weather';fields.forEach(f=>f.value='4');previous=null;body.replaceChildren();status.textContent='Reset. Choose allocations and run the model.';});
+ $('sandbox-reset').addEventListener('click',()=>{scenario.value='weather';syncChoices();fields.forEach(f=>f.value='4');previous=null;body.replaceChildren();status.textContent='Reset. Choose allocations and run the model.';});
 })();
