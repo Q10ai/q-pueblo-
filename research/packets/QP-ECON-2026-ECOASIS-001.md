@@ -97,3 +97,29 @@ needs_named_human_signoff: true
 **Related Q-Pueblo themes:** economic development; agricultural technology; food resilience; water; energy and grid; climate/environment; workforce and education; land use; infrastructure; follow-the-money; procurement; Child Zero; QRX issue links.
 
 **Source review date:** 2026-11-10. **Amendment rule:** append dated revisions, do not overwrite past claims. **Disposition:** handover-ready research candidate, **not** fact-checked publication or operational digital twin.
+
+
+## November 30, 2026 amendment — v0.2.0
+
+Preserve the original November 10 edition above. [Expanded public reading candidate](../../public/v2/research/ecoasis-2026-11-30.html) and [complete text](../../public/v2/research/ecoasis-2026-11-30.txt). HortiDaily and KRDO now report the November 16 session and proposed acreage, heat reuse, workforce and schedule. City planning minutes A-15-02 (2015) establish an earlier greenhouse proposal in the area, not parcel or entity continuity. RJH documents reservoir work for steel operations, not Ecoasis water rights. Utility costs, final PUD, water, power and employment agreements remain unresolved. Community comments are paraphrased as leads, not published as identities or source screenshots. No operational twin or automatic publication. Human editorial review and protected production readback remain required.
+
+## November 30 stakeholder amendment — v0.4.0
+
+NOVEMBER 30 AMENDMENT — v0.4.0
+QPueblo acknowledges a stakeholder response from PEDCO received November 30. The following paraphrases are attributed, not independently confirmed engineering or land records. Original correspondence edition v0.3.0 remains available, with this amendment controlling any interpretation.
+
+Separate projects: PEDCO states Little Leaf is a conventional greenhouse project and Ecoasis is an integrated agricultural park; no common operator, technology or project agreement is established. Compare only shared regional capacity, never substitute the engineering or finances of one project for another.
+
+Battery storage: PEDCO states that the Cloudbreak/Black Hills battery project is unrelated to Ecoasis. Treat it as separate regional grid context; no project-specific cost attribution is supported.
+
+2015 land history: PEDCO states the 2015 greenhouse land was divided and sold several years ago, was never annexed and remains in county jurisdiction. The old planning record does not establish Ecoasis parcel, entity or contractual continuity. Verify against authoritative parcel and land-use instruments if publicly available.
+
+Closed-loop design: PEDCO describes the water loop as a one-time fill and cites a similar installation in Saudi Arabia. This is attributed stakeholder information, not independent verification of the installation or measured water use. Separate cooling-loop makeup, crop irrigation, evapotranspiration, cleaning, discharge and drought contingency; no quantified Ecoasis water consumption is established.
+
+Public benefit: PEDCO states its intention is that companies it works with do not negatively affect county residents. Intent is not a measured outcome or enforceable condition. Track employment, resource use, service impacts and costs once documented.
+
+Regional scope: each project retains its own owner, jurisdiction, resource budget, permit and decision status. The shared question is cumulative regional income, resource availability, infrastructure and household effects. The published PEDCO prospect list dated June 15–September 15, 2026 lists separate data-center opportunities. It does not establish their site, identity, approval or relation to Ecoasis.
+Public PEDCO context: https://www.pedco.org/how-pedco-grows-pueblos-economy/
+Regional research: https://qpueblo.pages.dev/v2/research/regional-resource-economy-2026-11-30.html
+
+Original sent PDF: SHA-256 d20676082171d0e6033100ff5c2bfda240b4d4b12dc8121a0f5a86aa3f697c89; separate amendment controls interpretation. No private correspondence copied; production review pending.
