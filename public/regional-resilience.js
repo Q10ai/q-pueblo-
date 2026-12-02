@@ -1,0 +1,4 @@
+"use strict";
+function balance(loss,growth,saving){if(![loss,growth,saving].every(v=>Number.isFinite(v)&&v>=0&&v<=100))throw new RangeError("Use values from 0 to 100."); const supply=120*(1-loss/100),demand=100*(1+growth/100)*(1-saving/100);return {supply,demand,margin:supply-demand};}
+const form=document.getElementById("water-model"), output=document.getElementById("water-output");
+if(form&&output)form.addEventListener("submit",e=>{e.preventDefault();try{const values=["loss","growth","saving"].map(k=>form.elements.namedItem(k).valueAsNumber);const v=balance(...values);const kind=Math.abs(v.margin)<1e-8?"balanced":v.margin<0?"deficit":"surplus";output.textContent="Hypothetical supply "+v.supply.toFixed(1)+", demand "+v.demand.toFixed(1)+", "+kind+" "+Math.abs(v.margin).toFixed(1)+" units. Not actual water availability.";}catch{output.textContent="Enter valid numbers from 0 to 100.";}});
