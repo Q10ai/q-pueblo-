@@ -78,9 +78,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for attempt in $(seq 1 30); do
-            if node control/scripts/check-publication-ci.mjs; then exit 0; fi
-            [[ "$attempt" -lt 30 ]] || exit 1
+          transport_failures=0
+          # Status observations are not corrective execution passes.
+          for observation in $(seq 1 30); do
+            rc=0
+            node control/scripts/check-publication-ci.mjs || rc=$?
+            case "$rc" in
+              0) exit 0 ;;
+              75) transport_failures=0 ;;
+              76) transport_failures=$((transport_failures+1))
+                  [[ "$transport_failures" -lt 3 ]] || exit 76 ;;
+              *) exit "$rc" ;;
+            esac
+            [[ "$observation" -lt 30 ]] || exit 75
             sleep 15
           done
       - name: Recheck source and enforce exact-revision human approvals
@@ -168,9 +178,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for attempt in 1 2 3 4 5 6; do
+          for attempt in 1 2 3; do
             if node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/qp-approved" --sha "$SOURCE_SHA"; then exit 0; fi
-            [[ "$attempt" -lt 6 ]] || exit 1
+            [[ "$attempt" -lt 3 ]] || exit 1
             sleep 12
           done
       - name: Confirm deployed KOS metadata endpoint and that it grants no publishing authority
