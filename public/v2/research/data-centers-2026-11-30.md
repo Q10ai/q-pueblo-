@@ -2,6 +2,18 @@
 
 November 30, 2026 · v0.1.0 · Research review candidate
 
+## December 1, 2026 amendment
+## December 1, 2026 — Amendment v0.5.0: county data center standards and public participation
+County Planning and Development is listed as applicant for TA-26-2 (Title 17, section 17.03.030(e), data-center use standards), not an identified Ecoasis construction permit. November 18 recommendation and exact redline not obtained. No motive established.
+- December 8, 5 p.m. Mountain: written comment deadline in reproduced legal notice; confirm with County Planning.
+- December 9, 5:30 p.m.: resident-supplied announcement for EMS office, 625 W. Corona Avenue; organizer and venue unverified. The meeting follows the written-comment deadline.
+- December 10, 9 a.m.: published commissioners hearing at courthouse, 215 W. 10th Street; confirm any changes; Facebook Live comments not accepted as testimony per notice.
+- December 11, 3:30–5 p.m.: Action Colorado town hall, CSU Pueblo Occhiato Student Center Ballroom, 2200 Bonforte Blvd.; advance ticket required; organizer listing showed sold out Dec 1. Not a zoning hearing.
+Community claims: project MW and water volumes unknown, recirculation is proposed not measured, no-new-jobs assertion conflicts with developer projections but actual hiring is unverified; local sales, incentives and construction approval not established. Land footprint is not a power cap. Request redline, recommendation, decision, distinct PUD and parcel records, MW/MWh, water rights and separate budgets, tax agreements, local employment and distribution commitments, emergency and closure provisions. Preserve earlier versions and append decisions only after verification.
+Sources checked December 1: https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-237438 (reproduced notice), https://govmeet.us/app/case/9411807 (agenda index), https://pueblocountyco.portal.opengov.com/search (official records portal), https://krdo.com/news/2026/11/16/greenhouse-development-could-bring-jobs-south-of-pueblo-people-still-unsure-because-of-included-data-center/ (indexed excerpt; full article inaccessible), https://www.eventbrite.com/e/town-hall-with-governor-elect-phil-weiser-tickets-2005098892764 (organizer). Primary agenda attachment and adopted text not obtained. Community announcement is an unverified lead.
+
+See the [living Ecoasis investigation](/v2/research/ecoasis-2026-11-30.html#december-hearing-update) for the full update.
+
 ## Abstract
 
 Pueblo’s industrial and coal-power transition intersects with expanding AI and cloud infrastructure. This research examines economic opportunity and cumulative resource demands through source-based project histories, comparative cases, engineering sensitivities and institutional accountability. Neither development nor rejection is predetermined. Public value requires demonstrable resource capacity, durable agreements, transparent cost allocation, independently verified benefits and meaningful participation. This is an advisory research candidate, not an official or peer-reviewed finding.
