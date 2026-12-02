@@ -1,0 +1,243 @@
+Regional resilience and regeneration: Pueblo's six connected programs
+
+Research edition 2026-12-01. Maintain infrastructure, recover safely after wildfire, conserve water and energy, clarify institutional responsibilities and evaluate practical AI against non-AI alternatives. This dated educational review connects six programs and a normalized water-balance example. No current shortage, site-specific hazard, legal ownership finding, neighborhood ranking or predictive accuracy is established.
+
+Regional resilience and regeneration: Pueblo's six connected programs
+
+ Independent research edition: December 1, 2026. Pueblo County, including incorporated and unincorporated communities. Not a government service, emergency alert, or live AI system.
+
+ Maintain what exists, recover safely, conserve resources and evaluate improvements using evidence.
+
+ Beautiful Pueblo 
+
+ Aspen Acres recovery 
+
+ Water security 
+
+ EE/T2Y resource efficiency 
+
+ Property and entity relationships 
+
+ AI in action 
+
+ Beautiful Pueblo
+
+ How can we improve the city and county?
+
+ Start with documented repair needs, accessible waste disposal and property rehabilitation. A later City notice lists December 5, 2026 as the end of the temporary Clean & Connected service; its funding deadline is separate. The earlier survey link could not be recovered, so no survey percentage is asserted here. Track actual costs, repeat dumping and neighborhood coverage.
+
+ Streetscape committee 
+
+ Clean & Connected 
+
+ Vacant land randomized study 
+
+ Who maintains a state highway?
+
+ CDOT maintains designated routes; check the specific segment.
+
+ What should be measured?
+
+ Condition, repair time, disposal access and repeat problems.
+
+ Does greening guarantee safety or better health?
+
+ No; local outcomes must be evaluated.
+
+ What is the first priority?
+
+ Safety and ongoing maintenance before new decorative improvements.
+
+ 
+
+ Aspen Acres recovery
+
+ How do we measure recovery over years?
+
+ The earlier research referenced a watershed grant of about $18 million; the current dashboard text did not independently establish that amount in the source pass. Treat it as a historical lead, not a verified current award. Track agreement, disbursement, expenditure and completed work separately.
+
+ County recovery 
+
+ County project status 
+
+ Official rebuilding resources 
+
+ USGS hazard archive 
+
+ Is a grant the same as money spent?
+
+ No.
+
+ Can satellite measurements help?
+
+ They can support multi-year vegetation and hazard research with local validation.
+
+ Can this page determine whether a well is safe?
+
+ No; obtain official guidance, inspection and testing.
+
+ When does the research end?
+
+ After documented recovery milestones, not an arbitrary news deadline.
+
+ 
+
+ Water security
+
+ Is available water enough for future demand?
+
+ Regional drought, legally available water, storage, treatment and distribution capacity are different. Assess each provider separately, including municipal, rural and agricultural supplies. No actual shortage is asserted by this page.
+
+ Pueblo Water 
+
+ EPA EPANET 
+
+ EPA WNTR 
+
+ What should be tracked?
+
+ Provider-specific demand, storage, rights, losses, capacity and quality.
+
+ Is a regional drought a utility shortage?
+
+ Not necessarily.
+
+ What tools already exist?
+
+ EPANET and WNTR are engineering modeling tools.
+
+ Can Q operate a water network?
+
+ No. Research and public education only.
+
+ 
+
+ EE/T2Y resource efficiency
+
+ What is the real cost of an improvement?
+
+ Compare energy, water, maintenance, capital and replacement over the same service life. Compare alternatives at equivalent service levels; avoid counting savings twice. Use actual measured data before claiming benefits.
+
+ OpenStudio reference 
+
+ Can cheap installation be expensive later?
+
+ Yes, if upkeep is costly.
+
+ What is a lifecycle cost?
+
+ Capital plus ongoing resource and repair costs over the chosen horizon.
+
+ Where can this work?
+
+ Buildings, utilities, streets, industry and agriculture.
+
+ Is every efficiency measure worthwhile?
+
+ Compare costs and measured service outcomes.
+
+ 
+
+ Property and entity relationships
+
+ Who owns, controls, maintains and funds an asset?
+
+ County GIS maintains a full-county tax parcel layer. Owner of record, operator, regulator and maintenance authority may differ. Colorado district boundary information is not a single authoritative record. Use official lookup links rather than bulk residential owner lists.
+
+ County GIS 
+
+ Property and planning lookup 
+
+ Colorado districts 
+
+ Does an assessor name prove legal title?
+
+ No; check recorded instruments.
+
+ Is a registered agent a beneficial owner?
+
+ Not necessarily.
+
+ How far can relationships extend?
+
+ Up to three documented links; missing links remain unknown.
+
+ Will private households be ranked?
+
+ No.
+
+ 
+
+ AI in action
+
+ Where can AI help, and when is it unnecessary?
+
+ Test simple baselines first. Pilot routing, grant extraction, resource forecasting and satellite change detection. Human experts retain authority. Google model weights have seen the historical training period; use independent tests. Flood forecasts do not replace local burn-scar warnings.
+
+ Google flood forecasting 
+
+ Pretrained model limitations 
+
+ Open311 
+
+ NIST AI RMF 
+
+ How can AI assist government?
+
+ Extract and compare source-linked records for review.
+
+ Can AI help farmers?
+
+ Test irrigation and crop monitoring against measured outcomes.
+
+ Can AI help education and healthcare?
+
+ Tutoring and administrative support, with privacy and human review.
+
+ How do we know if AI helps?
+
+ Compare accuracy, cost, time and harm against non-AI alternatives.
+
+ 
+
+ Try a hypothetical water scenario
+
+ Normalized example only: baseline supply 120 and demand 100. Not local utility data or emergency advice.
+
+ Supply loss (%) 
+
+ Demand growth (%) 
+
+ Conservation (%) 
+
+ Calculate water balance Example: supply 96; demand 103.5; deficit 7.5 units.
+
+ Lifecycle comparison
+
+ Nominal example: $10,000 installation + $1,200 annual upkeep × 10 years = $22,000. Excludes discounting and replacements.
+
+ Evidence and limitations
+
+ Sources are dated and local measurements remain incomplete. No parcel data, live forecasting, external tracking, resident submissions or private infrastructure details are collected. Official agencies retain decision authority.
+
+ Suggest a correction
+
+## Sources
+https://www.pueblo.us/162/Streetscape-Advisory-Committee
+https://www.pueblo.us/m/newsflash/Home/Detail/5038
+https://doi.org/10.1001/jamanetworkopen.2018.0298
+https://pueblocounty.gov/aspen-acres-fire-recovery-assistance
+https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working
+https://pueblopermits.com/aspen-acres-fire-recovery-resources/
+https://www.usgs.gov/data/post-wildfire-debris-flow-hazard-assessment-pwfdf-collection
+https://pueblowater.org/
+https://www.epa.gov/water-research/epanet
+https://github.com/USEPA/WNTR
+https://www.nlr.gov/research/software
+https://county.pueblo.org/information-technology/geographic-information-gis
+https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services
+https://gis.dola.colorado.gov/CO_SpecialDistrict/
+https://github.com/google-research/flood-forecasting
+https://github.com/google-research/flood-forecasting/blob/main/pretrained-models/Pretrained-Models-README.md
+https://github.com/open311/open311.github.io
+https://www.nist.gov/itl/ai-risk-management-framework

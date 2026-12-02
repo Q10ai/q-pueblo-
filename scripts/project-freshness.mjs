@@ -16,6 +16,8 @@ export function projectFreshness({stageRoot,read,write}){
  if(!/^\/v2\/data\/qp-update-to-moment-\d{4}-\d{2}-\d{2}\.json$/.test(idx.latest))throw Error('Invalid update edition route');
  const updates=get(idx.latest.slice(1));
  const extra=[
+ ['v2/data/qp-pediatric-medicaid-continuity-2026-12-01.json','/v2/research/pediatric-medicaid-continuity-2026-12-01.html',['healthcare','help','social','money','governance','now'],'Children, disability services and Medicaid'],
+ ['v2/data/qp-regional-resilience-2026-12-01.json','/v2/research/regional-resilience-2026-12-01.html',['environment','water','housing','infrastructure','ai','solutions','now'],'Regional resilience and regeneration'],
  ['v2/data/qp-regional-drones-2026-12-01.json','/v2/research/regional-drones-2026-12-01.html',['ai','ai-rights','safety','money','economy','water','environment','education','infrastructure','now'],'Drones across Pueblo County'],
  ['v2/data/qp-mycolorado-cybersecurity-2026-11-30.json','/v2/research/mycolorado-cybersecurity-2026-11-30.html',['ai-rights','ai','governance'],'myColorado cybersecurity incident'],
  ['v2/data/qp-pura-finance-2026-11-30.json','/v2/research/pura-finance-2026-11-30.html',['money','economy','governance'],'PURA December 1 meeting and finances'],
@@ -37,6 +39,12 @@ export function projectFreshness({stageRoot,read,write}){
    const html=read(page);if(html.includes('id="regional-drone-research"'))continue;
    const at=html.indexOf('</main>');if(at!==-1)write(page,html.slice(0,at)+card+html.slice(at));
   }
+ }
+ for(const [id,url,label,description,subjects] of [
+ ['pediatric-medicaid','/v2/research/pediatric-medicaid-continuity-2026-12-01.html','Children, disability services and Medicaid','Understand proposed waiver changes, public comment dates, local assistance and evidence gaps.',['now','healthcare','help','social','money','governance']],
+ ['regional-resilience','/v2/research/regional-resilience-2026-12-01.html','Regional resilience and regeneration','Six connected research programs and a hypothetical water-balance example.',['now','environment','water','housing','infrastructure','ai','solutions']]]){
+ const card='<section class="section" id="'+id+'-research"><h2>'+label+'</h2><p>'+description+'</p><p><a href="'+url+'">Read the dated research</a></p></section>';
+ for(const slug of subjects){const page=slug==='now'?'v2/now.html':'v2/kos/'+slug+'.html';if(fs.existsSync(path.join(stageRoot,page))){const html=read(page);if(!html.includes('id="'+id+'-research"'))write(page,html.replace('</main>',card+'</main>'));}}
  }
  const state=partition(records,mountainDay());console.log('QP_FRESHNESS '+JSON.stringify({records:records.length,archive:state.archive.length,reviewWindow:state.active.length}));
 }
