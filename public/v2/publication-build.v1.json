@@ -120,7 +120,7 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "58dacf3a024655511b9e3c3e100a158a0f67372d79a937f0d964376fb559e054"
+      "sha256": "090078e73f654d43b81225c8fb403f68dd48199ef5bf1ebe9c48631ec5400643"
     },
     {
       "file": "v2/library.html",
@@ -140,7 +140,7 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "690320e2071e108264b44d372eaba3b5f40b20109923030216ce5635b53ab329"
+      "sha256": "ff6964ceea08351623ba6e0e09f86aad84863057038108a660499692d24080b4"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
@@ -164,7 +164,7 @@
     },
     {
       "file": "v2/research/data-centers-2026-11-30.html",
-      "sha256": "0d22b4abf471d66617b5e5bde97a898a11c603105af88bedf58206cdb98dff77"
+      "sha256": "52053facebd10328f5350f2790790a869440969288ca573825c54538ffa67689"
     },
     {
       "file": "v2/research/aspen-acres.html",
