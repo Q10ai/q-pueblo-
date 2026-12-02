@@ -1379,3 +1379,15 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  #home .hero .wrap.qp-compact-welcome h1{font-size:clamp(1.35rem,5.5vw,1.65rem);line-height:1.2;margin:0 0 .5rem}
  #home .hero .wrap.qp-compact-welcome p:not(.eyebrow){font-size:.95rem;line-height:1.45;margin:.45rem 0}
 }
+
+/* Contact tile finishing artwork — existing Q Pueblo illustration family. */
+#home #contact-pueblo .qp-contact-tile{display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,20%,88px);align-items:center;gap:.65rem}
+#home #contact-pueblo .qp-contact-tile>.tile-body{grid-column:1;grid-row:1;overflow-wrap:anywhere}
+#home #contact-pueblo .qp-contact-tile::after{content:"";display:block;grid-column:2;grid-row:1;align-self:center;width:100%;aspect-ratio:1;min-width:0;border-radius:10px;border:1px solid #bba77a;background:var(--qp-contact-art) center / cover no-repeat;box-sizing:border-box;pointer-events:none}
+#home #contact-pueblo .qp-contact-tile:nth-child(1){--qp-contact-art:url("/assets/subject-icons/research-tools.webp")}
+#home #contact-pueblo .qp-contact-tile:nth-child(2){--qp-contact-art:url("/assets/subject-icons/community-action.webp")}
+#home #contact-pueblo .qp-contact-tile:nth-child(3){--qp-contact-art:url("/assets/subject-icons/legal-accountability.webp")}
+#home #contact-pueblo .qp-contact-tile:nth-child(4){--qp-contact-art:url("/assets/subject-icons/future.webp")}
+#home #contact-pueblo .qp-contact-tile:nth-child(5){--qp-contact-art:url("/assets/subject-icons/learning.webp")}
+#home #contact-pueblo .qp-contact-tile:nth-child(6){--qp-contact-art:url("/assets/subject-icons/twin.webp")}
+@media(max-width:340px){#home #contact-pueblo .qp-contact-tile{grid-template-columns:minmax(0,1fr) 48px;gap:.4rem}}
