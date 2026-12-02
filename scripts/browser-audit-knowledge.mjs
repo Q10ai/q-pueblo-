@@ -84,10 +84,26 @@ try{
  assert.equal(await page.locator('.qp-community-tile[href="/v2/regional-pulse-2026-11-27.html"]').count(),1);
  assert.equal(await page.locator('.qp-community-tile[href="/v2/research/news-media-information-infrastructure.html"]').count(),1);
  assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo','Community contacts must finish the homepage');
- const contactLinks=await page.locator('#contact-pueblo a.qp-contact-tile').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+ const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
+ assert.equal(await contactCards.count(),6);
+ const contactLinks=await contactCards.locator('.qp-contact-guide a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
  assert.equal(contactLinks.length,6);
  assert.equal(new Set(contactLinks).size,6);
  assert(contactLinks.every(h=>h.startsWith('mailto:Q10pueblo@gmail.com?subject=')));
+ for(const card of await contactCards.all()){
+  assert.equal(await card.locator('summary img.qp-contact-picture').count(),1);
+  assert.equal(await card.locator('summary a').count(),0);
+  assert.equal(await card.locator('.qp-contact-guide').isVisible(),false);
+  const before=page.url();
+  await card.locator('summary').click();
+  assert.equal(page.url(),before);
+  assert(await card.locator('.qp-contact-guide').isVisible());
+  assert(await card.locator('.qp-contact-address').isVisible());
+  const art=await card.locator('.qp-contact-picture').boundingBox();
+  assert(art&&art.width<=56&&art.height<=56,'Contact picture must stay compact');
+  await card.locator('summary').click();
+ }
+
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage mobile horizontal overflow');
  assert.equal(await page.locator('#rrr-suggestion optgroup').count(),4);
  assert.equal(await page.locator('#rrr-suggestion optgroup option').count(),14);
