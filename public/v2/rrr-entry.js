@@ -18,8 +18,10 @@
  for(const guide of document.querySelectorAll('.qp-contact-guide')){
   const subject=guide.querySelector('.qp-contact-subject'),message=guide.querySelector('.qp-contact-message'),mail=guide.querySelector('.qp-contact-mail'),copy=guide.querySelector('.qp-contact-copy'),status=guide.querySelector('.qp-contact-status');
   if(!subject||!message||!mail||!copy||!status)continue;
+  const recipient=guide.dataset.recipient||'Q10pueblo@gmail.com';
+  if(!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(recipient))continue;
   const update=()=>{
-   const base='mailto:Q10pueblo@gmail.com?subject='+encodeURIComponent(subject.value.replace(/[\r\n]/g,' ').trim());
+   const base='mailto:'+recipient+'?subject='+encodeURIComponent(subject.value.replace(/[\r\n]/g,' ').trim());
    const url=base+'&body='+encodeURIComponent(message.value);
    const tooLong=url.length>1800;
    mail.href=tooLong?base:url;
@@ -28,7 +30,7 @@
   subject.addEventListener('input',update);
   message.addEventListener('input',update);
   copy.addEventListener('click',async()=>{
-   const text='To: Q10pueblo@gmail.com\nSubject: '+subject.value+'\n\n'+message.value;
+   const text='To: '+recipient+'\nSubject: '+subject.value+'\n\n'+message.value;
    try{
     if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
     await navigator.clipboard.writeText(text);
