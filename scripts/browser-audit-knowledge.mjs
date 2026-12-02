@@ -95,6 +95,10 @@ try{
  assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo','Community contacts must finish the homepage');
  const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
  assert.equal(await contactCards.count(),6);
+ const contactLayout=await contactCards.evaluateAll(cards=>cards.map(c=>{const tile=c.querySelector('summary'),b=tile.getBoundingClientRect(),img=tile.querySelector('img').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,artWidth:img.width,artHeight:img.height};}));
+ assert(Math.abs(contactLayout[0].y-contactLayout[1].y)<2&&contactLayout[1].x>contactLayout[0].x,'Mobile contact tiles must be two across');
+ assert(contactLayout.every(b=>b.width>120&&b.height>=b.width*.95&&b.height<=b.width*1.3&&b.artWidth>=b.width-5&&b.artHeight>=b.height-5),'Contact art must fill near-square tiles');
+
  const contactLinks=await contactCards.locator('.qp-contact-guide a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
  assert.equal(contactLinks.length,6);
  assert.equal(new Set(contactLinks).size,6);
@@ -118,7 +122,11 @@ try{
   assert(await card.locator('.qp-contact-copy').isVisible());
 
   const art=await card.locator('.qp-contact-picture').boundingBox();
-  assert(art&&art.width<=56&&art.height<=56,'Contact picture must stay compact');
+  const entry=await card.locator('summary').boundingBox();
+  assert(art&&entry&&art.width>=entry.width-5&&art.height>=entry.height-5,'Contact picture must fill the illustrated entrance');
+  assert(entry.width<=contactLayout[0].width+3,'Opening the draft must not enlarge the entrance tile');
+  const panel=await card.locator('.qp-contact-guide').boundingBox();
+  assert(panel&&panel.width>=entry.width*1.8,'Opened mobile draft must have a readable full-width panel');
   await card.locator('summary').click();
  }
 
