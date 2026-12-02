@@ -1,0 +1,866 @@
+{
+  "schema": "qp.regional-service-continuity.v1",
+  "edition": "2026-12-01",
+  "reviewDue": "2026-12-15",
+  "scope": "All 18 directory categories; documented examples, research plan and illustrative scenarios; not a verified service capacity census",
+  "sourceRepositories": [
+    {
+      "id": "211",
+      "title": "Colorado 211",
+      "url": "https://www.211colorado.org/",
+      "use": "Public referral directory; request county aggregates, unique contacts and unmet needs separately; no caller-level data.",
+      "access": "public links; bulk access by permission",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "211-data",
+      "title": "National 211 Data Platform",
+      "url": "https://register.211.org/Home/IntegrationsOverview",
+      "use": "Colorado participates through an integration. Request authorized resource exports and aggregate contact reports, coverage and licensing.",
+      "access": "permission required",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "211-pulse",
+      "title": "211 Data Pulse",
+      "url": "https://211datapulse.org/",
+      "use": "Pilot national aggregate demand dashboard; verify Pueblo coverage, time period and denominators.",
+      "access": "public aggregates",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "cha",
+      "title": "Pueblo County joint Community Health Assessment",
+      "url": "https://www.pueblocounty.gov/public-health-department/community-health-assessment",
+      "use": "Population health, community priorities and survey limitations.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "chip",
+      "title": "Pueblo County Community Health Improvement Plan",
+      "url": "https://www.pueblocounty.gov/public-health-department/community-health-improvement-plan",
+      "use": "Priorities and improvement measures; latest plan prioritizes mental health and risky behaviors.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "county-data",
+      "title": "Pueblo health community reports",
+      "url": "https://county.pueblo.org/public-health-department/community-data-and-reports",
+      "use": "Published local health and social data; editions vary.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "dhs",
+      "title": "Pueblo County Human Services",
+      "url": "https://county.pueblo.org/human-services-department/all-human-services",
+      "use": "Official eligibility, applications and agency responsibilities; request aggregate caseloads, denials and timeliness.",
+      "access": "public and records request",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "cdhs",
+      "title": "Colorado Human Services data",
+      "url": "https://cdhs.colorado.gov/data",
+      "use": "SNAP, child welfare and human services performance; use county aggregates where available.",
+      "access": "source discovery; production URL needs recheck",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "civhc",
+      "title": "CIVHC Colorado county profiles",
+      "url": "https://civhc.org/public-data/colorado-county-profiles/",
+      "use": "Claims-based access, enrollment and spending; no individual-level access; understand missing populations.",
+      "access": "public aggregates",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "nemt",
+      "title": "Health First Colorado NEMT",
+      "url": "https://www.healthfirstcolorado.gov/benefits-services/nemt",
+      "use": "State transportation benefit and broker transition; verify network and booking changes.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "tre",
+      "title": "TRE Pueblo case management transition",
+      "url": "https://www.tre.org/pueblo-county-transition-phase/",
+      "use": "Award and case management transfer, not every direct service.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "tre-cap",
+      "title": "TRE corrective action updates",
+      "url": "https://www.tre.org/cap-updates/",
+      "use": "Provider's account of HCPF corrective action and Loop model; request state closure/compliance evidence independently.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "cccap",
+      "title": "Pueblo County CCCAP",
+      "url": "https://www.pueblocounty.gov/human-services-department/colorado-child-care-assistance-program",
+      "use": "Application, eligibility and provider contact; request local waitlist and expenditure.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "cccap-law",
+      "title": "Colorado HB26-1260",
+      "url": "https://preprod.coleg.gov/bills/HB26-1260",
+      "use": "Childcare law and reporting changes; read enacted text before applying rules.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "kinship",
+      "title": "Catholic Charities Kinship Navigation",
+      "url": "https://www.ccsoco.org/kinship",
+      "use": "Pueblo County caregiver navigation; confirm admission and scope.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "county-actions",
+      "title": "County board work and agreements",
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working",
+      "use": "Dated decisions and agreements; obtain signed versions and meeting minutes.",
+      "access": "public and records request",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "csac-app",
+      "title": "City 2027 CSAC application announcement",
+      "url": "https://www.pueblo.us/m/newsflash/home/detail/4996",
+      "use": "46 applications, $2,203,865 requested; request full proposals, scores, awards and actual payments.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "csac-change",
+      "title": "City statement on county CSAC withdrawal",
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5027",
+      "use": "County withdrawal announced for 2027; city's initial proposed $490,000; reconcile final adopted appropriations and awards.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "county-finance",
+      "title": "County OpenGov",
+      "url": "https://county.pueblo.org/budget-and-finance-department/opengov",
+      "use": "Budgets, interim reports; request actuals at fund/program level.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "city-finance",
+      "title": "City financial transparency",
+      "url": "https://www.pueblo.us/2229/Financial-Transparency",
+      "use": "Budgets and actual expenditures; reconcile grants with recipient records.",
+      "access": "source discovery",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "state-data",
+      "title": "Colorado open data",
+      "url": "https://data.colorado.gov/",
+      "use": "Licensing, transportation, economic and environmental records; verify dataset dates, scope and terms.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "census",
+      "title": "US Census QuickFacts and ACS",
+      "url": "https://www.census.gov/quickfacts/pueblocountycolorado",
+      "use": "County baseline demographics; use ACS for household-level aggregate cross-tabs, margins of error.",
+      "access": "public aggregates",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "bls",
+      "title": "BLS local area unemployment",
+      "url": "https://www.bls.gov/lau/",
+      "use": "Employment and unemployment trends; county vs metro and seasonality matter.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "hud",
+      "title": "HUD homelessness data",
+      "url": "https://www.huduser.gov/portal/datasets/ahar.html",
+      "use": "PIT/HIC and AHAR estimates; verify CoC geography before drawing Pueblo conclusions.",
+      "access": "public aggregate",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "cohmis",
+      "title": "Colorado HMIS",
+      "url": "https://www.cohmis.org/",
+      "use": "Housing coordination system; request authorized de-identified aggregate outputs only, never client-level data.",
+      "access": "restricted underlying records",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "irs",
+      "title": "IRS nonprofit search",
+      "url": "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search",
+      "use": "EIN identity, Form 990, grants and lagged financial reports; no inference of current liquidity from old filings.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "federal-awards",
+      "title": "USAspending",
+      "url": "https://www.usaspending.gov/",
+      "use": "Federal awards, recipients and subawards; obligations vs outlays, pass-through duplication.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "state-audit",
+      "title": "Colorado local government audits",
+      "url": "https://apps.leg.co.gov/osa/lg/",
+      "use": "Financial statements and audit findings; check fiscal year and entity.",
+      "access": "source discovery",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "gis",
+      "title": "PACOG regional GIS",
+      "url": "https://www.pacog.net/maps-gis",
+      "use": "Geographic boundaries and infrastructure; no individual home locations or confidential sites.",
+      "access": "source discovery",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "srda",
+      "title": "County SRDA information",
+      "url": "https://county.pueblo.org/human-services-department/senior-resource-development-agency",
+      "use": "Senior meal and referral programs; verify hours and transportation eligibility.",
+      "access": "public",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "hsds",
+      "title": "Open Referral HSDS",
+      "url": "https://docs.openreferral.org/en/latest/hsds/overview.html",
+      "use": "Interoperable organization/service/location/contact/schedule schema; plan compatible exchange, not certified conformity.",
+      "access": "open specification",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "frontdoor",
+      "title": "Front Door Colorado open data",
+      "url": "https://www.localcarehub.org/open-data/colorado",
+      "use": "Third-party HSDS-based dataset; inspect provenance, license and overlap before importing; source terms remain applicable.",
+      "access": "candidate data source",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "gapmap",
+      "title": "Colorado Center on Law and Policy gap map",
+      "url": "https://copolicy.org/resource/human-services-gap-map-2/",
+      "use": "Historical eligibility/enrollment and allocation/spending comparisons; methodology reference, not current measurement.",
+      "access": "historical reference",
+      "reviewDue": "2026-12-15"
+    }
+  ],
+  "crosswalk": [
+    {
+      "id": "food",
+      "label": "Food & groceries",
+      "micro": "Skipped meals, pantry trip or SNAP delay",
+      "meso": "Pantry schedules, household benefit processing, school meal calendars",
+      "macro": "County food insecurity, program participation, distribution gaps",
+      "rx": "Confirm eligibility and same-day pickup; ask 211 about another site; use SNAP/WIC or school meal route as applicable",
+      "leap": "Compare scheduled mobile distribution, coordinated referral and fixed-site access; test food/transport disruptions",
+      "measure": "Measure unique households served, time to access, unmet requests and nutrition program enrollment; no counting pantry visits as unique people",
+      "sources": [
+        "211",
+        "dhs",
+        "county-data",
+        "cdhs",
+        "gapmap"
+      ],
+      "resources": [
+        "211",
+        "food-map",
+        "care-share",
+        "snap",
+        "wic"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "housing",
+      "label": "Housing, rent & homelessness",
+      "micro": "Rent arrears, eviction notice or loss of shelter",
+      "meso": "Housing authority, shelter intake, legal and benefit partners",
+      "macro": "Affordable units, eviction trends, homelessness response and housing costs",
+      "rx": "Contact housing navigation and civil legal aid promptly; confirm emergency shelter intake and eligibility; no promise of a bed",
+      "leap": "Compare prevention assistance with temporary shelter and permanent supportive housing; test cold-weather capacity",
+      "measure": "Measure verified placements, returns to homelessness, eviction filings and wait time, separately from calls",
+      "sources": [
+        "hud",
+        "cohmis",
+        "dhs",
+        "csac-app",
+        "county-finance"
+      ],
+      "resources": [
+        "city-housing",
+        "housing-authority",
+        "posada",
+        "cls",
+        "211"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "jobs",
+      "label": "Jobs & training",
+      "micro": "Lost work hours or a job; barrier to training",
+      "meso": "Workforce center, employers, colleges, transit and childcare",
+      "macro": "Labor participation, wage distribution, job placement and skill mismatch",
+      "rx": "Contact workforce center, check unemployment eligibility via state, coordinate childcare and travel before accepting shifts",
+      "leap": "Compare employer-linked training, flexible schedules and transport support; test loss of childcare",
+      "measure": "Measure placement, 90-day retention, earnings and training completion by cohort; vacancies are not hires",
+      "sources": [
+        "bls",
+        "state-data",
+        "census",
+        "county-actions"
+      ],
+      "resources": [
+        "workforce",
+        "library",
+        "ctsr",
+        "cccap",
+        "211"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "bills",
+      "label": "Utilities & financial help",
+      "micro": "Utility shutoff notice or fixed-income budget gap",
+      "meso": "County benefits, utility assistance, nonprofit funds",
+      "macro": "Arrears, shutoffs, assistance coverage and public/charitable funding",
+      "rx": "Ask utility directly about current payment arrangements and available assistance; contact county and 211; prioritize urgent health needs",
+      "leap": "Compare seasonal heating aid, weatherization and arrears prevention; test winter price or grant shocks",
+      "measure": "Measure prevented shutoffs, re-arrears, approved aid vs applications and actual spending",
+      "sources": [
+        "dhs",
+        "county-finance",
+        "city-finance",
+        "federal-awards"
+      ],
+      "resources": [
+        "county-family",
+        "residential",
+        "catholic-charities",
+        "211"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "medical",
+      "label": "Medical, dental & insurance",
+      "micro": "Missed care, prescription or insurance problem",
+      "meso": "Clinics, insurers, Medicaid enrollment, medical rides",
+      "macro": "Access, payer mix, preventable utilization and cost",
+      "rx": "Contact clinic or insurer; clarify coverage, refill and ride arrangements; urgent danger 911; ask county eligibility team for benefits issues",
+      "leap": "Compare care navigation, mobile service and accessible transport; avoid clinical recommendations without licensed review",
+      "measure": "Measure appointment delays, completed visits, aggregate enrollment and claims cost with privacy safeguards",
+      "sources": [
+        "cha",
+        "civhc",
+        "dhs",
+        "nemt"
+      ],
+      "resources": [
+        "pchc",
+        "health-solutions",
+        "nemt-state",
+        "county-dhs"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "mental",
+      "label": "Mental health & crisis support",
+      "micro": "Difficulty accessing counseling or crisis support",
+      "meso": "Behavioral health providers, crisis lines, peers and schools",
+      "macro": "Wait times, referral completion, crisis response and unmet care",
+      "rx": "988 for mental health crisis; 911 for immediate danger; contact licensed provider and verify intake; peer support not clinical treatment",
+      "leap": "Compare low-barrier intake and coordinated handoffs; test clinic closures without assuming replacement capacity",
+      "measure": "Measure time to first appointment, follow-up, referral completion and aggregate service outcomes",
+      "sources": [
+        "cha",
+        "chip",
+        "civhc",
+        "211"
+      ],
+      "resources": [
+        "988",
+        "health-solutions",
+        "mental-county",
+        "friendly-harbor"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "addiction",
+      "label": "Addiction & recovery",
+      "micro": "Need treatment, overdose prevention or sustained recovery",
+      "meso": "Treatment, harm reduction, peers, housing, benefits and transport",
+      "macro": "Substance-use burden, treatment access, recovery outcomes and opioid settlement funds",
+      "rx": "911 for suspected overdose or immediate danger; ask licensed clinician about safe withdrawal and treatment; use 211/988 and local peer navigation as appropriate",
+      "leap": "Compare treatment access, medication-supported care where clinically appropriate, recovery housing and transport; examine youth, tobacco and gambling gaps separately",
+      "measure": "Measure treatment initiation, continuity, housing stability and aggregate overdose outcomes; no identifiable patient tracking",
+      "sources": [
+        "chip",
+        "county-data",
+        "civhc",
+        "federal-awards",
+        "county-finance"
+      ],
+      "resources": [
+        "crossroads",
+        "socohr",
+        "recovery-nexus",
+        "sure",
+        "behavioral211",
+        "988"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "seniors",
+      "label": "Seniors & caregivers",
+      "micro": "Fixed-income strain, isolation or loss of daily support",
+      "meso": "Aging agency, meals, transport, caregiver respite",
+      "macro": "Aging population, funding, home-care workforce and rural coverage",
+      "rx": "Contact aging/disability referral line and SRDA; ask about meals, rides and caregiver support; review legal/benefit options as needed",
+      "leap": "Compare home-based support, congregate meals and regional coordination; test caregiver absence",
+      "measure": "Measure meal deliveries, waitlists, successful rides and hours of respite; distinguish referrals from delivered service",
+      "sources": [
+        "census",
+        "srda",
+        "dhs",
+        "county-finance"
+      ],
+      "resources": [
+        "aging",
+        "srda",
+        "older-health",
+        "srda-rides",
+        "kinship"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "children",
+      "label": "Children, pregnancy & families",
+      "micro": "Grandparent or relative suddenly caring for children",
+      "meso": "Kinship navigators, schools, childcare, child welfare and benefits",
+      "macro": "Childcare capacity, kinship placement stability, parental employment and child welfare",
+      "rx": "Contact kinship navigator; check school enrollment, childcare and benefits; seek qualified legal help for authority/custody; avoid assuming formal foster status",
+      "leap": "Compare flexible respite, navigation and affordable childcare; test closure or waitlist delays",
+      "measure": "Measure placement stability and childcare access, aggregate attendance and wait times; protect all child identities",
+      "sources": [
+        "kinship",
+        "cccap",
+        "cccap-law",
+        "cdhs",
+        "dhs"
+      ],
+      "resources": [
+        "kinship",
+        "grandparents",
+        "cccap",
+        "kinship-foster",
+        "d60",
+        "cls"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "disability",
+      "label": "Disability & accessibility",
+      "micro": "Case management delay or loss of accessible support",
+      "meso": "TRE, state Medicaid, direct service agencies and independent living",
+      "macro": "Waiver access, authorizations, staffing, accessible capacity",
+      "rx": "Contact assigned case manager, request written status and escalation/appeal instructions; ask independent advocacy for assistance; do not change medical care on Q advice",
+      "leap": "Compare case assignment continuity and accessible alternatives; test a delayed authorization without inferring service loss",
+      "measure": "Measure assessment timeliness, authorizations, monitoring and complaints; distinguish assignment from direct care",
+      "sources": [
+        "tre",
+        "tre-cap",
+        "dhs",
+        "civhc"
+      ],
+      "resources": [
+        "tre",
+        "ctsr",
+        "aging",
+        "nemt-state"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "legal",
+      "label": "Legal assistance & rights",
+      "micro": "Legal notice, appeal deadline or guardianship question",
+      "meso": "Court self-help, legal aid, agency appeals and advocates",
+      "macro": "Legal access, case backlog, administrative justice and eviction",
+      "rx": "Read official notice, preserve deadline and contact legal aid or attorney; court self-help explains procedure not representation",
+      "leap": "Compare early legal referral, accessible documents and alternatives where lawful; no case-specific legal conclusions",
+      "measure": "Measure referral completion, waiting time and aggregate case outcomes; no client dossiers",
+      "sources": [
+        "dhs",
+        "county-actions",
+        "hud",
+        "211"
+      ],
+      "resources": [
+        "cls",
+        "court",
+        "mariposa",
+        "victim"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "animals",
+      "label": "Animals & pets",
+      "micro": "Can't afford pet food or veterinary care; shelter risk",
+      "meso": "Pet pantry, shelter, vet clinics and human housing services",
+      "macro": "Shelter intakes, retention programs, affordable veterinary capacity",
+      "rx": "Contact pet food pantry or clinic, confirm current intake and cost; ask housing providers about pet rules; urgent animal health needs a vet",
+      "leap": "Compare pet-retention support and temporary foster options; never assume a shelter can accept animals",
+      "measure": "Measure surrenders, reunifications, assistance and wait times; public aggregate only",
+      "sources": [
+        "211",
+        "county-actions",
+        "city-finance",
+        "irs"
+      ],
+      "resources": [
+        "hsppr",
+        "pet-pantry",
+        "paws",
+        "soco-spay",
+        "pet-access"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "transport",
+      "label": "Transportation",
+      "micro": "Missed appointment, inaccessible vehicle or no ride",
+      "meso": "Medicaid broker, carriers, SRDA, VA and transit",
+      "macro": "Network adequacy, regional coverage, trip completion and payer costs",
+      "rx": "For Medicaid rides follow current state transition instructions; confirm assigned carrier and mobility needs; contact relevant senior/VA/transit program separately",
+      "leap": "Compare mileage reimbursement, accessible carriers, scheduled transit and shared coordination only where permitted; test carrier outage",
+      "measure": "Measure booked vs completed rides, lateness, denials, accessibility and rural coverage; separate broker from carrier",
+      "sources": [
+        "nemt",
+        "srda",
+        "county-actions",
+        "gis"
+      ],
+      "resources": [
+        "nemt-state",
+        "medidrive",
+        "medride",
+        "srda-rides",
+        "dav",
+        "transport"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "veterans",
+      "label": "Veterans & military families",
+      "micro": "Benefit delay, medical travel or housing instability",
+      "meso": "Veteran service office, VA, DAV, housing and legal assistance",
+      "macro": "Veteran access, claims processing and service coverage",
+      "rx": "Contact county veteran service office or VA; confirm DAV route and eligibility; 988 crisis support if needed",
+      "leap": "Compare coordinated benefit navigation and transport alternatives; test appointment displacement",
+      "measure": "Measure claim processing, completed rides and housing placement; no individual service or disability details",
+      "sources": [
+        "census",
+        "dhs",
+        "hud",
+        "federal-awards"
+      ],
+      "resources": [
+        "va",
+        "dav",
+        "posada",
+        "211"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "safety",
+      "label": "Safety, abuse & victim support",
+      "micro": "Abuse, exploitation, trafficking or immediate threat",
+      "meso": "Victim advocates, shelters, child/adult protection and law enforcement",
+      "macro": "Safety access, protective services agreements and response time",
+      "rx": "911 in immediate danger; use confidential provider contact from a safe device if possible; do not publish shelter addresses or private histories",
+      "leap": "Compare safe referrals and after-hours coordination; no experimental changes to emergency response",
+      "measure": "Measure aggregate response timeliness, referral access and safety outcomes without compromising identities",
+      "sources": [
+        "county-actions",
+        "dhs",
+        "chip",
+        "211"
+      ],
+      "resources": [
+        "mariposa",
+        "acova",
+        "victim",
+        "casa",
+        "988"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "learning",
+      "label": "Education & digital access",
+      "micro": "No internet, training access or school support",
+      "meso": "Library, schools, colleges, workforce and disability accommodations",
+      "macro": "Digital inclusion, education access and skills development",
+      "rx": "Contact library, school or workforce/college services; verify accommodation and program eligibility",
+      "leap": "Compare branch access, mobile learning and community training; test broadband outages",
+      "measure": "Measure successful access, course completion and digital skills; not just attendance or device counts",
+      "sources": [
+        "state-data",
+        "census",
+        "bls",
+        "county-data"
+      ],
+      "resources": [
+        "library",
+        "pcc",
+        "d60",
+        "workforce"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "community",
+      "label": "Community, clothing & volunteering",
+      "micro": "No ID, clothing, hygiene or social connection",
+      "meso": "Nonprofits, libraries, volunteer groups and benefit offices",
+      "macro": "Community access, volunteer capacity and nonprofit finances",
+      "rx": "Contact cooperative care, library or 211 for specific referral; use official identity-replacement procedure; avoid sharing private documents on Q",
+      "leap": "Compare co-location and warm handoffs; test nonprofit closure and funding interruption",
+      "measure": "Measure completed document referrals, access and unique households; avoid summing overlapping service visits",
+      "sources": [
+        "csac-app",
+        "csac-change",
+        "irs",
+        "211"
+      ],
+      "resources": [
+        "cooperative-care",
+        "united-way",
+        "volunteer",
+        "library"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    },
+    {
+      "id": "disaster",
+      "label": "Disaster & recovery",
+      "micro": "Displacement, loss of utilities or belongings",
+      "meso": "Emergency management, shelter, public health, benefits and insurance",
+      "macro": "Recovery funding, restoration, infrastructure resilience and distribution",
+      "rx": "Follow official emergency instructions; call 911 for immediate danger; check verified recovery assistance and housing referrals",
+      "leap": "Compare backup sites, communications and aid coordination; test compounding disruptions with clear assumptions",
+      "measure": "Measure time to safe housing, restored service, actual aid and remaining unmet needs; historical programs may expire",
+      "sources": [
+        "county-actions",
+        "county-data",
+        "federal-awards",
+        "gis"
+      ],
+      "resources": [
+        "disaster",
+        "city-housing",
+        "211",
+        "residential"
+      ],
+      "status": "research and navigation; local capacity not verified"
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "nemt",
+      "title": "Medical transportation broker transition",
+      "status": "announced; effective 2027-01-01",
+      "facts": "The state opens January-and-later ride booking with MediDrive on December 1, 2026; statewide coordination expands January 1, 2027. Medicaid transportation continues. A broker and a carrier are distinct roles.",
+      "sourceIds": [
+        "nemt"
+      ],
+      "categories": [
+        "transport",
+        "medical",
+        "disability",
+        "seniors",
+        "addiction"
+      ],
+      "rx": "Use current December arrangements; for January rides call 855-489-4999 or use the official state page. Confirm carrier, mobility requirements and booking. If a problem occurs, request the broker's complaint/appeal procedure and coordinate with the clinic.",
+      "records": "Executed broker contract, local provider roster, accessible fleet and service hours, completed/denied/late trips, reimbursements, complaints, rural coverage.",
+      "boundary": "No verified local capacity or service-loss forecast."
+    },
+    {
+      "id": "tre",
+      "title": "TRE case management transfer and corrective action",
+      "status": "provider-reported corrective action progress; state resolution not verified",
+      "facts": "TRE received Pueblo's case management agency contract for long-term services and supports. Its October 29, 2026 update describes outstanding corrective action requirements and a new Loop team model; the underlying issues concern assessment timeliness, authorizations and member monitoring.",
+      "sourceIds": [
+        "tre",
+        "tre-cap"
+      ],
+      "categories": [
+        "disability",
+        "medical",
+        "seniors",
+        "children",
+        "transport"
+      ],
+      "rx": "Confirm assigned team and authorization status; ask for written escalation and applicable state appeal instructions; obtain independent advocacy if needed.",
+      "records": "Original and amended contract, HCPF corrective action and closure criteria, aggregate timeliness, staffing, vacancies, complaint resolution and transition outcomes.",
+      "boundary": "A case management correction is not proof that all direct services have closed."
+    },
+    {
+      "id": "csac",
+      "title": "Nonprofit funding and CSAC transition",
+      "status": "county withdrawal announced; final city awards not reconciled",
+      "facts": "City announcement lists 46 applications totaling $2,203,865 for 2027. A subsequent city statement reports county withdrawal from 2027 funding and an initial proposed city allocation of $490,000. The proposed allocation is not the final appropriation, award or cash payment.",
+      "sourceIds": [
+        "csac-app",
+        "csac-change",
+        "county-finance"
+      ],
+      "categories": [
+        "community",
+        "food",
+        "housing",
+        "medical",
+        "children",
+        "seniors",
+        "addiction"
+      ],
+      "rx": "Contact each provider about its current services; retain alternative referral routes. Request adopted city budget, scoring, final awards and actual payments; identify program-specific dependency before assessing closure risk.",
+      "records": "All 46 applicant identities and applications where public, recommendations, award agreements, reimbursement history, matching funds, program outputs and service continuity plans.",
+      "boundary": "Do not infer all applicants will lose funding, or subtract requested funds from unrelated appropriations as an actual loss."
+    },
+    {
+      "id": "cccap",
+      "title": "Childcare policy and financing changes",
+      "status": "2026 enacted changes; Pueblo implementation evidence needed",
+      "facts": "Colorado's HB26-1260 changes childcare assistance reporting and program rules. County CCCAP remains a published application route. Local enrollment and capacity require confirmation.",
+      "sourceIds": [
+        "cccap",
+        "cccap-law"
+      ],
+      "categories": [
+        "children",
+        "jobs",
+        "bills"
+      ],
+      "rx": "Confirm current application, eligibility, selected provider and any waiting-list rules directly with county; connect kinship and workforce resources.",
+      "records": "County allocations and expenditures by direct/administrative category, enrolled children, waitlists, provider agreements, closures and timeliness.",
+      "boundary": "State policy does not quantify Pueblo's actual waitlist or lost slots."
+    },
+    {
+      "id": "hotline",
+      "title": "Regional protective-services coordination",
+      "status": "county reports agreement beginning 2027-01-01",
+      "facts": "County's public work register describes a one-year arrangement for Prowers County's hotline center to handle Pueblo's after-hours child welfare and adult protection calls on weeknights and weekends beginning January 1, 2027.",
+      "sourceIds": [
+        "county-actions"
+      ],
+      "categories": [
+        "safety",
+        "children",
+        "seniors",
+        "disability"
+      ],
+      "rx": "Use official protective-services channels or 911 for imminent danger; verify updated contact procedure. Do not route confidential reports through Q.",
+      "records": "Executed agreement, scope, costs, escalation and handoff protocol, aggregate response and quality measures.",
+      "boundary": "A cross-county hotline agreement does not establish diminished local investigation services."
+    },
+    {
+      "id": "kinship",
+      "title": "Grandparents and other relatives raising children",
+      "status": "documented navigation service; example household fictional",
+      "facts": "Catholic Charities publishes a Pueblo County kinship navigation program for relative caregivers. An informal caregiver, a guardian and a certified kinship foster parent can face different eligibility and authority rules.",
+      "sourceIds": [
+        "kinship",
+        "dhs",
+        "cccap"
+      ],
+      "categories": [
+        "children",
+        "seniors",
+        "legal",
+        "bills",
+        "jobs"
+      ],
+      "rx": "Start with navigator and school, then assess childcare, benefit and legal routes with qualified providers; ask about respite and transport separately.",
+      "records": "Aggregate kinship households, enrollment and unmet requests by lawful geography and category, childcare and respite availability.",
+      "boundary": "No individual family profiles or assumptions about eligibility."
+    }
+  ],
+  "identityContract": {
+    "organization": "stable organization ID; official name, public identifier if available, aliases; avoid merging based only on name",
+    "service": "one service ID per distinct program/eligibility/payer; organization-to-service one-to-many",
+    "location": "public service site or coverage area; exclude sensitive or confidential locations",
+    "funding": "award ID, funder, grantee, period, restriction, stage, amount and source",
+    "transition": "dated status, affected service IDs, effective date, evidence, supersedes and review due",
+    "evidence": "source ID, publisher, URL, retrieved date, scope, license/terms, claims, confidence and hash when actual bytes retained",
+    "outcome": "aggregate numerator, denominator, geography, cohort and date; suppress small cells",
+    "crosswalk": "service ID ↔ needs ↔ population ↔ geography ↔ evidence ↔ funding ↔ transition ↔ RX; uncertain relationships stay separate"
+  },
+  "methods": {
+    "RX": "resident and system corrective pathways; no autonomous execution",
+    "LEAP": "compare feasible alternatives with evidence, costs, risks and human decision",
+    "SHOCK": "bounded disruptions, assumptions and sensitivity",
+    "BACKUP": "alternate services require separate eligibility and confirmed capacity",
+    "TTL": "source-based review; expired claims become historical/unverified",
+    "SYN": "connect evidence without conflating people or programs",
+    "followMoney": "requested → authorized → contracted → paid → delivered outcomes; no double counting or unsupported attribution"
+  },
+  "models": [
+    {
+      "name": "Fictional ride disruption",
+      "assumptions": "100 booked rides/week; baseline 90% completion, scenario 75%",
+      "result": "90 vs 75 completed; 15 fewer completed per week; not a local forecast. No unique-person or missed-appointment claim.",
+      "boundary": "Trip counts, not individuals. Repeat trips may involve the same rider."
+    },
+    {
+      "name": "Fictional household cost transfer",
+      "assumptions": "Four missed shifts × 4 hours × $18/hour plus two alternate rides × $25",
+      "result": "$288 gross lost wages + $50 ride expense = $338 illustrative monthly household pressure",
+      "boundary": "No tax, benefits, reimbursement or causal estimate. Not a Pueblo observation."
+    },
+    {
+      "name": "Fictional provider capacity shock",
+      "assumptions": "100 distinct weekly appointment slots; 20% loss; 12 verified spare compatible slots",
+      "result": "20 lost slots minus 12 compatible replacement slots = 8 unresolved weekly slots",
+      "boundary": "Verify distinct slots, eligibility, staffing and geography; do not use provider count as capacity."
+    }
+  ],
+  "privacy": "No private claims, caller details, child or household identifiers, medical histories or confidential shelter coordinates. No tracking or eligibility determination.",
+  "acquisition": "Public source links first; request authorized aggregates and exports; no uncontrolled scraping or copying licensed directory; distinguish source discovery from verified bytes; no APIs activated."
+}
