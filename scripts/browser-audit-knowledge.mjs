@@ -82,10 +82,23 @@ try{
  assert.equal(await page.locator('.qp-community-tile').count(),2,'Both news entrances must be tiles');
  const newsPictures=await page.locator('.qp-news-picture').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(newsPictures.length,2);assert.equal(new Set(newsPictures).size,2);for(const src of newsPictures)assert((await fetch(base+src)).ok,'News illustration must load');assert.equal(await page.locator('.qp-news-illustration').count(),0);assert.equal(await page.locator('#subject-jump option[data-route]').count(),26);
  assert.equal(await page.locator('.qp-community-tile[href="/v2/regional-pulse-2026-11-27.html"]').count(),1);
+ // Test actual browser decoding, not only HTTP success. Lazy images are explicitly requested here.
+ const artworks=await page.locator('.qp-news-picture,.qp-visual-picture').evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{img.loading='eager';try{await img.decode();return {ok:img.naturalWidth>0,src:img.getAttribute('src')};}catch{return {ok:false,src:img.getAttribute('src')};}})));
+ assert.equal(artworks.length,6);assert(artworks.every(x=>x.ok),'Artwork decode failed: '+JSON.stringify(artworks));
+ const preview=page.locator('.qp-visual-art-slot').last();
+ await preview.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
+ assert(await preview.locator('svg').isVisible(),'Visual diagram must remain available when art fails');
+ const news=page.locator('.qp-community-tile').first();
+ await news.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
+ assert(await news.locator('.qp-news-fallback').isVisible(),'News fallback should be readable');
  assert.equal(await page.locator('.qp-community-tile[href="/v2/research/news-media-information-infrastructure.html"]').count(),1);
  assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo','Community contacts must finish the homepage');
  const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
  assert.equal(await contactCards.count(),6);
+ const contactLayout=await contactCards.evaluateAll(cards=>cards.map(c=>{const tile=c.querySelector('summary'),b=tile.getBoundingClientRect(),img=tile.querySelector('img').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,artWidth:img.width,artHeight:img.height};}));
+ assert(Math.abs(contactLayout[0].y-contactLayout[1].y)<2&&contactLayout[1].x>contactLayout[0].x,'Mobile contact tiles must be two across');
+ assert(contactLayout.every(b=>b.width>120&&b.height>=b.width*.95&&b.height<=b.width*1.3&&b.artWidth>=b.width-5&&b.artHeight>=b.height-5),'Contact art must fill near-square tiles');
+
  const contactLinks=await contactCards.locator('.qp-contact-guide a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
  assert.equal(contactLinks.length,6);
  assert.equal(new Set(contactLinks).size,6);
@@ -99,8 +112,21 @@ try{
   assert.equal(page.url(),before);
   assert(await card.locator('.qp-contact-guide').isVisible());
   assert(await card.locator('.qp-contact-address').isVisible());
+  const draft=card.locator('.qp-contact-message');
+  await draft.fill('Please share the public record for this topic.');
+  const draftLink=await card.locator('.qp-contact-mail').getAttribute('href');
+  assert.match(decodeURIComponent(draftLink),/body=Please share the public record for this topic\./);
+  await draft.fill('x'.repeat(2500));
+  assert(!(await card.locator('.qp-contact-mail').getAttribute('href')).includes('&body='),'Long email must retain a copy fallback');
+  assert.match(await card.locator('.qp-contact-status').innerText(),/Copy your message/);
+  assert(await card.locator('.qp-contact-copy').isVisible());
+
   const art=await card.locator('.qp-contact-picture').boundingBox();
-  assert(art&&art.width<=56&&art.height<=56,'Contact picture must stay compact');
+  const entry=await card.locator('summary').boundingBox();
+  assert(art&&entry&&art.width>=entry.width-5&&art.height>=entry.height-5,'Contact picture must fill the illustrated entrance');
+  assert(entry.width<=contactLayout[0].width+3,'Opening the draft must not enlarge the entrance tile');
+  const panel=await card.locator('.qp-contact-guide').boundingBox();
+  assert(panel&&panel.width>=entry.width*1.8,'Opened mobile draft must have a readable full-width panel');
   await card.locator('summary').click();
  }
 
