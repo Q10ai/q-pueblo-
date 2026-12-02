@@ -60,6 +60,16 @@ export function illustratedPage(html,route){
  if(/^v2\/kos\/[^/]+\.html$/.test(route)&&subjects[route.split('/').at(-1).slice(0,-5)]){
   html=html.replace('Extended information by subcategory','Explore the stories by topic');
  }
+ if(route==='v2/kos/index.html'){
+  html=html.replace('<ol class="kos-directory">','<ol class="kos-directory qp-illustrated-directory">');
+  let count=0;
+  html=html.replace(/<li><a href="\/v2\/kos\/([a-z0-9-]+)\.html">([^<]+)<\/a><p>([^<]+)<\/p><\/li>/g,(_,slug,title,question)=>{
+   if(!Object.hasOwn(subjects,slug))throw Error('Unmapped illustrated directory subject '+slug);
+   count++;
+   return '<li><a class="qp-directory-tile" href="/v2/kos/'+slug+'.html">'+art(subjects[slug],'art')+'<span class="tile-body"><strong class="tile-title">'+title+'</strong><span class="tile-question">'+question+'</span></span></a></li>';
+  });
+  if(count!==26)throw Error('Illustrated subject directory must retain all 26 links; got '+count);
+ }
  if(route==='v2/maps.html'){
   let n=0;html=html.replace(/(<a class="qp-atlas-view"[^>]*>)/g,(_,a)=>a+art(viewArts[n++]||'research-tools','qp-mode-art'));
   html=html.replace(/(<button type="button" data-studio-preset="([^"]+)"[^>]*>)/g,(_,a,id)=>a+art(presets[id]||'twin','qp-mode-art'));

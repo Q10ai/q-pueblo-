@@ -27,40 +27,33 @@ try{for(const width of [360,390,768,1440,1920]){
  assert.equal(await page.locator('.qp-first-discovery a[href="#rrr"]').count(),1,'Direct Ask Q shortcut next to welcome');
  assert(frame.openingBorders.every(b=>b.every(v=>parseFloat(v)>=1)),'Aligned opening frame missing');
  assert(frame.overflow<=3,'Horizontal page overflow at '+width);
- const balance=await page.evaluate(()=>{
-  const rect=e=>e.getBoundingClientRect();
-  return [...document.querySelectorAll('#home .qp-priority-subjects,#home #budget-focus .qp-community-grid,#home #budget-focus .qp-home-linkband')].map(group=>{
-   const box=rect(group),rows=[];
-   for(const el of [...group.children].filter(e=>rect(e).width>0)){
-    const r=rect(el);let row=rows.find(x=>Math.abs(x.top-r.top)<3);
-    if(!row){row={top:r.top,left:r.left,right:r.right};rows.push(row);}
-    row.left=Math.min(row.left,r.left);row.right=Math.max(row.right,r.right);
-   }
-   return {id:group.closest('section')?.id,rows:rows.map(r=>({leftGap:r.left-box.left,rightGap:box.right-r.right}))};
-  });
- });
- console.log('ROW_BALANCE',width,JSON.stringify(balance));
- assert(balance.length>=5&&balance.every(g=>g.rows.every(r=>Math.abs(r.leftGap)<=3&&Math.abs(r.rightGap)<=3)),'Incomplete card row at '+width+': '+JSON.stringify(balance));
 
- // No orphaned third-width card or image-above-copy in the editorial reading flow.
- const cards=await page.evaluate(()=>{
+ // All 26 subject entrances use the same size and full-bleed artwork, independent of priority group.
+ const tiles=await page.evaluate(()=>{
   const rect=e=>e.getBoundingClientRect();
-  const groups=[...document.querySelectorAll('#regional-priorities .qp-priority-subjects,#ai-future .qp-priority-subjects')];
-  const singles=groups.filter(e=>e.children.length===1).map(e=>({width:rect(e).width,cardWidth:rect(e.firstElementChild).width}));
-  const layouts=[...document.querySelectorAll('.qp-research-feature .qp-research-layout')].map(e=>{
-   const art=rect(e.querySelector('.qp-research-picture')),copy=rect(e.querySelector('.qp-research-copy')),b=rect(e);
-   return {artWidth:art.width,copyWidth:copy.width,sideBySide:copy.left>=art.right-1&&copy.right<=b.right+1,inside:art.left>=b.left-1};
+  return [...document.querySelectorAll('a[data-entry-card]')].map(e=>{
+   const b=rect(e),a=rect(e.querySelector('.art')),t=rect(e.querySelector('.tile-body')),title=e.querySelector('.tile-title'),q=e.querySelector('.tile-question');
+   return {topic:e.dataset.topic,group:e.closest('section')?.id,x:b.x,y:b.y,w:b.width,h:b.height,artW:a.width,artH:a.height,art:getComputedStyle(e.querySelector('.art')).backgroundImage,bodyBottom:t.bottom,cardBottom:b.bottom,title:getComputedStyle(title).textAlign,question:getComputedStyle(q).display,clipped:t.top<b.top-1||t.bottom>b.bottom+1||title.scrollWidth>title.clientWidth+2||q.scrollWidth>q.clientWidth+2};
   });
-  const featured=[...document.querySelectorAll('#regional-priorities .featured-entry>.story-entry,#regional-resilience .featured-entry>.story-entry,#ai-future .featured-entry>.story-entry')].map(e=>{
-   const art=rect(e.querySelector('.art')),copy=rect(e.querySelector('.tile-body')),b=rect(e);
-   return {artWidth:art.width,copyWidth:copy.width,sideBySide:copy.left>=art.right-1&&copy.right<=b.right+1};
-  });
-  return {singles,layouts,featured};
  });
- console.log('EDITORIAL_GEOMETRY',width,JSON.stringify(cards));
- assert(cards.singles.length===2&&cards.singles.every(x=>x.cardWidth>=x.width-2),'Single topic card leaves empty grid columns');
- assert(cards.layouts.length>=5&&cards.layouts.every(x=>x.sideBySide&&x.inside&&x.artWidth<=129&&x.copyWidth>100),'Research illustrations must sit beside readable copy');
- assert(cards.featured.length>=3&&cards.featured.every(x=>x.sideBySide&&x.artWidth<=129&&x.copyWidth>100),'Featured stories must use consistent image and copy geometry');
+ assert.equal(tiles.length,26,'All stable subjects remain');
+ assert.equal(new Set(tiles.map(t=>t.topic)).size,26,'Subject identities remain unique');
+ assert(tiles.every(t=>t.w>100&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5&&t.art!=='none'&&t.title==='center'&&t.question!=='none'&&!t.clipped),'Illustrated subject tile geometry or text mismatch at '+width+' '+JSON.stringify(tiles));
+ const sizes=tiles.map(t=>t.w);
+ assert(Math.max(...sizes)-Math.min(...sizes)<5,'Subject entrances must use the same width across sections at '+width);
+ const ai=tiles.filter(t=>t.group==='ai-future');assert.equal(ai.length,2);
+ assert(Math.abs(ai[0].y-ai[1].y)<3&&ai[1].x>ai[0].x,'AI subjects must appear in one row');
+ if(width<=650){
+  const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,6);
+  for(let i=0;i<daily.length;i+=2)assert(Math.abs(daily[i].y-daily[i+1].y)<3&&daily[i+1].x>daily[i].x,'Everyday subjects must remain two across');
+ }
+ // Actual research summaries and detailed budget panels preserve their readable layouts.
+ const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-research-layout')].map(e=>{
+  const art=e.querySelector('.qp-research-picture').getBoundingClientRect(),copy=e.querySelector('.qp-research-copy').getBoundingClientRect(),b=e.getBoundingClientRect();
+  return {artWidth:art.width,copyWidth:copy.width,sideBySide:copy.left>=art.right-1&&copy.right<=b.right+1,inside:art.left>=b.left-1};
+ }));
+ assert(editorial.length>=5&&editorial.every(x=>x.sideBySide&&x.inside&&x.artWidth<=129&&x.copyWidth>100),'Research summaries retain readable copy');
+ console.log('UNIFIED_TILES',width,JSON.stringify({count:tiles.length,minWidth:Math.min(...sizes),maxWidth:Math.max(...sizes)}));
  const budget=page.locator('#budget-focus .qp-finance-feature');
  assert.equal(await budget.count(),2,'Two budget cards expected');
  const budgetMetrics=()=>budget.evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return {ratio:t.width/b.width,inside:t.left>=b.left&&t.right<=b.right+1,height:b.height};}));
@@ -75,6 +68,16 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(contacts.length===6&&contacts.every(x=>x>.8),'Contact card copy squeezed');
 
 
+
+ // Confirm the same illustrated entrance treatment on the standalone subject directory.
+ const directory=await browser.newPage({viewport:{width,height:900}});
+ await directory.goto('http://127.0.0.1:8766/v2/kos/index.html',{waitUntil:'domcontentloaded'});
+ const directoryTiles=directory.locator('.qp-illustrated-directory .qp-directory-tile');
+ assert.equal(await directoryTiles.count(),26);
+ const ds=await directoryTiles.evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('img').getBoundingClientRect();return {w:b.width,h:b.height,artW:a.width,artH:a.height};}));
+ assert(ds.every(t=>t.w>100&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5),'Directory artwork geometry at '+width);
+ assert(await directory.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Directory overflow');
+ await directory.close();
  // Direct discovery: one link from home to named topic index and one to entity directory.
  const direct=page.locator('nav[aria-label="Find information directly"]');
  assert.equal(await direct.count(),1);
