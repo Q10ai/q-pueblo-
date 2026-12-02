@@ -52,3 +52,11 @@ S21 https://github.com/google-research/flood-forecasting
 S22 https://github.com/google-research/flood-forecasting/blob/main/pretrained-models/Pretrained-Models-README.md
 S23 https://github.com/open311/open311.github.io
 S24 https://knowledge.iadb.org/en/open-knowledge/code-development/open-source-solution/fixmystreet
+
+
+## Publication qualification amendment — December 1, 2026 (Mountain time)
+Fresh primary-source checks precede the answer expansion. The City's later notice ends Clean & Connected on December 5, 2026; the October announcement must not imply service through year end. The 2024 survey URL returned 404 to the research observer, so the road-priority assertion is withheld from the current public summary. The County recovery page is a dated administrative snapshot and its costs are not a complete disaster loss. The approximately $18 million watershed grant claim was not independently recoverable from the currently retrieved dashboard text; retain it as an unresolved historical claim, not a verified current award.
+
+The six programs receive 30 answers each. Answers distinguish a source-supported fact, a Q research method, a hypothetical calculation and a documented unknown. Answer count is a presentation requirement, not proof of six completed field studies. No local measurements, legal title findings, shortage forecast, neighborhood ranking, or operational AI are invented. Program-specific source links and the existing source ledger remain available. Existing water-model arithmetic is expanded to boundary, invalid-input and monotonicity tests before publication qualification.
+
+New primary source: https://www.pueblo.us/m/newsflash/Home/Detail/5038 (final cleanup date; retrieved December 1 Mountain). County recovery, Streetscape Committee, County GIS, EPA EPANET and NIST AI RMF were reread. No automatic intake, infrastructure operation or authority is enabled. Exact-source CI, fresh production/rollback observation and human release decision remain separate.
