@@ -1393,8 +1393,8 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 @media(max-width:340px){#home #contact-pueblo .qp-contact-tile{grid-template-columns:minmax(0,1fr) 48px;gap:.4rem}}
 
 /* Contact cards: six compact illustrations from the existing Q Pueblo tile family. */
-#home #contact-pueblo .qp-contact-tile{display:grid;grid-template-columns:clamp(64px,19%,88px) minmax(0,1fr);gap:.7rem;align-items:start;min-width:0;box-sizing:border-box}
-#home #contact-pueblo .qp-contact-tile::before{content:"";display:block;position:static;width:100%;aspect-ratio:1;border:1px solid #9b91ae;border-radius:8px;background:var(--qp-contact-art) center/cover no-repeat;box-sizing:border-box;pointer-events:none}
+#home #contact-pueblo .qp-contact-tile{display:flex;flex-direction:column;gap:.5rem;align-items:stretch;min-width:0;box-sizing:border-box}
+#home #contact-pueblo .qp-contact-tile::before{content:"";display:block;position:static;align-self:flex-start;width:clamp(54px,22%,76px);aspect-ratio:1;flex:none;border:1px solid #9b91ae;border-radius:8px;background:var(--qp-contact-art) center/cover no-repeat;box-sizing:border-box;pointer-events:none}
 #home #contact-pueblo .qp-contact-tile>.tile-body{min-width:0;overflow-wrap:anywhere}
 #home #contact-pueblo .qp-contact-tile:nth-child(1){--qp-contact-art:url("/assets/subject-icons/research-tools.webp")}
 #home #contact-pueblo .qp-contact-tile:nth-child(2){--qp-contact-art:url("/assets/subject-icons/community-action.webp")}
