@@ -1,0 +1,1011 @@
+{
+  "schema": "qp.community-resources.v1",
+  "edition": "2026-12-01",
+  "reviewDue": "2026-12-15",
+  "coverage": "Starter directory of public referral routes; not exhaustive or live",
+  "priorityBasis": {
+    "status": "provisional needs-first order; not measured utilization ranking",
+    "sources": [
+      {
+        "title": "Pueblo County Community Health Improvement Plan",
+        "url": "https://www.pueblocounty.gov/public-health-department/community-health-improvement-plan"
+      },
+      {
+        "title": "Pueblo housing planning community engagement",
+        "url": "https://www.communityscale.ai/city-of-pueblo-consolidated-plan-and-fair-housing-analysis/"
+      },
+      {
+        "title": "211 Colorado",
+        "url": "https://www.211colorado.org/"
+      }
+    ],
+    "missing": "Pueblo County referral counts, unique household counts, unmet needs and service utilization by time and geography."
+  },
+  "categories": [
+    {
+      "id": "food",
+      "label": "Food & groceries",
+      "keywords": "food pantry groceries meals SNAP WIC hunger"
+    },
+    {
+      "id": "housing",
+      "label": "Housing, rent & homelessness",
+      "keywords": "rent eviction mortgage homeless shelter affordable housing"
+    },
+    {
+      "id": "jobs",
+      "label": "Jobs & training",
+      "keywords": "employment career work unemployment vocational job"
+    },
+    {
+      "id": "bills",
+      "label": "Utilities & financial help",
+      "keywords": "electric gas heat LEAP cash benefits bills clothing"
+    },
+    {
+      "id": "medical",
+      "label": "Medical, dental & insurance",
+      "keywords": "doctor clinic Medicaid Medicare dental prescriptions"
+    },
+    {
+      "id": "mental",
+      "label": "Mental health & crisis support",
+      "keywords": "counseling suicide therapy crisis depression"
+    },
+    {
+      "id": "addiction",
+      "label": "Addiction & recovery",
+      "keywords": "opioid alcohol drug detox treatment recovery naloxone gambling tobacco"
+    },
+    {
+      "id": "seniors",
+      "label": "Seniors & caregivers",
+      "keywords": "older adults aging meals wheels respite dementia"
+    },
+    {
+      "id": "children",
+      "label": "Children, pregnancy & families",
+      "keywords": "childcare preschool WIC child abuse diapers youth"
+    },
+    {
+      "id": "disability",
+      "label": "Disability & accessibility",
+      "keywords": "independent living special needs developmental disability"
+    },
+    {
+      "id": "legal",
+      "label": "Legal assistance & rights",
+      "keywords": "lawyer court eviction record sealing civil legal aid"
+    },
+    {
+      "id": "animals",
+      "label": "Animals & pets",
+      "keywords": "pet food shelter stray adoption veterinary"
+    },
+    {
+      "id": "transport",
+      "label": "Transportation",
+      "keywords": "bus paratransit medical rides rural"
+    },
+    {
+      "id": "veterans",
+      "label": "Veterans & military families",
+      "keywords": "VA benefits claims veterans"
+    },
+    {
+      "id": "safety",
+      "label": "Safety, abuse & victim support",
+      "keywords": "domestic violence sexual assault trafficking victim elder abuse"
+    },
+    {
+      "id": "learning",
+      "label": "Education & digital access",
+      "keywords": "library literacy tutoring computer internet"
+    },
+    {
+      "id": "community",
+      "label": "Community, clothing & volunteering",
+      "keywords": "clothes hygiene showers documents volunteer"
+    },
+    {
+      "id": "disaster",
+      "label": "Disaster & recovery",
+      "keywords": "fire flood emergency recovery displaced"
+    }
+  ],
+  "records": [
+    {
+      "id": "211",
+      "name": "211 Colorado",
+      "type": "directory",
+      "categories": [
+        "food",
+        "housing",
+        "jobs",
+        "bills",
+        "medical",
+        "mental",
+        "addiction",
+        "seniors",
+        "children",
+        "disability",
+        "legal",
+        "transport",
+        "veterans",
+        "safety",
+        "community",
+        "disaster"
+      ],
+      "description": "Statewide referral network serving Pueblo County; search by ZIP code or call 211.",
+      "url": "https://www.211colorado.org/search-resources/",
+      "phone": "211",
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "county-dhs",
+      "name": "Pueblo County Human Services",
+      "type": "agency",
+      "categories": [
+        "food",
+        "housing",
+        "jobs",
+        "bills",
+        "medical",
+        "seniors",
+        "children",
+        "disability",
+        "transport",
+        "veterans",
+        "safety"
+      ],
+      "description": "Official programs and application routes for public benefits, child and adult services, SNAP, Medicaid and referrals.",
+      "url": "https://www.pueblocounty.gov/human-services-department/all-human-services",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "county-food",
+      "name": "Pueblo County food assistance",
+      "type": "directory",
+      "categories": [
+        "food"
+      ],
+      "description": "Local pantry locator, nutrition and food resource links.",
+      "url": "https://county.pueblo.org/public-health-department/food-assistance",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "food-map",
+      "name": "Pueblo Food Map",
+      "type": "directory",
+      "categories": [
+        "food"
+      ],
+      "description": "Community map of pantries, meal sites and other food access points; verify schedules.",
+      "url": "https://pueblofoodmap.com/venues",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "care-share",
+      "name": "Care and Share Food Bank",
+      "type": "directory",
+      "categories": [
+        "food"
+      ],
+      "description": "Find local partner food distribution sites; confirm before travel.",
+      "url": "https://careandshare.org/findfood/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "soup-kitchen",
+      "name": "Pueblo Community Soup Kitchen",
+      "type": "provider",
+      "categories": [
+        "food",
+        "community"
+      ],
+      "description": "Prepared meals; contact provider for current serving schedule.",
+      "url": "https://www.pcsk.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "snap",
+      "name": "Pueblo County SNAP",
+      "type": "program",
+      "categories": [
+        "food",
+        "bills"
+      ],
+      "description": "Food benefit application information and eligibility.",
+      "url": "https://www.pueblocounty.gov/human-services-department/supplemental-nutrition-assistance-program",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "wic",
+      "name": "Colorado WIC",
+      "type": "program",
+      "categories": [
+        "food",
+        "children",
+        "medical"
+      ],
+      "description": "Nutrition support for eligible pregnant/postpartum people, infants and young children.",
+      "url": "https://coloradowicsignup.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "city-housing",
+      "name": "City of Pueblo housing and homelessness guide",
+      "type": "directory",
+      "categories": [
+        "housing",
+        "food",
+        "legal",
+        "medical",
+        "children",
+        "bills",
+        "mental"
+      ],
+      "description": "Official local housing, shelter, eviction prevention and related provider navigation.",
+      "url": "https://www.pueblo.us/3049/Get-Help",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "county-housing",
+      "name": "Pueblo County housing programs",
+      "type": "agency",
+      "categories": [
+        "housing",
+        "bills"
+      ],
+      "description": "County housing and utility assistance routes, including LEAP; confirm current funding and intake.",
+      "url": "https://www.pueblocounty.gov/human-services-department/housing-programs",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "housing-authority",
+      "name": "Housing Authority of the City of Pueblo",
+      "type": "provider",
+      "categories": [
+        "housing",
+        "seniors",
+        "disability"
+      ],
+      "description": "Affordable and income-based housing programs; verify waitlists and eligibility.",
+      "url": "https://hapueblo.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "posada",
+      "name": "Posada",
+      "type": "provider",
+      "categories": [
+        "housing",
+        "community",
+        "veterans",
+        "children",
+        "seniors"
+      ],
+      "description": "Housing navigation, temporary shelter and support services; confirm program eligibility and intake.",
+      "url": "https://www.posadapueblo.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "pueblo-shelter",
+      "name": "The Pueblo Shelter",
+      "type": "provider",
+      "categories": [
+        "housing",
+        "addiction",
+        "community"
+      ],
+      "description": "Shelter and recovery-oriented support; verify admissions and bed availability with provider.",
+      "url": "https://www.thepuebloshelter.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "workforce",
+      "name": "Pueblo Workforce Center",
+      "type": "agency",
+      "categories": [
+        "jobs",
+        "learning"
+      ],
+      "description": "Job-seeker services, training and employer connections; not a live vacancy list.",
+      "url": "https://www.pueblocounty.gov/human-services-department/colorado-workforce-center",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "county-family",
+      "name": "County family programs",
+      "type": "directory",
+      "categories": [
+        "bills",
+        "food",
+        "children",
+        "medical"
+      ],
+      "description": "Family benefit and heating assistance programs; follow official application routes.",
+      "url": "https://www.pueblocounty.gov/human-services-department/family-programs",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "pchc",
+      "name": "Pueblo Community Health Center",
+      "type": "provider",
+      "categories": [
+        "medical",
+        "mental",
+        "children"
+      ],
+      "description": "Primary care, dental and other health services; ask about insurance, fees and appointments.",
+      "url": "https://www.pueblochc.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "health-solutions",
+      "name": "Health Solutions",
+      "type": "provider",
+      "categories": [
+        "medical",
+        "mental",
+        "addiction",
+        "community"
+      ],
+      "description": "Behavioral and medical health services and resource assistance; confirm intake.",
+      "url": "https://www.health.solutions/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "county-health",
+      "name": "Pueblo public health community services",
+      "type": "directory",
+      "categories": [
+        "medical",
+        "children",
+        "community"
+      ],
+      "description": "Public health programs and community referral information.",
+      "url": "https://county.pueblo.org/public-health/community",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "988",
+      "name": "988 Colorado",
+      "type": "crisis",
+      "categories": [
+        "mental",
+        "addiction",
+        "safety"
+      ],
+      "description": "Call or text 988 for mental health, substance use or emotional crisis support. For immediate physical danger call 911.",
+      "url": "https://www.988colorado.com/en/resources",
+      "phone": "988",
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "mental-county",
+      "name": "Pueblo County mental health resources",
+      "type": "directory",
+      "categories": [
+        "mental",
+        "addiction"
+      ],
+      "description": "Local behavioral health and prevention information; use 988 for crisis support.",
+      "url": "https://pueblocounty.gov/public-health-department/mental-health",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "sure",
+      "name": "Pueblo County SURE",
+      "type": "agency",
+      "categories": [
+        "addiction",
+        "mental"
+      ],
+      "description": "Substance Use Response Ecosystem: prevention, treatment, recovery and community planning; not direct treatment intake.",
+      "url": "https://www.pueblocounty.gov/public-health-department/sure",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "opioid19",
+      "name": "Southeast Colorado Opioid Region 19",
+      "type": "directory",
+      "categories": [
+        "addiction",
+        "mental"
+      ],
+      "description": "Regional treatment and peer-support resource directory.",
+      "url": "https://opioidhelpco.org/resources/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "crossroads",
+      "name": "Crossroads Turning Points",
+      "type": "provider",
+      "categories": [
+        "addiction",
+        "mental"
+      ],
+      "description": "Substance use treatment provider; review location-specific services and intake.",
+      "url": "https://www.crossroadstp.org/locations",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "socohr",
+      "name": "Southern Colorado Harm Reduction Association",
+      "type": "provider",
+      "categories": [
+        "addiction",
+        "medical",
+        "community"
+      ],
+      "description": "Overdose prevention, harm reduction and resource navigation; ask about current services.",
+      "url": "https://socohr.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "friendly-harbor",
+      "name": "Friendly Harbor",
+      "type": "provider",
+      "categories": [
+        "mental",
+        "addiction",
+        "community"
+      ],
+      "description": "Peer support and community resource connections.",
+      "url": "https://friendlyharborpueblo.org/resources/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "state-treatment",
+      "name": "Colorado Attorney General opioid resources",
+      "type": "directory",
+      "categories": [
+        "addiction"
+      ],
+      "description": "State treatment locator and opioid response links, including OwnPath.",
+      "url": "https://coag.gov/opioid-response-resources/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "behavioral211",
+      "name": "211 behavioral health directory",
+      "type": "directory",
+      "categories": [
+        "mental",
+        "addiction"
+      ],
+      "description": "Treatment and support search; verify provider availability.",
+      "url": "https://www.211colorado.org/behavioral-health-resources/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "aging",
+      "name": "Pueblo Area Agency on Aging",
+      "type": "agency",
+      "categories": [
+        "seniors",
+        "disability",
+        "legal",
+        "food",
+        "transport"
+      ],
+      "description": "County aging services and partner programs for eligible older adults.",
+      "url": "https://www.pueblocounty.gov/human-services-department/pueblo-area-agency-aging-paaa",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "srda",
+      "name": "Senior Resource Development Agency / ADRC",
+      "type": "provider",
+      "categories": [
+        "seniors",
+        "disability",
+        "food",
+        "transport",
+        "community"
+      ],
+      "description": "Senior meals, transport, aging and disability referrals, and social activities; confirm service eligibility.",
+      "url": "https://srda.org/",
+      "phone": "719-583-6611",
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "older-health",
+      "name": "Pueblo County older adult health resources",
+      "type": "directory",
+      "categories": [
+        "seniors",
+        "medical",
+        "mental"
+      ],
+      "description": "Older adult health, dementia and caregiver information.",
+      "url": "https://pueblocounty.gov/public-health-department/older-adult-health-resources",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "childhood",
+      "name": "Pueblo County childhood resources",
+      "type": "directory",
+      "categories": [
+        "children",
+        "food",
+        "medical",
+        "learning",
+        "disability"
+      ],
+      "description": "Pregnancy, early childhood, family, developmental and school resources.",
+      "url": "https://county.pueblo.org/public-health-department/pueblo-county-childhood-resources",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "cccap",
+      "name": "Pueblo County child care assistance",
+      "type": "program",
+      "categories": [
+        "children",
+        "jobs",
+        "bills"
+      ],
+      "description": "CCCAP application and eligibility; ask about current enrollment restrictions.",
+      "url": "https://pueblocounty.gov/human-services-department/colorado-child-care-assistance-program",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "d60",
+      "name": "Pueblo School District 60 family resources",
+      "type": "directory",
+      "categories": [
+        "children",
+        "learning",
+        "housing",
+        "mental",
+        "disability"
+      ],
+      "description": "School and community referral information; confirm services with provider.",
+      "url": "https://www.pueblod60.org/parent-and-family-resources/helpful-resources-for-families/community-resources",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "ctsr",
+      "name": "Center Toward Self Reliance",
+      "type": "provider",
+      "categories": [
+        "disability",
+        "seniors",
+        "jobs"
+      ],
+      "description": "Independent living services, referrals and employment assistance.",
+      "url": "https://cfdpueblo.org/services/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "cls",
+      "name": "Colorado Legal Services",
+      "type": "provider",
+      "categories": [
+        "legal",
+        "housing",
+        "seniors",
+        "safety",
+        "bills"
+      ],
+      "description": "Civil legal aid application; eligibility and case acceptance apply.",
+      "url": "https://www.coloradolegalservices.org/get-help/",
+      "phone": "719-545-6708",
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "court",
+      "name": "Pueblo County court self-help center",
+      "type": "agency",
+      "categories": [
+        "legal"
+      ],
+      "description": "Court forms and procedure assistance, not legal representation or advice.",
+      "url": "https://www.coloradojudicial.gov/courts/trial-courts/pueblo-county",
+      "phone": "719-404-8752",
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "mariposa",
+      "name": "Mariposa Center for Safety",
+      "type": "provider",
+      "categories": [
+        "safety",
+        "housing",
+        "legal",
+        "children"
+      ],
+      "description": "Domestic violence, family abuse, sexual assault and trafficking support. Use official contact; confidential shelter location is not listed.",
+      "url": "https://mariposacenterforsafety.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "victim",
+      "name": "Pueblo County District Attorney victim services",
+      "type": "agency",
+      "categories": [
+        "safety",
+        "legal"
+      ],
+      "description": "Victim rights, advocacy, compensation information and referral.",
+      "url": "https://county.pueblo.org/district-attorneys-office/victim-services",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "hsppr",
+      "name": "Humane Society of the Pikes Peak Region",
+      "type": "provider",
+      "categories": [
+        "animals"
+      ],
+      "description": "Pueblo shelter, pet-owner resources, adoption and referrals; check current location and hours.",
+      "url": "https://www.hsppr.org/services/surrendering-your-pet/resources-for-keeping-your-pet/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "pet-pantry",
+      "name": "Colorado Pet Pantry",
+      "type": "provider",
+      "categories": [
+        "animals"
+      ],
+      "description": "Pet food distribution calendar including Pueblo sites; confirm eligibility and dates.",
+      "url": "https://coloradopetpantry.org/how-to-get-pet-food/pet-food-banks/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "transport",
+      "name": "PACOG transportation directory",
+      "type": "directory",
+      "categories": [
+        "transport",
+        "seniors",
+        "disability",
+        "veterans"
+      ],
+      "description": "Regional transit, paratransit and other transportation providers.",
+      "url": "https://www.pacog.net/directory",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "va",
+      "name": "Pueblo County Veterans Service Office",
+      "type": "agency",
+      "categories": [
+        "veterans",
+        "medical",
+        "housing",
+        "bills"
+      ],
+      "description": "VA benefits, claims, military records and referral assistance.",
+      "url": "https://www.pueblocounty.gov/human-services-department/veteran-services",
+      "phone": "719-583-4544",
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "library",
+      "name": "Pueblo City-County Library",
+      "type": "provider",
+      "categories": [
+        "learning",
+        "jobs",
+        "community"
+      ],
+      "description": "Library resources, tutoring, research and digital access; verify individual branch services.",
+      "url": "https://www.pueblolibrary.org/databases_cards",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "pcc",
+      "name": "Pueblo Community College referral services",
+      "type": "directory",
+      "categories": [
+        "learning",
+        "children",
+        "mental",
+        "community"
+      ],
+      "description": "Student referral and support information; some services limited to students.",
+      "url": "https://pueblocc.edu/ReferralServices",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "volunteer",
+      "name": "Pueblo Volunteer Center",
+      "type": "provider",
+      "categories": [
+        "community",
+        "seniors"
+      ],
+      "description": "Volunteer matching and community engagement.",
+      "url": "https://srda.org/112/Pueblo-Volunteer-Center",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "disaster",
+      "name": "Pueblo County Aspen Acres recovery assistance",
+      "type": "agency",
+      "categories": [
+        "disaster",
+        "housing",
+        "community"
+      ],
+      "description": "Event-specific recovery information and historical navigation examples; verify whether aid remains active.",
+      "url": "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    }
+  ],
+  "privacy": "No resident identifiers, no search logging, no eligibility decisions; public referral only."
+}
