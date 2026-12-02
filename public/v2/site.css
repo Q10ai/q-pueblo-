@@ -589,7 +589,9 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .qp-prompt-panel{min-width:0;border:1px solid #91acbd;background:#1b2848;border-radius:12px;padding:clamp(.75rem,1.6vw,1.2rem)}
 .qp-prompt-panel h3{font-size:clamp(1.1rem,1.9vw,1.35rem);font-weight:800;color:#ffe3a9;margin:.2rem 0 .8rem}
 .qp-prompt-panel label:not(.qp-prompt-check){display:block;font-weight:760;font-size:.94rem;color:#f5e8ff;margin:.85rem 0 .36rem}
-.qp-prompt-panel input[type="text"],.qp-prompt-panel select,.qp-prompt-panel textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:47px;padding:.65rem .75rem;border:2px solid #a6c4d3;background:#f9fbff;color:#0b213e;border-radius:8px;font:400 1rem/1.43 system-ui,sans-serif}
+.qp-prompt-panel input[type="text"],.qp-prompt-panel select,.qp-prompt-panel textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:47px;padding:.65rem .75rem;border:2px solid #7894b0;background:#314760;color:#f2f6fa;border-radius:8px;font:400 1rem/1.43 system-ui,sans-serif}
+.qp-prompt-panel :is(input[type="text"],textarea)::placeholder{color:#c2d2e2;opacity:1}
+.qp-prompt-panel select{color-scheme:dark}
 .qp-prompt-panel textarea{min-height:92px;resize:vertical}
 .qp-prompt-panel #qp-prompt-output{min-height:265px;max-height:540px;line-height:1.5}
 .qp-prompt-panel .qp-prompt-check{display:flex;align-items:flex-start;gap:.5rem;margin:.7rem 0;color:#e9f4fd;font-size:.88rem;line-height:1.43;font-weight:630}
