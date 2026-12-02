@@ -267,6 +267,166 @@
       "use": "Historical eligibility/enrollment and allocation/spending comparisons; methodology reference, not current measurement.",
       "access": "historical reference",
       "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-legal-aid",
+      "title": "Colorado Legal Services — apply for civil legal aid",
+      "url": "https://www.coloradolegalservices.org/get-help/",
+      "use": "Eligibility screening, possible advice or representation; no criminal defense.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-benefits-law",
+      "title": "Colorado Legal Services — public benefits",
+      "url": "https://www.coloradolegalservices.org/public-benefits/",
+      "use": "Benefit denial, reduction, termination and overpayment guidance; check the notice for deadlines.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-court-help",
+      "title": "Pueblo County Combined Court and self-help",
+      "url": "https://www.coloradojudicial.gov/courts/trial-courts/pueblo-county",
+      "use": "Self-help center 719-404-8752; court procedure and forms, not legal advice.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-court-forms",
+      "title": "Colorado Judicial Branch self-help resources",
+      "url": "https://www.coloradojudicial.gov/self-help-resources?language=en",
+      "use": "Family, guardianship, civil claims and court procedural resources.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-eviction",
+      "title": "Colorado Judicial Branch residential evictions",
+      "url": "https://www.coloradojudicial.gov/self-help/residential-evictions",
+      "use": "Official eviction procedures and forms; seek counsel promptly if served.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-medicaid-appeal",
+      "title": "Health First Colorado appeals",
+      "url": "https://www.healthfirstcolorado.gov/benefits-services/appeals/",
+      "use": "Eligibility and benefit appeal pathways; some decisions have separate plan appeal steps. Ask promptly about continued benefits where applicable.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-medicaid-help",
+      "title": "Health First Colorado member assistance",
+      "url": "https://www.healthfirstcolorado.gov/how-can-we-help/",
+      "use": "Member support, complaints and appeals navigation.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-disability-rights",
+      "title": "Disability Law Colorado / Disability Justice",
+      "url": "https://disabilitylawco.org/get-help/",
+      "use": "Protection and advocacy, disability rights resources and referrals; not guaranteed representation.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-senior-law",
+      "title": "Pueblo County senior legal services",
+      "url": "https://county.pueblo.org/human-services/senior-legal-services",
+      "use": "Legal assistance for eligible seniors with preference for low-income seniors.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-ombudsman",
+      "title": "Pueblo SRDA long-term care ombudsman",
+      "url": "https://srda.org/213/Ombudsman-Program",
+      "use": "Advocacy for residents of licensed assisted living and skilled nursing facilities; not general home-care case management.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-worker-rights",
+      "title": "Colorado Department of Labor and Employment — worker rights",
+      "url": "https://workright.cdle.co/workers/",
+      "use": "Wage and hour rights and complaint information; distinguish employment law from unemployment insurance appeals.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-education-rights",
+      "title": "Colorado Department of Education special education dispute resolution",
+      "url": "https://ed.cde.state.co.us/spedlaw",
+      "use": "Procedural safeguards, mediation, state complaints and due process complaints.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-va-review",
+      "title": "VA decision reviews and appeals",
+      "url": "https://www.va.gov/decision-reviews/",
+      "use": "Identify review options for VA decisions and applicable deadlines.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-va-rep",
+      "title": "VA accredited representative assistance",
+      "url": "https://www.va.gov/get-help-from-accredited-representative/",
+      "use": "Find qualified claims representation; not every benefits adviser is accredited.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-victim-rights",
+      "title": "Pueblo County victim services",
+      "url": "https://county.pueblo.org/district-attorneys-office/victim-services",
+      "use": "Victim support and court-process referrals.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-protection",
+      "title": "Colorado Judicial Branch protection orders",
+      "url": "https://www.coloradojudicial.gov/self-help/getting-protection-order?language=en",
+      "use": "Official procedure for civil protection orders; seek safety planning and legal help.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-behavioral-rights",
+      "title": "Mental Health Colorado — patient rights",
+      "url": "https://www.mentalhealthcolorado.org/resources/know-your-rights/",
+      "use": "Behavioral healthcare patient rights and complaint/ombudsman referrals; check relevant regulator and payer.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-records-law",
+      "title": "Pueblo County Attorney — public records and legal resources",
+      "url": "https://www.pueblocounty.gov/county-attorney-department/county-attorney",
+      "use": "County records policy, request forms and legal referrals; county attorney does not provide personal legal advice.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-cora",
+      "title": "Colorado Attorney General CORA/CCJRA policy",
+      "url": "https://coag.gov/media-center/colorado-open-records-act-cora/",
+      "use": "Distinguish public records and criminal justice records; exceptions and privacy protections apply.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
+    },
+    {
+      "id": "law-211-law",
+      "title": "Colorado 211 legal resources",
+      "url": "https://www.211colorado.org/legal/",
+      "use": "Legal referral directory, not a determination of eligibility.",
+      "access": "public guidance; legal services subject to eligibility and availability",
+      "reviewDue": "2026-12-15"
     }
   ],
   "crosswalk": [
@@ -862,5 +1022,206 @@
     }
   ],
   "privacy": "No private claims, caller details, child or household identifiers, medical histories or confidential shelter coordinates. No tracking or eligibility determination.",
-  "acquisition": "Public source links first; request authorized aggregates and exports; no uncontrolled scraping or copying licensed directory; distinguish source discovery from verified bytes; no APIs activated."
+  "acquisition": "Public source links first; request authorized aggregates and exports; no uncontrolled scraping or copying licensed directory; distinguish source discovery from verified bytes; no APIs activated.",
+  "legalCrosswalk": [
+    {
+      "category": "food",
+      "issues": "SNAP denial, reduction, overpayment or benefit interruption",
+      "rx": "Read the notice, contact the county benefits office promptly, ask how to request a fair hearing and seek benefit-specific legal aid. Do not assume submitting missing documents extends a deadline.",
+      "sourceIds": [
+        "law-benefits-law",
+        "law-legal-aid"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "housing",
+      "issues": "Eviction, rental disputes, discrimination or disability accommodation",
+      "rx": "Keep notices and lease, check court dates immediately; consult civil legal aid or attorney and official eviction procedures. Ask disability advocate about accommodation where relevant.",
+      "sourceIds": [
+        "law-eviction",
+        "law-legal-aid",
+        "law-disability-rights"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "jobs",
+      "issues": "Unpaid wages, retaliation, discrimination or benefits denial",
+      "rx": "Preserve lawful records of hours, pay and notices; contact CDLE for applicable labor process, and qualified counsel for discrimination or other claims. Unemployment appeals follow their own notice.",
+      "sourceIds": [
+        "law-worker-rights",
+        "law-legal-aid",
+        "law-disability-rights"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "bills",
+      "issues": "Benefit denial, utility dispute, debt collection or shutoff",
+      "rx": "Contact utility or program directly and ask for written dispute process; preserve deadlines and seek civil legal aid. Identify whether provider is regulated before selecting complaint authority.",
+      "sourceIds": [
+        "law-benefits-law",
+        "law-legal-aid"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "medical",
+      "issues": "Medicaid coverage, service denial, reduction or patient rights",
+      "rx": "Obtain written determination and identify decision-maker; follow notice's appeal route promptly. Ask about continued existing benefits or expedited review if applicable, and consult clinician about care continuity.",
+      "sourceIds": [
+        "law-medicaid-appeal",
+        "law-medicaid-help",
+        "law-legal-aid"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "mental",
+      "issues": "Patient rights, access, confidentiality or involuntary care",
+      "rx": "Seek qualified legal/clinical advice and appropriate patient advocate; distinguish crisis support from legal remedy. Call 911 for immediate danger.",
+      "sourceIds": [
+        "law-behavioral-rights",
+        "law-medicaid-appeal",
+        "law-disability-rights"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "addiction",
+      "issues": "Treatment access, confidentiality, discrimination or justice involvement",
+      "rx": "Ask provider about rights and complaint process; check insurer appeal route and disability advocacy as relevant. Criminal matters require qualified criminal counsel, not civil aid.",
+      "sourceIds": [
+        "law-behavioral-rights",
+        "law-medicaid-appeal",
+        "law-disability-rights",
+        "law-court-help"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "seniors",
+      "issues": "Guardianship, exploitation, benefits and long-term care rights",
+      "rx": "Seek senior legal services; for nursing or assisted-living concerns contact local ombudsman. Consult court guidance and counsel for guardianship; avoid unnecessary restriction of autonomy.",
+      "sourceIds": [
+        "law-senior-law",
+        "law-ombudsman",
+        "law-court-forms",
+        "law-benefits-law"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "children",
+      "issues": "Kinship custody, school access, benefits, child welfare or special education",
+      "rx": "Contact kinship navigator and legal aid; use court forms as procedural reference and CDE safeguards where applicable. Do not assume relative caregiving grants legal custody or foster benefits.",
+      "sourceIds": [
+        "law-legal-aid",
+        "law-court-forms",
+        "law-education-rights"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "disability",
+      "issues": "Accommodation, Medicaid authorization, case management or abuse",
+      "rx": "Document decision and request accessible notice; contact case manager and official appeal process, with independent disability advocate. Complaint alone may not preserve appeal rights.",
+      "sourceIds": [
+        "law-disability-rights",
+        "law-medicaid-appeal",
+        "law-medicaid-help"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "legal",
+      "issues": "Civil procedure, criminal defense, appeals, legal fees and deadlines",
+      "rx": "Identify type of matter and deadline; civil legal aid, licensed attorney, or applicable public defender route are distinct. Court self-help cannot give legal advice or represent litigants.",
+      "sourceIds": [
+        "law-legal-aid",
+        "law-court-help",
+        "law-court-forms",
+        "law-211-law"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "animals",
+      "issues": "Ownership, housing with assistance animals, animal-control or veterinary disputes",
+      "rx": "Consult applicable local ordinances and housing agreement; ask agency for written decision and qualified counsel if disputed. Disability-related assistance animal rights differ from pet rules.",
+      "sourceIds": [
+        "law-disability-rights",
+        "law-court-help",
+        "law-legal-aid"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "transport",
+      "issues": "Medicaid ride denial, accessibility or carrier complaint",
+      "rx": "Request written reason and applicable appeal or grievance instructions; confirm whether decision was broker, payer or carrier. Disability advocate may assist with accessible service disputes.",
+      "sourceIds": [
+        "law-medicaid-appeal",
+        "law-medicaid-help",
+        "law-disability-rights"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "veterans",
+      "issues": "VA benefit decisions, claims representation and appeals",
+      "rx": "Read decision letter and identify review option and deadline; use a VA-accredited representative. Do not send claims documents to Q.",
+      "sourceIds": [
+        "law-va-review",
+        "law-va-rep"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "safety",
+      "issues": "Abuse, protective orders and victims' rights",
+      "rx": "Prioritize safety and call 911 for immediate danger; contact confidential victim advocate and official protection-order resources. Use a safe device where possible; never disclose protected addresses.",
+      "sourceIds": [
+        "law-victim-rights",
+        "law-protection",
+        "law-legal-aid"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "learning",
+      "issues": "School accommodations, special education and access",
+      "rx": "Ask school for written decision and procedural safeguards; consult CDE's appropriate dispute process and disability advocacy. Distinguish K-12 special education from college accommodation rules.",
+      "sourceIds": [
+        "law-education-rights",
+        "law-disability-rights"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "community",
+      "issues": "Identity documents, benefits access, nonprofit obligations or records",
+      "rx": "Use official agency identity-replacement procedure; ask for accessible notice or benefit appeal as relevant. For institutional accountability request existing public records; private nonprofit files are not automatically public.",
+      "sourceIds": [
+        "law-benefits-law",
+        "law-records-law",
+        "law-cora",
+        "law-211-law"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    },
+    {
+      "category": "disaster",
+      "issues": "Insurance, benefits, displacement, housing and recovery disputes",
+      "rx": "Keep lawful copies of notices and insurance correspondence; seek legal aid and program-specific review. Check housing and benefit deadlines separately; disaster aid may be time-limited.",
+      "sourceIds": [
+        "law-legal-aid",
+        "law-benefits-law",
+        "law-eviction"
+      ],
+      "boundary": "General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination."
+    }
+  ],
+  "legalBoundary": "Identify jurisdiction, written decision, date, applicable rules, deadline, review/appeal channel and representation. A complaint, records request or informal conversation may not preserve appeal rights. Verify current law and seek qualified help. No confidential records collected."
 }
