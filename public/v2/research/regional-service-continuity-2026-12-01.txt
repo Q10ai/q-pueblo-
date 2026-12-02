@@ -1,0 +1,659 @@
+Pueblo regional service continuity: from household needs to system resilience
+
+Living research · 2026-12-01 · Review due 2026-12-15
+
+ABSTRACT
+
+Pueblo households often rely on overlapping health, transportation, food, childcare, disability, housing and income programs. This research connects all 18 resource categories to household, provider and regional analysis, practical RX pathways, evidence custodians and financial accountability. Six documented examples include the Medicaid ride broker transition, TRE corrective action, CSAC funding, childcare reform, protective-services coordination and kinship navigation. Local capacity and cumulative household impact remain unverified.
+
+EVIDENCE BOUNDARY
+
+All 18 directory categories; documented examples, research plan and illustrative scenarios; not a verified service capacity census No private claims, caller details, child or household identifiers, medical histories or confidential shelter coordinates. No tracking or eligibility determination.
+
+METHOD AND IDENTITY
+
+organization: stable organization ID; official name, public identifier if available, aliases; avoid merging based only on name
+
+service: one service ID per distinct program/eligibility/payer; organization-to-service one-to-many
+
+location: public service site or coverage area; exclude sensitive or confidential locations
+
+funding: award ID, funder, grantee, period, restriction, stage, amount and source
+
+transition: dated status, affected service IDs, effective date, evidence, supersedes and review due
+
+evidence: source ID, publisher, URL, retrieved date, scope, license/terms, claims, confidence and hash when actual bytes retained
+
+outcome: aggregate numerator, denominator, geography, cohort and date; suppress small cells
+
+crosswalk: service ID ↔ needs ↔ population ↔ geography ↔ evidence ↔ funding ↔ transition ↔ RX; uncertain relationships stay separate
+
+RX: resident and system corrective pathways; no autonomous execution
+
+LEAP: compare feasible alternatives with evidence, costs, risks and human decision
+
+SHOCK: bounded disruptions, assumptions and sensitivity
+
+BACKUP: alternate services require separate eligibility and confirmed capacity
+
+TTL: source-based review; expired claims become historical/unverified
+
+SYN: connect evidence without conflating people or programs
+
+followMoney: requested → authorized → contracted → paid → delivered outcomes; no double counting or unsupported attribution
+
+MICRO → MESO → MACRO CROSSWALK
+
+Food & groceries
+Micro: Skipped meals, pantry trip or SNAP delay
+Meso: Pantry schedules, household benefit processing, school meal calendars
+Macro: County food insecurity, program participation, distribution gaps
+RX: Confirm eligibility and same-day pickup; ask 211 about another site; use SNAP/WIC or school meal route as applicable
+LEAP/SHOCK: Compare scheduled mobile distribution, coordinated referral and fixed-site access; test food/transport disruptions
+Outcome measure: Measure unique households served, time to access, unmet requests and nutrition program enrollment; no counting pantry visits as unique people
+Source IDs: 211, dhs, county-data, cdhs, gapmap
+Directory records: 211, food-map, care-share, snap, wic
+
+Housing, rent & homelessness
+Micro: Rent arrears, eviction notice or loss of shelter
+Meso: Housing authority, shelter intake, legal and benefit partners
+Macro: Affordable units, eviction trends, homelessness response and housing costs
+RX: Contact housing navigation and civil legal aid promptly; confirm emergency shelter intake and eligibility; no promise of a bed
+LEAP/SHOCK: Compare prevention assistance with temporary shelter and permanent supportive housing; test cold-weather capacity
+Outcome measure: Measure verified placements, returns to homelessness, eviction filings and wait time, separately from calls
+Source IDs: hud, cohmis, dhs, csac-app, county-finance
+Directory records: city-housing, housing-authority, posada, cls, 211
+
+Jobs & training
+Micro: Lost work hours or a job; barrier to training
+Meso: Workforce center, employers, colleges, transit and childcare
+Macro: Labor participation, wage distribution, job placement and skill mismatch
+RX: Contact workforce center, check unemployment eligibility via state, coordinate childcare and travel before accepting shifts
+LEAP/SHOCK: Compare employer-linked training, flexible schedules and transport support; test loss of childcare
+Outcome measure: Measure placement, 90-day retention, earnings and training completion by cohort; vacancies are not hires
+Source IDs: bls, state-data, census, county-actions
+Directory records: workforce, library, ctsr, cccap, 211
+
+Utilities & financial help
+Micro: Utility shutoff notice or fixed-income budget gap
+Meso: County benefits, utility assistance, nonprofit funds
+Macro: Arrears, shutoffs, assistance coverage and public/charitable funding
+RX: Ask utility directly about current payment arrangements and available assistance; contact county and 211; prioritize urgent health needs
+LEAP/SHOCK: Compare seasonal heating aid, weatherization and arrears prevention; test winter price or grant shocks
+Outcome measure: Measure prevented shutoffs, re-arrears, approved aid vs applications and actual spending
+Source IDs: dhs, county-finance, city-finance, federal-awards
+Directory records: county-family, residential, catholic-charities, 211
+
+Medical, dental & insurance
+Micro: Missed care, prescription or insurance problem
+Meso: Clinics, insurers, Medicaid enrollment, medical rides
+Macro: Access, payer mix, preventable utilization and cost
+RX: Contact clinic or insurer; clarify coverage, refill and ride arrangements; urgent danger 911; ask county eligibility team for benefits issues
+LEAP/SHOCK: Compare care navigation, mobile service and accessible transport; avoid clinical recommendations without licensed review
+Outcome measure: Measure appointment delays, completed visits, aggregate enrollment and claims cost with privacy safeguards
+Source IDs: cha, civhc, dhs, nemt
+Directory records: pchc, health-solutions, nemt-state, county-dhs
+
+Mental health & crisis support
+Micro: Difficulty accessing counseling or crisis support
+Meso: Behavioral health providers, crisis lines, peers and schools
+Macro: Wait times, referral completion, crisis response and unmet care
+RX: 988 for mental health crisis; 911 for immediate danger; contact licensed provider and verify intake; peer support not clinical treatment
+LEAP/SHOCK: Compare low-barrier intake and coordinated handoffs; test clinic closures without assuming replacement capacity
+Outcome measure: Measure time to first appointment, follow-up, referral completion and aggregate service outcomes
+Source IDs: cha, chip, civhc, 211
+Directory records: 988, health-solutions, mental-county, friendly-harbor
+
+Addiction & recovery
+Micro: Need treatment, overdose prevention or sustained recovery
+Meso: Treatment, harm reduction, peers, housing, benefits and transport
+Macro: Substance-use burden, treatment access, recovery outcomes and opioid settlement funds
+RX: 911 for suspected overdose or immediate danger; ask licensed clinician about safe withdrawal and treatment; use 211/988 and local peer navigation as appropriate
+LEAP/SHOCK: Compare treatment access, medication-supported care where clinically appropriate, recovery housing and transport; examine youth, tobacco and gambling gaps separately
+Outcome measure: Measure treatment initiation, continuity, housing stability and aggregate overdose outcomes; no identifiable patient tracking
+Source IDs: chip, county-data, civhc, federal-awards, county-finance
+Directory records: crossroads, socohr, recovery-nexus, sure, behavioral211, 988
+
+Seniors & caregivers
+Micro: Fixed-income strain, isolation or loss of daily support
+Meso: Aging agency, meals, transport, caregiver respite
+Macro: Aging population, funding, home-care workforce and rural coverage
+RX: Contact aging/disability referral line and SRDA; ask about meals, rides and caregiver support; review legal/benefit options as needed
+LEAP/SHOCK: Compare home-based support, congregate meals and regional coordination; test caregiver absence
+Outcome measure: Measure meal deliveries, waitlists, successful rides and hours of respite; distinguish referrals from delivered service
+Source IDs: census, srda, dhs, county-finance
+Directory records: aging, srda, older-health, srda-rides, kinship
+
+Children, pregnancy & families
+Micro: Grandparent or relative suddenly caring for children
+Meso: Kinship navigators, schools, childcare, child welfare and benefits
+Macro: Childcare capacity, kinship placement stability, parental employment and child welfare
+RX: Contact kinship navigator; check school enrollment, childcare and benefits; seek qualified legal help for authority/custody; avoid assuming formal foster status
+LEAP/SHOCK: Compare flexible respite, navigation and affordable childcare; test closure or waitlist delays
+Outcome measure: Measure placement stability and childcare access, aggregate attendance and wait times; protect all child identities
+Source IDs: kinship, cccap, cccap-law, cdhs, dhs
+Directory records: kinship, grandparents, cccap, kinship-foster, d60, cls
+
+Disability & accessibility
+Micro: Case management delay or loss of accessible support
+Meso: TRE, state Medicaid, direct service agencies and independent living
+Macro: Waiver access, authorizations, staffing, accessible capacity
+RX: Contact assigned case manager, request written status and escalation/appeal instructions; ask independent advocacy for assistance; do not change medical care on Q advice
+LEAP/SHOCK: Compare case assignment continuity and accessible alternatives; test a delayed authorization without inferring service loss
+Outcome measure: Measure assessment timeliness, authorizations, monitoring and complaints; distinguish assignment from direct care
+Source IDs: tre, tre-cap, dhs, civhc
+Directory records: tre, ctsr, aging, nemt-state
+
+Legal assistance & rights
+Micro: Legal notice, appeal deadline or guardianship question
+Meso: Court self-help, legal aid, agency appeals and advocates
+Macro: Legal access, case backlog, administrative justice and eviction
+RX: Read official notice, preserve deadline and contact legal aid or attorney; court self-help explains procedure not representation
+LEAP/SHOCK: Compare early legal referral, accessible documents and alternatives where lawful; no case-specific legal conclusions
+Outcome measure: Measure referral completion, waiting time and aggregate case outcomes; no client dossiers
+Source IDs: dhs, county-actions, hud, 211
+Directory records: cls, court, mariposa, victim
+
+Animals & pets
+Micro: Can't afford pet food or veterinary care; shelter risk
+Meso: Pet pantry, shelter, vet clinics and human housing services
+Macro: Shelter intakes, retention programs, affordable veterinary capacity
+RX: Contact pet food pantry or clinic, confirm current intake and cost; ask housing providers about pet rules; urgent animal health needs a vet
+LEAP/SHOCK: Compare pet-retention support and temporary foster options; never assume a shelter can accept animals
+Outcome measure: Measure surrenders, reunifications, assistance and wait times; public aggregate only
+Source IDs: 211, county-actions, city-finance, irs
+Directory records: hsppr, pet-pantry, paws, soco-spay, pet-access
+
+Transportation
+Micro: Missed appointment, inaccessible vehicle or no ride
+Meso: Medicaid broker, carriers, SRDA, VA and transit
+Macro: Network adequacy, regional coverage, trip completion and payer costs
+RX: For Medicaid rides follow current state transition instructions; confirm assigned carrier and mobility needs; contact relevant senior/VA/transit program separately
+LEAP/SHOCK: Compare mileage reimbursement, accessible carriers, scheduled transit and shared coordination only where permitted; test carrier outage
+Outcome measure: Measure booked vs completed rides, lateness, denials, accessibility and rural coverage; separate broker from carrier
+Source IDs: nemt, srda, county-actions, gis
+Directory records: nemt-state, medidrive, medride, srda-rides, dav, transport
+
+Veterans & military families
+Micro: Benefit delay, medical travel or housing instability
+Meso: Veteran service office, VA, DAV, housing and legal assistance
+Macro: Veteran access, claims processing and service coverage
+RX: Contact county veteran service office or VA; confirm DAV route and eligibility; 988 crisis support if needed
+LEAP/SHOCK: Compare coordinated benefit navigation and transport alternatives; test appointment displacement
+Outcome measure: Measure claim processing, completed rides and housing placement; no individual service or disability details
+Source IDs: census, dhs, hud, federal-awards
+Directory records: va, dav, posada, 211
+
+Safety, abuse & victim support
+Micro: Abuse, exploitation, trafficking or immediate threat
+Meso: Victim advocates, shelters, child/adult protection and law enforcement
+Macro: Safety access, protective services agreements and response time
+RX: 911 in immediate danger; use confidential provider contact from a safe device if possible; do not publish shelter addresses or private histories
+LEAP/SHOCK: Compare safe referrals and after-hours coordination; no experimental changes to emergency response
+Outcome measure: Measure aggregate response timeliness, referral access and safety outcomes without compromising identities
+Source IDs: county-actions, dhs, chip, 211
+Directory records: mariposa, acova, victim, casa, 988
+
+Education & digital access
+Micro: No internet, training access or school support
+Meso: Library, schools, colleges, workforce and disability accommodations
+Macro: Digital inclusion, education access and skills development
+RX: Contact library, school or workforce/college services; verify accommodation and program eligibility
+LEAP/SHOCK: Compare branch access, mobile learning and community training; test broadband outages
+Outcome measure: Measure successful access, course completion and digital skills; not just attendance or device counts
+Source IDs: state-data, census, bls, county-data
+Directory records: library, pcc, d60, workforce
+
+Community, clothing & volunteering
+Micro: No ID, clothing, hygiene or social connection
+Meso: Nonprofits, libraries, volunteer groups and benefit offices
+Macro: Community access, volunteer capacity and nonprofit finances
+RX: Contact cooperative care, library or 211 for specific referral; use official identity-replacement procedure; avoid sharing private documents on Q
+LEAP/SHOCK: Compare co-location and warm handoffs; test nonprofit closure and funding interruption
+Outcome measure: Measure completed document referrals, access and unique households; avoid summing overlapping service visits
+Source IDs: csac-app, csac-change, irs, 211
+Directory records: cooperative-care, united-way, volunteer, library
+
+Disaster & recovery
+Micro: Displacement, loss of utilities or belongings
+Meso: Emergency management, shelter, public health, benefits and insurance
+Macro: Recovery funding, restoration, infrastructure resilience and distribution
+RX: Follow official emergency instructions; call 911 for immediate danger; check verified recovery assistance and housing referrals
+LEAP/SHOCK: Compare backup sites, communications and aid coordination; test compounding disruptions with clear assumptions
+Outcome measure: Measure time to safe housing, restored service, actual aid and remaining unmet needs; historical programs may expire
+Source IDs: county-actions, county-data, federal-awards, gis
+Directory records: disaster, city-housing, 211, residential
+
+DOCUMENTED EXAMPLES
+
+Medical transportation broker transition
+Status: announced; effective 2027-01-01
+The state opens January-and-later ride booking with MediDrive on December 1, 2026; statewide coordination expands January 1, 2027. Medicaid transportation continues. A broker and a carrier are distinct roles.
+RX: Use current December arrangements; for January rides call 855-489-4999 or use the official state page. Confirm carrier, mobility requirements and booking. If a problem occurs, request the broker's complaint/appeal procedure and coordinate with the clinic.
+Request: Executed broker contract, local provider roster, accessible fleet and service hours, completed/denied/late trips, reimbursements, complaints, rural coverage.
+Limits: No verified local capacity or service-loss forecast.
+Sources: nemt
+
+TRE case management transfer and corrective action
+Status: provider-reported corrective action progress; state resolution not verified
+TRE received Pueblo's case management agency contract for long-term services and supports. Its October 29, 2026 update describes outstanding corrective action requirements and a new Loop team model; the underlying issues concern assessment timeliness, authorizations and member monitoring.
+RX: Confirm assigned team and authorization status; ask for written escalation and applicable state appeal instructions; obtain independent advocacy if needed.
+Request: Original and amended contract, HCPF corrective action and closure criteria, aggregate timeliness, staffing, vacancies, complaint resolution and transition outcomes.
+Limits: A case management correction is not proof that all direct services have closed.
+Sources: tre, tre-cap
+
+Nonprofit funding and CSAC transition
+Status: county withdrawal announced; final city awards not reconciled
+City announcement lists 46 applications totaling $2,203,865 for 2027. A subsequent city statement reports county withdrawal from 2027 funding and an initial proposed city allocation of $490,000. The proposed allocation is not the final appropriation, award or cash payment.
+RX: Contact each provider about its current services; retain alternative referral routes. Request adopted city budget, scoring, final awards and actual payments; identify program-specific dependency before assessing closure risk.
+Request: All 46 applicant identities and applications where public, recommendations, award agreements, reimbursement history, matching funds, program outputs and service continuity plans.
+Limits: Do not infer all applicants will lose funding, or subtract requested funds from unrelated appropriations as an actual loss.
+Sources: csac-app, csac-change, county-finance
+
+Childcare policy and financing changes
+Status: 2026 enacted changes; Pueblo implementation evidence needed
+Colorado's HB26-1260 changes childcare assistance reporting and program rules. County CCCAP remains a published application route. Local enrollment and capacity require confirmation.
+RX: Confirm current application, eligibility, selected provider and any waiting-list rules directly with county; connect kinship and workforce resources.
+Request: County allocations and expenditures by direct/administrative category, enrolled children, waitlists, provider agreements, closures and timeliness.
+Limits: State policy does not quantify Pueblo's actual waitlist or lost slots.
+Sources: cccap, cccap-law
+
+Regional protective-services coordination
+Status: county reports agreement beginning 2027-01-01
+County's public work register describes a one-year arrangement for Prowers County's hotline center to handle Pueblo's after-hours child welfare and adult protection calls on weeknights and weekends beginning January 1, 2027.
+RX: Use official protective-services channels or 911 for imminent danger; verify updated contact procedure. Do not route confidential reports through Q.
+Request: Executed agreement, scope, costs, escalation and handoff protocol, aggregate response and quality measures.
+Limits: A cross-county hotline agreement does not establish diminished local investigation services.
+Sources: county-actions
+
+Grandparents and other relatives raising children
+Status: documented navigation service; example household fictional
+Catholic Charities publishes a Pueblo County kinship navigation program for relative caregivers. An informal caregiver, a guardian and a certified kinship foster parent can face different eligibility and authority rules.
+RX: Start with navigator and school, then assess childcare, benefit and legal routes with qualified providers; ask about respite and transport separately.
+Request: Aggregate kinship households, enrollment and unmet requests by lawful geography and category, childcare and respite availability.
+Limits: No individual family profiles or assumptions about eligibility.
+Sources: kinship, dhs, cccap
+
+ILLUSTRATIVE SCENARIOS
+
+Fictional ride disruption
+100 booked rides/week; baseline 90% completion, scenario 75%
+90 vs 75 completed; 15 fewer completed per week; not a local forecast. No unique-person or missed-appointment claim.
+Trip counts, not individuals. Repeat trips may involve the same rider.
+
+Fictional household cost transfer
+Four missed shifts × 4 hours × $18/hour plus two alternate rides × $25
+$288 gross lost wages + $50 ride expense = $338 illustrative monthly household pressure
+No tax, benefits, reimbursement or causal estimate. Not a Pueblo observation.
+
+Fictional provider capacity shock
+100 distinct weekly appointment slots; 20% loss; 12 verified spare compatible slots
+20 lost slots minus 12 compatible replacement slots = 8 unresolved weekly slots
+Verify distinct slots, eligibility, staffing and geography; do not use provider count as capacity.
+
+SOURCE REPOSITORIES AND ACQUISITION
+
+Public source links first; request authorized aggregates and exports; no uncontrolled scraping or copying licensed directory; distinguish source discovery from verified bytes; no APIs activated.
+
+[211] Colorado 211
+https://www.211colorado.org/
+Public referral directory; request county aggregates, unique contacts and unmet needs separately; no caller-level data.
+Access: public links; bulk access by permission
+
+[211-data] National 211 Data Platform
+https://register.211.org/Home/IntegrationsOverview
+Colorado participates through an integration. Request authorized resource exports and aggregate contact reports, coverage and licensing.
+Access: permission required
+
+[211-pulse] 211 Data Pulse
+https://211datapulse.org/
+Pilot national aggregate demand dashboard; verify Pueblo coverage, time period and denominators.
+Access: public aggregates
+
+[cha] Pueblo County joint Community Health Assessment
+https://www.pueblocounty.gov/public-health-department/community-health-assessment
+Population health, community priorities and survey limitations.
+Access: public
+
+[chip] Pueblo County Community Health Improvement Plan
+https://www.pueblocounty.gov/public-health-department/community-health-improvement-plan
+Priorities and improvement measures; latest plan prioritizes mental health and risky behaviors.
+Access: public
+
+[county-data] Pueblo health community reports
+https://county.pueblo.org/public-health-department/community-data-and-reports
+Published local health and social data; editions vary.
+Access: public
+
+[dhs] Pueblo County Human Services
+https://county.pueblo.org/human-services-department/all-human-services
+Official eligibility, applications and agency responsibilities; request aggregate caseloads, denials and timeliness.
+Access: public and records request
+
+[cdhs] Colorado Human Services data
+https://cdhs.colorado.gov/data
+SNAP, child welfare and human services performance; use county aggregates where available.
+Access: source discovery; production URL needs recheck
+
+[civhc] CIVHC Colorado county profiles
+https://civhc.org/public-data/colorado-county-profiles/
+Claims-based access, enrollment and spending; no individual-level access; understand missing populations.
+Access: public aggregates
+
+[nemt] Health First Colorado NEMT
+https://www.healthfirstcolorado.gov/benefits-services/nemt
+State transportation benefit and broker transition; verify network and booking changes.
+Access: public
+
+[tre] TRE Pueblo case management transition
+https://www.tre.org/pueblo-county-transition-phase/
+Award and case management transfer, not every direct service.
+Access: public
+
+[tre-cap] TRE corrective action updates
+https://www.tre.org/cap-updates/
+Provider's account of HCPF corrective action and Loop model; request state closure/compliance evidence independently.
+Access: public
+
+[cccap] Pueblo County CCCAP
+https://www.pueblocounty.gov/human-services-department/colorado-child-care-assistance-program
+Application, eligibility and provider contact; request local waitlist and expenditure.
+Access: public
+
+[cccap-law] Colorado HB26-1260
+https://preprod.coleg.gov/bills/HB26-1260
+Childcare law and reporting changes; read enacted text before applying rules.
+Access: public
+
+[kinship] Catholic Charities Kinship Navigation
+https://www.ccsoco.org/kinship
+Pueblo County caregiver navigation; confirm admission and scope.
+Access: public
+
+[county-actions] County board work and agreements
+https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working
+Dated decisions and agreements; obtain signed versions and meeting minutes.
+Access: public and records request
+
+[csac-app] City 2027 CSAC application announcement
+https://www.pueblo.us/m/newsflash/home/detail/4996
+46 applications, $2,203,865 requested; request full proposals, scores, awards and actual payments.
+Access: public
+
+[csac-change] City statement on county CSAC withdrawal
+https://www.pueblo.us/m/newsflash/Home/Detail/5027
+County withdrawal announced for 2027; city's initial proposed $490,000; reconcile final adopted appropriations and awards.
+Access: public
+
+[county-finance] County OpenGov
+https://county.pueblo.org/budget-and-finance-department/opengov
+Budgets, interim reports; request actuals at fund/program level.
+Access: public
+
+[city-finance] City financial transparency
+https://www.pueblo.us/2229/Financial-Transparency
+Budgets and actual expenditures; reconcile grants with recipient records.
+Access: source discovery
+
+[state-data] Colorado open data
+https://data.colorado.gov/
+Licensing, transportation, economic and environmental records; verify dataset dates, scope and terms.
+Access: public
+
+[census] US Census QuickFacts and ACS
+https://www.census.gov/quickfacts/pueblocountycolorado
+County baseline demographics; use ACS for household-level aggregate cross-tabs, margins of error.
+Access: public aggregates
+
+[bls] BLS local area unemployment
+https://www.bls.gov/lau/
+Employment and unemployment trends; county vs metro and seasonality matter.
+Access: public
+
+[hud] HUD homelessness data
+https://www.huduser.gov/portal/datasets/ahar.html
+PIT/HIC and AHAR estimates; verify CoC geography before drawing Pueblo conclusions.
+Access: public aggregate
+
+[cohmis] Colorado HMIS
+https://www.cohmis.org/
+Housing coordination system; request authorized de-identified aggregate outputs only, never client-level data.
+Access: restricted underlying records
+
+[irs] IRS nonprofit search
+https://www.irs.gov/charities-non-profits/tax-exempt-organization-search
+EIN identity, Form 990, grants and lagged financial reports; no inference of current liquidity from old filings.
+Access: public
+
+[federal-awards] USAspending
+https://www.usaspending.gov/
+Federal awards, recipients and subawards; obligations vs outlays, pass-through duplication.
+Access: public
+
+[state-audit] Colorado local government audits
+https://apps.leg.co.gov/osa/lg/
+Financial statements and audit findings; check fiscal year and entity.
+Access: source discovery
+
+[gis] PACOG regional GIS
+https://www.pacog.net/maps-gis
+Geographic boundaries and infrastructure; no individual home locations or confidential sites.
+Access: source discovery
+
+[srda] County SRDA information
+https://county.pueblo.org/human-services-department/senior-resource-development-agency
+Senior meal and referral programs; verify hours and transportation eligibility.
+Access: public
+
+[hsds] Open Referral HSDS
+https://docs.openreferral.org/en/latest/hsds/overview.html
+Interoperable organization/service/location/contact/schedule schema; plan compatible exchange, not certified conformity.
+Access: open specification
+
+[frontdoor] Front Door Colorado open data
+https://www.localcarehub.org/open-data/colorado
+Third-party HSDS-based dataset; inspect provenance, license and overlap before importing; source terms remain applicable.
+Access: candidate data source
+
+[gapmap] Colorado Center on Law and Policy gap map
+https://copolicy.org/resource/human-services-gap-map-2/
+Historical eligibility/enrollment and allocation/spending comparisons; methodology reference, not current measurement.
+Access: historical reference
+
+DIRECTORY: /v2/community-resources.html
+
+NEXT STEPS: obtain permitted records, verify links and service capacity, publish versioned corrections; no claims of completed requests or activated monitoring.
+
+LEGAL RX — RIGHTS AND REMEDIES ACROSS ALL 18 CATEGORIES
+
+Identify jurisdiction, written decision, date, applicable rules, deadline, review/appeal channel and representation. A complaint, records request or informal conversation may not preserve appeal rights. Verify current law and seek qualified help. No confidential records collected.
+
+Food & groceries
+Issues: SNAP denial, reduction, overpayment or benefit interruption
+Legal RX: Read the notice, contact the county benefits office promptly, ask how to request a fair hearing and seek benefit-specific legal aid. Do not assume submitting missing documents extends a deadline.
+Sources: law-benefits-law, law-legal-aid
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Housing, rent & homelessness
+Issues: Eviction, rental disputes, discrimination or disability accommodation
+Legal RX: Keep notices and lease, check court dates immediately; consult civil legal aid or attorney and official eviction procedures. Ask disability advocate about accommodation where relevant.
+Sources: law-eviction, law-legal-aid, law-disability-rights
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Jobs & training
+Issues: Unpaid wages, retaliation, discrimination or benefits denial
+Legal RX: Preserve lawful records of hours, pay and notices; contact CDLE for applicable labor process, and qualified counsel for discrimination or other claims. Unemployment appeals follow their own notice.
+Sources: law-worker-rights, law-legal-aid, law-disability-rights
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Utilities & financial help
+Issues: Benefit denial, utility dispute, debt collection or shutoff
+Legal RX: Contact utility or program directly and ask for written dispute process; preserve deadlines and seek civil legal aid. Identify whether provider is regulated before selecting complaint authority.
+Sources: law-benefits-law, law-legal-aid
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Medical, dental & insurance
+Issues: Medicaid coverage, service denial, reduction or patient rights
+Legal RX: Obtain written determination and identify decision-maker; follow notice's appeal route promptly. Ask about continued existing benefits or expedited review if applicable, and consult clinician about care continuity.
+Sources: law-medicaid-appeal, law-medicaid-help, law-legal-aid
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Mental health & crisis support
+Issues: Patient rights, access, confidentiality or involuntary care
+Legal RX: Seek qualified legal/clinical advice and appropriate patient advocate; distinguish crisis support from legal remedy. Call 911 for immediate danger.
+Sources: law-behavioral-rights, law-medicaid-appeal, law-disability-rights
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Addiction & recovery
+Issues: Treatment access, confidentiality, discrimination or justice involvement
+Legal RX: Ask provider about rights and complaint process; check insurer appeal route and disability advocacy as relevant. Criminal matters require qualified criminal counsel, not civil aid.
+Sources: law-behavioral-rights, law-medicaid-appeal, law-disability-rights, law-court-help
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Seniors & caregivers
+Issues: Guardianship, exploitation, benefits and long-term care rights
+Legal RX: Seek senior legal services; for nursing or assisted-living concerns contact local ombudsman. Consult court guidance and counsel for guardianship; avoid unnecessary restriction of autonomy.
+Sources: law-senior-law, law-ombudsman, law-court-forms, law-benefits-law
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Children, pregnancy & families
+Issues: Kinship custody, school access, benefits, child welfare or special education
+Legal RX: Contact kinship navigator and legal aid; use court forms as procedural reference and CDE safeguards where applicable. Do not assume relative caregiving grants legal custody or foster benefits.
+Sources: law-legal-aid, law-court-forms, law-education-rights
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Disability & accessibility
+Issues: Accommodation, Medicaid authorization, case management or abuse
+Legal RX: Document decision and request accessible notice; contact case manager and official appeal process, with independent disability advocate. Complaint alone may not preserve appeal rights.
+Sources: law-disability-rights, law-medicaid-appeal, law-medicaid-help
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Legal assistance & rights
+Issues: Civil procedure, criminal defense, appeals, legal fees and deadlines
+Legal RX: Identify type of matter and deadline; civil legal aid, licensed attorney, or applicable public defender route are distinct. Court self-help cannot give legal advice or represent litigants.
+Sources: law-legal-aid, law-court-help, law-court-forms, law-211-law
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Animals & pets
+Issues: Ownership, housing with assistance animals, animal-control or veterinary disputes
+Legal RX: Consult applicable local ordinances and housing agreement; ask agency for written decision and qualified counsel if disputed. Disability-related assistance animal rights differ from pet rules.
+Sources: law-disability-rights, law-court-help, law-legal-aid
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Transportation
+Issues: Medicaid ride denial, accessibility or carrier complaint
+Legal RX: Request written reason and applicable appeal or grievance instructions; confirm whether decision was broker, payer or carrier. Disability advocate may assist with accessible service disputes.
+Sources: law-medicaid-appeal, law-medicaid-help, law-disability-rights
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Veterans & military families
+Issues: VA benefit decisions, claims representation and appeals
+Legal RX: Read decision letter and identify review option and deadline; use a VA-accredited representative. Do not send claims documents to Q.
+Sources: law-va-review, law-va-rep
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Safety, abuse & victim support
+Issues: Abuse, protective orders and victims' rights
+Legal RX: Prioritize safety and call 911 for immediate danger; contact confidential victim advocate and official protection-order resources. Use a safe device where possible; never disclose protected addresses.
+Sources: law-victim-rights, law-protection, law-legal-aid
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Education & digital access
+Issues: School accommodations, special education and access
+Legal RX: Ask school for written decision and procedural safeguards; consult CDE's appropriate dispute process and disability advocacy. Distinguish K-12 special education from college accommodation rules.
+Sources: law-education-rights, law-disability-rights
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Community, clothing & volunteering
+Issues: Identity documents, benefits access, nonprofit obligations or records
+Legal RX: Use official agency identity-replacement procedure; ask for accessible notice or benefit appeal as relevant. For institutional accountability request existing public records; private nonprofit files are not automatically public.
+Sources: law-benefits-law, law-records-law, law-cora, law-211-law
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+Disaster & recovery
+Issues: Insurance, benefits, displacement, housing and recovery disputes
+Legal RX: Keep lawful copies of notices and insurance correspondence; seek legal aid and program-specific review. Check housing and benefit deadlines separately; disaster aid may be time-limited.
+Sources: law-legal-aid, law-benefits-law, law-eviction
+Limits: General educational navigation only; rights, jurisdiction and deadlines depend on actual notice, program and current law. No individual legal determination.
+
+LEGAL SOURCE REPOSITORIES
+
+[law-legal-aid] Colorado Legal Services — apply for civil legal aid
+https://www.coloradolegalservices.org/get-help/
+Eligibility screening, possible advice or representation; no criminal defense.
+
+[law-benefits-law] Colorado Legal Services — public benefits
+https://www.coloradolegalservices.org/public-benefits/
+Benefit denial, reduction, termination and overpayment guidance; check the notice for deadlines.
+
+[law-court-help] Pueblo County Combined Court and self-help
+https://www.coloradojudicial.gov/courts/trial-courts/pueblo-county
+Self-help center 719-404-8752; court procedure and forms, not legal advice.
+
+[law-court-forms] Colorado Judicial Branch self-help resources
+https://www.coloradojudicial.gov/self-help-resources?language=en
+Family, guardianship, civil claims and court procedural resources.
+
+[law-eviction] Colorado Judicial Branch residential evictions
+https://www.coloradojudicial.gov/self-help/residential-evictions
+Official eviction procedures and forms; seek counsel promptly if served.
+
+[law-medicaid-appeal] Health First Colorado appeals
+https://www.healthfirstcolorado.gov/benefits-services/appeals/
+Eligibility and benefit appeal pathways; some decisions have separate plan appeal steps. Ask promptly about continued benefits where applicable.
+
+[law-medicaid-help] Health First Colorado member assistance
+https://www.healthfirstcolorado.gov/how-can-we-help/
+Member support, complaints and appeals navigation.
+
+[law-disability-rights] Disability Law Colorado / Disability Justice
+https://disabilitylawco.org/get-help/
+Protection and advocacy, disability rights resources and referrals; not guaranteed representation.
+
+[law-senior-law] Pueblo County senior legal services
+https://county.pueblo.org/human-services/senior-legal-services
+Legal assistance for eligible seniors with preference for low-income seniors.
+
+[law-ombudsman] Pueblo SRDA long-term care ombudsman
+https://srda.org/213/Ombudsman-Program
+Advocacy for residents of licensed assisted living and skilled nursing facilities; not general home-care case management.
+
+[law-worker-rights] Colorado Department of Labor and Employment — worker rights
+https://workright.cdle.co/workers/
+Wage and hour rights and complaint information; distinguish employment law from unemployment insurance appeals.
+
+[law-education-rights] Colorado Department of Education special education dispute resolution
+https://ed.cde.state.co.us/spedlaw
+Procedural safeguards, mediation, state complaints and due process complaints.
+
+[law-va-review] VA decision reviews and appeals
+https://www.va.gov/decision-reviews/
+Identify review options for VA decisions and applicable deadlines.
+
+[law-va-rep] VA accredited representative assistance
+https://www.va.gov/get-help-from-accredited-representative/
+Find qualified claims representation; not every benefits adviser is accredited.
+
+[law-victim-rights] Pueblo County victim services
+https://county.pueblo.org/district-attorneys-office/victim-services
+Victim support and court-process referrals.
+
+[law-protection] Colorado Judicial Branch protection orders
+https://www.coloradojudicial.gov/self-help/getting-protection-order?language=en
+Official procedure for civil protection orders; seek safety planning and legal help.
+
+[law-behavioral-rights] Mental Health Colorado — patient rights
+https://www.mentalhealthcolorado.org/resources/know-your-rights/
+Behavioral healthcare patient rights and complaint/ombudsman referrals; check relevant regulator and payer.
+
+[law-records-law] Pueblo County Attorney — public records and legal resources
+https://www.pueblocounty.gov/county-attorney-department/county-attorney
+County records policy, request forms and legal referrals; county attorney does not provide personal legal advice.
+
+[law-cora] Colorado Attorney General CORA/CCJRA policy
+https://coag.gov/media-center/colorado-open-records-act-cora/
+Distinguish public records and criminal justice records; exceptions and privacy protections apply.
+
+[law-211-law] Colorado 211 legal resources
+https://www.211colorado.org/legal/
+Legal referral directory, not a determination of eligibility.
