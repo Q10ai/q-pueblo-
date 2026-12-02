@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 143,
+    "htmlRoutes": 144,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -1257,6 +1257,14 @@
         "v2/library-ai-efficiency.js",
         "v2/library-ai-evaluation.csv"
       ]
+    },
+    {
+      "route": "regional-resilience.html",
+      "title": "Regional resilience and regeneration",
+      "group": "utilities",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": []
     },
     {
       "route": "regional-transition-and-leap.html",
