@@ -1394,3 +1394,37 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home #contact-pueblo .qp-contact-guide a{display:inline-block;padding:.5rem 0;color:#ffe4a8;font-weight:700}
 #home #contact-pueblo .qp-contact-address{user-select:all}
 #home #contact-pueblo .qp-contact-tile>summary:focus-visible{outline:2px solid #ffe3a9;outline-offset:2px}
+
+/* December UI recovery #230: one quiet, compact reader interface, explicit art fallbacks. */
+#home :is(.qp-visual-preview,.qp-prompt-workbench,#contact-pueblo){width:var(--qp-frame);max-width:1320px;box-sizing:border-box;margin:1.5rem auto}
+#home :is(.qp-visual-preview,.qp-prompt-workbench){background:#182a46;border:1px solid #78869e;border-radius:12px;padding:clamp(.75rem,2vw,1.25rem);box-shadow:none}
+#home .qp-prompt-workbench h2{font-family:Georgia,serif;color:#ffe5b0}
+#home .qp-prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.75rem}
+#home .qp-prompt-panel{background:#14243d;border-color:#65768e;padding:clamp(.65rem,1.4vw,1rem);border-radius:9px}
+#home .qp-prompt-use{grid-column:1/-1}
+#home .qp-prompt-use .qp-prompt-destinations{grid-template-columns:repeat(4,minmax(0,1fr))}
+#home .qp-prompt-use .qp-prompt-custom{max-width:720px}
+#home .qp-prompt-panel #qp-prompt-output{min-height:190px}
+#home .qp-prompt-lessons{margin-top:.65rem}
+#home .qp-visual-preview-links a{background:#1b314d;border:1px solid #8799ac;box-shadow:none;min-height:0;justify-content:start;align-content:start}
+#home .qp-visual-preview-links a:before{content:none;display:none}
+#home .qp-visual-art-slot{position:relative;display:grid;width:100%;aspect-ratio:2/1;overflow:hidden;border-radius:7px;background:#14213b}
+#home .qp-visual-art-slot svg,#home .qp-visual-art-slot .qp-visual-picture{grid-area:1/1;display:block;width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;object-fit:cover}
+#home .qp-visual-art-slot .qp-visual-picture{position:absolute;inset:0}
+#home .qp-community-tile .qp-news-art{display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#14243d}
+#home .qp-news-fallback,#home .qp-news-picture{grid-area:1/1}
+#home .qp-news-fallback{font:700 .82rem/1.3 Georgia,serif;text-align:center;padding:.3rem;color:#ffe5b0}
+#home .qp-news-picture{position:absolute;inset:0;height:100%;object-fit:cover}
+#home img.qp-art-failed{display:none!important}
+#home #contact-pueblo .qp-contact-grid{align-items:stretch}
+#home #contact-pueblo .qp-contact-tile{background:#192e49;border:1px solid #8799ac;border-radius:10px;box-shadow:none}
+#home #contact-pueblo .qp-contact-tile>summary{min-height:92px}
+#home #contact-pueblo .qp-contact-guide label{display:block;font-weight:650;color:#f2f3fa;margin:.65rem 0}
+#home #contact-pueblo .qp-contact-guide :is(input,textarea){display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-top:.3rem;padding:.55rem;background:#14243d;border:1px solid #91a3b9;border-radius:7px;color:#f2f3fa;font:inherit}
+#home #contact-pueblo .qp-contact-guide textarea{resize:vertical;min-height:130px}
+#home #contact-pueblo .qp-contact-actions{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+#home #contact-pueblo .qp-contact-actions :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .7rem;box-sizing:border-box;border:1px solid #9ed3cb;border-radius:7px;background:#233e56;color:#e7fff7;font:700 .85rem/1.3 system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#home #contact-pueblo .qp-contact-actions :focus-visible,#home #contact-pueblo .qp-contact-guide :is(input,textarea):focus-visible{outline:2px solid #ffe5b0;outline-offset:2px}
+#home .qp-contact-directory-links{margin:.85rem 0;line-height:1.6}
+@media(max-width:800px){#home .qp-prompt-grid{grid-template-columns:minmax(0,1fr)}#home .qp-prompt-use .qp-prompt-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){#home #contact-pueblo .qp-contact-tile>summary{min-height:0}#home :is(.qp-visual-preview,.qp-prompt-workbench,#contact-pueblo){margin-block:1rem}}
