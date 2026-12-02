@@ -1,0 +1,15 @@
+{
+  "schema": "qp.owner-provisional-publication.v1",
+  "commit": "e2e6d5343a3a7927f9d090afe18b0026cd65fcb1",
+  "decision": "OWNER_AUTHORIZED_PROVISIONAL",
+  "publisher": "Cindy",
+  "rollbackOwner": "Cindy",
+  "approvedAt": "2026-12-02T10:16:30Z",
+  "rollbackCommit": "c16fa6530206eca5884f4f0d63baf68ba5d26630",
+  "rollbackReadbackReceipt": "sha256:46731b0f237d5a191dc890aa2320dd230f2fb1a5475bb8cd89d16f501c431e04",
+  "engineeringReceipt": "sha256:7f3632ef1e7c26ac55f9444a9c3a2ea141f1036d9090712436985eb5c6ff42aa",
+  "reviewRecord": "https://github.com/Q10ai/q-pueblo-/issues/229",
+  "reviewScope": "LIMITED_ASSISTED_REVIEW_NOT_INDEPENDENT_AUDIT",
+  "riskDisposition": "NO_IDENTIFIED_UNRESOLVED_PUBLICATION_BLOCKERS",
+  "issueReviews": []
+}
