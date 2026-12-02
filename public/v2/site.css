@@ -1380,17 +1380,35 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  #home .hero .wrap.qp-compact-welcome p:not(.eyebrow){font-size:.95rem;line-height:1.45;margin:.45rem 0}
 }
 
-/* Contact cards: one compact image each; full-width copy; help before email. */
-#home #contact-pueblo .qp-contact-grid{align-items:start}
-#home #contact-pueblo .qp-contact-tile{display:block;min-height:0;height:auto;min-width:0;padding:.65rem;box-sizing:border-box}
+
+/* Contact entrances share the illustrated subject-tile language. Native disclosure keeps guidance and email actions intact. */
+#home #contact-pueblo .qp-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;align-items:start}
+#home #contact-pueblo .qp-contact-tile{display:block;min-width:0;min-height:0;height:auto;padding:0;border:2px solid var(--gold);border-radius:14px;background:#151e38;overflow:hidden;box-sizing:border-box}
 #home #contact-pueblo .qp-contact-tile::before,#home #contact-pueblo .qp-contact-tile::after{content:none;display:none}
-#home #contact-pueblo .qp-contact-tile>summary.tile-body{display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:none;min-width:0;margin:0;padding:.15rem;gap:.3rem;cursor:pointer;list-style:none;overflow-wrap:anywhere}
+#home #contact-pueblo .qp-contact-tile>summary.tile-body{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;min-width:0;max-width:none;min-height:169px;aspect-ratio:1;box-sizing:border-box;margin:0;padding:1.2rem .5rem .6rem;gap:.3rem;text-align:center;cursor:pointer;list-style:none;overflow:hidden;overflow-wrap:break-word;color:#fff;background:#151e38;font-family:system-ui,sans-serif}
 #home #contact-pueblo .qp-contact-tile>summary::-webkit-details-marker{display:none}
-#home #contact-pueblo .qp-contact-heading{display:flex;gap:.5rem;align-items:center;justify-content:space-between;width:100%;min-width:0}
-#home #contact-pueblo .qp-contact-heading .tile-title{flex:1;min-width:0;font-size:1.05rem;line-height:1.25}
-#home #contact-pueblo .qp-contact-picture{display:block;width:52px;height:52px;flex:0 0 52px;object-fit:cover;border:1px solid #9b91ae;border-radius:7px;box-sizing:border-box}
-#home #contact-pueblo .qp-contact-guide{margin-top:.5rem;padding:.55rem .15rem 0;border-top:1px solid #9b91ae;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+#home #contact-pueblo .qp-contact-tile>summary::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 4%,#08132755 30%,#081327e8 78%,#081327 100%);pointer-events:none}
+#home #contact-pueblo .qp-contact-tile>summary::after{content:"+";position:absolute;top:.35rem;right:.4rem;padding:.05rem .35rem;line-height:1.2;border:1px solid var(--gold);border-radius:5px;background:#101a36df;color:#ffe9bf;font-weight:700;pointer-events:none}
+#home #contact-pueblo .qp-contact-tile[open]>summary::after{content:"−"}
+#home #contact-pueblo .qp-contact-picture{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;object-fit:cover;border:0;border-radius:0}
+#home #contact-pueblo .qp-contact-heading{display:block;width:100%;min-width:0}
+#home #contact-pueblo .qp-contact-heading .tile-title{display:block;color:#fff;font:800 clamp(.86rem,2.1vw,1.25rem)/1.18 system-ui,sans-serif;text-transform:uppercase;text-shadow:0 1px 3px #000}
+#home #contact-pueblo .qp-contact-tile .tile-question{display:block;color:#fff;font:700 clamp(.8rem,1.7vw,1.05rem)/1.28 system-ui,sans-serif;text-shadow:0 1px 3px #000}
+#home #contact-pueblo .qp-contact-tile .tile-link{display:block;margin:0;color:#ffe5ac;font:650 .72rem/1.2 system-ui,sans-serif;text-decoration:none}
+#home #contact-pueblo .qp-contact-guide{padding:.7rem;border-top:1px solid var(--gold);font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
 #home #contact-pueblo .qp-contact-guide p{margin:.3rem 0}
-#home #contact-pueblo .qp-contact-guide a{display:inline-block;padding:.5rem 0;color:#ffe4a8;font-weight:700}
+#home #contact-pueblo .qp-contact-guide a{display:inline-flex;align-items:center;min-height:44px;color:#ffe4a8;font-weight:700;text-decoration:underline}
 #home #contact-pueblo .qp-contact-address{user-select:all}
-#home #contact-pueblo .qp-contact-tile>summary:focus-visible{outline:2px solid #ffe3a9;outline-offset:2px}
+#home #contact-pueblo .qp-contact-tile>summary:focus-visible{outline:2px solid #ffe3a9;outline-offset:-4px}
+#home #contact-pueblo .qp-contact-tile:hover{transform:none}
+@media(max-width:800px){#home #contact-pueblo .qp-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}}
+@media(max-width:360px){#home #contact-pueblo .qp-contact-tile>summary.tile-body{min-height:169px;aspect-ratio:auto;padding-inline:.35rem}}
+/* Prompt Builder: use spare desktop area for one actionable example, not a decorative image. */
+.qp-prompt-grid>.qp-prompt-example{min-width:0;box-sizing:border-box;border:1px solid #d3ad70;border-radius:12px;background:#17243e;padding:.8rem}
+.qp-prompt-example h3{margin:0 0 .35rem;font:700 1.2rem/1.25 Georgia,serif;color:#ffe5b0}
+.qp-prompt-example p{margin:.35rem 0;font-size:.88rem;line-height:1.45}
+.qp-prompt-example-flow{display:grid;gap:.4rem;margin:.65rem 0}
+.qp-prompt-example-flow>div{border-left:2px solid #d3ad70;background:#1d304d;padding:.45rem .65rem;border-radius:0 6px 6px 0}
+.qp-prompt-example-flow>div p{margin:.2rem 0 0}
+.qp-example-step{font-size:.78rem;font-weight:800;color:#ffe5b0}
+@media(min-width:941px){.qp-prompt-grid:has(>.qp-prompt-example){grid-template-rows:min-content 1fr;align-items:start}.qp-prompt-grid:has(>.qp-prompt-example)>form{grid-column:1;grid-row:1}.qp-prompt-grid:has(>.qp-prompt-example)>div.qp-prompt-panel{grid-column:2;grid-row:1/span 2}.qp-prompt-grid>.qp-prompt-example{grid-column:1;grid-row:2}}
