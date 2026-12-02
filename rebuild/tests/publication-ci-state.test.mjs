@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {required,classifyRuns} from '../../scripts/check-publication-ci.mjs';
+const sha='a'.repeat(40);
+const runs=()=>required.map((file,i)=>({id:i+1,path:'.github/workflows/'+file,head_sha:sha,status:'completed',conclusion:'success'}));
+test('exact five successes pass',()=>assert.equal(classifyRuns(sha,runs()).code,0));
+test('queued or absent is observation only',()=>{const a=runs();a[0].status='queued';a[0].conclusion=null;a.pop();assert.equal(classifyRuns(sha,a).code,75);});
+test('terminal failure wins even when another workflow is pending',()=>{const a=runs();a[0].status='in_progress';a[1].conclusion='failure';assert.equal(classifyRuns(sha,a).code,1);});
+test('cancelled, skipped and stale success cannot clear',()=>{for(const conclusion of ['cancelled','skipped','timed_out','neutral',null]){const a=runs();a[4].conclusion=conclusion;assert.equal(classifyRuns(sha,a).code,1);}assert.equal(classifyRuns(sha,runs().map(x=>({...x,head_sha:'b'.repeat(40)}))).code,75);});
+test('newer exact failure overrides older success',()=>{const a=runs();a.push({...a[0],id:100,conclusion:'failure'});assert.equal(classifyRuns(sha,a).code,1);});
+test('unknown status and invalid identity fail closed',()=>{const a=runs();a[0].status='unexpected';assert.equal(classifyRuns(sha,a).code,1);a[0].id='bad';assert.equal(classifyRuns(sha,a).code,1);});
