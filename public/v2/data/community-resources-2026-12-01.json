@@ -2,7 +2,7 @@
   "schema": "qp.community-resources.v1",
   "edition": "2026-12-01",
   "reviewDue": "2026-12-15",
-  "coverage": "Starter directory of public referral routes; not exhaustive or live",
+  "coverage": "Expanded public referral routes; not exhaustive or live. Selected added links checked against published sources; prior records require individual refresh.",
   "priorityBasis": {
     "status": "provisional needs-first order; not measured utilization ranking",
     "sources": [
@@ -671,7 +671,7 @@
         "transport",
         "community"
       ],
-      "description": "Senior meals, transport, aging and disability referrals, and social activities; confirm service eligibility.",
+      "description": "Senior meals, transport, aging and disability referrals, and social activities; confirm service eligibility. See the official transportation program and county aging services for rural coverage.",
       "url": "https://srda.org/",
       "phone": "719-583-6611",
       "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
@@ -863,7 +863,7 @@
       "categories": [
         "animals"
       ],
-      "description": "Pueblo shelter, pet-owner resources, adoption and referrals; check current location and hours.",
+      "description": "Pueblo shelter, pet-owner resources, adoption and referrals; check current location and hours. Pueblo clinic offers select low-cost veterinary services; confirm appointments and fees.",
       "url": "https://www.hsppr.org/services/surrendering-your-pet/resources-for-keeping-your-pet/",
       "phone": null,
       "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
@@ -998,6 +998,308 @@
       ],
       "description": "Event-specific recovery information and historical navigation examples; verify whether aid remains active.",
       "url": "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "cooperative-care",
+      "name": "Pueblo Cooperative Care Center",
+      "type": "provider",
+      "categories": [
+        "food",
+        "community",
+        "bills",
+        "transport"
+      ],
+      "description": "Food assistance, identification document assistance and outreach for people facing access barriers; check current programs and requirements.",
+      "url": "https://cooperativecare.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "catholic-charities",
+      "name": "Catholic Charities of Southern Colorado",
+      "type": "provider",
+      "categories": [
+        "housing",
+        "bills",
+        "children",
+        "food"
+      ],
+      "description": "Family advocacy, benefit navigation and potentially rent, mortgage or utility assistance subject to eligibility and funding.",
+      "url": "https://www.ccsoco.org/programs",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "united-way",
+      "name": "United Way of Southern Colorado community resource hub",
+      "type": "directory",
+      "categories": [
+        "food",
+        "housing",
+        "bills",
+        "community"
+      ],
+      "description": "Regional resource and pantry navigation, including Pueblo West; use provider links for current access.",
+      "url": "https://www.unitedwaysoco.org/community-resource-hub",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "residential",
+      "name": "Pueblo County residential assistance programs",
+      "type": "directory",
+      "categories": [
+        "housing",
+        "bills"
+      ],
+      "description": "Public links to local bill-payment assistance, including county services, Catholic Charities and Salvation Army.",
+      "url": "https://pueblocounty.gov/residential-programs",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "health-solutions-referrals",
+      "name": "Health Solutions local resource guide",
+      "type": "directory",
+      "categories": [
+        "food",
+        "housing",
+        "medical",
+        "mental",
+        "addiction",
+        "community"
+      ],
+      "description": "Resource guide maintained by Health Solutions; use current provider contact information and check access.",
+      "url": "https://www.health.solutions/local-solutions/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "plentiful",
+      "name": "Plentiful Pueblo food access map",
+      "type": "directory",
+      "categories": [
+        "food"
+      ],
+      "description": "Pantry and mobile distribution directory; provider schedules and inventory may change.",
+      "url": "https://directory.plentiful.org/colorado/pueblo",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "tre-food",
+      "name": "The Resource Exchange food assistance guide",
+      "type": "directory",
+      "categories": [
+        "food",
+        "disability"
+      ],
+      "description": "Regional food resource navigation with Pueblo County links.",
+      "url": "https://www.tre.org/food-assistance-resources/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "recovery-nexus",
+      "name": "Southern Colorado Recovery Nexus",
+      "type": "directory",
+      "categories": [
+        "addiction",
+        "mental",
+        "housing"
+      ],
+      "description": "Regional recovery meeting and support navigation including Pueblo and Colorado City; check current meeting details.",
+      "url": "https://www.recovery.community/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "aa",
+      "name": "Southern Colorado Alcoholics Anonymous",
+      "type": "provider",
+      "categories": [
+        "addiction"
+      ],
+      "description": "Local peer-support meeting directory including Pueblo and Pueblo West; meeting participation is distinct from clinical care.",
+      "url": "https://www.puebloaa.org/meetings/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "casa",
+      "name": "CASA of Pueblo",
+      "type": "provider",
+      "categories": [
+        "children",
+        "legal",
+        "safety",
+        "community"
+      ],
+      "description": "Volunteer court advocacy for children involved in abuse and neglect proceedings; not an emergency response or general custody lawyer.",
+      "url": "https://www.casaofpueblo.org/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "acova",
+      "name": "ACOVA — A Community Organization for Victim Assistance",
+      "type": "provider",
+      "categories": [
+        "safety",
+        "legal",
+        "mental"
+      ],
+      "description": "Victim crisis intervention, advocacy and referrals through the regional program.",
+      "url": "https://sheriff.co.pueblo.co.us/170/ACOVA",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "csup-support",
+      "name": "CSU Pueblo support services and community referrals",
+      "type": "directory",
+      "categories": [
+        "safety",
+        "mental",
+        "legal",
+        "medical",
+        "children"
+      ],
+      "description": "Campus and community referrals for counseling, victim advocacy and other support; some services restricted to students.",
+      "url": "https://www.csupueblo.edu/human-resources-and-institutional-equity/resources/support-services.html",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "raising-co",
+      "name": "Raising Colorado Kids family support",
+      "type": "directory",
+      "categories": [
+        "children",
+        "housing",
+        "bills",
+        "learning"
+      ],
+      "description": "Statewide service directory; filter for Pueblo County and check provider requirements.",
+      "url": "https://raisingcoloradokids.com/en/support-your-child-your-family-and-yourself/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "paws",
+      "name": "PAWS for Life Pueblo",
+      "type": "provider",
+      "categories": [
+        "animals"
+      ],
+      "description": "Animal shelter, adoption and public pet-owner services; confirm current availability.",
+      "url": "https://pawspueblo.org/paws-services/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "soco-spay",
+      "name": "SoCo Spay and Neuter",
+      "type": "provider",
+      "categories": [
+        "animals"
+      ],
+      "description": "Local low-cost preventive veterinary services; confirm prices and appointments.",
+      "url": "https://www.socospay.com/services/",
+      "phone": null,
+      "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
+      "sourceReviewed": "2026-12-01",
+      "availability": "not_verified",
+      "eligibility": "confirm with provider",
+      "hours": null,
+      "capacity": null
+    },
+    {
+      "id": "pet-access",
+      "name": "Pueblo Spay and Neuter Now resource guide",
+      "type": "directory",
+      "categories": [
+        "animals"
+      ],
+      "description": "Local and mobile veterinary clinic resource links, including rural Pueblo County; check individual events.",
+      "url": "https://pueblospayandneuternow.org/local-clinics-%26-resources",
       "phone": null,
       "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
       "sourceReviewed": "2026-12-01",
