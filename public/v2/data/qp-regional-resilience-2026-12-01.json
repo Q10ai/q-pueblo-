@@ -1,0 +1,84 @@
+{
+  "schema": "qp.regional-resilience.public.v1",
+  "title": "Regional resilience and regeneration: Pueblo's six connected programs",
+  "edition": "2026-12-01",
+  "reviewDue": "2026-12-05",
+  "programs": 6,
+  "questions": 24,
+  "model": "normalized illustrative screening, not actual utility availability",
+  "sources": [
+    {
+      "title": "www.pueblo.us — original research source",
+      "url": "https://www.pueblo.us/162/Streetscape-Advisory-Committee"
+    },
+    {
+      "title": "www.pueblo.us — original research source",
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5038"
+    },
+    {
+      "title": "doi.org — original research source",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2018.0298"
+    },
+    {
+      "title": "pueblocounty.gov — original research source",
+      "url": "https://pueblocounty.gov/aspen-acres-fire-recovery-assistance"
+    },
+    {
+      "title": "www.pueblocounty.gov — original research source",
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working"
+    },
+    {
+      "title": "pueblopermits.com — original research source",
+      "url": "https://pueblopermits.com/aspen-acres-fire-recovery-resources/"
+    },
+    {
+      "title": "www.usgs.gov — original research source",
+      "url": "https://www.usgs.gov/data/post-wildfire-debris-flow-hazard-assessment-pwfdf-collection"
+    },
+    {
+      "title": "pueblowater.org — original research source",
+      "url": "https://pueblowater.org/"
+    },
+    {
+      "title": "www.epa.gov — original research source",
+      "url": "https://www.epa.gov/water-research/epanet"
+    },
+    {
+      "title": "github.com — original research source",
+      "url": "https://github.com/USEPA/WNTR"
+    },
+    {
+      "title": "www.nlr.gov — original research source",
+      "url": "https://www.nlr.gov/research/software"
+    },
+    {
+      "title": "county.pueblo.org — original research source",
+      "url": "https://county.pueblo.org/information-technology/geographic-information-gis"
+    },
+    {
+      "title": "www.pueblocounty.gov — original research source",
+      "url": "https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services"
+    },
+    {
+      "title": "gis.dola.colorado.gov — original research source",
+      "url": "https://gis.dola.colorado.gov/CO_SpecialDistrict/"
+    },
+    {
+      "title": "github.com — original research source",
+      "url": "https://github.com/google-research/flood-forecasting"
+    },
+    {
+      "title": "github.com — original research source",
+      "url": "https://github.com/google-research/flood-forecasting/blob/main/pretrained-models/Pretrained-Models-README.md"
+    },
+    {
+      "title": "github.com — original research source",
+      "url": "https://github.com/open311/open311.github.io"
+    },
+    {
+      "title": "www.nist.gov — original research source",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "sourceBoundary": "Earlier research with source qualifications; no field verification"
+}

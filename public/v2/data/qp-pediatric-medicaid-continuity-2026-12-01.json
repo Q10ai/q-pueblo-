@@ -1,0 +1,104 @@
+{
+  "schema": "qp.pediatric-medicaid-continuity.v1",
+  "edition": "2026-12-01",
+  "reviewDue": "2026-12-17",
+  "title": "Children, disability services and Medicaid: what Pueblo families need to know",
+  "policyState": "PROPOSED_NOT_FINAL",
+  "publicComment": {
+    "start": "2026-11-18",
+    "end": "2026-12-17",
+    "plannedSubmission": "2026-12-30",
+    "requestedEffective": "2027-04-01",
+    "sourceState": "reproduced notice; verify official portal"
+  },
+  "localCounts": null,
+  "sections": [
+    {
+      "heading": "What is changing?",
+      "paragraphs": [
+        "HCPF's November newsletter identifies a proposed FY 2027–28 reduction of $664.6 million in total funds, including $173.5 million in state General Fund. These are overlapping statewide proposed reductions, not enacted amounts or Pueblo allocations. The newsletter also describes targeted proposed investments for children with complex behavioral health needs. [2]",
+        "A reproduction of the November 18 public notice names eight home- and community-based services (HCBS) waivers, including Children's Extensive Support (CES) and Children's Habilitation Residential Program (CHRP). Comments close December 17, 2026; HCPF plans federal submission December 30 and requests an April 1, 2027 effective date. Confirm the dates and draft directly with HCPF; this is not final benefit reduction. [4–6]",
+        "A dated secondary summary identifies possible removal of Community Connector from CES and CHRP and other waiver-specific changes. The official draft portal returned an access error in this review, so the exact draft terms remain to be checked directly. [4,7]"
+      ]
+    },
+    {
+      "heading": "Different programs and funding paths",
+      "paragraphs": [
+        "HB25-1003, signed March 31, 2025, merged two earlier children's waivers into the Children with Complex Health Needs waiver. That enacted change is distinct from the newly proposed CES and CHRP amendments. [1]",
+        "Separate underlying Medicaid coverage, medical benefit authorization, waiver enrollment, Community First Choice, school-based services and early intervention. Changes to one do not necessarily change the others. The proposed elimination of Cover All Coloradans children's coverage concerns a particular coverage program, not all children on Medicaid. [2,6]",
+        "HCPF's October 9 digest states that the proposed private-duty nursing per-diem initiative was not pursued, retaining hourly reimbursement for that initiative. This does not resolve future nursing proposals or individual authorizations. [3]"
+      ]
+    },
+    {
+      "heading": "Who is involved and what records are needed?",
+      "paragraphs": [
+        "HCPF administers state Medicaid; the legislature considers the budget; federal CMS reviews waiver amendments. Pueblo County Human Services provides benefits and referral pathways. The Resource Exchange is a regional case-management contact; confirm the family's assigned agency. Providers deliver authorized services; schools and early intervention have distinct obligations. [1–6,9–10]",
+        "Request aggregate enrollment, authorized and delivered units, rates, wait times, provider vacancies, denied or reduced services, appeals outcomes, transport disruptions and rural access. Distinguish appropriations from actual paid claims. Require age bands, geography, dates and privacy-safe aggregation. No verified Pueblo counts or capacity conclusion are established."
+      ]
+    },
+    {
+      "heading": "What families can do now",
+      "paragraphs": [
+        "Identify the actual waiver, benefit and care plan. Keep authorizations, notices and schedules. Ask the assigned case manager or health plan which proposals apply and how essential services would continue. Confirm public-comment procedures with HCPF. Explain service consequences and feasible alternatives without disclosing identifiable private health details. [4,8–10]",
+        "If an individual decision is made, consult the written notice immediately. Health First Colorado explains appeals, possible continuation of previously authorized services, expedited review for health risks and accommodations. Deadlines vary by decision type; do not wait for the public-comment deadline. Use the official appeals page or member contact center at 800-221-3943. [8]",
+        "Use Q Pueblo's community resource directory for kinship, disability, medical and transportation referrals. Directory inclusion does not establish eligibility or available appointments."
+      ]
+    },
+    {
+      "heading": "Follow the money and measure household consequences",
+      "paragraphs": [
+        "Compare state and federal program costs, county and school coordination, provider staffing and travel, unpaid family care, missed work and emergency or institutional utilization. Do not count the same expenditure twice or treat transferred costs as eliminated costs.",
+        "Illustrative example only: if 100 households each lose two paid support hours per week, 200 weekly hours may need replacement. Neither the household count nor the reduction is established locally; no actual savings, care deficit or health outcome is inferred. Measure delivered hours and access before and after any verified change."
+      ]
+    },
+    {
+      "heading": "Practical options and unresolved questions",
+      "paragraphs": [
+        "Evaluate phased implementation, documented exceptions where available, provider capacity checks, improved claims accuracy, continuity plans, transportation coordination and alternative lawful funding. These are options, not approved benefits or recommendations for individual treatment.",
+        "Recheck final state and federal decisions, notices, actual Pueblo authorizations and provider availability. Obtain perspectives from families, disability organizations, case managers, clinicians, schools, providers and the budget authority. Publish aggregate findings, not personal cases. Review by December 17 or sooner if the notice changes."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Colorado General Assembly — HB25-1003 enacted March 31, 2025",
+      "url": "https://leg.colorado.gov/bills/hb25-1003"
+    },
+    {
+      "title": "HCPF At a Glance, November 2026 — proposed FY 2027–28 budget",
+      "url": "https://myemail.constantcontact.com/At-a-Glance-November-2026.html?aid=q6wNZyuwN54&soid=1120776134797"
+    },
+    {
+      "title": "HCPF Office of Community Living Digest, October 9, 2026",
+      "url": "https://myemail.constantcontact.com/OCL-Digest--October-9--2026.html?aid=PQt6kYNPbho&soid=1120776134797"
+    },
+    {
+      "title": "HCPF official waiver-comment portal (direct access blocked during this review)",
+      "url": "https://hcpf.colorado.gov/hcbs-public-comment"
+    },
+    {
+      "title": "November 18 public notice reproduction — dates and eight waiver names",
+      "url": "https://www.noticeregistry.com/colorado/notice/public-hearing-denver-242124"
+    },
+    {
+      "title": "Developmental Pathways policy explanation, November 24, 2026",
+      "url": "https://www.dpcolo.org/policy-pulse-november-2026/"
+    },
+    {
+      "title": "Red Ember secondary summary of draft amendments, November 23, 2026",
+      "url": "https://redember.app/news/colorado/waiver-service-removals-public-comment/"
+    },
+    {
+      "title": "Health First Colorado — appeals, continuation and assistance",
+      "url": "https://www.healthfirstcolorado.gov/benefits-services/appeals/"
+    },
+    {
+      "title": "Pueblo County Human Services",
+      "url": "https://www.pueblocounty.gov/human-services-department/all-human-services"
+    },
+    {
+      "title": "The Resource Exchange — transportation and case-management resource navigation",
+      "url": "https://www.tre.org/transportation-resources/"
+    }
+  ]
+}

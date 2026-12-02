@@ -107,6 +107,35 @@ try{
  await page.waitForFunction(()=>document.querySelector('#ask-kos-results')?.textContent.includes('319'),{},{timeout:20000});
  assert((await page.locator('#qified-output').inputValue()).includes('319'),'Ask Q automatically supplies research');
  reports.push({rrrBeforePrompt:true,guidedDropdown:true,newsTiles:2,communityContactTiles:6,oneSubmitAnswer:true});
+ // Verify the original resident complaint on the actual clean production package.
+ await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What are the latest dated regional developments?'),{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#ask-kos-results .qp-current-briefs')?.children.length>0);
+ assert((await page.locator('#ask-kos-status').innerText()).includes('not a live search'));
+ await page.locator('#ask-kos-query').fill('What are Ecoasis water and cooling requirements?');
+ assert.equal(await page.locator('#ask-kos-results').innerText(),'','Editing a question must not leave its old answer displayed');
+ await page.locator('#ask-kos-form button[type=submit]').click();
+ await page.waitForFunction(()=>document.querySelector('#ask-kos-results .qp-question-passage'));
+ const water=await page.locator('#ask-kos-results .qp-question-passage').allTextContents();
+ await page.locator('#ask-kos-query').fill('How many jobs and workers are proposed for Ecoasis?');
+ await page.locator('#ask-kos-form button[type=submit]').click();
+ await page.waitForFunction(()=>document.querySelector('#ask-kos-results .qp-question-passage'));
+ const jobs=await page.locator('#ask-kos-results .qp-question-passage').allTextContents();
+ assert.notDeepEqual(water,jobs,'Distinct questions must retrieve different evidence passages');
+ const readingLinks=await page.locator('#ask-kos-results a').evaluateAll(xs=>xs.filter(a=>['Read the full research paper','Read the matching information','Supporting research'].includes(a.textContent.trim())).map(a=>a.href));
+ assert.equal(readingLinks.length,new Set(readingLinks).size,'Do not repeat primary/related research links');
+ for(const slug of ['pediatric-medicaid-continuity-2026-12-01','regional-resilience-2026-12-01']){
+  await page.goto(base+'/v2/research/'+slug+'.html',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('h1').count(),1);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'New research mobile overflow: '+slug);
+ }
+ const waterModel=page.locator('#water-model');
+ assert.equal(await waterModel.count(),1);
+ // The model may be inside a reader disclosure; open enclosing details before interaction.
+ await waterModel.evaluate(el=>{for(let e=el.parentElement;e;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true;});
+ await waterModel.locator('button[type=submit]').click();
+ assert((await page.locator('#water-output').innerText()).includes('deficit 7.5 units'));
+ reports.push({distinctQuestionPassages:true,regionalNewsRouting:true,noRepeatedResearchLinks:true,medicaidAndResilienceReaders:true});
+
  const link=base+'/v2/kos/ask.html?q='+encodeURIComponent('Pueblo’s 2026 adopted budget: what the ordinance actually authorizes')+'&record='+encodeURIComponent('paper:canonical-budget-2026');
  await page.goto(link,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.querySelector('#ask-kos-results')?.textContent.includes('$128,202,143'),{},{timeout:20000});
