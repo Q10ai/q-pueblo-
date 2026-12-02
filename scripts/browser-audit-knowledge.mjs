@@ -82,6 +82,15 @@ try{
  assert.equal(await page.locator('.qp-community-tile').count(),2,'Both news entrances must be tiles');
  const newsPictures=await page.locator('.qp-news-picture').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(newsPictures.length,2);assert.equal(new Set(newsPictures).size,2);for(const src of newsPictures)assert((await fetch(base+src)).ok,'News illustration must load');assert.equal(await page.locator('.qp-news-illustration').count(),0);assert.equal(await page.locator('#subject-jump option[data-route]').count(),26);
  assert.equal(await page.locator('.qp-community-tile[href="/v2/regional-pulse-2026-11-27.html"]').count(),1);
+ // Test actual browser decoding, not only HTTP success. Lazy images are explicitly requested here.
+ const artworks=await page.locator('.qp-news-picture,.qp-visual-picture').evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{img.loading='eager';try{await img.decode();return {ok:img.naturalWidth>0,src:img.getAttribute('src')};}catch{return {ok:false,src:img.getAttribute('src')};}})));
+ assert.equal(artworks.length,6);assert(artworks.every(x=>x.ok),'Artwork decode failed: '+JSON.stringify(artworks));
+ const preview=page.locator('.qp-visual-art-slot').last();
+ await preview.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
+ assert(await preview.locator('svg').isVisible(),'Visual diagram must remain available when art fails');
+ const news=page.locator('.qp-community-tile').first();
+ await news.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
+ assert(await news.locator('.qp-news-fallback').isVisible(),'News fallback should be readable');
  assert.equal(await page.locator('.qp-community-tile[href="/v2/research/news-media-information-infrastructure.html"]').count(),1);
  assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo','Community contacts must finish the homepage');
  const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
@@ -99,6 +108,15 @@ try{
   assert.equal(page.url(),before);
   assert(await card.locator('.qp-contact-guide').isVisible());
   assert(await card.locator('.qp-contact-address').isVisible());
+  const draft=card.locator('.qp-contact-message');
+  await draft.fill('Please share the public record for this topic.');
+  const draftLink=await card.locator('.qp-contact-mail').getAttribute('href');
+  assert.match(decodeURIComponent(draftLink),/body=Please share the public record for this topic\./);
+  await draft.fill('x'.repeat(2500));
+  assert(!(await card.locator('.qp-contact-mail').getAttribute('href')).includes('&body='),'Long email must retain a copy fallback');
+  assert.match(await card.locator('.qp-contact-status').innerText(),/Copy your message/);
+  assert(await card.locator('.qp-contact-copy').isVisible());
+
   const art=await card.locator('.qp-contact-picture').boundingBox();
   assert(art&&art.width<=56&&art.height<=56,'Contact picture must stay compact');
   await card.locator('summary').click();
