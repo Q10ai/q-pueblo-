@@ -27,11 +27,11 @@
  const shownCategories=new Set();
  function run(){
   if(!ready)return;
-  const q=input.value.trim().slice(0,180);const topic=(params.get('topic')||'').slice(0,180);
+  const q=input.value.trim().slice(0,180);const originalQuery=q===(params.get('q')||'').trim();const topic=originalQuery?(params.get('topic')||'').slice(0,180):'';
   local.replaceChildren();wide.replaceChildren();
   if(!q){productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
   // Broad news questions are a dated briefing, not a search for an architecture paper.
-  if(!params.get('record')&&window.QPAnswerDelivery?.isCurrentOverview(q)){
+  if((!params.get('record')||!originalQuery)&&window.QPAnswerDelivery?.isCurrentOverview(q)){
    productContext={question:q,doc:null,related:[],relatedPapers:[],asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:[]};
    if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
    const overview=section('What’s happening in Pueblo');
@@ -60,7 +60,8 @@
   // Prefer an authored paper only if it matched the search and is close to the best relevance score.
   const top=ranked[0],authoredHit=ranked.find(x=>papers.some(p=>p.id===x.doc.id)&&top&&x.score>=top.score-5);
   const original=exactRequested?selected:(authoredHit||top)?.doc;const matched=window.QPAnswerDelivery?.rank(papers,q,topic,exactRequested?exact:'')||[];const first=exactRequested?(selected?(matched[0]||selected):null):(matched[0]||original);
-  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related:ranked.map(x=>x.doc).filter(d=>d.id!==first?.id),paper:papers.find(p=>p.id===first?.id)||null,relatedPapers:matched.slice(1),asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
+  const seen=new Set([first?.url].filter(Boolean));const unique=rows=>rows.filter(d=>{if(!d?.url||seen.has(d.url))return false;seen.add(d.url);return true;});const relatedPapers=unique(matched.filter(p=>p.id!==first?.id));const related=unique(ranked.map(x=>x.doc).filter(d=>d.id!==first?.id));
+  productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related,paper:papers.find(p=>p.id===first?.id)||null,relatedPapers,asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;productStatus.textContent='Assembling the available research…';}
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here are the closest published matches; they may not answer the exact question.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
@@ -69,8 +70,12 @@
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const paper=papers.find(x=>x.id===first.id);
   const answer=section('The available answer');
+  answer.append(el('p','Your question: '+q,'micro'));
   if(paper){
-   answer.append(el('h3','Abstract'),el('p',paper.abstract,'qp-story-summary'),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
+   const excerpts=window.QPAnswerDelivery?.passages(paper,q)||[];
+   if(excerpts.length){answer.append(el('h3','Relevant passages from '+paper.title),el('p','Selected from the dated study, not a new factual determination. Read the research and its limitations before treating any figures or proposals as final.','micro'));for(const x of excerpts){if(x.heading)answer.append(el('h4',x.heading));answer.append(el('p',x.text,'qp-question-passage'));}}
+   else if(!exactRequested)answer.append(el('p','No question-specific passage was located. The following is the closest published research summary, not a verified answer to every part of your question.','micro'));
+   answer.append(el('h3','Research overview'),el('p',paper.abstract,'qp-story-summary'),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
    const body=el('div',paper.text,'qp-authored-body'),full=el('details',undefined,'qp-full-research');full.open=false;full.append(el('summary','Read the complete research'),body);answer.append(full);
    const p=el('p');p.append(link(paper.url,'Read the full research paper'));p.append(document.createTextNode(' · '));p.append(link(paper.download,'Download the complete paper'));answer.append(p);
   }else if(featuredAnswer?.publicAnswer){
@@ -102,9 +107,9 @@
   }
   const full=answer.querySelector('.qp-full-research');
   if(paper?.id==='paper:municipal-jail-2026-11-24'){const supplement=el('p','November 28 supplement: dated crime indicators, historical jail populations and illustrative costs are available; actual municipal agreement outcomes remain unverified.');supplement.append(document.createTextNode(' '),link('/v2/research/municipal-jail-2026-11-24.html#qp-jail-baseline','Read the evidence and worked costs'));answer.insertBefore(supplement,full||null);}
-  if(/budget|finance|fiscal|public money|sheriff staffing|audit|desert hawk/i.test(q+' '+topic+' '+first.title)){const financial=el('p','November 28 budget evidence: the county presentation shows the full department and fund tables. City and County are separate budgets.');financial.append(document.createTextNode(' '),link('/v2/research/county-budget-recovery-2026.html#qp-finance-story','Read the county figures and explanations'),document.createTextNode(' · '),link('/year-end-06-city-budget.html#qp-city-budget-story','Read the city figures and reported amendments'));answer.insertBefore(financial,full||null);}
-  if(matched.length>1){const more=section('Related research');const moreDetails=el('details');moreDetails.append(el('summary','Explore related research'));more.append(moreDetails);for(const p of matched.slice(1)){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('h4','Abstract'),el('p',p.abstract,'qp-story-summary'));const d=el('details');d.append(el('summary','Read the complete related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));moreDetails.append(article);}}
-  const record=el('p');record.append(link(first.url,'Read the matching information'));answer.append(record);
+  if(/\b(?:city|county)\b.*\b(?:budget|fiscal)\b|\bsheriff staffing\b/i.test(q+' '+topic)){const financial=el('p','November 28 budget evidence: the county presentation shows the full department and fund tables. City and County are separate budgets.');financial.append(document.createTextNode(' '),link('/v2/research/county-budget-recovery-2026.html#qp-finance-story','Read the county figures and explanations'),document.createTextNode(' · '),link('/year-end-06-city-budget.html#qp-city-budget-story','Read the city figures and reported amendments'));answer.insertBefore(financial,full||null);}
+  if(relatedPapers.length){const more=section('Related research');const moreDetails=el('details');moreDetails.append(el('summary','Explore related research'));more.append(moreDetails);for(const p of relatedPapers){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('h4','Abstract'),el('p',p.abstract,'qp-story-summary'));const d=el('details');d.append(el('summary','Read the complete related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));moreDetails.append(article);}}
+  if(!paper){const record=el('p');record.append(link(first.url,'Read the matching information'));answer.append(record);}
   if(exactRequested&&original&&original.id!==first.id)answer.append(link(original.url,'Earlier index record and source leads'));
   if(productContext.related.length){
    const related=section('Other related information'),ul=el('ul');
@@ -117,9 +122,9 @@
    for(const row of sourceLeads){const li=el('li');li.append(link(row.url,row.title+' — '+row.publisher,true));ul.append(li);}
    d.append(ul);sec.append(d);
   }
-  renderExtensions(first);renderMoment(q,first);refreshProduct();
+  renderExtensions(first,seen);renderMoment(q,first);refreshProduct();
  }
- function renderExtensions(first){
+ function renderExtensions(first,seen=new Set()){
   const route=String(first?.url||'').split('#')[0],x=answerExtensions[route];if(!x)return;
   if(productContext)productContext.extension=x;
   const sec=section('Qified products, entities and connected information');
@@ -127,13 +132,14 @@
   for(const [heading,items] of [['References',x.refs],['Entities and roles (earlier associations)',x.entities],['Connected issue crosswalk',x.crosswalk],['Extensions of information',x.related],['Resources',x.resources]]){
    if(!Array.isArray(items)||!items.length)continue;
    const d=el('details');d.append(el('summary',heading));const ul=el('ul');
-   for(const item of items){if(!item?.url||(!item.url.startsWith('/')&&!window.QPKOSResearch.safeUri(item.url))||item.url.startsWith('//'))continue;const li=el('li');li.append(link(item.url,item.title||item.name||'Related reading',item.url.startsWith('https:')));if(item.role||item.state||item.abstract||item.publisher)li.append(el('p',item.role||item.state||item.abstract||item.publisher));ul.append(li);}
-   d.append(ul);sec.append(d);
+   for(const item of items){if(!item?.url||(!item.url.startsWith('/')&&!window.QPKOSResearch.safeUri(item.url))||item.url.startsWith('//'))continue;if(heading==='Extensions of information'){if(seen.has(item.url))continue;seen.add(item.url);}const li=el('li');li.append(link(item.url,item.title||item.name||'Related reading',item.url.startsWith('https:')));if(item.role||item.state||item.abstract||item.publisher)li.append(el('p',item.role||item.state||item.abstract||item.publisher));ul.append(li);}
+   if(ul.children.length){d.append(ul);sec.append(d);}
   }
+  if(sec.children.length===1)sec.remove();
  }
  function renderMoment(q,first){
   if(!utm)return;
-  const rows=window.QPAnswerDelivery?.updates(utm,q,params.get('topic')||'',[first,...(productContext?.relatedPapers||[])].filter(Boolean))||[];
+  const rows=window.QPAnswerDelivery?.updates(utm,q,q===(params.get('q')||'').trim()?(params.get('topic')||''):'',[first,...(productContext?.relatedPapers||[])].filter(Boolean))||[];
   if(productContext)productContext.moment={...utm,updates:rows};
   if(!rows.length){const sec=section('Update to the Moment');sec.append(el('p','No topic-specific change is recorded in the '+utm.edition+' update ledger. The dated research above is the available baseline; this does not establish that nothing has changed.'));return;}
   const sec=section('Update to the Moment');
@@ -201,7 +207,7 @@
  category.addEventListener('change',run);
  compare.addEventListener('change',run);
  // Search on submission, rather than rebuilding the entire answer for every keystroke.
- input.addEventListener('input',()=>{clearTimeout(timer);status.textContent='Select Find an answer to search.';});
+ input.addEventListener('input',()=>{clearTimeout(timer);productContext=null;local.replaceChildren();wide.replaceChildren();if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}status.textContent='Select Find an answer to search your new question.';});
  discover.addEventListener('click',async()=>{
   wide.replaceChildren();
   const q=input.value.trim().slice(0,180);
