@@ -230,6 +230,7 @@ export function projectHomepage(input,entries){
  html=html.replace('</main>',()=>'<section class="section wrap" id="contact-pueblo" aria-labelledby="contact-pueblo-title"><h2 id="contact-pueblo-title">Connect, ask &amp; contribute</h2><p>Help improve Q Pueblo or ask for more information. Choose a tile to prepare an editable message. Copy it to your email service or open your email app when ready.</p><div class="qp-community-grid qp-contact-grid">'+contactTiles+'</div><p class="micro">Email: Q10pueblo@gmail.com. Ordinary email is not anonymous or confidential. Please share public information only. Contributions are reviewed before publication; a response is not guaranteed.</p><p class="qp-contact-directory-links"><a href="/v2/contact-directory.html">Find public email contacts and prepare a message</a> · <a href="/v2/who-what.html">Browse local organizations</a> · <a href="/v2/records-access.html">Request public records</a></p></section></main>');
  html=html.replace('</head>','<script defer src="/v2/rrr-entry.js"></script></head>');
  html=arrangeResidentSubjects(organizeHomepage(addResearchSuggestions(polishResearchEntrances(html))));
+ html=html.replace('<h3>3. Take it anywhere</h3>','</div><div class="qp-prompt-panel qp-prompt-use"><h3>3. Take it anywhere</h3>');
  const keywords={},items=[];
  html=html.replace(/<a\b[^>]*\bdata-entry-card\b[^>]*>[\s\S]*?<\/a>/g,card=>{
   const href=card.match(/\bhref="(\/v2\/kos\/([a-z0-9-]+)\.html)"/);
