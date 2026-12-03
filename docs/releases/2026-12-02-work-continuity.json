@@ -1,0 +1,1283 @@
+{
+  "schema": "qp.work-continuity-snapshot.v1",
+  "asOf": "2026-12-02",
+  "baseline": "258ce23e0a10b89f3152b9e8ddad9b29e19df74f",
+  "live": {
+    "commit": "3e454d854607262b1037fc6941588af28e33060f",
+    "deploymentRun": 47037428278,
+    "verifiedFiles": 875,
+    "mismatches": 0
+  },
+  "scope": "All open PRs returned in bounded repository query; issues separately enumerated; no inference of full semantic equivalence or all external chats/files.",
+  "weights": {
+    "safety": 30,
+    "deadline": 20,
+    "dependency": 20,
+    "residentReach": 20,
+    "continuityLoss": 10
+  },
+  "lanes": [
+    {
+      "id": "publication",
+      "ratings": [
+        4,
+        5,
+        5,
+        4,
+        4
+      ],
+      "effort": 1,
+      "reason": "Verified public release readiness and broken delivery paths block residents and later work. Close stale tickets using exact readback; never redeploy obsolete source.",
+      "priority": 88
+    },
+    {
+      "id": "resident-essential",
+      "ratings": [
+        5,
+        4,
+        4,
+        5,
+        4
+      ],
+      "effort": 3,
+      "reason": "Health, child care, safety, housing and services may affect urgent decisions. Check authority, timing and source gaps first.",
+      "priority": 90
+    },
+    {
+      "id": "shared-inheritance",
+      "ratings": [
+        3,
+        3,
+        5,
+        5,
+        5
+      ],
+      "effort": 2,
+      "reason": "A missing shared method or dependency causes repeated work across chats, builds and releases.",
+      "priority": 80
+    },
+    {
+      "id": "research-reconciliation",
+      "ratings": [
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "effort": 3,
+      "reason": "Recover unique source-linked claims, compare editions and preserve dated evidence; existing successors lower immediate deployment urgency.",
+      "priority": 70
+    },
+    {
+      "id": "reader-experience",
+      "ratings": [
+        3,
+        3,
+        4,
+        5,
+        3
+      ],
+      "effort": 3,
+      "reason": "Find answers in fewer steps; remove shared presentation defects, then validate with voluntary readers.",
+      "priority": 72
+    },
+    {
+      "id": "controlled-architecture",
+      "ratings": [
+        5,
+        2,
+        4,
+        3,
+        4
+      ],
+      "effort": 5,
+      "reason": "Privacy, security, controlled core and operational authorization are hard gates. High priority for review does not authorize deployment.",
+      "priority": 74
+    },
+    {
+      "id": "separate-scope",
+      "ratings": [
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "effort": 2,
+      "reason": "Manufacturing or branding work is preserved independently, not a civic publication blocker.",
+      "priority": 24
+    }
+  ],
+  "hardGates": [
+    "source and claim scope",
+    "privacy and rights",
+    "human authorization",
+    "exact-revision validation",
+    "rollback and live readback"
+  ],
+  "counts": {
+    "openPullRequests": 81,
+    "drafts": 49,
+    "fileInventoriesCompared": 15,
+    "liveSuccessorArticles": 9
+  },
+  "pullRequests": [
+    {
+      "number": 225,
+      "title": "Regional resilience: LL paper and public-safe educational prototype",
+      "head": "faf819fdf9f8a6e34392ac423efefb748bccff7a",
+      "draft": true,
+      "lane": "resident-essential",
+      "state": "PUBLISHED_SUCCESSOR_PRESENT_RESIDUAL_DIFF_REVIEW",
+      "fileComparison": {
+        "changedPaths": 11,
+        "exactBlobMatches": 1,
+        "absentPaths": [
+          "public/regional-resilience.html",
+          "public/regional-resilience.js"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/regional-resilience-2026-12-01.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        }
+      ],
+      "nextAction": "Compare remaining diff with canonical successor; preserve unique public-safe material; do not overwrite current edition."
+    },
+    {
+      "number": 206,
+      "title": "Regional resource economy, data-center current watch, PEDCO context and Ecoasis PDF",
+      "head": "04ce5e46a5e32d7a3834c7945ce071917f0f6d23",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "PUBLISHED_SUCCESSOR_PRESENT_RESIDUAL_DIFF_REVIEW",
+      "fileComparison": {
+        "changedPaths": 19,
+        "exactBlobMatches": 4,
+        "absentPaths": [
+          "docs/research/2026-11-30-regional-resource-economy.md",
+          "public/v2/research/ecoasis-2026-11-30-correspondence-v0.3.0.pdf"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/regional-resource-economy-2026-11-30.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        }
+      ],
+      "nextAction": "Compare remaining diff with canonical successor; preserve unique public-safe material; do not overwrite current edition."
+    },
+    {
+      "number": 205,
+      "title": "Q Pueblo: SAP, regional enterprise technology, procurement and recoverability",
+      "head": "8e9d0eab4edd7e0d6cf704132111507571adb949",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "PUBLISHED_SUCCESSOR_PRESENT_RESIDUAL_DIFF_REVIEW",
+      "fileComparison": {
+        "changedPaths": 14,
+        "exactBlobMatches": 7,
+        "absentPaths": [
+          "public/v2/sap-pueblo.html",
+          "public/v2/technology-independence.html"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/sap-pueblo-2026-11-30.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        },
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/technology-independence-2026-11-30.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        }
+      ],
+      "nextAction": "Compare remaining diff with canonical successor; preserve unique public-safe material; do not overwrite current edition."
+    },
+    {
+      "number": 204,
+      "title": "Integrate Pueblo child care funding and workforce investigation",
+      "head": "a6f86113f00bebcf2e4b328b5057c3a9245dcaaf",
+      "draft": true,
+      "lane": "resident-essential",
+      "state": "PUBLISHED_SUCCESSOR_PRESENT_RESIDUAL_DIFF_REVIEW",
+      "fileComparison": {
+        "changedPaths": 10,
+        "exactBlobMatches": 4,
+        "absentPaths": [],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/cccap-pueblo-2026-11-30.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        }
+      ],
+      "nextAction": "Compare remaining diff with canonical successor; preserve unique public-safe material; do not overwrite current edition."
+    },
+    {
+      "number": 203,
+      "title": "Integrate Pueblo West October 2026 financial accountability edition",
+      "head": "fc87a95520f68a4bfbba812fd16867e1c86022d5",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "PUBLISHED_SUCCESSOR_PRESENT_RESIDUAL_DIFF_REVIEW",
+      "fileComparison": {
+        "changedPaths": 5,
+        "exactBlobMatches": 0,
+        "absentPaths": [
+          "public/data/qp-pueblo-west-finance-2026-11-30.json",
+          "public/pueblo-west-finance-october-2026.html"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/pueblo-west-finance-october-2026.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        }
+      ],
+      "nextAction": "Compare remaining diff with canonical successor; preserve unique public-safe material; do not overwrite current edition."
+    },
+    {
+      "number": 202,
+      "title": "QPueblo: myColorado incident and resident protection research",
+      "head": "bda1e3be8fe63e42e3e1f95690c85b087b99fc27",
+      "draft": false,
+      "lane": "resident-essential",
+      "state": "PUBLISHED_SUCCESSOR_PRESENT_RESIDUAL_DIFF_REVIEW",
+      "fileComparison": {
+        "changedPaths": 6,
+        "exactBlobMatches": 3,
+        "absentPaths": [],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/mycolorado-cybersecurity-2026-11-30.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        }
+      ],
+      "nextAction": "Compare remaining diff with canonical successor; preserve unique public-safe material; do not overwrite current edition."
+    },
+    {
+      "number": 201,
+      "title": "Integrate Nov 30 municipal jail evidence amendment",
+      "head": "59cc1d29268262d13b77de9b0a0c4ed751e17b55",
+      "draft": false,
+      "lane": "resident-essential",
+      "state": "FILE_INVENTORY_COMPARED_SEMANTIC_REVIEW_PENDING",
+      "fileComparison": {
+        "changedPaths": 3,
+        "exactBlobMatches": 0,
+        "absentPaths": [],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 200,
+      "title": "Integrate November 30 regional fiscal research edition",
+      "head": "9f8da75bf882d5405111247effe34b4b10277824",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "PUBLISHED_SUCCESSOR_PRESENT_RESIDUAL_DIFF_REVIEW",
+      "fileComparison": {
+        "changedPaths": 6,
+        "exactBlobMatches": 1,
+        "absentPaths": [
+          "public/v2/regional-fiscal-2026-11-30.html",
+          "research/packets/QP-REG-FISCAL-20261130.md"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/regional-fiscal-2026-11-30.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        }
+      ],
+      "nextAction": "Compare remaining diff with canonical successor; preserve unique public-safe material; do not overwrite current edition."
+    },
+    {
+      "number": 199,
+      "title": "Integrate PURA December 1 agenda and October financial report",
+      "head": "1da99b09aa86215613e91e9cab41ab6fdac44ba5",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "PUBLISHED_SUCCESSOR_PRESENT_RESIDUAL_DIFF_REVIEW",
+      "fileComparison": {
+        "changedPaths": 9,
+        "exactBlobMatches": 3,
+        "absentPaths": [
+          "docs/research/2026-11-30-pura-finance-integration.md"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [
+        {
+          "url": "https://qpueblo.pages.dev/v2/research/pura-finance-2026-11-30.html",
+          "http": 200,
+          "scope": "Article existence and opening checked; not full branch equivalence."
+        }
+      ],
+      "nextAction": "Compare remaining diff with canonical successor; preserve unique public-safe material; do not overwrite current edition."
+    },
+    {
+      "number": 198,
+      "title": "Integrate November 30 airport R11 veto and fiscal accountability research",
+      "head": "76d8793862a1828f3392f96cb92b7c967b5413d6",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "FILE_INVENTORY_COMPARED_SEMANTIC_REVIEW_PENDING",
+      "fileComparison": {
+        "changedPaths": 5,
+        "exactBlobMatches": 0,
+        "absentPaths": [
+          "docs/research/2026-11-30-airport-r11-veto-fiscal-update.md"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 197,
+      "title": "Ecoasis AgTech Park — November 30 living research and public information edition",
+      "head": "907cf59e93acbed5b5a13c24ddbb03715427a187",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "FILE_INVENTORY_COMPARED_SEMANTIC_REVIEW_PENDING",
+      "fileComparison": {
+        "changedPaths": 12,
+        "exactBlobMatches": 0,
+        "absentPaths": [],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 196,
+      "title": "Reconcile airport research release with current fiscal and RRR baseline",
+      "head": "441d498131cfd52f68cb74a7f19da4b9ac02f240",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "FILE_INVENTORY_COMPARED_SEMANTIC_REVIEW_PENDING",
+      "fileComparison": {
+        "changedPaths": 4,
+        "exactBlobMatches": 0,
+        "absentPaths": [
+          "public/v2/research/airport-contract-evidence-2026-11-28.json"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 195,
+      "title": "Airport research: November 28 evidence amendment and canonical paper integration",
+      "head": "2d8ab9fd8a7a3dfd549757516121e94f71e1af5c",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "FILE_INVENTORY_COMPARED_SEMANTIC_REVIEW_PENDING",
+      "fileComparison": {
+        "changedPaths": 4,
+        "exactBlobMatches": 0,
+        "absentPaths": [
+          "public/v2/research/airport-contract-evidence-2026-11-28.json"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 194,
+      "title": "Reconcile citizen-evidence research with current 13-paper publication registry",
+      "head": "0cabfde4e2039272c513504b850b3f229c42c36d",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "FILE_INVENTORY_COMPARED_SEMANTIC_REVIEW_PENDING",
+      "fileComparison": {
+        "changedPaths": 7,
+        "exactBlobMatches": 0,
+        "absentPaths": [],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 188,
+      "title": "Civic figures and source-first math — controlled release candidate",
+      "head": "893097d7d242ac09ef55394394a7802fe391eed7",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 187,
+      "title": "Atlas research workspace — source picker, crosswalking and overlay controls",
+      "head": "d7b0f98f95878ee370290f3797ebca57336c51c4",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 186,
+      "title": "QP-HERITAGE-001: heritage institutional continuity research",
+      "head": "02c9605040dee6dcd1782acf4f52138748a88a0a",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 185,
+      "title": "Amend library AI paper with primary issuer and retention evidence",
+      "head": "05cc9a90feab80fa4be26304cae67e35eff021aa",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 184,
+      "title": "Integrate public educational readiness and sequence calculator",
+      "head": "9a553e696604021a90d497fad1b94a28abcc11c4",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 183,
+      "title": "Extend existing civic Prompt Builder with eight public reasoning methods",
+      "head": "9fcb964c37e07a07071f3399281ff4a92bc82e5e",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 181,
+      "title": "Connect airport veto research, public signals and contracts hub",
+      "head": "516aa9fcde292c36e31951e8033bb138196f3c5b",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 180,
+      "title": "Integrate November 26 citizen evidence into existing living investigations",
+      "head": "9bc03488a15b57209ccf330bfdb94d7491913bee",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 175,
+      "title": "Inherit Q family learning-to-publication research method",
+      "head": "1aa50acb074e3ec2086fdc6f65b2fe8591ecb313",
+      "draft": false,
+      "lane": "shared-inheritance",
+      "state": "RECOVERY_PROPOSED_IN_THIS_INTEGRATION",
+      "fileComparison": {
+        "changedPaths": 2,
+        "exactBlobMatches": 0,
+        "absentPaths": [
+          "rebuild/learning-publication-inheritance.json"
+        ],
+        "boundary": "Exact file inventory compared to baseline; neither absence nor different hash proves missing knowledge."
+      },
+      "liveSuccessors": [],
+      "nextAction": "Validate recovered learning method and adoption record on exact release; retain original branch until coverage proved."
+    },
+    {
+      "number": 171,
+      "title": "Connect existing scheduled source watch to UTM review queue",
+      "head": "dc3501bb0f93434f7667d2876400cf64996968b9",
+      "draft": false,
+      "lane": "shared-inheritance",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 168,
+      "title": "Public education: AI compute access and regional infrastructure",
+      "head": "f8299c99f3ee83b16956ef7430e57b19a330b2eb",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 167,
+      "title": "DRAFT Q Pueblo: AI rights, provenance and coexistence — static public guide + reconciled search",
+      "head": "bbdf0e335e7d5d5347934e5ff87b417d6e9aae26",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 164,
+      "title": "Atlas Studio research edition: responsive correction and full source-linked paper",
+      "head": "31fe332dfdc62cefd767cf08402f85c97c6ffa06",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 161,
+      "title": "Public Q Pueblo civic resource intelligence lab and governance working paper",
+      "head": "a6b188e96ef618dc149a69331caba2f1aca671e5",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 159,
+      "title": "Reconcile existing manufacturing portfolio and Falcon longitudinal research into KOS",
+      "head": "b07b9fbeb8307042a914dabcb5a95fde1c32dddb",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 157,
+      "title": "Atlas Studio v1 — local overlays, TwinSIM and map-story presentations",
+      "head": "3c00e08700713e5476d2ff88e5b9c36ef143f751",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 150,
+      "title": "Q Pueblo production-investment evidence — integrated with current Council, Made and Rye updates",
+      "head": "887b4214666e25fed9ed144c28b55306c8cb1ab8",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 142,
+      "title": "Q Pueblo: 2027 county budget source-checked living investigation (Nov 23)",
+      "head": "c61bf5d0d26a39b2de4cd5dc3f281613216d0ab6",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 141,
+      "title": "Audit: exact Q Pueblo live-vs-source parity and open release gates",
+      "head": "fd35418002a81b2e05bdc65fa58638412c630713",
+      "draft": true,
+      "lane": "publication",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 135,
+      "title": "What's Happening Now: Project Falcon autopsy and second life",
+      "head": "d0124355143cafbdde3326cc1aaaed703de568a9",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 109,
+      "title": "KOS subject→resource crosswalk, contextual stories and governed on-demand research gateway",
+      "head": "e038aac494c7200989c46fae9a80c2d7e410015e",
+      "draft": true,
+      "lane": "controlled-architecture",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Review in controlled lane; no runtime activation or private/public data transfer."
+    },
+    {
+      "number": 105,
+      "title": "Energy governance and mutual aid: evidence-linked November 19 supplement",
+      "head": "e81743f9658b43132cce96e88779a60ac291fc45",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 103,
+      "title": "Blend desktop Q-Pueblo header into one scenic masthead",
+      "head": "21c1f64504a34d5ea2d07ab58d0a6d519f91a6c5",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 102,
+      "title": "Civic Entity Observatory | neighborhood-to-federal pilot and Twin crosswalk",
+      "head": "ff5b5767d8da81ee9b1b5e499a6dde11793a5008",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 101,
+      "title": "Reconciled longitudinal community research paper, downloadable packet and site integration",
+      "head": "44ce5dcf39a5017bd35b8c939963731b38bff977",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 100,
+      "title": "Add living public-information and transparency investigation",
+      "head": "72e815269cbbcb183fdc871aebbb126455a49519",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 98,
+      "title": "County fiscal recovery and essential services — November 19 research supplement",
+      "head": "83d8dff325778c3169ea6e65bcc0d4ee32fb773d",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 97,
+      "title": "Be Ready Pueblo: living resilience research, public tools and discovery tile",
+      "head": "01b60ead41bc4ff6fc2f5ab7847239704e1fafea",
+      "draft": false,
+      "lane": "resident-essential",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 96,
+      "title": "Q Pueblo: Tract 367, grocery development and infrastructure accountability",
+      "head": "f57a26efdb78e40de72fe00114d98e64b3f917d3",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 95,
+      "title": "Municipal jail and community safety: living research paper, evidence packet and tools",
+      "head": "966a6561ac482bcdf74a4d23390ce6171ac99d54",
+      "draft": false,
+      "lane": "resident-essential",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 94,
+      "title": "Economic development accountability: November 19 research update",
+      "head": "eb002c8c1bc8ab7223bd7609fec6596fd13d8ae3",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 93,
+      "title": "Civic finance observatory: source-only living research and homepage tile",
+      "head": "263f624c1affe46621dc4dd8d7aeee2202a1bb30",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 92,
+      "title": "Twin Pueblo — responsible model-use worksheet and open learning references",
+      "head": "f991d1d1b1351c8d2bad5c2eb9c3867430870352",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 91,
+      "title": "Fix Q-Pueblo desktop masthead, citizen AI education and About presentation",
+      "head": "680dd3facdf3755b2d2b3eebd8c1c921cffdb3ff",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 90,
+      "title": "Q Pueblo: energy affordability and Black Hills 2026 rate case",
+      "head": "235f7654cfb934949db51b82ed500fe2c369c172",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 89,
+      "title": "Pueblo 2027 Essential Air Service: public open house and living investigation",
+      "head": "0c56a02568d9076b3bb493f139938457fe2c735c",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 88,
+      "title": "Community signals to civic solutions — longitudinal living report and four public tiles",
+      "head": "6bdf85472d58fcdede73d3fb47bb4954f91df9a2",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 87,
+      "title": "Add Q-Pueblo municipal jail agreement living investigation",
+      "head": "b9ff0800c4bece3dd3f322a99177b1384fdb3ccc",
+      "draft": false,
+      "lane": "resident-essential",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 86,
+      "title": "Q Pueblo: research progress and evidence accountability tile",
+      "head": "2e1674930802e8b254d724e7dfcd69eca6777acb",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 85,
+      "title": "Reconcile seven expanded investigations and school safety community signals",
+      "head": "d864c41cfe357636fb4f083b40ccb29f658a5ae9",
+      "draft": false,
+      "lane": "resident-essential",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 84,
+      "title": "Add county public safety and District 70 child-impact investigation",
+      "head": "196066af88c937459cadadef43b46a369a4c88aa",
+      "draft": false,
+      "lane": "resident-essential",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 82,
+      "title": "November 18: six full living research articles, crosswalk and scenario tools",
+      "head": "c73da009560c1fbeb6c834661149857e7023f30d",
+      "draft": false,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 81,
+      "title": "Q Pueblo: 16 year-end reports, community signals, SHOCK, water, AI governance & LEAP 2031",
+      "head": "6bc75e5665ff723c62e080991a4e2836d693b2ac",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 79,
+      "title": "Preserve complete Q-Pueblo emblem on desktop without widening the header",
+      "head": "0848939fb5f480487a10dea7134a988999403719",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 75,
+      "title": "Add Council attorney funding and Pueblo AI-era readiness as top issues",
+      "head": "2942a009a874c0fcc20b20521f5540e56d781b33",
+      "draft": false,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 66,
+      "title": "Q Pueblo: answer-first homepage and honest search reliability",
+      "head": "cbcbf21ad4357dabdc746431442ee9e72a7689f5",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 65,
+      "title": "Pueblo issues — follow the story: 18 living research collections",
+      "head": "fb3f0f3388ea7a5d1e2cb5abc64b27d0ea5dbeea",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 59,
+      "title": "Who governs: named public roles, contacts and second-tier connections",
+      "head": "350493842124b2772188f78f583037e84fcc35fc",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 58,
+      "title": "Separate Learn Pueblo from games; connect Who & What and heritage archives",
+      "head": "65fff4c07cac0b16060ead137a6ec1629cd080d6",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 57,
+      "title": "Rumor Mill: ask Q, test familiar claims and vent privately",
+      "head": "5430d591d56fa88eec68234665b3b1841052f25f",
+      "draft": true,
+      "lane": "controlled-architecture",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Review in controlled lane; no runtime activation or private/public data transfer."
+    },
+    {
+      "number": 56,
+      "title": "Reconcile release metadata and guard public report inventory",
+      "head": "f1a053cc0775e70f7dbe5ca62250f4da9a4b6304",
+      "draft": true,
+      "lane": "publication",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 48,
+      "title": "Q Pueblo: open-ended issue discovery, not a Top-20 ceiling",
+      "head": "24d7402de9977aac388d34c8dd50fd4f454b0849",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 45,
+      "title": "Draft: universal Q-Pueblo topic search, audience views and freshness boundaries",
+      "head": "4d1c92ea202c3414fe77f061ff85699a32d035b2",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 44,
+      "title": "Q-Pueblo controlled ledger + temporal shadow + Qified review pipeline (174 issues)",
+      "head": "ee933728f6b8bfd997026d5724ff3f868237c439",
+      "draft": true,
+      "lane": "controlled-architecture",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Review in controlled lane; no runtime activation or private/public data transfer."
+    },
+    {
+      "number": 43,
+      "title": "[REVIEW] Preserve qpueblo and prepare full branded desktop/mobile Pages release",
+      "head": "07106f7dd82595858c400ef36e95920e92c80528",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 42,
+      "title": "DRAFT: prepare manual verified Cloudflare Pages release for existing qpueblo project",
+      "head": "e7e8a1c45e15918984bac7bf8f8132db476b70c6",
+      "draft": true,
+      "lane": "publication",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 41,
+      "title": "[PUBLIC DRAFT] Q Pueblo Search Lab + five-check evidence method (review only)",
+      "head": "bbbffec831d7db60d519cd4517e7b8d3905273d9",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 40,
+      "title": "DRAFT SECURITY: fail-closed operator-only Q Pueblo AI with D1 usage gates",
+      "head": "a6f858710eac603f9bade9edd4e5c4606f22b8d4",
+      "draft": true,
+      "lane": "controlled-architecture",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Review in controlled lane; no runtime activation or private/public data transfer."
+    },
+    {
+      "number": 39,
+      "title": "Research draft: Pueblo regional entity graph and City/County audit accountability",
+      "head": "01020c8360c05598963b11ece4cded932587fd71",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 38,
+      "title": "[PUBLIC REVIEW ONLY] Living report access, provenance and TTL directory",
+      "head": "cf3a5f171e722f238a3a8b0b2df3b88347a7577e",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 37,
+      "title": "Q-Pueblo: source-gated question answers, privacy-safe routing, review pipeline",
+      "head": "aba76736c1a7042817a01f67f9e156488c830593",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 36,
+      "title": "Complete public-source report: Pueblo County 2027 budget and Qified findings",
+      "head": "418b107c05d9c18f1ead902e8dd9a721e9efb88e",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 35,
+      "title": "Q Pueblo: stage AI search/training separation and safe sitemap",
+      "head": "6ecd7ec100ac119e5592ddf93643e80d2574a1f7",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 28,
+      "title": "Draft: Q-Pueblo T-shirt branding handover (human review required)",
+      "head": "c1dc63da03f54974924d2c74663ab1fcd1d42384",
+      "draft": true,
+      "lane": "separate-scope",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 27,
+      "title": "docs: Q-Pueblo T-shirt concept, brand consistency and manufacturing review gate",
+      "head": "a0c49093e29307d025ace292abcf10f931b45af0",
+      "draft": true,
+      "lane": "separate-scope",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 3,
+      "title": "Q-Pueblo unified staging: Learning, multi-POV, Wiki, VISOR and temporal City Shadow",
+      "head": "257991452555c7b7731b1c73e09b28480d074d2e",
+      "draft": true,
+      "lane": "research-reconciliation",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    },
+    {
+      "number": 1,
+      "title": "Review only: progressive Q-Pueblo living research atlas",
+      "head": "387c8b61e16e4060c52a0723277049f83a7e95cb",
+      "draft": true,
+      "lane": "reader-experience",
+      "state": "CAPTURED_REVIEW_REQUIRED",
+      "fileComparison": null,
+      "liveSuccessors": [],
+      "nextAction": "Inspect complete changed-file list and claims against main/live; integrate unique safe changes or record exact successor/hold."
+    }
+  ],
+  "openIssues": [
+    {
+      "number": 240,
+      "title": "Living research follow-through: dependency reconciliation and public safety evidence gaps",
+      "lane": "resident-essential",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 230,
+      "title": "QPueblo: unified UI recovery, image delivery and guided contact flow",
+      "lane": "reader-experience",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 220,
+      "title": "Owner-authorized sharp panoramic banner release",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 214,
+      "title": "Owner-directed December reader repair — bounded publication review",
+      "lane": "reader-experience",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 213,
+      "title": "Resident discovery quality gate — reading flow, first useful answer and failed exits",
+      "lane": "reader-experience",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 211,
+      "title": "December 1 provisional publication review — consolidated regional edition",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 207,
+      "title": "December 2026 release handoff: validated main 9cf86839 awaiting protected publication",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 190,
+      "title": "Owner-approved homepage maintenance release — exact-revision publication gate",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 179,
+      "title": "Q10-EX-001 — legacy civic report example backfill and coverage audit",
+      "lane": "research-reconciliation",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 151,
+      "title": "Production handoff: publish verified LL infrastructure release via human-approved Q Pueblo channel",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 146,
+      "title": "Release gate: publish merged Made in Pueblo v2 research to existing Cloudflare Pages",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 107,
+      "title": "Q Pueblo reconciliation control — remaining branches, historical archive and release gates",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 21,
+      "title": "P0: Turn public index into proven civic-answer service — evidence, editorial trust, corrections, operations",
+      "lane": "research-reconciliation",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 11,
+      "title": "Release blocker — publish merged Q Tools and verify Cloudflare production parity",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    },
+    {
+      "number": 2,
+      "title": "Q-Pueblo production release gate — branding, evidence controls, backend, QA and Cloudflare",
+      "lane": "publication",
+      "state": "OPEN_REVIEW_REQUIRED"
+    }
+  ],
+  "closedHistoricalDeploymentRecords": [
+    {
+      "issue": 229,
+      "run": 46846224935
+    },
+    {
+      "issue": 210,
+      "run": 46646386460
+    },
+    {
+      "issue": 193,
+      "run": 46142079220
+    }
+  ],
+  "queue": "Use existing #107 for source reconciliation, #213 for editorial and resident outcomes, #240 for living dependency and evidence gaps.",
+  "limits": [
+    "Do not republish older branches merely because they are open.",
+    "Correspondence PDF in #206 remains excluded; rights and privacy not established.",
+    "No claims of cross-repository adoption, automated monitoring, complete semantic review or new operational authority."
+  ]
+}

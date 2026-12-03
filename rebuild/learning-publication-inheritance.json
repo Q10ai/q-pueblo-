@@ -1,0 +1,16 @@
+{
+  "project": "q-pueblo",
+  "method": "learning-publication-convergence",
+  "version": "0.1.0",
+  "publicMethodGitBlob": "057741a43229b2b7d341847f5c09843a8ff9f11f",
+  "source": "Q family public method, PR #175, head 1aa50acb074e3ec2086fdc6f65b2fe8591ecb313",
+  "projectionPath": "/v2/research/civic-learning-empowerment-2026.html#learning-publication-convergence",
+  "discoveryPath": "/v2/kos/ask.html",
+  "scope": "static educational method and local work continuity policy; archived original preserved in source branch",
+  "authorityGranted": false,
+  "releaseAuthorized": false,
+  "localDataShared": false,
+  "adoptionState": "local source integration; exact release verification required",
+  "rollback": "restore prior source revision through local release process",
+  "completionPolicy": "docs/continuity/no-work-left-behind.md"
+}

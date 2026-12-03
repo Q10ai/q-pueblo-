@@ -57,6 +57,17 @@ function projectJailAnnouncement({stageRoot,read,write,sourceRoot}){
  for(const route of ['v2/council-watch-2026-11-23.html','v2/research/county-budget-recovery-2026.html','v2/kos/safety.html','v2/kos/money.html','v2/kos/governance.html','v2/kos/healthcare.html']){if(!fs.existsSync(path.join(stageRoot,route)))continue;const html=read(route);if(!html.includes('#qp-jail-announcement-2026-11-30')){const h=html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0];if(h)write(route,html.replace(h,()=>h+link));}}
  return routes;
 }
+// Recover the earlier Q-family educational method, without modifying the authored paper or adding a new navigation layer.
+export function projectLearningContinuity({read,write}){
+ const route='v2/research/civic-learning-empowerment-2026.html',ask='v2/kos/ask.html';
+ const page=read(route),entry=read(ask);
+ if(page.includes('id="learning-publication-convergence"'))throw Error('Duplicate inherited learning method');
+ const appendix='<section id="learning-publication-convergence"><h2>From learning to verified results</h2><p>Good research is not measured by how many drafts we produce. It matters whether people can use the results, check the evidence and finish the work. Keep discoveries without starting every new idea at once.</p><p>Imagine ten tasks arrive each day for 30 days, and four can be finished daily. Of 300 tasks, 120 finish and 180 remain. Starting everything creates a peak of 184 active tasks before daily work is completed. Limiting active work to eight still completes 120 tasks, but leaves 176 waiting in the capture queue and four active. This is a simplified example, not a measured improvement in productivity.</p><p>Capture the question, check existing work, choose a useful result, finish a manageable amount, verify the evidence, and preserve what remains. Give priority to urgent needs and work that unlocks other work. A published article is not the same as an implemented public decision. Reuse proven methods without sharing private records.</p><details class="reading-detail"><summary>Research foundations and method history</summary><p>Inherited educational proposal, November 25, 2026, v0.1.0. The example assumes equal tasks and deterministic daily service; Little’s queueing relation concerns stable averages. Productivity studies vary by task and conditions. This is not an independently validated operating service.</p><p><a href="https://doi.org/10.1287/opre.9.3.383">Little’s queueing relation</a> · <a href="https://arxiv.org/abs/2507.09089">METR developer experiment</a> · <a href="https://doi.org/10.1038/sdata.2016.18">FAIR data principles</a> · <a href="https://www.w3.org/TR/prov-overview/">W3C provenance</a></p></details></section>';
+ if(!page.includes('</main>')||!entry.includes('Read the full empowerment research paper</a>.'))throw Error('Missing inherited learning route');
+ write(route,page.replace('</main>',()=>appendix+'</main>'));
+ write(ask,entry.replace('Read the full empowerment research paper</a>.','Read the full empowerment research paper</a>. <a href="/v2/research/civic-learning-empowerment-2026.html#learning-publication-convergence">How learning becomes a finished, verified result</a>.'));
+ return route;
+}
 export function projectStoryPresentation({stageRoot,read,write,sourceRoot=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../public')}){
  const catalog=JSON.parse(read('v2/research-papers.v1.json')).papers||[];
  const byRoute=new Map(catalog.filter(p=>p.url&&p.abstract&&p.download).map(p=>[p.url.slice(1),p]));
@@ -64,7 +75,8 @@ export function projectStoryPresentation({stageRoot,read,write,sourceRoot=path.r
  for(const route of walk(stageRoot)){if(['index.html','v2/index.html','v2/kos/ask.html','v2/record.html','404.html'].includes(route))continue;
  const {html,mode}=projectStoryPage(read(route),route,byRoute.get(route));if(mode!=='none'){write(route,html);routes[route]=mode;}}
  const jailAmendmentRoutes=projectJailAnnouncement({stageRoot,read,write,sourceRoot});
+ const learningContinuityRoute=projectLearningContinuity({read,write});
  const counts={};for(const mode of Object.values(routes))counts[mode]=(counts[mode]||0)+1;
- write('v2/research/story-presentation-receipt.v1.json',JSON.stringify({schema:'qp.story-presentation.v1',counts,routes,jailAmendmentRoutes,scope:'Existing authored abstracts or dated findings before guided questions; original evidence and technical archives preserved. No synthetic factual abstracts for unmapped records. Jail baseline supplement includes dated source evidence and explicitly modeled values.'},null,2)+'\n');
+ write('v2/research/story-presentation-receipt.v1.json',JSON.stringify({schema:'qp.story-presentation.v1',counts,routes,jailAmendmentRoutes,learningContinuityRoute,scope:'Existing authored abstracts or dated findings before guided questions; original evidence and technical archives preserved. No synthetic factual abstracts for unmapped records. Jail baseline supplement includes dated source evidence and explicitly modeled values.'},null,2)+'\n');
  console.log('Q_PUEBLO_STORY_PRESENTATION '+JSON.stringify(counts));
 }
