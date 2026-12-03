@@ -58,3 +58,8 @@ Learning paths should start at grade-9 readability: What is council deciding? Wh
 - **Unconfirmed** same-day postponement claim: https://pueblocounty.news/article/pueblo-delays-914k-plan-to-lock-up-repeat-shoplifters-and-trespassers-003661
 
 **Correction policy:** Append versioned corrections with the official source; preserve prior states, do not overwrite historical evidence silently.
+
+
+## December 3 R11 crosswalk amendment
+
+See [airport research packet QP-AIRPORT-2026-1126](QP-AIRPORT-2026-1126.md) for the reported vote and veto, Fund 540 and airport group reconciliation, federal subsidy and economic impact, and open legal records. The original Council packet's agenda-only snapshot is preserved; this link is not confirmation of a veto override.
