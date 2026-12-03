@@ -120,7 +120,7 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "090078e73f654d43b81225c8fb403f68dd48199ef5bf1ebe9c48631ec5400643"
+      "sha256": "3591eba970d0154307df7d1820871eae2cd9d525680cfd59697f4ace872e326f"
     },
     {
       "file": "v2/library.html",
@@ -160,11 +160,11 @@
     },
     {
       "file": "v2/research/municipal-jail-2026-11-24.html",
-      "sha256": "f9e98bd24c3415cf1db6d84e945dd510402b5f463c4e2d24edd2abe41c6d6e01"
+      "sha256": "27b1cabb81fbb8fcd143bc2ae4b13fd988f2f3685d868958ab5b795c4bb9bafe"
     },
     {
       "file": "v2/research/data-centers-2026-11-30.html",
-      "sha256": "52053facebd10328f5350f2790790a869440969288ca573825c54538ffa67689"
+      "sha256": "44580ab0a6fdfebf06b15737e58586d05d460e834e83447f901a805f26d1bf0c"
     },
     {
       "file": "v2/research/aspen-acres.html",
