@@ -85,6 +85,10 @@
   if(message)message.textContent=matches.length
     ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+". Select a topic or use the guided choices.")
     :"No clear match yet. Try a shorter word, another name, or browse the guided choices.";
+  if(!matches.length&&directResults.isConnected){
+   const options=[["/v2/kos/ask.html?q="+encodeURIComponent(input.value.trim().slice(0,180)),"Ask Q"],["/v2/library.html?q="+encodeURIComponent(input.value.trim().slice(0,180)),"Search all research"],["/v2/everyday-resources.html","Community resources"],["#contact-pueblo","Request more information"]];
+   for(const [href,label] of options){const a=document.createElement("a");a.href=href;a.textContent=label;directResults.append(a);}
+  }
  };
  // The release projection moves long keyword strings out of the first HTML response.
  // The existing source/dev build still works with inline keywords. No duplicate fetch.
