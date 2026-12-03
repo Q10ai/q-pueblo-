@@ -255,7 +255,15 @@ try{
   assert(await rp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Subject mobile overflow '+subject.slug);
   checkedTopics+=topics.length;
  }
- assert.equal(checkedTopics,176);await rc.close();reports.push({allSubjectGuides:allSubjects.subjects.length,visibleTopicAnswers:checkedTopics,width:390});
+ assert.equal(checkedTopics,176);
+ await rp.goto(base+'/v2/kos/ask.html',{waitUntil:'domcontentloaded'});
+ const inheritedLink=rp.locator('a[href="/v2/research/civic-learning-empowerment-2026.html#learning-publication-convergence"]');
+ assert.equal(await inheritedLink.count(),1,'One optional inherited learning path');
+ await rp.goto(base+'/v2/research/civic-learning-empowerment-2026.html#learning-publication-convergence',{waitUntil:'domcontentloaded'});
+ const inherited=rp.locator('#learning-publication-convergence');assert.equal(await inherited.count(),1);
+ assert((await inherited.innerText()).includes('120 finish and 180 remain'));
+ assert(await inherited.locator('details').count());assert(await rp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await rc.close();reports.push({allSubjectGuides:allSubjects.subjects.length,visibleTopicAnswers:checkedTopics,width:390,inheritedLearningMethod:true});
  for(const width of [320,390,768,1440]){
  const cc=await browser.newContext({viewport:{width,height:850}}),cp=await cc.newPage();
  await cp.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What’s Happening Now current findings'),{waitUntil:'domcontentloaded'});

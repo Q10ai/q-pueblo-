@@ -12,7 +12,7 @@ on:
       - 'scripts/publication-approval.mjs'
       - 'scripts/check-publication-ci.mjs'
       - 'rebuild/tests/homepage-projection.test.mjs'
-      - 'scripts/project-homepage.mjs'
+      - 'scripts/project-*.mjs'
       - '.github/workflows/pages-deployment.yml'
   workflow_dispatch:
   pull_request:
@@ -26,7 +26,7 @@ on:
       - 'scripts/publication-approval.mjs'
       - 'scripts/check-publication-ci.mjs'
       - 'rebuild/tests/homepage-projection.test.mjs'
-      - 'scripts/project-homepage.mjs'
+      - 'scripts/project-*.mjs'
       - '.github/workflows/pages-deployment.yml'
 permissions:
   contents: read
