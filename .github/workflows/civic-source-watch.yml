@@ -43,6 +43,12 @@ jobs:
           else
             node scripts/civic-signals/run-feed-watch.mjs
           fi
+      - name: Summarize due reviews and observed coverage (daily lane, no additional fetch)
+        if: always()
+        run: |
+          if [ "$(date -u +%H)" = 14 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            node scripts/update-review-queue.mjs
+          fi
       - name: Preserve source availability and KOS evidence candidates for controlled synthesis
         if: always()
         uses: actions/upload-artifact@v4
