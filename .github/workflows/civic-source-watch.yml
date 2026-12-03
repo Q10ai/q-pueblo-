@@ -19,6 +19,8 @@ jobs:
         run: node scripts/civic-source-watch.mjs
       - name: Collect issue, contract and entity source candidates across full public inventory
         run: node scripts/kos-public-evidence-agents.mjs
+      - name: Build dated UTM review candidates from existing source-watch artifact (no publishing)
+        run: node scripts/kos-utm-review-bridge.mjs
       - name: Restore last available feed-watch artifact (daily lane)
         env:
           GH_TOKEN: ${{ github.token }}
