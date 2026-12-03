@@ -36,11 +36,11 @@
    if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
    const overview=section('What’s happening in Pueblo');
    overview.append(el('p','Here are the latest available issue summaries in our published register. Each has its own source date; this is not a live news feed. Pictures are illustrations.'));
-   const issueArt={'public-trust-transition-2027':'government','regional-jobs-coordination-2027':'economy','county-budget-2027':'budgets','city-budget-2027':'government','energy-rate-2027':'utility-rates','medicaid-2027':'healthcare','sheriff-staffing-2027':'safety','csac-2027':'community-action','pueblo-west-infrastructure-2027':'water-energy','ai-records-transition-2027':'future'};
-   const list=el('div',undefined,'qp-current-briefs');
+   const issueArt={'public-trust-transition-2027':'legal-accountability','regional-jobs-coordination-2027':'economy','county-budget-2027':'budgets','city-budget-2027':'government','energy-rate-2027':'utility-rates','medicaid-2027':'healthcare','sheriff-staffing-2027':'safety','csac-2027':'community-action','pueblo-west-infrastructure-2027':'water-energy','ai-records-transition-2027':'future'};
+   const list=el('div',undefined,'qp-current-briefs');const usedArt=new Set();
    for(const [i,item] of featured.entries()){
     if(!item.publicAnswer?.answer)continue;
-    const card=el('article',undefined,'qp-current-brief');const pic=el('img',undefined,'qp-editorial-thumb');pic.src='/assets/subject-icons/'+(issueArt[item.id.split(':').at(-1)]||'research-tools')+'.webp';pic.alt='';pic.width=192;pic.height=192;pic.loading='lazy';pic.decoding='async';card.append(pic,el('h3',item.title),el('p',item.publicAnswer.answer),el('p','Source edition: '+item.asOf+' · '+item.stateLabel,'micro'));
+    const card=el('article',undefined,'qp-current-brief');const image=issueArt[item.id.split(':').at(-1)];if(image&&!usedArt.has(image)){usedArt.add(image);const pic=el('img',undefined,'qp-editorial-thumb');pic.src='/assets/subject-icons/'+image+'.webp';pic.alt='';pic.width=192;pic.height=192;pic.loading='lazy';pic.decoding='async';card.append(pic);}card.append(el('h3',item.title),el('p',item.publicAnswer.answer),el('p','Research date: '+item.asOf+' · '+item.stateLabel,'micro'));
     const detail=el('details');detail.append(el('summary','Evidence and what is still unknown'),el('p',item.publicAnswer.unknown||'See the dated issue research.'));
     const sources=el('ul');for(const src of item.sources||[]){if(window.QPKOSResearch.safeUri(src.url)){const li=el('li');li.append(link(src.url,src.title,true));sources.append(li);}}
     detail.append(sources);card.append(detail);list.append(card);
@@ -73,13 +73,13 @@
   answer.append(el('p','Your question: '+q,'micro'));
   if(paper){
    const excerpts=window.QPAnswerDelivery?.passages(paper,q)||[];
-   if(excerpts.length){answer.append(el('h3','Relevant passages from '+paper.title),el('p','Selected from the dated study, not a new factual determination. Read the research and its limitations before treating any figures or proposals as final.','micro'));for(const x of excerpts){if(x.heading)answer.append(el('h4',x.heading));answer.append(el('p',x.text,'qp-question-passage'));}}
+   if(excerpts.length){answer.append(el('h3','What the research says: '+paper.title));for(const x of excerpts){if(x.heading)answer.append(el('h4',x.heading));answer.append(el('p',x.text,'qp-question-passage'));}answer.append(el('p','These passages come from dated research, not a new fact-check. Figures and proposals may not be final.','micro'));}
    else if(!exactRequested)answer.append(el('p','No question-specific passage was located. The following is the closest published research summary, not a verified answer to every part of your question.','micro'));
-   answer.append(el('h3','Research overview'),el('p',paper.abstract,'qp-story-summary'),el('p','Research edition: '+paper.edition+' · '+paper.status,'micro'));
-   const body=el('div',paper.text,'qp-authored-body'),full=el('details',undefined,'qp-full-research');full.open=false;full.append(el('summary','Read the complete research'),body);answer.append(full);
+   answer.append(el('h3','The story in brief'),el('p',paper.abstract,'qp-story-summary'));
+   const body=el('div',paper.text,'qp-authored-body'),full=el('details',undefined,'qp-full-research');full.open=false;full.append(el('summary','Read the complete research'),body,el('p','Research date and status: '+paper.edition+' · '+paper.status,'micro'));answer.append(full);
    const p=el('p');p.append(link(paper.url,'Read the full research paper'));p.append(document.createTextNode(' · '));p.append(link(paper.download,'Download the complete paper'));answer.append(p);
   }else if(featuredAnswer?.publicAnswer){
-   answer.append(el('h3','Abstract'),el('p',featuredAnswer.publicAnswer.answer,'qp-story-summary'));
+   answer.append(el('h3','What we know'),el('p',featuredAnswer.publicAnswer.answer,'qp-story-summary'));
    answer.append(el('h3','Why it matters'),el('p',featuredAnswer.publicAnswer.impact));
    const evidence=el('div');
    evidence.append(el('h3','What the records establish'));
@@ -94,7 +94,7 @@
    answer.append(el('p','Published research edition: '+featuredAnswer.asOf+' · '+featuredAnswer.stateLabel,'micro'));
   }else if(productContext.record){
    const r=productContext.record;
-   answer.append(el('h3','Abstract of the earlier record'),el('p',r.summary,'qp-story-summary'));
+   answer.append(el('h3','What the earlier record tells us'),el('p',r.summary,'qp-story-summary'));
    const detail=el('details');detail.append(el('summary','Record context and original source leads'));
    for(const [label,value] of r.details)if(value)detail.append(el('p',label+': '+value));
    if(r.sources.length){const ul=el('ul');for(const s of r.sources){const li=el('li');li.append(link(s.url,s.title,true));ul.append(li);}detail.append(ul);}
@@ -108,7 +108,7 @@
   const full=answer.querySelector('.qp-full-research');
   if(paper?.id==='paper:municipal-jail-2026-11-24'){const supplement=el('p','November 28 supplement: dated crime indicators, historical jail populations and illustrative costs are available; actual municipal agreement outcomes remain unverified.');supplement.append(document.createTextNode(' '),link('/v2/research/municipal-jail-2026-11-24.html#qp-jail-baseline','Read the evidence and worked costs'));answer.insertBefore(supplement,full||null);}
   if(/\b(?:city|county)\b.*\b(?:budget|fiscal)\b|\bsheriff staffing\b/i.test(q+' '+topic)){const financial=el('p','November 28 budget evidence: the county presentation shows the full department and fund tables. City and County are separate budgets.');financial.append(document.createTextNode(' '),link('/v2/research/county-budget-recovery-2026.html#qp-finance-story','Read the county figures and explanations'),document.createTextNode(' · '),link('/year-end-06-city-budget.html#qp-city-budget-story','Read the city figures and reported amendments'));answer.insertBefore(financial,full||null);}
-  if(relatedPapers.length){const more=section('Related research');const moreDetails=el('details');moreDetails.append(el('summary','Explore related research'));more.append(moreDetails);for(const p of relatedPapers){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('h4','Abstract'),el('p',p.abstract,'qp-story-summary'));const d=el('details');d.append(el('summary','Read the complete related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));moreDetails.append(article);}}
+  if(relatedPapers.length){const more=section('Related research');const moreDetails=el('details');moreDetails.append(el('summary','Explore related research'));more.append(moreDetails);for(const p of relatedPapers){const article=el('article',undefined,'qp-knowledge-reading');article.append(el('h3',p.title),el('p',p.abstract,'qp-story-summary'));const d=el('details');d.append(el('summary','Read the complete related research'),el('div',p.text,'qp-authored-body'));article.append(d);article.append(link(p.url,'Supporting research'));moreDetails.append(article);}}
   if(!paper){const record=el('p');record.append(link(first.url,'Read the matching information'));answer.append(record);}
   if(exactRequested&&original&&original.id!==first.id)answer.append(link(original.url,'Earlier index record and source leads'));
   if(productContext.related.length){
@@ -127,12 +127,12 @@
  function renderExtensions(first,seen=new Set()){
   const route=String(first?.url||'').split('#')[0],x=answerExtensions[route];if(!x)return;
   if(productContext)productContext.extension=x;
-  const sec=section('Qified products, entities and connected information');
+  const sec=section('Sources, people and related research');
   if(x.product&&/^\/v2\/research\/answer-products\/[a-z0-9-]+\.txt$/.test(x.product)){const p=el('p');p.append(link(x.product,'Download the available answer brief'));sec.append(p);}
-  for(const [heading,items] of [['References',x.refs],['Entities and roles (earlier associations)',x.entities],['Connected issue crosswalk',x.crosswalk],['Extensions of information',x.related],['Resources',x.resources]]){
+  for(const [heading,items] of [['Original sources',x.refs],['People and organizations (dated links)',x.entities],['Connected issues',x.crosswalk],['Related stories',x.related],['Helpful resources',x.resources]]){
    if(!Array.isArray(items)||!items.length)continue;
    const d=el('details');d.append(el('summary',heading));const ul=el('ul');
-   for(const item of items){if(!item?.url||(!item.url.startsWith('/')&&!window.QPKOSResearch.safeUri(item.url))||item.url.startsWith('//'))continue;if(heading==='Extensions of information'){if(seen.has(item.url))continue;seen.add(item.url);}const li=el('li');li.append(link(item.url,item.title||item.name||'Related reading',item.url.startsWith('https:')));if(item.role||item.state||item.abstract||item.publisher)li.append(el('p',item.role||item.state||item.abstract||item.publisher));ul.append(li);}
+   for(const item of items){if(!item?.url||(!item.url.startsWith('/')&&!window.QPKOSResearch.safeUri(item.url))||item.url.startsWith('//'))continue;if(heading==='Related stories'){if(seen.has(item.url))continue;seen.add(item.url);}const li=el('li');li.append(link(item.url,item.title||item.name||'Related reading',item.url.startsWith('https:')));if(item.role||item.state||item.publisher)li.append(el('p',item.role||item.state||item.publisher));ul.append(li);}
    if(ul.children.length){d.append(ul);sec.append(d);}
   }
   if(sec.children.length===1)sec.remove();
@@ -141,8 +141,8 @@
   if(!utm)return;
   const rows=window.QPAnswerDelivery?.updates(utm,q,q===(params.get('q')||'').trim()?(params.get('topic')||''):'',[first,...(productContext?.relatedPapers||[])].filter(Boolean))||[];
   if(productContext)productContext.moment={...utm,updates:rows};
-  if(!rows.length){const sec=section('Update to the Moment');sec.append(el('p','No topic-specific change is recorded in the '+utm.edition+' update ledger. The dated research above is the available baseline; this does not establish that nothing has changed.'));return;}
-  const sec=section('Update to the Moment');
+  if(!rows.length){const sec=section('Dated updates');sec.append(el('p','No newer finding on this topic is recorded in the '+utm.edition+' update. This does not establish that nothing has changed.'));return;}
+  const sec=section('Dated updates');
   sec.append(el('p','Dated findings as of '+utm.edition+'; not live verification.'));
   const archive=el('details');archive.append(el('summary','Last known — archived updates'));
   const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -156,7 +156,7 @@
    const p=el('p');p.append(link('/v2/kos/kos.html#'+(/^delta-[a-z0-9-]+$/.test(row.anchor||'')?row.anchor:'delta-'+row.id),'Read dated evidence and source links'));detail.append(p);(expired?archive:sec).append(detail);
   }
   if(archive.children.length>1)sec.append(archive);
-  const p=el('p');p.append(link('/v2/kos/kos.html#update-to-the-moment','Open the complete update layer'));sec.append(p);
+  const p=el('p');p.append(link('/v2/kos/kos.html#update-to-the-moment','See all dated updates'));sec.append(p);
  }
  async function load(){
   try{

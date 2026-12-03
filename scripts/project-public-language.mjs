@@ -78,6 +78,63 @@ export function cleanPublicHtml(html){
   return part;
  }).join('');
 }
+// Shared public-story copy edit: remove only demonstrably duplicated introductory prose.
+// Similarity is for review, never permission to merge distinct evidence.
+const plainKey=value=>String(value).normalize('NFKC').replace(/&(?:amp|#38);/gi,'&').replace(/&(?:apos|#39|rsquo);/gi,"'").replace(/&quot;/gi,'"').replace(/[\u2018\u2019]/g,"'").replace(/\s+/g,' ').trim();
+const comparable=value=>plainKey(value).replace(/\bKOS also examines\b/g,'Q Pueblo also considers');
+export function tightenSubjectLead(html,route){
+ if(!/^v2\/kos\/[a-z0-9-]+\.html$/.test(route))return {html,removed:0};
+ const answer=html.match(/<section class="qp-topic-answer"[^>]*>\s*<h2[^>]*>[^<]*<\/h2>\s*<p(?: class="qp-story-summary")?>([^<>]+)<\/p>/);
+ if(!answer)return {html,removed:0};
+ const before=html.slice(0,answer.index),after=html.slice(answer.index);
+ const start=before.lastIndexOf('</h1>');if(start<0)return {html,removed:0};
+ const prefix=before.slice(0,start+5),lead=before.slice(start+5);
+ const key=comparable(answer[1]);let removed=0;
+ // Only plain unlinked paragraphs in the generated lead; no IDs or styled evidence.
+ const revised=lead.replace(/<p(?: class="story-intro")?>([^<>]+)<\/p>/g,(all,text)=>{
+  if(key.length>=60&&comparable(text)===key){removed++;return '';}return all;
+ });
+ return {html:prefix+revised+after,removed};
+}
+function visibleReadingParagraphs(html){
+ // Only public visible prose: exclude archived bodies, optional depth and interactive guidance.
+ const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||'';
+ const stack=[];let active=null;const rows=[];
+ const protectedTags=new Set(['details','form','table','nav','script','style','pre','blockquote','header','footer','svg','textarea','template']);
+ const voidTags=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+ for(const m of main.matchAll(/<!--[\s\S]*?-->|<\/?[a-z][^>]*>|[^<]+|</gi)){
+  const token=m[0];if(token.startsWith('<!--'))continue;
+  if(!token.startsWith('<')){if(active)active.text+=token;continue;}
+  const tag=token.match(/^<(\/?)([a-z][a-z0-9:-]*)/i);if(!tag)continue;
+  const name=tag[2].toLowerCase();
+  if(tag[1]){
+   if(name==='p'&&active){const key=plainKey(active.text);if(key.length>=60)rows.push(key);active=null;}
+   const index=stack.map(x=>x.name).lastIndexOf(name);if(index>=0)stack.length=index;continue;
+  }
+  const blocked=protectedTags.has(name)||/\b(?:hidden|aria-hidden="true")\b/i.test(token)||/\b(?:archive-text|qp-authored-body|qp-source-reader)\b/.test(token);
+  if(name==='p'&&!stack.some(x=>x.blocked)&&!blocked)active={text:''};
+  if(!voidTags.has(name)&&!token.endsWith('/>'))stack.push({name,blocked});
+ }
+ return rows;
+}
+export function reviewReadingProse(html){
+ const rows=visibleReadingParagraphs(html);
+ const repeats=[];const seen=new Map();let longSentences=0;
+ const vocabulary=/\b(?:QIFY|Qified|GLEAN|SUPRA|TSLP|T2Y|TTL|RRR|KOS|crosswalk|source-bounded|projection|reconciliation|edition integrity)\b/i;
+ const words=t=>new Set(t.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
+ let jargon=0;const near=[];
+ for(let i=0;i<rows.length;i++){
+  const p=rows[i];if(vocabulary.test(p))jargon++;
+  longSentences+=p.split(/(?<=[.!?])\s+/).filter(x=>x.trim().split(/\s+/).length>32).length;
+  if(seen.has(p))repeats.push({first:seen.get(p)+1,second:i+1});else seen.set(p,i);
+  const A=words(p);if(A.size<14)continue;
+  for(let j=Math.max(0,i-4);j<i;j++){
+   if(rows[j]===p)continue;const B=words(rows[j]);const common=[...A].filter(x=>B.has(x)).length;
+   const score=common/(A.size+B.size-common);if(score>=.82)near.push({first:j+1,second:i+1,similarity:Number(score.toFixed(2))});
+  }
+ }
+ return {paragraphs:rows.length,exactRepeats:repeats,similarPassages:near,longSentences,jargonParagraphs:jargon};
+}
 const displayFields=new Set(['title','displayTitle','abstract','text','description','summary','lead','answer','impact','unknown','story','facts','stateLabel','label','heading','keywords','timeline','finding','findings','note','notes','method','methods','context','change','lesson','body']);
 function projectJson(value,field=''){
  if(typeof value==='string')return field==='text'?cleanArchiveText(value):displayFields.has(field)?cleanPublicText(value):value;
@@ -87,11 +144,11 @@ function projectJson(value,field=''){
 }
 export function projectPublicLanguage({stageRoot,read,write}){
  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):e.isFile()?[path.relative(stageRoot,path.join(d,e.name)).replaceAll(path.sep,'/')]:[]);
- const changed=[];
+ const changed=[],editorial=[];let removed=0;
  for(const route of walk(stageRoot)){
   if(!/\.(html|txt|md|json)$/i.test(route))continue;
   const before=read(route);let after=before;
-  if(route.endsWith('.html'))after=cleanPublicHtml(before);
+  if(route.endsWith('.html')){after=cleanPublicHtml(before);if(after.includes('/v2/site.css')){const tightened=tightenSubjectLead(after,route);after=tightened.html;removed+=tightened.removed;editorial.push({route,removed:tightened.removed,...reviewReadingProse(after)});}}
   else if(route.endsWith('.json')){
    // Only data used in public answer/research readers; never manifests or control receipts.
    if(!/^v2\/(?:research\/(?:aspen-acres-packets\.v1|knowledge-editions\.v1)|library-index\.v1|research-papers\.v1)\.json$/.test(route))continue;
@@ -101,6 +158,7 @@ export function projectPublicLanguage({stageRoot,read,write}){
   if(after!==before){write(route,after);changed.push(route);}
  }
  // Internal audit summary goes to CI logs, not public pages.
- console.log('QP_PUBLIC_LANGUAGE '+JSON.stringify({changed:changed.length}));
+ fs.mkdirSync('release-audit',{recursive:true});fs.writeFileSync('release-audit/editorial-reading-review.json',JSON.stringify({schema:'qp.editorial-reading-review.v1',pages:editorial.length,removed,rows:editorial,boundary:'Visible public prose heuristic; similarity, sentence length and jargon are review signals only, not factual or readability certification. Archived text and distinct evidence are preserved.'},null,2)+'\n');
+ console.log('QP_PUBLIC_LANGUAGE '+JSON.stringify({changed:changed.length,editorialPages:editorial.length,duplicateLeadsRemoved:removed,exactRepeatCandidates:editorial.reduce((n,x)=>n+x.exactRepeats.length,0),similarPassageCandidates:editorial.reduce((n,x)=>n+x.similarPassages.length,0)}));
  return changed;
 }

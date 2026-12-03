@@ -234,18 +234,33 @@ try{
    if(route.includes('/kos/')){assert(await sp.locator('.qp-story-subhead').count()>0);assert.equal(await sp.locator('.qp-knowledge-stack .qp-editorial-thumb').count(),0,'No duplicate reading thumbnails');const art=await sp.locator('.qp-story-hero img,.qp-story-subhead img').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(new Set(art).size,art.length,'No duplicate topic artwork');const cards=sp.locator('.qp-answer-first');assert(await cards.count()>0);assert(await cards.evaluateAll(xs=>xs.every(x=>x.querySelector('.qp-story-summary')&&x.querySelector('.qp-reading-depth')&&!x.querySelector('.qp-reading-depth').open&&x.querySelector('.qp-story-summary').compareDocumentPosition(x.querySelector('.qp-reading-depth'))&Node.DOCUMENT_POSITION_FOLLOWING)));if(route.includes('history')){const first=sp.locator('#topic-indigenous-histories .qp-knowledge-reading').first();assert.equal(await first.getAttribute('id'),'knowledge-living-chapter-indigenous-history');assert((await first.locator('.qp-story-summary').innerText()).includes('Indigenous nations'));assert(await first.locator('.qp-reading-sources a').count());}}
    assert(await sp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Illustrated story overflow '+route+' '+width);
   }
-  assert.equal(await sp.locator('.qp-atlas-view .qp-mode-art').count(),14);
-  assert.equal(await sp.locator('[data-studio-preset] .qp-mode-art').count(),7);
+  assert.equal(await sp.locator('.qp-atlas-view').count(),14);
+  assert.equal(await sp.locator('[data-studio-preset]').count(),7);
+  const atlasPictures=await sp.locator('.qp-story-hero img,.qp-mode-art').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(new Set(atlasPictures).size,atlasPictures.length,'No repeated decorative Atlas pictures');assert(await sp.locator('[data-studio-preset="water"] .qp-local-art').count());
   await sp.locator('[data-sandbox-choice="utility"]').click();
   assert.equal(await sp.locator('#sandbox-scenario').inputValue(),'utility');
   await sp.locator('#sandbox-run').click();assert.equal(await sp.locator('#sandbox-results tr').count(),3);
   await sc.close();reports.push({width,illustratedStories:true,gameChoice:true});
  }
+ // Cover every subject, not just two sample pages, using the authoritative subject registry.
+ const allSubjects=await fetch(base+'/v2/subjects.v1.json').then(r=>{assert(r.ok);return r.json();});
+ const rc=await browser.newContext({viewport:{width:390,height:850},javaScriptEnabled:false}),rp=await rc.newPage();let checkedTopics=0;
+ for(const subject of allSubjects.subjects){
+  await rp.goto(base+'/v2/kos/'+subject.slug+'.html',{waitUntil:'domcontentloaded'});
+  const topics=await rp.locator('.kos-topic-panel').evaluateAll(xs=>xs.map(x=>{const first=x.querySelector('.qp-knowledge-stack > .qp-answer-first');const lead=first?.querySelector('.qp-story-summary');const d=first?.querySelector('.qp-reading-depth');return {id:x.id,answer:!!lead&&lead.innerText.trim().length>=40&&getComputedStyle(lead).display!=='none',optional:!!d&&!d.open};}));
+  assert.equal(topics.length,subject.subtopics.length,'Subject subtopic count '+subject.slug);
+  assert(topics.every(x=>x.answer&&x.optional),'Each subject needs visible answer and optional depth '+subject.slug+' '+JSON.stringify(topics));
+  const art=await rp.locator('.qp-story-hero img,.qp-story-subhead img').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(new Set(art).size,art.length,'Duplicate story art '+subject.slug);
+  assert.equal(await rp.locator('.qp-knowledge-stack .qp-editorial-thumb').count(),0);
+  assert(await rp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Subject mobile overflow '+subject.slug);
+  checkedTopics+=topics.length;
+ }
+ assert.equal(checkedTopics,176);await rc.close();reports.push({allSubjectGuides:allSubjects.subjects.length,visibleTopicAnswers:checkedTopics,width:390});
  for(const width of [320,390,768,1440]){
  const cc=await browser.newContext({viewport:{width,height:850}}),cp=await cc.newPage();
  await cp.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What’s Happening Now current findings'),{waitUntil:'domcontentloaded'});
  await cp.waitForSelector('.qp-current-brief');
- assert.equal(await cp.locator('.qp-current-brief').count(),10);assert.equal(await cp.locator('.qp-current-brief .qp-editorial-thumb').count(),10);
+ assert.equal(await cp.locator('.qp-current-brief').count(),10);const currentArt=await cp.locator('.qp-current-brief .qp-editorial-thumb').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(currentArt.length,10);assert.equal(new Set(currentArt).size,currentArt.length,'Current briefing pictures must be distinct');
  assert.equal(await cp.locator('#ask-kos-results .qp-followup-form').count(),0);
  assert.equal(await cp.locator('.qp-story-hero').count(),0);
  assert.equal(await cp.locator('#qp-optional-products').evaluate(d=>d.open),false);

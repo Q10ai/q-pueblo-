@@ -1583,3 +1583,5 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .kos-page .qp-related-reading .qp-reading-depth{margin:.2rem 0}
 .qp-story-depth{background:none;border:0;border-top:1px solid #81749b;border-radius:0;padding:1rem 0}
 @media(max-width:650px){.kos-page .qp-knowledge-stack .qp-knowledge-reading{padding:.15rem 0 .8rem}.kos-page .qp-story-subhead{grid-template-columns:minmax(0,90px) minmax(0,1fr)}.kos-page .qp-knowledge-actions a{flex:0 1 auto;justify-content:flex-start}}
+
+.qp-tool-intro{max-width:76ch;line-height:1.6;margin:.65rem 0 1rem}

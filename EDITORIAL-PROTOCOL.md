@@ -42,3 +42,6 @@ Monthly editions are editorial labels, never calendar gates. Unfinished research
 - Reopen only changed claims and affected dependencies; retain the original source date, missing evidence, correction history and archived editions. No autonomous publication or change to private data intake is authorized.
 
 See the deployment guide for the distinct `qp.owner-provisional-publication.v1` record. This policy does not assert that all factual or privacy risks can be detected by automation.
+
+## Public narrative and semantic editing — December 2, 2026
+Apply docs/story-first-answer-standard.md v0.7 to public pages and answer views. Lead with the actual finding, explain its significance, then retain source detail and uncertainty. Remove redundant presentation only, never distinct claims or archival evidence. Use deterministic exact-match cleanup for unlinked duplicated subject introductions; review similarity flags in context before merging meaning. Plain language is compatible with scientific, legal and financial precision. Report actual review coverage; do not claim independent literary, factual or accessibility review from a heuristic or automated check.
