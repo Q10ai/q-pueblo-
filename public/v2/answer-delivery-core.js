@@ -57,7 +57,7 @@ function questionHelp(doc,topic){
 // Return source excerpts, never generated facts. Keep complete source sentences/lines,
 // including their original qualifiers. No matching detail is an explicit gap.
 const intents=[
- ['cost',/\b(costs?|money|funding|budget|incentives?|spending|pay|taxes?|price)\b/,/financial|cost|funding|budget|incentive|money|tax|wage|payment|expenditure/],
+ ['cost',/\b(costs?|money|funding|budget|incentives?|spending|pay|taxes?|price|rents?|rental|revenue|appropriations?|payments?)\b/,/financial|cost|funding|budget|incentive|money|tax|wage|payment|expenditure|rent|revenue|appropriation/],
  ['jobs',/\b(jobs?|employment|workers?|wages?|hiring|staffing)\b/,/employment|jobs|workforce|wage|labor|staffing|hiring/],
  ['water',/\b(water|cooling|electricity|power|energy|heat)\b/,/water|cooling|energy|electric|heat|utility|thermal/],
  ['decision',/\b(approved|approval|vote|decision|timeline|when|status|happened)\b/,/timeline|approval|approved|decision|milestone|history|status|proposal|meeting/],
