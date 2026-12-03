@@ -194,3 +194,105 @@ User-supplied overlapping screenshots and accompanying post; no original thread 
 - C17: [USDA Food Access Research Atlas](https://www.ers.usda.gov/data-products/food-access-research-atlas) — Census-tract measures, not a household or crime causality measure
 - C18: [Pueblo County 2027 budget hub](https://county.pueblo.org/budget-and-finance-department/2027-budget) — Preliminary materials and review; does not establish insolvency or bankruptcy
 - C19: [Pueblo Ledger November 24: preliminary city and county budgets](https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county/) — Reports revenue and expense pressures including jail care and capital payments; not a final audit
+
+
+# December 2, 2026 — What makes Pueblo safer? (v1.2.0 amendment)
+
+## What makes Pueblo safer? — December 2 synthesis
+
+This is the latest dated amendment of QP-JUSTICE-2026-IGA-001, not a parallel investigation. The public question is how to protect victims, businesses, neighborhoods, officers and due process at a sustainable regional cost. Preserve the November record; distinguish an allegation, an official statement, a documented decision, an independent evaluation, a model and an unknown. The social-media discussion is a qualitative signal, not a representative poll; no private screenshots, identities or personal accusations are republished.
+
+## Current decision and competing perspectives
+
+KRDO and KOAA report that Mayor Heather Graham and Police Chief Chris Noeller raised concerns on December 1 following the November 23 postponement. The administration argues repeated theft, trespass and damage require effective enforcement; victims and businesses have legitimate needs. Sheriff-elect Medina expresses willingness to develop a sustainable agreement; the incoming administration needs to evaluate staffing, capacity and inherited obligations. Council's postponement is not a rejection. January 12 transition and January 25 return are reported dates, subject to official confirmation. Obtain the agenda, exact motion, roll call, agreement, exhibits, signatures and transition correspondence. No signed agreement established. [D1,D2,D18]
+
+## Authority, leadership and independent review
+
+The City Charter assigns executive appointment and removal of department heads principally to the mayor, subject to applicable personnel provisions and council confirmation of appointments; council has investigatory and financial oversight powers, not ordinary direct termination authority. Review sections 3-5 and 4-3 through 4-7 with counsel. The combined police chief/deputy mayor arrangement raises legitimate workload, accountability and concentration-of-authority questions but is not itself proof of misconduct. Compare organizational structures, qualifications, retention, response, safety, fiscal and community outcomes. A nationwide search would require lawful authorization and a genuine vacancy or authorized recruitment process. Request independent COPS/PERF or qualified external assessment; no reviewer retained. Do not infer motive, blame for officer deaths, or misconduct from commentary. [D3,D16]
+
+## Follow the money: competing rates and real costs
+
+Do not privilege $77.16 over conflicting $75 and $83.47 reports; $45 is an unverified historical estimate, and the 2019 $55 Las Animas agreement is separate. For 30 beds at full use, $75 = $821,250; $77.16 = $844,902; $83.47 = $913,996.50 annually. At $77.16 and 5/10/15/20 occupied beds: $140,817/$281,634/$422,451/$563,268. Compare reserved versus occupied billing, minimums, escalation, medical exclusions and termination; rates and billing terms remain unverified. City invoice plus court, transport and defense costs; county incremental staffing, medical, food and operating cost; cancel transfers only in consolidated regional accounting. 672 reported design beds are not 672 staffed beds. Link workforce and debt/lifecycle reports. [D17]
+
+## Offenses, youth, courts and civil rights
+
+Reported arrest categories include trespass, theft and property damage over $300, battery and fighting-related disorderly conduct. Parks, recreation and curfew inclusion is an open question; obtain exact schedule and distinguish booking from sentence. Colorado CRS 13-10-113(5) restricts juvenile confinement in adult facilities for municipal violations; separate juvenile rules apply. Colorado 2025 CO 64 limits municipal penalties for identical state offenses; HB26-1134 adds counsel and procedure requirements. Do not presume guilt or criminalize poverty, homelessness or illness. Evaluate victim protection, restitution, timely counsel, pretrial and sentencing safeguards and diversion; legal review required. [D4,D5,D19]
+
+## Treatment, prevention and local services
+
+Preserve local SOS and CIT reported 2025 call counts (659 and 1,840) from the baseline; call counts are not unique persons or proof of diversion. Distinguish civil inpatient beds, forensic commitments, staffed beds and actual admission access. Prior chat cited an August 2026 state hospital snapshot (396 capacity; 61 civil, 179 competency, 116 insanity-acquittee patients); primary dated table and categories require recheck before reliance. Remaining capacity is not assured admission availability. Request historical civil capacity, eligibility, wait time, staffing and discharge continuity. Compare Health Solutions, crisis stabilization, addiction care, housing, youth diversion and victim assistance. Mental illness is not synonymous with violence. [D8,D10,D12,D13]
+
+## Police performance, officer safety and legal exposure
+
+Do not compare total sheriff calls with city crime rates: prior reported 8.65% total call decline and 4.59% criminal call decline require source reconciliation; city annual report series 8,903 (2022), 7,742 (2023), 7,184 (2024) Part One offenses and reported 2025 decline require definitions and direct table verification. Preserve numerator, denominator, jurisdiction, reporting changes and category trends. Review aggregate staffing, turnover, injuries, training, near misses, officer wellness and corrective action. October 2026 fellow-officer injury finding is a lead for official incident review, not evidence of chief negligence. Distinguish line-of-duty and off-duty events. Claims about lawsuit counts and personal gain are unsubstantiated; obtain dockets, dispositions, settlements, insurance and legal expense, normalize exposure, and seek official response. [D7]
+
+## Technology, fire services and procurement
+
+Use existing surveillance and December 1 regional drone canonical reports. Do not conflate reported Genetec Cloudrunner deployment, separate Flock data access or camera counts with verified city purchases. The existing drone record distinguishes the November 27 Lake Minnequa rescue from December 1 reporting; beneficial rescue is not evidence of unrestricted surveillance value or AI use. Adopted CI2602 $348,687 in 2026 from Economic Development Interest and $2,372,685 2026–2030 planned total are already documented; neither is actual spending. Separate unfunded request, recurring cost, data sharing, false alerts, retention, audit and vendor exit. November Measure 2A rejection is a research lead for fiscal review; voter motives cannot be inferred. Verify official ballot text, result, spending restrictions and fire station installation agreements. Compare physical versus aerial response, staffing, neighborhood substations and nontechnology alternatives; a substation is not an authorized jail. [D6,D14,D15]
+
+## LL: independent successes, limitations and failures
+
+Denver STAR: 34% reduction in targeted recorded offenses in a pilot, not all crime; reporting differences matter. Seattle LEAD: nonrandomized study found 60% lower arrest odds at six months, not a probability change or guaranteed local outcome. Denver supportive housing randomized evaluation: selected high-need population, 34% fewer police contacts and 40% fewer arrests; cost offsets are not necessarily cash savings. Youth diversion review supports modest reductions for eligible low-risk youth. NIJ deterrence emphasizes certainty rather than severity; proportionate detention can provide short-term protection. Chicago OIG ShotSpotter inquiry illustrates why dispatches, verified evidence and opportunity costs must be separated. Eugene CAHOOTS 2025 service interruption is a funding/contract sustainability lead; verify primary records before treating as a local forecast. Oakland/Seattle privacy oversight, Chula Vista drone and ALPR transparency, Albuquerque civilian response, Milwaukee diversion, Greeley strategic planning and Fort Collins drone comparison are reusable governance/program candidates, not endorsed outcomes. Compare problem-oriented policing, targeted lawful enforcement and SARA (scan, analyze, respond, assess). [D9–D16]
+
+## LL and repositories: build from existing evidence
+
+Use the shared research library, not duplicate local facts. Candidate upstream sources: NIJ CrimeSolutions, Evidence-Based Policing Matrix, Global Policing Database, Campbell Collaboration, Center for Problem-Oriented Policing, CSG Justice Center Stepping Up, SAMHSA crisis guidance, COPS officer safety, FBI Crime Data Explorer, Stanford Open Policing, Vera Police Data Directory and OpenPoliceData. Review licensing, date, coverage, provenance, comparability, privacy and maintenance before ingestion. Aggregate public data only; no private movement histories, case identities or operational vulnerabilities. A candidate source is not an endorsement.
+
+## RX, LEAP, EE, T2Y and best-build criteria
+
+Compare status quo citation/supervision, occupied or reserved beds, a bounded hybrid pilot, targeted policing, diversion, civil treatment, supportive housing, youth programs, victim services, substations, staff training and technology on equivalent eligible populations. Mandatory gates: lawful authority, due process, safe staffing, clinical consent/eligibility, privacy, authorized spending and independent evaluation. Then compare repeat harm, victim recovery, response, court appearance, subsequent offending, officer safety, continuity, total net regional cost and evidence strength. Use 1/3/5/10-year horizons and stress tests for staff loss, medical demand, contract rate and grant loss. Weights and scores must be labeled assumptions; do not award a Pueblo score without data. Pilot stop conditions, spending caps, review dates, human decisions and rollback are required. Reuse existing cost simulator and LL/RX/LEAP tools.
+
+## Open questions, records and right of response
+
+City Clerk/Attorney: IGA, offense schedule, roll call and charter interpretation. County/Sheriff/HR: staffed capacity, labor agreement, payroll, overtime and transition. Police/Fire/Purchasing: procurement, invoices, installation, retention, sharing, privacy audit and incident reviews. Courts/risk management: case dispositions, settlements and costs. CDHS/providers: civil bed and program capacity. Finance: tax ordinance, actual and projected spending, restricted fund authority. Seek public statements and corrections from all affected offices and affected residents, victims and workers. CORA/CCJRA may apply; no request sent or independent local audit performed. Reopen at material changes, January decision, revised budgets, new court rules, new research or correction. The publication is independent civic education, not legal advice or official policy.
+
+## Connected research
+- November 19 baseline research: /municipal-jail-community-safety.html
+- Jail lifecycle and staffed capacity: /nov18-jail-lifecycle.html
+- Sheriff workforce and labor agreement: /nov18-sheriff-workforce.html
+- Existing surveillance investigation: /surveillance-accountability.html
+- Regional drones, November 27 rescue and capital plan: /v2/research/regional-drones-2026-12-01.html
+- County budget recovery: /v2/research/county-budget-recovery-2026.html
+- Regional service continuity and resources: /v2/research/regional-service-continuity-2026-12-01.html
+- School safety: /nov18-school-safety.html
+- Governance research: /v2/governance-research.html
+
+## LL repositories and comparative governance leads
+- CrimeSolutions: https://crimesolutions.ojp.gov/
+- Evidence-Based Policing Matrix: https://cebcp.org/evidence-based-policing/
+- Global Policing Database: https://gpd.uq.edu.au/
+- Campbell Collaboration: https://www.campbellcollaboration.org/
+- Problem-Oriented Policing: https://popcenter.asu.edu/
+- CSG Justice Center: https://csgjusticecenter.org/resources/tools/
+- SAMHSA: https://www.samhsa.gov/
+- FBI Crime Data Explorer: https://cde.ucr.cjis.gov/
+- Stanford Open Policing: https://openpolicing.stanford.edu/data/
+- OpenPoliceData: https://github.com/openpolicedata/openpolicedata
+- Vera Police Data Directory: https://github.com/vera-institute/PD_Data_Directory
+- Chula Vista drone program: https://www.chulavistaca.gov/846/Drone-Program
+- Seattle surveillance reports: https://www.seattle.gov/tech/data-privacy/surveillance-technology/reports
+- Oakland privacy oversight: https://www.oaklandca.gov/
+- Greeley police: https://greeleyco.gov/police/
+
+## December source register
+- D1: KRDO, December 1: city press conference and postponed agreement — https://krdo.com/news/2026/12/01/city-of-pueblo-holds-press-conference-following-postponed-vote-to-jail-low-level-criminal-offenders-2/
+- D2: KOAA: incoming sheriff and sustainable agreement — https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-city-county-jail-agreement-vote-on-hold-until-newly-elected-sheriff-is-sworn-in
+- D3: City Charter, sections 3-5 and 4-3–4-7 — https://www.pueblo.us/DocumentCenter/View/21743/CityCharter
+- D4: Colorado municipal court statute, juvenile restrictions — https://law.justia.com/codes/colorado/title-13/municipal-courts/article-10/section-13-10-113/
+- D5: Colorado HB26-1134: municipal court safeguards — https://leg.colorado.gov/bills/HB26-1134
+- D6: City budget and capital plan — https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5351
+- D7: Pueblo Police annual reports — https://www.pueblo.us/Archive/45
+- D8: Colorado Department of Human Services — https://cdhs.colorado.gov/
+- D9: NIJ: deterrence research — https://nij.ojp.gov/topics/articles/five-things-about-deterrence
+- D10: Denver STAR peer-reviewed evaluation — https://pmc.ncbi.nlm.nih.gov/articles/PMC9176742/
+- D11: Seattle LEAD research — https://pubmed.ncbi.nlm.nih.gov/28531654/
+- D12: Urban Institute Denver supportive housing evaluation — https://www.urban.org/research/publication/breaking-homelessness-jail-cycle-housing-first-results-denver-supportive-housing-social-impact-bond-initiative
+- D13: Youth diversion systematic review — https://pmc.ncbi.nlm.nih.gov/articles/PMC8427984/
+- D14: Chicago Inspector General: ShotSpotter inquiry — https://www.oversight.gov/reports/chicago-police-departments-use-shotspotter-technology
+- D15: NIJ license plate reader study — https://nij.ojp.gov/library/publications/effectiveness-license-plate-readers-patrol-and-investigations
+- D16: DOJ COPS Office — https://cops.usdoj.gov/
+- D17: Pueblo County 2027 budget — https://county.pueblo.org/budget-and-finance-department/2027-budget
+- D18: KRDO November 23 postponement — https://krdo.com/news/2026/11/23/pueblo-city-council-postpones-vote-on-proposal-that-wouldve-allowed-for-jail-time-for-low-level-criminal-offenders/
+- D19: Colorado Supreme Court 2025 CO 64 — https://www.coloradojudicial.gov/system/files/opinions-2025-12/24SA276_24SA308_24SA309.pdf
+
+Review target 2026-12-15 or on material change. No automated monitoring or independent local audit claimed.
