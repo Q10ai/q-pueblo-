@@ -1,0 +1,149 @@
+AI safety for every person: living with intelligence without surrendering human agency
+
+Q10 parent Q10-UHAS-001 v0.1.0 | QPueblo public inheritance | 2026-12-03
+
+ABSTRACT
+
+AI can affect people who never choose to use it. Growing adoption and documented incidents justify accessible protections that preserve benefits, human judgment and non-AI alternatives. This preliminary global synthesis maps existing safety work, practical tools, commercial and funding leads, and a proposed independent protection architecture. QPueblo inherits the public-safe educational portion of Q10-UHAS-001. This is not a safety certification, comprehensive market survey, legal opinion or operating safety system.
+
+THE STORY
+
+AI is entering work, school, healthcare, services and communication. Even people who never use a chatbot can encounter institutions using automated tools. This does not establish that everyone is already affected or that outcomes are inevitable. The question is how to preserve the benefits while protecting each person's ability to think, choose, challenge and recover. Begin with practical protection, not another promise of perfect safety.
+
+EVIDENCE
+
+OECD reporting firms using AI rose from 8.7% in 2023 to 14.2% in 2024 and 20.2% in 2025, an increase of 11.5 percentage points. ILO estimates about one in four workers globally had some occupational exposure in 2025; that is not a job-loss forecast. These populations and definitions differ and neither is a Pueblo estimate. The 2026 International AI Safety Report highlights gaps in risk-management evidence. Incident registries do not establish complete prevalence.
+
+SCOPE
+
+Protect people from AI, through AI, while using AI and without AI. Cover identity, data, cognition, physical and psychological safety, finances, health, education, employment, legal rights, relationships, culture, environmental resources and future generations. Children, elders, disabled people, workers, caregivers, low-income and offline residents and non-users face overlapping barriers. Classify situations, not people. Development, prevention, early help, urgent human help, emergency and recovery form a continuum.
+
+ARCHITECTURE
+
+Human consent → minimum necessary permissions → independent evidence → review of consequential choices → advisory information or refusal → correction, revocation and recovery. Preserve human and offline routes. No autonomous execution, compulsory surveillance, social scoring, unauthorized identity replication or manipulation. Notice, consent, correction, appeal, portability and remedy are proposed principles, not claims of universally enforceable rights.
+
+MONEY AND POWER
+
+Trace donor → intermediary → grant or contract → recipient → intellectual property → deliverable → outcome. Separate announced, committed, paid and realized amounts. ARIA describes nearly £50 million backing for Scaling Trust; this is not funding awarded to Q10. Coefficient Giving has an application portal; eligibility and dates require fresh verification. Other named organizations are discovery leads. Ask who controls systems, benefits, bears risk and can reverse harm. No partnership or grant claimed.
+
+Q10 INHERITANCE
+
+Q10-UHAS-001 v0.1.0 is the global parent reference candidate. QPueblo inherits only its public-safe evidence, educational material, charts, scenarios and gap register. Regional resources, law and language are separate overlays. No private implementation, personal data or operational authority is inherited. A downstream amendment must identify the upstream version, provenance, date, review and release receipt. No automatic activation or publication.
+
+VALIDATION
+
+P0 gates block activation; P1 gates block field pilots; P2 expands coverage. Measure missed harms, false alarms, unauthorized actions, data exposure, appeal completion, subgroup access, recovery time, energy and cost per successful task. Record denominators and uncertainty. Critical failures cannot be offset by an aggregate score. Expert security, privacy, accessibility, child development, clinical, legal, labor, energy and editorial reviews remain open. Synthetic testing does not prove efficacy.
+
+METHOD AND BOUNDARIES
+
+December 3, 2026 cutoff. Targeted desk synthesis of publisher landing pages and search extracts; not a systematic review, code audit, exhaustive financial audit or independent expert review. Named competitors are research leads unless directly sourced. No unique market-position or safety-certification claim. Current prices, security, patents, private research and eligibility are unverified. Preserve dated amendments. No personal data collection or live protective service. No individual safety score. This page is not emergency dispatch.
+
+LANDSCAPE — RESEARCH LEADS
+
+Frontier AI — OpenAI, Anthropic, Google DeepMind, Meta, Microsoft, NVIDIA, DeepSeek, xAI, IBM, Safe Superintelligence — Alignment, interpretability, governance, capability and compute. | Anthropic: https://www.anthropic.com/; DeepMind: https://deepmind.google/; OpenAI: https://openai.com/
+
+Independent research — METR, Apollo, Redwood, FAR.AI, ARC, MIRI, CHAI, Epoch AI, EleutherAI, Cooperative AI Foundation, Stanford HAI, MIT — Evaluations, control, cooperation and forecasting. | METR: https://metr.org/; Apollo: https://www.apolloresearch.ai/; FAR.AI: https://www.far.ai/; Epoch AI: https://epoch.ai/
+
+Enterprise security — Cisco, Palo Alto Networks, Check Point/Lakera, HiddenLayer, Zenity, Harmonic, Credo AI, Holistic AI, Reality Defender, Pindrop, Fiddler, Gray Swan — Agent security, authentication, runtime monitoring and data protection. | OWASP: https://genai.owasp.org/; Pindrop: https://www.pindrop.com/
+
+Individuals and families — Bitdefender Scamio, Norton Genie, McAfee, Google Messages, Truecaller, UNICEF, Common Sense Media, Thorn — Scam screening, identity and safeguarding. Verify costs and privacy before use. | FTC consumer advice: https://consumer.ftc.gov/; UNICEF guidance: https://www.unicef.org/innocenti/reports/policy-guidance-ai-children
+
+Human rights and cognition — AI Now Institute, EFF, Algorithmic Justice League, Ada Lovelace Institute, Center for Humane Technology — Privacy, civil liberties, attention, well-being. | EFF: https://www.eff.org/; AI Now: https://ainowinstitute.org/
+
+Personal agents and open tools — OpenClaw, OwnPilot, Thoth, Sentient, PrivacyFence, MoJoAssistant, MindRoom — Discovery leads only; exact identities, licenses, security and ownership require review. | GitHub: https://github.com/; Hugging Face: https://huggingface.co/
+
+Capital and standards — ARIA, Coefficient Giving, Good Ventures, Survival and Flourishing Fund, Future of Life Institute, Schmidt Sciences, Frontier Model Forum, DARPA, UNICEF Venture Fund, Manifund; NIST, OECD, ISO, IEEE — Verify grants, contracts, affiliations, terms and outcomes independently. | ARIA funding: https://aria.org.uk/funding-opportunities; Coefficient Giving: https://coefficientgiving.org/apply-for-funding/; NIST: https://www.nist.gov/itl/ai-risk-management-framework
+
+PRACTICAL SCENARIOS
+
+Urgent money request from someone you know — Call using an independently known number; do not trust the voice alone. In immediate danger, contact emergency services.
+
+AI health, financial or legal advice — Verify consequential information with qualified humans and original records. Do not share private data with unknown services.
+
+Automated job, benefit or insurance decision — Keep the notice and ask for reasons, correction and available human review. Rights differ by jurisdiction.
+
+Child relying on an AI companion — Maintain trusted human relationships and age-appropriate boundaries; seek qualified help for distress or safety concerns.
+
+AI asks to purchase or access your accounts — Review permissions, refuse unnecessary access and revoke unused connections.
+
+AI outage or provider change — Keep essential contacts and records available offline.
+
+Suspicious video, image or message — Find the original context and independent reporting. A detector or content credential cannot establish truth alone.
+
+Automation changes work — Identify transferable skills, training and worker support; exposure is not job loss.
+
+PERSONAL CHECKLIST
+
+[ ] Use independent callbacks for urgent money requests.
+
+[ ] Use unique passwords or passkeys and multifactor authentication.
+
+[ ] Review AI permissions and connected services.
+
+[ ] Independently verify consequential advice.
+
+[ ] Maintain offline essential documents and contacts.
+
+[ ] Maintain trusted human relationships and age-appropriate boundaries.
+
+[ ] Know how to dispute decisions and report fraud.
+
+[ ] Prepare alternative work skills and service pathways.
+
+[ ] Know how to revoke access and recover accounts.
+
+GAPS / BOTTLENECKS
+
+P0 | Unauthorized action | Least privilege, explicit human approval, revocation and shutdown. | No unauthorized synthetic transitions; security review.
+
+P0 | Coercive surveillance | Data minimization, no central profile, safe offline routes. | Privacy and safeguarding review; no personal intake.
+
+P0 | False assurance and emergency delay | Unknown is not safe; prioritize human help. | No false-clear fixtures; human-factors review.
+
+P0 | Compromised safety layer | Independent override, rollback, fail closed. | Compromise and control-loss drills.
+
+P1 | Provider dependency | Portability, replaceable adapters, offline alternatives. | Provider-loss recovery drill.
+
+P1 | Unequal access and child safety | Language, disability and age-aware safeguards. | Representative subgroup and safeguarding tests.
+
+P1 | Detection and evidence errors | Independent verification; provenance is not truth. | False-positive and false-negative intervals by scenario.
+
+P1 | Economic shock and remedy access | Human resources, appeals and skill development. | Measure time to remedy and access barriers.
+
+P1 | Energy, cost, incentives | Minimum sufficient compute; disclose funders. | Measure joules and cost per successful task.
+
+P2 | Incomplete global research | Expand primary records, patents, multilingual coverage and funding ledgers. | Verify each lead and record scope.
+
+SOURCES
+
+International AI Safety Report 2026 — https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026 — February 2026; scientific review and evidence gaps.
+
+OECD AI adoption — https://www.oecd.org/en/about/news/announcements/2026/01/ai-use-by-individuals-surges-across-the-oecd-as-adoption-by-firms-continues-to-expand.html — January 2026; reporting firms, 2023–25.
+
+ILO occupational exposure — https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure — 2025; exposure, not job loss.
+
+ILO empirical evidence — https://www.ilo.org/publications/impact-genai-jobs-productivity-and-work-organization-review-empirical — June 2026; work organization and distributional effects.
+
+MIT risk repository — https://airisk.mit.edu/risks — Risk taxonomy.
+
+MIT mitigation repository — https://airisk.mit.edu/ai-risk-mitigations — Mitigation crosswalk.
+
+MIT incident tracker — https://airisk.mit.edu/ai-incident-tracker — Incident records, not population prevalence.
+
+OECD incidents — https://www.oecd.org/en/topics/ai-risks-and-incidents.html — Reporting frameworks.
+
+NIST AI RMF — https://www.nist.gov/itl/ai-risk-management-framework — Risk management.
+
+OWASP GenAI — https://genai.owasp.org/ — Application and agent security.
+
+UNICEF AI and children — https://www.unicef.org/innocenti/reports/policy-guidance-ai-children — Version 3.0, 2025.
+
+FTC family scams — https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes — Independent callback verification.
+
+METR time horizons — https://metr.org/time-horizons/ — Task difficulty benchmark, not universal safety.
+
+C2PA specification — https://spec.c2pa.org/specifications/specifications/2.5/specs/ContentCredentials.html — Provenance, not truth certification.
+
+ARIA Scaling Trust — https://aria.org.uk/opportunity-spaces/trust-everything-everywhere/scaling-trust — Nearly £50m programme envelope; not Q10 funding.
+
+Coefficient Giving funding — https://coefficientgiving.org/apply-for-funding/ — Funding leads; check eligibility and dates.

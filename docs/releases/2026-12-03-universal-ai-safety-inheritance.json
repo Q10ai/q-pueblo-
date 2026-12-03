@@ -1,0 +1,101 @@
+{
+  "schema": "qp.public-inheritance.v1",
+  "parent_module": "Q10-UHAS-001",
+  "parent_version": "0.1.0",
+  "parent_candidate_revision": "d50bd50c71e06a3911641128eacd35aceb7fc516",
+  "parent_status": "unmerged reference candidate; no activation",
+  "child": "QPueblo",
+  "edition": "2026-12-03",
+  "public_route": "/v2/research/universal-ai-safety-2026-12-03.html",
+  "scope": "public-safe research only",
+  "excluded": [
+    "private implementation",
+    "personal records",
+    "operational authority",
+    "unverified local claims"
+  ],
+  "status": "source candidate; CI and publication readback pending",
+  "gaps": [
+    {
+      "id": "G1",
+      "priority": "P0",
+      "gap": "Unauthorized action",
+      "proposed_control": "Least privilege, explicit human approval, revocation and shutdown.",
+      "acceptance": "No unauthorized synthetic transitions; security review.",
+      "status": "open"
+    },
+    {
+      "id": "G2",
+      "priority": "P0",
+      "gap": "Coercive surveillance",
+      "proposed_control": "Data minimization, no central profile, safe offline routes.",
+      "acceptance": "Privacy and safeguarding review; no personal intake.",
+      "status": "open"
+    },
+    {
+      "id": "G3",
+      "priority": "P0",
+      "gap": "False assurance and emergency delay",
+      "proposed_control": "Unknown is not safe; prioritize human help.",
+      "acceptance": "No false-clear fixtures; human-factors review.",
+      "status": "open"
+    },
+    {
+      "id": "G4",
+      "priority": "P0",
+      "gap": "Compromised safety layer",
+      "proposed_control": "Independent override, rollback, fail closed.",
+      "acceptance": "Compromise and control-loss drills.",
+      "status": "open"
+    },
+    {
+      "id": "G5",
+      "priority": "P1",
+      "gap": "Provider dependency",
+      "proposed_control": "Portability, replaceable adapters, offline alternatives.",
+      "acceptance": "Provider-loss recovery drill.",
+      "status": "open"
+    },
+    {
+      "id": "G6",
+      "priority": "P1",
+      "gap": "Unequal access and child safety",
+      "proposed_control": "Language, disability and age-aware safeguards.",
+      "acceptance": "Representative subgroup and safeguarding tests.",
+      "status": "open"
+    },
+    {
+      "id": "G7",
+      "priority": "P1",
+      "gap": "Detection and evidence errors",
+      "proposed_control": "Independent verification; provenance is not truth.",
+      "acceptance": "False-positive and false-negative intervals by scenario.",
+      "status": "open"
+    },
+    {
+      "id": "G8",
+      "priority": "P1",
+      "gap": "Economic shock and remedy access",
+      "proposed_control": "Human resources, appeals and skill development.",
+      "acceptance": "Measure time to remedy and access barriers.",
+      "status": "open"
+    },
+    {
+      "id": "G9",
+      "priority": "P1",
+      "gap": "Energy, cost, incentives",
+      "proposed_control": "Minimum sufficient compute; disclose funders.",
+      "acceptance": "Measure joules and cost per successful task.",
+      "status": "open"
+    },
+    {
+      "id": "G10",
+      "priority": "P2",
+      "gap": "Incomplete global research",
+      "proposed_control": "Expand primary records, patents, multilingual coverage and funding ledgers.",
+      "acceptance": "Verify each lead and record scope.",
+      "status": "open"
+    }
+  ],
+  "review": "assistant-assisted source-extract synthesis; independent expert review not performed; no claim of full absorption"
+}

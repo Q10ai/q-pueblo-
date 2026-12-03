@@ -2716,6 +2716,89 @@
           "url": "https://www.nist.gov/itl/ai-risk-management-framework"
         }
       ]
+    },
+    {
+      "id": "paper:universal-ai-safety-2026-12-03",
+      "title": "AI safety for every person: living with intelligence without surrendering human agency",
+      "url": "/v2/research/universal-ai-safety-2026-12-03.html",
+      "download": "/v2/research/universal-ai-safety-2026-12-03.txt",
+      "edition": "2026-12-03",
+      "editionMeaning": "Global Q10 research; public-safe derivative; publisher extracts assessed December 3",
+      "status": "Preliminary educational synthesis; no live safety service or independent validation",
+      "collections": [
+        "living",
+        "curated",
+        "pages"
+      ],
+      "abstract": "AI can affect people who never choose to use it. Growing adoption and documented incidents justify accessible protections that preserve benefits, human judgment and non-AI alternatives. This preliminary global synthesis maps existing safety work, practical tools, commercial and funding leads, and a proposed independent protection architecture. QPueblo inherits the public-safe educational portion of Q10-UHAS-001. This is not a safety certification, comprehensive market survey, legal opinion or operating safety system.",
+      "keywords": "AI artificial intelligence safety human agency personal protection children scams identity privacy rights governance employment risk research alignment fraud Q10 Pueblo",
+      "text": "AI safety for every person: living with intelligence without surrendering human agency\n\nQ10 parent Q10-UHAS-001 v0.1.0 | QPueblo public inheritance | 2026-12-03\n\nABSTRACT\n\nAI can affect people who never choose to use it. Growing adoption and documented incidents justify accessible protections that preserve benefits, human judgment and non-AI alternatives. This preliminary global synthesis maps existing safety work, practical tools, commercial and funding leads, and a proposed independent protection architecture. QPueblo inherits the public-safe educational portion of Q10-UHAS-001. This is not a safety certification, comprehensive market survey, legal opinion or operating safety system.\n\nTHE STORY\n\nAI is entering work, school, healthcare, services and communication. Even people who never use a chatbot can encounter institutions using automated tools. This does not establish that everyone is already affected or that outcomes are inevitable. The question is how to preserve the benefits while protecting each person's ability to think, choose, challenge and recover. Begin with practical protection, not another promise of perfect safety.\n\nEVIDENCE\n\nOECD reporting firms using AI rose from 8.7% in 2023 to 14.2% in 2024 and 20.2% in 2025, an increase of 11.5 percentage points. ILO estimates about one in four workers globally had some occupational exposure in 2025; that is not a job-loss forecast. These populations and definitions differ and neither is a Pueblo estimate. The 2026 International AI Safety Report highlights gaps in risk-management evidence. Incident registries do not establish complete prevalence.\n\nSCOPE\n\nProtect people from AI, through AI, while using AI and without AI. Cover identity, data, cognition, physical and psychological safety, finances, health, education, employment, legal rights, relationships, culture, environmental resources and future generations. Children, elders, disabled people, workers, caregivers, low-income and offline residents and non-users face overlapping barriers. Classify situations, not people. Development, prevention, early help, urgent human help, emergency and recovery form a continuum.\n\nARCHITECTURE\n\nHuman consent → minimum necessary permissions → independent evidence → review of consequential choices → advisory information or refusal → correction, revocation and recovery. Preserve human and offline routes. No autonomous execution, compulsory surveillance, social scoring, unauthorized identity replication or manipulation. Notice, consent, correction, appeal, portability and remedy are proposed principles, not claims of universally enforceable rights.\n\nMONEY AND POWER\n\nTrace donor → intermediary → grant or contract → recipient → intellectual property → deliverable → outcome. Separate announced, committed, paid and realized amounts. ARIA describes nearly £50 million backing for Scaling Trust; this is not funding awarded to Q10. Coefficient Giving has an application portal; eligibility and dates require fresh verification. Other named organizations are discovery leads. Ask who controls systems, benefits, bears risk and can reverse harm. No partnership or grant claimed.\n\nQ10 INHERITANCE\n\nQ10-UHAS-001 v0.1.0 is the global parent reference candidate. QPueblo inherits only its public-safe evidence, educational material, charts, scenarios and gap register. Regional resources, law and language are separate overlays. No private implementation, personal data or operational authority is inherited. A downstream amendment must identify the upstream version, provenance, date, review and release receipt. No automatic activation or publication.\n\nVALIDATION\n\nP0 gates block activation; P1 gates block field pilots; P2 expands coverage. Measure missed harms, false alarms, unauthorized actions, data exposure, appeal completion, subgroup access, recovery time, energy and cost per successful task. Record denominators and uncertainty. Critical failures cannot be offset by an aggregate score. Expert security, privacy, accessibility, child development, clinical, legal, labor, energy and editorial reviews remain open. Synthetic testing does not prove efficacy.\n\nMETHOD AND BOUNDARIES\n\nDecember 3, 2026 cutoff. Targeted desk synthesis of publisher landing pages and search extracts; not a systematic review, code audit, exhaustive financial audit or independent expert review. Named competitors are research leads unless directly sourced. No unique market-position or safety-certification claim. Current prices, security, patents, private research and eligibility are unverified. Preserve dated amendments. No personal data collection or live protective service. No individual safety score. This page is not emergency dispatch.\n\nLANDSCAPE — RESEARCH LEADS\n\nFrontier AI — OpenAI, Anthropic, Google DeepMind, Meta, Microsoft, NVIDIA, DeepSeek, xAI, IBM, Safe Superintelligence — Alignment, interpretability, governance, capability and compute. | Anthropic: https://www.anthropic.com/; DeepMind: https://deepmind.google/; OpenAI: https://openai.com/\n\nIndependent research — METR, Apollo, Redwood, FAR.AI, ARC, MIRI, CHAI, Epoch AI, EleutherAI, Cooperative AI Foundation, Stanford HAI, MIT — Evaluations, control, cooperation and forecasting. | METR: https://metr.org/; Apollo: https://www.apolloresearch.ai/; FAR.AI: https://www.far.ai/; Epoch AI: https://epoch.ai/\n\nEnterprise security — Cisco, Palo Alto Networks, Check Point/Lakera, HiddenLayer, Zenity, Harmonic, Credo AI, Holistic AI, Reality Defender, Pindrop, Fiddler, Gray Swan — Agent security, authentication, runtime monitoring and data protection. | OWASP: https://genai.owasp.org/; Pindrop: https://www.pindrop.com/\n\nIndividuals and families — Bitdefender Scamio, Norton Genie, McAfee, Google Messages, Truecaller, UNICEF, Common Sense Media, Thorn — Scam screening, identity and safeguarding. Verify costs and privacy before use. | FTC consumer advice: https://consumer.ftc.gov/; UNICEF guidance: https://www.unicef.org/innocenti/reports/policy-guidance-ai-children\n\nHuman rights and cognition — AI Now Institute, EFF, Algorithmic Justice League, Ada Lovelace Institute, Center for Humane Technology — Privacy, civil liberties, attention, well-being. | EFF: https://www.eff.org/; AI Now: https://ainowinstitute.org/\n\nPersonal agents and open tools — OpenClaw, OwnPilot, Thoth, Sentient, PrivacyFence, MoJoAssistant, MindRoom — Discovery leads only; exact identities, licenses, security and ownership require review. | GitHub: https://github.com/; Hugging Face: https://huggingface.co/\n\nCapital and standards — ARIA, Coefficient Giving, Good Ventures, Survival and Flourishing Fund, Future of Life Institute, Schmidt Sciences, Frontier Model Forum, DARPA, UNICEF Venture Fund, Manifund; NIST, OECD, ISO, IEEE — Verify grants, contracts, affiliations, terms and outcomes independently. | ARIA funding: https://aria.org.uk/funding-opportunities; Coefficient Giving: https://coefficientgiving.org/apply-for-funding/; NIST: https://www.nist.gov/itl/ai-risk-management-framework\n\nPRACTICAL SCENARIOS\n\nUrgent money request from someone you know — Call using an independently known number; do not trust the voice alone. In immediate danger, contact emergency services.\n\nAI health, financial or legal advice — Verify consequential information with qualified humans and original records. Do not share private data with unknown services.\n\nAutomated job, benefit or insurance decision — Keep the notice and ask for reasons, correction and available human review. Rights differ by jurisdiction.\n\nChild relying on an AI companion — Maintain trusted human relationships and age-appropriate boundaries; seek qualified help for distress or safety concerns.\n\nAI asks to purchase or access your accounts — Review permissions, refuse unnecessary access and revoke unused connections.\n\nAI outage or provider change — Keep essential contacts and records available offline.\n\nSuspicious video, image or message — Find the original context and independent reporting. A detector or content credential cannot establish truth alone.\n\nAutomation changes work — Identify transferable skills, training and worker support; exposure is not job loss.\n\nPERSONAL CHECKLIST\n\n[ ] Use independent callbacks for urgent money requests.\n\n[ ] Use unique passwords or passkeys and multifactor authentication.\n\n[ ] Review AI permissions and connected services.\n\n[ ] Independently verify consequential advice.\n\n[ ] Maintain offline essential documents and contacts.\n\n[ ] Maintain trusted human relationships and age-appropriate boundaries.\n\n[ ] Know how to dispute decisions and report fraud.\n\n[ ] Prepare alternative work skills and service pathways.\n\n[ ] Know how to revoke access and recover accounts.\n\nGAPS / BOTTLENECKS\n\nP0 | Unauthorized action | Least privilege, explicit human approval, revocation and shutdown. | No unauthorized synthetic transitions; security review.\n\nP0 | Coercive surveillance | Data minimization, no central profile, safe offline routes. | Privacy and safeguarding review; no personal intake.\n\nP0 | False assurance and emergency delay | Unknown is not safe; prioritize human help. | No false-clear fixtures; human-factors review.\n\nP0 | Compromised safety layer | Independent override, rollback, fail closed. | Compromise and control-loss drills.\n\nP1 | Provider dependency | Portability, replaceable adapters, offline alternatives. | Provider-loss recovery drill.\n\nP1 | Unequal access and child safety | Language, disability and age-aware safeguards. | Representative subgroup and safeguarding tests.\n\nP1 | Detection and evidence errors | Independent verification; provenance is not truth. | False-positive and false-negative intervals by scenario.\n\nP1 | Economic shock and remedy access | Human resources, appeals and skill development. | Measure time to remedy and access barriers.\n\nP1 | Energy, cost, incentives | Minimum sufficient compute; disclose funders. | Measure joules and cost per successful task.\n\nP2 | Incomplete global research | Expand primary records, patents, multilingual coverage and funding ledgers. | Verify each lead and record scope.\n\nSOURCES\n\nInternational AI Safety Report 2026 — https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026 — February 2026; scientific review and evidence gaps.\n\nOECD AI adoption — https://www.oecd.org/en/about/news/announcements/2026/01/ai-use-by-individuals-surges-across-the-oecd-as-adoption-by-firms-continues-to-expand.html — January 2026; reporting firms, 2023–25.\n\nILO occupational exposure — https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure — 2025; exposure, not job loss.\n\nILO empirical evidence — https://www.ilo.org/publications/impact-genai-jobs-productivity-and-work-organization-review-empirical — June 2026; work organization and distributional effects.\n\nMIT risk repository — https://airisk.mit.edu/risks — Risk taxonomy.\n\nMIT mitigation repository — https://airisk.mit.edu/ai-risk-mitigations — Mitigation crosswalk.\n\nMIT incident tracker — https://airisk.mit.edu/ai-incident-tracker — Incident records, not population prevalence.\n\nOECD incidents — https://www.oecd.org/en/topics/ai-risks-and-incidents.html — Reporting frameworks.\n\nNIST AI RMF — https://www.nist.gov/itl/ai-risk-management-framework — Risk management.\n\nOWASP GenAI — https://genai.owasp.org/ — Application and agent security.\n\nUNICEF AI and children — https://www.unicef.org/innocenti/reports/policy-guidance-ai-children — Version 3.0, 2025.\n\nFTC family scams — https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes — Independent callback verification.\n\nMETR time horizons — https://metr.org/time-horizons/ — Task difficulty benchmark, not universal safety.\n\nC2PA specification — https://spec.c2pa.org/specifications/specifications/2.5/specs/ContentCredentials.html — Provenance, not truth certification.\n\nARIA Scaling Trust — https://aria.org.uk/opportunity-spaces/trust-everything-everywhere/scaling-trust — Nearly £50m programme envelope; not Q10 funding.\n\nCoefficient Giving funding — https://coefficientgiving.org/apply-for-funding/ — Funding leads; check eligibility and dates.\n",
+      "sources": [
+        {
+          "title": "International AI Safety Report 2026",
+          "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
+        },
+        {
+          "title": "OECD AI adoption",
+          "url": "https://www.oecd.org/en/about/news/announcements/2026/01/ai-use-by-individuals-surges-across-the-oecd-as-adoption-by-firms-continues-to-expand.html"
+        },
+        {
+          "title": "ILO occupational exposure",
+          "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure"
+        },
+        {
+          "title": "ILO empirical evidence",
+          "url": "https://www.ilo.org/publications/impact-genai-jobs-productivity-and-work-organization-review-empirical"
+        },
+        {
+          "title": "MIT risk repository",
+          "url": "https://airisk.mit.edu/risks"
+        },
+        {
+          "title": "MIT mitigation repository",
+          "url": "https://airisk.mit.edu/ai-risk-mitigations"
+        },
+        {
+          "title": "MIT incident tracker",
+          "url": "https://airisk.mit.edu/ai-incident-tracker"
+        },
+        {
+          "title": "OECD incidents",
+          "url": "https://www.oecd.org/en/topics/ai-risks-and-incidents.html"
+        },
+        {
+          "title": "NIST AI RMF",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "title": "OWASP GenAI",
+          "url": "https://genai.owasp.org/"
+        },
+        {
+          "title": "UNICEF AI and children",
+          "url": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children"
+        },
+        {
+          "title": "FTC family scams",
+          "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+        },
+        {
+          "title": "METR time horizons",
+          "url": "https://metr.org/time-horizons/"
+        },
+        {
+          "title": "C2PA specification",
+          "url": "https://spec.c2pa.org/specifications/specifications/2.5/specs/ContentCredentials.html"
+        },
+        {
+          "title": "ARIA Scaling Trust",
+          "url": "https://aria.org.uk/opportunity-spaces/trust-everything-everywhere/scaling-trust"
+        },
+        {
+          "title": "Coefficient Giving funding",
+          "url": "https://coefficientgiving.org/apply-for-funding/"
+        }
+      ]
     }
   ]
 }
