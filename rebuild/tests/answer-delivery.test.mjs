@@ -36,3 +36,12 @@ test('airport rental, appropriations and court questions return distinct publish
  assert.equal(new Set(answers.map(a=>a.map(x=>x.text).join('\n'))).size,questions.length);
  assert.equal(passages(p,'quasar holograph unrelated unknown').length,0);
 });
+
+test('exact public authored records outside the research directory remain discoverable',()=>{
+ for(const [id,url] of [['paper:pueblo-economic-heritage-2026-11-30','/v2/economic-heritage.html'],['paper:public-records-access-2026-11-30','/v2/records-access.html']]){
+  const p=papers.find(x=>x.id===id);assert(p);assert.equal(p.url,url);
+  assert(fs.existsSync('public'+url));assert(fs.existsSync('public'+p.download));
+  assert.equal(rank([p],p.title,'',id)[0]?.id,id);
+  assert.equal(rank([{...p,url:'/v2/unrelated.html'}],p.title,'',id).length,0);
+ }
+});
