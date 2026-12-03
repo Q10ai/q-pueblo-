@@ -2,9 +2,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {assertRetainedHistoricalEdition} from './publication-edition.mjs';
 const root=path.resolve('public'), outputs=new Map();
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const load=p=>JSON.parse(read(p));
+// Fail before generating public indexes, rather than late in deployment packaging.
+assertRetainedHistoricalEdition(fs.readFileSync(path.join(root,'municipal-jail-amendment-2026-11-24.md')),fs.readFileSync(path.join(root,'v2/research/municipal-jail-2026-11-24.txt')));
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decode=s=>s.replace(/&(?:amp|lt|gt|quot|apos|nbsp|#39|#\d+|#x[0-9a-f]+);/gi,m=>{

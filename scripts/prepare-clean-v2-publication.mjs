@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {assertRetainedHistoricalEdition} from './publication-edition.mjs';
 import {validateApproval} from './publication-approval.mjs';
 import {cleanHistoricPage} from './clean-historical-reader.mjs';
 import {projectHomepage} from './project-homepage.mjs';
@@ -184,11 +185,11 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  });
  if(patched!==current)write(f.path,patched);
 }
-// Migrate the historical jail amendment download to the byte-identical v2 edition.
+// Resolve the legacy download alias to the living edition while retaining all historical bytes.
 // Do not import executable legacy assets or expose an unreviewed directory.
 const jailLegacy='municipal-jail-amendment-2026-11-24.md';
 const jailCurrent='v2/research/municipal-jail-2026-11-24.txt';
-if(!fs.readFileSync(path.join(ROOT,jailLegacy)).equals(fs.readFileSync(path.join(out,jailCurrent))))throw Error('Jail download editions diverged; reconcile before migration');
+assertRetainedHistoricalEdition(fs.readFileSync(path.join(ROOT,jailLegacy)),fs.readFileSync(path.join(out,jailCurrent)));
 for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'))){
  const current=read(f.path); const patched=current.replaceAll('href="/'+jailLegacy+'"','href="/'+jailCurrent+'"');
  if(patched!==current)write(f.path,patched);
