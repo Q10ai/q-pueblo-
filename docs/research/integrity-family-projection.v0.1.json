@@ -1,0 +1,125 @@
+{
+  "schema": "q.family.integrity-research-crosswalk.v0.1",
+  "version": "0.1.0",
+  "date": "2026-12-03",
+  "status": "CONTROLLED_CANDIDATE",
+  "operational": false,
+  "publicationAuthorized": false,
+  "sourceId": "Q-FAMILY-INTEGRITY-RESEARCH-20261203",
+  "sourceGitBlob": "a1bca59252a4fa65fc7a8d5fb68211b41db42011",
+  "localFactsIndependent": true,
+  "privateTransfer": false,
+  "authorityInherited": false,
+  "requireLocalReview": true,
+  "requireExactReadback": true,
+  "scope": "Pueblo and Southern Colorado",
+  "project": "Q Pueblo",
+  "studies": [
+    {
+      "id": "I01",
+      "title": "Truth, bias and masked intelligence",
+      "publicProjection": "How to check AI answers, sources, omissions and corrections.",
+      "example": "Distinguish a proposed city budget from actual spending.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I02",
+      "title": "ANT and distributed fleet intelligence",
+      "publicProjection": "Why many reports may share one source; what a regional average can hide.",
+      "example": "Several articles may quote one original press release.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I03",
+      "title": "Integrity-preserving distillation and resource economics",
+      "publicProjection": "Short answers with original evidence, exceptions and expandable detail.",
+      "example": "A regional service average can conceal an exception.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I04",
+      "title": "Harness integrity, capability and authority",
+      "publicProjection": "How tools are controlled, who can authorize actions and what happens when controls fail.",
+      "example": "Identify which public body may authorize a change to a service.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I05",
+      "title": "Global technology generations, telemetry and end-use accountability",
+      "publicProjection": "Technology supply chains, service dependencies and responsible data-sharing questions.",
+      "example": "Compare vendor continuity and lawful data sharing.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I06",
+      "title": "Counterintelligence and multidirectional influence",
+      "publicProjection": "Nonpartisan claim and timeline checking; distinguish opinions, evidence and unknowns.",
+      "example": "Check a public campaign claim against dated original records.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I07",
+      "title": "Syn-to-Syn coordination and temporal assurance",
+      "publicProjection": "When information happened, was reported, verified, corrected and became outdated.",
+      "example": "Distinguish event date from publication and correction dates.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I08",
+      "title": "SUPRA and unknown capability emergence",
+      "publicProjection": "Compare possible outcomes, shared dependencies and unintended consequences without pretending to predict the future.",
+      "example": "Compare hypothetical water-demand scenarios without calling them forecasts.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I09",
+      "title": "Event Horizon, policy lag and response capacity",
+      "publicProjection": "Policy changes, decision deadlines, who is responsible and what alternatives remain.",
+      "example": "Identify a public decision deadline and options still open.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I10",
+      "title": "Zero, decoupling and intergenerational continuity",
+      "publicProjection": "Preserve community records and practical knowledge across platform and technology changes.",
+      "example": "Preserve an original historical account and its later corrections.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I11",
+      "title": "Conflict, civilian resilience and RX tradeoffs",
+      "publicProjection": "Understand service resilience, public decisions, tradeoffs and official assistance.",
+      "example": "Compare the cost and continuity tradeoffs of alternative public services.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    },
+    {
+      "id": "I12",
+      "title": "Q family inheritance and heritage integrity",
+      "publicProjection": "Research library, community heritage, original sources and corrections.",
+      "example": "Keep local oral histories and source permissions separate from another city's records.",
+      "localEvidenceStatus": "NOT_VALIDATED",
+      "authority": false
+    }
+  ],
+  "localEvidenceRequired": [
+    "original source",
+    "jurisdiction",
+    "event and effective dates",
+    "rights and consent",
+    "material limitations",
+    "correction path",
+    "named editorial approval"
+  ],
+  "returnPath": "Permitted aggregate evidence only; no automatic feed or lateral city-data exchange"
+}
