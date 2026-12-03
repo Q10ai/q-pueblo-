@@ -1,0 +1,81 @@
+{
+  "schema": "qp.kos.review-dependencies.v1",
+  "boundary": "Directed review relevance only. No causal claim, identity merge, fact certification or public rewrite.",
+  "edges": [
+    {
+      "from": "county-budget-2027",
+      "to": "sheriff-staffing-2027",
+      "reason": "County funding assumptions can require review of staffing and service estimates."
+    },
+    {
+      "from": "county-budget-2027",
+      "to": "paper:regional-fiscal-2026-11-30",
+      "reason": "Reconcile regional fiscal figures with the dated county baseline."
+    },
+    {
+      "from": "county-budget-2027",
+      "to": "paper:county-budget-recovery-2026",
+      "reason": "Reconcile budget scenarios and actual accounting stages."
+    },
+    {
+      "from": "sheriff-staffing-2027",
+      "to": "municipal-jail",
+      "reason": "Funded staffing and available staffed bed capacity are relevant to proposed detention terms."
+    },
+    {
+      "from": "municipal-jail",
+      "to": "paper:municipal-jail-2026-11-24",
+      "reason": "Review proposed agreement rates, court processes, victims, business safety, and care alternatives."
+    },
+    {
+      "from": "municipal-jail",
+      "to": "paper:regional-service-continuity-2026-12-01",
+      "reason": "Review treatment, referral, family and service capacity assumptions without asserting outcomes."
+    },
+    {
+      "from": "municipal-jail",
+      "to": "paper:regional-fiscal-2026-11-30",
+      "reason": "Review cost allocation and potential city-county fiscal exposure."
+    },
+    {
+      "from": "city-budget-2027",
+      "to": "municipal-jail",
+      "reason": "Review city funding assumptions for any proposed detention agreement."
+    },
+    {
+      "from": "city-budget-2027",
+      "to": "paper:regional-drones-2026-12-01",
+      "reason": "Review capital funding, procurement and staffing assumptions for public-safety technology."
+    },
+    {
+      "from": "paper:regional-drones-2026-12-01",
+      "to": "paper:technology-independence-2026-11-30",
+      "reason": "Review privacy, procurement, continuity and contractual control assumptions."
+    },
+    {
+      "from": "paper:regional-drones-2026-12-01",
+      "to": "paper:regional-resilience-2026-12-01",
+      "reason": "Review emergency response and rural service continuity assumptions."
+    },
+    {
+      "from": "regional-jobs-coordination-2027",
+      "to": "paper:regional-resource-economy-2026-11-30",
+      "reason": "Review projected jobs, infrastructure and resource demand scenarios."
+    },
+    {
+      "from": "energy-rate-2027",
+      "to": "paper:regional-resource-economy-2026-11-30",
+      "reason": "Review dated utility cost and capacity assumptions without inferring project causation."
+    },
+    {
+      "from": "housing-waitlists",
+      "to": "paper:regional-service-continuity-2026-12-01",
+      "reason": "Review household assistance and provider capacity assumptions."
+    },
+    {
+      "from": "public-trust-transition-2027",
+      "to": "paper:public-records-access-2026-11-30",
+      "reason": "Review records availability and institutional accountability."
+    }
+  ]
+}
