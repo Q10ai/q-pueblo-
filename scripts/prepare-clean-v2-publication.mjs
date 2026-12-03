@@ -269,6 +269,26 @@ projectFreshness({stageRoot:out,read,write});
 projectLocalArt({read,write,copy:relative=>write('assets/'+relative,fs.readFileSync(path.join(ROOT,'assets',relative))),htmlRoutes:()=>fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path)});
 projectEntityNavigation({sourceRoot:ROOT,read,write});
 projectReadableDestinations({read,write,paths:fileHashes(out).map(x=>x.path)});
+// Index the two public resident resource guides from their exact staged readings.
+// Do not conflate source directory entries, services, or provider identities.
+{
+ const indexPath='v2/library-index.v1.json';
+ const index=JSON.parse(read(indexPath));
+ const guides=[
+  ['v2/everyday-resources.html','Enjoy, learn, find help and connect in Pueblo','2026-12-03','Initial living resource guide; check provider terms, hours and availability'],
+  ['v2/community-resources.html','Find local help in Pueblo County','2026-12-01','Dated community assistance directory; eligibility and availability must be confirmed']
+ ];
+ for(const [input,title,edition,status] of guides){
+  const html=read(input),id='route:'+input,url='/'+input;
+  if(!index.documents.some(d=>d.url===url)){
+   const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||html;
+   const text=main.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
+   index.documents.push({id,title,url,collections:['pages','living'],edition,editionMeaning:'Dated public resource edition',status,recordIds:[],text,input,inputSHA256:hash(html)});
+  }
+ }
+ for(const collection of index.collections)collection.count=index.documents.filter(d=>d.collections.includes(collection.id)).length;
+ write(indexPath,JSON.stringify(index)+'\n');
+}
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
