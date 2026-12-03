@@ -73,7 +73,7 @@ test('living navigation keeps resident resources and heritage distinct, with sou
  assert(html.indexOf('id="economic-heritage"')>html.indexOf('id="explore"'));
  assert.match(html,/id="guide-level-1">/);
  assert.match(html,/optgroup label="All topic starting points"/);
- assert.match(html,/optgroup label="Current dated research"/);
+ assert.match(html,/optgroup label="Dated regional research"/);
  const select=html.match(/<select id="subject-jump"[\s\S]*?<\/select>/)[0];
  assert.equal((select.match(/data-route="/g)||[]).length,26);
  const navigation=fs.readFileSync('scripts/project-entity-navigation.mjs','utf8');
