@@ -1185,6 +1185,17 @@
       ]
     },
     {
+      "route": "pueblo-west-finance-october-2026.html",
+      "title": "Pueblo West October 2026 finances: budget, spending and accountability",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-pueblo-west-finance-2026-11-30.json"
+      ]
+    },
+    {
       "route": "pueblo-west-tract-367.html",
       "title": "Pueblo West Tract 367 and grocery development",
       "group": "economy",

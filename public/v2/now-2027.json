@@ -1482,12 +1482,28 @@
           "publisher": "Pueblo West Metropolitan District",
           "title": "District homepage and current meetings",
           "url": "https://www.pueblowestmetro.us/"
+        },
+        {
+          "publisher": "Pueblo West Metropolitan District",
+          "title": "November 30 meeting packet directory (October packet not retrieved)",
+          "url": "https://cleargov.com/colorado/pueblo/metropolitan-district/pueblo-west/dashboards/2933/2026-board-of-director-meeting-videos,-minutes,-and-packets"
+        },
+        {
+          "publisher": "Pueblo West Metropolitan District",
+          "title": "2025 ACFR (selected pages checked November 30)",
+          "url": "https://www.pueblowestmetro.us/ArchiveCenter/ViewFile/Item/114"
+        },
+        {
+          "publisher": "Q Pueblo",
+          "title": "October 2026 fiscal research edition — district-reported, unaudited",
+          "url": "https://qpueblo.pages.dev/pueblo-west-finance-october-2026.html"
         }
       ],
       "story": [
         "Pueblo West faces several interconnected decisions about services residents rely on every day. In its September 2026 Board recap, the Metropolitan District reported action on a water storage expansion and wastewater facility design work. These are distinct from later construction completion and measured improvements in service.",
         "District staff also presented a long-range financial view of water and wastewater infrastructure needs, while the Board asked for more information about financing alternatives, debt and potential wastewater rate scenarios. The same update discussed a preliminary 2027 District budget and continuing road-funding questions. The Board stated that no wastewater rate change was approved in that discussion.",
-        "For residents, the practical question is how planned infrastructure, district finances and household bills may interact over time. KOS must trace each proposed project to its responsible authority, funding stage, construction and maintenance risks, reliable service outcomes, and any adopted rates or agreements—without combining separate District, County and voter decisions into a single claim."
+        "For residents, the practical question is how planned infrastructure, district finances and household bills may interact over time. KOS must trace each proposed project to its responsible authority, funding stage, construction and maintenance risks, reliable service outcomes, and any adopted rates or agreements—without combining separate District, County and voter decisions into a single claim.",
+        "November 30 financial edition (October 31 cutoff): a District-attributed preview supplied to Q Pueblo reports $44.55M revenue, $41.74M expenditures, and a $91.7M adopted budget. The calculated positive $2.81M aggregate difference and 45.5% spending rate do not establish fund-level solvency or cash available. The October packet and G-2 disposition remain unconfirmed; see the linked fiscal research edition."
       ],
       "impact": [
         [
@@ -1524,14 +1540,15 @@
       "follow": [
         "Check the final adopted 2027 District budget and later board votes.",
         "Distinguish approved water-storage contracts from future projects and completed assets.",
-        "Trace wastewater funding scenarios and road intergovernmental agreements before estimating household effects."
+        "Trace wastewater funding scenarios and road intergovernmental agreements before estimating household effects.",
+        "Reconcile October fund schedules, reserve/transfer balances, water lease terms and G-2 disposition; check proposed utility staffing and rates against adopted records."
       ],
       "risks": [
         "Long-range need estimates are not approved spending or immediate household bills.",
         "Approval of design work is not proof that a facility is completed.",
         "A proposed financing or road agreement may change before final authorization."
       ],
-      "provenance": "October 2 official Pueblo West District summary of September 2026 Board actions; future budget/rate status must be refreshed.",
+      "provenance": "October 2 official Pueblo West District summary of September 2026 Board actions; future budget/rate status must be refreshed. November 30 supplement is based on a supplied district-attributed announcement and selected 2025 ACFR pages; the earlier September account is not newly verified.",
       "identityClass": "EDITORIAL_WATCH_KEY_NOT_CANONICAL_ISSUE_ID",
       "relatedWatchKeys": [
         "county-budget-2027",
@@ -1581,10 +1598,11 @@
         "answer": "Pueblo West approved certain water-storage and wastewater-design steps while continuing to consider its 2027 budget and future rate options. The cited board update said no wastewater-rate increase was approved at that meeting.",
         "facts": [
           "The District reported water-storage expansion and wastewater design actions in its September board summary.",
-          "Financing scenarios and proposed rates were under discussion, separate from completed construction."
+          "Financing scenarios and proposed rates were under discussion, separate from completed construction.",
+          "November 30 edition: District-attributed preview reports $44.55M revenue versus $41.74M spending through October 31; detailed October statements and G-2 outcome not verified."
         ],
         "impact": "Future decisions could affect water reliability, wastewater service, roads, and household costs.",
-        "unknown": "Final 2027 budgets, future rates, and completed-project results were not established in the cited board summary.",
+        "unknown": "Final 2027 budgets, future rates, and completed-project results were not established in the cited board summary. October fund balances, reserve commitments, transfers, G-2 disposition, and amended appropriations remain unresolved.",
         "edition": "2026-11-21",
         "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
