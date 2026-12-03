@@ -17,7 +17,7 @@ on:
       - 'scripts/publication-approval.mjs'
       - 'scripts/check-publication-ci.mjs'
       - 'rebuild/tests/homepage-projection.test.mjs'
-      - 'scripts/project-homepage.mjs'
+      - 'scripts/project-*.mjs'
       - '.github/workflows/browser-audit.yml'
   push:
     branches: [main]
@@ -36,7 +36,7 @@ on:
       - 'scripts/publication-approval.mjs'
       - 'scripts/check-publication-ci.mjs'
       - 'rebuild/tests/homepage-projection.test.mjs'
-      - 'scripts/project-homepage.mjs'
+      - 'scripts/project-*.mjs'
       - '.github/workflows/browser-audit.yml'
 permissions:
   contents: read

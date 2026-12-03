@@ -45,3 +45,6 @@ See the deployment guide for the distinct `qp.owner-provisional-publication.v1` 
 
 ## Public narrative and semantic editing — December 2, 2026
 Apply docs/story-first-answer-standard.md v0.7 to public pages and answer views. Lead with the actual finding, explain its significance, then retain source detail and uncertainty. Remove redundant presentation only, never distinct claims or archival evidence. Use deterministic exact-match cleanup for unlinked duplicated subject introductions; review similarity flags in context before merging meaning. Plain language is compatible with scientific, legal and financial precision. Report actual review coverage; do not claim independent literary, factual or accessibility review from a heuristic or automated check.
+
+## No work left behind and inheritance — December 2, 2026
+Apply [completion and inheritance contract](docs/continuity/no-work-left-behind.md) at every work/chat/release boundary. Use weighted prioritization, explicit dependencies and blockers, exact-source publication evidence and durable handoffs. Never equate a captured backlog with completion or inherit private data/operational authority.
