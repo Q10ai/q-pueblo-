@@ -2,6 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const displayReplacements=[
+ [/Separate accounting entities, common regional effects\. This dated synthesis compares separate accounting entities and common regional effects/g,'This dated research compares separate government finances and their shared regional effects'],
+ [/\bpractical RX pathways\b/g,'practical ways to improve services'],
+ [/\bKOS explains how\b/g,'This research explains how'],
+ [/\bKOS also examines\b/g,'Q Pueblo also considers'],
+
  [/\bEE\s*\/\s*T2Y\b/g,'Costs and long-term value'],
  [/\bT2Y\s*\/\s*EE\b/g,'Long-term value and costs'],
  [/\bEE\s*\/\s*EH\b/g,'Costs and downstream effects'],

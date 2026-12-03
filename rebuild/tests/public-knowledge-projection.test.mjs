@@ -22,7 +22,7 @@ test('public research projection preserves actual canonical and living editions 
   const authored=[...JSON.parse(fs.readFileSync(path.join(root,'v2/research-papers.v1.json'),'utf8')).papers,newPaper];
   assert.equal(receipt.existingAuthoredPapers,authored.length);assert(authored.length>=10);assert.equal(receipt.aspenPacketEditions,94);
   assert.equal(receipt.supplementalEditions,16);assert.equal(receipt.archivedCaseEditions,8);assert.equal(receipt.chapterEditions,19);assert.equal(receipt.duplicateQifiedEditionsPreservedByCanonical,14);
-  assert.equal(receipt.distinctEditionIdentities,239+authored.length);assert.equal(receipt.gapClosureEditions,31);assert.equal(receipt.mappedSubtopics,176);assert.equal(receipt.editionIntegrityRecords,239+authored.length);assert.equal(receipt.unmappedSubtopics.length,176-receipt.mappedSubtopics);
+  assert.equal(receipt.distinctEditionIdentities,239+authored.length);assert.equal(receipt.gapClosureEditions,31);assert.equal(receipt.mappedSubtopics,176);assert(receipt.compactRepeatedReferences>0);assert.equal(receipt.editionIntegrityRecords,239+authored.length);assert.equal(receipt.unmappedSubtopics.length,176-receipt.mappedSubtopics);
   assert(receipt.mappedSubtopics>35);assert.equal(receipt.privateFilesImported,false);
   const registry=JSON.parse(read('v2/research/knowledge-editions.v1.json'));
   assert.equal(registry.papers.length,145);
@@ -43,5 +43,6 @@ test('public research projection preserves actual canonical and living editions 
   assert(read('v2/kos/money.html').includes('qp-answer-first'));const hist=read('v2/kos/history.html');const area=hist.slice(hist.indexOf('id="topic-indigenous-histories"'),hist.indexOf('id="topic-early-pueblo-and-the-region"'));assert(area.indexOf('knowledge-living-chapter-indigenous-history')<area.indexOf('knowledge-living-extra-learn-pueblo'));assert(area.indexOf('qp-story-summary')<area.indexOf('qp-reading-edition'));assert(area.includes('qp-related-reading'));
   assert(read('v2/kos/money.html').includes('paper%3Acanonical-budget-2026'));
   assert(read('v2/kos/money.html').includes('$128,202,143'),'Currency values must not be interpreted as replacement tokens');
+  let compact=0;for(const subject of JSON.parse(fs.readFileSync(path.join(root,'v2/subjects.v1.json'),'utf8')).subjects){const html=read('v2/kos/'+subject.slug+'.html');const starts=[...html.matchAll(/<article id="topic-[^"]+" class="kos-topic-panel">/g)];assert.equal(starts.length,subject.subtopics.length);for(let i=0;i<starts.length;i++){const section=html.slice(starts[i].index,starts[i+1]?.index??html.indexOf('</main>'));assert(section.includes('qp-answer-first'),'Every direct topic retains a visible answer');}for(const m of html.matchAll(/<div class="qp-knowledge-reading qp-related-reading qp-repeat-reference">([\s\S]*?)<\/div>/g)){compact++;assert(m[1].includes('Read the full story'));assert(m[1].includes('Find this exact record'));assert(!m[1].includes('qp-story-summary'));}}assert.equal(compact,receipt.compactRepeatedReferences);
  }finally{fs.rmSync(out,{recursive:true,force:true});}
 });

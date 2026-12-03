@@ -30,3 +30,6 @@ const difference=subject.replace('<p>'+sentence+'</p>','<p>A public budget is a 
 assert.equal(tightenSubjectLead(difference,'v2/kos/money.html').removed,0);
 assert.equal(reviewReadingProse('<main><p>'+sentence+'</p><p>'+sentence+'</p></main>').exactRepeats.length,1);
 assert.equal(reviewReadingProse('<main><p>'+sentence+'</p><details><summary>Archive</summary><p>'+sentence+'</p></details></main>').exactRepeats.length,0);
+
+assert.equal(cleanPublicText('Separate accounting entities, common regional effects. This dated synthesis compares separate accounting entities and common regional effects.'),'This dated research compares separate government finances and their shared regional effects.');
+assert.equal(cleanArchiveText('practical RX pathways'),'practical RX pathways');
