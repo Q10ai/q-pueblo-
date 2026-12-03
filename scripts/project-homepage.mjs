@@ -219,7 +219,7 @@ export function projectHomepage(input,entries,watchItems=[]){
  const questions=[...new Set(entries.map(e=>e.question).filter(q=>typeof q==='string'&&q.trim()))];
  const currentQuestions=[...new Set(watchItems.filter(i=>i?.publicAnswer?.answer&&typeof i.title==='string').map(i=>i.title))].slice(0,10);
  const group=(label,qs)=>qs.length?'<optgroup label="'+esc(label)+'">'+qs.map(q=>'<option value="'+esc(q.slice(0,180))+'">'+esc(q)+'</option>').join('')+'</optgroup>':'';
- const dynamicRRR=compactRRR.replace('</optgroup></select>','</optgroup>'+group('All topic starting points',questions)+group('Current dated research',currentQuestions)+'</select>');
+ const dynamicRRR=compactRRR.replace('</optgroup></select>','</optgroup>'+group('All topic starting points',questions)+group('Dated regional research',currentQuestions)+'</select>');
  html=html.replace(promptAnchor,()=>dynamicRRR+promptAnchor);
  html=html.replace(/<form id="ask-q-inline"[^>]*>[\s\S]*?<\/form>/,'');
  html=html.replace('Ask about anything in the Pueblo region','Find a story').replace('Can’t find your question in the tiles? Ask Q Pueblo directly or search the full subject list. You do not have to learn our research terminology.','Filter the illustrated subjects or browse the complete library.');
