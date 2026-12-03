@@ -54,7 +54,8 @@ function polishResearchEntrances(html){
 }
 
 // Optional, native disclosures sit outside primary links. No JS, hover, or extra step required.
-function addResearchSuggestions(html){
+function addResearchSuggestions(html,watchItems=[]){
+ const subjectsByGroup={'Airport research':['infrastructure','law'],'County budget':['money','governance'],'Compare information':['kos','media'],'Economic heritage':['economy','history'],'Public assets':['governance','money','law'],'Public money':['money'],'Regional news':['now'],'Information research':['media','kos']};
  const groups=[
  ['id="airport-veto-briefing-20261130"','Airport research',['What is the airport hangar veto dispute?','What is known about airport legal spending?','How do airport lease costs and FAA rules affect Pueblo?']],
  ['aria-label="County financial recovery research"','County budget',['What are the proposed county budget reductions?','What alternatives to staffing cuts have been modeled?','What is the difference between a budget proposal and adopted spending?']],
@@ -72,7 +73,8 @@ function addResearchSuggestions(html){
   if(marker<0)throw Error('Missing suggestion group '+key);
   const end=html.indexOf('</section>',marker);if(end<0)throw Error('Missing suggestion section end');
   const links=questions.map(q=>'<a href="/v2/kos/ask.html?q='+encodeURIComponent(q)+'"><span aria-hidden="true">💬</span> '+esc(q)+'</a>').join('');
-  const panel='<details class="qp-tile-suggestions"><summary><span aria-hidden="true">✨</span> Explore more: '+esc(label)+'</summary><div class="qp-tile-suggestion-links">'+links+'<a href="/v2/records-access.html"><span aria-hidden="true">📂</span> Find original records and sources</a></div></details>';
+  const related=watchItems.filter(item=>item&&item.publicAnswer?.answer&&typeof item.title==='string'&&/^[a-z0-9-]+$/.test(item.slug||'')&&/^\d{4}-\d{2}-\d{2}$/.test(item.asOf||'')&&(label==='Regional news'||item.subjects?.some(s=>subjectsByGroup[label]?.includes(s)))).sort((a,b)=>b.asOf.localeCompare(a.asOf)||a.slug.localeCompare(b.slug)).slice(0,2).map(item=>'<a href="/v2/now.html#issue-'+esc(item.slug)+'">'+esc(item.title)+' <span class="micro">('+esc(item.asOf)+')</span></a>').join('');
+  const panel='<details class="qp-tile-suggestions"><summary><span aria-hidden="true">✨</span> Explore more: '+esc(label)+'</summary><div class="qp-tile-suggestion-links">'+links+related+'<a href="/v2/records-access.html"><span aria-hidden="true">📂</span> Find original records and sources</a></div></details>';
   html=html.slice(0,end)+panel+html.slice(end);
  }
  return html;
@@ -175,7 +177,7 @@ function arrangeResidentSubjects(html){
  return html;
 }
 
-export function projectHomepage(input,entries){
+export function projectHomepage(input,entries,watchItems=[]){
  const order=new Map(entries.map(e=>[e.slug,e.order]));
  if(order.size!==26)throw Error('Expected 26 stable catalog entries');
  let html=input.replace(/<body>/,'<body id="home">')
@@ -214,7 +216,11 @@ export function projectHomepage(input,entries){
  if(!html.includes(firstStory))throw Error('Missing first story anchor');
  html=html.replace(firstStory,()=>financeFeature+firstStory);
  const compactRRR=rrrTile.replace('Ask Q · KOS · Prompt Builder','Find out more').replace('Ask anything about Pueblo','Have a question?').replace('Get the available research, findings, context, calculations and supporting sources in one answer. No need to browse the site first.','Explore our published research in your own words.');
- html=html.replace(promptAnchor,()=>compactRRR+promptAnchor);
+ const questions=[...new Set(entries.map(e=>e.question).filter(q=>typeof q==='string'&&q.trim()))];
+ const currentQuestions=[...new Set(watchItems.filter(i=>i?.publicAnswer?.answer&&typeof i.title==='string').map(i=>i.title))].slice(0,10);
+ const group=(label,qs)=>qs.length?'<optgroup label="'+esc(label)+'">'+qs.map(q=>'<option value="'+esc(q.slice(0,180))+'">'+esc(q)+'</option>').join('')+'</optgroup>':'';
+ const dynamicRRR=compactRRR.replace('</optgroup></select>','</optgroup>'+group('All topic starting points',questions)+group('Current dated research',currentQuestions)+'</select>');
+ html=html.replace(promptAnchor,()=>dynamicRRR+promptAnchor);
  html=html.replace(/<form id="ask-q-inline"[^>]*>[\s\S]*?<\/form>/,'');
  html=html.replace('Ask about anything in the Pueblo region','Find a story').replace('Can’t find your question in the tiles? Ask Q Pueblo directly or search the full subject list. You do not have to learn our research terminology.','Filter the illustrated subjects or browse the complete library.');
  html=html.replace('Use Ask Q for an answer, or explore the subjects below.','Start with a story that interests you. You can always ask a question or explore the original records.');
@@ -234,7 +240,7 @@ export function projectHomepage(input,entries){
  const contactTiles=contacts.map(([title,desc,subject,art,guide],i)=>'<details class="subject-tile story-entry qp-contact-tile"><summary class="tile-body"><img class="qp-contact-picture" src="/assets/subject-icons/'+art+'.webp" alt="" width="192" height="192" loading="lazy" decoding="async"><strong class="tile-title">'+title+'</strong><span class="tile-question">'+contactQuestions[i]+'</span></summary><div class="qp-contact-guide"><p>'+desc+'</p><p>'+guide+'</p><p>Send public information only. Review your message before sending.</p><p class="micro">To: <span class="qp-contact-address">Q10pueblo@gmail.com</span></p><label>Subject<input class="qp-contact-subject" type="text" maxlength="160" value="'+esc(subject)+'"></label><label>Your editable message<textarea class="qp-contact-message" rows="7" maxlength="3000">Hello Q Pueblo,&#10;&#10;[Topic or page link]&#10;&#10;[My question, information or suggestion]&#10;&#10;Thank you.</textarea></label><div class="qp-contact-actions"><button type="button" class="qp-contact-copy">Copy message</button><a class="qp-contact-mail" href="mailto:Q10pueblo@gmail.com?subject='+encodeURIComponent(subject)+'">Open email app</a></div><p class="qp-contact-status micro" role="status">Edit the draft, then copy it or open your email app. Nothing is sent here.</p></div></details>').join('');
  html=html.replace('</main>',()=>'<section class="section wrap" id="contact-pueblo" aria-labelledby="contact-pueblo-title"><h2 id="contact-pueblo-title">Connect, ask &amp; contribute</h2><p>Help improve Q Pueblo or ask for more information. Choose a tile to prepare an editable message. Copy it to your email service or open your email app when ready.</p><div class="qp-community-grid qp-contact-grid">'+contactTiles+'</div><p class="micro">Email: Q10pueblo@gmail.com. Ordinary email is not anonymous or confidential. Please share public information only. Contributions are reviewed before publication; a response is not guaranteed.</p><p class="qp-contact-directory-links"><a href="/v2/contact-directory.html">Find public email contacts and prepare a message</a> · <a href="/v2/who-what.html">Browse local organizations</a> · <a href="/v2/records-access.html">Request public records</a></p></section></main>');
  html=html.replace('</head>','<script defer src="/v2/rrr-entry.js"></script></head>');
- html=arrangeResidentSubjects(organizeHomepage(addResearchSuggestions(polishResearchEntrances(html))));
+ html=arrangeResidentSubjects(organizeHomepage(addResearchSuggestions(polishResearchEntrances(html),watchItems)));
  html=html.replace('<h3>3. Take it anywhere</h3>','</div><div class="qp-prompt-panel qp-prompt-use"><h3>3. Take it anywhere</h3>');
  const keywords={},items=[];
  html=html.replace(/<a\b[^>]*\bdata-entry-card\b[^>]*>[\s\S]*?<\/a>/g,card=>{
