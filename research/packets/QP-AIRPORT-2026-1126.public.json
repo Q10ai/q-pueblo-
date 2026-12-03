@@ -1,0 +1,251 @@
+{
+  "schema": "qp.research.packet.v1",
+  "id": "QP-AIRPORT-2026-1126",
+  "version": "1.3.0",
+  "asOf": "2026-12-03",
+  "state": "SOURCE_INTEGRATED_DEPLOYMENT_PENDING",
+  "canonical": {
+    "paper": "paper:pueblo-airport-hangar-2026-11-26",
+    "story": "/v2/research/pueblo-airport-hangar-2026-11-26.html",
+    "download": "/v2/research/pueblo-airport-hangar-2026-11-26.txt",
+    "registry": "public/v2/research-papers.v1.json"
+  },
+  "abstract": "Pueblo budgeted $1.70 million in General Fund support for airport operations in 2026, 71% of Fund 540 operating revenue. The mayor’s estimated additional hangar rent of $312,449 annually would offset only 18.4% of that transfer, all else equal. Personnel costs rose 138% between 2023 actuals and the 2026 budget while the staffing schedule remained at 14 positions. The separate federal airline award, airport capital funding and regional economic impact require separate accounting. Final R11 lease terms, court disposition, market appraisal and actual legal payments remain unverified.",
+  "sourceCount": 40,
+  "sources": [
+    {
+      "title": "November 23 agenda, R11",
+      "url": "https://govmeet.us/meeting/1730489"
+    },
+    {
+      "title": "October 26 meeting reporting",
+      "url": "https://coloradorecord.org/pueblo/meetings/2193a8e5-fde8-4843-a5d7-2b4d0c0c68eb"
+    },
+    {
+      "title": "Colorado Pilots Association",
+      "url": "https://coloradopilots.org/advocacy-and-safety/kpub/"
+    },
+    {
+      "title": "2008 city resolution",
+      "url": "https://docs.pueblo.us/WebLink/DocView.aspx?dbid=0&id=13716&repo=Pueblo"
+    },
+    {
+      "title": "federal docket mirror",
+      "url": "https://dockets.justia.com/docket/colorado/codce/1:2026cv00260/250919"
+    },
+    {
+      "title": "October 13 reversal of Resolution 16441",
+      "url": "https://coloradorecord.org/pueblo/meetings/401ee4d9-b897-4966-aacf-9b6ef98850b7"
+    },
+    {
+      "title": "October 5 work-session agenda",
+      "url": "https://puebloco.portal.civicclerk.com/event/1653/overview"
+    },
+    {
+      "title": "City Charter",
+      "url": "https://www.pueblo.us/DocumentCenter/View/21743/CityCharter"
+    },
+    {
+      "title": "grant assurances",
+      "url": "https://www.faa.gov/airports/aip/grant_assurances"
+    },
+    {
+      "title": "compliance manual",
+      "url": "https://www.faa.gov/airports/resources/publications/orders/compliance_5190_6"
+    },
+    {
+      "title": "hangar-use guidance",
+      "url": "https://www.faa.gov/airports/airport_compliance/hangar_use"
+    },
+    {
+      "title": "complaint routes",
+      "url": "https://www.faa.gov/airports/airport_compliance/complaints"
+    },
+    {
+      "title": "14 CFR 16.21",
+      "url": "https://www.law.cornell.edu/cfr/text/14/16.21"
+    },
+    {
+      "title": "October 5 local investigative reporting",
+      "url": "https://hartbeatofthecity.substack.com/p/pueblos-airport-legal-bill-exceeds-half-a-million-dollars"
+    },
+    {
+      "title": "2025 Colorado aviation impact study",
+      "url": "https://www.coloradoaviationsystem.com/wp-content/uploads/2025/05/2025-CEIS-Final-Report_052225_accessible.pdf"
+    },
+    {
+      "title": "Heber City, Utah (2023)",
+      "url": "https://www.kpcw.org/heber-city/2023-07-06/ok3-air-heber-city-settle-lawsuit-reach-50-year-partnership-agreement"
+    },
+    {
+      "title": "Cottonwood, Arizona",
+      "url": "https://crp.trb.org/acrplrd21/minch-v-cottonwood-municipal-airport-no-16-17-05/"
+    },
+    {
+      "title": "Van Nuys, California (2005)",
+      "url": "https://www.latimes.com/archives/la-xpm-2005-jan-11-me-vannuys11-story.html"
+    },
+    {
+      "title": "Adams County, Colorado",
+      "url": "https://crp.trb.org/acrplrd21/dr-douglas-haynes-v-board-of-county-commissioners-of-adams-county-colorado/"
+    },
+    {
+      "title": "Clarion County, Pennsylvania",
+      "url": "https://crp.trb.org/acrplrd21/david-e-mealy-et-al-v-clarion-county-airport-authority-no-16-18-06-2/"
+    },
+    {
+      "title": "St. Clair, Missouri",
+      "url": "https://crp.trb.org/acrplrd21/jim-de-vries-et-al-v-city-of-st-clair-missouri-no-16-12-07/"
+    },
+    {
+      "title": "Centennial Airport, Colorado (2009)",
+      "url": "https://law.justia.com/cases/federal/district-courts/colorado/codce/1%3A2008cv01774/108965/14/"
+    },
+    {
+      "title": "Ogden, Utah (2023)",
+      "url": "https://www.ogdencity.gov/DocumentCenter/View/23908/FORM---Addendum-of-Private-Hangar-Lease---Settlement--Final-00103431xA467D-February-16-2023"
+    },
+    {
+      "title": "2024 legislative audit",
+      "url": "https://le.utah.gov/interim/2024/pdf/00002002.pdf"
+    },
+    {
+      "title": "Boulder, Colorado",
+      "url": "https://bouldercolorado.gov/services/airport-hangar-and-tie-down-leasing"
+    },
+    {
+      "title": "Grand County, Colorado",
+      "url": "https://www.co.grand.co.us/1553/Hangars"
+    },
+    {
+      "title": "Steamboat Springs, Colorado (1998)",
+      "url": "https://law.justia.com/cases/colorado/court-of-appeals/1998/96ca1669-0.html"
+    },
+    {
+      "title": "Denver-area airport dispute (2026)",
+      "url": "https://aopa.org/news-and-media/all-news/2026/july/30/denver-pilots-fight-hangar-rent-hike-in-court"
+    },
+    {
+      "title": "City of Pueblo Mayor’s Mixtape, episode 75, October 14, 2026, transcript",
+      "url": "https://www.buzzsprout.com/2455789/episodes/19962251-the-mayor-s-mixtape-episode-75?t=0"
+    },
+    {
+      "title": "October 13 meeting, secondary transcript and summary",
+      "url": "https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-10-14-6ad2667f1872a4be43baa259"
+    },
+    {
+      "title": "November 23 meeting, secondary transcript and summary",
+      "url": "https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-11-24-6b089b4e9df5e35570e80173"
+    },
+    {
+      "title": "Airport dispute, secondary meeting issue index",
+      "url": "https://coloradorecord.org/pueblo/issues/airport-hangar-dispute-and-legal-costs"
+    },
+    {
+      "title": "AVweb aviation industry reporting, December 1, 2026",
+      "url": "https://avweb.com/aviation-news/pueblo-mayor-vetoes-airport-hangar-leases/"
+    },
+    {
+      "title": "Official November 23 Council agenda and attachment index, item R11",
+      "url": "https://puebloco.portal.civicclerk.com/event/1691/files"
+    },
+    {
+      "title": "Official City Council recording archive and upcoming sessions",
+      "url": "https://pueblo.granicus.com/ViewPublisher.php?view_id=4"
+    },
+    {
+      "title": "City of Pueblo 2026 adopted budget, F-7–F-8, revenue and expense detail",
+      "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5351#page=100"
+    },
+    {
+      "title": "U.S. DOT Order 2025-3-7, Pueblo Essential Air Service, Appendix C award terms",
+      "url": "https://downloads.regulations.gov/DOT-OST-1999-6589-0206/attachment_1.pdf"
+    },
+    {
+      "title": "FAA airport closure compliance guidance CGL 2022-1",
+      "url": "https://www.faa.gov/airports/airport_compliance/compliance_guidance/cgl-2022-01-permanant-airport-closures"
+    },
+    {
+      "title": "FAA Airport Investment Partnership Program",
+      "url": "https://www.faa.gov/airports/airport_compliance/privatization"
+    },
+    {
+      "title": "City 2026 adopted budget F-6–F-9: airport fund group, personnel and capital",
+      "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5351#page=99"
+    }
+  ],
+  "measures": {
+    "municipal": {
+      "year": 2026,
+      "basis": "adopted budget",
+      "fund540Revenue": 2391525,
+      "generalFundTransfer": 1697809,
+      "otherFund540Revenue": 693716,
+      "airportGroupTotal": 2602525,
+      "aviationGrants": 195000,
+      "passengerFacility": 16000,
+      "authorizedPositionsByYear": {
+        "2023": 14,
+        "2024": 14,
+        "2025": 14,
+        "2026": 14
+      },
+      "transferByYear": {
+        "2023": 828966,
+        "2024": 1627749,
+        "2025": 1740088,
+        "2026": 1697809
+      },
+      "personnelByYear": {
+        "2023": 623569,
+        "2024": 1392948,
+        "2025": 1319271,
+        "2026": 1484823
+      },
+      "yearBasis": {
+        "2023": "actual",
+        "2024": "actual",
+        "2025": "projected",
+        "2026": "adopted"
+      }
+    },
+    "hangar": {
+      "basis": "mayor estimate, derived gross comparison",
+      "proposedAnnual": 18366.6,
+      "marketAnnual": 330815.88,
+      "differenceAnnual": 312449.28,
+      "horizonYears": 14,
+      "differenceTotal": 4374289.92,
+      "actualNetLoss": null
+    },
+    "federal": {
+      "basis": "DOT award annual rates; not actual payments",
+      "start": "2025-04-01",
+      "end": "2027-03-31",
+      "year1": 6449526,
+      "year2": 6836498
+    },
+    "economic": {
+      "basis": "CDOT modeled 2023 activity, not fiscal receipts",
+      "jobs": 838,
+      "payroll": 60766000,
+      "valueAdded": 118487000,
+      "businessRevenue": 226095000
+    }
+  },
+  "openEvidence": [
+    "AIR-01",
+    "AIR-02",
+    "AIR-03",
+    "AIR-04",
+    "AIR-05",
+    "AIR-06",
+    "AIR-07",
+    "AIR-08",
+    "AIR-09",
+    "AIR-10"
+  ],
+  "recordRequestsSubmitted": false,
+  "twinActivation": false,
+  "previousCommit": "2daa2edf1ec8383b36fc3450f52a3a10892c8242"
+}

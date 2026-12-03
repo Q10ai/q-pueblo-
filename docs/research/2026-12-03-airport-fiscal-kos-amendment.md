@@ -1,0 +1,46 @@
+# December 3 airport research integration
+
+Owner requested absorption and publication in the existing airport investigation; Black Hills expressly excluded. This is source integration, not independent editorial certification or deployment evidence. Prior production receipt remains in December 2 continuity record. New text/HTML/Ask Q paper are updated atomically. Source cutoff December 3. See report for evidence gaps. Next gates: exact CI, fresh production rollback verification, protected release authorization and readback; do not mark published until verified.
+
+DECEMBER 3, 2026 — AIRPORT-WIDE FISCAL AND PUBLIC RESPONSE UPDATE
+
+Airport finances beyond the hangars
+
+The City of Pueblo adopted budget, pages F-7 and F-8, distinguishes actuals (2023–2024), projected actuals (2025) and appropriations (2026). General Fund transfers: 2023 $828,966; 2024 $1,627,749; 2025 projected $1,740,088; 2026 budget $1,697,809. The 2026 transfer is 104.8% above 2023, not a measure of actual 2026 spending. Total 2026 airport-fund budgeted revenue is $2,391,525; other revenue $693,716; General Fund share 70.99%. The separate 2024 capital improvement transfer was $38,073. Source: adopted budget F-7.
+
+2026 budget expenses: wages $996,318; benefits $488,505; operations $891,179; debt service $15,523; capital outlay in this operating schedule $0. Wages and benefits together $1,484,823 (62.1% of total), compared with $623,569 in 2023, an increase of $861,254 (138.1%). Operating expenses increased from $868,337 to $891,179. Electricity $402,070; administrative services $214,316; insurance $43,976; fleet repair $42,000; repairs and maintenance $36,350; contract services $35,312. These are airport-wide figures, not hangar-specific obligations. Determine staffing changes, allocations, scope and safety requirements before attributing causes. Capital projects and legal defense may be separately budgeted. Source: F-8.
+
+At constant 2026 transfers, a 14-year illustration is $23,769,326. If the entire $312,449.28 incremental annual hangar rent is collected and reduces the transfer dollar for dollar, the remaining annual transfer is $1,385,359.72; 14-year remaining transfer $19,395,036.08. Increment offsets 18.4%, not the whole subsidy. This is nominal arithmetic, not a forecast; reconcile existing hangar revenue, incremental costs and rent baseline to avoid double counting. The adopted budget has $65,000 in hangar rental across the airport, not necessarily the disputed leases alone.
+
+Public responses and lease negotiation crosswalk
+
+Nine supplied screenshots from the airport discussion, received December 3, are partial social-media records, not an authenticated complete thread or a representative public-opinion sample. A comment attributed to Mayor Heather Graham states city ownership dates from construction, the city prevailed in the litigation, and its litigation expenditure protects public assets. Another attributed response distinguishes her earlier proposal (no subleasing, one transfer) from the revised Council agreement (multiple transfers). A resident disputes the economic value of litigation and maintenance responsibility; another claims staff supported the final agreement; another questions veto stamping; another argues the full airport should face the same fiscal scrutiny; supportive comments welcome the mayor's responses. Treat these as attributed positions and research signals, not legal findings, public consensus or proof of anyone's motives.
+
+City title, who paid for construction, contractual occupancy rights and maintenance responsibility are independent dimensions. The administration's earlier support does not establish support for the final version. Compare the October 14 podcast, original administration draft, R11 final redlines, staff recommendation and recorded vote. The reported appeal and $700,000 in paid fees are unverified: obtain state docket, orders, notice of appeal and actual payment ledger. A screenshot of a veto letter or stamp does not establish defective filing; obtain signed ordinance, veto notice, receipt date and clerk's procedural record. December 14 remains an anticipated meeting, not a verified override agenda or result. No private account details or raw screenshots republished.
+
+Federal airline support and economic impact
+
+DOT Order 2025-3-7 selected Denver Air Connection for April 1, 2025–March 31, 2027, with annual subsidy rates $6,449,526 and $6,836,498 and 12 weekly round trips to Denver. This is a federal carrier award, not city airport revenue or a verified payment total. Verify later orders, actual payments, completion rates, passenger counts and the next award before extrapolating. The city 2026 budget plus the second-year federal annual award is an illustrative $8,534,307 comparison of different funding periods and recipients, not consolidated audited cash spending.
+
+CDOT's 2025 aviation study estimates Pueblo's airport supported 838 jobs, $60.766 million in payroll, $118.487 million in value added and $226.095 million in business revenue, based on 2023 activity. These modeled economic impacts are not airport profit, public revenue or net social benefit. Do not sum payroll, value added and business revenue or attribute all airport activity to subsidized passenger flights or hangar leases. Separate aviation training, military, general aviation, industrial businesses and commercial passenger activity; verify the degree of dependence and plausible substitution.
+
+Operating alternatives and legal gates
+
+Compare continued municipal operation with cost-center accounting; revised hangar leases and documented cost recovery; contracted operations with public oversight; a regional governance agreement; private investment or long-term concession; reduced commercial service with general aviation preserved; and closure or relocation. Compare local fiscal cash flow, federal cost, access, service quality, employment, environmental liabilities, continuity, capital renewal, enforceable rights and contractual transition costs on a common horizon. No scenario is selected or forecast. FAA assurances may survive asset transfers; federally obligated airport closure can require FAA release, repayment or other conditions, and FAA evaluates civil-aviation benefits. Private management does not automatically remove obligations. Check Pueblo-specific grant agreements and property conveyances before treating any alternative as legally feasible.
+
+Model municipal net cash flow per alternative as operating receipts + eligible external grants + recoveries − operating costs − capital renewal − legal and transition costs, with restricted funds segregated. Discount consistent nominal cash flows; separate sunk costs, common costs and incremental future costs. Evaluate regional economic effects separately, including displacement and accessibility. No verified full lifecycle model, appraisal, grant ledger or alternatives study was obtained.
+
+KOS evidence register and accountable records
+
+City Finance: 2023–2026 fund trial balances, amended budget, actual transfers, staffing allocations, legal payments and liabilities; Airport: asset condition, lease inventory, vacancy, appraisal assumptions, operating statistics, cost allocation, capital improvement plan and grants; City Clerk: signed R11/Ordinance 11323, draft comparison, staff paper, veto filing, roll call and override disposition; City Attorney and courts: original agreement and amendments, possession orders, case identifiers, appeal status, fee award and publicly releasable invoices; Building and Fire: inspections and cure notices; DOT/FAA: carrier orders, performance and payments, federal grant and property obligations; CDOT: economic-impact methodology and aviation activity. Request existing segregable public records with fee notice in advance. No request submitted or paid retrieval attempted. These records remain open, not evidence of misconduct.
+
+Evidence cutoff December 3, 2026. Primary budget pages visually checked; federal award and CDOT technical report text checked, page image retrieval unavailable. Social comments attributed to supplied partial screenshots, not independently authenticated. Refresh Council and court status at the next documented action; budget when actuals/amendments appear; federal service at new award or amended order; economic impact at the next study. Preserve the November 30 and December 2 editions and append corrections.
+
+Sources
+City of Pueblo 2026 adopted budget, F-7–F-8, revenue and expense detail: https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5351#page=100
+U.S. DOT Order 2025-3-7, Pueblo Essential Air Service, Appendix C award terms: https://downloads.regulations.gov/DOT-OST-1999-6589-0206/attachment_1.pdf
+CDOT 2025 Colorado Aviation Economic Impact Study, technical report: https://www.coloradoaviationsystem.com/wp-content/uploads/2025/05/2025-CEIS-Final-Report_052225_accessible.pdf
+FAA grant assurances: https://www.faa.gov/airports/aip/grant_assurances
+FAA airport closure compliance guidance CGL 2022-1: https://www.faa.gov/airports/airport_compliance/compliance_guidance/cgl-2022-01-permanant-airport-closures
+FAA Airport Investment Partnership Program: https://www.faa.gov/airports/airport_compliance/privatization
+
