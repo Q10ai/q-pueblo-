@@ -1,7 +1,23 @@
 // Public reading language only. Keep source evidence, IDs, URLs, model logic and private engineering records unchanged.
 import fs from 'node:fs';
 import path from 'node:path';
-const replacements=[
+const displayReplacements=[
+ [/\bEE\s*\/\s*T2Y\b/g,'Costs and long-term value'],
+ [/\bT2Y\s*\/\s*EE\b/g,'Long-term value and costs'],
+ [/\bEE\s*\/\s*EH\b/g,'Costs and downstream effects'],
+ [/\bLL\s*\/\s*RX\s*\/\s*LEAP\b/g,'Lessons, alternatives and next steps'],
+ [/\bQified source-bounded answer brief\b/g,'Research summary'],
+ [/\bQ Pueblo’s research scope includes\b/g,'Q Pueblo has not yet completed'],
+ [/Completion is not established by this edition\./g,''],
+ [/Earlier public edition; exact date in text/g,'Earlier research; exact date not established here'],
+ [/Preserved earlier public research or educational reading\. Original dates and limitations apply; tools are not activated by the text edition\./g,'Earlier research. Original dates and limitations apply.'],
+ [/Exact earlier public educational or cultural research chapter; original claims and source boundaries retained\. Not reverified\./g,'Earlier reading; sources have not been checked again.'],
+ [/\bLegacy Learning links\b/g,'Studying history connects'],
+ [/\bHistory of Histories\b/g,'local history'],
+ [/\bFindings and analysis from our research\b/g,'What we know'],
+
+];
+const archiveReplacements=[
  [/Aspen Acres:\s*Beyond the Fire/gi,'Aspen Acres Fire — Recovery and Regional Impact'],
  [/How Q10 and AI perspectives evolved/g,'Lessons for disaster preparedness and information reliability'],
  [/AI learning history/g,'Disaster preparedness and information lessons'],
@@ -48,7 +64,10 @@ const replacements=[
  [/Earlier edition and research notes \(historical\)/g,'Earlier research'],
  [/Pueblo entry \d+ of 26 · Source edition /g,'Research updated '],
 ];
-export function cleanPublicText(value){let s=String(value);for(const [re,to] of replacements)s=s.replace(re,to);return s;}
+function applyReplacements(value,rules){let s=String(value);for(const [re,to] of rules)s=s.replace(re,to);return s;}
+// Keep the established archived/download text projection byte-identical; new language changes are display only.
+export function cleanArchiveText(value){return applyReplacements(value,archiveReplacements);}
+export function cleanPublicText(value){return applyReplacements(cleanArchiveText(value),displayReplacements);}
 export function cleanPublicHtml(html){
  // Do not alter executable scripts, styles, form logic, links or structural identifiers.
  html=html.replace(/<details\b[^>]*>\s*<summary>How many public records are included\?<\/summary>[\s\S]*?<\/details>/gi,'');
@@ -61,7 +80,7 @@ export function cleanPublicHtml(html){
 }
 const displayFields=new Set(['title','displayTitle','abstract','text','description','summary','lead','answer','impact','unknown','story','facts','stateLabel','label','heading','keywords','timeline','finding','findings','note','notes','method','methods','context','change','lesson','body']);
 function projectJson(value,field=''){
- if(typeof value==='string')return displayFields.has(field)?cleanPublicText(value):value;
+ if(typeof value==='string')return field==='text'?cleanArchiveText(value):displayFields.has(field)?cleanPublicText(value):value;
  if(Array.isArray(value))return value.map(x=>projectJson(x,field));
  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,projectJson(v,k)]));
  return value;
@@ -78,7 +97,7 @@ export function projectPublicLanguage({stageRoot,read,write}){
    if(!/^v2\/(?:research\/(?:aspen-acres-packets\.v1|knowledge-editions\.v1)|library-index\.v1|research-papers\.v1)\.json$/.test(route))continue;
    const parsed=JSON.parse(before),clean=projectJson(parsed);
    if(JSON.stringify(parsed)!==JSON.stringify(clean))after=JSON.stringify(clean,null,2)+'\n';
-  }else if(/^v2\/research\/(?:aspen-acres(?:-packets\/[^/]+)?|aspen-packets\/[^/]+|knowledge-editions\/[^/]+|data-centers-2026-11-30|project-falcon-2026-11-24)\.(?:txt|md)$/.test(route))after=cleanPublicText(before);
+  }else if(/^v2\/research\/(?:aspen-acres(?:-packets\/[^/]+)?|aspen-packets\/[^/]+|knowledge-editions\/[^/]+|data-centers-2026-11-30|project-falcon-2026-11-24)\.(?:txt|md)$/.test(route))after=cleanArchiveText(before);
   if(after!==before){write(route,after);changed.push(route);}
  }
  // Internal audit summary goes to CI logs, not public pages.

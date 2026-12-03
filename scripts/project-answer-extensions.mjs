@@ -42,7 +42,7 @@ export function ownResearchLanguage(html){
    changed++;
    const nouns={reconcile:'reconciliation of',retrieve:'retrieval of',trace:'tracing of',obtain:'acquisition of',reconstruct:'reconstruction of',itemize:'itemization of',audit:'audit of',compare:'comparison of',verify:'verification of',confirm:'confirmation of',evaluate:'evaluation of',establish:'establishment of',track:'tracking of',examine:'examination of',request:'request for'};
    const subject=nouns[m[1].toLowerCase()]+' '+m[2].replace(/[.!?]+$/,'');
-   return (sentence.match(/^\s*/)?.[0]||'')+'Q Pueblo’s research scope includes '+subject+'. Completion is not established by this edition.';
+   return (sentence.match(/^\s*/)?.[0]||'')+'Q Pueblo has not yet established the results of '+subject+'.';
   }).join('');
   return '<'+tag+attrs+'>'+revised+'</'+tag+'>';
  });
@@ -97,16 +97,16 @@ export function projectAnswerExtensions({stageRoot,read,write,graph,sourceRoot})
   const productPath='v2/research/answer-products/'+route.replace(/\.html$/,'').replace(/[^a-z0-9-]/g,'-')+'.txt';
   const canProduct=Boolean(findings);
   if(canProduct){products++;
-   const body=[title,'Qified source-bounded answer brief',findings,'Research edition: '+(exact?.edition||'2026-11-27 synthesis of earlier dated records'),'No new live research or independent verification.',...refs.map(r=>r.title+' — '+r.url),...entityRows.map(e=>e.entity.name+' | '+e.role+' | '+e.issue),...relatedPapers.map(p=>p.title+' — '+p.url),...res.map(r=>r.title+' — '+r.url)];
+   const body=[title,'Research summary',findings,'Research edition: '+(exact?.edition||'2026-11-27 synthesis of earlier dated records'),'No new live research or independent verification.',...refs.map(r=>r.title+' — '+r.url),...entityRows.map(e=>e.entity.name+' | '+e.role+' | '+e.issue),...relatedPapers.map(p=>p.title+' — '+p.url),...res.map(r=>r.title+' — '+r.url)];
    write(productPath,body.join('\n\n')+'\n');
   }
   const more=(label,body)=>'<details class="qp-reader-more"><summary>'+esc(label)+'</summary>'+body+'</details>';
   const blocks=[
-   '<section class="qp-knowledge-reading" id="qp-answer-extensions"><h2>Explore this story further</h2>',
+   '<section class="qp-knowledge-reading qp-story-depth" id="qp-answer-extensions"><h2>Sources, related stories and deeper research</h2>',
    (originals.length&&!findingsBlock&&!exact?'<h3>What we know</h3>'+originals.map(p=>'<p>'+esc(p.edition+' — '+p.abstract)+'</p>').join(''):''),
    (entityRows.length||issueRows.length?more('Who is involved?', '<p>These dated connections do not establish legal responsibility.</p>'+list(entityRows.map(e=>href(record('entity',e.id),e.entity.name)+' — '+esc(e.role||'role unconfirmed')+'; '+esc(e.issue)))+list(issueRows.map(i=>href(record('connected',i.id),i.title)+' — '+esc(i.state||'status not established')))):''),
-   more('Sources and evidence',refs.length?list(refs.map(r=>href(r.url,r.title))):'<p>No original source has been linked here yet.</p>'),
-   (relatedPapers.length?more('Related stories',list(relatedPapers.map(p=>href(p.url,p.title)+' — '+esc(p.abstract)))):'<p>'+href('/v2/library.html','Find more research')+'</p>'),
+   more('Sources and evidence',refs.length?list(refs.map(r=>href(r.url,r.title))):'<p>Q Pueblo has not linked an original source for this page. The responsible record holder is not established here.</p>'),
+   (relatedPapers.length?more('Related stories',list(relatedPapers.map(p=>href(p.url,p.title)))):'<p>'+href('/v2/library.html','Find more research')+'</p>'),
    (res.length?more('Helpful resources',list(res.map(r=>href(r.url,r.title)+' — '+esc(r.publisher)+'; catalog lead, not independent claim verification'))):''),
    more('Save or explore the research','<p>'+[canProduct?href('/'+productPath,'Download the available answer brief'):null,exact&&isLocal(exact.download)?href(exact.download,'Download complete authored research'):null,href(query+'#qified','Create a report or comparison')].filter(Boolean).join(' · ')+'</p>'),
    '<p>'+href('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Suggest a correction or request more information')+' — opens email.</p></section>'
