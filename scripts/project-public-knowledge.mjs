@@ -305,19 +305,30 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
   for(let i=1;i<=subject.subtopics.length;i++){
    const key=subject.slug+':'+i,target=topicMap.get(key),rows=perTopic.get(key)||[];
    if(!rows.length)continue;topicCount++;
-   const cards=rows.map(({record:r,targets,primary})=>{
+   // Exact topic chapters first; whole-page directories are background, not a substitute.
+   const priority=x=>x.record.sourceKind==='preserved-public-chapter'?0:x.record.sourceKind==='gap-closure-research'?1:x.record.sourceKind==='supplemental-public-reading'?4:x.targets[0]===key?2:3;
+   const ordered=rows.slice().sort((a,b)=>priority(a)-priority(b));
+   const specific=ordered.filter(x=>x.record.sourceKind==='preserved-public-chapter');
+   const duplicateBackground=x=>x.record.sourceKind==='supplemental-public-reading'&&specific.some(y=>y.record.abstract===x.record.abstract||y.record.originalRoute.split('#')[0]===x.record.originalRoute);
+   const cards=ordered.map(x=>{
+    const {record:r,targets,primary}=x;
     const exact='/v2/kos/ask.html?q='+encodeURIComponent(r.title.slice(0,180))+'&amp;record='+encodeURIComponent(r.id);
     const main=primary&&targets[0]===key;
     const ref=main?' id="knowledge-'+esc(r.id.replace(/^paper:/,''))+'"':'';
-    const detail=main?'<details><summary>Read the complete available research edition</summary><div class="qp-authored-body">'+esc(r.text)+'</div></details>':'';
-    const original=r.originalRoute?'<a href="'+esc(r.originalRoute)+'">Earlier source edition</a> · ':'';
-    return '<div class="qp-knowledge-reading"'+ref+'><h4>'+esc(r.title)+'</h4><p class="micro">'+esc(r.edition)+' · '+esc(r.status)+'</p><p class="qp-story-summary"><strong>Abstract.</strong> '+esc(r.abstract)+'</p>'+detail+'<p class="qp-knowledge-actions">'+(main?'':'<a href="'+esc(r.url)+'">Complete research</a> · ')+original+'<a href="'+esc(r.download)+'" download>Download research</a> · <a href="'+exact+'">Open exact finding in KOS</a></p></div>';
+    const original=r.originalRoute?'<a href="'+esc(r.originalRoute)+'">Original reading</a> · ':'';
+    const actions='<p class="qp-knowledge-actions">'+original+'<a href="'+esc(r.download)+'" download>Download research</a> · <a href="'+exact+'">Find this exact record</a></p>';
+    const sources=[...new Map((r.sources||[]).filter(x=>publicURL(x.url)).map(x=>[x.url,x])).values()].slice(0,5);
+    const links=sources.length?'<p class="qp-reading-sources"><strong>Sources:</strong> '+sources.map(x=>'<a href="'+esc(x.url)+'">'+esc(x.title&&x.title!==x.url?x.title:new URL(x.url).hostname)+'</a>').join(' · ')+'</p>':'';
+    const meta='<p class="micro qp-reading-edition"><strong>Research date and status:</strong> '+esc(r.edition)+' · '+esc(r.status)+'</p>';
+    if(duplicateBackground(x))return '<div class="qp-knowledge-reading qp-related-reading"'+ref+'><h4>'+esc(r.title)+'</h4><details class="qp-reading-depth"><summary>Read the broader research</summary><p class="qp-story-summary">'+esc(r.abstract)+'</p>'+(main?'<div class="qp-authored-body">'+esc(r.text)+'</div>':'<p><a href="'+esc(r.url)+'">Read the full research</a></p>')+links+meta+actions+'</details></div>';
+    const depth=main?'<details class="qp-reading-depth"><summary>Read the complete research</summary><div class="qp-authored-body">'+esc(r.text)+'</div>'+meta+actions+'</details>':'<p class="qp-reading-direct"><a href="'+esc(r.url)+'">Read the full story</a></p><details class="qp-reading-depth"><summary>Research dates and downloads</summary>'+meta+actions+'</details>';
+    return '<div class="qp-knowledge-reading qp-answer-first"'+ref+'><h4>'+esc(r.title)+'</h4><p class="qp-story-summary">'+esc(r.abstract)+'</p>'+links+depth+'</div>';
    }).join('');
    const marker='<article id="'+target.anchor+'" class="kos-topic-panel"><h3>'+esc(target.title)+'</h3>';
    // Entity spelling in existing HTML can differ; use exact anchor and heading span.
    const re=new RegExp('(<article id="'+target.anchor+'" class="kos-topic-panel"><h3>[\\s\\S]*?<\\/h3>)');
    assert(re.test(html),'Missing exact insertion anchor '+target.anchor);
-   html=html.replace(re,(_match,heading)=>heading+'<div class="qp-knowledge-stack" data-knowledge-topic="'+esc(key)+'"><h4 class="qp-knowledge-kicker">Findings and analysis from our research</h4>'+cards+'</div>');
+   html=html.replace(re,(_match,heading)=>heading+'<div class="qp-knowledge-stack" data-knowledge-topic="'+esc(key)+'">'+cards+'</div>');
    rendered+=rows.length;
   }
   write(file,html);

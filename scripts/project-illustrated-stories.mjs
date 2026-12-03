@@ -36,26 +36,18 @@ export function compressReading(html,route){
  for(const m of [...forms,...helps])html=html.replace(m[0],'');
  return html.replace('</main>','<details class="qp-reading-question"><summary>Ask a question about this story</summary>'+forms[0][0]+(helps[0]?.[0]||'')+'</details></main>');
 }
-// A compact editorial thumbnail accompanies the first occurrence of a reading on a page.
- // Repeated cross-references remain text-only; no new artwork or document claims.
-export function editorialReadings(html,route){
- const seen=new Set();
- return html.replace(/(<div class="qp-knowledge-reading"[^>]*>)(<h4\b[^>]*>[\s\S]*?<\/h4>)/g,(_,open,h)=>{
-  const key=h.replace(/<[^>]+>/g,'').trim();
-  if(seen.has(key))return open+h;
-  seen.add(key);
-  return open.replace('class="qp-knowledge-reading"','class="qp-knowledge-reading qp-editorial-reading"')+art(subTheme(route,h),'qp-editorial-thumb')+h;
- });
-}
+// Reading cards are paragraphs, not a second illustrated navigation layer.
+export function editorialReadings(html,route){return html;}
 export function illustratedPage(html,route){
  if(html.includes('data-qp-illustrated-story')||!/<main\b/i.test(html)||!/<h1\b/i.test(html))return {html,heroes:0,subcategories:0};
  let heroes=0,subcategories=0;
+ const usedArt=new Set();
  // Keep heading text, IDs, anchors and reading order intact. Art is illustrative, not evidence.
  html=html.replace(/(<main\b[^>]*>[\s\S]*?)(<h1\b[^>]*>[\s\S]*?<\/h1>)/i,(_,start,heading)=>{
-  heroes++;return start+'<div class="qp-story-hero" data-qp-illustrated-story="true">'+art(theme(route,heading))+'<div class="qp-story-heading"><p class="qp-story-eyebrow">Q Pueblo · Illustrated story</p>'+heading+'<span class="qp-art-note">Concept illustration</span></div></div>';
+  const image=theme(route,heading);usedArt.add(image);heroes++;return start+'<div class="qp-story-hero" data-qp-illustrated-story="true">'+art(image)+'<div class="qp-story-heading">'+heading+'<span class="qp-art-note">Concept illustration</span></div></div>';
  });
  html=html.replace(/(<article\b[^>]*class="kos-topic-panel"[^>]*>)(<h3\b[^>]*>[\s\S]*?<\/h3>)/g,(_,open,h)=>{
-  subcategories++;return open+'<div class="qp-story-subhead">'+art(subTheme(route,h))+'<div><p class="qp-story-eyebrow">Explore this story</p>'+h+'</div></div>';
+  subcategories++;const image=subTheme(route,h),fresh=!usedArt.has(image);usedArt.add(image);return open+'<div class="qp-story-subhead'+(fresh?'':' qp-text-subhead')+'">'+(fresh?art(image):'')+'<div>'+h+'</div></div>';
  });
  if(/^v2\/kos\/[^/]+\.html$/.test(route)&&subjects[route.split('/').at(-1).slice(0,-5)]){
   html=html.replace('Extended information by subcategory','Explore the stories by topic');

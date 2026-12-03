@@ -27,10 +27,12 @@ test('ordinary reading has one optional question panel at the end',()=>{
  assert(r.indexOf('Evidence')<r.indexOf('qp-reading-question'));
 });
 
-test('editorial thumbnails accompany distinct readings without repeating imagery or changing text',()=>{
+test('reading text remains intact without duplicated decorative thumbnails',()=>{
  const card='<div class="qp-knowledge-reading"><h4>Water resources</h4><p>Preserved evidence.</p></div>';
  const html=editorialReadings(card+card,'v2/kos/water.html');
- assert.equal((html.match(/class="qp-editorial-thumb"/g)||[]).length,1);
+ assert.equal((html.match(/class="qp-editorial-thumb"/g)||[]).length,0);
  assert.equal((html.match(/Preserved evidence\./g)||[]).length,2);
- assert.match(html,/src="\/assets\/subject-icons\/water-energy.webp"/);
+ assert.equal(html,card+card);
 });
+
+test('topic headings use at most one occurrence of each decorative image per page',()=>{const src=fs.readFileSync('public/v2/kos/history.html','utf8');const r=illustratedPage(src,'v2/kos/history.html');const refs=[...r.html.matchAll(/<img class="qp-story-picture" src="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(refs).size,refs.length);assert.equal(r.subcategories,6);});

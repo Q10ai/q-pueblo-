@@ -40,7 +40,7 @@ test('public research projection preserves actual canonical and living editions 
   assert(budget.text.includes('not evidence that every appropriated dollar has been paid'));
   const energy=registry.papers.find(p=>p.id==='paper:living-energy-rates');
   assert(energy.text.includes('$26,663,479'));assert(energy.text.includes('$10.90'));
-  assert(read('v2/kos/money.html').includes('Findings and analysis from our research'));
+  assert(read('v2/kos/money.html').includes('qp-answer-first'));const hist=read('v2/kos/history.html');const area=hist.slice(hist.indexOf('id="topic-indigenous-histories"'),hist.indexOf('id="topic-early-pueblo-and-the-region"'));assert(area.indexOf('knowledge-living-chapter-indigenous-history')<area.indexOf('knowledge-living-extra-learn-pueblo'));assert(area.indexOf('qp-story-summary')<area.indexOf('qp-reading-edition'));assert(area.includes('qp-related-reading'));
   assert(read('v2/kos/money.html').includes('paper%3Acanonical-budget-2026'));
   assert(read('v2/kos/money.html').includes('$128,202,143'),'Currency values must not be interpreted as replacement tokens');
  }finally{fs.rmSync(out,{recursive:true,force:true});}
