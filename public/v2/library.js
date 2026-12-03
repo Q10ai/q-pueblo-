@@ -26,7 +26,10 @@
   const query=input.value.trim(),result=QPLibrarySearch.search(documents,query,collection.value,14);
   if(result.needsQuery){status.textContent='Ask about a local issue, person, organization, contract, or service.';return;}
   status.textContent=result.total?'Related findings and research':'No close match in the published research library. Q Pueblo has not established an answer to this question yet.';
-  if(!result.hits.length)return;
+  if(!result.hits.length){
+   const gap=el('section');gap.append(el('h2','Other ways to find what you need'),el('p','No exact answer is established here. Try another starting point or send a voluntary research request.'));
+   const links=el('ul');for(const [url,label] of [['/v2/kos/ask.html?q='+encodeURIComponent(query),'Ask Q this question'],['/v2/everyday-resources.html','Community resources'],['/v2/kos/index.html','All topics'],['/#q10-prompt-builder','Prompt Builder'],['/#contact-pueblo','Request more information']]){const li=el('li');li.append(localLink(url,label));links.append(li);}gap.append(links);root.append(gap);return;
+  }
   const best=result.hits[0];const authored=result.hits.find(x=>papers.some(p=>p.id===x.doc.id)&&x.score>=best.score-5);
   const first=(window.QPAnswerDelivery?.rank(papers,query)||[])[0]||(authored||best).doc;const paper=papers.find(p=>p.id===first.id);
   const featuredMatch=featured.find(x=>x.id===first.id);
