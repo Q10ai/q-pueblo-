@@ -50,3 +50,8 @@ Use the existing [record acquisition packet](2026-11-26-contracts-assets-record-
 
 ## Cross-system continuity
 Retain the existing paper identity and route, twelve comparative cases, seven resolution pathways, finance scenarios and source registry. Link contracts/public assets, fiscal accountability, transportation, law, governance and economic development through existing mappings; do not create parallel report identities. Use story first, optional deeper technical reading, plain language and explicit source gaps. Next public amendment should incorporate the December 1 report with attribution and primary-order caveat; no production republish merely to mark archive status. The published November 30 edition does not yet contain this new report. Apply normal source review, derived asset regeneration, exact CI, genuine release approval and readback on next public change.
+
+## December 2 follow-up integration
+- Official R11 attachment index recovered; Ordinance 11323, Schedule A and both lease templates and redlines are listed. The individual signed instruments and state court order remain unreviewed. Stable index linked in research.
+- All 35 source/index URLs (32 original plus three new) returned HTTP 200 with nonempty content in fresh link checks. This is accessibility only, not independent claim verification. No personal tenant data or temporary access URLs retained.
+- December 2 public amendment, report and exact research registry updated under the original paper ID; additional browser acceptance cases implemented, not yet run in this work session. Derived asset regeneration required before release. Production remains at the last verified revision until exact new checks, authorization and readback pass.

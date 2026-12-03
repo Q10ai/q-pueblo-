@@ -165,6 +165,23 @@ try{
  assert.notDeepEqual(water,jobs,'Distinct questions must retrieve different evidence passages');
  const readingLinks=await page.locator('#ask-kos-results a').evaluateAll(xs=>xs.filter(a=>['Read the full research paper','Read the matching information','Supporting research'].includes(a.textContent.trim())).map(a=>a.href));
  assert.equal(readingLinks.length,new Set(readingLinks).size,'Do not repeat primary/related research links');
+ // Airport-specific exact-paper answers: different questions must expose different passages.
+ const airportRecord='paper:pueblo-airport-hangar-2026-11-26';
+ const airportQuestions=['How much did the Pueblo airport hangar veto estimate in market rental revenue?','What did the October 13 Pueblo airport aviation asset defense legal funding authorization pay?','What happened to the API master lease in state court and the May possession order?'];
+ const airportPassages=[];
+ for(const question of airportQuestions){
+  await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent(question)+'&record='+encodeURIComponent(airportRecord),{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#ask-kos-results .qp-question-passage'),{},{timeout:20000});
+  const passages=await page.locator('#ask-kos-results .qp-question-passage').allTextContents();
+  assert(passages.length>0&&passages.some(t=>t.trim().length>40),'Airport question needs a substantive passage');
+  assert.equal(await page.locator('#ask-kos-results a').filter({hasText:'Read the full research paper'}).getAttribute('href'),'/v2/research/pueblo-airport-hangar-2026-11-26.html');
+  airportPassages.push(passages.join('\n'));
+  await page.locator('#ask-kos-query').fill('A different question about Pueblo airport grant funding');
+  assert.equal(await page.locator('#ask-kos-results').innerText(),'','Airport question edit must clear stale answer');
+ }
+ assert.equal(new Set(airportPassages).size,airportQuestions.length,'Airport questions must retrieve different evidence passages');
+ reports.push({airportDistinctQuestionPassages:airportQuestions.length,airportStaleAnswerCleared:true,airportExactResearchRoute:true});
+
  for(const slug of ['pediatric-medicaid-continuity-2026-12-01','regional-resilience-2026-12-01']){
   await page.goto(base+'/v2/research/'+slug+'.html',{waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('h1').count(),1);
