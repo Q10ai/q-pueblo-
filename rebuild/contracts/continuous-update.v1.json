@@ -13,7 +13,7 @@
     {
       "id": "source-watch",
       "owner": "civic-source-watch.yml / kos-public-evidence-agents.mjs",
-      "responsibility": "Bounded public source checks across issues, entities and community resource guides; maintain source references and candidate hashes.",
+      "responsibility": "Existing bounded public source checks. Guide-source additions are review candidates pending cadence and capacity assessment.",
       "state": "EXISTING_SCHEDULED_WORKFLOW"
     },
     {
@@ -91,5 +91,48 @@
     "automaticPublication": false,
     "paidAI": false
   },
-  "publication": "No new autonomous agents or external AI authorization granted. Existing workflows remain bounded; all new code requires validation and release approval."
+  "publication": "No new autonomous agents or external AI authorization granted. Existing workflows remain bounded; all new code requires validation and release approval.",
+  "familyInheritance": {
+    "method": "Q10 family continuous automation and inheritance",
+    "version": "0.1",
+    "state": "CONTROLLED_CANDIDATE",
+    "localFactsRemainLocal": true,
+    "authorityInherited": false,
+    "upstream": "return sanitized methods, test outcomes, limitations and permitted evidence references",
+    "downstream": "review compatibility and rights; map local evidence; validate, authorize and verify each destination release"
+  },
+  "cadence": {
+    "existingHourlyWatch": "unchanged pending observed telemetry",
+    "daily": "due-review and coverage report using same workflow; no new crawler",
+    "weekly": "human backlog/cost/coverage triage",
+    "monthly": "family inheritance/redundancy review",
+    "eventDriven": "approved record amendments and release projection",
+    "candidateIntervals": {
+      "activeSafetyOfficialFeeds": "15–60 min only if authorized and necessary",
+      "activeDecisionsHours": [
+        6,
+        24
+      ],
+      "communityServicesDays": [
+        7,
+        14
+      ],
+      "longRunningDays": [
+        7,
+        30
+      ],
+      "historicalMethodDays": [
+        30,
+        90
+      ]
+    },
+    "measuredSLA": false,
+    "observedRunCost": null,
+    "observedReviewThroughput": null,
+    "initialApproximateSourceCount": 141,
+    "withGuideSourcesApproximate": 262,
+    "batchSize": 8,
+    "featuredOverdueSnapshot": 4,
+    "decision": "Do not enlarge polling scope or change cadence until baseline data and review capacity are measured."
+  }
 }
