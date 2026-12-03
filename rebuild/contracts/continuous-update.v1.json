@@ -1,0 +1,95 @@
+{
+  "schema": "qp.continuous-update.v1",
+  "asOf": "2026-12-03",
+  "mode": "READ_ONLY_REVIEW_CANDIDATES_HUMAN_PUBLICATION",
+  "principle": "One maintained catalog and evidence record; many generated public views. A source observation is not a finding.",
+  "roles": [
+    {
+      "id": "coordinator",
+      "owner": "QPueblo editorial operator",
+      "responsibility": "Deduplicate open work by stable record identity, assign evidence and review gates, preserve unresolved items, approve scope and handoffs.",
+      "state": "HUMAN_REVIEW_REQUIRED"
+    },
+    {
+      "id": "source-watch",
+      "owner": "civic-source-watch.yml / kos-public-evidence-agents.mjs",
+      "responsibility": "Bounded public source checks across issues, entities and community resource guides; maintain source references and candidate hashes.",
+      "state": "EXISTING_SCHEDULED_WORKFLOW"
+    },
+    {
+      "id": "freshness",
+      "owner": "project-freshness.mjs / update-review-queue.mjs",
+      "responsibility": "Identify overdue and undated records; never refresh a date without evidence or assume closure from an inaccessible source.",
+      "state": "READ_ONLY_AUTOMATION_CANDIDATE"
+    },
+    {
+      "id": "research-and-crosswalk",
+      "owner": "KOS / LL / UTM editorial review",
+      "responsibility": "Reconcile sources, archive inheritance, entity and service identities, financial stages, environmental dependencies, conflicting evidence, SHOCK/LEAP/RX.",
+      "state": "HUMAN_ASSISTED_REQUIRED"
+    },
+    {
+      "id": "community-access",
+      "owner": "resource editorial lane",
+      "responsibility": "Verify provider terms, costs, capacity, accessibility, rural access, closures and alternatives; record uncertainty and continuity.",
+      "state": "HUMAN_ASSISTED_REQUIRED"
+    },
+    {
+      "id": "navigation",
+      "owner": "project-homepage.mjs / project-entity-navigation.mjs / search-explorer.js",
+      "responsibility": "Derive menus, contextual examples and search entrances from reviewed catalogs; preserve stable identities and older research.",
+      "state": "DETERMINISTIC_RELEASE_BUILD"
+    },
+    {
+      "id": "quality-and-safety",
+      "owner": "existing CI / editorial and expert review",
+      "responsibility": "Validate source boundaries, public routes, accessibility, regressions, privacy, correction rights and material claims; do not claim independent experts without receipts.",
+      "state": "MIXED_AUTOMATED_AND_HUMAN"
+    },
+    {
+      "id": "release",
+      "owner": "publish-v2-approved.yml / live-parity.yml",
+      "responsibility": "Require exact revision checks, explicit authorization, rollback and public readback; never publish from a watch result.",
+      "state": "HUMAN_APPROVED_RELEASE_ONLY"
+    }
+  ],
+  "resourceGuides": [
+    {
+      "id": "everyday-resources",
+      "route": "/v2/everyday-resources.html",
+      "source": "public/v2/everyday-resources.html",
+      "asOf": "2026-12-03",
+      "reviewDue": "2026-12-17",
+      "owner": "community-access"
+    },
+    {
+      "id": "community-resources",
+      "route": "/v2/community-resources.html",
+      "source": "public/v2/community-resources.html",
+      "asOf": "2026-12-01",
+      "reviewDue": null,
+      "owner": "community-access"
+    }
+  ],
+  "queue": {
+    "states": [
+      "OPEN",
+      "EVIDENCE_CANDIDATE",
+      "REVIEW_REQUIRED",
+      "APPROVED",
+      "PUBLISHED_VERIFIED",
+      "DEFERRED_WITH_REASON"
+    ],
+    "dedupKey": "stable record ID + task type",
+    "retention": "Review queue artifacts are temporary; unresolved work and accepted amendments must be carried into a maintained issue or versioned ledger.",
+    "continuityIssue": 255
+  },
+  "privacy": {
+    "collectVisitorQueries": false,
+    "automaticEmail": false,
+    "automaticClaimPromotion": false,
+    "automaticPublication": false,
+    "paidAI": false
+  },
+  "publication": "No new autonomous agents or external AI authorization granted. Existing workflows remain bounded; all new code requires validation and release approval."
+}
