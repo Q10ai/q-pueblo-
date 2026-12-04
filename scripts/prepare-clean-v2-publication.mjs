@@ -271,12 +271,31 @@ projectFreshness({stageRoot:out,read,write});
 projectLocalArt({read,write,copy:relative=>write('assets/'+relative,fs.readFileSync(path.join(ROOT,'assets',relative))),htmlRoutes:()=>fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path)});
 projectEntityNavigation({sourceRoot:ROOT,read,write});
 projectReadableDestinations({read,write,paths:fileHashes(out).map(x=>x.path)});
+// Current-action links must never send readers to a preserved participation archive.
+for(const file of fileHashes(out).filter(x=>x.path==='index.html'||(x.path.startsWith('v2/')&&x.path.endsWith('.html')))){
+ const html=read(file.path);
+ const patched=html.replace(/href=["'](?:\/|\.\.\/|\.\/)?participate\.html(?:#[^"']*)?["']/gi,'href="/#contact-pueblo"');
+ if(patched!==html)write(file.path,patched);
+}
+for(const [route,anchor,label] of [
+ ['v2/kos/recreation.html','sports','Find local sports, leagues, races and activities'],
+ ['v2/kos/culture.html','arts','Find local artists, performances, churches and festivals'],
+ ['v2/kos/economy.html','shopping','Find local shops, specialty markets and restaurants'],
+ ['v2/read/subject-recreation.html','sports','Find local sports, leagues and races'],
+ ['v2/read/subject-culture.html','arts','Find art, faith, entertainment and festivals']
+]){
+ const html=read(route);
+ if(!html.includes('</main>'))throw Error('Missing current subject main: '+route);
+ write(route,html.replace('</main>','<section aria-label="Local activity directory"><h2>Find local activities and services</h2><p><a href="/v2/community-life.html#'+anchor+'">'+label+'</a> · <a href="/v2/community-life.html">Browse the complete community directory</a>.</p></section></main>'));
+}
+if(!read('index.html').includes('id="contact-pueblo"'))throw Error('Current contact destination missing');
 // Index the two public resident resource guides from their exact staged readings.
 // Do not conflate source directory entries, services, or provider identities.
 {
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ['v2/community-life.html','Things to do, eat, see and create in Pueblo','2026-12-03','Dated organizer-linked directory; not a live calendar'],
   ['v2/everyday-resources.html','Enjoy, learn, find help and connect in Pueblo','2026-12-03','Initial living resource guide; check provider terms, hours and availability'],
   ['v2/community-resources.html','Find local help in Pueblo County','2026-12-01','Dated community assistance directory; eligibility and availability must be confirmed']
  ];

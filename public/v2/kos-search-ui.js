@@ -37,6 +37,16 @@
   const q=input.value.trim().slice(0,180);const originalQuery=q===(params.get('q')||'').trim();const topic=originalQuery?(params.get('topic')||'').slice(0,180):'';
   local.replaceChildren();wide.replaceChildren();
   if(!q){productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
+  // A practical directory is a direct answer path; do not rank unrelated civic papers.
+  const direct=(!params.get('record')||!originalQuery)&&window.QPAnswerDelivery?.communityDestination(q,topic);
+  if(direct){
+   productContext=null;
+   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
+   status.textContent='Matching local directory · organizer dates and availability may change.';
+   const answer=section(direct.label);
+   answer.append(el('p','Open the relevant Pueblo directory section for local providers, venues and organizer calendars. It is a dated source guide, not a live schedule.'),link(direct.url,'Open '+direct.label),el('p','If your question is about a particular event, check the organizer’s current listing. Q Pueblo does not invent dates or availability.'));
+   return;
+  }
   // Broad news questions are a dated briefing, not a search for an architecture paper.
   if((!params.get('record')||!originalQuery)&&window.QPAnswerDelivery?.isCurrentOverview(q)){
    productContext={question:q,doc:null,related:[],relatedPapers:[],asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:[]};

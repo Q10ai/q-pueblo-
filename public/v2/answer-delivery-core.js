@@ -80,5 +80,27 @@ function passages(p,q){
  const seen=new Set();
  return rows.sort((a,b)=>b.score-a.score).filter(x=>{const k=norm(x.text);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,3);
 }
-const api={rank,loadPapers,updates,questionChoices,questionHelp,isCurrentOverview,passages};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
+
+ // Route practical discovery to the actual public directory, not a loosely matched research paper.
+ function communityDestination(q,topic=''){
+  const n=norm(q), t=norm(topic);
+  if(/\b(budget|tax|subsidy|lawsuit|court|zoning|ordinance|regulation|policy|funding|crime|investigation|economic impact|history of)\b/.test(n))return null;
+  const rules=[
+   [/\b(food trucks?|mobile food|food truck union)\b/,'food-trucks','Food trucks and mobile food'],
+   [/\b(restaurants?|dining|cafes?|bakeries|where to eat|places to eat)\b/,'dining','Restaurants, cafés and bakeries'],
+   [/\b(bazaars?|rummage sales?|craft fairs?)\b/,'bazaars','Bazaars and fundraisers'],
+   [/\b(churches?|faith communities|worship|congregations?)\b/,'faith','Churches and faith communities'],
+   [/\b(farmers markets?|specialty markets?|shopping|antique shops?|thrift stores?)\b/,'shopping','Shopping and specialty markets'],
+   [/\b(art classes|art galleries|arts?|artists?|murals?|pottery|painting|ceramics|creative corridor|art walk)\b/,'arts','Art and creative opportunities'],
+   [/\b(dances?|dancing|concerts?|live music|theater|theatre|entertainment|karaoke|comedy)\b/,'entertainment','Music, dance and entertainment'],
+   [/\b(5ks?|races?|running clubs?|cycling events?)\b/,'races','Running, cycling and races'],
+   [/\b(sports|leagues?|teams?|recreation registration)\b/,'sports','Sports and leagues'],
+   [/\b(festivals?|fairs?|holiday events?|parades?|holiday lights)\b/,'festivals','Festivals, fairs and holidays'],
+   [/\b(family activities|kids activities|senior activities|community clubs)\b/,'family','Family and community activities'],
+   [/\b(hiking|camping|parks|trails|outdoor recreation|fishing)\b/,'outdoors','Parks and outdoor recreation']
+  ];
+  if(/\b(things to do|things to do eat see and create|community life|events calendar|local events|what to do|what is there to do)\b/.test(n)||/^(what is known so far|current findings|what can i find)$/.test(n)&&/things to do|community life/.test(t))return {url:'/v2/community-life.html',label:'Things to do, eat, see and create'};
+  const hit=rules.find(r=>r[0].test(n));return hit?{url:'/v2/community-life.html#'+hit[1],label:hit[2]}:null;
+ }
+const api={communityDestination,rank,loadPapers,updates,questionChoices,questionHelp,isCurrentOverview,passages};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
 })(typeof window==='undefined'?globalThis:window);
