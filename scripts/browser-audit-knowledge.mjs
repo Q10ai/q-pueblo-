@@ -83,7 +83,10 @@ try{
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
  assert.equal(await page.locator('header.site .nav-links a[href="#rrr"]').count(),1,'Top navigation retains one direct Ask Q shortcut without duplicate hero buttons');
- assert.equal(await page.locator('.qp-community-tile').count(),2,'Both news entrances must be tiles');
+ assert.equal(await page.locator('.qp-community-tile:has(.qp-news-picture)').count(),2,'Both news entrances must be tiles');
+ const safetyTile=page.locator('#ai-future a[href="/v2/research/universal-ai-safety-2026-12-03.html"]');
+ assert.equal(await safetyTile.count(),1,'Exactly one AI safety research entrance');
+ assert(await safetyTile.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth>0;}),'AI safety artwork must decode');
  const newsPictures=await page.locator('.qp-news-picture').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(newsPictures.length,2);assert.equal(new Set(newsPictures).size,2);for(const src of newsPictures)assert((await fetch(base+src)).ok,'News illustration must load');assert.equal(await page.locator('.qp-news-illustration').count(),0);assert.equal(await page.locator('#subject-jump option[data-route]').count(),26);
  assert.equal(await page.locator('.qp-community-tile[href="/v2/regional-pulse-2026-11-27.html"]').count(),1);
  // Test actual browser decoding, not only HTTP success. Lazy images are explicitly requested here.
@@ -92,7 +95,7 @@ try{
  const preview=page.locator('.qp-visual-art-slot').last();
  await preview.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
  assert(await preview.locator('svg').isVisible(),'Visual diagram must remain available when art fails');
- const news=page.locator('.qp-community-tile').first();
+ const news=page.locator('.qp-community-tile:has(.qp-news-picture)').first();
  await news.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
  assert(await news.locator('.qp-news-fallback').isVisible(),'News fallback should be readable');
  assert.equal(await page.locator('.qp-community-tile[href="/v2/research/news-media-information-infrastructure.html"]').count(),1);

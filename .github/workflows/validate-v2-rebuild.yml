@@ -1,43 +1,29 @@
 name: Q Pueblo v2 context and site checks
 on:
+  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
-      - "rebuild/**"
-      - "functions/api/kos/discover.js"
-      - "functions/api/kos/paper.js"
-      - "scripts/prepare-kos-functions.mjs"
-      - "scripts/clean-historical-reader.mjs"
-      - "docs/**"
-      - "README.md"
-      - "DEPLOY-CLOUDFLARE.md"
-      - "public/**"
-      - "scripts/check-v2-release.mjs"
-      - "scripts/check-v2-content-integrity.mjs"
-      - "scripts/check-site-inventory.mjs"
-      - "scripts/browser-audit-v2.mjs"
-      - "scripts/build-v2-publication.mjs"
-      - "scripts/*publication*.mjs"
-      - ".github/workflows/validate-v2-rebuild.yml"
-      - ".github/workflows/browser-audit.yml"
-      - ".github/workflows/pages-deployment.yml"
+      - 'public/**'
+      - 'scripts/**'
+      - 'rebuild/**'
+      - 'functions/**'
+      - 'docs/**'
+      - 'research/**'
+      - '.github/workflows/**'
+      - '*'
+      - '!rebuild/approvals/**'
   pull_request:
     paths:
-      - "rebuild/**"
-      - "docs/**"
-      - "README.md"
-      - "DEPLOY-CLOUDFLARE.md"
-      - "public/**"
-      - "scripts/check-v2-release.mjs"
-      - "scripts/check-v2-content-integrity.mjs"
-      - "scripts/check-site-inventory.mjs"
-      - "scripts/browser-audit-v2.mjs"
-      - "scripts/build-v2-publication.mjs"
-      - "scripts/*publication*.mjs"
-      - ".github/workflows/validate-v2-rebuild.yml"
-      - ".github/workflows/browser-audit.yml"
-      - ".github/workflows/pages-deployment.yml"
+      - 'public/**'
+      - 'scripts/**'
+      - 'rebuild/**'
+      - 'functions/**'
+      - 'docs/**'
+      - 'research/**'
+      - '.github/workflows/**'
+      - '*'
+      - '!rebuild/approvals/**'
 permissions:
   contents: read
 jobs:
