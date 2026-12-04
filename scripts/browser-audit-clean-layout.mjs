@@ -42,7 +42,11 @@ try{for(const width of [360,390,768,1440,1920]){
  const sizes=tiles.map(t=>t.w);
  assert(Math.max(...sizes)-Math.min(...sizes)<5,'Subject entrances must use the same width across sections at '+width);
  const ai=tiles.filter(t=>t.group==='ai-future');assert.equal(ai.length,2);
- assert(Math.abs(ai[0].y-ai[1].y)<3&&ai[1].x>ai[0].x,'AI subjects must appear in one row');
+ const aiCards=await page.locator('#ai-future .qp-priority-subjects>a').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('.art').getBoundingClientRect();return {safety:e.classList.contains('qp-ai-safety-entrance'),href:e.getAttribute('href'),x:b.x,y:b.y,w:b.width,h:b.height,artW:a.width,artH:a.height};}));
+ assert.equal(aiCards.length,3,'Three AI entrances including safety');assert(aiCards[0].safety&&aiCards[0].href==='/v2/research/universal-ai-safety-2026-12-03.html','Safety is first');assert(aiCards.every(c=>Math.abs(c.w-ai[0].w)<5&&c.artW>=c.w-5&&c.artH>=c.h-5),'AI entrances share illustrated geometry');
+ assert(Math.abs(aiCards[0].y-aiCards[1].y)<3&&aiCards[1].x>aiCards[0].x,'First two AI entrances share a row');
+ if(width>650)assert(Math.abs(aiCards[1].y-aiCards[2].y)<3&&aiCards[2].x>aiCards[1].x,'Three AI entrances share a row on larger displays');
+ else assert(aiCards[2].y>aiCards[0].y,'Third AI entrance wraps on phones');
  // The six stable everyday subjects are joined by a separate resource entrance.
  // Check the actual complete visual grid, not a filtered subset that skips its first tile.
  const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,6);
