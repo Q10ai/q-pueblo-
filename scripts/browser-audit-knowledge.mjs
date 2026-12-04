@@ -136,7 +136,7 @@ try{
 
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage mobile horizontal overflow');
  assert.equal(await page.locator('#rrr-suggestion optgroup').count(),6);
- assert.equal(await page.locator('#rrr-suggestion optgroup').evaluateAll(groups=>groups.slice(0,4).reduce((n,g)=>n+g.options.length,0)),14);
+ assert.equal(await page.locator('#rrr-suggestion optgroup').evaluateAll(groups=>groups.slice(0,4).reduce((n,g)=>n+g.querySelectorAll('option').length,0)),14);
  const catalog=await (await fetch(base+'/v2/entry-stories.v1.json')).json();
  const watch=await (await fetch(base+'/v2/now-2027.json')).json();
  assert.deepEqual(await page.locator('#rrr-suggestion optgroup[label="All topic starting points"] option').evaluateAll(xs=>xs.map(x=>x.textContent)),[...new Set(catalog.entries.map(e=>e.question).filter(q=>typeof q==='string'&&q.trim()))]);
