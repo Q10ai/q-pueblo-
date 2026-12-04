@@ -59,7 +59,7 @@ try{
   assert.equal(await disclosure.locator('a[href^="/v2/kos/ask.html?q="]').count(),3);
   assert.equal(await disclosure.locator('a[href="/v2/records-access.html"]').count(),1);
   const related=disclosure.locator('a[href^="/v2/now.html#issue-"]');assert(await related.count()<=2);
-  for(const a of await related.all()){assert.match(await a.innerText(),/\\(\\d{4}-\\d{2}-\\d{2}\\)/);const href=await a.getAttribute('href');const response=await fetch(base+href);assert(response.ok);const body=await response.text();assert(body.includes('id="'+href.split('#')[1]+'"'));}
+  for(const a of await related.all()){assert.match(await a.innerText(),/\(\d{4}-\d{2}-\d{2}\)/);const href=await a.getAttribute('href');const response=await fetch(base+href);assert(response.ok);const body=await response.text();assert(body.includes('id="'+href.split('#')[1]+'"'));}
   assert.equal(await disclosure.locator('a').count(),4+await related.count());
   assert(await vp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Expanded suggestions overflow at '+width);
   await disclosure.locator('summary').click();
