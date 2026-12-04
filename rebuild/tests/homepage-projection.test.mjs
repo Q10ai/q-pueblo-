@@ -77,7 +77,8 @@ test('living navigation keeps resident resources and heritage distinct, with sou
  const select=html.match(/<select id="subject-jump"[\s\S]*?<\/select>/)[0];
  assert.equal((select.match(/data-route="/g)||[]).length,26);
  const navigation=fs.readFileSync('scripts/project-entity-navigation.mjs','utf8');
- assert(navigation.includes("link('/v2/everyday-resources.html','Community resources')"));
+ assert(!navigation.includes("link('/v2/everyday-resources.html','Community resources')"));
+ assert.match(resident,/class="qp-resource-entrance"/);
  assert(navigation.includes("link('#q10-prompt-builder','Prompt Builder')"));
  assert.match(fs.readFileSync('public/v2/kos-search-ui.js','utf8'),/function renderNextSteps/);
 });
