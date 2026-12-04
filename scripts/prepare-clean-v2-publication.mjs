@@ -71,7 +71,7 @@ for(const id of subjectArt){
 }
 // These files are already public illustrations; original rights and public-use rules remain unchanged.
 // Dedicated original editorial illustrations for the two separate news entrances.
-for(const name of ['qp-news-media','qp-community-pulse']){
+for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources']){
  const relative='story-tiles/'+name+'.webp';const from=path.join(ROOT,'assets',relative);
  if(!fs.existsSync(from)||fs.statSync(from).size<1000)throw Error('Missing dedicated artwork '+relative);
  write('assets/'+relative,fs.readFileSync(from));
@@ -250,7 +250,7 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
  const patched=page.replace(/(<a class="qp-home-link" href=")\/v2\/index\.html(")/g,'$1/$2').replace(/<a class="brand" href="\/v2\/index\.html"/g,'<a class="brand" href="/" aria-label="Q Pueblo home"');
  if(patched!==page)write(f.path,patched);
 }
-const projection=projectHomepage(read('v2/index.html'),JSON.parse(read('v2/entry-stories.v1.json')).entries);
+const projection=projectHomepage(read('v2/index.html'),JSON.parse(read('v2/entry-stories.v1.json')).entries,JSON.parse(read('v2/now-2027.json')).items);
 write('v2/tile-keywords.v1.json',JSON.stringify(projection.keywords)+'\n');
 write('v2/index.html',projection.html);
 const original=projection.html;

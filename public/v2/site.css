@@ -1356,7 +1356,7 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 /* Welcome and discovery form one opening frame. Read first, then choose a route. */
 #home .hero .wrap.qp-compact-welcome{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1rem,2.5vw,2.2rem);align-items:center;border:1px solid #d3ad70;border-top:0;border-radius:0 0 10px 10px;padding:1rem clamp(.75rem,2vw,1.4rem)}
 #home .qp-compact-welcome>.qp-first-discovery{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;align-items:start;border:1px solid #d3ad70;border-radius:10px;background:#101b35d9;padding:.85rem;margin:0;box-sizing:border-box}
-#home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+#home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;align-items:stretch;justify-items:stretch}
 #home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts>a{min-width:0;min-height:44px;font-size:.9rem;padding:.45rem;overflow-wrap:break-word}
 #home .qp-compact-welcome .qp-first-discovery .qp-reading-shortcuts>a[href="#rrr"]{grid-column:1/-1;background:#3e305e;color:#fff0cc;border-color:#d3ad70}
 #home .qp-compact-welcome .qp-first-discovery .qp-subject-jump label{font:700 1.3rem/1.25 Georgia,serif;color:#ffe5b0}
@@ -1476,40 +1476,40 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  --qp-tile-cols:4;--qp-tile-gap:.82rem;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:var(--qp-tile-gap);min-width:0;
 }
 #main .kos-directory.qp-illustrated-directory{list-style:none;padding:0;margin:1rem 0}
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card],
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance),
 #main .qp-illustrated-directory>li{
  flex:0 0 calc((100% - (var(--qp-tile-cols) - 1)*var(--qp-tile-gap))/var(--qp-tile-cols));min-width:0;max-width:100%;margin:0;
 }
 #main .qp-illustrated-directory>li{padding:0;display:flex;border:0;background:transparent}
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card],
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance),
 #main .qp-illustrated-directory .qp-directory-tile{
  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;box-sizing:border-box;aspect-ratio:1/1.04;min-height:180px;height:auto;padding:0;gap:0;overflow:hidden;border:2px solid #f4ce82;border-radius:16px;background:#15243e;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px #ffecc353,0 5px 16px #020a1c80;
 }
 #main .qp-illustrated-directory .qp-directory-tile{width:100%}
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card][hidden]{display:none}
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card]::before,
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance)[hidden]{display:none}
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance)::before,
 #main .qp-illustrated-directory .qp-directory-tile::before{
  content:"";display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0610270a 12%,#06102735 36%,#061027b8 72%,#061027f2 100%);
 }
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .art,
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .art,
 #main .qp-illustrated-directory .qp-directory-tile .art{
  position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:auto;border:0;border-radius:0;margin:0;float:none;background-size:cover;background-position:center;background-repeat:no-repeat;object-fit:cover;opacity:1;filter:saturate(1.14) contrast(1.06);
 }
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .art::after{display:none}
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .tile-body,
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .art::after{display:none}
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .tile-body,
 #main .qp-illustrated-directory .qp-directory-tile .tile-body{
  position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;flex:0 0 auto;box-sizing:border-box;width:100%;min-width:0;max-width:none;margin:auto 0 0;padding:1.1rem .55rem .75rem;gap:.29rem;text-align:center;background:transparent;overflow-wrap:break-word;
 }
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .tile-title,
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .tile-title,
 #main .qp-illustrated-directory .qp-directory-tile .tile-title{
  display:block;color:#fff4d9;font:850 clamp(.97rem,1.28vw,1.22rem)/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.015em;text-transform:uppercase;text-align:center;text-shadow:0 2px 5px #010714,0 0 13px #010714;text-wrap:balance;
 }
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .tile-question,
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .tile-question,
 #main .qp-illustrated-directory .qp-directory-tile .tile-question{
  display:block;color:#fff;font:680 .82rem/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:.1rem 0 0;text-align:center;text-shadow:0 2px 5px #010714;text-wrap:balance;
 }
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] :is(.tile-order,.tile-description,.tile-link){display:none}
-#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card]:focus-visible,
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) :is(.tile-order,.tile-description,.tile-link){display:none}
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance):focus-visible,
 #main .qp-illustrated-directory .qp-directory-tile:focus-visible{outline:3px solid #fff0a4;outline-offset:3px}
 #home #main #explore .subject-grid>.qp-q10-service-card{flex:0 0 100%;max-width:100%}
 #home #main #contact-pueblo .qp-contact-grid{--qp-contact-cols:4;--qp-contact-gap:.82rem}
@@ -1546,15 +1546,15 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 @media(max-width:650px){
  #home #main :is(.qp-priority-subjects,#explore .subject-grid),#main .kos-directory.qp-illustrated-directory{--qp-tile-cols:2;--qp-tile-gap:.55rem}
  #home #main #contact-pueblo .qp-contact-grid{--qp-contact-cols:2;--qp-contact-gap:.55rem}
- #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card],#main .qp-illustrated-directory .qp-directory-tile{border-radius:12px}
- #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .tile-body,#main .qp-illustrated-directory .qp-directory-tile .tile-body{padding:1.1rem .4rem .58rem}
- #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .tile-title,#main .qp-illustrated-directory .qp-directory-tile .tile-title{font-size:.93rem;line-height:1.25}
- #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .tile-question,#main .qp-illustrated-directory .qp-directory-tile .tile-question{font-size:.84rem;line-height:1.35}
+ #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance),#main .qp-illustrated-directory .qp-directory-tile{border-radius:12px}
+ #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .tile-body,#main .qp-illustrated-directory .qp-directory-tile .tile-body{padding:1.1rem .4rem .58rem}
+ #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .tile-title,#main .qp-illustrated-directory .qp-directory-tile .tile-title{font-size:.93rem;line-height:1.25}
+ #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .tile-question,#main .qp-illustrated-directory .qp-directory-tile .tile-question{font-size:.84rem;line-height:1.35}
 }
 @media(max-width:360px){
- #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card],#main .qp-illustrated-directory .qp-directory-tile{min-height:169px}
- #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .tile-title,#main .qp-illustrated-directory .qp-directory-tile .tile-title{font-size:.82rem}
- #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry[data-entry-card] .tile-question,#main .qp-illustrated-directory .qp-directory-tile .tile-question{font-size:.72rem}
+ #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance),#main .qp-illustrated-directory .qp-directory-tile{min-height:169px}
+ #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .tile-title,#main .qp-illustrated-directory .qp-directory-tile .tile-title{font-size:.82rem}
+ #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance) .tile-question,#main .qp-illustrated-directory .qp-directory-tile .tile-question{font-size:.72rem}
 }
 /* Reading banners are not navigation tiles; give the story art breathing room on mobile. */
 @media(max-width:600px){
@@ -1587,3 +1587,11 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .qp-tool-intro{max-width:76ch;line-height:1.6;margin:.65rem 0 1rem}
 
 .kos-page .qp-knowledge-stack .qp-repeat-reference{padding:.1rem 0 .3rem;margin:0}.kos-page .qp-repeat-reference .qp-reading-depth{margin:0;border-top:0}.kos-page .qp-repeat-reference .qp-reading-depth>summary{font-size:.95rem;color:var(--link,#bcebe9);font-weight:600}
+
+/* Six balanced starting points; same accessible destinations on both home routes. */
+
+
+#home #resident-needs .qp-home-linkband,#home #regional-resilience .qp-home-linkband{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+#home :is(#resident-needs,#regional-resilience) .qp-home-linkband>a{min-width:0;min-height:44px;overflow-wrap:anywhere}
+@media(max-width:690px){#home #resident-needs .qp-home-linkband,#home #regional-resilience .qp-home-linkband{grid-template-columns:repeat(2,minmax(0,1fr))}}
+

@@ -56,7 +56,11 @@ try{
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
   assert.equal(await disclosure.evaluate(d=>d.open),false);await disclosure.locator('summary').click();assert.equal(await disclosure.evaluate(d=>d.open),true);
-  assert.equal(await disclosure.locator('a').count(),4);assert((await disclosure.locator('a').first().getAttribute('href')).startsWith('/v2/kos/ask.html?q='));
+  assert.equal(await disclosure.locator('a[href^="/v2/kos/ask.html?q="]').count(),3);
+  assert.equal(await disclosure.locator('a[href="/v2/records-access.html"]').count(),1);
+  const related=disclosure.locator('a[href^="/v2/now.html#issue-"]');assert(await related.count()<=2);
+  for(const a of await related.all()){assert.match(await a.innerText(),/\(\d{4}-\d{2}-\d{2}\)/);const href=await a.getAttribute('href');const response=await fetch(base+href);assert(response.ok);const body=await response.text();assert(body.includes('id="'+href.split('#')[1]+'"'));}
+  assert.equal(await disclosure.locator('a').count(),4+await related.count());
   assert(await vp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Expanded suggestions overflow at '+width);
   await disclosure.locator('summary').click();
   const destinations=await vp.locator('.qp-prompt-panel .qp-prompt-destinations a').evaluateAll(xs=>xs.map(x=>x.href));
@@ -131,8 +135,25 @@ try{
  }
 
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage mobile horizontal overflow');
- assert.equal(await page.locator('#rrr-suggestion optgroup').count(),4);
- assert.equal(await page.locator('#rrr-suggestion optgroup option').count(),14);
+ assert.equal(await page.locator('#rrr-suggestion optgroup').count(),6);
+ assert.equal(await page.locator('#rrr-suggestion optgroup').evaluateAll(groups=>groups.slice(0,4).reduce((n,g)=>n+g.querySelectorAll('option').length,0)),14);
+ const catalog=await (await fetch(base+'/v2/entry-stories.v1.json')).json();
+ const watch=await (await fetch(base+'/v2/now-2027.json')).json();
+ assert.deepEqual(await page.locator('#rrr-suggestion optgroup[label="All topic starting points"] option').evaluateAll(xs=>xs.map(x=>x.textContent)),[...new Set(catalog.entries.map(e=>e.question).filter(q=>typeof q==='string'&&q.trim()))]);
+ assert.deepEqual(await page.locator('#rrr-suggestion optgroup[label="Dated regional research"] option').evaluateAll(xs=>xs.map(x=>x.textContent)),[...new Set(watch.items.filter(i=>i?.publicAnswer?.answer&&typeof i.title==='string').map(i=>i.title))].slice(0,10));
+ assert.equal(await page.locator('.qp-first-discovery a[href="/v2/everyday-resources.html"]').count(),0);
+ assert.equal(await page.locator('#resident-needs .qp-priority-subjects > .qp-resource-entrance[href="/v2/everyday-resources.html"]').count(),1);
+ const freeTile=page.locator('#resident-needs .qp-resource-entrance');
+ assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').first().getAttribute('href'),'/v2/everyday-resources.html');
+ const freeArt=freeTile.locator('img.art');assert(await freeArt.evaluate(async im=>{await im.decode();return im.naturalWidth>=192&&im.naturalHeight>=192;}));
+ const freeRect=await freeTile.boundingBox(),neighbor=await page.locator('#resident-needs [data-topic="safety"]').boundingBox();
+ assert(freeRect&&neighbor&&Math.abs(freeRect.width-neighbor.width)<2&&Math.abs(freeRect.height-neighbor.height)<2,'Free resources must match the other illustrated subject tiles');
+ assert.equal(await page.locator('#resident-needs [data-topic="help"]').count(),1);
+ const shortcuts=page.locator('.qp-first-discovery .qp-reading-shortcuts a');
+ assert.deepEqual(await shortcuts.evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))),['#rrr','/v2/kos/index.html','/v2/who-what.html','/v2/library.html','#q10-prompt-builder']);
+ const positions=await shortcuts.evaluateAll(xs=>xs.map(a=>{const r=a.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width};}));
+ assert(positions[0].w>positions[1].w*1.8&&Math.abs(positions[1].y-positions[2].y)<2&&Math.abs(positions[3].y-positions[4].y)<2,'Ask Q must be full width above two rows of two shortcuts');
+ assert.equal(await page.locator('.qp-first-discovery a[href="#q10-prompt-builder"]').count(),1);
  assert.equal(await page.locator('#contracts-public-assets h2 a').getAttribute('href'),'/v2/research/contracts-public-assets.html');
  await page.locator('#contracts-public-assets h2 a').click();
  assert((await page.locator('h1').innerText()).includes('Contracts & Public Assets'));

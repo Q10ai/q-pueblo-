@@ -227,7 +227,9 @@ try{
        if(!await page.getByRole('heading',{name:'What Q Pueblo knows'}).count())issues.push('direct-answer-before-records-missing');
        await input.fill('zzzzzzzzzzzzzzzzzz');
        await page.getByRole('button',{name:'Find answers',exact:true}).click();
-       if(await page.locator('#library-results a').count())issues.push('archive-search-fabricated-match');
+       if(await page.locator('#library-results > :not(.qp-no-match-navigation), #library-results .direct-answer').count())issues.push('archive-search-fabricated-match');
+       const fallback=page.locator('#library-results > .qp-no-match-navigation');
+       if(await fallback.count()!==1||await fallback.locator('a').count()!==5||!(await fallback.innerText()).includes('No exact answer is established'))issues.push('archive-no-match-navigation-missing');
        if(!(await page.locator('#library-status').textContent()).includes('No close match'))issues.push('archive-no-match-status');
      }
      if(r.name==="economy"){
