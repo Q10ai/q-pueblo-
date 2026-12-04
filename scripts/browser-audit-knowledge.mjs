@@ -1,3 +1,4 @@
+import {decodeAuditImage} from './audit-image-decode.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import path from 'node:path';
@@ -97,7 +98,7 @@ try{
  const newsPictures=await newsTiles.locator('.qp-news-picture').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(newsPictures.length,2);assert.equal(new Set(newsPictures).size,2);for(const src of newsPictures)assert((await fetch(base+src)).ok,'News illustration must load');assert.equal(await page.locator('.qp-news-illustration').count(),0);assert.equal(await page.locator('#subject-jump option[data-route]').count(),26);
  assert.equal(await pulseTile.locator('img.qp-news-picture').count(),1);
  // Test actual browser decoding, not only HTTP success. Lazy images are explicitly requested here.
- const artworks=await page.locator('.qp-news-picture,.qp-visual-picture').evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{img.loading='eager';try{await img.decode();return {ok:img.naturalWidth>0,src:img.getAttribute('src')};}catch{return {ok:false,src:img.getAttribute('src')};}})));
+ const artworks=await Promise.all((await page.locator('.qp-news-picture,.qp-visual-picture').all()).map(img=>img.evaluate(decodeAuditImage)));
  assert.equal(artworks.length,6);assert(artworks.every(x=>x.ok),'Artwork decode failed: '+JSON.stringify(artworks));
  const preview=page.locator('.qp-visual-art-slot').last();
  await preview.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
@@ -108,7 +109,7 @@ try{
  assert.equal(await mediaTile.locator('img.qp-news-picture').count(),1);
  const aiSafety=page.locator('#ai-future a[href="/v2/research/universal-ai-safety-2026-12-03.html"]');
  assert.equal(await aiSafety.count(),1,'AI safety is an independent research entrance, not a third news tile');
- assert(await aiSafety.locator('img').evaluate(async img=>{await img.decode();return img.naturalWidth>0;}),'AI safety illustration must load');
+ const safetyArt=await aiSafety.locator('img').evaluate(decodeAuditImage);assert(safetyArt.ok,'AI safety illustration must load: '+JSON.stringify(safetyArt));console.log('AI_SAFETY_ART_PASS',JSON.stringify(safetyArt));
  assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo','Community contacts must finish the homepage');
  const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
  assert.equal(await contactCards.count(),6);
@@ -158,7 +159,7 @@ try{
  assert.equal(await page.locator('#resident-needs .qp-priority-subjects > .qp-resource-entrance[href="/v2/everyday-resources.html"]').count(),1);
  const freeTile=page.locator('#resident-needs .qp-resource-entrance');
  assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').first().getAttribute('href'),'/v2/everyday-resources.html');
- const freeArt=freeTile.locator('img.art');assert(await freeArt.evaluate(async im=>{await im.decode();return im.naturalWidth>=192&&im.naturalHeight>=192;}));
+ const freeArt=await freeTile.locator('img.art').evaluate(decodeAuditImage);assert(freeArt.ok&&freeArt.width>=192&&freeArt.height>=192,'Free resource artwork: '+JSON.stringify(freeArt));console.log('FREE_RESOURCE_ART_PASS',JSON.stringify(freeArt));
  const freeRect=await freeTile.boundingBox(),neighbor=await page.locator('#resident-needs [data-topic="safety"]').boundingBox();
  assert(freeRect&&neighbor&&Math.abs(freeRect.width-neighbor.width)<2&&Math.abs(freeRect.height-neighbor.height)<2,'Free resources must match the other illustrated subject tiles');
  assert.equal(await page.locator('#resident-needs [data-topic="help"]').count(),1);

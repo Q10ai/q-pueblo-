@@ -1,3 +1,4 @@
+import {decodeAuditImage} from './audit-image-decode.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {createRequire} from 'node:module';
@@ -56,7 +57,7 @@ try{for(const width of [360,390,768,1440,1920]){
  assert.equal(await entrances.first().getAttribute('href'),'/v2/everyday-resources.html');
  const help=grid.locator('[data-topic="help"]');assert.equal(await help.count(),1);
  const resourceArt=entrances.first().locator('img.art');
- assert(await resourceArt.evaluate(async img=>{await img.decode();return img.naturalWidth>=192&&img.naturalHeight>=192;}),'Dedicated resource artwork must load');
+ const decodedResourceArt=await resourceArt.evaluate(decodeAuditImage);assert(decodedResourceArt.ok&&decodedResourceArt.width>=192&&decodedResourceArt.height>=192,'Dedicated resource artwork must load: '+JSON.stringify(decodedResourceArt));
  const actual=await entrances.evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('.art').getBoundingClientRect(),t=e.querySelector('.tile-body').getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,artW:a.width,artH:a.height,clipped:t.top<b.top-1||t.bottom>b.bottom+1};}));
  assert(actual.every(t=>Math.abs(t.w-daily[0].w)<3&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5&&!t.clipped),'Resource and everyday subject tiles must share the illustrated geometry at '+width);
  if(width<=650){
