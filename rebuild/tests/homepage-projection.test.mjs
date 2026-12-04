@@ -82,3 +82,16 @@ test('living navigation keeps resident resources and heritage distinct, with sou
  assert(navigation.includes("link('#q10-prompt-builder','Prompt Builder')"));
  assert.match(fs.readFileSync('public/v2/kos-search-ui.js','utf8'),/function renderNextSteps/);
 });
+
+
+test('AI safety has unique local artwork and no redundant shield in the story',()=>{
+ const src=fs.readFileSync('public/v2/index.html','utf8');
+ const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
+ const {html}=projectHomepage(src,entries);
+ const path='/assets/story-tiles/qp-ai-safety.webp';
+ assert.equal(html.split(path).length-1,1,'Use the original illustration once on the homepage');
+ assert.match(html,/<a class="subject-tile story-entry qp-ai-safety-entrance"[^>]*><img class="art" src="\/assets\/story-tiles\/qp-ai-safety.webp"/);
+ const paper=fs.readFileSync('public/v2/research/universal-ai-safety-2026-12-03.html','utf8');
+ assert(!paper.includes('universal-ai-safety-art.svg')&&!paper.includes(path),'No redundant article artwork');
+ const img=fs.readFileSync('public'+path);assert.equal(img.toString('ascii',0,4),'RIFF');assert.equal(img.toString('ascii',8,12),'WEBP');assert(img.length>1000&&img.length<100000);
+});
