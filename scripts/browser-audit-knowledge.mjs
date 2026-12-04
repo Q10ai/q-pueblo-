@@ -120,7 +120,7 @@ try{
  for(const route of ['/','/v2/index.html']){const raw=await (await fetch(base+route)).text();assert(raw.indexOf('id="contact-pueblo"')>=0&&raw.indexOf('id="q10-services-footer"')>raw.indexOf('id="contact-pueblo"'));assert.equal((raw.match(/class="qp-top10-art"/g)||[]).length,10);}
  const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
  assert.equal(await contactCards.count(),6);
- const contactLayout=await contactCards.evaluateAll(cards=>cards.map(c=>{const tile=c.querySelector('summary'),b=tile.getBoundingClientRect(),img=tile.querySelector('img').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,artWidth:img.width,artHeight:img.height};}));
+ const contactLayout=await contactCards.evaluateAll(cards=>cards.map(c=>{const tile=c.querySelector('summary'),b=tile.getBoundingClientRect(),img=tile.querySelector('.qp-contact-picture').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,artWidth:img.width,artHeight:img.height};}));
  assert(Math.abs(contactLayout[0].y-contactLayout[1].y)<2&&contactLayout[1].x>contactLayout[0].x,'Mobile contact tiles must be two across');
  assert(contactLayout.every(b=>b.width>120&&b.height>=b.width*.95&&b.height<=b.width*1.3&&b.artWidth>=b.width-5&&b.artHeight>=b.height-5),'Contact art must fill near-square tiles');
 
