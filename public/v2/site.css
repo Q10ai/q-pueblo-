@@ -1680,3 +1680,5 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home #main #living-heritage .qp-priority-subjects{margin-top:.7rem}
 #home #main #regional-priorities .qp-extra-entrance .tile-body{align-items:center;text-align:center}
 #home #main #regional-priorities .qp-extra-entrance .tile-title{font-size:clamp(.92rem,1.28vw,1.18rem)}
+
+#home #main .qp-original-scene.qp-art-failed{display:none!important}
