@@ -76,7 +76,7 @@ try{for(const width of [360,390,768,1440,1920]){
  const budgetMetrics=()=>budget.evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return {ratio:t.width/b.width,inside:t.left>=b.left&&t.right<=b.right+1,height:b.height};}));
  assert((await budgetMetrics()).every(x=>x.ratio>=.53&&x.inside&&x.height<360),'Budget card text squeezed or clipped');
  // Reproduce the reported missing-art layout without depending on image-network failure.
- await budget.first().locator('img').evaluate(img=>img.remove());
+ await budget.first().locator('.qp-research-picture').evaluate(art=>art.remove());
  assert((await budgetMetrics())[0].ratio>=.85,'Budget text must span the card if art is absent');
  await page.reload({waitUntil:'networkidle'});
  const prompt=await page.locator('#q10-prompt-builder').boundingBox();

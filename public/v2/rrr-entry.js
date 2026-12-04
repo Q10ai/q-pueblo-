@@ -10,10 +10,15 @@
 
 /* Local-only artwork recovery and guided contact drafts. No network submission or storage. */
 (()=>{
- for(const img of document.querySelectorAll('.qp-news-picture,.qp-visual-picture,.qp-contact-picture')){
+ const sheets=new Map();
+ for(const img of document.querySelectorAll('.qp-news-picture,.qp-visual-picture,.qp-contact-picture,.qp-original-scene')){
   const recover=()=>img.classList.add('qp-art-failed');
   img.addEventListener('error',recover,{once:true});
-  if(img.complete&&!img.naturalWidth)recover();
+  if(img instanceof HTMLImageElement){if(img.complete&&!img.naturalWidth)recover();continue;}
+  const url=getComputedStyle(img).backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+  if(!url){recover();continue;}
+  if(!sheets.has(url)){const loader=new Image();sheets.set(url,new Promise(resolve=>{loader.onload=()=>resolve(true);loader.onerror=()=>resolve(false);loader.src=url;}));}
+  sheets.get(url).then(ok=>{if(!ok)recover();});
  }
  for(const guide of document.querySelectorAll('.qp-contact-guide')){
   const subject=guide.querySelector('.qp-contact-subject'),message=guide.querySelector('.qp-contact-message'),mail=guide.querySelector('.qp-contact-mail'),copy=guide.querySelector('.qp-contact-copy'),status=guide.querySelector('.qp-contact-status');
