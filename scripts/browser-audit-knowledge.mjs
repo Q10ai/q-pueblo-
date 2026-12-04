@@ -141,7 +141,12 @@ try{
  const watch=await (await fetch(base+'/v2/now-2027.json')).json();
  assert.deepEqual(await page.locator('#rrr-suggestion optgroup[label="All topic starting points"] option').evaluateAll(xs=>xs.map(x=>x.textContent)),[...new Set(catalog.entries.map(e=>e.question).filter(q=>typeof q==='string'&&q.trim()))]);
  assert.deepEqual(await page.locator('#rrr-suggestion optgroup[label="Dated regional research"] option').evaluateAll(xs=>xs.map(x=>x.textContent)),[...new Set(watch.items.filter(i=>i?.publicAnswer?.answer&&typeof i.title==='string').map(i=>i.title))].slice(0,10));
- assert.equal(await page.locator('.qp-first-discovery a[href="/v2/everyday-resources.html"]').count(),1);
+ assert.equal(await page.locator('.qp-first-discovery a[href="/v2/everyday-resources.html"]').count(),0);
+ assert.equal(await page.locator('#resident-needs .qp-resource-entrance[href="/v2/everyday-resources.html"]').count(),1);
+ const shortcuts=page.locator('.qp-first-discovery .qp-reading-shortcuts a');
+ assert.deepEqual(await shortcuts.evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))),['#rrr','/v2/kos/index.html','/v2/who-what.html','/v2/library.html','#q10-prompt-builder']);
+ const positions=await shortcuts.evaluateAll(xs=>xs.map(a=>{const r=a.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width};}));
+ assert(positions[0].w>positions[1].w*1.8&&Math.abs(positions[1].y-positions[2].y)<2&&Math.abs(positions[3].y-positions[4].y)<2,'Ask Q must be full width above two rows of two shortcuts');
  assert.equal(await page.locator('.qp-first-discovery a[href="#q10-prompt-builder"]').count(),1);
  assert.equal(await page.locator('#contracts-public-assets h2 a').getAttribute('href'),'/v2/research/contracts-public-assets.html');
  await page.locator('#contracts-public-assets h2 a').click();
