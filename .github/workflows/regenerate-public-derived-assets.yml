@@ -3,7 +3,7 @@ name: Regenerate public derived research assets
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'research/2026-12-04-fiscal-workforce-recovery']
+    branches: [main]
     paths:
       - '.github/workflows/regenerate-public-derived-assets.yml'
 permissions:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   regenerate:
-    if: github.repository == 'Q10ai/q-pueblo-' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/research/2026-12-04-fiscal-workforce-recovery')
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
