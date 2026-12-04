@@ -1,6 +1,6 @@
 {
   "schema": "qp.v2.2027-now.v1",
-  "asOf": "2026-11-21",
+  "asOf": "2026-12-04",
   "status": "MANUALLY_CURATED_SOURCE_BOUND",
   "scope": "Regional Pueblo macro-to-micro impact watch. Not an autonomous incident feed or an official alert service.",
   "ordering": "Editorial Top 10 for current regional relevance, not measured popularity. Consider potential human/service impact, decision urgency, breadth of affected Pueblo communities and availability of dated source records. Placement is editorial and subject to human review; it is not a quantified score.",
@@ -617,6 +617,172 @@
       "researchRoute": "/v2/research/data-centers-2026-11-30.html"
     },
     {
+      "id": "qp:change:sheriff-staffing-2027",
+      "slug": "sheriff-staffing-2027",
+      "priority": 4,
+      "category": "Public safety and workforce",
+      "jurisdiction": "Pueblo County",
+      "state": "REPORTED_PROPOSED_CUTS",
+      "stateLabel": "Layoffs reported · budget adoption pending",
+      "asOf": "2026-12-04",
+      "effectiveAt": "2027",
+      "decisionAt": "2026-12-10",
+      "reviewDue": "2026-12-10",
+      "subjects": [
+        "safety",
+        "money",
+        "governance",
+        "economy",
+        "law"
+      ],
+      "title": "County debt, layoffs and public safety",
+      "lead": "County commissioners confirmed layoffs; the sheriff union reports 22 targeted posts and a $1.775M concession offer plus a $1.48M framework. The preliminary county budget, credit downgrade and detention capacity need joint scrutiny.",
+      "whoDecides": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
+      "timeline": "A November 18, 2026 news report reproduces Sheriff Lucero's warning and describes county requests for budget reductions. Decisions for 2027 remain under consideration. December 3–4: union reports targeted positions and offers alternatives; commissioners confirm cuts. December 10: scheduled budget adoption hearing.",
+      "sources": [
+        {
+          "publisher": "KRDO13",
+          "title": "November 18 reporting with sheriff's message and official/union responses",
+          "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/"
+        },
+        {
+          "publisher": "Pueblo County",
+          "title": "County 2027 preliminary budget and budget calendar",
+          "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget"
+        },
+        {
+          "publisher": "Pueblo County",
+          "title": "Board of County Commissioners: statutory budgeting responsibility",
+          "url": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners"
+        },
+        {
+          "publisher": "KRDO",
+          "title": "December 3 union report",
+          "url": "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/"
+        },
+        {
+          "publisher": "KKTV",
+          "title": "December 4 concessions proposal",
+          "url": "https://www.kktv.com/news/pueblo-county-police-union-offers-1-775m-in-concessions-to-save-22-deputy-jobs"
+        },
+        {
+          "publisher": "KOAA",
+          "title": "December 4 county confirmation",
+          "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-faces-nearly-10-million-budget-shortfall-commissioners-announce-layoffs-and-spending-cuts"
+        },
+        {
+          "publisher": "The Bond Buyer",
+          "title": "November 25 credit downgrade report",
+          "url": "https://www.bondbuyer.com/news/s-p-downgrades-colorado-county-in-wake-of-late-default-notice"
+        }
+      ],
+      "story": [
+        "Pueblo County is preparing a difficult 2027 budget. On November 18, KRDO reported that Sheriff Dave Lucero had warned Sheriff's Office employees about possible layoffs. His message said decisions about numbers and types of positions were still being evaluated. Labor representatives challenged the proposed reductions, while county commissioners explained why they believed cost controls were necessary.",
+        "The question is not just how much a proposed budget line changes. Sheriff's Office services include patrol, investigations and detention responsibilities, and positions may require specialized training. A reduction in spending does not automatically prove a reduction in public safety; demonstrating effects would require the adopted budget, the staffing plan, actual service data and lawful employment decisions.",
+        "The Sheriff's Office also faces a leadership transition. KOS should follow the incoming administration's decisions, exact adopted appropriations, the distinction between vacant positions and employees being laid off, labor/contract rights and any measured changes to staffing or service delivery. Possible payroll concerns or future response impacts are not confirmed outcomes.",
+        "December 4: commissioners confirmed layoffs; union reports 22 targeted active posts and proposes alternatives. The preliminary sheriff target is $4.89M; the countywide target is $9.81M. The Bond Buyer reported a November 24 downgrade to BBB, negative outlook, after delayed disclosure of short-lived debt payment defaults. Neither a downgrade nor a deficit proves insolvency."
+      ],
+      "impact": [
+        [
+          "Federal",
+          "Federal labor and funding conditions may apply to particular positions or programs, if identified.",
+          "TO_MONITOR"
+        ],
+        [
+          "Colorado",
+          "State duties, jail standards and legal employment requirements continue regardless of local funding choices.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "Regional",
+          "Patrol and detention functions affect unincorporated county communities and wider criminal-justice partners.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "City & county",
+          "Commissioners set appropriations; Sheriff's Office leadership evaluates lawful staffing and service plans.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "Neighborhood",
+          "Changes in patrol availability or response require actual operational and geographic measurements.",
+          "TO_MONITOR"
+        ],
+        [
+          "Household",
+          "Employee livelihoods and public service accessibility may be affected if reductions occur, but decisions remain pending.",
+          "PROPOSAL"
+        ]
+      ],
+      "follow": [
+        "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
+        "Track documented staffing actions, union responses, due process and leadership transition.",
+        "Measure actual service and safety effects with comparable data rather than projected claims.",
+        "Obtain debt disclosures and payment records; reconcile the union offer against the full target."
+      ],
+      "risks": [
+        "Potential layoffs can be inaccurately reported as already finalized.",
+        "Budget targets, department reductions and actual eliminated positions are different measures.",
+        "An institution's budget dispute must not become a presumption of misconduct."
+      ],
+      "provenance": "Dated journalistic reporting reproducing a sheriff email and statements, cross-referenced with County official budget and authority materials. No personnel files accessed. December 4 attributed reports and linked fiscal research amendment.",
+      "identityClass": "EDITORIAL_WATCH_KEY_NOT_CANONICAL_ISSUE_ID",
+      "relatedWatchKeys": [
+        "county-budget-2027",
+        "city-budget-2027"
+      ],
+      "leap": {
+        "schema": "qp.kos.leap-feature.v1",
+        "epistemicStatus": "ANALYTICAL_POSSIBILITIES_NOT_OFFICIAL_PROPOSALS",
+        "purpose": "Reasonable pathways worth comparing, not predicted outcomes or an institution's adopted plan.",
+        "possiblePaths": [
+          {
+            "optionKey": "sheriff-staffing-2027-path-1",
+            "title": "Evaluate essential functions before staffing decisions",
+            "mechanism": "Leadership could test staffing plans against legally required detention and response functions and documented workload.",
+            "potentialBenefit": "Makes operational consequences visible before irreversible changes.",
+            "potentialDownside": "May limit the immediate savings available.",
+            "risk": "Rushed staffing changes could affect worker safety and training coverage.",
+            "needs": "Current staffing data, legal responsibilities, union rights, service measures and costs.",
+            "decisionAuthority": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
+            "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
+          },
+          {
+            "optionKey": "sheriff-staffing-2027-path-2",
+            "title": "Compare alternative cost-reduction paths",
+            "mechanism": "County and Sheriff's Office decision-makers could compare lawful non-personnel savings, vacancy management and phased actions where feasible.",
+            "potentialBenefit": "May widen the range of choices beyond one personnel target.",
+            "potentialDownside": "Not all alternatives will produce sufficient or timely savings.",
+            "risk": "Projected savings could be overstated without verified figures.",
+            "needs": "Actual spending, contract obligations, position types and written budget authority.",
+            "decisionAuthority": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
+            "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
+          }
+        ],
+        "nextVerification": [
+          "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
+          "Track documented staffing actions, union responses, due process and leadership transition.",
+          "Measure actual service and safety effects with comparable data rather than projected claims."
+        ],
+        "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
+        "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
+        "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "County commissioners confirmed layoffs; the sheriff union reports 22 targeted posts and a $1.775M concession offer plus a $1.48M framework. The preliminary county budget, credit downgrade and detention capacity need joint scrutiny.",
+        "facts": [
+          "Commissioners confirmed layoffs December 4.",
+          "The union reports 22 targeted posts; concessions are not realized savings.",
+          "The preliminary countywide reduction target is $9.81M."
+        ],
+        "impact": "Staffing changes could affect patrol, detention, investigations, and employees, depending on the final plan.",
+        "unknown": "Final countywide counts, adopted appropriations, signed labor agreement, current debt balance and service impacts remain open.",
+        "edition": "2026-12-04",
+        "sourceBasis": "DATED_ORIGINAL_BUDGET_AND_ATTRIBUTED_REPORTING"
+      },
+      "researchRoute": "/v2/research/county-fiscal-workforce-2026-12-04.html"
+    },
+    {
       "id": "qp:change:county-budget-2027",
       "slug": "county-budget-2027",
       "priority": 3,
@@ -1168,149 +1334,6 @@
       }
     },
     {
-      "id": "qp:change:sheriff-staffing-2027",
-      "slug": "sheriff-staffing-2027",
-      "priority": 4,
-      "category": "Public safety and workforce",
-      "jurisdiction": "Pueblo County",
-      "state": "REPORTED_PROPOSED_CUTS",
-      "stateLabel": "Staffing reductions under consideration",
-      "asOf": "2026-11-21",
-      "effectiveAt": "2027",
-      "decisionAt": null,
-      "reviewDue": "2026-12-05",
-      "subjects": [
-        "safety",
-        "money",
-        "governance",
-        "economy",
-        "law"
-      ],
-      "title": "Sheriff's Office staffing: what could change in 2027?",
-      "lead": "The Sheriff's Office has warned employees about possible layoffs amid the County's budget shortfall. Reporting and the sheriff's message distinguish potential reductions from finalized personnel actions.",
-      "whoDecides": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
-      "timeline": "A November 18, 2026 news report reproduces Sheriff Lucero's warning and describes county requests for budget reductions. Decisions for 2027 remain under consideration.",
-      "sources": [
-        {
-          "publisher": "KRDO13",
-          "title": "November 18 reporting with sheriff's message and official/union responses",
-          "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/"
-        },
-        {
-          "publisher": "Pueblo County",
-          "title": "County 2027 preliminary budget and budget calendar",
-          "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget"
-        },
-        {
-          "publisher": "Pueblo County",
-          "title": "Board of County Commissioners: statutory budgeting responsibility",
-          "url": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners"
-        }
-      ],
-      "story": [
-        "Pueblo County is preparing a difficult 2027 budget. On November 18, KRDO reported that Sheriff Dave Lucero had warned Sheriff's Office employees about possible layoffs. His message said decisions about numbers and types of positions were still being evaluated. Labor representatives challenged the proposed reductions, while county commissioners explained why they believed cost controls were necessary.",
-        "The question is not just how much a proposed budget line changes. Sheriff's Office services include patrol, investigations and detention responsibilities, and positions may require specialized training. A reduction in spending does not automatically prove a reduction in public safety; demonstrating effects would require the adopted budget, the staffing plan, actual service data and lawful employment decisions.",
-        "The Sheriff's Office also faces a leadership transition. KOS should follow the incoming administration's decisions, exact adopted appropriations, the distinction between vacant positions and employees being laid off, labor/contract rights and any measured changes to staffing or service delivery. Possible payroll concerns or future response impacts are not confirmed outcomes."
-      ],
-      "impact": [
-        [
-          "Federal",
-          "Federal labor and funding conditions may apply to particular positions or programs, if identified.",
-          "TO_MONITOR"
-        ],
-        [
-          "Colorado",
-          "State duties, jail standards and legal employment requirements continue regardless of local funding choices.",
-          "CONFIRMED_SCOPE"
-        ],
-        [
-          "Regional",
-          "Patrol and detention functions affect unincorporated county communities and wider criminal-justice partners.",
-          "CONFIRMED_SCOPE"
-        ],
-        [
-          "City & county",
-          "Commissioners set appropriations; Sheriff's Office leadership evaluates lawful staffing and service plans.",
-          "CONFIRMED_SCOPE"
-        ],
-        [
-          "Neighborhood",
-          "Changes in patrol availability or response require actual operational and geographic measurements.",
-          "TO_MONITOR"
-        ],
-        [
-          "Household",
-          "Employee livelihoods and public service accessibility may be affected if reductions occur, but decisions remain pending.",
-          "PROPOSAL"
-        ]
-      ],
-      "follow": [
-        "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
-        "Track documented staffing actions, union responses, due process and leadership transition.",
-        "Measure actual service and safety effects with comparable data rather than projected claims."
-      ],
-      "risks": [
-        "Potential layoffs can be inaccurately reported as already finalized.",
-        "Budget targets, department reductions and actual eliminated positions are different measures.",
-        "An institution's budget dispute must not become a presumption of misconduct."
-      ],
-      "provenance": "Dated journalistic reporting reproducing a sheriff email and statements, cross-referenced with County official budget and authority materials. No personnel files accessed.",
-      "identityClass": "EDITORIAL_WATCH_KEY_NOT_CANONICAL_ISSUE_ID",
-      "relatedWatchKeys": [
-        "county-budget-2027",
-        "city-budget-2027"
-      ],
-      "leap": {
-        "schema": "qp.kos.leap-feature.v1",
-        "epistemicStatus": "ANALYTICAL_POSSIBILITIES_NOT_OFFICIAL_PROPOSALS",
-        "purpose": "Reasonable pathways worth comparing, not predicted outcomes or an institution's adopted plan.",
-        "possiblePaths": [
-          {
-            "optionKey": "sheriff-staffing-2027-path-1",
-            "title": "Evaluate essential functions before staffing decisions",
-            "mechanism": "Leadership could test staffing plans against legally required detention and response functions and documented workload.",
-            "potentialBenefit": "Makes operational consequences visible before irreversible changes.",
-            "potentialDownside": "May limit the immediate savings available.",
-            "risk": "Rushed staffing changes could affect worker safety and training coverage.",
-            "needs": "Current staffing data, legal responsibilities, union rights, service measures and costs.",
-            "decisionAuthority": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
-            "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
-          },
-          {
-            "optionKey": "sheriff-staffing-2027-path-2",
-            "title": "Compare alternative cost-reduction paths",
-            "mechanism": "County and Sheriff's Office decision-makers could compare lawful non-personnel savings, vacancy management and phased actions where feasible.",
-            "potentialBenefit": "May widen the range of choices beyond one personnel target.",
-            "potentialDownside": "Not all alternatives will produce sufficient or timely savings.",
-            "risk": "Projected savings could be overstated without verified figures.",
-            "needs": "Actual spending, contract obligations, position types and written budget authority.",
-            "decisionAuthority": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
-            "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
-          }
-        ],
-        "nextVerification": [
-          "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
-          "Track documented staffing actions, union responses, due process and leadership transition.",
-          "Measure actual service and safety effects with comparable data rather than projected claims."
-        ],
-        "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
-        "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
-        "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
-      },
-      "publicAnswer": {
-        "answer": "Pueblo County's sheriff warned employees that job cuts were possible amid budget pressure. The November 18 reporting described possible reductions, not a confirmed final list of layoffs.",
-        "facts": [
-          "A news report reproduced the sheriff's warning to employees.",
-          "Decisions about the number and kinds of positions were still being evaluated.",
-          "A proposed budget cut is not the same as a completed layoff or proven change in public safety."
-        ],
-        "impact": "Staffing changes could affect patrol, detention, investigations, and employees, depending on the final plan.",
-        "unknown": "The final staffing actions and their effects on services were not established in this edition.",
-        "edition": "2026-11-21",
-        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
-      }
-    },
-    {
       "id": "qp:change:csac-2027",
       "slug": "csac-2027",
       "priority": 8,
@@ -1791,11 +1814,11 @@
   "featuredIssueIds": [
     "qp:change:public-trust-transition-2027",
     "qp:change:regional-jobs-coordination-2027",
+    "qp:change:sheriff-staffing-2027",
     "qp:change:county-budget-2027",
     "qp:change:city-budget-2027",
     "qp:change:energy-rate-2027",
     "qp:change:medicaid-2027",
-    "qp:change:sheriff-staffing-2027",
     "qp:change:csac-2027",
     "qp:change:pueblo-west-infrastructure-2027",
     "qp:change:ai-records-transition-2027"
