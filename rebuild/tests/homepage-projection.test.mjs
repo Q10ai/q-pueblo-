@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {projectHomepage} from '../../scripts/project-homepage.mjs';
+import {projectHomepage as project} from '../../scripts/project-homepage.mjs';
+const canonicalWatch=JSON.parse(fs.readFileSync('public/v2/now-2027.json','utf8'));
+const projectHomepage=(src,entries,watch=canonicalWatch.items)=>project(src,entries,watch);
 import {homepageTile} from '../../scripts/project-information-hub.mjs';
 test('release homepage preserves 26 routes and keyword coverage, with one canonical identity',()=>{
  const src=fs.readFileSync('public/v2/index.html','utf8');
@@ -27,7 +29,7 @@ test('homepage trust and accessible navigation controls retain the agreed placem
 
 test('visual utility previews keep subject inventory and expose original destinations',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.equal((html.match(/<svg aria-hidden="true" focusable="false"/g)||[]).length,4);assert.equal((html.match(/class="qp-support-art"/g)||[]).length,4);assert.match(html,/class="qp-evidence-links"/);assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);const css=fs.readFileSync('public/v2/site.css','utf8');assert.match(css,/grid-column:span 5;min-height:200px/);assert.match(css,/grid-column:span 3/);assert.match(css,/grid-column:span 2/);});
 
-test('Welcome and stories lead the homepage, optional question and Prompt Builder remain available, contact tiles are last and news is clickable',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.match(html,/<select id="rrr-suggestion"/);assert.equal((html.match(/<optgroup /g)||[]).length,5);assert.equal((html.match(/<option value="What|<option value="Who|<option value="How/g)||[]).length>=13,true);assert.match(html,/<main id="main"><section class="hero"/);assert(html.indexOf('id="explore"')<html.indexOf('id="rrr"'));assert(!html.includes('id="ask-q-inline"'));assert.equal((html.match(/id="rrr"/g)||[]).length,1);assert.match(html,/href="#q10-prompt-builder" id="rrr-prompt-link"/);assert.match(html,/href="\/v2\/research\/rrr-answer-first-2026-11-28.html"/);assert(html.indexOf('id="rrr"')<html.indexOf('id="q10-prompt-builder"'));assert.match(html,/qp-community-tile" href="\/v2\/regional-pulse-2026-11-27.html"/);assert.equal((html.match(/qp-contact-tile"/g)||[]).length,6);assert.match(html,/<\/section><\/main>/);assert(html.lastIndexOf('id="contact-pueblo"')>html.indexOf('id="q10-prompt-builder"'));assert.match(fs.readFileSync('public/v2/rrr-entry.js','utf8'),/suggestion\?\.addEventListener\('change'/);});
+test('Welcome and stories lead the homepage, optional question and Prompt Builder remain available, contact tiles precede final Q10 services and news is clickable',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.match(html,/<select id="rrr-suggestion"/);assert.equal((html.match(/<optgroup /g)||[]).length,6);assert.match(html,/optgroup label="Dated regional research"/);assert.equal((html.match(/<option value="What|<option value="Who|<option value="How/g)||[]).length>=13,true);assert.match(html,/<main id="main"><section class="hero"/);assert(html.indexOf('id="explore"')<html.indexOf('id="rrr"'));assert(!html.includes('id="ask-q-inline"'));assert.equal((html.match(/id="rrr"/g)||[]).length,1);assert.match(html,/href="#q10-prompt-builder" id="rrr-prompt-link"/);assert.match(html,/href="\/v2\/research\/rrr-answer-first-2026-11-28.html"/);assert(html.indexOf('id="rrr"')<html.indexOf('id="q10-prompt-builder"'));assert.match(html,/qp-community-tile" href="\/v2\/regional-pulse-2026-11-27.html"/);assert.equal((html.match(/qp-contact-tile"/g)||[]).length,6);assert.match(html,/<\/section><\/main>/);assert(html.lastIndexOf('id="contact-pueblo"')>html.indexOf('id="q10-prompt-builder"'));assert.match(fs.readFileSync('public/v2/rrr-entry.js','utf8'),/suggestion\?\.addEventListener\('change'/);});
 
 test('illustrated research entrances preserve destinations and unique prompt providers',()=>{
  const src=fs.readFileSync('public/v2/index.html','utf8');
@@ -94,4 +96,15 @@ test('AI safety has unique local artwork and no redundant shield in the story',(
  const paper=fs.readFileSync('public/v2/research/universal-ai-safety-2026-12-03.html','utf8');
  assert(!paper.includes('universal-ai-safety-art.svg')&&!paper.includes(path),'No redundant article artwork');
  const img=fs.readFileSync('public'+path);assert.equal(img.toString('ascii',0,4),'RIFF');assert.equal(img.toString('ascii',8,12),'WEBP');assert(img.length>1000&&img.length<100000);
+});
+
+
+test('all ten canonical developments render once, in edition order, and Q10 follows contacts',()=>{
+ const src=fs.readFileSync('public/v2/index.html','utf8'),entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
+ const {html}=projectHomepage(src,entries);
+ const ids=[...html.matchAll(/data-watch-id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(ids,canonicalWatch.featuredIssueIds);assert.equal(new Set(ids).size,10);
+ assert.equal((html.match(/id="q10-contact"/g)||[]).length,1);
+ assert(html.indexOf('id="q10-services-footer"')>html.indexOf('id="contact-pueblo"'));
+ assert.match(html,/<section class="section wrap" id="q10-services-footer"[^>]*>[\s\S]*?<\/section><\/main>/);
+ assert.throws(()=>project(src,entries,canonicalWatch.items.slice(0,9)),/ten unique/);
 });
