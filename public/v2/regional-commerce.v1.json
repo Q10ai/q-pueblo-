@@ -378,6 +378,126 @@
       "coordinates": null,
       "fees": null,
       "outcomes": null
+    },
+    {
+      "id": "greenhorn",
+      "name": "Greenhorn Valley Chamber",
+      "area": "Colorado City / Rye",
+      "type": "chamber",
+      "description": "Tourism and chamber directory listing; active status not independently verified.",
+      "source": "https://www.colorado.com/places/greenhorn-valley-chamber-of-commerce",
+      "checkedOn": "2026-12-03",
+      "evidenceStatus": "source-described",
+      "operatingStatus": "not-independently-confirmed",
+      "ttlDays": 90,
+      "coordinates": null,
+      "fees": null,
+      "outcomes": null
+    },
+    {
+      "id": "trinidad",
+      "name": "Trinidad–Las Animas County Chamber",
+      "area": "Las Animas County",
+      "type": "chamber",
+      "description": "Colorado tourism listing; confirm current operations.",
+      "source": "https://www.colorado.com/places/trinidad-las-animas-county-chamber-of-commerce",
+      "checkedOn": "2026-12-03",
+      "evidenceStatus": "source-described",
+      "operatingStatus": "not-independently-confirmed",
+      "ttlDays": 90,
+      "coordinates": null,
+      "fees": null,
+      "outcomes": null
+    },
+    {
+      "id": "huerfano-chamber",
+      "name": "Huerfano County Chamber",
+      "area": "Huerfano County",
+      "type": "chamber",
+      "description": "Publishes business networking and membership resources.",
+      "source": "https://www.chamber.huerfano.org/",
+      "checkedOn": "2026-12-03",
+      "evidenceStatus": "source-described",
+      "operatingStatus": "not-independently-confirmed",
+      "ttlDays": 90,
+      "coordinates": null,
+      "fees": null,
+      "outcomes": null
+    },
+    {
+      "id": "huerfano-ed",
+      "name": "Huerfano County Economic Development",
+      "area": "Huerfano County",
+      "type": "economic development",
+      "description": "Business assistance and housing collaboration.",
+      "source": "https://www.huerfano.org/",
+      "checkedOn": "2026-12-03",
+      "evidenceStatus": "source-described",
+      "operatingStatus": "not-independently-confirmed",
+      "ttlDays": 90,
+      "coordinates": null,
+      "fees": null,
+      "outcomes": null
+    },
+    {
+      "id": "lajunta",
+      "name": "La Junta Chamber",
+      "area": "Otero County",
+      "type": "chamber",
+      "description": "Publishes member directory.",
+      "source": "https://www.lajuntachamber.com/member-directory/",
+      "checkedOn": "2026-12-03",
+      "evidenceStatus": "source-described",
+      "operatingStatus": "not-independently-confirmed",
+      "ttlDays": 90,
+      "coordinates": null,
+      "fees": null,
+      "outcomes": null
+    },
+    {
+      "id": "rockyford",
+      "name": "Rocky Ford Chamber",
+      "area": "Otero County",
+      "type": "chamber",
+      "description": "Publishes a regional business directory including Fowler and Ordway businesses.",
+      "source": "https://www.rfchamber.net/business-directory-1",
+      "checkedOn": "2026-12-03",
+      "evidenceStatus": "source-described",
+      "operatingStatus": "not-independently-confirmed",
+      "ttlDays": 90,
+      "coordinates": null,
+      "fees": null,
+      "outcomes": null
+    },
+    {
+      "id": "latino-foundation",
+      "name": "Latino Chamber Development Corporation",
+      "area": "Pueblo",
+      "type": "foundation",
+      "description": "Separate 501(c)(3) leadership development organization according to its website.",
+      "source": "https://www.pueblolatinochamber.com/latino-chamber-foundation/",
+      "checkedOn": "2026-12-03",
+      "evidenceStatus": "source-described",
+      "operatingStatus": "not-independently-confirmed",
+      "ttlDays": 90,
+      "coordinates": null,
+      "fees": null,
+      "outcomes": null
+    },
+    {
+      "id": "la-veta",
+      "name": "La Veta/Cuchara Chamber",
+      "area": "Huerfano County",
+      "type": "chamber",
+      "description": "US Chamber directory listing; active status not independently verified.",
+      "source": "https://www.uschamber.com/co/chambers/colorado",
+      "checkedOn": "2026-12-03",
+      "evidenceStatus": "source-described",
+      "operatingStatus": "not-independently-confirmed",
+      "ttlDays": 90,
+      "coordinates": null,
+      "fees": null,
+      "outcomes": null
     }
   ],
   "relationships": [
@@ -416,6 +536,12 @@
       "to": "lamar",
       "type": "community-information-collaboration",
       "source": "https://www.prowerspep.org/"
+    },
+    {
+      "from": "latino-pueblo",
+      "to": "latino-foundation",
+      "type": "affiliated foundation",
+      "source": "https://www.pueblolatinochamber.com/latino-chamber-foundation/"
     }
   ],
   "comparisons": [
@@ -464,8 +590,8 @@
   ],
   "gaps": [
     "Advance Pueblo and local heritage entity identifiers: reconcile with existing research.",
-    "Greenhorn Valley, Trinidad, Huerfano, Arkansas Valley and remaining rural chambers: verify direct contacts and active status.",
-    "Collect dated public board records, IRS filings, public contracts and disclosures; amounts unknown.",
+    "Greenhorn Valley, Trinidad and La Veta have directory evidence; confirm operating status and complete remaining rural coverage, including Bent County, Fowler and Ordway.",
+    "Initial board sources and four Form 990 snapshots obtained; reconcile dated rosters, original returns, contracts, individual grant transactions and public disclosures.",
     "Independently measure program outcomes and accessibility; no inferred causal claims.",
     "Verify fees, eligibility, event dates and source reuse rights before importing listings."
   ],
@@ -475,5 +601,90 @@
     "corrections": "/participate.html",
     "unknown": "Unknown is not zero; stale is not current.",
     "authority": "Read-only research; no automated publication or external action."
-  }
+  },
+  "financialStatements": [
+    {
+      "id": "greater-pueblo",
+      "year": 2024,
+      "periodEnd": "2024-12-31",
+      "currency": "USD",
+      "revenue": 2505849,
+      "expenses": 2344742,
+      "netIncome": 161107,
+      "netAssets": 1038180,
+      "filingDate": "2025-07-22",
+      "source": "https://projects.propublica.org/nonprofits/organizations/840296940",
+      "sourceType": "IRS Form 990 extracted by ProPublica; original return not independently audited",
+      "publicFunding": null
+    },
+    {
+      "id": "greater-pueblo",
+      "year": 2025,
+      "periodEnd": "2025-12-31",
+      "currency": "USD",
+      "revenue": 2409963,
+      "expenses": 2335017,
+      "netIncome": 74946,
+      "netAssets": 1113126,
+      "filingDate": "2026-07-17",
+      "source": "https://projects.propublica.org/nonprofits/organizations/840296940",
+      "sourceType": "IRS Form 990 extracted by ProPublica; original return not independently audited",
+      "publicFunding": null
+    },
+    {
+      "id": "latino-pueblo",
+      "year": 2024,
+      "periodEnd": "2024-12-31",
+      "currency": "USD",
+      "revenue": 218498,
+      "expenses": 302765,
+      "netIncome": -84267,
+      "netAssets": 488735,
+      "filingDate": "2025-08-28",
+      "source": "https://projects.propublica.org/nonprofits/organizations/841166366",
+      "sourceType": "IRS Form 990 extracted by ProPublica; original return not independently audited",
+      "publicFunding": null
+    },
+    {
+      "id": "pueblo-west",
+      "year": 2024,
+      "periodEnd": "2024-12-31",
+      "currency": "USD",
+      "revenue": 195180,
+      "expenses": 183501,
+      "netIncome": 11679,
+      "netAssets": 129284,
+      "filingDate": "2025-05-13",
+      "source": "https://projects.propublica.org/nonprofits/organizations/841607298",
+      "sourceType": "IRS Form 990 extracted by ProPublica; original return not independently audited",
+      "publicFunding": null
+    }
+  ],
+  "governanceSources": [
+    {
+      "id": "greater-pueblo",
+      "source": "https://pueblochamber.org/about/staff-board/",
+      "checkedOn": "2026-12-03",
+      "scope": "provider-listed board; historical appointments not reconciled"
+    },
+    {
+      "id": "latino-pueblo",
+      "source": "https://www.pueblolatinochamber.com/board-of-directors/",
+      "checkedOn": "2026-12-03",
+      "scope": "provider-listed board; historical appointments not reconciled"
+    },
+    {
+      "id": "pueblo-west",
+      "source": "https://pwchamber.com/about/",
+      "checkedOn": "2026-12-03",
+      "scope": "provider-listed board; historical appointments not reconciled"
+    },
+    {
+      "id": "pedco",
+      "source": "https://www.pedco.org/about-pedco/",
+      "checkedOn": "2026-12-03",
+      "scope": "provider-listed board; historical appointments not reconciled"
+    }
+  ],
+  "recordRevision": 2
 }
