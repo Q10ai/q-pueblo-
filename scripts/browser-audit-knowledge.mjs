@@ -142,7 +142,13 @@ try{
  assert.deepEqual(await page.locator('#rrr-suggestion optgroup[label="All topic starting points"] option').evaluateAll(xs=>xs.map(x=>x.textContent)),[...new Set(catalog.entries.map(e=>e.question).filter(q=>typeof q==='string'&&q.trim()))]);
  assert.deepEqual(await page.locator('#rrr-suggestion optgroup[label="Dated regional research"] option').evaluateAll(xs=>xs.map(x=>x.textContent)),[...new Set(watch.items.filter(i=>i?.publicAnswer?.answer&&typeof i.title==='string').map(i=>i.title))].slice(0,10));
  assert.equal(await page.locator('.qp-first-discovery a[href="/v2/everyday-resources.html"]').count(),0);
- assert.equal(await page.locator('#resident-needs .qp-resource-entrance[href="/v2/everyday-resources.html"]').count(),1);
+ assert.equal(await page.locator('#resident-needs .qp-priority-subjects > .qp-resource-entrance[href="/v2/everyday-resources.html"]').count(),1);
+ const freeTile=page.locator('#resident-needs .qp-resource-entrance');
+ assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').first().getAttribute('href'),'/v2/everyday-resources.html');
+ const freeArt=freeTile.locator('img.art');assert(await freeArt.evaluate(async im=>{await im.decode();return im.naturalWidth>=192&&im.naturalHeight>=192;}));
+ const freeRect=await freeTile.boundingBox(),neighbor=await page.locator('#resident-needs [data-topic="safety"]').boundingBox();
+ assert(freeRect&&neighbor&&Math.abs(freeRect.width-neighbor.width)<2&&Math.abs(freeRect.height-neighbor.height)<2,'Free resources must match the other illustrated subject tiles');
+ assert.equal(await page.locator('#resident-needs [data-topic="help"]').count(),1);
  const shortcuts=page.locator('.qp-first-discovery .qp-reading-shortcuts a');
  assert.deepEqual(await shortcuts.evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))),['#rrr','/v2/kos/index.html','/v2/who-what.html','/v2/library.html','#q10-prompt-builder']);
  const positions=await shortcuts.evaluateAll(xs=>xs.map(a=>{const r=a.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width};}));
