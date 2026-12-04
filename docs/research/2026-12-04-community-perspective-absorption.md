@@ -1,0 +1,19 @@
+# Community perspective absorption / Q10 inheritance
+
+Community perspectives amendment — December 4, 2026. Based on supplied screenshots from a KOAA Facebook discussion; the contributor reports more than 300 comments, but the complete thread was not obtained. Overlapping screenshots were consolidated by substantive concern. No names, profile images, political profiles, engagement rankings or verbatim personal allegations are published. This is qualitative question discovery, not a representative poll, verified count or finding of misconduct. The official county budget directory was checked December 4 and displayed no adopted budget document.
+
+LL / RX / continuity: use one claim identity per jurisdiction, source edition and accounting scope; retain contrary evidence, minority views, status, owner and next review. Rank by service consequences, evidence strength, urgency and uncertainty, not reactions. Reconcile debt principal versus carrying value, actual versus projected collections, and costs versus transfers. Publish sourced answers now; retain unresolved branches with their record custodians. Never silently merge City and County funds. Independent CPA, municipal finance counsel, operations expert and editor reviews remain open; no requests have been sent. Refresh after official budget adoption or material new records.
+
+## Fast release contract (proposed)
+One input bundle, one canonical research amendment, one immutable source revision, one release intent, one production receipt. Extract new branches; deduplicate, crosswalk and project source catalog, topical answers, Top 10 and homepage entrances from the same record. Preserve prior commits and unverified leads. Use existing protected publisher; never invent rollback/CI receipts or skip applicable checks. Only failed or genuinely unavailable steps should surface to the operator. Do not infer autonomous authority or live monitoring. Full comment collection, original debt reconciliation, expert review and actual production readback remain open.
+
+- Property taxes and household burden: Assessor and Treasurer: compare valuation, assessed value, exemptions, each mill levy, collections and distributions. No personal parcel information needed.
+- Marijuana revenue and jail financing: Finance and trustee: tax stream restrictions, annual appropriations, forecast versus actual, debt service and transfers.
+- Jail, judicial complex and COPs: Clerk, Finance, trustee, EMMA: ballot texts, authorizations, offerings, payment schedules, security, nonappropriation terms, all-in costs and current balances.
+- Leadership pay and discretionary spending: HR, Finance, Clerk: actual aggregate payroll, travel, procurement, reimbursements and approvals; test net recurring savings and legal limits.
+- Layoffs, retention and safety: Sheriff, HR, labor, City police: signed agreements, aggregate staffing, vacancies, overtime, response and custody capacity; compare equivalent roles and benefits.
+- Political responsibility and consent: Clerk to the Board, Finance and counsel: decisions, minutes, audit findings, written responses and implementation records.
+- PBR, Riverwalk, roundabouts and airport: City and County Finance, procurement and project owners: transaction dates, funding shares, restrictions, grants, maintenance costs and realized outcomes. Build project-by-project records.
+- Comanche, data centers and economic development: Assessor, Xcel, PUC, economic development and Finance: signed tax arrangements, abatements, net receipts, water, power, roads, public services and jobs.
+- Crime prevention, diversion and detention demand: Sheriff, police, courts and service providers: aggregate outcomes and cost per service; evaluate legal access and safety floors.
+- Journalism, information access and trust: County Finance, Treasurer, Clerk and local media: dated source links, corrections, accessible tables, independent review and right of response.

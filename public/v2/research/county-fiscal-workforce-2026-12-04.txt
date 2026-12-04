@@ -53,3 +53,60 @@ Jail lifecycle — /nov18-jail-lifecycle.html
 Municipal detention — /v2/research/municipal-jail-2026-11-24.html
 Public contracts — /v2/research/contracts-public-assets.html
 Community resources — /v2/community-resources.html
+
+Community perspectives amendment — December 4, 2026. Based on supplied screenshots from a KOAA Facebook discussion; the contributor reports more than 300 comments, but the complete thread was not obtained. Overlapping screenshots were consolidated by substantive concern. No names, profile images, political profiles, engagement rankings or verbatim personal allegations are published. This is qualitative question discovery, not a representative poll, verified count or finding of misconduct. The official county budget directory was checked December 4 and displayed no adopted budget document.
+
+Abstract amendment
+Community perspectives reveal questions about household tax burden, volatile revenue, capital financing, consent, pay, public services, economic development and information access. This amendment links each to evidence, custodians, competing explanations and testable next steps. It preserves disagreement without assigning unsupported blame or assuming all comments have been reviewed.
+
+Property taxes and household burden
+A reported change from $160,000 to $450,000 is 181.25%, not fourfold. Market value is not the tax bill. The county treasurer explains that the assessor sets value and separate taxing bodies set their levies.
+Records and next steps: Assessor and Treasurer: compare valuation, assessed value, exemptions, each mill levy, collections and distributions. No personal parcel information needed.
+https://www.pueblocounty.gov/treasurers-department/treasurers-office-faqs
+
+Marijuana revenue and jail financing
+Prior county financial outlook records $14.3M in 2021 versus $5.4M in 2025 (about 62.2% less). This does not establish the amount dedicated to the jail or account for all of the deficit.
+Records and next steps: Finance and trustee: tax stream restrictions, annual appropriations, forecast versus actual, debt service and transfers.
+https://county.pueblo.org/budget-and-finance-department/2027-budget
+
+Jail, judicial complex and COPs
+Need for a replacement facility and affordability of its financing are different questions. Annual-appropriation lease obligations must be evaluated by actual contracts; no finding of unlawful debt. The prior report contains inconsistent historical COP totals, which must be reconciled before quoting a definitive total.
+Records and next steps: Clerk, Finance, trustee, EMMA: ballot texts, authorizations, offerings, payment schedules, security, nonappropriation terms, all-in costs and current balances.
+https://emma.msrb.org/
+
+Leadership pay and discretionary spending
+Colorado law places Pueblo in Category I for statutory elected county officer compensation. City salary schedules cannot establish County compensation. Compare statutory rates by term, actual payroll and lawful alternatives. Allegations of personal spending remain unsubstantiated.
+Records and next steps: HR, Finance, Clerk: actual aggregate payroll, travel, procurement, reimbursements and approvals; test net recurring savings and legal limits.
+https://law.justia.com/codes/colorado/title-30/compensation-fees/article-2/section-30-2-102/
+
+Layoffs, retention and safety
+Support for worker pay and concern about government spending can coexist. The union's reported concessions are not booked savings. No final countywide layoff count or proven change in crime or response time is established.
+Records and next steps: Sheriff, HR, labor, City police: signed agreements, aggregate staffing, vacancies, overtime, response and custody capacity; compare equivalent roles and benefits.
+/v2/research/municipal-jail-2026-11-24.html
+
+Political responsibility and consent
+Comments blame different parties and past or present officials. Party affiliation alone is not causal evidence. Reconstruct recorded votes, statutory authority, forecasts, warnings and subsequent corrective actions; invite responses.
+Records and next steps: Clerk to the Board, Finance and counsel: decisions, minutes, audit findings, written responses and implementation records.
+https://county.pueblo.org/board-county-commissioners/board-county-commissioners
+
+PBR, Riverwalk, roundabouts and airport
+Residents question project priorities and opportunity cost. City, County, district and restricted capital funds are distinct. Do not attribute these projects to the County operating gap without a documented transfer or obligation.
+Records and next steps: City and County Finance, procurement and project owners: transaction dates, funding shares, restrictions, grants, maintenance costs and realized outcomes. Build project-by-project records.
+/v2/research/pueblo-public-asset-accountability-2026-11-30.html
+
+Comanche, data centers and economic development
+Industrial tax revenue, incentives and replacement employment require net fiscal modeling. A data center is not a verified debt solution; plant closure timing alone does not establish current tax losses.
+Records and next steps: Assessor, Xcel, PUC, economic development and Finance: signed tax arrangements, abatements, net receipts, water, power, roads, public services and jobs.
+/v2/research/data-centers-2026-11-30.html
+
+Crime prevention, diversion and detention demand
+Residents disagree about crime causes and enforcement. Compare actual crime, arrests, admissions, length of stay, medical costs, prevention and diversion with consistent dates and definitions; no causal conclusion from comments.
+Records and next steps: Sheriff, police, courts and service providers: aggregate outcomes and cost per service; evaluate legal access and safety floors.
+/nov18-jail-lifecycle.html
+
+Journalism, information access and trust
+Residents want explanations and accessible primary records, not just headlines. Report what is established, what is disputed, what is missing and who can answer. No claim about the performance of all journalists.
+Records and next steps: County Finance, Treasurer, Clerk and local media: dated source links, corrections, accessible tables, independent review and right of response.
+/v2/records-access.html
+
+LL / RX / continuity: use one claim identity per jurisdiction, source edition and accounting scope; retain contrary evidence, minority views, status, owner and next review. Rank by service consequences, evidence strength, urgency and uncertainty, not reactions. Reconcile debt principal versus carrying value, actual versus projected collections, and costs versus transfers. Publish sourced answers now; retain unresolved branches with their record custodians. Never silently merge City and County funds. Independent CPA, municipal finance counsel, operations expert and editor reviews remain open; no requests have been sent. Refresh after official budget adoption or material new records.

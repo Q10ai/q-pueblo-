@@ -680,7 +680,8 @@
         "Pueblo County is preparing a difficult 2027 budget. On November 18, KRDO reported that Sheriff Dave Lucero had warned Sheriff's Office employees about possible layoffs. His message said decisions about numbers and types of positions were still being evaluated. Labor representatives challenged the proposed reductions, while county commissioners explained why they believed cost controls were necessary.",
         "The question is not just how much a proposed budget line changes. Sheriff's Office services include patrol, investigations and detention responsibilities, and positions may require specialized training. A reduction in spending does not automatically prove a reduction in public safety; demonstrating effects would require the adopted budget, the staffing plan, actual service data and lawful employment decisions.",
         "The Sheriff's Office also faces a leadership transition. KOS should follow the incoming administration's decisions, exact adopted appropriations, the distinction between vacant positions and employees being laid off, labor/contract rights and any measured changes to staffing or service delivery. Possible payroll concerns or future response impacts are not confirmed outcomes.",
-        "December 4: commissioners confirmed layoffs; union reports 22 targeted active posts and proposes alternatives. The preliminary sheriff target is $4.89M; the countywide target is $9.81M. The Bond Buyer reported a November 24 downgrade to BBB, negative outlook, after delayed disclosure of short-lived debt payment defaults. Neither a downgrade nor a deficit proves insolvency."
+        "December 4: commissioners confirmed layoffs; union reports 22 targeted active posts and proposes alternatives. The preliminary sheriff target is $4.89M; the countywide target is $9.81M. The Bond Buyer reported a November 24 downgrade to BBB, negative outlook, after delayed disclosure of short-lived debt payment defaults. Neither a downgrade nor a deficit proves insolvency.",
+        "December 4 community perspectives amendment: residents raise taxes, debt, capital projects, pay, safety, revenue diversification and access to evidence. Supplied screenshots are a partial qualitative source, not a poll. Read the linked investigation for evidence and open questions."
       ],
       "impact": [
         [
@@ -718,7 +719,8 @@
         "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
         "Track documented staffing actions, union responses, due process and leadership transition.",
         "Measure actual service and safety effects with comparable data rather than projected claims.",
-        "Obtain debt disclosures and payment records; reconcile the union offer against the full target."
+        "Obtain debt disclosures and payment records; reconcile the union offer against the full target.",
+        "Trace community questions to original records and compare competing explanations without presuming misconduct."
       ],
       "risks": [
         "Potential layoffs can be inaccurately reported as already finalized.",
@@ -821,7 +823,8 @@
       "story": [
         "Pueblo County's 2027 budget determines how county government plans to fund departments, employees, services and capital responsibilities. The County has published a preliminary budget, a meeting calendar and financial-outlook materials. A preliminary budget communicates proposed priorities; it is not proof that every line item has been finally adopted, contracted or spent.",
         "The important research question is not only which totals went up or down. KOS must connect the County's proposed figures with the responsible departments, legal obligations, grants and payments, staffing assumptions, and the services people actually receive. A reduction proposed for one office may have a different effect from the same nominal reduction in another service.",
-        "Residents need to know when commissioners decide, which appropriations are final, how changes compare with previous years and which consequences are directly supported by official records. Neighborhood and household impacts should not be asserted until affected services, locations or populations can be identified from evidence."
+        "Residents need to know when commissioners decide, which appropriations are final, how changes compare with previous years and which consequences are directly supported by official records. Neighborhood and household impacts should not be asserted until affected services, locations or populations can be identified from evidence.",
+        "December 4 community perspectives amendment: residents raise taxes, debt, capital projects, pay, safety, revenue diversification and access to evidence. Supplied screenshots are a partial qualitative source, not a poll. Read the linked investigation for evidence and open questions."
       ],
       "impact": [
         [
@@ -858,7 +861,8 @@
       "follow": [
         "Track preliminary versus adopted budgets and later amendments.",
         "Crosswalk each material change to department, program, fund, contract and payment stage.",
-        "Monitor countywide services, employee impacts and capital maintenance without inventing neighborhood effects."
+        "Monitor countywide services, employee impacts and capital maintenance without inventing neighborhood effects.",
+        "Trace community questions to original records and compare competing explanations without presuming misconduct."
       ],
       "risks": [
         "Proposed cuts may be presented as completed layoffs or service closures.",
@@ -919,7 +923,8 @@
         "unknown": "Final approved figures and specific neighborhood or household effects are not established in the preliminary edition.",
         "edition": "2026-11-21",
         "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
-      }
+      },
+      "researchRoute": "/v2/research/county-fiscal-workforce-2026-12-04.html"
     },
     {
       "id": "qp:change:city-budget-2027",
