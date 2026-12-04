@@ -42,10 +42,17 @@ try{for(const width of [360,390,768,1440,1920]){
  const sizes=tiles.map(t=>t.w);
  assert(Math.max(...sizes)-Math.min(...sizes)<5,'Subject entrances must use the same width across sections at '+width);
  const ai=tiles.filter(t=>t.group==='ai-future');assert.equal(ai.length,2);
- assert(Math.abs(ai[0].y-ai[1].y)<3&&ai[1].x>ai[0].x,'AI subjects must appear in one row');
+ const aiCards=await page.locator('#ai-future .qp-priority-subjects>a').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('.art').getBoundingClientRect();return {safety:e.classList.contains('qp-ai-safety-entrance'),href:e.getAttribute('href'),x:b.x,y:b.y,w:b.width,h:b.height,artW:a.width,artH:a.height};}));
+ assert.equal(aiCards.length,3,'Three AI entrances including safety');assert(aiCards[0].safety&&aiCards[0].href==='/v2/research/universal-ai-safety-2026-12-03.html','Safety is first');assert(aiCards.every(c=>Math.abs(c.w-ai[0].w)<5&&c.artW>=c.w-5&&c.artH>=c.h-5),'AI entrances share illustrated geometry');
+ assert(Math.abs(aiCards[0].y-aiCards[1].y)<3&&aiCards[1].x>aiCards[0].x,'First two AI entrances share a row');
+ if(width>650)assert(Math.abs(aiCards[1].y-aiCards[2].y)<3&&aiCards[2].x>aiCards[1].x,'Three AI entrances share a row on larger displays');
+ else assert(aiCards[2].y>aiCards[0].y,'Third AI entrance wraps on phones');
  if(width<=650){
   const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,6);
-  for(let i=0;i<daily.length;i+=2)assert(Math.abs(daily[i].y-daily[i+1].y)<3&&daily[i+1].x>daily[i].x,'Everyday subjects must remain two across');
+  const entrances=await page.locator('#resident-needs .qp-priority-subjects>a').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();return {resource:e.classList.contains('qp-resource-entrance'),x:b.x,y:b.y,w:b.width};}));
+  assert.equal(entrances.length,7);assert(entrances[0].resource,'Free resources lead everyday needs');
+  for(let i=0;i+1<entrances.length;i+=2)assert(Math.abs(entrances[i].y-entrances[i+1].y)<3&&entrances[i+1].x>entrances[i].x&&Math.abs(entrances[i].w-entrances[i+1].w)<5,'Everyday entrances remain two across including free resources');
+  assert(entrances[6].y>entrances[4].y,'Unpaired final entrance wraps');
  }
  // Actual research summaries and detailed budget panels preserve their readable layouts.
  const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-research-layout')].map(e=>{

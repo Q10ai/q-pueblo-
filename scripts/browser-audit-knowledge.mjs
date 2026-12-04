@@ -84,6 +84,11 @@ try{
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
  assert.equal(await page.locator('header.site .nav-links a[href="#rrr"]').count(),1,'Top navigation retains one direct Ask Q shortcut without duplicate hero buttons');
  assert.equal(await page.locator('.qp-community-tile').count(),2,'Both news entrances must be tiles');
+ const safety=page.locator('#ai-future .qp-priority-subjects>a').first();assert(await safety.evaluate(e=>e.classList.contains('qp-ai-safety-entrance')),'AI Safety must lead the three AI entrances');
+ const safetyHref=await safety.getAttribute('href');assert.equal(safetyHref,'/v2/research/universal-ai-safety-2026-12-03.html');
+ const safetyResponse=await fetch(base+safetyHref);assert(safetyResponse.ok);const safetyText=await safetyResponse.text();for(const id of ['fears','how-to-use','abstract','checklist','gaps','sources'])assert(safetyText.includes('id="'+id+'"'),'Safety section missing '+id);
+ const safetyPaper=authored.papers.find(p=>p.id==='paper:universal-ai-safety-2026-12-03');assert(safetyPaper);const safetyDownload=await fetch(base+safetyPaper.download);assert(safetyDownload.ok);assert.equal(await safetyDownload.text(),safetyPaper.text,'Safety paper bytes match catalog');
+ const safetyPage=await ctx.newPage();await safetyPage.goto(base+safetyHref,{waitUntil:'domcontentloaded'});assert.equal(await safetyPage.locator('#fears details').count(),12);await safetyPage.locator('#fears details summary').first().click();assert(await safetyPage.locator('#fears details').first().evaluate(d=>d.open));assert(await safetyPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Safety page mobile overflow');await safetyPage.close();
  const newsPictures=await page.locator('.qp-news-picture').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(newsPictures.length,2);assert.equal(new Set(newsPictures).size,2);for(const src of newsPictures)assert((await fetch(base+src)).ok,'News illustration must load');assert.equal(await page.locator('.qp-news-illustration').count(),0);assert.equal(await page.locator('#subject-jump option[data-route]').count(),26);
  assert.equal(await page.locator('.qp-community-tile[href="/v2/regional-pulse-2026-11-27.html"]').count(),1);
  // Test actual browser decoding, not only HTTP success. Lazy images are explicitly requested here.
