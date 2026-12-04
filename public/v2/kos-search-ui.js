@@ -16,6 +16,13 @@
   return a;
  };
  const section=(title)=>{const s=el('section'),h=el('h2',title);s.append(h);local.append(s);return s;};
+ function renderNextSteps(title='Still looking for an answer?'){
+  const next=section(title);
+  next.append(el('p','Browse another topic, find local resources, build a research prompt, or request more information. A missing record is not a finding.'));
+  const choices=[['/v2/kos/index.html','Browse all topics'],['/v2/everyday-resources.html','Find community resources'],['/v2/library.html','Search the research library'],['/#q10-prompt-builder','Build a reusable research prompt'],['/#contact-pueblo','Request more information or suggest a correction']];
+  const list=el('ul');for(const [url,label] of choices){const li=el('li');li.append(link(url,label));list.append(li);}
+  next.append(list,el('p','No request is sent or stored by these links. Choose what to share; use public information only.','micro'));
+ }
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
  let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0;
@@ -64,9 +71,9 @@
   productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related,paper:papers.find(p=>p.id===first?.id)||null,relatedPapers,asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;productStatus.textContent='Assembling the available research…';}
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here are the closest published matches; they may not answer the exact question.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
-  if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
+  if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';renderNextSteps();return;}
   if(exactRequested)status.textContent=first.id===exact?'Opened the exact published record.':'Opened the exact published record with related published research; index metadata remains distinct.';
-  if(!first){const gap=section('What Q Pueblo can establish');gap.append(el('p','No exact answer is established in the available research. Q Pueblo retains responsibility for researching the gap; the reader does not need to perform the investigation. Live research is not currently enabled.'));const p=el('p');p.append(link('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request further research by email'));gap.append(p,el('p','This opens your email app. Nothing is sent automatically, and your question is not included unless you choose to add it. Share only public information.','micro'));renderMoment(q,null);refreshProduct();return;}
+  if(!first){const gap=section('What Q Pueblo can establish');gap.append(el('p','No exact answer is established in the available research. Q Pueblo retains responsibility for researching the gap; the reader does not need to perform the investigation. Live research is not currently enabled.'));const p=el('p');p.append(link('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request further research by email'));gap.append(p,el('p','This opens your email app. Nothing is sent automatically, and your question is not included unless you choose to add it. Share only public information.','micro'));renderMoment(q,null);refreshProduct();renderNextSteps();return;}
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const paper=papers.find(x=>x.id===first.id);
   const answer=section('The available answer');
@@ -122,7 +129,7 @@
    for(const row of sourceLeads){const li=el('li');li.append(link(row.url,row.title+' — '+row.publisher,true));ul.append(li);}
    d.append(ul);sec.append(d);
   }
-  renderExtensions(first,seen);renderMoment(q,first);refreshProduct();
+  renderExtensions(first,seen);renderMoment(q,first);refreshProduct();renderNextSteps();
  }
  function renderExtensions(first,seen=new Set()){
   const route=String(first?.url||'').split('#')[0],x=answerExtensions[route];if(!x)return;

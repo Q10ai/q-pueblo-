@@ -27,7 +27,7 @@ test('homepage trust and accessible navigation controls retain the agreed placem
 
 test('visual utility previews keep subject inventory and expose original destinations',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.equal((html.match(/<svg aria-hidden="true" focusable="false"/g)||[]).length,4);assert.equal((html.match(/class="qp-support-art"/g)||[]).length,4);assert.match(html,/class="qp-evidence-links"/);assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);const css=fs.readFileSync('public/v2/site.css','utf8');assert.match(css,/grid-column:span 5;min-height:200px/);assert.match(css,/grid-column:span 3/);assert.match(css,/grid-column:span 2/);});
 
-test('Welcome and stories lead the homepage, optional question and Prompt Builder remain available, contact tiles are last and news is clickable',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.match(html,/<select id="rrr-suggestion"/);assert.equal((html.match(/<optgroup /g)||[]).length,4);assert.equal((html.match(/<option value="What|<option value="Who|<option value="How/g)||[]).length>=13,true);assert.match(html,/<main id="main"><section class="hero"/);assert(html.indexOf('id="explore"')<html.indexOf('id="rrr"'));assert(!html.includes('id="ask-q-inline"'));assert.equal((html.match(/id="rrr"/g)||[]).length,1);assert.match(html,/href="#q10-prompt-builder" id="rrr-prompt-link"/);assert.match(html,/href="\/v2\/research\/rrr-answer-first-2026-11-28.html"/);assert(html.indexOf('id="rrr"')<html.indexOf('id="q10-prompt-builder"'));assert.match(html,/qp-community-tile" href="\/v2\/regional-pulse-2026-11-27.html"/);assert.equal((html.match(/qp-contact-tile"/g)||[]).length,6);assert.match(html,/<\/section><\/main>/);assert(html.lastIndexOf('id="contact-pueblo"')>html.indexOf('id="q10-prompt-builder"'));assert.match(fs.readFileSync('public/v2/rrr-entry.js','utf8'),/suggestion\?\.addEventListener\('change'/);});
+test('Welcome and stories lead the homepage, optional question and Prompt Builder remain available, contact tiles are last and news is clickable',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.match(html,/<select id="rrr-suggestion"/);assert.equal((html.match(/<optgroup /g)||[]).length,5);assert.equal((html.match(/<option value="What|<option value="Who|<option value="How/g)||[]).length>=13,true);assert.match(html,/<main id="main"><section class="hero"/);assert(html.indexOf('id="explore"')<html.indexOf('id="rrr"'));assert(!html.includes('id="ask-q-inline"'));assert.equal((html.match(/id="rrr"/g)||[]).length,1);assert.match(html,/href="#q10-prompt-builder" id="rrr-prompt-link"/);assert.match(html,/href="\/v2\/research\/rrr-answer-first-2026-11-28.html"/);assert(html.indexOf('id="rrr"')<html.indexOf('id="q10-prompt-builder"'));assert.match(html,/qp-community-tile" href="\/v2\/regional-pulse-2026-11-27.html"/);assert.equal((html.match(/qp-contact-tile"/g)||[]).length,6);assert.match(html,/<\/section><\/main>/);assert(html.lastIndexOf('id="contact-pueblo"')>html.indexOf('id="q10-prompt-builder"'));assert.match(fs.readFileSync('public/v2/rrr-entry.js','utf8'),/suggestion\?\.addEventListener\('change'/);});
 
 test('illustrated research entrances preserve destinations and unique prompt providers',()=>{
  const src=fs.readFileSync('public/v2/index.html','utf8');
@@ -58,3 +58,26 @@ test('resident-first order keeps finance, current research, exploration and tool
 test('resident subject routes appear once in priority order, with AI rights and costs in the future section',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);const order=[...html.matchAll(/data-topic="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(order.slice(0,9),['safety','infrastructure','energy','help','economy','healthcare','money','governance','now']);assert.equal(new Set(order).size,26);assert.match(html,/id="ai-future"[\s\S]*?data-topic="ai-rights"/);assert.match(html,/id="ai-future"[\s\S]*?Technology costs &amp; independence/);});
 
 test('news uses distinct pictures and subject selection preserves 26 routes',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src.replace('</main>',homepageTile+'</main>'),entries);const imgs=[...html.matchAll(/class="qp-news-picture" src="([^"]+)"/g)].map(x=>x[1]);assert.equal(imgs.length,2);assert.equal(new Set(imgs).size,2);for(const url of imgs)assert(fs.existsSync('public'+url));assert(!html.includes('class="qp-news-illustration"'));const select=html.match(/<select id="subject-jump"[\s\S]*?<\/select>/)[0];assert.equal((select.match(/data-route="/g)||[]).length,26);assert.equal((html.match(/id="subject-search"/g)||[]).length,1);});
+
+test('living navigation keeps resident resources and heritage distinct, with source-driven examples',()=>{
+ const src=fs.readFileSync('public/v2/index.html','utf8');
+ const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
+ const watch=JSON.parse(fs.readFileSync('public/v2/now-2027.json','utf8')).items;
+ const {html}=projectHomepage(src,entries,watch);
+ const resident=html.match(/<section[^>]*id="resident-needs"[^>]*>[\s\S]*?<\/section>/)[0];
+ assert.match(resident,/href="\/v2\/everyday-resources.html"/);
+ assert.match(resident,/href="\/v2\/everyday-resources.html#fun"/);
+ const ongoing=html.match(/<section[^>]*id="regional-resilience"[^>]*>[\s\S]*?<\/section>/)[0];
+ assert.match(ongoing,/Long-running regional issues/);
+ assert.match(ongoing,/href="\/v2\/kos\/water.html"/);
+ assert(html.indexOf('id="economic-heritage"')>html.indexOf('id="explore"'));
+ assert.match(html,/id="guide-level-1">/);
+ assert.match(html,/optgroup label="All topic starting points"/);
+ assert.match(html,/optgroup label="Dated regional research"/);
+ const select=html.match(/<select id="subject-jump"[\s\S]*?<\/select>/)[0];
+ assert.equal((select.match(/data-route="/g)||[]).length,26);
+ const navigation=fs.readFileSync('scripts/project-entity-navigation.mjs','utf8');
+ assert(navigation.includes("link('/v2/everyday-resources.html','Community resources')"));
+ assert(navigation.includes("link('#q10-prompt-builder','Prompt Builder')"));
+ assert.match(fs.readFileSync('public/v2/kos-search-ui.js','utf8'),/function renderNextSteps/);
+});
