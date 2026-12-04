@@ -71,7 +71,7 @@ for(const id of subjectArt){
 }
 // These files are already public illustrations; original rights and public-use rules remain unchanged.
 // Dedicated original editorial illustrations for the two separate news entrances.
-for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources']){
+for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources','qp-ai-safety']){
  const relative='story-tiles/'+name+'.webp';const from=path.join(ROOT,'assets',relative);
  if(!fs.existsSync(from)||fs.statSync(from).size<1000)throw Error('Missing dedicated artwork '+relative);
  write('assets/'+relative,fs.readFileSync(from));
