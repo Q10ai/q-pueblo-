@@ -115,6 +115,9 @@ try{
  assert(await page.locator('#contact-pueblo').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#q10-services-footer'))&Node.DOCUMENT_POSITION_FOLLOWING)));
  const ranked=await (await fetch(base+'/v2/now-2027.json')).json();assert.deepEqual(await page.locator('#regional-priorities .qp-top10-card').evaluateAll(xs=>xs.map(x=>x.dataset.watchId)),ranked.featuredIssueIds);
  assert.equal(await page.locator('#regional-priorities .qp-top10-card').count(),10);
+ const priorityArt=await page.locator('.qp-top10-art').evaluateAll(async xs=>{await Promise.all(xs.map(x=>x.decode()));return xs.map(x=>({src:x.getAttribute('src'),width:x.naturalWidth}));});assert.equal(new Set(priorityArt.map(x=>x.src)).size,10);assert(priorityArt.every(x=>x.width>0));
+ assert(await page.locator('#regional-resilience').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#airport-veto-briefing-20261130'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+ for(const route of ['/','/v2/index.html']){const raw=await (await fetch(base+route)).text();assert(raw.indexOf('id="contact-pueblo"')>=0&&raw.indexOf('id="q10-services-footer"')>raw.indexOf('id="contact-pueblo"'));assert.equal((raw.match(/class="qp-top10-art"/g)||[]).length,10);}
  const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
  assert.equal(await contactCards.count(),6);
  const contactLayout=await contactCards.evaluateAll(cards=>cards.map(c=>{const tile=c.querySelector('summary'),b=tile.getBoundingClientRect(),img=tile.querySelector('img').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,artWidth:img.width,artHeight:img.height};}));
@@ -293,6 +296,8 @@ try{
   assert.equal(await sp.locator('.qp-atlas-view').count(),14);
   assert.equal(await sp.locator('[data-studio-preset]').count(),7);
   const atlasPictures=await sp.locator('.qp-story-hero img,.qp-mode-art').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));assert.equal(new Set(atlasPictures).size,atlasPictures.length,'No repeated decorative Atlas pictures');assert(await sp.locator('[data-studio-preset="water"] .qp-local-art').count());
+  const previews=await sp.locator('.qp-atlas-preview').evaluateAll(xs=>xs.map(e=>({id:Number(e.dataset.atlasArt),background:getComputedStyle(e).backgroundImage,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})));assert.equal(previews.length,25);assert.equal(new Set(previews.map(x=>x.id)).size,25);assert(previews.every(x=>x.background.includes('qp-atlas-preview-sheet.webp')&&x.w>0&&x.h>0));assert(await sp.evaluate(async()=>{const img=new Image();img.src='/assets/story-tiles/qp-atlas-preview-sheet.webp';await img.decode();return img.naturalWidth===1200&&img.naturalHeight===1200;}));
+  assert.equal(await sp.locator('.qp-atlas-view .qp-atlas-preview').count(),14);assert.equal(await sp.locator('[data-studio-preset] .qp-atlas-preview,[data-studio-preset] .qp-local-art').count(),7);assert.equal(await sp.locator('[data-sandbox-choice] .qp-atlas-preview').count(),5);
   await sp.locator('[data-sandbox-choice="utility"]').click();
   assert.equal(await sp.locator('#sandbox-scenario').inputValue(),'utility');
   await sp.locator('#sandbox-run').click();assert.equal(await sp.locator('#sandbox-results tr').count(),3);

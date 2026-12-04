@@ -11,13 +11,16 @@ test('existing story headings, source text and links survive illustrated project
  for(const m of src.matchAll(/href="[^"]+"/g))assert(r.html.includes(m[0]));
  assert.equal(illustratedPage(r.html,'v2/kos/history.html').html,r.html);
 });
-test('Atlas choices use existing art without replacing controls or game assumptions',()=>{
+test('Atlas choices have distinct previews without replacing controls or game assumptions',()=>{
  const src=fs.readFileSync('public/v2/maps.html','utf8');
  const r=illustratedPage(src,'v2/maps.html');
  const final=localArt.filter(x=>x.route==='v2/maps.html').reduce((html,x)=>applyLocalArt(html,x),r.html);
  const refs=[...final.matchAll(/<img class="(?:qp-mode-art|qp-story-picture)[^"]*" src="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(refs).size,refs.length);
  assert.equal((r.html.match(/class="qp-atlas-view"/g)||[]).length,14);assert.equal((r.html.match(/data-studio-preset="/g)||[]).length,7);
  assert.equal((r.html.match(/data-sandbox-choice=/g)||[]).length,5);
+ const cells=[...final.matchAll(/data-atlas-art="(\d+)"/g)].map(m=>Number(m[1]));assert.equal(cells.length,25);assert.deepEqual([...cells].sort((a,b)=>a-b),Array.from({length:25},(_,n)=>n));
+ assert.equal(fs.readFileSync('public/assets/story-tiles/qp-atlas-preview-sheet.webp').toString('ascii',8,12),'WEBP');
+ assert.equal((final.match(/data-studio-preset="water"[^>]*><img[^>]*qp-local-art/g)||[]).length,1);
  for(const m of r.html.matchAll(/src="(\/assets\/subject-icons\/[^"]+)"/g))assert(fs.existsSync('public'+m[1]));
  assert(r.html.includes('id="sandbox-scenario"'));assert(r.html.includes('id="studio-map"'));
 });

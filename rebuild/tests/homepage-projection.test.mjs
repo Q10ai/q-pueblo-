@@ -108,3 +108,15 @@ test('all ten canonical developments render once, in edition order, and Q10 foll
  assert.match(html,/<section class="section wrap" id="q10-services-footer"[^>]*>[\s\S]*?<\/section><\/main>/);
  assert.throws(()=>project(src,entries,canonicalWatch.items.slice(0,9)),/ten unique/);
 });
+
+
+test('priority art is unique, direct and complete; airport stays in transportation context',()=>{
+ const src=fs.readFileSync('public/v2/index.html','utf8'),entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
+ const {html}=projectHomepage(src,entries);
+ const imgs=[...html.matchAll(/class="qp-top10-art" src="([^"]+)"/g)].map(m=>m[1]);assert.equal(imgs.length,10);assert.equal(new Set(imgs).size,10);
+ for(const url of imgs){const buf=fs.readFileSync('public'+url);assert.equal(buf.toString('ascii',8,12),'WEBP');assert(buf.length>1000&&buf.length<100000);}
+ assert.equal((html.match(/class="qp-top10-tile" href=/g)||[]).length,10);
+ assert(html.indexOf('id="regional-resilience"')<html.indexOf('id="airport-veto-briefing-20261130"'));
+ assert.match(html,/href="\/v2\/kos\/infrastructure.html#pueblo-airport-aviation"/);
+ assert.match(html,/href="#airport-veto-briefing-20261130"/);
+});

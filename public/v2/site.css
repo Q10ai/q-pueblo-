@@ -1596,14 +1596,47 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 @media(max-width:690px){#home #resident-needs .qp-home-linkband,#home #regional-resilience .qp-home-linkband{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
-/* Source-projected Top 10: compact readable cards, one editorial ordering. */
-#home .qp-top10-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr)}
-#home .qp-top10-card{min-width:0;padding:clamp(.85rem,2vw,1.15rem);border:1px solid #8b90ae;border-top:3px solid #f4ce82;border-radius:15px;background:#1b2544;overflow-wrap:anywhere}
-#home .qp-top10-card h3{margin:.35rem 0 .5rem;font:700 clamp(1.1rem,2.6vw,1.45rem)/1.25 Georgia,serif;color:#ffe0a1}
-#home .qp-top10-card h3 a{color:inherit;text-decoration:none}
-#home .qp-top10-card p{margin:.35rem 0;line-height:1.5}
-#home .qp-top10-card .qp-top10-meta{color:#d8c7f0;font-size:.76rem;font-weight:800;letter-spacing:.025em}
-#home .qp-top10-state{font-size:.86rem;color:#bcefed}
-#home .qp-top10-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
-#home .qp-top10-links a{display:inline-flex;align-items:center;min-height:44px;color:#ffe3a9;font-weight:700}
-@media(min-width:880px){#home .qp-top10-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Compact priority story tiles: the research list remains the source of order. */
+#home .qp-top10-list{--qp-priority-cols:4;--qp-priority-gap:.82rem;list-style:none;padding:0;margin:1rem 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:var(--qp-priority-gap)}
+#home .qp-top10-card{display:flex;flex:0 0 calc((100% - (var(--qp-priority-cols) - 1)*var(--qp-priority-gap))/var(--qp-priority-cols));min-width:0;max-width:100%;margin:0;padding:0;border:0;background:transparent}
+#home .qp-top10-tile{position:relative;isolation:isolate;display:flex;align-items:stretch;justify-content:flex-end;flex-direction:column;width:100%;box-sizing:border-box;aspect-ratio:1/1.04;min-height:180px;overflow:hidden;border:2px solid #f4ce82;border-radius:16px;background:#15243e;color:#fff;text-decoration:none;box-shadow:inset 0 0 0 1px #ffecc353,0 5px 16px #020a1c80}
+#home .qp-top10-tile::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#06102706 12%,#06102730 35%,#061027bd 66%,#061027f4 100%)}
+#home .qp-top10-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;max-width:none;border:0;margin:0}
+#home .qp-top10-copy{position:relative;display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.8rem .5rem .65rem;text-align:center;text-shadow:0 2px 5px #010714,0 0 10px #010714;overflow-wrap:break-word}
+#home .qp-top10-copy strong{color:#fff4d9;font:850 clamp(.94rem,1.28vw,1.18rem)/1.2 system-ui,sans-serif;text-transform:uppercase;text-wrap:balance}
+#home .qp-top10-question{font:680 .82rem/1.35 system-ui,sans-serif;text-wrap:balance}
+#home .qp-top10-rank{font:700 .65rem/1.25 system-ui,sans-serif;color:#cfe9ed}
+#home .qp-top10-tile:focus-visible{outline:3px solid #fff0a4;outline-offset:3px}
+@media(max-width:1000px){#home .qp-top10-list{--qp-priority-cols:3}}
+@media(max-width:650px){#home .qp-top10-list{--qp-priority-cols:2;--qp-priority-gap:.55rem}#home .qp-top10-tile{border-radius:12px;min-height:169px}#home .qp-top10-copy{padding:.6rem .35rem .5rem}#home .qp-top10-copy strong{font-size:.9rem}#home .qp-top10-question{font-size:.76rem}}
+@media(max-width:390px){#home .qp-top10-copy strong{font-size:.8rem}#home .qp-top10-question{font-size:.71rem}}
+/* 25 individually authored, separate scenes in one optimized Atlas image sheet.
+   Each preview has a unique index and displays only its own crop. */
+.qp-atlas-preview{display:block;box-sizing:border-box;width:min(100%,138px);aspect-ratio:1;flex:none;align-self:center;border-radius:9px;background-color:#18253c;background-image:url("/assets/story-tiles/qp-atlas-preview-sheet.webp");background-size:500% 500%;background-repeat:no-repeat}
+.atlas-studio .studio-presets .qp-atlas-preview,.atlas-studio .studio-presets .qp-local-art{width:min(100%,112px);aspect-ratio:1;object-fit:cover}
+.qp-game-scenarios .qp-atlas-preview{width:min(100%,130px)}
+.qp-atlas-preview[data-atlas-art="0"]{background-position:0% 0%}
+.qp-atlas-preview[data-atlas-art="1"]{background-position:25% 0%}
+.qp-atlas-preview[data-atlas-art="2"]{background-position:50% 0%}
+.qp-atlas-preview[data-atlas-art="3"]{background-position:75% 0%}
+.qp-atlas-preview[data-atlas-art="4"]{background-position:100% 0%}
+.qp-atlas-preview[data-atlas-art="5"]{background-position:0% 25%}
+.qp-atlas-preview[data-atlas-art="6"]{background-position:25% 25%}
+.qp-atlas-preview[data-atlas-art="7"]{background-position:50% 25%}
+.qp-atlas-preview[data-atlas-art="8"]{background-position:75% 25%}
+.qp-atlas-preview[data-atlas-art="9"]{background-position:100% 25%}
+.qp-atlas-preview[data-atlas-art="10"]{background-position:0% 50%}
+.qp-atlas-preview[data-atlas-art="11"]{background-position:25% 50%}
+.qp-atlas-preview[data-atlas-art="12"]{background-position:50% 50%}
+.qp-atlas-preview[data-atlas-art="13"]{background-position:75% 50%}
+.qp-atlas-preview[data-atlas-art="14"]{background-position:100% 50%}
+.qp-atlas-preview[data-atlas-art="15"]{background-position:0% 75%}
+.qp-atlas-preview[data-atlas-art="16"]{background-position:25% 75%}
+.qp-atlas-preview[data-atlas-art="17"]{background-position:50% 75%}
+.qp-atlas-preview[data-atlas-art="18"]{background-position:75% 75%}
+.qp-atlas-preview[data-atlas-art="19"]{background-position:100% 75%}
+.qp-atlas-preview[data-atlas-art="20"]{background-position:0% 100%}
+.qp-atlas-preview[data-atlas-art="21"]{background-position:25% 100%}
+.qp-atlas-preview[data-atlas-art="22"]{background-position:50% 100%}
+.qp-atlas-preview[data-atlas-art="23"]{background-position:75% 100%}
+.qp-atlas-preview[data-atlas-art="24"]{background-position:100% 100%}
