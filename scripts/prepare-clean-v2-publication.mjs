@@ -12,7 +12,7 @@ import {execFileSync} from 'node:child_process';
 import {assertRetainedHistoricalEdition} from './publication-edition.mjs';
 import {validateApproval} from './publication-approval.mjs';
 import {cleanHistoricPage} from './clean-historical-reader.mjs';
-import {projectHomepage} from './project-homepage.mjs';
+import {projectHomepage,top10TileArt} from './project-homepage.mjs';
 import {projectKnowledge} from './project-public-knowledge.mjs';
 import {restorePublicTools} from './restore-public-tools.mjs';
 import {projectAnswerDelivery} from './project-answer-delivery.mjs';
@@ -71,7 +71,7 @@ for(const id of subjectArt){
 }
 // These files are already public illustrations; original rights and public-use rules remain unchanged.
 // Dedicated original editorial illustrations for the two separate news entrances.
-for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources','qp-ai-safety']){
+for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources','qp-ai-safety',...Object.values(top10TileArt).map(x=>x.asset),'qp-atlas-preview-sheet']){
  const relative='story-tiles/'+name+'.webp';const from=path.join(ROOT,'assets',relative);
  if(!fs.existsSync(from)||fs.statSync(from).size<1000)throw Error('Missing dedicated artwork '+relative);
  write('assets/'+relative,fs.readFileSync(from));

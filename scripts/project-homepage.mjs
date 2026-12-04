@@ -82,6 +82,58 @@ function addResearchSuggestions(html,watchItems=[]){
 
 
 // Resident-first layout; keep stable routes, research, and catalog identities.
+export const top10TileArt={
+  "public-trust-transition-2027": {
+    "title": "Government & accountability",
+    "question": "Can we trust local decisions?",
+    "asset": "qp-top10-public-trust-transition-2027"
+  },
+  "regional-jobs-coordination-2027": {
+    "title": "Data centers & jobs",
+    "question": "What could development mean for Pueblo?",
+    "asset": "qp-top10-regional-jobs-coordination-2027"
+  },
+  "county-budget-2027": {
+    "title": "2027 County budget",
+    "question": "What will actually be funded?",
+    "asset": "qp-top10-county-budget-2027"
+  },
+  "city-budget-2027": {
+    "title": "2027 City budget",
+    "question": "What services will the City pay for?",
+    "asset": "qp-top10-city-budget-2027"
+  },
+  "energy-rate-2027": {
+    "title": "Black Hills electric rates",
+    "question": "Could power bills go up?",
+    "asset": "qp-top10-energy-rate-2027"
+  },
+  "medicaid-2027": {
+    "title": "Medicaid changes",
+    "question": "Could new rules affect my family?",
+    "asset": "qp-top10-medicaid-2027"
+  },
+  "sheriff-staffing-2027": {
+    "title": "Sheriff staffing",
+    "question": "Could public safety services change?",
+    "asset": "qp-top10-sheriff-staffing-2027"
+  },
+  "csac-2027": {
+    "title": "Nonprofit funding",
+    "question": "Which community services receive support?",
+    "asset": "qp-top10-csac-2027"
+  },
+  "pueblo-west-infrastructure-2027": {
+    "title": "Pueblo West infrastructure",
+    "question": "What about water, roads and sewer?",
+    "asset": "qp-top10-pueblo-west-infrastructure-2027"
+  },
+  "ai-records-transition-2027": {
+    "title": "AI & public information",
+    "question": "How do records remain trustworthy?",
+    "asset": "qp-top10-ai-records-transition-2027"
+  }
+};
 export function organizeHomepage(html,watchItems){
  // The approved featured array is the editorial publication order, not a popularity ranking.
  if(!Array.isArray(watchItems)||watchItems.length!==10||new Set(watchItems.map(x=>x.id)).size!==10)throw Error('Expected ten unique featured developments');
@@ -90,7 +142,8 @@ export function organizeHomepage(html,watchItems){
   const route='/v2/now.html#issue-'+item.slug;
   const research=item.researchRoute;
   if(research&&!/^\/v2\/research\/[a-z0-9-]+\.html$/.test(research))throw Error('Invalid featured research route');
-  return '<li class="qp-top10-card" data-watch-id="'+esc(item.id)+'"'+(item.slug==='regional-jobs-coordination-2027'?' aria-label="Pueblo at the Crossroads"':'')+'><p class="qp-top10-meta">'+String(i+1).padStart(2,'0')+' · '+esc(item.category)+' · '+esc(item.asOf)+'</p><h3><a href="'+esc(research||route)+'">'+esc(item.title)+'</a></h3><p>'+esc(item.lead)+'</p><p class="qp-top10-state">'+esc(item.stateLabel||'Dated research')+'</p><div class="qp-top10-links"><a href="'+esc(route)+'">Read the dated record &amp; sources →</a>'+(research?'<a href="'+esc(research)+'">Full investigation →</a>':'')+'</div></li>';
+  const tile=top10TileArt[item.slug];if(!tile)throw Error('Missing dedicated priority art: '+item.slug);
+  return '<li class="qp-top10-card" data-watch-id="'+esc(item.id)+'"'+(item.slug==='regional-jobs-coordination-2027'?' aria-label="Pueblo at the Crossroads"':'')+'><a class="qp-top10-tile" href="'+esc(research||route)+'" data-record-href="'+esc(route)+'" aria-label="'+esc('Priority '+(i+1)+': '+item.title)+'"><img class="qp-top10-art" src="/assets/story-tiles/'+esc(tile.asset)+'.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="qp-top10-copy"><span class="qp-top10-rank">'+String(i+1).padStart(2,'0')+' · '+esc(item.asOf)+'</span><strong>'+esc(tile.title)+'</strong><span class="qp-top10-question">'+esc(tile.question)+'</span></span></a></li>';
  }).join('');
 
  const take=(needle,optional=false)=>{
@@ -115,8 +168,8 @@ export function organizeHomepage(html,watchItems){
  const finance=take('id="budget-focus"').replace('Follow Pueblo’s public money','💵 Pueblo’s public money &amp; budgets').replace('Two governments, two different budgets. Read the financial stories, complete department tables, sources, spending choices and consequences for residents.','How will City and County budgets affect roads, public safety, taxes and services? Proposed amounts are not final decisions.');
  const financeLinks='<div class="qp-home-linkband" aria-label="More public finance research"><a href="/v2/kos/money.html">Public money &amp; finance</a><a href="/v2/research/regional-fiscal-2026-11-30.html">Regional finances</a><a href="/v2/research/pueblo-west-finance-october-2026.html">Pueblo West</a><a href="/v2/research/pura-finance-2026-11-30.html">PURA &amp; public debt</a></div>';
  const county=take('aria-label="County financial recovery research"');
- const contracts=take('id="contracts-public-assets"').replace('<p class="eyebrow">Dedicated research section</p>','');
- const airport=take('id="airport-veto-briefing-20261130"').replace('<p class="eyebrow">November 30, 2026 · Developing research</p>','<p class="eyebrow">November 30 · Airport</p>').replace('November 30: both positions on the R11 veto, the $4.37 million projected gross rental difference, the reported $700,000 General Fund authorization, private capital, FAA rules and unresolved evidence. Neither projection nor authorization is an audited taxpayer loss.','Examine both positions on the hangar lease veto, projected rents, public costs, private investment and FAA rules. Projections and authorizations are not audited losses.').replace(' · <a href="/v2/kos/ask.html?q=What%20happened%20with%20the%20Pueblo%20airport%20hangar%20veto%20and%20legal%20costs%3F">Ask Q about airport finances</a>','');
+ const contracts=take('id="contracts-public-assets"').replace('<p class="eyebrow">Dedicated research section</p>','').replace('</section>','<p><a href="#airport-veto-briefing-20261130">Related public contract: Pueblo airport hangar leases</a></p></section>');
+ const airport=take('id="airport-veto-briefing-20261130"').replace('<p class="eyebrow">November 30, 2026 · Developing research</p>','<p class="eyebrow">November 30 · Airport</p>').replace('November 30: both positions on the R11 veto, the $4.37 million projected gross rental difference, the reported $700,000 General Fund authorization, private capital, FAA rules and unresolved evidence. Neither projection nor authorization is an audited taxpayer loss.','Examine both positions on the hangar lease veto, projected rents, public costs, private investment and FAA rules. Projections and authorizations are not audited losses.').replace(' · <a href="/v2/kos/ask.html?q=What%20happened%20with%20the%20Pueblo%20airport%20hangar%20veto%20and%20legal%20costs%3F">Ask Q about airport finances</a>','').replace('November 30 · Airport','Transportation &amp; infrastructure · November 30').replace('</section>','<p><a href="/v2/kos/infrastructure.html#pueblo-airport-aviation">Transportation &amp; aviation</a> · <a href="#contracts-public-assets">Public contracts &amp; accountability</a></p></section>');
  const heritage=take('id="economic-heritage"').replace('December 2026 dated research baseline; no institutional rankings.','');
  const pulse=take('aria-label="Regional news and community perspectives"');
  const information=take('id="news-media-information"',true);
@@ -131,10 +184,10 @@ export function organizeHomepage(html,watchItems){
   .replace('aria-label="Ask Q Pueblo and search subjects"','aria-label="Filter Pueblo subjects"');
  const rrr=take('id="rrr"');
  const prompt=take('id="q10-prompt-builder"');
- const major='<section class="section wrap" id="regional-priorities" aria-labelledby="regional-priorities-title"><h2 id="regional-priorities-title">🏙️ What’s happening now</h2><p>Decisions and developments shaping the Pueblo region.</p><p><a class="qp-priority-top10" href="/v2/now.html">Explore the Top 10 regional developments →</a></p><p class="micro">Editorial priority based on resident and service impacts, decision urgency, regional reach and dated evidence. Not a popularity ranking. Dates indicate the research edition, not live verification.</p><ol class="qp-top10-list" aria-label="Ten regional research priorities">'+regionalCards+'</ol><div class="qp-home-linkband"><a href="/v2/research/ecoasis-2026-11-30.html">Ecoasis</a><a href="/v2/research/regional-resource-economy-2026-11-30.html">Shared regional resources</a></div></section>';
+ const major='<section class="section wrap" id="regional-priorities" aria-labelledby="regional-priorities-title"><h2 id="regional-priorities-title">🏙️ What’s happening now</h2><p>Decisions and developments shaping the Pueblo region.</p><p><a class="qp-priority-top10" href="/v2/now.html">Explore the Top 10 regional developments →</a></p><p class="micro">Editorial priority based on resident and service impacts, decision urgency, regional reach and dated evidence. Not a popularity ranking. Dates indicate the research edition, not live verification. Concept illustrations.</p><ol class="qp-top10-list" aria-label="Ten regional research priorities">'+regionalCards+'</ol><div class="qp-home-linkband"><a href="/v2/research/ecoasis-2026-11-30.html">Ecoasis</a><a href="/v2/research/regional-resource-economy-2026-11-30.html">Shared regional resources</a></div></section>';
  const quick='<nav class="qp-home-linkband qp-home-quick wrap" aria-label="Everyday needs"><a href="/v2/kos/safety.html">🛡️ Safety</a><a href="/v2/kos/infrastructure.html">🚧 Roads &amp; transport</a><a href="/v2/kos/energy.html">💡 Utility bills</a><a href="/v2/kos/help.html">🤝 Find help</a><a href="/v2/library.html">🔎 Research</a></nav>';
  const ongoing='<section class="section wrap" id="regional-resilience" aria-labelledby="ongoing-title"><h2 id="ongoing-title">Long-running regional issues</h2><p>Follow the changing conditions and long-term consequences beyond any one news cycle.</p><div class="qp-home-linkband" aria-label="Continuing regional issues">'+[['water','Water supply &amp; rights'],['energy','Energy &amp; affordability'],['environment','Land, air &amp; ecosystems'],['housing','Housing &amp; neighborhoods'],['infrastructure','Infrastructure &amp; transportation'],['agriculture','Food &amp; agriculture'],['economy','Jobs &amp; industry'],['healthcare','Health &amp; service continuity']].map(([slug,label])=>'<a href="/v2/kos/'+slug+'.html">'+label+'</a>').join('')+'</div>'+aspen+'</section>';
- before('<section class="section wrap" id="explore">',quick+finance.replace('</section>',financeLinks+'</section>')+county+contracts+major+airport+ongoing);
+ before('<section class="section wrap" id="explore">',quick+finance.replace('</section>',financeLinks+'</section>')+county+contracts+major+ongoing+airport);
  before('<section class="section wrap" id="full-library">',heritage);
  before('<h3 class="all-subjects-title">Featured subject: AI',search);
  before('<section class="section wrap" id="contact-pueblo"',pulse+information+learning+rrr+prompt);
