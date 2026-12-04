@@ -110,7 +110,11 @@ try{
  const aiSafety=page.locator('#ai-future a[href="/v2/research/universal-ai-safety-2026-12-03.html"]');
  assert.equal(await aiSafety.count(),1,'AI safety is an independent research entrance, not a third news tile');
  const safetyArt=await aiSafety.locator('img').evaluate(decodeAuditImage);assert(safetyArt.ok,'AI safety illustration must load: '+JSON.stringify(safetyArt));console.log('AI_SAFETY_ART_PASS',JSON.stringify(safetyArt));
- assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo','Community contacts must finish the homepage');
+ assert.equal(await page.locator('main > section').last().getAttribute('id'),'q10-services-footer','Q10 services must finish the homepage after all contacts');
+ assert.equal(await page.locator('#q10-contact').count(),1);assert.equal(await page.locator('#explore #q10-contact').count(),0);
+ assert(await page.locator('#contact-pueblo').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#q10-services-footer'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+ const ranked=await (await fetch(base+'/v2/now-2027.json')).json();assert.deepEqual(await page.locator('#regional-priorities .qp-top10-card').evaluateAll(xs=>xs.map(x=>x.dataset.watchId)),ranked.featuredIssueIds);
+ assert.equal(await page.locator('#regional-priorities .qp-top10-card').count(),10);
  const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
  assert.equal(await contactCards.count(),6);
  const contactLayout=await contactCards.evaluateAll(cards=>cards.map(c=>{const tile=c.querySelector('summary'),b=tile.getBoundingClientRect(),img=tile.querySelector('img').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,artWidth:img.width,artHeight:img.height};}));

@@ -511,73 +511,73 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 
 /* Q10ASI is a separate service gateway; visually one of the same Q Pueblo
    illustrated tiles. Two external contact actions remain independently operable. */
-#explore .subject-grid>.qp-q10-service-card{
+#q10-services-footer>.qp-q10-service-card{
  position:relative;isolation:isolate;display:block;min-width:0;
  min-height:254px;margin:0;padding:0;overflow:hidden;
  background:#15243e;border:2px solid #f4ce82;border-radius:16px;
  box-shadow:inset 0 0 0 1px #ffecc353,0 5px 16px #020a1c80
 }
-#explore .qp-q10-service-card .qp-q10-main-link{
+#q10-services-footer .qp-q10-service-card .qp-q10-main-link{
  position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;
  justify-content:flex-end;color:#fff;text-decoration:none;overflow:hidden
 }
-#explore .qp-q10-service-card .qp-q10-tile-art{
+#q10-services-footer .qp-q10-service-card .qp-q10-tile-art{
  position:absolute;inset:0;z-index:-2;display:block;
  background:#15243e url("/assets/subject-icons/research-tools.webp") center / cover no-repeat;
  filter:saturate(1.14) contrast(1.06)
 }
-#explore .qp-q10-service-card .qp-q10-main-link::before{
+#q10-services-footer .qp-q10-service-card .qp-q10-main-link::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(180deg,#0610270a 12%,#06102735 36%,#061027b8 72%,#061027f2 100%)
 }
-#explore .qp-q10-service-card .qp-q10-tile-body{
+#q10-services-footer .qp-q10-service-card .qp-q10-tile-body{
  position:relative;z-index:1;width:100%;margin-top:auto;
  display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
  gap:.29rem;padding:2rem .6rem 3.7rem;text-align:center
 }
-#explore .qp-q10-service-card .tile-title{
+#q10-services-footer .qp-q10-service-card .tile-title{
  font:850 clamp(.94rem,1.4vw,1.15rem)/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  text-transform:uppercase;letter-spacing:.015em;color:#fff4d9;
  text-shadow:0 2px 5px #010714,0 0 13px #010714
 }
-#explore .qp-q10-service-card .qp-q10-tile-question{
+#q10-services-footer .qp-q10-service-card .qp-q10-tile-question{
  display:block;font-size:.78rem;font-weight:680;line-height:1.22;color:#fff;
  text-shadow:0 2px 5px #010714
 }
-#explore .qp-q10-service-actions{
+#q10-services-footer .qp-q10-service-actions{
  position:absolute;left:.55rem;right:.55rem;bottom:.55rem;z-index:2;
  display:flex;align-items:stretch;justify-content:center;gap:.35rem
 }
-#explore .qp-q10-service-actions a{
+#q10-services-footer .qp-q10-service-actions a{
  display:inline-flex;flex:1 1 0;align-items:center;justify-content:center;
  min-width:0;min-height:42px;padding:.28rem .25rem;text-align:center;
  background:#142b46eb;border:1px solid #f4ce82;border-radius:8px;
  font:800 .77rem/1.18 system-ui,sans-serif;color:#e7fff8;text-decoration:none
 }
-#explore .qp-q10-service-actions a:last-child{
+#q10-services-footer .qp-q10-service-actions a:last-child{
  background:#322446ed;color:#fff0d3
 }
-#explore .qp-q10-service-card :is(a):focus-visible{
+#q10-services-footer .qp-q10-service-card :is(a):focus-visible{
  outline:3px solid #fff2b5;outline-offset:-3px
 }
-#explore .qp-q10-service-card:has(a:hover){
+#q10-services-footer .qp-q10-service-card:has(a:hover){
  border-color:#fff1b4;
  box-shadow:inset 0 0 0 1px #fff1b4,0 0 20px #ffd78599,0 11px 25px #03091b9c
 }
-#explore .subject-grid:has([data-entry-card][hidden])>.qp-q10-service-card{display:none}
+
 @media(max-width:650px){
- #explore .subject-grid>.qp-q10-service-card{min-height:215px}
- #explore .qp-q10-service-card .qp-q10-tile-body{padding:1.3rem .42rem 3.6rem}
- #explore .qp-q10-service-card .tile-title{font-size:.96rem}
- #explore .qp-q10-service-card .qp-q10-tile-question{font-size:.74rem}
- #explore .qp-q10-service-actions{left:.35rem;right:.35rem;bottom:.4rem;gap:.22rem}
- #explore .qp-q10-service-actions a{min-height:43px;font-size:.69rem;padding:.2rem .1rem}
+ #q10-services-footer>.qp-q10-service-card{min-height:215px}
+ #q10-services-footer .qp-q10-service-card .qp-q10-tile-body{padding:1.3rem .42rem 3.6rem}
+ #q10-services-footer .qp-q10-service-card .tile-title{font-size:.96rem}
+ #q10-services-footer .qp-q10-service-card .qp-q10-tile-question{font-size:.74rem}
+ #q10-services-footer .qp-q10-service-actions{left:.35rem;right:.35rem;bottom:.4rem;gap:.22rem}
+ #q10-services-footer .qp-q10-service-actions a{min-height:43px;font-size:.69rem;padding:.2rem .1rem}
 }
 @media(max-width:390px){
- #explore .subject-grid>.qp-q10-service-card{min-height:200px}
- #explore .qp-q10-service-card .tile-title{font-size:.83rem}
- #explore .qp-q10-service-card .qp-q10-tile-question{font-size:.69rem}
- #explore .qp-q10-service-card .qp-q10-tile-body{padding-bottom:3.5rem}
+ #q10-services-footer>.qp-q10-service-card{min-height:200px}
+ #q10-services-footer .qp-q10-service-card .tile-title{font-size:.83rem}
+ #q10-services-footer .qp-q10-service-card .qp-q10-tile-question{font-size:.69rem}
+ #q10-services-footer .qp-q10-service-card .qp-q10-tile-body{padding-bottom:3.5rem}
 }
 
 /* Q10ASI portable Prompt Builder: an actual browser-only tool, not a teaser. */
@@ -704,18 +704,18 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 .archive-provenance p{overflow-wrap:anywhere}
 
 /* Complete the last grid row at each actual column count; no duplicate subjects. */
-#explore .subject-grid>.qp-q10-service-card{grid-column:span 5;min-height:200px}
-@media(max-width:1130px){#explore .subject-grid>.qp-q10-service-card{grid-column:span 3}}
-@media(max-width:880px){#explore .subject-grid>.qp-q10-service-card{grid-column:span 2}}
+#q10-services-footer>.qp-q10-service-card{grid-column:span 5;min-height:200px}
+@media(max-width:1130px){#q10-services-footer>.qp-q10-service-card{grid-column:span 3}}
+@media(max-width:880px){#q10-services-footer>.qp-q10-service-card{grid-column:span 2}}
 @media(min-width:691px){
- #explore .qp-q10-service-card .qp-q10-tile-art{inset:0 auto 0 0;width:min(38%,230px);background-size:contain;filter:none}
- #explore .qp-q10-service-card .qp-q10-main-link::before{background:linear-gradient(90deg,transparent 0%,#14243e55 25%,#14243e 52%,#20284b)}
- #explore .qp-q10-service-card .qp-q10-tile-body{width:64%;margin:0 0 0 auto;justify-content:center;min-height:100%;padding:1rem 1rem 4rem}
- #explore .qp-q10-service-card .tile-title{font-size:clamp(1.05rem,1.8vw,1.5rem)}
- #explore .qp-q10-service-card .qp-q10-tile-question{font-size:.9rem}
- #explore .qp-q10-service-actions{left:auto;width:min(58%,360px);right:1rem}
+ #q10-services-footer .qp-q10-service-card .qp-q10-tile-art{inset:0 auto 0 0;width:min(38%,230px);background-size:contain;filter:none}
+ #q10-services-footer .qp-q10-service-card .qp-q10-main-link::before{background:linear-gradient(90deg,transparent 0%,#14243e55 25%,#14243e 52%,#20284b)}
+ #q10-services-footer .qp-q10-service-card .qp-q10-tile-body{width:64%;margin:0 0 0 auto;justify-content:center;min-height:100%;padding:1rem 1rem 4rem}
+ #q10-services-footer .qp-q10-service-card .tile-title{font-size:clamp(1.05rem,1.8vw,1.5rem)}
+ #q10-services-footer .qp-q10-service-card .qp-q10-tile-question{font-size:.9rem}
+ #q10-services-footer .qp-q10-service-actions{left:auto;width:min(58%,360px);right:1rem}
 }
-@media(max-width:690px){#explore .subject-grid>.qp-q10-service-card{grid-column:span 1}}
+@media(max-width:690px){#q10-services-footer>.qp-q10-service-card{grid-column:span 1}}
 /* Small vector previews are explanatory illustrations, not fabricated metrics. */
 .qp-visual-preview{border-color:#f4ce82;background:linear-gradient(140deg,#172944,#29244b)}
 .qp-visual-preview-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
@@ -1511,7 +1511,7 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance,.qp-ai-safety-entrance) :is(.tile-order,.tile-description,.tile-link){display:none}
 #home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry:is([data-entry-card],.qp-resource-entrance,.qp-ai-safety-entrance):focus-visible,
 #main .qp-illustrated-directory .qp-directory-tile:focus-visible{outline:3px solid #fff0a4;outline-offset:3px}
-#home #main #explore .subject-grid>.qp-q10-service-card{flex:0 0 100%;max-width:100%}
+#home #main #q10-services-footer>.qp-q10-service-card{flex:0 0 100%;max-width:100%}
 #home #main #contact-pueblo .qp-contact-grid{--qp-contact-cols:4;--qp-contact-gap:.82rem}
 #home #main a.subject-tile.story-entry[data-scene="riverwalk"] .art{background-image:url("/assets/subject-icons/elections.webp");background-size:cover;background-position:center;}
 #home #main a.subject-tile.story-entry[data-scene="courthouse"] .art{background-image:url("/assets/subject-icons/government.webp");background-size:cover;background-position:center;}
@@ -1595,3 +1595,15 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home :is(#resident-needs,#regional-resilience) .qp-home-linkband>a{min-width:0;min-height:44px;overflow-wrap:anywhere}
 @media(max-width:690px){#home #resident-needs .qp-home-linkband,#home #regional-resilience .qp-home-linkband{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Source-projected Top 10: compact readable cards, one editorial ordering. */
+#home .qp-top10-list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr)}
+#home .qp-top10-card{min-width:0;padding:clamp(.85rem,2vw,1.15rem);border:1px solid #8b90ae;border-top:3px solid #f4ce82;border-radius:15px;background:#1b2544;overflow-wrap:anywhere}
+#home .qp-top10-card h3{margin:.35rem 0 .5rem;font:700 clamp(1.1rem,2.6vw,1.45rem)/1.25 Georgia,serif;color:#ffe0a1}
+#home .qp-top10-card h3 a{color:inherit;text-decoration:none}
+#home .qp-top10-card p{margin:.35rem 0;line-height:1.5}
+#home .qp-top10-card .qp-top10-meta{color:#d8c7f0;font-size:.76rem;font-weight:800;letter-spacing:.025em}
+#home .qp-top10-state{font-size:.86rem;color:#bcefed}
+#home .qp-top10-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+#home .qp-top10-links a{display:inline-flex;align-items:center;min-height:44px;color:#ffe3a9;font-weight:700}
+@media(min-width:880px){#home .qp-top10-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
