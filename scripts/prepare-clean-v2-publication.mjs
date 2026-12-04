@@ -1,3 +1,4 @@
+import {projectSemanticTopicQuality} from './project-semantic-topic-quality.mjs';
 import {projectReadableDestinations} from './project-readable-destinations.mjs';
 import {projectEntityNavigation} from './project-entity-navigation.mjs';
 import {projectFreshness} from './project-freshness.mjs';
@@ -289,7 +290,8 @@ for(const [route,anchor,label] of [
  write(route,html.replace('</main>','<section aria-label="Local activity directory"><h2>Find local activities and services</h2><p><a href="/v2/community-life.html#'+anchor+'">'+label+'</a> · <a href="/v2/community-life.html">Browse the complete community directory</a>.</p></section></main>'));
 }
 if(!read('index.html').includes('id="contact-pueblo"'))throw Error('Current contact destination missing');
-// Index the two public resident resource guides from their exact staged readings.
+projectSemanticTopicQuality({read,write});
+// Index the public resident resource guides from their exact staged readings.
 // Do not conflate source directory entries, services, or provider identities.
 {
  const indexPath='v2/library-index.v1.json';

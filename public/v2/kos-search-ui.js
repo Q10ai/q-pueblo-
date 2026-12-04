@@ -26,7 +26,7 @@
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
  let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0;
- let productContext=null,recordData={},utm=null,utmSearch=[],answerExtensions={};
+ let productContext=null,recordData={},utm=null,utmSearch=[],answerExtensions={},semanticTopics=[];
  const output=$('qified-output'),productStatus=$('qified-status'),copy=$('qified-copy'),save=$('qified-save');
  const nowDay=()=>{
   const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -37,6 +37,26 @@
   const q=input.value.trim().slice(0,180);const originalQuery=q===(params.get('q')||'').trim();const topic=originalQuery?(params.get('topic')||'').slice(0,180):'';
   local.replaceChildren();wide.replaceChildren();
   if(!q){productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
+  const exactTopics=(!params.get('record')||!originalQuery)?(window.QPAnswerDelivery?.exactTopicMatches(semanticTopics,q,topic)||[]):[];
+  if(exactTopics.length>1){
+   productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
+   status.textContent='More than one exact topic matches; choose the subject.';
+   const answer=section('Choose the relevant subject');
+   const list=el('ul');for(const row of exactTopics){const item=el('li');item.append(link(row.url,row.title+' — '+row.subject.replace(/-/g,' ')));list.append(item);}answer.append(list);
+   return;
+  }
+  const exactTopic=exactTopics[0];
+  if(exactTopic){
+   productContext=null;
+   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
+   status.textContent='Exact published subject · dated research and guidance.';
+   const answer=section(exactTopic.title);
+   if(exactTopic.relatedReading?.excerpt){answer.append(el('h3','Related published research: '+exactTopic.relatedReading.title),el('p',exactTopic.relatedReading.excerpt),el('p','This is a related dated reading, not a new finding or proof that it answers every aspect of the question.','micro'));}
+   answer.append(el('p',exactTopic.answer),link(exactTopic.url,'Read the matching topic and its source-linked research'));
+   if(exactTopic.practicalRoute)answer.append(el('p','Local services and information:'),link(exactTopic.practicalRoute,'Open the related directory or service guide'));
+   answer.append(el('p','This is topic-specific guidance, not a new verified finding. The linked readings retain their own dates and limitations.'));
+   return;
+  }
   // A practical directory is a direct answer path; do not rank unrelated civic papers.
   const direct=(!params.get('record')||!originalQuery)&&window.QPAnswerDelivery?.communityDestination(q,topic);
   if(direct){
@@ -217,6 +237,7 @@
    const optional=[['historical','/data/q-pueblo-issue-index-2026-11-09.json'],['graph','/data/qp-three-hop-2026-11-13.json'],['subjects','/v2/subjects.v1.json']];
    await Promise.allSettled(optional.map(async ([key,url])=>{const res=await fetch(url,{credentials:'omit'});if(res.ok)recordData[key]=await res.json();}));
    try{const r=await fetch('/v2/research/answer-extensions.v1.json',{credentials:'omit'});if(r.ok){const j=await r.json();if(j.schema==='qp.answer-extensions.v1')answerExtensions=j.routes||{};}}catch{/* optional related information */}
+   try{const r=await fetch('/v2/semantic-topic-index.v1.json',{credentials:'omit'});if(r.ok){const j=await r.json();if(j.schema==='qp.semantic-topic-index.v1'&&Array.isArray(j.topics))semanticTopics=j.topics;}}catch{/* optional exact-topic registry */}
    ready=true;run();
   }catch{status.textContent='Published research is temporarily unavailable. Q Pueblo will not invent an answer.';}
  }
