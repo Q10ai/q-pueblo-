@@ -83,6 +83,11 @@ try{
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
  assert.equal(await page.locator('header.site .nav-links a[href="#rrr"]').count(),1,'Top navigation retains one direct Ask Q shortcut without duplicate hero buttons');
+ const safety=page.locator('#ai-future .qp-priority-subjects>a').first();assert(await safety.evaluate(e=>e.classList.contains('qp-ai-safety-entrance')),'AI Safety must lead the three AI entrances');
+ const safetyHref=await safety.getAttribute('href');assert.equal(safetyHref,'/v2/research/universal-ai-safety-2026-12-03.html');
+ const safetyResponse=await fetch(base+safetyHref);assert(safetyResponse.ok);const safetyText=await safetyResponse.text();for(const id of ['fears','how-to-use','abstract','checklist','gaps','sources'])assert(safetyText.includes('id="'+id+'"'),'Safety section missing '+id);
+ const safetyPaper=authored.papers.find(p=>p.id==='paper:universal-ai-safety-2026-12-03');assert(safetyPaper);const safetyDownload=await fetch(base+safetyPaper.download);assert(safetyDownload.ok);assert.equal(await safetyDownload.text(),safetyPaper.text,'Safety paper bytes match catalog');
+ const safetyPage=await ctx.newPage();await safetyPage.goto(base+safetyHref,{waitUntil:'domcontentloaded'});assert.equal(await safetyPage.locator('#fears details').count(),12);await safetyPage.locator('#fears details summary').first().click();assert(await safetyPage.locator('#fears details').first().evaluate(d=>d.open));assert(await safetyPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Safety page mobile overflow');await safetyPage.close();
  const pulseTile=page.locator('section[aria-label="Regional news and community perspectives"] a.qp-community-tile[href="/v2/regional-pulse-2026-11-27.html"]');
  const mediaTile=page.locator('#news-media-information a.qp-community-tile[href="/v2/research/news-media-information-infrastructure.html"]');
  assert.equal(await pulseTile.count(),1,'Regional news entrance must retain its own illustrated destination');
