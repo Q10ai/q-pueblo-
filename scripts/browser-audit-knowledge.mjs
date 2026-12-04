@@ -69,7 +69,7 @@ try{
   const input=await vp.locator('#qp-prompt-destination').boundingBox();
   assert(input&&input.height>=44&&input.height<=62,'Website field must remain a compact accessible input at '+width);
   for(const img of await vp.locator('.qp-research-picture').all()){
-   const src=await img.getAttribute('src');const asset=await fetch(base+src);assert(asset.ok,'Illustration must exist '+src);
+   const art=await img.evaluate(decodeAuditImage);assert(art.ok,'Illustration must decode '+JSON.stringify(art));
    const box=await img.boundingBox();assert(box&&box.width>0&&box.height>0&&box.x>=-2&&box.x+box.width<=width+2,'Illustration must fit '+width);
    assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),'contain');
   }
@@ -101,7 +101,7 @@ try{
  const artworks=await Promise.all((await page.locator('.qp-news-picture,.qp-visual-picture').all()).map(img=>img.evaluate(decodeAuditImage)));
  assert.equal(artworks.length,6);assert(artworks.every(x=>x.ok),'Artwork decode failed: '+JSON.stringify(artworks));
  const preview=page.locator('.qp-visual-art-slot').last();
- await preview.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
+ await preview.locator('.qp-visual-picture').evaluate(art=>art.dispatchEvent(new Event('error')));
  assert(await preview.locator('svg').isVisible(),'Visual diagram must remain available when art fails');
  const news=pulseTile;
  await news.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
@@ -129,7 +129,7 @@ try{
  assert.equal(new Set(contactLinks).size,6);
  assert(contactLinks.every(h=>h.startsWith('mailto:Q10pueblo@gmail.com?subject=')));
  for(const card of await contactCards.all()){
-  assert.equal(await card.locator('summary img.qp-contact-picture').count(),1);
+  assert.equal(await card.locator('summary .qp-contact-picture').count(),1);
   assert.equal(await card.locator('summary a').count(),0);
   assert.equal(await card.locator('.qp-contact-guide').isVisible(),false);
   const before=page.url();
