@@ -37,12 +37,21 @@
   const q=input.value.trim().slice(0,180);const originalQuery=q===(params.get('q')||'').trim();const topic=originalQuery?(params.get('topic')||'').slice(0,180):'';
   local.replaceChildren();wide.replaceChildren();
   if(!q){productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
-  const exactTopic=(!params.get('record')||!originalQuery)&&window.QPAnswerDelivery?.exactTopicDestination(semanticTopics,q,topic);
+  const exactTopics=(!params.get('record')||!originalQuery)?(window.QPAnswerDelivery?.exactTopicMatches(semanticTopics,q,topic)||[]):[];
+  if(exactTopics.length>1){
+   productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
+   status.textContent='More than one exact topic matches; choose the subject.';
+   const answer=section('Choose the relevant subject');
+   const list=el('ul');for(const row of exactTopics){const item=el('li');item.append(link(row.url,row.title+' — '+row.subject.replace(/-/g,' ')));list.append(item);}answer.append(list);
+   return;
+  }
+  const exactTopic=exactTopics[0];
   if(exactTopic){
    productContext=null;
    if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
    status.textContent='Exact published subject · dated research and guidance.';
    const answer=section(exactTopic.title);
+   if(exactTopic.relatedReading?.excerpt){answer.append(el('h3','Related published research: '+exactTopic.relatedReading.title),el('p',exactTopic.relatedReading.excerpt),el('p','This is a related dated reading, not a new finding or proof that it answers every aspect of the question.','micro'));}
    answer.append(el('p',exactTopic.answer),link(exactTopic.url,'Read the matching topic and its source-linked research'));
    if(exactTopic.practicalRoute)answer.append(el('p','Local services and information:'),link(exactTopic.practicalRoute,'Open the related directory or service guide'));
    answer.append(el('p','This is topic-specific guidance, not a new verified finding. The linked readings retain their own dates and limitations.'));
