@@ -4,7 +4,7 @@ The stories beneath our city
 
 What was here before us? Who lived, worked and built this place? Explore the people, places and events that shaped Pueblo, then discover the records behind the stories.
 
-Eleven stories (#stories)Old maps (#historical-maps)Family history (#family)DNA and ancestry (#dna)Share memories (#memories)Research and next stories (#research)
+Eleven stories (#stories) Research tools (#heritage-workbench) Research paper (#research-paper) Old maps (#historical-maps) Family history (#family) DNA and ancestry (#dna) Share memories (#memories) Research and next stories (#research) 
 
 Eleven stories to explore
 
@@ -16,7 +16,7 @@ Sources and open questions
 
 Recover the burial and admission registers, excavation reports, current custodianship and any documented identification or reinterment decisions. Consult the museum, university researchers and state archives. Protect privacy and burial sites.
 
-Colorado State Hospital Museum (https://coloradostatehospitalmuseum.org/history-of-the-museum/) · CSU cemetery research, October 2006 (https://newsmediarelations.colostate.edu/2006/10/23/colorado-state-university-researcher-uncovering-mystery-behind-19th-century-skeletons-found-at-mental-hospital/) · Magennis and Lacy demographic study (https://doi.org/10.1017/ssh.2015.18)
+Colorado State Hospital Museum (https://coloradostatehospitalmuseum.org/history-of-the-museum/)  · CSU cemetery research, October 2006 (https://newsmediarelations.colostate.edu/2006/10/23/colorado-state-university-researcher-uncovering-mystery-behind-19th-century-skeletons-found-at-mental-hospital/)  · Magennis and Lacy demographic study (https://doi.org/10.1017/ssh.2015.18) 
 
 When gangsters ruled Pueblo
 
@@ -26,7 +26,7 @@ Sources and open questions
 
 Recover court records and newspapers for individual claims about bootlegging, the Carlino and Gonce families, and supposed connections to other cities. Distinguish charges from findings; do not infer guilt from kinship or association.
 
-Pueblo in the Roaring Twenties (https://cdm16620.contentdm.oclc.org/digital/custom/roaring_20s) · Colorado Historic Newspapers (https://www.coloradohistoricnewspapers.org/)
+Pueblo in the Roaring Twenties (https://cdm16620.contentdm.oclc.org/digital/custom/roaring_20s)  · Colorado Historic Newspapers (https://www.coloradohistoricnewspapers.org/) 
 
 The night Pueblo was washed away
 
@@ -36,7 +36,7 @@ Sources and open questions
 
 Compare flood maps, relief ledgers, newspaper lists, municipal records and burial records; reconstruct displacement and rebuilding, not just deaths. Compare with present flood protection without treating old maps as current hazard forecasts.
 
-Pueblo Conservancy District history (https://pueblolevee.org/history/) · 1921 flood historical map narrative (https://storymaps.arcgis.com/stories/f9bae43a321240c1aef1896a4a7abe5f) · 1900 Pueblo map (https://scalar.usc.edu/works/the-flood-and-levee-construction/media/august-1900-map)
+Pueblo Conservancy District history (https://pueblolevee.org/history/)  · 1921 flood historical map narrative (https://storymaps.arcgis.com/stories/f9bae43a321240c1aef1896a4a7abe5f)  · 1900 Pueblo map (https://scalar.usc.edu/works/the-flood-and-levee-construction/media/august-1900-map) 
 
 The city beneath the city
 
@@ -46,7 +46,7 @@ Sources and open questions
 
 Request building plans, public easements and preservation surveys. No restricted entry directions or claims of a continuous tunnel system without evidence.
 
-Colorado Preservation: Downtown Underground (https://www.coloradopreservation.org/endangered-place/downtown-underground/) · Historic Downtown Pueblo (https://www.historicpueblo.org/historic-districts/historic-downtown) · 1886 Sanborn map (https://www.loc.gov/resource/g4314pm.g010651886/?sp=2)
+Colorado Preservation: Downtown Underground (https://www.coloradopreservation.org/endangered-place/downtown-underground/)  · Historic Downtown Pueblo (https://www.historicpueblo.org/historic-districts/historic-downtown)  · 1886 Sanborn map (https://www.loc.gov/resource/g4314pm.g010651886/?sp=2) 
 
 Haunted Pueblo: ghosts, gossip and memory
 
@@ -56,7 +56,7 @@ Sources and open questions
 
 Gather consented stories; label personal recollection, folklore and documented history separately. Do not publish unverified accusations about living people or invite trespass.
 
-Colorado State Hospital Museum (https://coloradostatehospitalmuseum.org/history-of-the-museum/) · Pueblo Historical Society library (https://pueblohistory.org/library/) · Pueblo Shared Memories (https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome) · Historic Downtown Pueblo (https://www.historicpueblo.org/historic-districts/historic-downtown)
+Colorado State Hospital Museum (https://coloradostatehospitalmuseum.org/history-of-the-museum/)  · Pueblo Historical Society library (https://pueblohistory.org/library/)  · Pueblo Shared Memories (https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome)  · Historic Downtown Pueblo (https://www.historicpueblo.org/historic-districts/historic-downtown) 
 
 The empire of steel
 
@@ -66,7 +66,7 @@ Sources and open questions
 
 Recover personnel records where eligible, union records, company reports, industrial maps, pollution and remediation records. Compare corporate accounts with workers’ voices and public records.
 
-Steelworks archive and genealogy (https://www.steelworks.us/services/records-genealogy/) · Steelworks collections (https://www.steelworks.us/archives/collections/) · Steelworks oral histories (https://www.steelworks.us/archives/oral-history/) · Chicano and Latino History Project: Pueblo (https://latinohistoryproject.org/pueblo/)
+Steelworks archive and genealogy (https://www.steelworks.us/services/records-genealogy/)  · Steelworks collections (https://www.steelworks.us/archives/collections/)  · Steelworks oral histories (https://www.steelworks.us/archives/oral-history/)  · Chicano and Latino History Project: Pueblo (https://latinohistoryproject.org/pueblo/) 
 
 Before Pueblo was Pueblo
 
@@ -76,7 +76,7 @@ Sources and open questions
 
 Seek tribal-led sources and historical scholarship on trade, migration, El Pueblo, treaties, land grants and displacement. Tribal authorities determine enrollment and cultural access. Do not reveal sensitive archaeological sites.
 
-History Colorado (https://www.historycolorado.org/) · CSU Indigenous history (https://historymatters.colostate.edu/2025/02/06/indigenous-people-colorado/) · Early North American exploration maps (https://www.loc.gov/exhibits/lewisandclark/lewis-before.html) · Bureau of Indian Affairs ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry)
+History Colorado (https://www.historycolorado.org/)  · CSU Indigenous history (https://historymatters.colostate.edu/2025/02/06/indigenous-people-colorado/)  · Early North American exploration maps (https://www.loc.gov/exhibits/lewisandclark/lewis-before.html)  · Bureau of Indian Affairs ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry) 
 
 The families who fed Pueblo
 
@@ -86,7 +86,7 @@ Sources and open questions
 
 Locate farm ledgers, irrigation company records, extension publications, water decrees and family interviews; trace historical land changes without conflating water rights with land title.
 
-CSU Pueblo ethnic heritage (https://www.csupueblo.edu/archives-and-special-collections/ethnic-heritage.html) · Pueblo Historic Maps (https://cdm16620.contentdm.oclc.org/digital/collection/historicmaps) · BLM General Land Office records (https://www.blm.gov/services/land-records/glo) · 1950 Census (https://1950census.archives.gov/)
+CSU Pueblo ethnic heritage (https://www.csupueblo.edu/archives-and-special-collections/ethnic-heritage.html)  · Pueblo Historic Maps (https://cdm16620.contentdm.oclc.org/digital/collection/historicmaps)  · BLM General Land Office records (https://www.blm.gov/services/land-records/glo)  · 1950 Census (https://1950census.archives.gov/) 
 
 The dead we never found
 
@@ -96,7 +96,7 @@ Sources and open questions
 
 Reconcile burial registers, funeral records, historical news and research reports; verify any subsequent findings with custodians. Do not publish sensitive grave coordinates or unsupported counts.
 
-Roselawn cemetery investigation, March 2021 (https://coloradosun.com/2021/03/28/roselawn-cemetery-pueblo-mass-grave-search/) · Roselawn memorial reporting, June 2021 (https://krdo.com/news/2021/06/04/pueblo-cemetery-honors-unmarked-mass-grave/) · Colorado State Archives (https://archives.colorado.gov/)
+Roselawn cemetery investigation, March 2021 (https://coloradosun.com/2021/03/28/roselawn-cemetery-pueblo-mass-grave-search/)  · Roselawn memorial reporting, June 2021 (https://krdo.com/news/2021/06/04/pueblo-cemetery-honors-unmarked-mass-grave/)  · Colorado State Archives (https://archives.colorado.gov/) 
 
 The neighborhoods that built Pueblo
 
@@ -106,7 +106,7 @@ Sources and open questions
 
 Seek neighborhood-led oral histories, directories, church records, deeds, school histories and civil-rights collections. Avoid assigning identities or ancestry from addresses.
 
-CSU Pueblo ethnic heritage (https://www.csupueblo.edu/archives-and-special-collections/ethnic-heritage.html) · Mapping Inequality: Pueblo (https://dsl.richmond.edu/panorama/redlining/map/CO/Pueblo/context) · Chicano and Latino History Project: Pueblo (https://latinohistoryproject.org/pueblo/) · Steelworks oral histories (https://www.steelworks.us/archives/oral-history/)
+CSU Pueblo ethnic heritage (https://www.csupueblo.edu/archives-and-special-collections/ethnic-heritage.html)  · Mapping Inequality: Pueblo (https://dsl.richmond.edu/panorama/redlining/map/CO/Pueblo/context)  · Chicano and Latino History Project: Pueblo (https://latinohistoryproject.org/pueblo/)  · Steelworks oral histories (https://www.steelworks.us/archives/oral-history/) 
 
 The Pueblo that disappeared
 
@@ -116,7 +116,7 @@ Sources and open questions
 
 Compare Sanborn editions, city directories, building permits, photographs and deed records. Distinguish a historical drawing from an accurate measured survey and a proposed demolition from a completed one.
 
-Pueblo Historical Society library (https://pueblohistory.org/library/) · Pueblo Historic Maps (https://cdm16620.contentdm.oclc.org/digital/collection/historicmaps) · 1886 Sanborn map (https://www.loc.gov/resource/g4314pm.g010651886/?sp=2) · 1889 Sanborn maps (https://www.loc.gov/item/sanborn01065_003/) · 1890 Pueblo panorama (https://www.loc.gov/item/75693142/) · Historic Downtown Pueblo (https://www.historicpueblo.org/historic-districts/historic-downtown)
+Pueblo Historical Society library (https://pueblohistory.org/library/)  · Pueblo Historic Maps (https://cdm16620.contentdm.oclc.org/digital/collection/historicmaps)  · 1886 Sanborn map (https://www.loc.gov/resource/g4314pm.g010651886/?sp=2)  · 1889 Sanborn maps (https://www.loc.gov/item/sanborn01065_003/)  · 1890 Pueblo panorama (https://www.loc.gov/item/75693142/)  · Historic Downtown Pueblo (https://www.historicpueblo.org/historic-districts/historic-downtown) 
 
 Pueblo through time — historical Atlas
 
@@ -126,86 +126,246 @@ Precolonial and early regional context
 
 Indigenous-led histories and 18th-century expedition mapping; no invented ancient city map.
 
-History Colorado (https://www.historycolorado.org/) · CSU Indigenous history (https://historymatters.colostate.edu/2025/02/06/indigenous-people-colorado/) · Early North American exploration maps (https://www.loc.gov/exhibits/lewisandclark/lewis-before.html) · Bureau of Indian Affairs ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry)
+History Colorado (https://www.historycolorado.org/)  · CSU Indigenous history (https://historymatters.colostate.edu/2025/02/06/indigenous-people-colorado/)  · Early North American exploration maps (https://www.loc.gov/exhibits/lewisandclark/lewis-before.html)  · Bureau of Indian Affairs ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry) 
 
 Federal surveys and historical land grants
 
 Original survey plats, field notes and patents; search by place and legal description; not exhaustive.
 
-BLM General Land Office records (https://www.blm.gov/services/land-records/glo) · Pueblo County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search) · Pueblo County property maps (https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services)
+BLM General Land Office records (https://www.blm.gov/services/land-records/glo)  · Pueblo County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search)  · Pueblo County property maps (https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services) 
 
 1886–1889
 
 Sanborn building and block-level map editions; compare uses and streets.
 
-1886 Sanborn map (https://www.loc.gov/resource/g4314pm.g010651886/?sp=2) · 1888 Pueblo County map (https://www.loc.gov/item/2012586220/) · 1889 Sanborn maps (https://www.loc.gov/item/sanborn01065_003/) · CU Boulder Sanborn collection (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-collection/sanborn-fire-insurance-map-collection)
+1886 Sanborn map (https://www.loc.gov/resource/g4314pm.g010651886/?sp=2)  · 1888 Pueblo County map (https://www.loc.gov/item/2012586220/)  · 1889 Sanborn maps (https://www.loc.gov/item/sanborn01065_003/)  · CU Boulder Sanborn collection (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-collection/sanborn-fire-insurance-map-collection) 
 
 1890–1900
 
 Bird’s-eye panorama, historical topo index, 1900 city map; panorama is illustrative.
 
-1890 Pueblo panorama (https://www.loc.gov/item/75693142/) · 1894 Pueblo topographic map index (https://maps.lib.utexas.edu/maps/topo/colorado/) · 1900 Pueblo map (https://scalar.usc.edu/works/the-flood-and-levee-construction/media/august-1900-map)
+1890 Pueblo panorama (https://www.loc.gov/item/75693142/)  · 1894 Pueblo topographic map index (https://maps.lib.utexas.edu/maps/topo/colorado/)  · 1900 Pueblo map (https://scalar.usc.edu/works/the-flood-and-levee-construction/media/august-1900-map) 
 
 1921 and reconstruction
 
 Historical flood map narrative and district records; no present-day hazard inference.
 
-1921 flood historical map narrative (https://storymaps.arcgis.com/stories/f9bae43a321240c1aef1896a4a7abe5f) · Pueblo Conservancy District history (https://pueblolevee.org/history/)
+1921 flood historical map narrative (https://storymaps.arcgis.com/stories/f9bae43a321240c1aef1896a4a7abe5f)  · Pueblo Conservancy District history (https://pueblolevee.org/history/) 
 
 1936 onward
 
 Historical aerial photography collection; find available area coverage and dates.
 
-CU Boulder historical aerials (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-collection/historical-aerial-photographs-colorado) · USGS historical topoView (https://www.usgs.gov/tools/topoview)
+CU Boulder historical aerials (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-collection/historical-aerial-photographs-colorado)  · USGS historical topoView (https://www.usgs.gov/tools/topoview) 
 
 Present and historic comparison
 
 Official current county records and GIS; a parcel polygon is not a legal title conclusion.
 
-Pueblo County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search) · Pueblo County property maps (https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services) · Pueblo Historic Maps (https://cdm16620.contentdm.oclc.org/digital/collection/historicmaps) · CU Boulder historical maps (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-library-collection/colorado-historical)
+Pueblo County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search)  · Pueblo County property maps (https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services)  · Pueblo Historic Maps (https://cdm16620.contentdm.oclc.org/digital/collection/historicmaps)  · CU Boulder historical maps (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-library-collection/colorado-historical) 
 
-Return to Atlas property and title (/v2/maps.html#atlas-property) · Explore current Atlas views (/v2/maps.html)
+Return to Atlas property and title (/v2/maps.html#atlas-property)  · Explore current Atlas views (/v2/maps.html) 
 
 Find your family, house or neighborhood
 
 Begin with what you know: names and alternate spellings, approximate dates, places, occupations, family records and consent. Search obituaries, newspapers, census households, marriage and death indexes, deeds, immigration and naturalization records, military files, directories and cemetery records. Keep a citation and transcription for each finding. Name similarity is not identification. Use public records only as allowed and do not publish living relatives’ details without consent.
 
-Pueblo Shared Memories (https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome) · Pueblo digital collections (https://cdm16620.contentdm.oclc.org/digital/) · Colorado Historic Newspapers (https://www.coloradohistoricnewspapers.org/) · Colorado State Archives (https://archives.colorado.gov/) · National Archives genealogy (https://www.archives.gov/research/genealogy) · 1950 Census (https://1950census.archives.gov/) · FamilySearch (https://www.familysearch.org/) · Find a Grave (https://www.findagrave.com/) · Steelworks archive and genealogy (https://www.steelworks.us/services/records-genealogy/) · Bureau of Indian Affairs ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry) · Pueblo County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search)
+Pueblo Shared Memories (https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome)  · Pueblo digital collections (https://cdm16620.contentdm.oclc.org/digital/)  · Colorado Historic Newspapers (https://www.coloradohistoricnewspapers.org/)  · Colorado State Archives (https://archives.colorado.gov/)  · National Archives genealogy (https://www.archives.gov/research/genealogy)  · 1950 Census (https://1950census.archives.gov/)  · FamilySearch (https://www.familysearch.org/)  · Find a Grave (https://www.findagrave.com/)  · Steelworks archive and genealogy (https://www.steelworks.us/services/records-genealogy/)  · Bureau of Indian Affairs ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry)  · Pueblo County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search) 
 
 DNA and heritage: what it can and cannot tell you
 
 Autosomal matching may suggest biological relatives; Y-DNA and mitochondrial DNA follow particular paternal or maternal lines. Ethnicity estimates depend on reference populations and can change. DNA is not proof of tribal citizenship, personal identity, land title or historical guilt. Discuss unexpected family discoveries and family privacy before testing. Check vendor consent, retention, deletion, law-enforcement access and transfer terms; no raw DNA upload or matching to Q Pueblo. Use documentary evidence alongside voluntary testing and qualified genetic genealogy advice.
 
-FamilySearch (https://www.familysearch.org/) · Bureau of Indian Affairs ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry)
+FamilySearch (https://www.familysearch.org/)  · Bureau of Indian Affairs ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry) 
 
 What do you remember?
 
 Preserve family photographs, letters, recipes, interviews and local legends through established custodians. Ask permission for each person’s story, record the speaker and interview date with consent, specify public versus private access, preserve originals, and identify editorial corrections. Shared Memories and Steelworks already offer preservation pathways. Do not send sensitive records to an unapproved public form; this edition has no upload service.
 
-Pueblo Shared Memories (https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome) · Steelworks oral histories (https://www.steelworks.us/archives/oral-history/) · Pueblo Historical Society library (https://pueblohistory.org/library/)
+Pueblo Shared Memories (https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome)  · Steelworks oral histories (https://www.steelworks.us/archives/oral-history/)  · Pueblo Historical Society library (https://pueblohistory.org/library/) 
 
 Learn from existing projects
 
 Cleveland Historical and Clio demonstrate place-based stories; DPLA federates archival discovery; FamilySearch and Gramps support genealogy pathways; Mukurtu offers cultural access protocols; Library of Congress community transcription demonstrates document contribution and review. These are reference models, not partnerships or tested integrations. Prefer links and authorized metadata to duplicating entire collections.
 
-Cleveland Historical (https://clevelandhistorical.org/) · Clio (https://theclio.com/) · DPLA (https://dp.la/) · FamilySearch (https://www.familysearch.org/) · Gramps Web (https://www.grampsweb.org/) · Mukurtu cultural protocols (https://docs.mukurtu.org/) · Library of Congress community transcription (https://crowd.loc.gov/)
+Cleveland Historical (https://clevelandhistorical.org/)  · Clio (https://theclio.com/)  · DPLA (https://dp.la/)  · FamilySearch (https://www.familysearch.org/)  · Gramps Web (https://www.grampsweb.org/)  · Mukurtu cultural protocols (https://docs.mukurtu.org/)  · Library of Congress community transcription (https://crowd.loc.gov/) 
 
 TitleIQ and the historical Atlas
 
 Q10’s public QP-040 catalog identifies a property evidence pilot. The proposed Pueblo adapter uses jurisdiction-scoped identifiers, document spans, effective and recording dates, source lineage, geometry uncertainty, conflicting records and human approvals. Keep land title, tax parcels, zoning, customary rights and water rights distinct. One reusable global core, local packs, and the existing Atlas; do not build a second map. Background processing would use authorized change events or bounded checks, deduplication and review, not continuous page polling. No background service, real chain determination, external integration, or legal certification is active.
 
-Q10 TitleIQ public scope (https://q10asi.com/catalog/items/qp-040/) · BLM General Land Office records (https://www.blm.gov/services/land-records/glo) · Pueblo County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search) · Pueblo County property maps (https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services)
+Q10 TitleIQ public scope (https://q10asi.com/catalog/items/qp-040/)  · BLM General Land Office records (https://www.blm.gov/services/land-records/glo)  · Pueblo County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search)  · Pueblo County property maps (https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services) 
 
 Research method and next stories
 
 Read the narrative first; then the source, date, geography, evidence class, and unresolved question. Proposed next investigations: frontier life; fraternal organizations and historical political influence; water conflicts; smelter pollution; military heritage; children's institutions; women’s contributions; inventions; lost towns; food and celebrations; unresolved historical mysteries; geology and fossils. This selection is editorial, not a popularity ranking. Independent historian, archivist, tribal, genealogist, GIS and licensed title review are outstanding. No access or response from a custodian is implied.
 
-Pueblo Historical Society library (https://pueblohistory.org/library/) · History Colorado (https://www.historycolorado.org/) · Pueblo Shared Memories (https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome) · Colorado State Archives (https://archives.colorado.gov/)
+Pueblo Historical Society library (https://pueblohistory.org/library/)  · History Colorado (https://www.historycolorado.org/)  · Pueblo Shared Memories (https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome)  · Colorado State Archives (https://archives.colorado.gov/) 
+
+Explore the records yourself
+
+Choose two dated map records to compare their scope, or choose a family/history research pathway. Original scans open at their custodians. This is a source comparison, not a georeferenced overlay. No data is sent to Q Pueblo; downloads remain on your device.
+
+Compare two historical maps
+
+First map
+
+1777 Southwest expedition map
+
+1874 Pueblo bird’s-eye view
+
+1883 Sanborn, Pueblo
+
+1886 Sanborn, Pueblo
+
+1888 Pueblo County
+
+1889 Sanborn, Pueblo
+
+1890 Pueblo panorama
+
+August 1900 Pueblo map
+
+1904 Sanborn, Pueblo
+
+1905 Sanborn, Pueblo
+
+1921 flood mapping
+
+Historical aerial collection (coverage varies)
+
+Second map
+
+1777 Southwest expedition map
+
+1874 Pueblo bird’s-eye view
+
+1883 Sanborn, Pueblo
+
+1886 Sanborn, Pueblo
+
+1888 Pueblo County
+
+1889 Sanborn, Pueblo
+
+1890 Pueblo panorama
+
+August 1900 Pueblo map
+
+1904 Sanborn, Pueblo
+
+1905 Sanborn, Pueblo
+
+1921 flood mapping
+
+Historical aerial collection (coverage varies)
+
+1883 and 1905: 22 calendar years apart. Compare matching sheet locations; geographic alignment is not established.
+
+1883 Sanborn, Pueblo (https://www.loc.gov/resource/g4314pm.g010651883/?sp=3)  · 1905 Sanborn, Pueblo (https://www.loc.gov/item/sanborn01065_006/) 
+
+Find the right records
+
+What are you researching?
+
+History of a building or house
+
+Family and migration
+
+Steelworker or mining family
+
+Flood, burial or missing record
+
+Culture, Indigenous and oral history
+
+Land, farms and public assets
+
+Compare street names, building footprints, recorded legal descriptions and dated uses. A directory occupant is not necessarily an owner.
+
+Historical Society directories since 1871 (https://pueblohistory.org/library/)  · Sanborn map collection (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-collection/sanborn-fire-insurance-map-collection)  · County recorded instruments (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search) 
+
+Save selected research plan as JSON
+
+Research locally; do not enter private names, addresses, DNA or documents here.
+
+All map and archive links remain available elsewhere on this page. Interactive selection requires JavaScript.
+
+Research paper: Recovering regional memory without inventing history
+
+Research question. Can residents reconstruct a place, family, industry or public asset from distributed records while preserving the distinction between observed evidence, oral memory and uncertain inference? This design-research edition compares public archival examples and specifies a bounded, browser-local prototype. It is not peer reviewed, and no human-participant study or operational title validation has occurred.
+
+Evidence and worked case comparisons
+
+Hospital records
+
+CSU’s 2006 report gives over 500 institutional deaths in 1879–1899 and about 155 individuals recovered. Those are different record populations. A death count minus an excavation count is not a count of missing bodies.
+
+Unresolved: Burial registers and excavation context; museum, CSU, state archives.
+
+CSU report (https://newsmediarelations.colostate.edu/2006/10/23/colorado-state-university-researcher-uncovering-mystery-behind-19th-century-skeletons-found-at-mental-hospital/)  · Demographic study (https://doi.org/10.1017/ssh.2015.18) 
+
+Flood and underground
+
+The 1900 city map predates the June 1921 flood by 21 calendar years. Colorado Preservation describes some Pueblo below-street entrances becoming silted and sealed. This supports localized flood-related change, not a citywide connected tunnel network.
+
+Unresolved: Compare the original street sheets and public preservation records; no restricted access directions.
+
+1900 map (https://scalar.usc.edu/works/the-flood-and-levee-construction/media/august-1900-map)  · Colorado Preservation (https://www.coloradopreservation.org/endangered-place/downtown-underground/) 
+
+Steelworker families
+
+Steelworks describes about 6,000 cubic feet of CF&I materials and more than 60 related mines. Its personnel finding aid and genealogy service expose a real research path; the holdings figure is an archive description, not a count of digitized records.
+
+Unresolved: Individual employment files, unions, corporate reports and access restrictions.
+
+CF&I collections (https://www.steelworks.us/archives/collections/)  · Personnel access (https://www.steelworks.us/services/records-genealogy/) 
+
+Ancient regional geography
+
+NPS identifies a 1777 map made by Bernardo Miera y Pacheco following the 1776 expedition through western Colorado and the Southwest. It is regional historical context, not a map of the modern city or proof of Indigenous boundaries.
+
+Unresolved: Consult tribal sources and qualified historical interpretation; protect culturally sensitive sites.
+
+NPS expedition (https://www.nps.gov/dino/learn/historyculture/the-dominguez-and-escalante-expedition.htm)  · BIA ancestry (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry) 
+
+Family and streets
+
+The Historical Society advertises city directories from 1871 onward; the library obituary search points to microfilm at Rawlings. The existence of a directory is not proof of an individual entry.
+
+Unresolved: Match dates, occupation, family links and place; check exact directory page and cemetery record.
+
+Historical Society (https://pueblohistory.org/library/)  · Library obituaries (https://www.pueblolibrary.org/obituaries-search) 
+
+Benchmark and engineering crosswalk
+
+Rumsey Georeferencer (https://www.davidrumsey.com/view/georeferencer)  demonstrates overlay and swipe comparison; NYPL Map Warper (https://github.com/nypl-spacetime/nypl-warper)  demonstrates control-point rectification. GEDCOM (https://www.familysearch.org/en/gedcom/)  demonstrates portable genealogical interchange. Mukurtu (https://docs.mukurtu.org/)  illustrates culturally governed access. Adopt open formats, source attribution, review and separate map geometry from historical interpretations. No code or collection has been imported from these projects.
+
+Technical design: Atlas + TitleIQ + KOS
+
+Use stable source IDs and jurisdiction-scoped feature IDs. Preserve record date, event date, author, custodian, reference, rights, spatial resolution, coordinate system, access tier, checksum when available and reviewer. Never infer geometry or join people on a name alone. A record’s existence and its factual correctness are separate.
+
+TitleIQ’s recovered design separates control, evidence, reasoning, execution and assurance. Its six traceability chains cover title, evidence, reasoning, approval, custody and billing; the public heritage adapter only needs the relevant read-only evidence subset. Keep commercial operations, private data and approval infrastructure outside this website. Global core, local jurisdiction packs, Pueblo adapter and existing Atlas remain distinct.
+
+Historical map alignment and uncertainty
+
+After a rights-cleared scan is obtained, select geographically distributed control points that are independently identifiable in both maps. An affine transform requires at least three non-collinear points; additional points and independent holdouts are needed for an error estimate. Report root-mean-square residual error, coordinate reference system, resolution, and areas lacking control. A pictorial panorama is not necessarily suitable for metric alignment. No alignment has been performed in this edition.
+
+Example: evidence reconciliation
+
+Illustrative fixture only: a historical tax parcel is split into two successor parcels. Store both new relationships with effective dates; never overwrite the old identity. If a deed and assessor record disagree, retain both, flag the conflict and require authorized review. The assessor record is not proof of title. This example does not describe an actual Pueblo parcel.
+
+Measurement and failure boundaries
+
+Count checked source links separately from retrieved documents. Measure the fraction of claims with a source locator, map-control residuals, unresolved identity conflicts, correction latency and cost per changed record. Do not give a completion percentage when the total population of records is unknown. Repeated retrieval is unnecessary without a meaningful source change; maintain dated records and trigger bounded checks or manual review. No worker is activated here.
+
+Research and release sequence
+
+Deliver the first public reading and local comparison tools; retain all unresolved source leads. Next acquire original scan permissions and geographic control points; run independent GIS and historian review; test records conflicts and accessibility; validate the TitleIQ adapter with a real public-property case under qualified review. Publish dated amendments, not silent replacements. This allows useful education now while keeping certification and live automation gated.
 
 Research abstract and edition record
 
 A living, source-linked regional history edition joins eleven story introductions, historical cartography, archival and family-history pathways, responsible DNA education, oral-history preservation and a proposed TitleIQ-to-Atlas inheritance. It distinguishes original evidence, secondary interpretation, memory, disputed claims and unknowns. This is an initial educational edition, not a completed historical audit, legal title opinion, or operational background service.
 
-December 3, 2026: first educational edition. Full dossiers, original-map overlays, unique artwork, review and runtime validation remain outstanding. Original sources retain their rights and access conditions.
+December 3, 2026: expanded educational edition with local source-comparison and record-discovery tools, worked cases and research methods. Full dossiers, georeferenced overlays, unique artwork, independent review and runtime validation remain outstanding. Original sources retain their rights and access conditions.
 
-Read or save the text edition (/v2/research/pueblo-living-heritage-2026-12-03.txt) · Economic heritage (/v2/economic-heritage.html) · Museums and culture (/museums-culture.html) · Records access (/v2/records-access.html) · Suggest a correction (/participate.html)
+Read or save the text edition (/v2/research/pueblo-living-heritage-2026-12-03.txt)  · Economic heritage (/v2/economic-heritage.html)  · Museums and culture (/museums-culture.html)  · Records access (/v2/records-access.html)  · Suggest a correction (/participate.html)
