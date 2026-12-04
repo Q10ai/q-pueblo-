@@ -288,7 +288,101 @@ Save selected research plan as JSON
 
 Research locally; do not enter private names, addresses, DNA or documents here.
 
-All map and archive links remain available elsewhere on this page. Interactive selection requires JavaScript.
+Browse all twelve map records without interactive controls
+
+1777 Southwest expedition map (https://www.nps.gov/dino/learn/historyculture/the-dominguez-and-escalante-expedition.htm)  — Regional expedition account, not a Pueblo city survey.
+
+1874 Pueblo bird’s-eye view (https://pcclddigitalcollection.contentdm.oclc.org/digital/collection/p16620coll3/search)  — Illustrated perspective, not surveyed geometry.
+
+1883 Sanborn, Pueblo (https://www.loc.gov/resource/g4314pm.g010651883/?sp=3)  — Fire-insurance sheet; building evidence, incomplete coverage.
+
+1886 Sanborn, Pueblo (https://www.loc.gov/resource/g4314pm.g010651886/?sp=2)  — Fire-insurance sheet; compare street and building labels.
+
+1888 Pueblo County (https://www.loc.gov/item/2012586220/)  — County-scale map; not current legal parcels.
+
+1889 Sanborn, Pueblo (https://www.loc.gov/item/sanborn01065_003/)  — Fire-insurance series; select matching sheets before comparing.
+
+1890 Pueblo panorama (https://www.loc.gov/item/75693142/)  — Artist’s bird’s-eye view; visually informative, not metric.
+
+August 1900 Pueblo map (https://scalar.usc.edu/works/the-flood-and-levee-construction/media/august-1900-map)  — Historical city map; pre-flood reference.
+
+1904 Sanborn, Pueblo (https://www.loc.gov/resource/g4314pm.g01065190401/?sp=1&st=gallery)  — Detailed fire-insurance map series.
+
+1905 Sanborn, Pueblo (https://www.loc.gov/item/sanborn01065_006/)  — Historic building and street detail.
+
+1921 flood mapping (https://storymaps.arcgis.com/stories/f9bae43a321240c1aef1896a4a7abe5f)  — Historical flood interpretation, not a current forecast.
+
+Historical aerial collection (coverage varies) (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-collection/historical-aerial-photographs-colorado)  — Collection search; 1936 is an era start, not a verified Pueblo photograph date.
+
+Browse all six research pathways
+
+History of a building or house
+
+Compare street names, building footprints, recorded legal descriptions and dated uses. A directory occupant is not necessarily an owner.
+
+Historical Society directories since 1871 (https://pueblohistory.org/library/) 
+
+Sanborn map collection (https://libraries.colorado.edu/libraries-collections/rare-distinctive/map-collection/sanborn-fire-insurance-map-collection) 
+
+County recorded instruments (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search) 
+
+Family and migration
+
+Start with deceased relatives and documentary evidence. Check alternate spellings and household relationships; never merge people by name alone.
+
+Pueblo obituary index (https://www.pueblolibrary.org/obituaries-search) 
+
+1950 census (https://1950census.archives.gov/) 
+
+National Archives genealogy (https://www.archives.gov/research/genealogy) 
+
+FamilySearch GEDCOM (https://www.familysearch.org/en/gedcom/) 
+
+Steelworker or mining family
+
+Employment records less than 70 years old have restricted access under the archive’s policy. Use its authorized request route.
+
+Steelworks genealogy and access policy (https://www.steelworks.us/services/records-genealogy/) 
+
+Personnel finding aid (https://www.steelworks.us/guide-to-the-cfi-archives-personnel-subgroup/) 
+
+CF&I primary documents (https://www.steelworks.us/education/primary-sources/online-documents/) 
+
+Flood, burial or missing record
+
+A missing record does not prove a missing person. Different eras and custodians have different registration coverage.
+
+CSU state hospital cemetery report (https://newsmediarelations.colostate.edu/2006/10/23/colorado-state-university-researcher-uncovering-mystery-behind-19th-century-skeletons-found-at-mental-hospital/) 
+
+Pueblo obituary index (https://www.pueblolibrary.org/obituaries-search) 
+
+Colorado Archives death records (https://coloradostatearchives.zendesk.com/hc/en-us/articles/22628759659668-Requesting-Death-Records) 
+
+Colorado Historic Newspapers (https://www.coloradohistoricnewspapers.org/) 
+
+Culture, Indigenous and oral history
+
+Use consent and cultural protocols. DNA estimates cannot determine tribal citizenship; consult the relevant sovereign nation.
+
+Pueblo Legacy oral histories (https://pcclddigitalcollection.contentdm.oclc.org/digital/collection/p16620coll14) 
+
+CSU Pueblo archives (https://www.csupueblo.edu/archives-and-special-collections/local-history.html) 
+
+BIA ancestry guidance (https://www.bia.gov/guide/tracing-american-indian-and-alaska-native-aian-ancestry) 
+
+Land, farms and public assets
+
+Distinguish survey, tax parcel, recorded instrument, water decree and actual title. Escalate legal reliance to a licensed expert.
+
+BLM land records (https://www.blm.gov/services/land-records/glo) 
+
+County planning maps (https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services) 
+
+County records search (https://www.pueblocounty.gov/clerk-and-recorder-department/records-search) 
+
+Colorado Division of Water Resources (https://dwr.colorado.gov/) 
+
+Interactive selection and JSON export require JavaScript; the full directories above do not.
 
 Research paper: Recovering regional memory without inventing history
 
@@ -364,7 +458,7 @@ Deliver the first public reading and local comparison tools; retain all unresolv
 
 Research abstract and edition record
 
-A living, source-linked regional history edition joins eleven story introductions, historical cartography, archival and family-history pathways, responsible DNA education, oral-history preservation and a proposed TitleIQ-to-Atlas inheritance. It distinguishes original evidence, secondary interpretation, memory, disputed claims and unknowns. This is an initial educational edition, not a completed historical audit, legal title opinion, or operational background service.
+This design-research edition connects eleven Pueblo historical subjects to public evidence, historical map discovery, genealogy, consent-based memory, and global TitleIQ inheritance. Five worked cases demonstrate why dates, record populations, archival access, spatial scope, and legal authority must remain distinct. A browser-local source-comparison and research-plan prototype supports twelve map record choices and six inquiry pathways. It does not georeference maps, certify title, perform genetic analysis or operate a background service. Open primary-record gaps and independent review are retained.
 
 December 3, 2026: expanded educational edition with local source-comparison and record-discovery tools, worked cases and research methods. Full dossiers, georeferenced overlays, unique artwork, independent review and runtime validation remain outstanding. Original sources retain their rights and access conditions.
 
