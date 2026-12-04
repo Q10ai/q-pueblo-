@@ -23,6 +23,7 @@ export function guidedQuestions(topic=''){
   direct('What changed in Pueblo recently?','/v2/regional-pulse-2026-11-27.html#county-budget'),
   direct('What does the 2027 city budget mean?','/year-end-06-city-budget.html#qp-city-budget-findings'),
   direct('What is happening with the county budget?','/v2/research/county-budget-recovery-2026.html'),
+  direct('What is happening with county debt, layoffs and public safety?','/v2/research/county-fiscal-workforce-2026-12-04.html'),
   direct('What are the municipal jail costs and options?','/municipal-jail-community-safety.html'),
   direct('What is happening with Project Falcon?','/v2/research/project-falcon-2026-11-24.html'),
   direct('What are people discussing?','/v2/regional-pulse-2026-11-27.html#pulse'),
