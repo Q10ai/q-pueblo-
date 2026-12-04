@@ -136,7 +136,7 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "f1d50c496b06da67df4629c46e0cc06729240d09290746201c4e419e5ce13bb1"
+      "sha256": "f4c086b70baf4bfc565e65add1bca9882d1960b8d954c6dbd5166ffb125c7449"
     },
     {
       "file": "v2/now.html",
@@ -169,6 +169,10 @@
     {
       "file": "v2/research/aspen-acres.html",
       "sha256": "76f896f6069ff00131d3885167c36820db9cd9526e320ff59724b3cc01947831"
+    },
+    {
+      "file": "v2/community-life.html",
+      "sha256": "ae4c7cb37d717b554308617304a92afb4d875bace931d788d548183061424ac8"
     }
   ]
 }
