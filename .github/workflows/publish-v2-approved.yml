@@ -79,8 +79,9 @@ jobs:
         run: |
           set -euo pipefail
           transport_failures=0
+          # Bounded observation window covers the 12-minute browser audit.
           # Status observations are not corrective execution passes.
-          for observation in $(seq 1 30); do
+          for observation in $(seq 1 60); do
             rc=0
             node control/scripts/check-publication-ci.mjs || rc=$?
             case "$rc" in
@@ -90,7 +91,7 @@ jobs:
                   [[ "$transport_failures" -lt 3 ]] || exit 76 ;;
               *) exit "$rc" ;;
             esac
-            [[ "$observation" -lt 30 ]] || exit 75
+            [[ "$observation" -lt 60 ]] || exit 75
             sleep 15
           done
       - name: Recheck source and enforce exact-revision human approvals
