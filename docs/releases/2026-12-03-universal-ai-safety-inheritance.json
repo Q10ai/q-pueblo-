@@ -14,91 +14,122 @@
     "operational authority",
     "unverified local claims"
   ],
-  "status": "source candidate; CI and publication readback pending",
+  "status": "published educational derivative; production readback verified; parent safety gaps open",
   "gaps": [
     {
-      "id": "G1",
+      "id": "G01",
       "priority": "P0",
       "gap": "Unauthorized action",
       "proposed_control": "Least privilege, explicit human approval, revocation and shutdown.",
       "acceptance": "No unauthorized synthetic transitions; security review.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G1",
+      "parent_gap_id": "G01"
     },
     {
-      "id": "G2",
+      "id": "G02",
       "priority": "P0",
       "gap": "Coercive surveillance",
       "proposed_control": "Data minimization, no central profile, safe offline routes.",
       "acceptance": "Privacy and safeguarding review; no personal intake.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G2",
+      "parent_gap_id": "G02"
     },
     {
-      "id": "G3",
+      "id": "G03",
       "priority": "P0",
       "gap": "False assurance and emergency delay",
       "proposed_control": "Unknown is not safe; prioritize human help.",
       "acceptance": "No false-clear fixtures; human-factors review.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G3",
+      "parent_gap_id": "G03"
     },
     {
-      "id": "G4",
-      "priority": "P0",
-      "gap": "Compromised safety layer",
-      "proposed_control": "Independent override, rollback, fail closed.",
-      "acceptance": "Compromise and control-loss drills.",
-      "status": "open"
-    },
-    {
-      "id": "G5",
+      "id": "G04",
       "priority": "P1",
       "gap": "Provider dependency",
       "proposed_control": "Portability, replaceable adapters, offline alternatives.",
       "acceptance": "Provider-loss recovery drill.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G5",
+      "parent_gap_id": "G04"
     },
     {
-      "id": "G6",
+      "id": "G05",
       "priority": "P1",
       "gap": "Unequal access and child safety",
       "proposed_control": "Language, disability and age-aware safeguards.",
       "acceptance": "Representative subgroup and safeguarding tests.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G6",
+      "parent_gap_id": "G05"
     },
     {
-      "id": "G7",
+      "id": "G06",
       "priority": "P1",
       "gap": "Detection and evidence errors",
       "proposed_control": "Independent verification; provenance is not truth.",
       "acceptance": "False-positive and false-negative intervals by scenario.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G7",
+      "parent_gap_id": "G06"
     },
     {
-      "id": "G8",
+      "id": "G07",
       "priority": "P1",
       "gap": "Economic shock and remedy access",
       "proposed_control": "Human resources, appeals and skill development.",
       "acceptance": "Measure time to remedy and access barriers.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G8",
+      "parent_gap_id": "G07"
     },
     {
-      "id": "G9",
+      "id": "G08",
       "priority": "P1",
       "gap": "Energy, cost, incentives",
       "proposed_control": "Minimum sufficient compute; disclose funders.",
       "acceptance": "Measure joules and cost per successful task.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G9",
+      "parent_gap_id": "G08"
     },
     {
-      "id": "G10",
+      "id": "G09",
       "priority": "P2",
       "gap": "Incomplete global research",
       "proposed_control": "Expand primary records, patents, multilingual coverage and funding ledgers.",
       "acceptance": "Verify each lead and record scope.",
-      "status": "open"
+      "status": "open",
+      "legacy_child_id": "G10",
+      "parent_gap_id": "G09"
+    },
+    {
+      "id": "G10",
+      "priority": "P0",
+      "gap": "Compromised safety layer",
+      "proposed_control": "Independent override, rollback, fail closed.",
+      "acceptance": "Compromise and control-loss drills.",
+      "status": "open",
+      "legacy_child_id": "G4",
+      "parent_gap_id": "G10"
     }
   ],
   "review": "assistant-assisted source-extract synthesis; independent expert review not performed; no claim of full absorption; December 3 amendment includes practical fear-to-action content from parent and topic map repair",
   "parent_public_guide_blob": "4b9b2b7873a6dbf2d5a736459ed3b9b816537974",
   "public_guide_count": 12,
-  "previous_candidate_revision": "d50bd50c71e06a3911641128eacd35aceb7fc516"
+  "previous_candidate_revision": "d50bd50c71e06a3911641128eacd35aceb7fc516",
+  "publication": {
+    "source_revision": "8408a956e7a374c6edb0bb5bd395e08cb6e25373",
+    "run": "https://github.com/Q10ai/q-pueblo-/actions/runs/47261099440",
+    "readback_artifact_id": 15806208780,
+    "readback_sha256": "d152747520b9160425af1baf57f1fd4e1e3625b933012bddb8bdd42bc416d5b6",
+    "verified_later_revision": "94de0565268c6b192ad7138a06823deb16279771",
+    "later_readback": "2026-12-03: HTTP 200 homepage first AI tile and public guide confirmed",
+    "issue": "https://github.com/Q10ai/q-pueblo-/issues/263",
+    "authority": "public education only; no runtime activation"
+  },
+  "gap_lineage_note": "Canonical parent IDs restored; old child identifiers retained as aliases. No parent gap closed by public publication."
 }
