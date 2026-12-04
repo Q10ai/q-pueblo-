@@ -16,7 +16,7 @@ Use municipal ordinances, signed contracts, financial reports and court orders f
 
 ## 2. Institutional transition and chronology
 
-PEDCO's origins predate the voter-approved half-cent economic-development tax. Summer 2025: the City reports establishing Advance Pueblo. September 30, 2025: the City publicly announces the PEDCO contract termination effective December 31. March 19, 2026: PEDCO files a contract lawsuit. April 10: the City files an answer and counterclaims (Pueblo County District Court case 2026CV30238, as indexed by Trellis). February 23, 2026: reporting records a Council vote expanding eligible economic-development uses; the signed ordinance and precise cap calculation should control. July 14: a proposed $400,000 strategic plan was rejected, according to the meeting archive. September 14: an $885,000 museum funding proposal was rejected, according to the same archive. November 2026: municipal partner procurement is reported in existing Q Pueblo research; check the original solicitation, amendments and award before treating it as current. November 23: reporting and transcript records describe approval of Little Leaf Farms agreements. No final court disposition or vendor award has been verified for this edition.
+PEDCO's origins predate the voter-approved half-cent economic-development tax. Summer 2025: the City reports establishing Advance Pueblo. September 30, 2025: the City publicly announces the PEDCO contract termination effective December 31. February 23, 2026: reporting records a Council vote expanding eligible economic-development uses; the signed ordinance and precise cap calculation should control. March 19: PEDCO files a contract lawsuit. April 10: the City files an answer and counterclaims (Pueblo County District Court case 2026CV30238, as indexed by Trellis). July 14: a proposed $400,000 strategic plan was rejected, according to the meeting archive. September 14: an $885,000 museum funding proposal was rejected, according to the same archive. November 2026: municipal partner procurement is reported in existing Q Pueblo research; check the original solicitation, amendments and award before treating it as current. November 23: reporting and transcript records describe approval of Little Leaf Farms agreements. No final court disposition or vendor award has been verified for this edition.
 
 ## 3. Authority and relationships
 
@@ -71,7 +71,7 @@ Primary municipal pages establish the City's self-described services. Indexed St
 - [City open records requests](https://www.pueblo.us/169/Open-Records-Request-CORA)
 - [BLS Pueblo metropolitan indicators](https://www.bls.gov/eag/eag.co_pueblo_msa.htm)
 - [City municipal code](https://library.municode.com/co/pueblo/codes/code_of_ordinances)
-- [Earlier Q Pueblo economic development investigation](/v2/research/economic-development-20261119.html)
+- [Earlier Q Pueblo economic development investigation](/research/economic-development-20261119.html)
 - [Made in Pueblo](/v2/made-in-pueblo.html)
 - [Project Falcon](/v2/research/project-falcon-2026-11-24.html)
 - [Public money and finance](/v2/kos/money.html)
