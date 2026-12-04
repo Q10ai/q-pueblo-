@@ -40,7 +40,11 @@ export function projectSemanticTopicQuality({read,write}){
    const note='<p class="qp-topic-specific-guidance" data-semantic-topic="'+esc(key)+'">'+esc(answer)+'</p>'+(direct?'<p><a href="'+esc(direct)+'">Open the related local directory or service guide</a></p>':'');
    body=body.replace(/(<h3[^>]*>[\s\S]*?<\/h3>)/,(_,h)=>h+note);
    // Direct exact-topic navigation precedes the optional open-ended search; no fabricated result.
-   rows.push({id:key,subject:s.slug,title,url,answer,practicalRoute:direct||null});
+   const reading=body.match(/<div class="qp-knowledge-reading qp-answer-first"[^>]*>\s*<h4[^>]*>([\s\S]*?)<\/h4>\s*<p class="qp-story-summary">([\s\S]*?)<\/p>/);
+   const relatedReading=reading?{title:clean(reading[1]),excerpt:clean(reading[2])}:null;
+   // Scope the existing subtopic Ask link so duplicate labels across subjects cannot collide.
+   body=body.replace(/(<p class="kos-ask-subtopic">[\s\S]*?<a href=")([^"]+)(")/,(_,start,href,end)=>start+href+'&amp;topic='+encodeURIComponent(s.slug)+end);
+   rows.push({id:key,subject:s.slug,title,url,answer,relatedReading,practicalRoute:direct||null});
    html=html.replace(p[0],()=>p[0].replace(p[2],()=>body));
   });
   const choices='<details class="qp-question-help"><summary>Choose a related topic</summary><ul>'+panels.map((p,i)=>'<li><a href="#'+esc(p[1])+'">'+esc(authored[i][0])+'</a></li>').join('')+'</ul><p>Choose the topic that matches your question, or ask your own follow-up question.</p></details>';
