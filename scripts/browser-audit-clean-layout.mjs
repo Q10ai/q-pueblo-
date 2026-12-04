@@ -43,9 +43,21 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(Math.max(...sizes)-Math.min(...sizes)<5,'Subject entrances must use the same width across sections at '+width);
  const ai=tiles.filter(t=>t.group==='ai-future');assert.equal(ai.length,2);
  assert(Math.abs(ai[0].y-ai[1].y)<3&&ai[1].x>ai[0].x,'AI subjects must appear in one row');
+ // The six stable everyday subjects are joined by a separate resource entrance.
+ // Check the actual complete visual grid, not a filtered subset that skips its first tile.
+ const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,6);
+ const grid=page.locator('#resident-needs .qp-priority-subjects');
+ const entrances=grid.locator(':scope > a.subject-tile');
+ assert.equal(await entrances.count(),7,'Six everyday subjects plus the free resources entrance');
+ assert.equal(await entrances.first().getAttribute('href'),'/v2/everyday-resources.html');
+ const help=grid.locator('[data-topic="help"]');assert.equal(await help.count(),1);
+ const resourceArt=entrances.first().locator('img.art');
+ assert(await resourceArt.evaluate(async img=>{await img.decode();return img.naturalWidth>=192&&img.naturalHeight>=192;}),'Dedicated resource artwork must load');
+ const actual=await entrances.evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('.art').getBoundingClientRect(),t=e.querySelector('.tile-body').getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,artW:a.width,artH:a.height,clipped:t.top<b.top-1||t.bottom>b.bottom+1};}));
+ assert(actual.every(t=>Math.abs(t.w-daily[0].w)<3&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5&&!t.clipped),'Resource and everyday subject tiles must share the illustrated geometry at '+width);
  if(width<=650){
-  const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,6);
-  for(let i=0;i<daily.length;i+=2)assert(Math.abs(daily[i].y-daily[i+1].y)<3&&daily[i+1].x>daily[i].x,'Everyday subjects must remain two across');
+  for(let i=0;i+1<actual.length;i+=2)assert(Math.abs(actual[i].y-actual[i+1].y)<3&&actual[i+1].x>actual[i].x,'Everyday entrances must remain two across');
+  assert(actual[6].y>actual[5].y&&Math.abs(actual[6].x+actual[6].w/2-(actual[0].x+actual[1].x+actual[1].w)/2)<3,'Unpaired final tile must remain centered');
  }
  // Actual research summaries and detailed budget panels preserve their readable layouts.
  const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-research-layout')].map(e=>{
