@@ -1,6 +1,6 @@
 AI safety for every person: living with intelligence without surrendering human agency
 
-Q10 parent Q10-UHAS-001 v0.1.0 | QPueblo public inheritance | 2026-12-03
+Q10 parent Q10-UHAS-001 v0.2.0 | QPueblo public inheritance | 2026-12-03
 
 ABSTRACT
 
@@ -28,7 +28,7 @@ Trace donor → intermediary → grant or contract → recipient → intellectua
 
 Q10 INHERITANCE
 
-Q10-UHAS-001 v0.1.0 is the global parent reference candidate. QPueblo inherits only its public-safe evidence, educational material, charts, scenarios and gap register. Regional resources, law and language are separate overlays. No private implementation, personal data or operational authority is inherited. A downstream amendment must identify the upstream version, provenance, date, review and release receipt. No automatic activation or publication.
+Q10-UHAS-001 v0.2.0 is the global parent reference candidate. QPueblo inherits only its public-safe evidence, educational material, charts, scenarios and gap register. Regional resources, law and language are separate overlays. No private implementation, personal data or operational authority is inherited. A downstream amendment must identify the upstream version, provenance, date, review and release receipt. No automatic activation or publication.
 
 VALIDATION
 
@@ -147,3 +147,83 @@ C2PA specification — https://spec.c2pa.org/specifications/specifications/2.5/s
 ARIA Scaling Trust — https://aria.org.uk/opportunity-spaces/trust-everything-everywhere/scaling-trust — Nearly £50m programme envelope; not Q10 funding.
 
 Coefficient Giving funding — https://coefficientgiving.org/apply-for-funding/ — Funding leads; check eligibility and dates.
+
+
+2026-12-03 AMENDMENT — FEAR-TO-ACTION GUIDE (Q10-UHAS-001 v0.2.0)
+
+F01 Will AI take my job?
+Task exposure is not the same as unemployment; outcomes differ by employer, occupation and policy.
+How to: List tasks, identify transferable skills, ask your employer how tools will be used, and explore human training or workforce assistance.
+Boundary: Do not quit or pay for training on an AI prediction.
+Source: https://www.ilo.org/publications/generative-ai-and-jobs-2025-update
+
+F02 Can I trust a voice, photo or message?
+Synthetic media and ordinary impersonation can both deceive; detection alone cannot prove authenticity.
+How to: Stop before paying; call a known number, verify the original source and ask a trusted person.
+Boundary: Never send money, passwords or codes on the strength of an urgent message.
+Source: https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams
+
+F03 What if I have already been scammed?
+Recovery depends on payment method, timing and what was exposed.
+How to: Contact the bank/payment provider using its official number; secure affected accounts; retain evidence privately; report fraud and use identity recovery guidance.
+Boundary: Avoid recovery-fee scams. Do not upload evidence containing private data to public tools.
+Source: https://consumer.ftc.gov/articles/what-do-if-you-were-scammed
+
+F04 Is AI reading my private life?
+Data collection varies by service, settings, account type and integrations.
+How to: Open account privacy settings; review retention/training choices and connected apps; revoke unnecessary permissions; keep sensitive documents offline.
+Boundary: Never assume private mode means zero retention. Check provider terms.
+Source: https://www.nist.gov/itl/ai-risk-management-framework
+
+F05 What about children and AI companions?
+Children can be affected by inaccurate advice, manipulation, inappropriate content and emotional dependence.
+How to: Use age-appropriate learning tools, set boundaries, avoid AI companions for minors, discuss uncomfortable interactions and maintain trusted adult support.
+Boundary: Do not use AI as a child's sole caregiver, therapist or confidant.
+Source: https://www.unicef.org/innocenti/reports/policy-guidance-ai-children
+
+F06 What if AI lies or gives dangerous advice?
+Models can produce confident errors; agreement between models is not independent evidence.
+How to: Ask for primary sources, dates and uncertainty; open the sources; check with a qualified human before acting on medical, legal, financial or safety advice.
+Boundary: Never rely on a chatbot as emergency dispatch or sole professional advice.
+Source: https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026
+
+F07 Can an automated decision hurt my rights?
+Automated decisions can affect access to jobs, loans, services and benefits; laws and remedies vary.
+How to: Keep the decision notice, request reasons and correction, ask about human review and applicable deadlines, consult qualified assistance.
+Boundary: Do not assume all automated decisions are illegal or all have the same appeal rights.
+Source: https://www.consumerfinance.gov/rules-policy/regulations/1002/2026-06-30/9/
+
+F08 What if AI controls my devices or money?
+Connected agents may have consequential permissions; model instructions are not an authorization boundary.
+How to: Review permissions, disable automatic transactions where possible, require confirmation and preserve a manual way to stop or revoke access.
+Boundary: Do not grant blanket access or let AI act on uncertain instructions.
+Source: https://genai.owasp.org/
+
+F09 What if I cannot keep up or do not want AI?
+AI can assist learning and accessibility, but non-users need viable human alternatives.
+How to: Start with a low-risk task; use plain language; request a human or offline service path; ask a trusted person or library for help.
+Boundary: Do not treat reluctance or disability as failure; AI use is not a measure of worth.
+Source: https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
+
+F10 Could AI become too powerful or systems fail?
+Serious advanced-system and systemic risks are studied; future outcomes and probabilities remain uncertain.
+How to: Keep offline essentials, choose systems with real oversight and shutdown, follow independent safety evidence and demand accountability.
+Boundary: No personal app can guarantee protection against systemic failures. No need to treat speculative scenarios as imminent.
+Source: https://internationalaisafetyreport.org/publication/2026-report-executive-summary
+
+F11 Can AI manipulate how I think or feel?
+Persuasive outputs and repeated feedback can influence judgment; AI is not a person or an independent authority.
+How to: Set time and purpose boundaries, compare sources, consult trusted people, stop interactions that increase distress or isolation.
+Boundary: Seek qualified human support for persistent distress; in immediate danger use local emergency services.
+Source: https://internationalaisafetyreport.org/publication/2026-report-extended-summary-policymakers
+
+F12 How do I get benefits safely?
+Useful low-risk applications include drafting, accessibility, translation, learning and organization; errors remain possible.
+How to: Choose a reversible task; remove private information; ask for alternatives and sources; verify important details and decide yourself.
+Boundary: Do not hand over consequential choices or let a tool bypass human consent.
+Source: https://www.nist.gov/itl/ai-risk-management-framework
+
+Stop the interaction; contact trusted human help; revoke unnecessary access; protect accounts; keep evidence privately; report and seek remedy; amend procedures. Do not send private details to QPueblo.
+Immediate danger: use local emergency services; in the US call 911. For crisis support in the US call/text 988. This is not monitoring, dispatch, diagnosis or emergency treatment.
+
+HOW TO USE AI: Start with a reversible low-risk task; remove private data; request source links and uncertainty; verify important claims with humans and primary records; retain your own judgment, permissions and offline alternatives.

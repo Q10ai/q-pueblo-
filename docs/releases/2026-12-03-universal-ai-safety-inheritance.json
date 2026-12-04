@@ -1,9 +1,9 @@
 {
   "schema": "qp.public-inheritance.v1",
   "parent_module": "Q10-UHAS-001",
-  "parent_version": "0.1.0",
-  "parent_candidate_revision": "d50bd50c71e06a3911641128eacd35aceb7fc516",
-  "parent_status": "unmerged reference candidate; no activation",
+  "parent_version": "0.2.0",
+  "parent_candidate_revision": "3bdc0bc9b722f0d7086e8944d5c657fe6e0c077f",
+  "parent_status": "merged non-operational reference candidate; exact-blob local synthetic test receipt; independent validation open",
   "child": "QPueblo",
   "edition": "2026-12-03",
   "public_route": "/v2/research/universal-ai-safety-2026-12-03.html",
@@ -97,5 +97,8 @@
       "status": "open"
     }
   ],
-  "review": "assistant-assisted source-extract synthesis; independent expert review not performed; no claim of full absorption"
+  "review": "assistant-assisted source-extract synthesis; independent expert review not performed; no claim of full absorption; December 3 amendment includes practical fear-to-action content from parent and topic map repair",
+  "parent_public_guide_blob": "4b9b2b7873a6dbf2d5a736459ed3b9b816537974",
+  "public_guide_count": 12,
+  "previous_candidate_revision": "d50bd50c71e06a3911641128eacd35aceb7fc516"
 }

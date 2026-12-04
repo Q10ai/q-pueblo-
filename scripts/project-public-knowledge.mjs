@@ -96,6 +96,7 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:universal-ai-safety-2026-12-03':['ai-rights:1','ai-rights:2','ai-rights:3','ai-rights:5','ai-rights:6','ai:2','ai:3','ai:5','ai:8','education:6','safety:5','help:3','kos:2','solutions:6'],
  'paper:regional-service-continuity-2026-12-01':['help:1','help:2','help:3','money:1','money:4','money:5','money:7','governance:5','governance:12','economy:1','education:1','education:4','safety:5','infrastructure:2','ai-rights:1','solutions:2'],
  'paper:regional-drones-2026-12-01':['safety:1','safety:5','safety:6','ai:2','ai:5','ai-rights:1','ai-rights:2','money:1','money:4','money:5','money:9','agriculture:2','agriculture:3','agriculture:6','water:4','environment:2','environment:3','education:4','economy:2','economy:3','infrastructure:2','infrastructure:6'],
  'paper:pueblo-west-finance-october-2026':["money:1","money:5","water:5","governance:12"],
