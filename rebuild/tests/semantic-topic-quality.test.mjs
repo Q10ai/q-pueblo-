@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {projectSemanticTopicQuality} from '../../scripts/project-semantic-topic-quality.mjs';
 const require=createRequire(import.meta.url);
-const {exactTopicDestination}=require('../../public/v2/answer-delivery-core.js');
+const {exactTopicDestination,exactTopicMatches}=require('../../public/v2/answer-delivery-core.js');
 const staged=new Map();
 const read=p=>staged.get(p)??readFileSync('public/'+p,'utf8');
 const write=(p,v)=>staged.set(p,v);
@@ -29,5 +29,6 @@ test('all 176 exact topics receive distinct editorial guidance and preserve rese
  assert.equal(exactTopicDestination(index.topics,'Pueblo airport hangar veto'),null);
  assert.equal(exactTopicDestination(index.topics,'What are the costs of sports leagues?'),null);
  assert.equal(exactTopicDestination(index.topics,'Digital access in Pueblo'),null);
+ assert.equal(exactTopicMatches(index.topics,'Digital access in Pueblo').length,2);
  assert.equal(exactTopicDestination(index.topics,'Digital access in Pueblo','media').subject,'media');
 });
