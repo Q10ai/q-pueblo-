@@ -102,5 +102,13 @@ function passages(p,q){
   if(/\b(things to do|things to do eat see and create|community life|events calendar|local events|what to do|what is there to do)\b/.test(n)||/^(what is known so far|current findings|what can i find)$/.test(n)&&/things to do|community life/.test(t))return {url:'/v2/community-life.html',label:'Things to do, eat, see and create'};
   const hit=rules.find(r=>r[0].test(n));return hit?{url:'/v2/community-life.html#'+hit[1],label:hit[2]}:null;
  }
-const api={communityDestination,rank,loadPapers,updates,questionChoices,questionHelp,isCurrentOverview,passages};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
+function exactTopicDestination(rows,q,topic=''){
+ const n=norm(q).replace(/ in pueblo$/,'').replace(/ current findings$/,'').replace(/ in pueblo$/,'');
+ const t=norm(topic);
+ const matches=(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r.title==='string'&&typeof r.answer==='string'&&/^\/v2\/kos\/[a-z-]+\.html#topic-[a-z0-9-]+$/.test(r.url)&&norm(r.title)===n);
+ if(matches.length===1)return matches[0];
+ if(matches.length>1){const narrowed=matches.filter(r=>norm(r.subject)===t);if(narrowed.length===1)return narrowed[0];}
+ return null;
+}
+const api={exactTopicDestination,communityDestination,rank,loadPapers,updates,questionChoices,questionHelp,isCurrentOverview,passages};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
 })(typeof window==='undefined'?globalThis:window);
