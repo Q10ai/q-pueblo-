@@ -1,7 +1,12 @@
 // Serialized by Playwright into the browser. Explicitly load off-screen lazy images.
 // Return diagnostic evidence rather than letting locator.evaluate hang indefinitely.
 export async function decodeAuditImage(img, timeoutMs=10000){
- const src=img.getAttribute('src');
+ let src=img.getAttribute('src');
+ if(!src&&img.hasAttribute('data-qp-scene')){
+  const url=getComputedStyle(img).backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+  if(!url)return {ok:false,src:null,error:'Missing illustrated scene'};
+  src=url;img=new Image();img.src=url;
+ }
  let timer;
  try {
   img.loading='eager';
