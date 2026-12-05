@@ -15,6 +15,8 @@ export function leadWithAnswer(html,route){
  const leadStart=html.indexOf(h)+h.length;
  const end=html.indexOf(answer);
  if(end<leadStart)return html;
+ // Already after findings: preserve the existing link on repeat projection.
+ if(ask && html.indexOf(ask)>=end+answer.length)return html;
  // Preserve the authored narrative lead and qualifier; move only the early ask link.
  let lead=html.slice(leadStart,end).replace(ask,'');
  if(ask)html=html.slice(0,leadStart)+lead+html.slice(end);
