@@ -123,7 +123,7 @@ const authored={
  'paper:county-budget-recovery-2026':['money:1','governance:2'],
  'paper:county-fiscal-workforce-2026-12-04':['money:1','money:5','governance:2','safety:3','law:8'],
  'paper:project-falcon-2026-11-24':['economy:9','money:8','infrastructure:7'],
- 'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5'],
+ 'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5','governance:2','governance:10','healthcare:5','social:3','ai-rights:1'],
  'paper:pueblo-production-falcon-2026':['economy:2','economy:6','agriculture:4'],
  'paper:atlas-visual-intelligence-2026-11-24':['places:4','ai:4','kos:3'],
  'paper:civic-learning-empowerment-2026':['education:6','solutions:6','ai-rights:2','kos:1'],

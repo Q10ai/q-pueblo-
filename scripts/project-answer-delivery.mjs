@@ -27,6 +27,8 @@ export function guidedQuestions(topic=''){
   direct('Why are property taxes rising while county services are cut?','/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives'),
   direct('Where did marijuana taxes go and what are residents asking about county debt?','/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives'),
   direct('What are the municipal jail costs and options?','/municipal-jail-community-safety.html'),
+  direct('Can Pueblo City Council remove the police chief?','/v2/research/municipal-jail-2026-11-24.html#leadership-evidence-20261204'),
+  direct('What does independent research say about municipal detention, youth and civil mental health treatment?','/v2/research/municipal-jail-2026-11-24.html#leadership-evidence-20261204'),
   direct('What is happening with Project Falcon?','/v2/research/project-falcon-2026-11-24.html'),
   direct('What are people discussing?','/v2/regional-pulse-2026-11-27.html#pulse'),
   direct('How do I find a full research report?','/v2/library.html')];
