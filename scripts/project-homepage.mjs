@@ -358,7 +358,7 @@ export function projectHomepage(input,entries,watchItems=[]){
   if(!title||!links.length||n>=supportQuestions.length)throw Error('Discovery tile mapping failed');
   const art=body.match(/<span class="qp-support-art qp-original-scene"[^>]*><\/span>/)?.[0];
   const primary=links[0][1];
-  const tileArt=art?art.replace('class="qp-support-art','class="art qp-support-art'):'<img class="art" src="/assets/local-story-art/community-riverwalk.webp" alt="" width="384" height="384" loading="lazy" decoding="async">';
+  const tileArt=art?art.replace('class="qp-support-art','class="art qp-support-art'):'<span class="art qp-support-art qp-original-scene" data-qp-scene="entry-2" aria-hidden="true"></span>';
   const secondary=links.slice(1).map(m=>'<a href="'+m[1]+'">'+m[2]+'</a>').join(' · ');
   return '<article class="support-card qp-discovery-card"><a class="subject-tile story-entry qp-discovery-tile" href="'+primary+'">'+tileArt+'<span class="tile-body"><strong class="tile-title">'+title+'</strong><span class="tile-question">'+supportQuestions[n]+'</span></span></a>'+(secondary?'<p class="qp-discovery-related">'+secondary+'</p>':'')+'</article>';
  });
