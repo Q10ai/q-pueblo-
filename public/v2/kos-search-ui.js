@@ -16,6 +16,22 @@
   return a;
  };
  const section=(title)=>{const s=el('section'),h=el('h2',title);s.append(h);local.append(s);return s;};
+ function renderCrosswalk(){
+  if(!window.QPCrosswalk||!research)return;
+  const result=window.QPCrosswalk.retrieve({question:input.value,documents:research.map(r=>r.doc),indexEdition:crosswalkEdition,limit:1000});
+  if(!result.pilotApplicable)return;
+  const outer=section('Connected research across subjects');
+  outer.append(el('p','Q searches its existing public index for related questions, dates and records. Connections are discovery leads, not proof of a causal relationship or a new fact-check.','micro'));
+  if(result.lanes.some(l=>l.id==='assets'))outer.append(link('/v2/research/public-asset-intelligence-2026-12-04.html','Read the public buildings, taxes and asset lifecycle investigation'));
+  outer.append(el('p','Index edition: '+(result.indexEdition||'unknown')+' · '+result.distinctEligibleRoutes+' distinct eligible routes. Private research, unindexed files and external source contents are not searched.','micro'));
+  for(const lane of result.lanes){
+   if(!lane.candidateCount)continue;
+   const d=el('details');d.append(el('summary',lane.label+' ('+lane.candidateCount+')'));
+   const ul=el('ul');for(const row of lane.records){const li=el('li');li.append(link(row.url,row.title),el('p',(row.edition||'Edition unknown')+' · '+row.status,'micro'));ul.append(li);}d.append(ul);
+   if(lane.omittedCount)d.append(el('p',lane.omittedCount+' additional matches omitted from this bounded display.','micro'));
+   outer.append(d);
+  }
+ }
  function renderNextSteps(title='Still looking for an answer?'){
   const next=section(title);
   next.append(el('p','Browse another topic, find local resources, build a research prompt, or request more information. A missing record is not a finding.'));
@@ -25,7 +41,7 @@
  }
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
- let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0;
+ let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0,crosswalkEdition=null;
  let productContext=null,recordData={},utm=null,utmSearch=[],answerExtensions={},semanticTopics=[];
  const output=$('qified-output'),productStatus=$('qified-status'),copy=$('qified-copy'),save=$('qified-save');
  const nowDay=()=>{
@@ -103,7 +119,7 @@
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here are the closest published matches; they may not answer the exact question.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
   if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';renderNextSteps();return;}
   if(exactRequested)status.textContent=first.id===exact?'Opened the exact published record.':'Opened the exact published record with related published research; index metadata remains distinct.';
-  if(!first){const gap=section('What Q Pueblo can establish');gap.append(el('p','No exact answer is established in the available research. Q Pueblo retains responsibility for researching the gap; the reader does not need to perform the investigation. Live research is not currently enabled.'));const p=el('p');p.append(link('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request further research by email'));gap.append(p,el('p','This opens your email app. Nothing is sent automatically, and your question is not included unless you choose to add it. Share only public information.','micro'));renderMoment(q,null);refreshProduct();renderNextSteps();return;}
+  if(!first){const gap=section('What Q Pueblo can establish');gap.append(el('p','No exact answer is established in the available research. Q Pueblo retains responsibility for researching the gap; the reader does not need to perform the investigation. Live research is not currently enabled.'));const p=el('p');p.append(link('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request further research by email'));gap.append(p,el('p','This opens your email app. Nothing is sent automatically, and your question is not included unless you choose to add it. Share only public information.','micro'));renderMoment(q,null);renderCrosswalk();refreshProduct();renderNextSteps();return;}
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const paper=papers.find(x=>x.id===first.id);
   const answer=section('The available answer');
@@ -159,7 +175,7 @@
    for(const row of sourceLeads){const li=el('li');li.append(link(row.url,row.title+' — '+row.publisher,true));ul.append(li);}
    d.append(ul);sec.append(d);
   }
-  renderExtensions(first,seen);renderMoment(q,first);refreshProduct();renderNextSteps();
+  renderExtensions(first,seen);renderMoment(q,first);renderCrosswalk();refreshProduct();renderNextSteps();
  }
  function renderExtensions(first,seen=new Set()){
   const route=String(first?.url||'').split('#')[0],x=answerExtensions[route];if(!x)return;
@@ -215,6 +231,7 @@
 
    const recovered=await fetch('/v2/research/knowledge-editions.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null);
    if(recovered?.schema==='qp.public-knowledge-editions.v1'&&Array.isArray(recovered.papers))papers.push(...recovered.papers.filter(p=>/^paper:(?:canonical|living)-[a-z0-9-]+$/.test(p.id)&&/^\/v2\/kos\/[a-z0-9-]+\.html#knowledge-(?:canonical|living)-[a-z0-9-]+$/.test(p.url)&&/^\/v2\/research\/knowledge-editions\/(?:canonical|living)-[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'));
+   crosswalkEdition=data[0].asOf||null;
    research=window.QPLibrarySearch.prepare([...data[0].documents,...papers.map(p=>({...p,text:p.keywords+' '+p.abstract+' '+p.text}))]);
    resources=data[1].resources.filter(r=>window.QPKOSResearch.safeUri(r.url));
    categories=data[2].categories;featured=data[3].items;

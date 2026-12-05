@@ -53,6 +53,7 @@ try{
   await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
   assert.equal(await vp.locator('.qp-research-feature').count(),5);
   assert.equal(await vp.locator('.qp-finance-feature .qp-research-picture').count(),3);
+  assert.equal(await vp.locator('.qp-finance-feature .qp-community-budget-picture').count(),1);
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');

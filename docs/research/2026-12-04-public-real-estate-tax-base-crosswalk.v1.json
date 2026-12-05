@@ -1,0 +1,247 @@
+{
+  "schema": "q10.crosswalk.evidence-amendment.v1",
+  "id": "qp:2026-12-04:public-real-estate-tax-base",
+  "edition": "2026-12-04",
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "input": "Pueblo Metropolitan Update supplied by user; assertions treated as leads.",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://puebloco-search.gsacorp.io/parcel/0536449016",
+      "scope": "Assessor parcel, checked December 4, 2026; ownership, deed dates, area and exempt/assessed values"
+    },
+    {
+      "id": "S2",
+      "url": "https://puebloco-search.gsacorp.io/tax/0536449016",
+      "scope": "Treasurer tax history, bills and payments; special assessments included in historical gross bill"
+    },
+    {
+      "id": "S3",
+      "url": "https://county.pueblo.org/sites/default/files/2022-03/Pueblo_County_Adopted_Budget_2022_sm.pdf#page=30",
+      "scope": "2022 adopted budget page 30, visually reviewed; acquisition and reimbursement financing"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.pueblo.us/AgendaCenter/ViewFile/Item/38352?fileID=136904",
+      "scope": "June 14, 2021 city staff background paper, visually checked; joint plans, proposed agreement, not proof of execution or payments"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.yahoo.com/news/sale-documents-offer-details-pueblos-130100918.html",
+      "scope": "Pueblo Chieftain March 31, 2025 reporting of March 10 votes and financing ceiling"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.tocquevillelibrary.org/law/us-co/const/article-x/section-4",
+      "scope": "Colorado Constitution Art X sec 4 public property exemption"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.yahoo.com/news/pbr-sold-building-6-million-105535474.html",
+      "scope": "Reported mayor explanation of TIF allocation; not actual apportionment ledger"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-01-13-6a94e06ea86076f3a0cd9bfe",
+      "scope": "Secondary meeting summary of reallocation after failed Wells Fargo city purchase; original resolution pending"
+    },
+    {
+      "id": "S9",
+      "url": "https://www.koaa.com/advocates-of-accountability/professional-bull-riders-leave-for-texas",
+      "scope": "Historical reporting on public development incentive and employer departure"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.coloradopolitics.com/2026/06/26/pueblos-mayor-keeps-stirring-the-pot-dennis-maes/",
+      "scope": "Opinion alleges half-cent interest use and reports annual payment amount; do not adopt as verified"
+    }
+  ],
+  "findings": [
+    {
+      "id": "pbr-sale",
+      "jurisdiction": "City of Pueblo",
+      "status": "PRIMARY_RECORD_SUPPORTED",
+      "sources": [
+        "S1"
+      ],
+      "parcel": "05-364-49-016",
+      "areaSqFt": 30519,
+      "transactions": [
+        {
+          "date": "2025-01-31",
+          "price": 6000000,
+          "deed": 2364326
+        },
+        {
+          "date": "2025-04-30",
+          "price": 7000000,
+          "deed": 2372091
+        }
+      ],
+      "derivedGrossPriceChange": 1000000,
+      "limitations": "Not net profit, appraisal or proof of overpayment."
+    },
+    {
+      "id": "pbr-tax",
+      "status": "PRIMARY_RECORD_SUPPORTED",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "taxYear2026": {
+        "market": 5493342,
+        "exempt": 5493342,
+        "taxable": 0,
+        "assessed": 0
+      },
+      "taxHistory": [
+        {
+          "year": 2021,
+          "bill": 139341.22
+        },
+        {
+          "year": 2022,
+          "bill": 138866.04
+        },
+        {
+          "year": 2023,
+          "bill": 142337.22
+        },
+        {
+          "year": 2024,
+          "bill": 140870.22
+        },
+        {
+          "year": 2025,
+          "bill": 52251.71
+        }
+      ],
+      "tax2025Payment": {
+        "payer": "City of Pueblo",
+        "date": "2026-03-18",
+        "amount": 52251.71
+      },
+      "tax2024BillComponents": {
+        "ordinaryPayment": 133666.72,
+        "specialAssessmentPayment": 7203.5
+      },
+      "limitations": "Historical gross bills include special assessments; future counterfactual tax, separate private units, 2026 bill, TIF allocation and district net revenue effects unresolved."
+    },
+    {
+      "id": "wells-fargo-acquisition",
+      "jurisdiction": "Pueblo County",
+      "status": "PRIMARY_RECORD_SUPPORTED",
+      "sources": [
+        "S3",
+        "S4"
+      ],
+      "date": "2020-12-10",
+      "approxPurchase": 5500000,
+      "series2021BPrincipal": 2570000,
+      "limitations": "Reimbursement financing not additive to purchase cost. Actual tax history, current parcel configuration, renovation and remaining debt pending."
+    },
+    {
+      "id": "joint-plan",
+      "status": "DOCUMENTED_PROPOSAL",
+      "sources": [
+        "S4",
+        "S8"
+      ],
+      "claim": "2021 background paper describes city purchase of three floors under negotiation and proposed $1M building department contribution to first-floor renovation. 2026 secondary summary says city purchase failed; verify original agreement and final transactions."
+    },
+    {
+      "id": "pbr-financing",
+      "status": "REPORTED_AUTHORIZATION",
+      "sources": [
+        "S5"
+      ],
+      "authorizedCeiling": 9100000,
+      "limitations": "Obtain final official statement and project 2515 ledger; authorization not final cost or actual principal."
+    }
+  ],
+  "crosswalk": [
+    {
+      "id": "historical:REG-034",
+      "route": "/v2/record.html?id=historical%3AREG-034",
+      "relation": "same asset and financing questions"
+    },
+    {
+      "id": "historical:REG-001",
+      "route": "/v2/record.html?id=historical%3AREG-001",
+      "relation": "restricted jobs fund and interest use; allegations not verified"
+    },
+    {
+      "id": "route:report-city-mill-levy-2026.html",
+      "route": "/report-city-mill-levy-2026.html",
+      "relation": "tax district allocation"
+    },
+    {
+      "id": "route:report-half-cent-2026.html",
+      "route": "/report-half-cent-2026.html",
+      "relation": "fund authorization and cash expenditure"
+    },
+    {
+      "id": "route:county-budget-explanation-reconciled.html",
+      "route": "/county-budget-explanation-reconciled.html",
+      "relation": "county fiscal commitments"
+    },
+    {
+      "id": "route:year-end-06-city-budget.html",
+      "route": "/year-end-06-city-budget.html",
+      "relation": "city financial exposure"
+    },
+    {
+      "id": "historical:REG-009",
+      "route": "/v2/record.html?id=historical%3AREG-009",
+      "relation": "museum and PBR asset lineage; distinct parcels and scopes"
+    }
+  ],
+  "rx": {
+    "model": "Compare present value of acquisition + renovation + financing interest/fees + ownership O&M + differential external tax-base effects minus avoided rent, avoided repair, service efficiencies and terminal resale value. Alternative cash-flow formulation uses debt payments and equity instead of counting financed principal twice. Report agency and regional views separately; tax transfers among agencies not new regional resource cost.",
+    "scenarios": [
+      "retain and optimize",
+      "shared facilities",
+      "lease and preserve private ownership subject to exemption law",
+      "sell surplus assets or lease to private users",
+      "renovate existing facilities"
+    ],
+    "gates": [
+      "title/parcel boundaries",
+      "fund restrictions",
+      "safe service continuity",
+      "verified cash-flow and tax apportionment",
+      "market appraisal",
+      "human review"
+    ]
+  },
+  "openRecords": [
+    {
+      "custodian": "Assessor and Treasurer",
+      "request": "Wells Fargo historic parent and successor parcel tax statements 2017–2026, exemption dates and district breakdown; PBR tax and TIF apportionment, 2026 special assessments and other units"
+    },
+    {
+      "custodian": "City and County Finance, trustees",
+      "request": "COP official statements, closing and debt schedules, project ledgers and actual renovation/operating expense, old facility savings, disposal proceeds"
+    },
+    {
+      "custodian": "City Clerk and County Clerk",
+      "request": "original authorizations, appraisals, offers, vote minutes, joint facility agreement and amendments, project 2515, failed purchase disposition"
+    },
+    {
+      "custodian": "PURA and affected tax districts",
+      "request": "TIF base/increment distribution, expiration, changes in district revenue and mill levy, school impacts"
+    },
+    {
+      "custodian": "Facilities and service departments",
+      "request": "before/after occupancy and utilization, rent, maintenance, customer service and access"
+    }
+  ],
+  "limitations": [
+    "No causal attribution of layoffs to either transaction",
+    "No net annual lost tax revenue estimated for both parcels",
+    "No assumption that all tax receipts accrue to purchasing agency",
+    "No allegations established",
+    "Draft branch; not live published"
+  ],
+  "nextReview": "2026-12-10 or new source"
+}

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import crosswalk from '../../public/v2/crosswalk-core.js';
+import asset from '../../public/v2/public-asset-model.js';
+const docs=[{id:'a',title:'PBR public assets',url:'/v2/a.html',edition:'2025'},{id:'b',title:'County budget',url:'/v2/b.html'},{id:'c',title:'Jail staffing',url:'/v2/c.html'},{id:'d',title:'County audit',url:'/v2/d.html'},{id:'dup',title:'PBR',url:'/v2/a.html'},{id:'unsafe',title:'PBR',url:'//bad.invalid'},{id:'escaped',title:'PBR',url:'/a/%2e%2e/b'}];
+test('asset and fiscal lanes preserve dated candidates and reject unsafe routes',()=>{const x=crosswalk.retrieve({question:'PBR public property tax',documents:docs});assert.equal(x.distinctEligibleRoutes,4);assert.equal(x.lanes.find(l=>l.id==='assets').records[0].edition,'2025');assert.equal(x.lanes.find(l=>l.id==='controls').candidateCount,1);assert.equal(x.autoPublish,false);});
+test('custody and unrelated queries do not silently merge scopes',()=>{assert.equal(crosswalk.retrieve({question:'jail staffing',documents:docs}).lanes.find(l=>l.id==='custody').candidateCount,1);assert.equal(crosswalk.retrieve({question:'chile recipe',documents:docs}).pilotApplicable,false);});
+const z={debtService:0,rent:0,maintenance:0,utilities:0,insurance:0,staffing:0,capitalRenewal:0,otherCosts:0,externalReceipts:0,otherTaxingEntitiesNetRevenueLoss:0};
+const scenario={years:2,discountRate:0,initialEquity:100,annual:[{...z,debtService:50,otherTaxingEntitiesNetRevenueLoss:20},{...z,debtService:50,otherTaxingEntitiesNetRevenueLoss:20}],terminalNetProceeds:10,serviceGate:true,legalGate:true};
+test('asset cash flows do not double count principal or combine tax effects',()=>{const x=asset.evaluate(scenario);assert.equal(x.agencyNetPresentCost,190);assert.equal(x.otherTaxingEntitiesNetRevenueLossPV,40);assert.equal(x.combinedMetricNotComputed,true);});
+test('asset model fails closed on missing input and retains unverified gates',()=>{assert.equal(asset.evaluate({...scenario,annual:[z]}).status,'INCOMPLETE_OR_INVALID');assert.equal(asset.evaluate({...scenario,serviceGate:false}).status,'ILLUSTRATIVE_GATES_UNVERIFIED');});
