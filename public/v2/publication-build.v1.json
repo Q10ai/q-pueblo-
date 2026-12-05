@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 619,
+  "searchEntries": 620,
   "counts": {
     "htmlRoutes": 143,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "94a9dd805453496b06e41384b3adfa9e516c4e4e43c958e82e960d5c47c34075"
+      "sha256": "e4489228de3b8465fda0c804bb1a74b44265ee5997ab7f81abcd451fc94d915d"
     },
     {
       "file": "v2/library.html",
-      "sha256": "2f42dd2734e1b2005afc113a83b68b813bd1b8317f83a2f60ebebb5f1283db9f"
+      "sha256": "5a8eccd97fab7e59d6275bb7a8d2411c285692c3b78a6dfaa7c17e69c4145626"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -136,7 +136,7 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "911c68cc185a6b7de73ef5eb943f2012c9647316137fedf32251b7b22f18f525"
+      "sha256": "7bc82d8b4a7c42032e856a1995ec20ca4c3a3eeb3bbbfe0c4f765097cd31395e"
     },
     {
       "file": "v2/now.html",
@@ -173,6 +173,10 @@
     {
       "file": "v2/community-life.html",
       "sha256": "ae4c7cb37d717b554308617304a92afb4d875bace931d788d548183061424ac8"
+    },
+    {
+      "file": "v2/research/public-technology-observatory-2026-12-05.html",
+      "sha256": "cdd53035a53992b0290190de95e14b89249cf26bb2d6fd5ac76536dda2b3813c"
     }
   ]
 }
