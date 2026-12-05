@@ -291,6 +291,16 @@ for(const [route,anchor,label] of [
 }
 if(!read('index.html').includes('id="contact-pueblo"'))throw Error('Current contact destination missing');
 projectSemanticTopicQuality({read,write});
+// Permanent subject crosswalk: the investigation is not a news-only item.
+{
+ const href='/v2/research/dignity-after-death-2026-12-04.html';
+ const block='<section class="qp-living-research-link" aria-labelledby="death-care-research-title"><h2 id="death-care-research-title">Funeral services and public accountability</h2><p><a href="'+href+'">Dignity After Death — living investigation</a> · <a href="'+href+'#family-help">Family assistance and cremation records</a></p></section>';
+ for(const route of ['v2/kos/healthcare.html','v2/kos/law.html','v2/read/subject-healthcare.html','v2/read/subject-law.html']){
+  const page=read(route);
+  if(!page.includes('</main>'))throw Error('Missing permanent subject route '+route);
+  if(!page.includes('href="'+href+'"'))write(route,page.replace('</main>',block+'</main>'));
+ }
+}
 // Cultural discovery is an additive resident guide, not a new ranked issue or live feed.
 {
  const atlas='/v2/cultural-atlas.html';

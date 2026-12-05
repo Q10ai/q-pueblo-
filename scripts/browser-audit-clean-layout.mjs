@@ -76,11 +76,10 @@ try{for(const width of [360,390,768,1440,1920]){
  const budget=page.locator('#budget-focus .qp-finance-feature');
  assert.equal(await budget.count(),3,'City, County and community-perspective budget cards expected');
  assert.equal(await budget.locator('a[href="/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives"]').count()+await page.locator('#budget-focus a.qp-finance-feature[href="/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives"]').count(),1,'Community-perspective entrance must be present exactly once');
- const budgetMetrics=()=>budget.evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return {ratio:t.width/b.width,inside:t.left>=b.left&&t.right<=b.right+1,height:b.height};}));
- assert((await budgetMetrics()).every(x=>x.ratio>=.53&&x.inside&&x.height<360),'Budget card text squeezed or clipped');
- // Reproduce the reported missing-art layout without depending on image-network failure.
- await budget.first().locator('.qp-research-picture').evaluate(art=>art.remove());
- assert((await budgetMetrics())[0].ratio>=.85,'Budget text must span the card if art is absent');
+ const budgetMetrics=()=>budget.evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect(),a=c.querySelector('.art')?.getBoundingClientRect();return {width:b.width,height:b.height,copyWidth:t.width,inside:t.left>=b.left&&t.right<=b.right+1,artWidth:a?.width||0,artHeight:a?.height||0};}));
+ assert((await budgetMetrics()).every(x=>Math.abs(x.width-daily[0].w)<5&&x.height>=x.width*.95&&x.height<=x.width*1.35&&x.inside&&x.artWidth>=x.width-5&&x.artHeight>=x.height-5),'Finance cards must share approved illustrated subject geometry');
+ await budget.first().locator('.art').evaluate(art=>art.remove());
+ assert((await budgetMetrics())[0].copyWidth>=(await budgetMetrics())[0].width-5,'Budget text must remain legible if art is absent');
  await page.reload({waitUntil:'networkidle'});
  const prompt=await page.locator('#q10-prompt-builder').boundingBox();
  assert(prompt&&prompt.x>=0&&prompt.x+prompt.width<=width+1,'Prompt Builder exceeds viewport');

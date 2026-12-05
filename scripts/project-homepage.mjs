@@ -169,6 +169,7 @@ export function organizeHomepage(html,watchItems){
  const aspen=feature('Aspen Acres regional resilience').replace('Major historical event · living investigation','Disaster recovery &amp; preparedness').replace('Read the historical investigation, findings, financial analysis, regional consequences, preparedness and independent research products.','Explore recovery costs, regional impacts and practical preparedness.').replace('Read the findings and products','Read the findings');
  const finance=take('id="budget-focus"').replace('Follow Pueblo’s public money','💵 Pueblo’s public money &amp; budgets').replace('Two governments, two different budgets. Read the financial stories, complete department tables, sources, spending choices and consequences for residents.','How will City and County budgets affect roads, public safety, taxes and services? Proposed amounts are not final decisions.');
  const financeLinks='<div class="qp-home-linkband" aria-label="More public finance research"><a href="/v2/kos/money.html">Public money &amp; finance</a><a href="/v2/research/regional-fiscal-2026-11-30.html">Regional finances</a><a href="/v2/research/pueblo-west-finance-october-2026.html">Pueblo West</a><a href="/v2/research/pura-finance-2026-11-30.html">PURA &amp; public debt</a></div>';
+ const death=take('id="death-care-accountability-20261204"',true);
  const county=take('aria-label="County financial recovery research"');
  const contracts=take('id="contracts-public-assets"').replace('<p class="eyebrow">Dedicated research section</p>','').replace('</section>','<p><a href="#airport-veto-briefing-20261130">Related public contract: Pueblo airport hangar leases</a></p></section>');
  const airport=take('id="airport-veto-briefing-20261130"').replace('<p class="eyebrow">November 30, 2026 · Developing research</p>','<p class="eyebrow">November 30 · Airport</p>').replace('November 30: both positions on the R11 veto, the $4.37 million projected gross rental difference, the reported $700,000 General Fund authorization, private capital, FAA rules and unresolved evidence. Neither projection nor authorization is an audited taxpayer loss.','Examine both positions on the hangar lease veto, projected rents, public costs, private investment and FAA rules. Projections and authorizations are not audited losses.').replace(' · <a href="/v2/kos/ask.html?q=What%20happened%20with%20the%20Pueblo%20airport%20hangar%20veto%20and%20legal%20costs%3F">Ask Q about airport finances</a>','').replace('November 30 · Airport','Transportation &amp; infrastructure · November 30').replace('</section>','<p><a href="/v2/kos/infrastructure.html#pueblo-airport-aviation">Transportation &amp; aviation</a> · <a href="#contracts-public-assets">Public contracts &amp; accountability</a></p></section>');
@@ -192,6 +193,13 @@ export function organizeHomepage(html,watchItems){
  const ongoing='<section class="section wrap" id="regional-resilience" aria-labelledby="ongoing-title"><h2 id="ongoing-title">Long-running regional issues</h2><p>Follow the changing conditions and long-term consequences beyond any one news cycle.</p><div class="qp-home-linkband" aria-label="Continuing regional issues">'+[['water','Water supply &amp; rights'],['energy','Energy &amp; affordability'],['environment','Land, air &amp; ecosystems'],['housing','Housing &amp; neighborhoods'],['infrastructure','Infrastructure &amp; transportation'],['agriculture','Food &amp; agriculture'],['economy','Jobs &amp; industry'],['healthcare','Health &amp; service continuity']].map(([slug,label])=>'<a href="/v2/kos/'+slug+'.html">'+label+'</a>').join('')+'</div>'+aspen+'</section>';
  before('<section class="section wrap" id="explore">',quick+finance.replace('</section>',financeLinks+'</section>')+county+contracts+major+ongoing+airport);
  before('<section class="section wrap" id="full-library">',heritage);
+ // A permanent investigation belongs to its subject, not a chronological lead.
+ // Keep the original source and family-help links available in the research library.
+ if(death){
+  const href='/v2/research/dignity-after-death-2026-12-04.html';
+  if(!death.includes(href)||!death.includes(href+'#family-help'))throw Error('Death-care research destinations lost');
+  html=html.replace('<a href="'+href+'">Dignity After Death</a>','<a href="'+href+'">Dignity After Death: funeral industry accountability</a> · <a href="'+href+'#family-help">Family assistance and cremation records</a>');
+ }
  // Keep living heritage with the historical subjects and preserve its direct Atlas route.
  if(!livingHeritage.includes('/v2/research/pueblo-living-heritage-2026-12-03.html')||!livingHeritage.includes('/v2/maps.html#atlas-historical-maps'))throw Error('Living heritage routes missing');
  before('<section class="section wrap" id="full-library">','<section class="section wrap" id="living-heritage" aria-labelledby="living-heritage-title"><h2 id="living-heritage-title">Explore Pueblo’s living heritage</h2><div class="qp-priority-subjects">'+extraTile('/v2/research/pueblo-living-heritage-2026-12-03.html','The stories beneath our city','Explore eleven stories, family history and public archives.','entry-0')+extraTile('/v2/maps.html#atlas-historical-maps','Historical Atlas maps','See Pueblo and Southern Colorado through time.','report-5')+'</div></section>');
@@ -328,6 +336,33 @@ export function projectHomepage(input,entries,watchItems=[]){
  html=html.replace('<span class="art qp-feature-atlas" aria-hidden="true"></span>','<span class="art qp-feature-atlas qp-original-scene" data-qp-scene="entry-5" aria-hidden="true"></span>');
  // Preserve the existing 26 subject scenes; KOS uses its own single original illustration.
  html=html.replace(/(<a\b[^>]*data-scene="kos"[^>]*>\s*)<span class="art [^"]+" aria-hidden="true"><\/span>/,(_,a)=>a+'<span class="art qp-original-scene" data-qp-scene="report-16" aria-hidden="true"></span>');
+ // Convert editorial entrances to the approved full-image tile component.
+ html=html.replace(/<div class="qp-community-grid">(<a class="subject-tile story-entry qp-finance-feature"[\s\S]*?)<\/div>/,(_,cards)=>'<div class="qp-community-grid qp-priority-subjects qp-finance-tiles">'+cards.replace(/<a class="subject-tile story-entry qp-finance-feature"([^>]*)>([\s\S]*?)<\/a>/g,(_,attrs,body)=>{
+  const title=body.match(/<strong class="tile-title">([\s\S]*?)<\/strong>/)?.[1];
+  if(!title)throw Error('Finance title absent');
+  const community=attrs.includes('community-perspectives');
+  const image=body.match(/<span class="qp-research-picture qp-original-scene"[^>]*><\/span>/)?.[0]||body.match(/<img class="qp-research-picture[^"]*"[^>]*>/)?.[0];
+  if(!image)throw Error('Finance image absent');
+  const art=community?'<span class="art qp-research-picture qp-original-scene qp-community-civic-scene" data-qp-scene="report-9" aria-hidden="true"></span>':image.replace('class="qp-research-picture','class="art qp-research-picture');
+  const short=community?'Pueblo speaks: public accountability':title.includes('County')?'County budget':'City budget';
+  const question=community?'How do debt and staffing affect residents?':title.includes('County')?'What could proposed reductions mean?':'What does proposed reserve use mean?';
+  return '<a class="subject-tile story-entry qp-finance-feature qp-extra-entrance"'+attrs+'>'+art+'<span class="tile-body"><strong class="tile-title">'+short+'</strong><span class="tile-question">'+question+'</span></span></a>';
+ })+'</div>');
+ // Use the same image tile for discovery; keep secondary links as compact text below each card.
+ const supportQuestions=['What can I experience and create locally?','How can I learn through exploration?','How do regional systems connect?','Who does what in Pueblo?','Where can I find assistance?'];
+ let supportCardIndex=0;
+ html=html.replace(/<article class="support-card">([\s\S]*?)<\/article>/g,(_,body)=>{
+  const n=supportCardIndex++;
+  const title=body.match(/<h3>([\s\S]*?)<\/h3>/)?.[1]?.replace(/<[^>]+>/g,'');
+  const links=[...body.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  if(!title||!links.length||n>=supportQuestions.length)throw Error('Discovery tile mapping failed');
+  const art=body.match(/<span class="qp-support-art qp-original-scene"[^>]*><\/span>/)?.[0];
+  const primary=links[0][1];
+  const tileArt=art?art.replace('class="qp-support-art','class="art qp-support-art'):'';
+  const secondary=links.slice(1).map(m=>'<a href="'+m[1]+'">'+m[2]+'</a>').join(' · ');
+  return '<article class="support-card qp-discovery-card"><a class="subject-tile story-entry qp-discovery-tile" href="'+primary+'">'+tileArt+'<span class="tile-body"><strong class="tile-title">'+title+'</strong><span class="tile-question">'+supportQuestions[n]+'</span></span></a>'+(secondary?'<p class="qp-discovery-related">'+secondary+'</p>':'')+'</article>';
+ });
+ if(supportCardIndex!==5)throw Error('Discovery tile count changed');
  const services=html.match(/<article id="q10-contact" class="qp-q10-service-card"[^>]*>[\s\S]*?<\/article>/);
  if(!services||html.split(services[0]).length!==2)throw Error('Expected one Q10 service tile');
  html=html.replace(services[0],'');

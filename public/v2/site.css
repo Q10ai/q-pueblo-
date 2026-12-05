@@ -1682,3 +1682,25 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home #main #regional-priorities .qp-extra-entrance .tile-title{font-size:clamp(.92rem,1.28vw,1.18rem)}
 
 #home #main .qp-original-scene.qp-art-failed{display:none!important}
+
+/* Restore the approved illustrated entrance family, not a second homepage card system. */
+#home #main #budget-focus .qp-finance-tiles{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:var(--qp-tile-gap,.82rem)}
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;flex:0 0 calc((100% - (var(--qp-tile-cols,4) - 1)*var(--qp-tile-gap,.82rem))/var(--qp-tile-cols,4));aspect-ratio:1/1.04;min-height:180px;height:auto;padding:0;gap:0;overflow:hidden;border:2px solid #f4ce82;border-radius:16px;background:#15243e;color:#fff;text-decoration:none}
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature::before{content:"";display:block;position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0610270a 12%,#06102735 36%,#061027b8 72%,#061027f2 100%);pointer-events:none}
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature>.art{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;object-fit:cover}
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature>.tile-body{position:relative;display:flex;width:100%;min-width:0;max-width:none;margin:auto 0 0;padding:1.1rem .55rem .75rem;gap:.29rem;align-items:center;justify-content:flex-end;text-align:center;background:none}
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature .tile-title{font:850 clamp(.97rem,1.28vw,1.22rem)/1.2 system-ui,sans-serif;color:#fff4d9;text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 5px #010714}
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature .tile-question{display:block;font:680 .82rem/1.35 system-ui,sans-serif;color:#fff;text-wrap:balance}
+#home #main .support-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.82rem;align-items:start}
+#home #main .support-grid>.qp-discovery-card{display:block;min-width:0;padding:0;background:none;border:0;box-shadow:none}
+#home #main .qp-discovery-tile{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative;isolation:isolate;width:100%;aspect-ratio:1/1.04;min-height:180px;padding:0;overflow:hidden;border:2px solid #f4ce82;border-radius:16px;background:#15243e;color:#fff;text-decoration:none}
+#home #main .qp-discovery-tile::before{content:"";display:block;position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0610270a 12%,#06102735 36%,#061027b8 72%,#061027f2 100%);pointer-events:none}
+#home #main .qp-discovery-tile>.art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;min-height:0;max-width:none;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;object-fit:cover}
+#home #main .qp-discovery-tile>.tile-body{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;min-width:0;max-width:none;margin:auto 0 0;padding:1.1rem .55rem .75rem;gap:.29rem;text-align:center;background:none}
+#home #main .qp-discovery-tile .tile-title{font:850 clamp(.97rem,1.28vw,1.22rem)/1.2 system-ui,sans-serif;color:#fff4d9;text-transform:uppercase;text-wrap:balance;text-shadow:0 2px 5px #010714}
+#home #main .qp-discovery-tile .tile-question{font:680 .82rem/1.35 system-ui,sans-serif;color:#fff;text-wrap:balance}
+#home #main .qp-discovery-related{font-size:.82rem;line-height:1.4;margin:.45rem 0 0;text-align:center}
+#home #main .qp-discovery-tile:focus-visible{outline:3px solid #fff0a4;outline-offset:3px}
+@media(max-width:880px){#home #main .support-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#home #main .support-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile){border-radius:12px}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile) .tile-title{font-size:.93rem}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile) .tile-question{font-size:.84rem}}
+@media(max-width:360px){#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile){min-height:169px}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile) .tile-title{font-size:.82rem}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile) .tile-question{font-size:.72rem}}
