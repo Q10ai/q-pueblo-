@@ -8,3 +8,5 @@ test('unmapped topics do not receive invented summaries',()=>{const r=projectSto
 test('abstract escapes data',()=>assert(storyAbstract({...p,abstract:'<script>'}).includes('&lt;script&gt;')));
 
 test('KOS subject summary remains a story before its questions',()=>{const r=projectStoryPage('<main><h1>Money</h1>'+form+'<section class="qp-topic-answer" aria-label="Summary"><h2>In brief</h2><p>Budget evidence.</p><h3>Developments</h3></section></main>','v2/kos/money.html');assert.equal(r.mode,'subject-abstract');assert(r.html.includes('The story so far'));assert(r.html.indexOf('Budget evidence.')<r.html.indexOf('qp-question-help'));});
+
+test('follow-up tools come after the actual reading, not between the resident and the story',()=>{const r=projectStoryPage('<main><h1>Topic</h1>'+form+'<p>Full work</p></main>','v2/research/test.html',p);assert(r.html.indexOf('Full work')<r.html.indexOf('qp-question-help'));});

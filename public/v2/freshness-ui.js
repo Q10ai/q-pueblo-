@@ -13,14 +13,15 @@
   const {archive}=core.partition(rows,today);
   if(!archive.length)return;
   const section=el('section');section.id='last-known-research';section.className='section';
-  section.append(el('h2','Last known — archived information'),el('p','These dated findings remain available. Their review dates have passed; later developments have not been established here.'));
+  section.append(el('h2','Research due for an update'),el('p','These findings remain part of the same living research. Q Pueblo has not yet established later developments. The dates below identify the evidence available here, not the date you opened this page.'));
   if(isNow){
    const grid=el('div');grid.className='change-grid';
    for(const r of archive){const card=document.getElementById(r.anchor);if(!card)continue;
-    card.prepend(el('p','Last known: '+r.asOf+' · Review date passed '+r.reviewDue));grid.append(card);}
+    card.prepend(el('p','Last known: '+r.asOf+' · Review date passed '+r.reviewDue));// Preserve the permanent entrance and its location. The dated review label is sufficient.}
+   for(const r of archive){const li=el('p');const a=el('a',r.title);a.href=r.route;li.append(a,document.createTextNode(' — Last known '+r.asOf));grid.append(li);}
    section.append(grid);
    const featured=document.getElementById('featured');
-   if(featured){const heading=featured.querySelector(':scope > h2');if(heading)heading.textContent='Current featured developments';featured.after(section);}else main.append(section);
+   if(featured)featured.after(section);else main.append(section);
   }else{
    const list=el('ul');for(const r of archive){const li=el('li');const a=el('a',r.title);a.href=r.route;li.append(a,el('p','Last known: '+r.asOf+' · Review date passed '+r.reviewDue));list.append(li);}
    section.append(list);main.append(section);

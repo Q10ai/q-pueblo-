@@ -1,4 +1,5 @@
 import {projectSemanticTopicQuality} from './project-semantic-topic-quality.mjs';
+import {auditReadingEstate} from './audit-reading-estate.mjs';
 import {projectReadableDestinations} from './project-readable-destinations.mjs';
 import {projectEntityNavigation} from './project-entity-navigation.mjs';
 import {projectFreshness} from './project-freshness.mjs';
@@ -386,6 +387,7 @@ projectSemanticTopicQuality({read,write});
  for(const collection of index.collections)collection.count=index.documents.filter(d=>d.collections.includes(collection.id)).length;
  write(indexPath,JSON.stringify(index)+'\n');
 }
+auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');

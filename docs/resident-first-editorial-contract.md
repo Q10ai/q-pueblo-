@@ -1,0 +1,11 @@
+# Resident-first editorial contract — 2026-12-04
+QPueblo is a permanent living knowledge system, not a newspaper. Approved visual navigation is illustrated tiles. Research depth belongs on the destination, not in oversized homepage introductions.
+## Public reading order
+1. Headline and short narrative answer: what happened, what is known, why it matters locally, and what is unresolved.
+2. Complete readable story and findings; plain English, approximately grade 10. Explain necessary technical terms; retain quantities, units, dates, denominators and distinctions between actual, proposed, estimated and hypothetical.
+3. Practical action only when useful (e.g. applying for services); give direct answers and specific contacts wherever the existing evidence supports them. Avoid turning a research gap into a resident's homework.
+4. Research abstract, technical crosswalk, source records, dates, methods and archives remain available. Follow-up question tools and calculators optional, after the existing findings; show worked results first. No extra clicks just to read the answer.
+5. State the evidence cutoff, not a fabricated last-checked date. A review due date is not a finding, and a pending review never removes the permanent topic or story entrance. Update the same canonical research; preserve earlier editions and amendments. Source retrieval is not fact verification.
+## Editorial maintenance
+Existing hourly source watch and daily review queue remain read-only. Assign review work to QPueblo's research function, with institution responsible for holding missing records. Use the projected reading-estate report to prioritize instruction-first openings, repeated prose, internal jargon, long sentences, missing date cues and weak answer leads. This heuristic does not establish factual completeness, grade level, up-to-date coverage or quality; all flagged and unflagged pages still need substantive editorial review.
+Initial direct rewrites: airport and death-care investigations. Subject Ask Q links and research follow-up controls move after existing findings. The audit records all in-scope projected reading pages; it does not claim each has been rewritten or newly source-verified. Current publication verification remains separate.
