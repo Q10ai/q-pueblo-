@@ -20,7 +20,7 @@
   "generatedFiles": [
     {
       "file": "v2/read/subject-governance.html",
-      "sha256": "c4d8a479cd7fb267251d0320c4877535933fe9c00af9924b95fef1904709d905"
+      "sha256": "62b3a1d3ad4b7ea97d2fd289a5bc693cc9e8c7128470080bb84e851a643f82e9"
     },
     {
       "file": "v2/read/subject-ai.html",
@@ -28,7 +28,7 @@
     },
     {
       "file": "v2/read/subject-money.html",
-      "sha256": "9f159d15f7b99d50df005151d27c0a8fc8365f82cc71286060893e81b23e590b"
+      "sha256": "4bdaa2aeedccc4f433d219e66c4cad6a993f4531d91a45d39f5aaa05d4bb3a71"
     },
     {
       "file": "v2/read/subject-water.html",
@@ -36,7 +36,7 @@
     },
     {
       "file": "v2/read/subject-energy.html",
-      "sha256": "f50509cfb1fc449ff3f0131096de9dc9a1009ff801731fa1289dee1914593588"
+      "sha256": "a2cc127ab7ec272f85d63e95c0c153a83e7c4d9dd838032385c500faba0361d1"
     },
     {
       "file": "v2/read/subject-help.html",
@@ -44,11 +44,11 @@
     },
     {
       "file": "v2/read/subject-economy.html",
-      "sha256": "d3eb9bd3b848b63fbfe94c2cc8777440954638f41b3a26e64015c026e2dd8a16"
+      "sha256": "98a82af7f0e272b705e301253c55e5cd60d6821985bc1f2657431ea389070c39"
     },
     {
       "file": "v2/read/subject-housing.html",
-      "sha256": "20e59a7b54565eb3230162ee4ac863ecbc97021856b1e18a558c01c589a082eb"
+      "sha256": "42be572c313451066e5dd69326fcba569d7bf444ce886a89399112fd17ab88cf"
     },
     {
       "file": "v2/read/subject-healthcare.html",
@@ -120,7 +120,7 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "ebf9401565b48da874f3b1c8b806a430a5e69ff17aac8879aeec69fc5d4938fc"
+      "sha256": "94a9dd805453496b06e41384b3adfa9e516c4e4e43c958e82e960d5c47c34075"
     },
     {
       "file": "v2/library.html",
@@ -140,7 +140,7 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "cbbc3711eac35b9d2ef174c88bbf1bedc3a0e5880984ede209db2c7fbd0a88a4"
+      "sha256": "430d6344cca0f37e7266e05745218cb3078cbef54a1a44bcf0a4fc61d40ce65f"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",

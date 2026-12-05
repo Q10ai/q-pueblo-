@@ -1067,10 +1067,10 @@
       "jurisdiction": "Colorado PUC / Southern Colorado",
       "state": "REGULATORY_PROPOSAL",
       "stateLabel": "Rate proposal · decision pending",
-      "asOf": "2026-11-21",
+      "asOf": "2026-12-04",
       "effectiveAt": null,
       "decisionAt": "2027-Q2-expected",
-      "reviewDue": "2026-12-03",
+      "reviewDue": "2026-12-11",
       "subjects": [
         "energy",
         "money",
@@ -1079,9 +1079,9 @@
         "economy"
       ],
       "title": "Black Hills electric rates: hearing now, 2027 decision ahead",
-      "lead": "Black Hills has requested a rate change; the Colorado PUC has not made its final decision. Pueblo residents have a public comment opportunity December 2.",
+      "lead": "Residents opposed the pending Black Hills electric rate request at the December 2 hearing. Regulators have not established a final new tariff in the records reviewed. A temporary credit reduces the illustrative 14.7% residential increase to 8.8%.",
       "whoDecides": "The Colorado Public Utilities Commission decides whether to approve proposed rates. Black Hills Energy is the applicant; customers and other parties may comment.",
-      "timeline": "Pueblo public-comment hearing: December 2, 2026, 4:30–6:30 p.m., Barkman Branch Library. The City's PUC notice expects a decision in the second quarter of 2027. Black Hills had requested a March 2027 start; this timing difference needs continued checking.",
+      "timeline": "June 12 filing; October 26 Council opposition; December 2 Pueblo hearing drew opposition; January 19, 2027 virtual public comment reported, subject to confirmation. Applicant requests March 2027; PUC targets spring 2027. Final order and effective date remain unverified.",
       "sources": [
         {
           "publisher": "City of Pueblo / Colorado PUC notice",
@@ -1092,12 +1092,49 @@
           "publisher": "Black Hills Energy",
           "title": "2026 Colorado electric rate review and proposed bill effects",
           "url": "https://blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review"
+        },
+        {
+          "publisher": "Colorado PUC",
+          "title": "Regulator summary of rate request and proposed credits",
+          "url": "https://content.govdelivery.com/accounts/CODORA/bulletins/423911b"
+        },
+        {
+          "publisher": "KOAA",
+          "title": "December 2 Pueblo public hearing coverage",
+          "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/colorado-regulators-hear-public-pushback-on-black-hills-energys-proposed-8-8-rate-hike"
+        },
+        {
+          "publisher": "City of Pueblo / GDS",
+          "title": "2025 initial feasibility report",
+          "url": "https://www.pueblo.us/DocumentCenter/View/38195/City-of-Pueblo-CO---Initial-Feasibility-Report"
+        },
+        {
+          "publisher": "Brattle for Black Hills",
+          "title": "2025 preliminary feasibility report",
+          "url": "https://www.brattle.com/wp-content/uploads/2025/03/Preliminary-Feasibility-Study.pdf"
+        },
+        {
+          "publisher": "SEC",
+          "title": "November 2026 merger closing filing",
+          "url": "https://www.sec.gov/Archives/edgar/data/1130464/000110465926127601/tm2629827d1_8k.htm"
+        },
+        {
+          "publisher": "EIA",
+          "title": "2025 average state electricity price",
+          "url": "https://www.eia.gov/electricity/Annual/secrev-map.php"
+        },
+        {
+          "publisher": "StatNorth",
+          "title": "Utility-level EIA-derived 2025 average price",
+          "url": "https://energy.statnorth.us/utilities/black-hills-colorado-electric-llc-56146"
         }
       ],
       "story": [
         "Black Hills Energy has asked Colorado regulators to approve additional electric revenue for its Southern Colorado service area. The company says it is seeking to recover investments in electric infrastructure and operating costs. The Colorado Public Utilities Commission must review the request; a filing is not an approved customer bill.",
         "Black Hills describes a proposed average residential increase of $10.90 per month, or 8.8 percent, with a temporary customer-refund proposal affecting the bill calculation. Actual outcomes depend on the PUC decision, the tariff structure and a household's usage. The City posted a PUC notice inviting residents to comment in Pueblo on December 2.",
-        "Two published timelines need to be kept distinct: the utility requested a March 2027 effective date, while the City's notice says the PUC expects a final decision during the second quarter of 2027. KOS should follow the official docket and final tariff before saying which rate or effective date is established."
+        "Two published timelines need to be kept distinct: the utility requested a March 2027 effective date, while the City's notice says the PUC expects a final decision during the second quarter of 2027. KOS should follow the official docket and final tariff before saying which rate or effective date is established.",
+        "The December 2 hearing drew public opposition, including supplied testimony calling for examination of lower existing rates. Attendance estimate and petition are unverified; comments are not representative survey results. The 2025 utility-level EIA derivative reports 18.71 cents/kWh residential average versus 15.69 cents statewide; compare matched tariffs, not just averages.",
+        "The 2025 city-commissioned GDS study and utility-commissioned Brattle study both find major city-only financial barriers under different assumptions; acquisition-related estimates are $383–503M in 2030 dollars and roughly $1.01B in 2032 dollars respectively. Regional options require new evidence. November 13 SEC filing confirms the Black Hills–NorthWestern merger closed and the former Black Hills parent became Bright Horizon Energy."
       ],
       "impact": [
         [
@@ -1132,20 +1169,23 @@
         ]
       ],
       "follow": [
-        "Check the December 2 Pueblo public-comment hearing and official proceeding 26AL-0232E.",
-        "Track the PUC's final decision, approved tariff and effective date.",
-        "Compare actual billing classes, low-income assistance proposals and delivered infrastructure outcomes."
+        "Retrieve official hearing transcript and verify January 19 virtual hearing.",
+        "Track proceeding 26AL-0232E and final order, effective tariffs and refund ledger.",
+        "Reconcile raw EIA data, matched tariffs and hardship outcomes.",
+        "Reconcile city and utility feasibility study scopes; obtain updated regional supply, engineering and financing inputs.",
+        "Retrieve primary campaign finance, merger conditions and affiliate allocation evidence."
       ],
       "risks": [
         "Proposed average bill figures can be mistaken for approved individual bills.",
         "Conflicting expected decision dates require explicit reconciliation."
       ],
-      "provenance": "Utility applicant explanation and City-posted PUC notice, with proposal status retained.",
+      "provenance": "December 4 regulator summary, applicant page, local hearing reporting, SEC and commissioned studies, EIA aggregate and utility derivative; community testimony kept separate.",
       "identityClass": "EDITORIAL_WATCH_KEY_NOT_CANONICAL_ISSUE_ID",
       "relatedWatchKeys": [
         "city-budget-2027",
         "pueblo-west-infrastructure-2027",
-        "regional-jobs-coordination-2027"
+        "regional-jobs-coordination-2027",
+        "county-budget-2027"
       ],
       "leap": {
         "schema": "qp.kos.leap-feature.v1",
@@ -1173,29 +1213,44 @@
             "needs": "Verified cost of service, actual assets and legally permitted rate options.",
             "decisionAuthority": "The Colorado Public Utilities Commission decides whether to approve proposed rates. Black Hills Energy is the applicant; customers and other parties may comment.",
             "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
+          },
+          {
+            "optionKey": "energy-rate-2027-path-3",
+            "title": "Reassess regional ownership and supply pathways",
+            "mechanism": "Compare joint purchasing, distributed resources, municipal or cooperative options and the incumbent using equal reliability and lifecycle costs.",
+            "potentialBenefit": "May identify options not covered by city-only studies.",
+            "potentialDownside": "Debt, legal, integration and staffing costs could outweigh savings.",
+            "risk": "A generation technology alone does not replace distribution infrastructure.",
+            "needs": "Verified asset inventory, procurement bids, hourly loads, reliability and lifecycle model, financing and public authority.",
+            "decisionAuthority": "Relevant public authorities, regulators and residents within lawful roles.",
+            "sourceBound": "GDS suggests exploring regional alternatives; no new feasibility finding."
           }
         ],
         "nextVerification": [
-          "Check the December 2 Pueblo public-comment hearing and official proceeding 26AL-0232E.",
-          "Track the PUC's final decision, approved tariff and effective date.",
-          "Compare actual billing classes, low-income assistance proposals and delivered infrastructure outcomes."
+          "Retrieve official hearing transcript and verify January 19 virtual hearing.",
+          "Track proceeding 26AL-0232E and final order, effective tariffs and refund ledger.",
+          "Reconcile raw EIA data, matched tariffs and hardship outcomes.",
+          "Reconcile city and utility feasibility study scopes; obtain updated regional supply, engineering and financing inputs.",
+          "Retrieve primary campaign finance, merger conditions and affiliate allocation evidence."
         ],
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
       "publicAnswer": {
-        "answer": "Black Hills Energy requested an increase in electric rates; it was not a final approved bill in the November 21 source edition. Its proposal described an average residential increase of $10.90 per month, or 8.8%. Individual bills could differ.",
+        "answer": "The pending rate request is $26.7M annual base revenue. The illustrative residential increase is 14.7% before the temporary credit and 8.8% after; no final tariff established in the reviewed record.",
         "facts": [
-          "The Colorado Public Utilities Commission reviews the proposed rate.",
-          "A Pueblo public-comment hearing was scheduled for December 2, 2026.",
-          "The company's requested start date differs from the City's published expected decision period."
+          "December 2 hearing drew public opposition.",
+          "The credit is proposed for two years, not permanent rate relief.",
+          "The 2025 city-only studies identified major financing obstacles under different assumptions.",
+          "The corporate merger closed November 13, 2026."
         ],
-        "impact": "An approved increase could raise electric costs for some Pueblo households.",
-        "unknown": "The final rate, effective date, and amount for a particular home were not decided in the cited edition.",
-        "edition": "2026-11-21",
-        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
-      }
+        "impact": "Actual bills depend on approved rates, class and usage. Compare household energy burden, industrial costs and reliability.",
+        "unknown": "Final order, cost prudence, transcript, petition, audited local impacts and updated alternative feasibility remain open.",
+        "edition": "2026-12-04",
+        "sourceBasis": "DATED_SOURCE_SYNTHESIS_REVIEW_CANDIDATE"
+      },
+      "researchRoute": "/v2/research/black-hills-energy-2026-12-04.html"
     },
     {
       "id": "qp:change:medicaid-2027",
