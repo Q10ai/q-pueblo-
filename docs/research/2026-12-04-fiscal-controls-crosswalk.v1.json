@@ -1,0 +1,153 @@
+{
+  "schema": "q10.crosswalk.evidence-amendment.v1",
+  "id": "qp:2026-12-04:fiscal-controls-compensation",
+  "edition": "2026-12-04",
+  "status": "DRAFT_REVIEW_REQUIRED",
+  "input": {
+    "type": "user-supplied article and seven overlapping screenshots",
+    "publisher": "Puebloco News (attributed in supplied text)",
+    "scope": "qualitative leads, not representative survey; no private names or profiles retained",
+    "duplicates": "Two screenshots repeat prior discussion; overlapping replies deduplicated by concern."
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://content.leg.colorado.gov/publications/2026-and-2027-salaries-elected-county-officials",
+      "scope": "LCS memo, tables 1 and 2; 2026–27 and 2024–25 term-specific schedules; table 1 visually checked"
+    },
+    {
+      "id": "S2",
+      "url": "https://s3.us-east-2.amazonaws.com/lg.colorado.gov/published_audits/2023/563.00%20County%20of%20Pueblo.pdf#page=16",
+      "scope": "2023 ACFR management introduction, printed p. v; visually checked"
+    },
+    {
+      "id": "S3",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "scope": "Preliminary budget listed, adopted section empty when checked December 4"
+    },
+    {
+      "id": "S4",
+      "url": "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/",
+      "scope": "December 3 union report and hearing"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-faces-nearly-10-million-budget-shortfall-commissioners-announce-layoffs-and-spending-cuts",
+      "scope": "December 4 reporting of reductions"
+    }
+  ],
+  "findings": [
+    {
+      "id": "pay-schedule",
+      "status": "PRIMARY_SOURCE_SUPPORTED",
+      "sourceIds": [
+        "S1"
+      ],
+      "jurisdiction": "Pueblo County",
+      "claim": "Category I-A annual statutory schedule for terms starting in 2026–27: sheriff 201926; commissioners, clerk, assessor, treasurer, full-time coroner 158669 each; surveyor 9996. Prior 2024–25 schedule 192155,150991,9513 respectively. Not current incumbent payroll.",
+      "related": [
+        "/county-commissioner-compensation.html",
+        "/county-pension-and-workforce.html"
+      ]
+    },
+    {
+      "id": "erp-plan",
+      "status": "PRIMARY_SOURCE_SUPPORTED",
+      "sourceIds": [
+        "S2"
+      ],
+      "jurisdiction": "Pueblo County",
+      "claim": "2023 ACFR management introduction identifies a planned $4M ERP transition across budget, finance, HR, purchasing and banking, anticipated go-live end of December 2024. Actual cost and effects not established.",
+      "related": [
+        "/county-audit-cost-and-delay.html",
+        "/county-public-financial-review.html",
+        "/v2/record.html?id=historical%3AREG-069"
+      ]
+    },
+    {
+      "id": "budget-stage",
+      "status": "PRELIMINARY",
+      "sourceIds": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "claim": "Budget adoption remains pending as of check; union-reported positions and proposed concessions not audited outcomes.",
+      "related": [
+        "/county-budget-explanation-reconciled.html",
+        "/county-fiscal-recovery-2026-11-19.html",
+        "/nov18-sheriff-workforce.html"
+      ]
+    }
+  ],
+  "leads": [
+    {
+      "topic": "ERP and delayed financial visibility",
+      "status": "CAUSATION_UNVERIFIED",
+      "records": [
+        "contract, procurement, ARPA drawdown, acceptance dates, conversion reconciliations, audit findings, monthly reporting and escalation timeline"
+      ],
+      "custodian": "Finance, IT, procurement, independent auditor"
+    },
+    {
+      "topic": "Event tables/fireworks",
+      "status": "DISPUTED_IN_COMMENTS",
+      "records": [
+        "2024–26 actual invoices, funding restrictions, 2027 eliminations, savings already included"
+      ],
+      "custodian": "City and County finance separately"
+    },
+    {
+      "topic": "Business lending",
+      "status": "JURISDICTION_UNRESOLVED",
+      "records": [
+        "loan program authority, fund, principal, defaults, repayments, subsidy and net realized outcomes"
+      ],
+      "custodian": "City finance and economic development",
+      "related": [
+        "/report-half-cent-2026.html",
+        "/v2/record.html?id=historical%3AQRX-PROC-REG-001"
+      ]
+    },
+    {
+      "topic": "Motor vehicle services",
+      "status": "OUTCOMES_UNVERIFIED",
+      "records": [
+        "aggregate wait time, service hours, transactions, staffing, fees and service targets"
+      ],
+      "custodian": "County Clerk and Recorder"
+    },
+    {
+      "topic": "Jail repurposing and historic funding votes",
+      "status": "SCENARIO_ONLY",
+      "records": [
+        "original ballot text, financing and use covenants, safe alternate custody, net lifecycle cost"
+      ],
+      "custodian": "County finance, counsel, sheriff, clerk"
+    },
+    {
+      "topic": "Fire tax and budget pressure",
+      "status": "CAUSAL_LINK_UNVERIFIED",
+      "records": [
+        "exact measure jurisdiction, fund restrictions and revenue scenario"
+      ],
+      "custodian": "Relevant fire authority and finance"
+    },
+    {
+      "topic": "Leadership transition and accountability",
+      "status": "COMPETING_INTERPRETATIONS",
+      "records": [
+        "dated decision records, term start, briefings, requests and responses"
+      ],
+      "custodian": "City and County clerks, police and sheriff"
+    }
+  ],
+  "nextReview": "2026-12-10 or material new record",
+  "boundaries": [
+    "No allegation of misconduct established",
+    "No savings double counting",
+    "No city/county fund merging",
+    "No source-independent review or live publication",
+    "No personal political profiling"
+  ]
+}
