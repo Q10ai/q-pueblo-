@@ -1,6 +1,34 @@
 // Presentation restoration only: stable destinations, evidence, section order and masthead are preserved.
 import assert from 'node:assert/strict';
-export const artworkNames=['bessemer-creative','cultural-discovery','everyday-market','learn-play','connected-region','public-meeting','source-records','public-spending','public-contracts'];
+const restoredArtworkNames=['bessemer-creative','cultural-discovery','everyday-market','learn-play','connected-region','public-meeting','source-records','public-spending','public-contracts'];
+const refreshedTiles={
+ 'questions answers':'refresh-questions',
+ 'whats happening now':'refresh-now',
+ 'public money finance':'refresh-public-finance',
+ 'governance accountability':'refresh-governance',
+ 'ecoasis':'refresh-ecoasis',
+ 'shared regional resources':'refresh-shared-resources',
+ 'economic heritage':'refresh-economic-heritage',
+ 'regional entities roles':'refresh-regional-roles'
+};
+export const artworkNames=[...restoredArtworkNames,...Object.values(refreshedTiles)];
+const normalizeTileTitle=t=>t.replace(/&amp;|&#38;|&/gi,' ').replace(/&#39;|&apos;|[’']/g,'').replace(/<[^>]*>/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+export function applyRefreshedArt(html){
+ const counts=new Map();
+ const out=html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g,anchor=>{
+  if(!/class="[^"]*(?:subject-tile|qp-feature-tile)\b/.test(anchor))return anchor;
+  const title=anchor.match(/<strong class="tile-title">([\s\S]*?)<\/strong>/)?.[1]??anchor.match(/<span class="qp-feature-label"><strong>([\s\S]*?)<\/strong>/)?.[1];
+  if(!title)return anchor;
+  const name=refreshedTiles[normalizeTileTitle(title)];if(!name)return anchor;
+  const pattern=/<img\b[^>]*class="[^"]*\b(?:art|qp-research-picture)\b[^"]*"[^>]*>|<span class="[^"]*\b(?:art|qp-research-picture)\b[^"]*"[^>]*>(?:<svg\b[\s\S]*?<\/svg>)?<\/span>/;
+  if(!pattern.test(anchor))throw Error('Missing artwork for '+title);
+  counts.set(name,(counts.get(name)||0)+1);
+  return anchor.replace(pattern,()=>newArt(name,anchor.includes('class="qp-feature-tile"')?'qp-research-picture qp-dedicated-art':'art qp-dedicated-art'));
+ });
+ for(const name of Object.values(refreshedTiles))assert.equal(counts.get(name),1,'Expected one corrected tile: '+name);
+ return out;
+}
+
 const artPath=n=>'/assets/story-tiles/qp-'+n+'.webp';
 const newArt=(name,classes)=>'<img class="'+classes+'" src="'+artPath(name)+'" width="384" height="384" alt="" loading="lazy" decoding="async" title="Illustrative Pueblo-inspired scene; not a documentary photograph.">';
 const replaceExact=(html,pattern,callback)=>{let count=0;const out=html.replace(pattern,(...a)=>{count++;return callback(...a)});assert.equal(count,1,'Expected a single restoration slot: '+pattern);return out;};
@@ -50,6 +78,6 @@ export function restoreHomepageTiles(html){
   return '<span class="'+classes+' qp-isolated-scene" data-qp-scene="'+kind+'-'+n+'" aria-hidden="true"><svg class="qp-scene-crop" xmlns="http://www.w3.org/2000/svg" viewBox="'+(x+1)+' '+(y+1)+' '+(cw-2)+' '+(ch-2)+'" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true"><image href="'+src+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none"/></svg></span>';
  });
  // Every newly generated image appears once on this canonical homepage; root and v2 are the same page.
- for(const name of artworkNames)assert.equal(html.split(artPath(name)).length,2,'Unique new artwork placement: '+name);
- return html;
+ for(const name of restoredArtworkNames)assert.equal(html.split(artPath(name)).length,2,'Unique new artwork placement: '+name);
+ return applyRefreshedArt(html);
 }

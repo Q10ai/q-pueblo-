@@ -1,0 +1,49 @@
+{
+  "schema": "qp.visual-replacement.v1",
+  "date": "2026-12-05",
+  "scope": "10 subject-specific independent images; remaining visual estate not certified",
+  "source": "Owner-supplied logo and original mockup style; generated artwork, not documentary evidence",
+  "assets": [
+    {
+      "path": "public/assets/story-tiles/qp-refresh-questions.webp",
+      "gitBlob": "73fcf12e7d1fa0dc8abb0c9755e411e8a3a72567"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-refresh-now.webp",
+      "gitBlob": "c1c7f0669a48d89dc7eaa2d966d677cc7f469805"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-refresh-public-finance.webp",
+      "gitBlob": "369c93112eaa1956ff5af5779e6d30a9d7585a82"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-refresh-governance.webp",
+      "gitBlob": "42f2935686df625587580be5c5deec009e0e8ace"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-pueblo-west-infrastructure-2027.webp",
+      "gitBlob": "3afe3630ba5d6ee94d06b2b996963ef0d82e4418"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-ai-records-transition-2027.webp",
+      "gitBlob": "33eb16bcfcb9b4b6993c99930b4a26d5645be68a"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-refresh-ecoasis.webp",
+      "gitBlob": "5be1229019218ee831118c1000123816a2c11cfd"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-refresh-shared-resources.webp",
+      "gitBlob": "9504efcf1e7ae5afc7a80e9cd76c0d27deba9df3"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-refresh-economic-heritage.webp",
+      "gitBlob": "4edebf765de949c23ce88090c4bd0985f4951b4b"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-refresh-regional-roles.webp",
+      "gitBlob": "8801688b7ff58bba57b43c74018a161e8b1f7f93"
+    }
+  ],
+  "open": "All remaining legacy crops, duplicate compositions, contact and budget tiles require new independent artwork and visual review."
+}
