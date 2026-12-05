@@ -1742,3 +1742,59 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home #main .qp-visual-preview-links>a.qp-restored-visual-tile{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0}
 #home #main .qp-restored-visual-tile>.qp-visual-art-slot,#home #main .qp-visual-art-slot>.qp-visual-picture{min-width:0;max-width:100%;box-sizing:border-box}
 @media(max-width:360px){#home #main .qp-visual-preview{padding:.55rem}#home #main .qp-visual-preview-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}#home #main .qp-restored-visual-tile{min-height:145px}}
+
+
+/* Q Pueblo illustrated navigation: shared geometry, not separate per-section layouts.
+   Applies to the projected homepage and its canonical /v2 alias. Reading panels remain reading panels. */
+#home #main{--qp-art-cols:4;--qp-art-gap:.82rem;--qp-art-ratio:1/1.04;--qp-art-min:180px;--qp-art-radius:16px;--qp-art-title:clamp(.97rem,1.28vw,1.22rem);--qp-art-question:.82rem}
+@media(max-width:1000px){#home #main{--qp-art-cols:3}}
+@media(max-width:650px){#home #main{--qp-art-cols:2;--qp-art-gap:.55rem;--qp-art-min:169px;--qp-art-radius:12px;--qp-art-title:.93rem;--qp-art-question:.76rem}}
+@media(max-width:390px){#home #main{--qp-art-title:.82rem;--qp-art-question:.72rem}}
+#home #main :is(.qp-priority-subjects,#explore .subject-grid,#budget-focus .qp-finance-tiles,.qp-top10-list,#contact-pueblo .qp-contact-grid,.support-grid,.qp-visual-preview-links){
+ --qp-tile-cols:var(--qp-art-cols);--qp-tile-gap:var(--qp-art-gap);--qp-priority-cols:var(--qp-art-cols);--qp-priority-gap:var(--qp-art-gap);--qp-contact-cols:var(--qp-art-cols);--qp-contact-gap:var(--qp-art-gap);
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:var(--qp-art-gap);min-width:0;
+}
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile,
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature,
+#home #main .qp-top10-list>.qp-top10-card,
+#home #main #contact-pueblo .qp-contact-grid>.qp-contact-tile,
+#home #main .support-grid>.qp-discovery-card,
+#home #main .qp-visual-preview-links>a.qp-restored-visual-tile{
+ flex:0 0 calc((100% - (var(--qp-art-cols) - 1)*var(--qp-art-gap))/var(--qp-art-cols));
+ width:auto;min-width:0;max-width:100%;margin:0;box-sizing:border-box;
+}
+#home #main .qp-research-feature .qp-restored-feature{display:flex;flex-direction:column;align-items:center;width:100%;padding:0}
+#home #main .qp-restored-feature h2{width:calc((100% - (var(--qp-art-cols) - 1)*var(--qp-art-gap))/var(--qp-art-cols));max-width:100%}
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry,
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature,
+#home #main .qp-top10-tile,
+#home #main #contact-pueblo .qp-contact-tile>summary.tile-body,
+#home #main .qp-discovery-tile,
+#home #main .qp-feature-tile,
+#home #main .qp-visual-preview-links>a.qp-restored-visual-tile{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
+ aspect-ratio:var(--qp-art-ratio);min-height:var(--qp-art-min);height:auto;box-sizing:border-box;overflow:hidden;
+ border:2px solid #f4ce82;border-radius:var(--qp-art-radius);background:#15243e;color:#fff;
+}
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile[hidden]{display:none}
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry .art,
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature>.art,
+#home #main .qp-top10-art,#home #main .qp-discovery-tile>.art,
+#home #main #contact-pueblo .qp-contact-tile .qp-contact-picture,
+#home #main .qp-feature-tile>.qp-research-picture,
+#home #main .qp-restored-visual-tile>.qp-visual-art-slot{
+ position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;
+ margin:0;border:0;border-radius:0;object-fit:cover;float:none;aspect-ratio:auto;filter:none;
+}
+#home #main :is(.qp-feature-label>strong,.qp-top10-copy strong,.qp-discovery-tile .tile-title,.qp-restored-visual-tile .tile-title),
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry .tile-title,
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature .tile-title,
+#home #main #contact-pueblo .qp-contact-tile .tile-title{font:850 var(--qp-art-title)/1.2 system-ui,sans-serif;color:#fff4d9;text-transform:uppercase;text-align:center;text-wrap:balance}
+#home #main :is(.qp-feature-label>span,.qp-top10-question,.qp-discovery-tile .tile-question),
+#home #main :is(.qp-priority-subjects,#explore .subject-grid)>a.subject-tile.story-entry .tile-question,
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature .tile-question,
+#home #main #contact-pueblo .qp-contact-tile .tile-question{font:680 var(--qp-art-question)/1.35 system-ui,sans-serif;color:#fff;text-align:center;text-wrap:balance}
+/* Budget evidence summaries keep their full text and links, but do not repeat tiny decorative images. */
+#home #main #budget-focus .qp-finance-feature:not(.qp-finance-tiles>a)>.qp-research-picture{display:none}
+#home #main #budget-focus .qp-finance-feature:not(.qp-finance-tiles>a){display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;align-items:start}
+#home #main #budget-focus .qp-finance-feature:not(.qp-finance-tiles>a)>.tile-body{grid-column:1/-1;grid-row:1;padding:.25rem;align-items:flex-start;text-align:left}
