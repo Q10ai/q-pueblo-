@@ -1735,3 +1735,10 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 @media(max-width:880px){#home #main .qp-visual-preview-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#home #main .qp-visual-preview-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}#home #main .qp-feature-tile,#home #main .qp-restored-visual-tile{border-radius:12px}#home #main .qp-feature-label>strong{font-size:.93rem}#home #main .qp-feature-label>span{font-size:.84rem}}
 @media(max-width:360px){#home #main .qp-restored-visual-tile{min-height:169px}#home #main .qp-feature-label>strong{font-size:.82rem}#home #main .qp-feature-label>span{font-size:.72rem}}
+
+/* Keep the original two-column mobile rhythm within its actual parent width. */
+#home #main .qp-visual-preview{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#home #main .qp-visual-preview-links{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-inline:0}
+#home #main .qp-visual-preview-links>a.qp-restored-visual-tile{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0}
+#home #main .qp-restored-visual-tile>.qp-visual-art-slot,#home #main .qp-visual-art-slot>.qp-visual-picture{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:360px){#home #main .qp-visual-preview{padding:.55rem}#home #main .qp-visual-preview-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}#home #main .qp-restored-visual-tile{min-height:145px}}

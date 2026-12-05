@@ -15,7 +15,7 @@
   const recover=()=>img.classList.add('qp-art-failed');
   img.addEventListener('error',recover,{once:true});
   if(img instanceof HTMLImageElement){if(img.complete&&!img.naturalWidth)recover();continue;}
-  const url=getComputedStyle(img).backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+  const url=img.querySelector('svg image')?.getAttribute('href')||getComputedStyle(img).backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
   if(!url){recover();continue;}
   if(!sheets.has(url)){const loader=new Image();sheets.set(url,new Promise(resolve=>{loader.onload=()=>resolve(true);loader.onerror=()=>resolve(false);loader.src=url;}));}
   sheets.get(url).then(ok=>{if(!ok)recover();});
