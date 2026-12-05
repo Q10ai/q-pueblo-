@@ -1,7 +1,7 @@
 {
   "schema": "q10.visual-project.v1",
   "id": "qpueblo",
-  "theme": "Dimensional Southwestern mural illustration between realistic rendering and flat graphic art; sculpted forms, layered foreground/middle/background, crisp silhouettes, luminous rim lights, rich painterly texture. Palette: metallic teal, molten gold, deep navy, violet shadow, saturated terracotta, chile red, turquoise. Every distinct tile must have a different focal subject, landmark, camera arrangement and scene concept. No recurring focal landmark anywhere in the visual estate: the Pueblo County Courthouse is reserved for subject-governance only. Recoloring, reframing, changing the roof or swapping props does not create a distinct scene. Incidental geographically appropriate background context is not a second focal use; do not intentionally reuse skyline compositions. Exclude: photorealism, flat cartoons, generic stock imagery, sprite sheets, enlarged thumbnails, recolored duplicates, baked-in titles or borders, invented documentary depictions, repeated focal landmarks, recolored roofs or domes, reframed or relit versions of existing compositions, reused image as thumbnail for a distinct tile, compression that visibly destroys painterly detail.",
+  "theme": "Dimensional Southwestern mural illustration, sculpted forms, layered foreground and background, crisp silhouettes, rich painterly texture, intentional luminous rim light. Teal, molten gold, navy, violet shadows, terracotta and chile red. No photorealism, flat cartoons, stock graphics, or generic skyline. Courthouse only for governance. Each slot has one exclusive focal motif.",
   "referenceLogo": "public/assets/q-pueblo-approved-logo.jpg",
   "template": {
     "columns": {
@@ -973,7 +973,7 @@
   ],
   "inheritance": {
     "repository": "Q10ai/q10-core",
-    "revision": "556365ba0b8b2f210f79b4fef47139ec2d91db3b",
+    "revision": "4942659550c48b8bacb4ddf670bb40e0ec8545cc",
     "version": "0.1.0"
   }
 }
