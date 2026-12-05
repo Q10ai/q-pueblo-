@@ -973,7 +973,7 @@
   ],
   "inheritance": {
     "repository": "Q10ai/q10-core",
-    "revision": "4942659550c48b8bacb4ddf670bb40e0ec8545cc",
+    "revision": "b37bb1ca4b861a9a9fec2c9c28ed2cacb6f816c5",
     "version": "0.1.0"
   }
 }
