@@ -36,7 +36,20 @@ function validateProvisional(a,sha,watch){
  return true;
 }
 
+// Owner direction is release permission, not a claim of independent fact review.
+const directFields=new Set(['schema','commit','decision','publisher','approvedAt','target']);
+function validateDirect(a,sha){
+ knownFields(a,directFields);
+ assert.equal(a.commit,sha,'Owner direction belongs to a different revision');
+ assert(/^[a-f0-9]{40}$/.test(sha),'Exact source revision required');
+ assert.equal(a.decision,'PUBLISH');
+ assert.equal(a.target,'qpueblo');
+ assert(publicName(a.publisher),'Accountable publisher required');
+ assert(Number.isFinite(Date.parse(a.approvedAt))&&Date.parse(a.approvedAt)<=Date.now()+300000,'Invalid owner direction date');
+ return true;
+}
 export function validateApproval(a,sha,watch){
+ if(a?.schema==='qp.owner-directed-release.v1')return validateDirect(a,sha);
  if(a?.schema==='qp.owner-provisional-publication.v1')return validateProvisional(a,sha,watch);
  knownFields(a,publicFields);
  assert.equal(a.schema,'qp.human-publication-approval.v1');

@@ -11,7 +11,7 @@ on:
         required: true
         type: string
       approval_record:
-        description: Human-authored approval JSON path on the workflow control revision
+        description: Owner publish direction or legacy approval JSON path on the workflow control revision
         required: true
         type: string
 permissions:
@@ -35,7 +35,7 @@ jobs:
           path: control
           persist-credentials: false
           fetch-depth: 0
-      - name: Resolve single exact approval and rollback revision
+      - name: Resolve owner direction and capture rollback revision
         id: validate
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
@@ -58,7 +58,15 @@ jobs:
           [[ "$APPROVAL_RECORD" =~ ^rebuild/approvals/(releases/)?[a-zA-Z0-9_.-]+\.json$ ]]
           test -f "$APPROVAL_RECORD" && test ! -L "$APPROVAL_RECORD"
           git merge-base --is-ancestor "$SOURCE_SHA" HEAD
+          SCHEMA=$(node -p 'JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).schema' "$APPROVAL_RECORD")
+          if [[ "$SCHEMA" == "qp.owner-directed-release.v1" ]]; then
+            # Capture the actual rollback revision automatically under the production concurrency lock.
+            curl -fsSL --retry 2 --max-time 20 -H 'Cache-Control: no-cache' https://qpueblo.pages.dev/deployment-revision.json -o "$RUNNER_TEMP/qp-rollback-revision.json"
+            ROLLBACK_SHA=$(node -e 'const a=require(process.argv[1]); if(a.target!=="qpueblo"||!/^QP-V2-/.test(a.releaseId)||!(/^[a-f0-9]{40}$/.test(a.commit)))process.exit(1);process.stdout.write(a.commit)' "$RUNNER_TEMP/qp-rollback-revision.json")
+            git cat-file -e "$ROLLBACK_SHA^{commit}"
+          else
           ROLLBACK_SHA=$(node -p 'JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).rollbackCommit' "$APPROVAL_RECORD")
+          fi
           [[ "$ROLLBACK_SHA" =~ ^[a-f0-9]{40}$ && "$ROLLBACK_SHA" != "$SOURCE_SHA" ]]
           echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
           echo "rollback_sha=$ROLLBACK_SHA" >> "$GITHUB_OUTPUT"
@@ -94,7 +102,7 @@ jobs:
             [[ "$observation" -lt 60 ]] || exit 75
             sleep 15
           done
-      - name: Recheck source and enforce exact-revision human approvals
+      - name: Recheck source and enforce exact-revision publication direction
         env:
           APPROVAL_RECORD: ${{ steps.validate.outputs.approval_record }}
         run: |
@@ -161,7 +169,7 @@ jobs:
           ROLLBACK_SHA: ${{ needs.prepare.outputs.rollback_sha }}
         run: |
           set -euo pipefail
-          node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://qpueblo.pages.dev/deployment-revision.json?preflight="+process.env.ROLLBACK_SHA,{headers:{"Cache-Control":"no-cache"},signal:AbortSignal.timeout(20000)}); assert(r.ok); const j=await r.json(); assert.equal(j.target,"qpueblo"); assert.equal(j.commit,process.env.ROLLBACK_SHA,"Production changed; fresh approval and rollback verification required");'
+          node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://qpueblo.pages.dev/deployment-revision.json?preflight="+process.env.ROLLBACK_SHA,{headers:{"Cache-Control":"no-cache"},signal:AbortSignal.timeout(20000)}); assert(r.ok); const j=await r.json(); assert.equal(j.target,"qpueblo"); assert.equal(j.commit,process.env.ROLLBACK_SHA,"Production changed during this run; retry with a fresh rollback read");'
       - name: Verify approval marker and deploy only the existing Pages project
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -428,7 +428,7 @@ write('release-manifest.json',JSON.stringify({
  secondaryIssues:0,standaloneIssueReports:0,oldFrontendIncluded:false,archivalTextOnlyPages:historical.length,migrationStatus:status
 },null,2)+'\n');
 write('deployment-revision.json',JSON.stringify({
- commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':approval?.schema==='qp.owner-provisional-publication.v1'?'OWNER_AUTHORIZED_PROVISIONAL':'HUMAN_APPROVAL_RECORDED'
+ commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':approval?.schema==='qp.owner-directed-release.v1'?'OWNER_DIRECTED_RELEASE':approval?.schema==='qp.owner-provisional-publication.v1'?'OWNER_AUTHORIZED_PROVISIONAL':'HUMAN_APPROVAL_RECORDED'
 },null,2)+'\n');
 const files=fileHashes(out).sort((a,b)=>a.path.localeCompare(b.path));
 const approvalRecordSha256=approval?hash(JSON.stringify(approval)):null;
