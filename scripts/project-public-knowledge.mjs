@@ -122,6 +122,7 @@ const authored={
  'paper:food-water-security-2026':['agriculture:2','agriculture:3','agriculture:4','agriculture:5','water:2','water:4','money:4','economy:10','help:1','safety:5','healthcare:3','infrastructure:6'],
  'paper:county-budget-recovery-2026':['money:1','governance:2'],
  'paper:black-hills-energy-2026-12-04':['energy:3','energy:4','energy:6','money:2','governance:3','infrastructure:7','economy:7'],
+ 'paper:dignity-after-death-2026-12-04':['law:3','law:8','safety:3','governance:2','governance:5','money:5','healthcare:5','help:3','kos:4'],
  'paper:county-fiscal-workforce-2026-12-04':['money:1','money:5','governance:2','safety:3','law:8'],
  'paper:project-falcon-2026-11-24':['economy:9','money:8','infrastructure:7'],
  'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5','governance:2','governance:10','healthcare:5','social:3','ai-rights:1'],
