@@ -8,6 +8,10 @@ Status: source-attributed working paper, not peer reviewed, regulatory finding, 
 
 This living, non-peer-reviewed public-interest study examines an application to increase base electric revenues in southern Colorado, its distributional consequences, the evidence necessary to evaluate utility costs, and the feasibility of alternative energy arrangements. It uses a regulator summary, applicant notices and statements, local reporting, published feasibility studies and a limited set of comparator sources. The requested increment is $26,663,479 annually; the illustrative 600-kWh bill increases by $10.90 with the proposed refund or $18.30 without it. Neither the requested revenue nor the refund is a final approved tariff. The paper recommends a verifiable rate bridge, cost and maintenance reconciliation, hardship indicators and staged alternatives analysis. No independent prudence audit, field inspection or causal household-outcome study has been completed. [1–3, 10, 23]
 
+## December 4 amendment
+
+Read the [December 4 research amendment](energy-research-amendment-2026-12-04.md) and [evidence packet](data/qp-energy-packet-2026-12-04.json). The November 19 paper below remains the prior edition; the new dated amendment governs the changed facts.
+
 ## 1. Research questions and scope
 
 What is changing in the bill? Which costs and investments justify the requested revenue? How are burdens distributed across income, building and customer classes? What alternatives are legally, operationally and economically feasible? The geographic scope is Black Hills Colorado Electric's southern Colorado territory, not all of Pueblo County and not the separate Black Hills Colorado gas utility. The city-only municipalization analysis has a different boundary. Sources checked November 18–19, 2026; recheck by November 25 or earlier on a material docket event.
