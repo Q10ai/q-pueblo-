@@ -12,7 +12,7 @@ This index registers **research candidates**, not live website content or operat
 
 | QP-ECON-MADE-20261120 | 2026-11-20 | 2026-11-23 follow-up | [Living manufacturing and jobs research](QP-ECON-MADE-20261120.md), [v2 public article](../../public/v2/made-in-pueblo.html), [structured project record](../../public/v2/qp-made-in-pueblo-2026-11-20.json) | SOURCE-DATED CANDIDATE — executive decisions pending verified minutes; human editorial review before live release |
 
-| QP-AIRPORT-2026-1126 | 2002–2026-12-03 | 2026-12-03 | [Consolidated packet](QP-AIRPORT-2026-1126.md), [structured record](QP-AIRPORT-2026-1126.public.json), [canonical story](../../public/v2/research/pueblo-airport-hangar-2026-11-26.html) | SOURCE-INTEGRATED — exact release/readback pending; legal and fiscal records open |
+| QP-AIRPORT-2026-1126 | 2002–2026-12-04 | 2026-12-04 | [Consolidated packet](QP-AIRPORT-2026-1126.md), [structured record](QP-AIRPORT-2026-1126.public.json), [canonical story](../../public/v2/research/pueblo-airport-hangar-2026-11-26.html) | SOURCE-INTEGRATED — exact release/readback pending; legal and fiscal records open |
 
 ## Integration contract
 

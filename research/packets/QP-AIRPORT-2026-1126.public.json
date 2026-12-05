@@ -1,8 +1,8 @@
 {
   "schema": "qp.research.packet.v1",
   "id": "QP-AIRPORT-2026-1126",
-  "version": "1.3.0",
-  "asOf": "2026-12-03",
+  "version": "1.4.0",
+  "asOf": "2026-12-04",
   "state": "SOURCE_INTEGRATED_DEPLOYMENT_PENDING",
   "canonical": {
     "paper": "paper:pueblo-airport-hangar-2026-11-26",
@@ -10,8 +10,8 @@
     "download": "/v2/research/pueblo-airport-hangar-2026-11-26.txt",
     "registry": "public/v2/research-papers.v1.json"
   },
-  "abstract": "Pueblo budgeted $1.70 million in General Fund support for airport operations in 2026, 71% of Fund 540 operating revenue. The mayor’s estimated additional hangar rent of $312,449 annually would offset only 18.4% of that transfer, all else equal. Personnel costs rose 138% between 2023 actuals and the 2026 budget while the staffing schedule remained at 14 positions. The separate federal airline award, airport capital funding and regional economic impact require separate accounting. Final R11 lease terms, court disposition, market appraisal and actual legal payments remain unverified.",
-  "sourceCount": 40,
+  "abstract": "Pueblo budgeted $1.70 million in General Fund support for airport operations in 2026, 71% of Fund 540 operating revenue. The mayor’s estimated additional hangar rent of $312,449 annually would offset only 18.4% of that transfer, all else equal. Personnel costs rose 138% between 2023 actuals and the 2026 budget while the staffing schedule remained at 14 positions. The separate federal airline award, airport capital funding and regional economic impact require separate accounting. Final R11 lease terms, court disposition, market appraisal and actual legal payments remain unverified. December 4: national aviation coverage and a stakeholder investment-confidence concern are documented; actual investment losses are not. Little Leaf Farms provides a separate comparison of municipal contract protections, not proof of equivalent terms.",
+  "sourceCount": 43,
   "sources": [
     {
       "title": "November 23 agenda, R11",
@@ -172,6 +172,18 @@
     {
       "title": "City 2026 adopted budget F-6–F-9: airport fund group, personnel and capital",
       "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5351#page=99"
+    },
+    {
+      "title": "Bellanca Aircraft, redistribution of December 1 AVweb reporting",
+      "url": "https://bellancaaircraft.com/pueblo-mayor-vetoes-airport-hangar-leases/"
+    },
+    {
+      "title": "Little Leaf Farms industrial park project, secondary meeting record",
+      "url": "https://coloradorecord.org/pueblo/development/little-leaf-farms-airport-industrial-park-facility"
+    },
+    {
+      "title": "Little Leaf Farms, November 25 local reporting",
+      "url": "https://www.aol.com/articles/little-leaf-farms-revealed-company-114520000.html"
     }
   ],
   "measures": {
@@ -247,5 +259,5 @@
   ],
   "recordRequestsSubmitted": false,
   "twinActivation": false,
-  "previousCommit": "2daa2edf1ec8383b36fc3450f52a3a10892c8242"
+  "previousCommit": "9d42921fbff66b899d20b5823714f2f4ad2fa6c7"
 }

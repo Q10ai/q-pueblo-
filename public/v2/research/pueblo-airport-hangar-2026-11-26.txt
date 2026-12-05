@@ -1,8 +1,31 @@
-November 26, 2026 · Updated December 3, 2026 · Developing research
+November 26, 2026 · Updated December 4, 2026 · Developing research
 
 Pueblo Memorial Airport: leases, litigation and the future of aviation
 
-Pueblo budgeted $1.70 million in General Fund support for airport operations in 2026, 71% of Fund 540 operating revenue. The mayor’s estimated additional hangar rent of $312,449 annually would offset only 18.4% of that transfer, all else equal. Personnel costs rose 138% between 2023 actuals and the 2026 budget while the staffing schedule remained at 14 positions. The separate federal airline award, airport capital funding and regional economic impact require separate accounting. Final R11 lease terms, court disposition, market appraisal and actual legal payments remain unverified.
+Pueblo budgeted $1.70 million in General Fund support for airport operations in 2026, 71% of Fund 540 operating revenue. The mayor’s estimated additional hangar rent of $312,449 annually would offset only 18.4% of that transfer, all else equal. Personnel costs rose 138% between 2023 actuals and the 2026 budget while the staffing schedule remained at 14 positions. The separate federal airline award, airport capital funding and regional economic impact require separate accounting. Final R11 lease terms, court disposition, market appraisal and actual legal payments remain unverified. December 4: national aviation coverage and a stakeholder investment-confidence concern are documented; actual investment losses are not. Little Leaf Farms provides a separate comparison of municipal contract protections, not proof of equivalent terms.
+
+December 4 update: what the hangar dispute means for investment confidence
+
+National aviation coverage is now documented, but financial harm to Pueblo’s investment climate is not. A December 4 submission attributed to the Pueblo Airport Association asks whether businesses can rely on long-term agreements involving private investment in public property. It is a stakeholder position, not an independent finding or a representative survey; the supplied social-media screenshot is not republished. AVweb’s December 1 article is independently accessible, with redistribution by Bellanca Aircraft and listing by Colorado Pilots Association. Repeated coverage is not separate verification of the underlying claims.
+
+AVweb reports that the City terminated the 2002 API ground lease in March 2026 and obtained possession in district court in May. Council voted 5–2 on November 23 to approve 15 proposed replacement agreements extending to February 2042; the mayor subsequently vetoed the authorizing ordinance. These were proposed replacement leases, not 15 newly executed agreements terminated by the veto. Potential eviction is not proof that evictions have occurred. The signed state judgment, individual notices, final agreements and current appeal or override status remain open.
+
+The administration’s stated concern is that the proposed rents and maintenance allocation inadequately protect taxpayers. Its $18,366.60 annual proposed rent versus $330,815.88 estimated market rent yields a nominal $312,449.28 annual difference, or $4,374,289.92 over 14 years, not audited loss. Private capital contributions, ownership and reversion, historical payments, maintenance responsibilities, actual legal costs, occupancy and lawful rental methodology must be reconciled. FAA hangar guidance permits aeronautical rates below market while generally expecting cost recovery; non-aeronautical uses have different requirements. No FAA violation is established.
+
+Federal case 1:2026-cv-00260, Airport Properties, Inc. v. City of Pueblo, Colorado, was filed January 22; preliminary injunction denied February 6; reconsideration denied February 20; voluntary dismissal March 11; City fee motion April 24. The available Justia docket mirror was last retrieved July 9, when a sur-reply was permitted. It does not establish the final fee outcome or resolve all state-law rights. The state possession case is separate.
+
+An important counterpoint: at the November 23 meeting, Council also approved the Little Leaf Farms industrial park lease and employment incentive. Secondary meeting reporting describes approximately 81 acres, $150 million planned phase-one investment, 212 projected jobs and $6,169,600 in City employment incentives. These are plans and approved terms, not realized investment, jobs or payments. Industrial lease-purchase and aeronautical hangar arrangements have different purposes and legal constraints. Compare the actual instruments, termination/cure rights, capital recovery, assignment, maintenance, incentives, clawbacks and dispute processes without presuming equivalent treatment or wrongdoing.
+
+Research test: track executed agreements, bids and withdrawals, investment delays, tenant retention, vacancy and actual capital deployment before attributing economic effects to the dispute. City Clerk: original API lease, R11 redlines, signed veto, roll call and Little Leaf instruments; City Attorney and courts: judgments, fees and appeal status; Finance and Airport: appraisal, actual payments, maintenance and cost recovery; economic development offices and PEDCO: documented investment pipeline changes and stated reasons. No public-records request submitted. Preserve airport-specific evidence and cross-reference transportation, public finance, governance, economic development and public-asset contracts. Evidence cutoff December 4, 2026; subject remains open.
+
+Sources:
+AVweb, December 1, 2026 — https://avweb.com/aviation-news/pueblo-mayor-vetoes-airport-hangar-leases/
+Colorado Pilots Association — https://coloradopilots.org/advocacy-and-safety/kpub/
+Federal docket mirror, retrieved through July 9 — https://dockets.justia.com/docket/colorado/codce/1:2026cv00260/250919
+FAA hangar guidance — https://www.faa.gov/airports/airport_compliance/hangar_use
+Bellanca Aircraft, redistribution of December 1 AVweb reporting — https://bellancaaircraft.com/pueblo-mayor-vetoes-airport-hangar-leases/
+Little Leaf Farms industrial park project, secondary meeting record — https://coloradorecord.org/pueblo/development/little-leaf-farms-airport-industrial-park-facility
+Little Leaf Farms, November 25 local reporting — https://www.aol.com/articles/little-leaf-farms-revealed-company-114520000.html
 
 December 3 fiscal scope and staffing reconciliation
 
