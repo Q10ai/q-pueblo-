@@ -365,12 +365,33 @@ projectSemanticTopicQuality({read,write});
  }
 }
 
+// Canonical public financial reading: build from existing records, not a competing report.
+{
+ const county='/v2/research/county-budget-recovery-2026.html',workforce='/v2/research/county-fiscal-workforce-2026-12-04.html';
+ const fiscal=read(county.slice(1)),work=read(workforce.slice(1));
+ if(!fiscal.includes('id="analysis-4"')||!work.includes('id="community-perspectives"'))throw Error('Financial reading anchors missing');
+ const lead='<section id="county-december-crosswalk" class="qp-knowledge-reading"><h2>What the county budget means for Pueblo</h2><p>As of the December 4 research edition, the County is trying to close a projected General Fund gap while protecting essential services. The October preliminary proposal calls for $9.81 million in reductions, including about $4.89 million in the Sheriff’s Office. The reported annual surplus after reductions is $1.26 million. A 1% shortfall in proposed resources would leave only about $33,300 of that margin if costs stayed unchanged.</p><p>These are proposed figures, not audited savings. The union reported 22 targeted full-time patrol and detention positions and offered $1.775 million in concessions. An offer is not a signed agreement or net savings. City police recruitment may help retain workers locally, but it does not automatically replace lost County patrol or detention capacity. Overtime, staffing, training and service coverage determine the actual regional effect.</p><p>The projected opening balance depends on $7 million in anticipated asset-sale receipts and $15 million in anticipated financing. Neither receipt is established by the proposal. Debt payments, restricted funds, lower grant resources and recurring operating costs must be distinguished. A budget surplus is not cash in the bank.</p><p>Residents may face changes in service availability, employment and household stability. The actual effects are not yet measured. The December 10 adoption hearing is the next scheduled decision point; the final appropriation, staffing implementation, financing receipts and 2025 audit remain unresolved in this edition.</p><p><a href="'+county+'#analysis-4">Budget scenarios and financial evidence</a> · <a href="'+workforce+'">Debt, jobs and service continuity</a> · <a href="'+workforce+'#community-perspectives">Residents’ questions and alternatives</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official budget records and meeting calendar</a> · <a href="https://www.koaa.com/news/pueblo-county-police-union-offers-1-775m-in-concessions-to-save-22-deputy-jobs">Reported union proposal</a> · <a href="/v2/community-resources.html">Find local assistance</a></p></section>';
+ const target='v2/kos/money.html';let page=read(target);
+ if(!page.includes('<section class="qp-topic-answer"'))throw Error('Public money answer anchor missing');
+ page=page.replace('<section class="qp-topic-answer"',lead+'<section class="qp-topic-answer"');
+ write(target,page);
+ // Every related subject leads to the same substantive reading; no copied reports.
+ for(const route of ['v2/kos/safety.html','v2/kos/economy.html','v2/kos/governance.html','v2/read/subject-money.html','v2/read/subject-safety.html']){
+  let page=read(route);
+  if(!page.includes('</main>'))throw Error('Missing related subject: '+route);
+  const ref='<p class="qp-connected-reading"><a href="/v2/kos/money.html#county-december-crosswalk">How County debt, staffing, jobs and services connect</a> — December 4 evidence, financial pressures, alternatives and unresolved decisions.</p>';
+  write(route,page.replace('</main>',ref+'</main>'));
+ }
+}
+
 // Index the public resident resource guides from their exact staged readings.
 // Do not conflate source directory entries, services, or provider identities.
 {
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ['v2/research/county-budget-recovery-2026.html','Pueblo County budget: evidence, debt and recovery','2026-12-04','Preliminary budget; dated amendments and conditional scenarios, not audited savings'],
+  ['v2/research/county-fiscal-workforce-2026-12-04.html','Pueblo County debt, layoffs and public safety','2026-12-04','Reported workforce changes and alternatives; actual outcomes unresolved'],
   ['v2/research/bessemer-creativity-hub.html','Bessemer Creativity Hub — Swartz Building and neighborhood revitalization','2026-11-30','Community-originated proposal; no property control, funding or development approval established'],
   ['v2/research/authorization-integrity-2026-12-04.html','When security interrupts legitimate work','2026-12-04','Source-linked public education; not a live security audit'],
   ['v2/research/pueblo-prohibition-history-2026-12-04.html','Pueblo during Prohibition: the economy beneath the Steel City','2026-12-04','Developing historical research; original court records not retrieved'],
