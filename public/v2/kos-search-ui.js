@@ -22,6 +22,7 @@
   if(!result.pilotApplicable)return;
   const outer=section('Connected research across subjects');
   outer.append(el('p','Q searches its existing public index for related questions, dates and records. Connections are discovery leads, not proof of a causal relationship or a new fact-check.','micro'));
+  if(result.lanes.some(l=>l.id==='assets'))outer.append(link('/v2/research/public-asset-intelligence-2026-12-04.html','Read the public buildings, taxes and asset lifecycle investigation'));
   outer.append(el('p','Index edition: '+(result.indexEdition||'unknown')+' · '+result.distinctEligibleRoutes+' distinct eligible routes. Private research, unindexed files and external source contents are not searched.','micro'));
   for(const lane of result.lanes){
    if(!lane.candidateCount)continue;
