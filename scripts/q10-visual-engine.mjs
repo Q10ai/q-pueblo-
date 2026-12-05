@@ -33,11 +33,13 @@ export function resolveSlot(p,request){
 }
 export function plan(p,{replace=null,change='',accepted={},limit=1000,force=false}={}){
  validateProject(p);
+ if(replace&&!change){const m=replace.match(/^(.+?)\s+with\s+(.+)$/i);if(m){replace=m[1];change=m[2];}}
  const selected=replace?[resolveSlot(p,replace)]:p.slots.filter(s=>force||!accepted[s.id]||accepted[s.id].themeHash!==hash(p.theme)||accepted[s.id].sceneHash!==hash(s.composition));
  return selected.slice(0,limit).map(s=>{
  const prompt=[p.theme,'Single original square editorial illustration. Focal subject: '+s.composition,
  'Keep the focal object and framing distinct from every other scene. No text, logos, borders, collage or reused composition. Leave lower edge available for accessible HTML caption.',
  s.referenceVerified?'Use verified reference for named place.':'Concept illustration only, do not claim documentary accuracy.',replace&&change?'Requested change: '+change:''].filter(Boolean).join('\n');
+ requireThat(prompt.length<=1000,'Prompt exceeds adapter limit: '+s.id);
  return {id:s.id,motif:s.motif,asset:s.asset,prompt,themeHash:hash(p.theme),sceneHash:hash(s.composition),jobHash:hash(JSON.stringify([p.id,s.id,prompt])),status:'planned'};
  });
 }
@@ -92,7 +94,7 @@ export async function cli(args=process.argv.slice(2)){
  const combined={...accepted};for(const r of selected)combined[r.id]=r;
  for(const r of selected)requireThat(!duplicateFlags(r,Object.entries(combined).map(([id,v])=>({id,...v}))).length,'Duplicate approved asset: '+r.id);
  for(const r of selected){const dest=path.join(root,r.asset);fs.mkdirSync(path.dirname(dest),{recursive:true});const old=fs.existsSync(dest)?fs.readFileSync(dest):null;if(old){const rollback=path.join(dir,'rollback',r.id+'-'+hash(old)+'.webp');fs.mkdirSync(path.dirname(rollback),{recursive:true});fs.writeFileSync(rollback,old);}const temp=dest+'.q10tmp';fs.copyFileSync(path.join(dir,r.id+'.webp'),temp);fs.renameSync(temp,dest);}
- write(path.join(dir,'installed.json'),combined);console.log(JSON.stringify({installed:selected.length,publish:false}));return;}
+ write(path.join(dir,'installed.json'),combined);if(opt('--active'))write(path.resolve(opt('--active')),Object.fromEntries(Object.entries(combined).map(([id,v])=>[id,{sha256:v.sha256,masterSha256:v.masterSha256,dhash:v.dhash,themeHash:v.themeHash,sceneHash:v.sceneHash,jobHash:v.jobHash,asset:v.asset}])));console.log(JSON.stringify({installed:selected.length,publish:false}));return;}
  throw Error('Unknown command: '+command);
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))cli().catch(e=>{console.error(e.message);process.exitCode=1;});
