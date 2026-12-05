@@ -51,7 +51,9 @@ try{
   const vc=await browser.newContext({viewport:{width,height:900}});
   const vp=await vc.newPage();
   await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
-  assert.equal(await vp.locator('.qp-research-feature').count(),5);
+  assert.equal(await vp.locator('section.qp-research-feature .qp-feature-tile').count(),5,'Five existing canonical research entrances');
+  assert.equal(await vp.locator('#public-technology-observatory a.qp-feature-tile[href="/v2/research/public-technology-observatory-2026-12-05.html"]').count(),1,'One public technology entrance');
+  assert.equal(await vp.locator('.qp-research-feature').count(),6,'All six research entrances preserved');
   assert.equal(await vp.locator('.qp-finance-feature .qp-research-picture').count(),3);
   assert.equal(await vp.locator('.qp-finance-feature .qp-community-civic-scene').count(),1);
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
