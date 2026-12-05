@@ -297,7 +297,7 @@ projectSemanticTopicQuality({read,write});
  const tile='<a class="subject-tile story-entry qp-extra-entrance" href="'+atlas+'"><img class="art" src="/v2/cultural-atlas-art.svg" alt="" width="192" height="192" loading="lazy" decoding="async"><span class="tile-body"><strong class="tile-title">Discover Pueblo — art &amp; culture</strong><span class="tile-question">Find murals, sculptures, artists, neighborhood walks and cultural events.</span></span></a>';
  for(const route of ['index.html','v2/index.html']){
   const page=read(route);
-  const marker=/<div class="qp-priority-subjects">(?=<a class="qp-resource-entrance)/;
+  const marker=/<div class="qp-priority-subjects"><a class="qp-resource-entrance[^"]*"[^>]*>[\s\S]*?<\/a>/;
   if(!marker.test(page))throw Error('Cultural atlas resident tile anchor missing: '+route);
   if(page.includes('href="'+atlas+'"'))throw Error('Duplicate cultural atlas entrance: '+route);
   write(route,page.replace(marker,m=>m+tile));
