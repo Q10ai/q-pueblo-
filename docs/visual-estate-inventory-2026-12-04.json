@@ -1,0 +1,720 @@
+{
+  "schema": "qp.visual-estate-inventory.v1",
+  "sourceCommit": "3b9dd09525261187f4c60e4f7cfe3d20fefc07f2",
+  "scope": "repository public source, not rendered production",
+  "html": [
+    "public/404.html",
+    "public/about.html",
+    "public/ai-citizen-learning.html",
+    "public/ai-education.html",
+    "public/ai-learn.html",
+    "public/ai-readiness.html",
+    "public/ai-world.html",
+    "public/areas.html",
+    "public/ask-guide.html",
+    "public/backup.html",
+    "public/be-ready-pueblo.html",
+    "public/bessemer-creativity-hub.html",
+    "public/case-library.html",
+    "public/civic-finance-observatory.html",
+    "public/civic-observatory.html",
+    "public/community-input-to-action.html",
+    "public/community-signals-2026-11-18.html",
+    "public/connections.html",
+    "public/council-attorney-funding.html",
+    "public/county-audit-cost-and-delay.html",
+    "public/county-budget-explanation-reconciled.html",
+    "public/county-commissioner-compensation.html",
+    "public/county-financial-transparency.html",
+    "public/county-fiscal-recovery-2026-11-19.html",
+    "public/county-pension-and-workforce.html",
+    "public/county-public-financial-review.html",
+    "public/county-public-safety-school-resource-officers.html",
+    "public/creative-future.html",
+    "public/culture-learning.html",
+    "public/decision-tools.html",
+    "public/desert-hawk-public-finances.html",
+    "public/digital-twins.html",
+    "public/discover.html",
+    "public/edu-review.html",
+    "public/energy-governance-supplement-2026.html",
+    "public/energy-research-paper-2026.html",
+    "public/entities.html",
+    "public/es.html",
+    "public/evidence-desk.html",
+    "public/exit.html",
+    "public/explore.html",
+    "public/follow-money.html",
+    "public/governance-entities.html",
+    "public/governance-topics.html",
+    "public/governance.html",
+    "public/hot-topics.html",
+    "public/index.html",
+    "public/issues.html",
+    "public/launch.html",
+    "public/learn-pueblo.html",
+    "public/learning-library.html",
+    "public/living-research.html",
+    "public/method.html",
+    "public/municipal-jail-community-safety.html",
+    "public/museums-culture-research.html",
+    "public/museums-culture-tools.html",
+    "public/museums-culture.html",
+    "public/nonprofit-funding-continuity.html",
+    "public/nov18-county-fiscal-recovery.html",
+    "public/nov18-jail-lifecycle.html",
+    "public/nov18-municipal-enforcement.html",
+    "public/nov18-north-elizabeth-renewal.html",
+    "public/nov18-research.html",
+    "public/nov18-school-safety.html",
+    "public/nov18-sheriff-workforce.html",
+    "public/nov18-tif-accountability.html",
+    "public/now.html",
+    "public/packets.html",
+    "public/participate.html",
+    "public/priorities.html",
+    "public/project-falcon.html",
+    "public/public-information-transparency.html",
+    "public/pueblo-2027-transition.html",
+    "public/pueblo-ai-readiness.html",
+    "public/pueblo-air-service-2027.html",
+    "public/pueblo-boulevard-pura-repayment.html",
+    "public/pueblo-mountain-park-recovery.html",
+    "public/pueblo-west-tract-367.html",
+    "public/q-tools.html",
+    "public/qify.html",
+    "public/regional-ai-compatible-packets.html",
+    "public/regional-assurance.html",
+    "public/regional-financial-transition.html",
+    "public/regional-fragmentation.html",
+    "public/regional-information-infrastructure.html",
+    "public/regional-transition-and-leap.html",
+    "public/regional-transition-tools.html",
+    "public/release-check.html",
+    "public/report-aspen-recovery-costs.html",
+    "public/report-aspen-recovery.html",
+    "public/report-black-hills-rate-case-2026.html",
+    "public/report-budget-2026.html",
+    "public/report-city-mill-levy-2026.html",
+    "public/report-county-budget-2027.html",
+    "public/report-county-priorities-2026.html",
+    "public/report-csac-2027.html",
+    "public/report-d60-preschool-2026.html",
+    "public/report-food-assistance.html",
+    "public/report-half-cent-2026.html",
+    "public/report-housing-pipeline.html",
+    "public/report-lime-road-costs.html",
+    "public/report-permits-jurisdiction.html",
+    "public/report-pueblo-boulevard-agenda.html",
+    "public/report-pueblo-flood-history.html",
+    "public/report-records-request.html",
+    "public/report-wastewater-2026.html",
+    "public/report-water-budget-evidence.html",
+    "public/reports-static.html",
+    "public/reports.html",
+    "public/research-depth.html",
+    "public/research/economic-development-20261119.html",
+    "public/resilience-aspen-five-year.html",
+    "public/resilience-burn-scar-mitigation.html",
+    "public/resilience-regional-shock.html",
+    "public/resilience-spill-infrastructure.html",
+    "public/resilience-tools.html",
+    "public/resilience-wastewater-health.html",
+    "public/resilience-water-drought-budget.html",
+    "public/resilience-water-users-industry.html",
+    "public/resilience.html",
+    "public/resource-library.html",
+    "public/rumor-mill.html",
+    "public/rx.html",
+    "public/shock-recovery.html",
+    "public/site-inventory.html",
+    "public/sources.html",
+    "public/support.html",
+    "public/surveillance-accountability.html",
+    "public/topics.html",
+    "public/twin.html",
+    "public/updates.html",
+    "public/v2/civic-signals.html",
+    "public/v2/community-life.html",
+    "public/v2/community-resources.html",
+    "public/v2/council-watch-2026-11-23.html",
+    "public/v2/cultural-atlas.html",
+    "public/v2/economic-heritage.html",
+    "public/v2/everyday-resources.html",
+    "public/v2/fiscal-recovery-2026-11-28.html",
+    "public/v2/governance-lab.html",
+    "public/v2/governance-research.html",
+    "public/v2/index.html",
+    "public/v2/issue.html",
+    "public/v2/kos/agriculture.html",
+    "public/v2/kos/ai-rights.html",
+    "public/v2/kos/ai.html",
+    "public/v2/kos/ask.html",
+    "public/v2/kos/culture.html",
+    "public/v2/kos/economy.html",
+    "public/v2/kos/education.html",
+    "public/v2/kos/energy.html",
+    "public/v2/kos/environment.html",
+    "public/v2/kos/governance.html",
+    "public/v2/kos/healthcare.html",
+    "public/v2/kos/help.html",
+    "public/v2/kos/history.html",
+    "public/v2/kos/housing.html",
+    "public/v2/kos/index.html",
+    "public/v2/kos/infrastructure.html",
+    "public/v2/kos/kos.html",
+    "public/v2/kos/law.html",
+    "public/v2/kos/media.html",
+    "public/v2/kos/money.html",
+    "public/v2/kos/now.html",
+    "public/v2/kos/places.html",
+    "public/v2/kos/recreation.html",
+    "public/v2/kos/safety.html",
+    "public/v2/kos/social.html",
+    "public/v2/kos/solutions.html",
+    "public/v2/kos/sources.html",
+    "public/v2/kos/state-federal.html",
+    "public/v2/kos/water.html",
+    "public/v2/leap.html",
+    "public/v2/legal.html",
+    "public/v2/library.html",
+    "public/v2/ll-infrastructure-financing.html",
+    "public/v2/made-in-pueblo.html",
+    "public/v2/maps.html",
+    "public/v2/now.html",
+    "public/v2/read/subject-agriculture.html",
+    "public/v2/read/subject-ai-rights.html",
+    "public/v2/read/subject-ai.html",
+    "public/v2/read/subject-culture.html",
+    "public/v2/read/subject-economy.html",
+    "public/v2/read/subject-education.html",
+    "public/v2/read/subject-energy.html",
+    "public/v2/read/subject-environment.html",
+    "public/v2/read/subject-governance.html",
+    "public/v2/read/subject-healthcare.html",
+    "public/v2/read/subject-help.html",
+    "public/v2/read/subject-history.html",
+    "public/v2/read/subject-housing.html",
+    "public/v2/read/subject-infrastructure.html",
+    "public/v2/read/subject-kos.html",
+    "public/v2/read/subject-law.html",
+    "public/v2/read/subject-media.html",
+    "public/v2/read/subject-money.html",
+    "public/v2/read/subject-places.html",
+    "public/v2/read/subject-recreation.html",
+    "public/v2/read/subject-safety.html",
+    "public/v2/read/subject-social.html",
+    "public/v2/read/subject-solutions.html",
+    "public/v2/read/subject-state-federal.html",
+    "public/v2/read/subject-water.html",
+    "public/v2/reconciliation.html",
+    "public/v2/record.html",
+    "public/v2/records-access.html",
+    "public/v2/regional-commerce.html",
+    "public/v2/regional-pulse-2026-11-27.html",
+    "public/v2/research/advance-pueblo-2026-12-03.html",
+    "public/v2/research/aspen-acres.html",
+    "public/v2/research/atlas-visual-intelligence-2026-11-24.html",
+    "public/v2/research/authorization-integrity-2026-12-04.html",
+    "public/v2/research/black-hills-energy-2026-12-04.html",
+    "public/v2/research/cccap-pueblo-2026-11-30.html",
+    "public/v2/research/civic-learning-empowerment-2026.html",
+    "public/v2/research/contracts-public-assets.html",
+    "public/v2/research/county-budget-recovery-2026.html",
+    "public/v2/research/county-fiscal-workforce-2026-12-04.html",
+    "public/v2/research/data-centers-2026-11-30.html",
+    "public/v2/research/dignity-after-death-2026-12-04.html",
+    "public/v2/research/ecoasis-2026-11-30.html",
+    "public/v2/research/food-water-security-2026.html",
+    "public/v2/research/library-ai-governed-intelligence.html",
+    "public/v2/research/municipal-jail-2026-11-24.html",
+    "public/v2/research/mycolorado-cybersecurity-2026-11-30.html",
+    "public/v2/research/news-media-information-infrastructure.html",
+    "public/v2/research/pediatric-medicaid-continuity-2026-12-01.html",
+    "public/v2/research/project-falcon-2026-11-24.html",
+    "public/v2/research/public-asset-intelligence-2026-12-04.html",
+    "public/v2/research/pueblo-airport-hangar-2026-11-26.html",
+    "public/v2/research/pueblo-living-heritage-2026-12-03.html",
+    "public/v2/research/pueblo-production-falcon-2026.html",
+    "public/v2/research/pueblo-prohibition-history-2026-12-04.html",
+    "public/v2/research/pueblo-public-asset-accountability-2026-11-30.html",
+    "public/v2/research/pueblo-west-finance-october-2026.html",
+    "public/v2/research/pura-finance-2026-11-30.html",
+    "public/v2/research/regional-drones-2026-12-01.html",
+    "public/v2/research/regional-fiscal-2026-11-30.html",
+    "public/v2/research/regional-information-infrastructure.html",
+    "public/v2/research/regional-information-sovereignty.html",
+    "public/v2/research/regional-resilience-2026-12-01.html",
+    "public/v2/research/regional-resource-economy-2026-11-30.html",
+    "public/v2/research/regional-service-continuity-2026-12-01.html",
+    "public/v2/research/rrr-answer-first-2026-11-28.html",
+    "public/v2/research/sap-pueblo-2026-11-30.html",
+    "public/v2/research/south-pueblo-traffic-2026.html",
+    "public/v2/research/technology-independence-2026-11-30.html",
+    "public/v2/research/universal-ai-safety-2026-12-03.html",
+    "public/v2/rumor-mill.html",
+    "public/v2/rye-mountain-park.html",
+    "public/v2/semantic-learning/index.html",
+    "public/v2/subject.html",
+    "public/v2/visuals.html",
+    "public/water-security.html",
+    "public/who-governs.html",
+    "public/workbench.html",
+    "public/year-end-01-county-financial-crisis.html",
+    "public/year-end-02-sheriff-staffing.html",
+    "public/year-end-03-new-jail.html",
+    "public/year-end-04-municipal-offenses.html",
+    "public/year-end-05-sheriff-transition.html",
+    "public/year-end-06-city-budget.html",
+    "public/year-end-07-ai-governance.html",
+    "public/year-end-08-leap-2027.html",
+    "public/year-end-issues.html"
+  ],
+  "css": [
+    {
+      "path": "public/evidence-desk.css",
+      "bytes": 5789
+    },
+    {
+      "path": "public/experience.css",
+      "bytes": 5280
+    },
+    {
+      "path": "public/explore.css",
+      "bytes": 5394
+    },
+    {
+      "path": "public/finance-visual.css",
+      "bytes": 1746
+    },
+    {
+      "path": "public/guided-tools.css",
+      "bytes": 4291
+    },
+    {
+      "path": "public/issue-story.css",
+      "bytes": 2884
+    },
+    {
+      "path": "public/issues.css",
+      "bytes": 5670
+    },
+    {
+      "path": "public/launch-system.css",
+      "bytes": 18345
+    },
+    {
+      "path": "public/learn-pueblo.css",
+      "bytes": 769
+    },
+    {
+      "path": "public/municipal-jail.css",
+      "bytes": 736
+    },
+    {
+      "path": "public/nov18-research.css",
+      "bytes": 1214
+    },
+    {
+      "path": "public/public-experience.css",
+      "bytes": 74121
+    },
+    {
+      "path": "public/q-tools.css",
+      "bytes": 3914
+    },
+    {
+      "path": "public/regional-assurance.css",
+      "bytes": 2628
+    },
+    {
+      "path": "public/release.css",
+      "bytes": 2677
+    },
+    {
+      "path": "public/research/economic-development-20261119.css",
+      "bytes": 339
+    },
+    {
+      "path": "public/resilience.css",
+      "bytes": 1934
+    },
+    {
+      "path": "public/rumor-answer.css",
+      "bytes": 1157
+    },
+    {
+      "path": "public/site.css",
+      "bytes": 17136
+    },
+    {
+      "path": "public/support.css",
+      "bytes": 4654
+    },
+    {
+      "path": "public/topics.css",
+      "bytes": 3633
+    },
+    {
+      "path": "public/v2/answer-delivery.css",
+      "bytes": 6262
+    },
+    {
+      "path": "public/v2/atlas-studio.css",
+      "bytes": 5723
+    },
+    {
+      "path": "public/v2/empowerment.css",
+      "bytes": 628
+    },
+    {
+      "path": "public/v2/governance-lab.css",
+      "bytes": 1694
+    },
+    {
+      "path": "public/v2/kos-search.css",
+      "bytes": 3043
+    },
+    {
+      "path": "public/v2/kos.css",
+      "bytes": 2029
+    },
+    {
+      "path": "public/v2/ll-infrastructure-financing.css",
+      "bytes": 664
+    },
+    {
+      "path": "public/v2/rye-mountain-park.css",
+      "bytes": 2386
+    },
+    {
+      "path": "public/v2/semantic-learning/style.css",
+      "bytes": 1551
+    },
+    {
+      "path": "public/v2/site.css",
+      "bytes": 161749
+    },
+    {
+      "path": "public/v2/visuals.css",
+      "bytes": 6079
+    },
+    {
+      "path": "public/who-governs.css",
+      "bytes": 1084
+    },
+    {
+      "path": "public/workbench.css",
+      "bytes": 9124
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/assets/local-story-art/atlas-riverwalk.webp",
+      "bytes": 159020,
+      "gitBlob": "f967aced6520f1d9e3f996904ac96af8d1684017"
+    },
+    {
+      "path": "public/assets/local-story-art/civic-courthouse.webp",
+      "bytes": 140502,
+      "gitBlob": "3eeba7989ad886a79f736babf093f8049408de7a"
+    },
+    {
+      "path": "public/assets/local-story-art/community-riverwalk.webp",
+      "bytes": 161150,
+      "gitBlob": "943de870d85c9688fdd08d49913b069738761f82"
+    },
+    {
+      "path": "public/assets/local-story-art/economic-downtown.webp",
+      "bytes": 146442,
+      "gitBlob": "f506e7eed1c87e8a4a7db4a021dcc02180a24341"
+    },
+    {
+      "path": "public/assets/local-story-art/history-depot.webp",
+      "bytes": 142124,
+      "gitBlob": "6c6da1ef9dea523edafa0c8b058a51a6601a752a"
+    },
+    {
+      "path": "public/assets/local-story-art/water-infrastructure.webp",
+      "bytes": 130214,
+      "gitBlob": "704b5a950a002d56c2436797e6af151d4bd9e072"
+    },
+    {
+      "path": "public/assets/local-story-art/water-reservoir.webp",
+      "bytes": 154178,
+      "gitBlob": "22591b908e74bcdea518f2296e4c5ffc84b4b1e4"
+    },
+    {
+      "path": "public/assets/pueblo-emblem.svg",
+      "bytes": 453672,
+      "gitBlob": "c10eba4901fa9f48dbbabf5f6868fa3dda3c0e23"
+    },
+    {
+      "path": "public/assets/pueblo-entry-art.webp",
+      "bytes": 82622,
+      "gitBlob": "85e5c3f5e36c5271b963bc3cd249a044b6a4971f"
+    },
+    {
+      "path": "public/assets/pueblo-mark.webp",
+      "bytes": 21616,
+      "gitBlob": "52d101987afeb71825fb683c37294c41890f775c"
+    },
+    {
+      "path": "public/assets/pueblo-report-art.webp",
+      "bytes": 161862,
+      "gitBlob": "57ba77a53d0f26a868c4507091e7612340f6c400"
+    },
+    {
+      "path": "public/assets/pueblo-riverwalk-hero-mobile.webp",
+      "bytes": 68164,
+      "gitBlob": "4ee96cbb5c05d225cb35455888b46c427c2514d4"
+    },
+    {
+      "path": "public/assets/pueblo-riverwalk-hero.webp",
+      "bytes": 123778,
+      "gitBlob": "8ad631ed9b5f1725ac881980171b28981996b9a5"
+    },
+    {
+      "path": "public/assets/q-pueblo-approved-logo.jpg",
+      "bytes": 339948,
+      "gitBlob": "aefc8088d45b2c4fff8a26e10d46aad714bb21b5"
+    },
+    {
+      "path": "public/assets/q-pueblo-header-wide.png",
+      "bytes": 1865453,
+      "gitBlob": "2111ebec1fee888042b93d89cfbb40983512c80b"
+    },
+    {
+      "path": "public/assets/qp-community-budget-perspectives.svg",
+      "bytes": 649,
+      "gitBlob": "e619f36f49281057815efae8d977857e6254559d"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-ai-safety.webp",
+      "bytes": 19388,
+      "gitBlob": "d87958031b11632ffa68d213e7e82b71d9d3608a"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-atlas-preview-sheet.webp",
+      "bytes": 435334,
+      "gitBlob": "a2c958c64b4049ee930f73ef949e817fc4f8e885"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-community-pulse.webp",
+      "bytes": 37490,
+      "gitBlob": "a96eaeb09a347c179c1016851d9a1c02afe9e196"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-free-resources.webp",
+      "bytes": 6660,
+      "gitBlob": "f0e0e77c18123362c40af0e7eba976b66b29d6ac"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-news-media.webp",
+      "bytes": 32644,
+      "gitBlob": "45f06acd982dbd0e609bed0e10a92a6699541727"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-ai-records-transition-2027.webp",
+      "bytes": 20348,
+      "gitBlob": "ae03a84d3c4b9575695758f2777b3dcfb978df81"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-city-budget-2027.webp",
+      "bytes": 26496,
+      "gitBlob": "c1a67695c68574fba2808569744361c96d498631"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-county-budget-2027.webp",
+      "bytes": 28566,
+      "gitBlob": "444729082ce51e0bcf86fd55ed1e12e79a88b83b"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-csac-2027.webp",
+      "bytes": 19744,
+      "gitBlob": "caf10de34a772900f5d4ab928440bdd4d40f43b7"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-energy-rate-2027.webp",
+      "bytes": 26816,
+      "gitBlob": "02c41cd7c3b2d0839ce47e761943bb5bf9115ba8"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-medicaid-2027.webp",
+      "bytes": 19334,
+      "gitBlob": "8016a643f10418c13849b725365dce6d1fdefbdc"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-public-trust-transition-2027.webp",
+      "bytes": 28838,
+      "gitBlob": "875462722a47c666b6e359f54d73be185afe1d20"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-pueblo-west-infrastructure-2027.webp",
+      "bytes": 22358,
+      "gitBlob": "f3597b73fc536d24c9348e782f869371c3c51abc"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-regional-jobs-coordination-2027.webp",
+      "bytes": 19590,
+      "gitBlob": "1bea1c6738124b26286ebaa1c0314fb8662cdfc1"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-top10-sheriff-staffing-2027.webp",
+      "bytes": 24054,
+      "gitBlob": "8a1b1f24249cb8d3774dab0f6010ddda31969b86"
+    },
+    {
+      "path": "public/assets/subject-icons/agriculture.webp",
+      "bytes": 17444,
+      "gitBlob": "2c3ca76256cebd0c1810fe8387535c7c10741986"
+    },
+    {
+      "path": "public/assets/subject-icons/budgets.webp",
+      "bytes": 15354,
+      "gitBlob": "c6efb5936d2685932c7fe816348646c2580d79cc"
+    },
+    {
+      "path": "public/assets/subject-icons/community-action.webp",
+      "bytes": 16382,
+      "gitBlob": "09714d478264e154dd7b005f39da6932295dd37a"
+    },
+    {
+      "path": "public/assets/subject-icons/economy.webp",
+      "bytes": 27100,
+      "gitBlob": "77dbad034a0f0c780a844acf1714baf18f115c63"
+    },
+    {
+      "path": "public/assets/subject-icons/education-health.webp",
+      "bytes": 27090,
+      "gitBlob": "8410b3c437576e9cb54e5732b99a5232ea9d1e75"
+    },
+    {
+      "path": "public/assets/subject-icons/elections.webp",
+      "bytes": 13538,
+      "gitBlob": "f78afe071c2cdc983222f2842220ebdbe3d6dec3"
+    },
+    {
+      "path": "public/assets/subject-icons/future.webp",
+      "bytes": 27548,
+      "gitBlob": "dab79b13855c1941a52215a3f3c9ae86a8194917"
+    },
+    {
+      "path": "public/assets/subject-icons/government.webp",
+      "bytes": 25160,
+      "gitBlob": "4708e76fbc823a7386abd08b5e5eb7860fed5dc9"
+    },
+    {
+      "path": "public/assets/subject-icons/healthcare.webp",
+      "bytes": 13388,
+      "gitBlob": "fe50bbad4c0ec75f607856a2c9c92f3b225bf6d7"
+    },
+    {
+      "path": "public/assets/subject-icons/heritage.webp",
+      "bytes": 16712,
+      "gitBlob": "b9c65a1695addc53f6a7f25c529db25c3290ddfc"
+    },
+    {
+      "path": "public/assets/subject-icons/housing.webp",
+      "bytes": 27754,
+      "gitBlob": "836d8dffca7104c74351ead2dfd1cd2a573ac539"
+    },
+    {
+      "path": "public/assets/subject-icons/industrial-investment.webp",
+      "bytes": 14518,
+      "gitBlob": "ccc07d386329523ae08581ab2ee3afebe1785076"
+    },
+    {
+      "path": "public/assets/subject-icons/learning.webp",
+      "bytes": 11600,
+      "gitBlob": "e48741343eca3fddb66f2216d03fb08564df0387"
+    },
+    {
+      "path": "public/assets/subject-icons/legal-accountability.webp",
+      "bytes": 14312,
+      "gitBlob": "7bb0961130557f01f92cb993ff9189d146e014fe"
+    },
+    {
+      "path": "public/assets/subject-icons/passenger-rail.webp",
+      "bytes": 13398,
+      "gitBlob": "a91938f4432b7bd7a050e6f307afe3b06c829fd0"
+    },
+    {
+      "path": "public/assets/subject-icons/research-tools.webp",
+      "bytes": 13788,
+      "gitBlob": "188ef815742a28f47d7e502bdae2065937096ce6"
+    },
+    {
+      "path": "public/assets/subject-icons/safety.webp",
+      "bytes": 27750,
+      "gitBlob": "d050dd95ac66bb080aa38a116b8748e7cca03da4"
+    },
+    {
+      "path": "public/assets/subject-icons/state-federal.webp",
+      "bytes": 14950,
+      "gitBlob": "782be1bdcaf8c2cb80c25218bf19300d07da92ec"
+    },
+    {
+      "path": "public/assets/subject-icons/surveillance.webp",
+      "bytes": 12836,
+      "gitBlob": "c54569cc9f73525d47e0ca1928c06d721310f784"
+    },
+    {
+      "path": "public/assets/subject-icons/transport.webp",
+      "bytes": 26546,
+      "gitBlob": "e037b0162eae6c1e229de2e4fe50b8bb2ca66319"
+    },
+    {
+      "path": "public/assets/subject-icons/twin.webp",
+      "bytes": 27458,
+      "gitBlob": "53f38bb1eced0fa597ad9990005765fcf7767ae8"
+    },
+    {
+      "path": "public/assets/subject-icons/utility-rates.webp",
+      "bytes": 14124,
+      "gitBlob": "0c092df77cf986c3fda6c886baf5ab612262a48d"
+    },
+    {
+      "path": "public/assets/subject-icons/water-energy.webp",
+      "bytes": 30616,
+      "gitBlob": "b45224c5da9797f35e8ec10edbb562edea4ed841"
+    },
+    {
+      "path": "public/assets/subject-icons/wildfire-recovery.webp",
+      "bytes": 16788,
+      "gitBlob": "ea9096f5062338f152a910c4452dadd76223e6ea"
+    },
+    {
+      "path": "public/assets/subject-icons/winter-housing.webp",
+      "bytes": 15874,
+      "gitBlob": "4084ccce481a8c47c31d6effcf10fd3271405a71"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 547,
+      "gitBlob": "90fc47bcce61d06ae220680ddd65f2784a5c8a50"
+    },
+    {
+      "path": "public/v2/cultural-atlas-art.svg",
+      "bytes": 1023,
+      "gitBlob": "787639748094a41362d1b51acab081038098a1af"
+    },
+    {
+      "path": "public/v2/prohibition-history-art.svg",
+      "bytes": 1187,
+      "gitBlob": "ab2916399cc2bc49b124a8f40c7c2a3fd2b849bb"
+    },
+    {
+      "path": "public/v2/research/regional-drones-2026-12-01.svg",
+      "bytes": 1659,
+      "gitBlob": "8b04f9a175714ce71e2da800eeaaf5d3873157a7"
+    },
+    {
+      "path": "public/v2/research/universal-ai-safety-art.svg",
+      "bytes": 951,
+      "gitBlob": "790bdbae2737790012d1f50bb09e46c247947e75"
+    }
+  ],
+  "exactDuplicateBlobs": [],
+  "atlasSpriteCells": 25
+}
