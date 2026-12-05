@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import {plan,resolveSlot,validateProject,duplicateFlags} from '../../scripts/q10-visual-engine.mjs';
 import {applyApprovedVisuals} from '../../scripts/project-q10-visual.mjs';
 const project=JSON.parse(fs.readFileSync(new URL('../../data/q10-visual-project.json',import.meta.url)));
-test('73 independent artwork jobs and no reused motifs or filenames',()=>{
- assert.equal(validateProject(project).slots.length,73);const jobs=plan(project);
- assert.equal(jobs.length,73);assert.equal(new Set(jobs.map(j=>j.motif)).size,73);
- assert.equal(new Set(jobs.map(j=>j.asset)).size,73);
+test('74 independent artwork jobs and no reused motifs or filenames',()=>{
+ assert.equal(validateProject(project).slots.length,74);const jobs=plan(project);
+ assert.equal(jobs.length,74);assert.equal(new Set(jobs.map(j=>j.motif)).size,74);
+ assert.equal(new Set(jobs.map(j=>j.asset)).size,74);
  assert.ok(jobs.every(j=>j.prompt.length<=1000));
 });
 test('plain language replacement selects one slot, keeps route and filename',()=>{
@@ -20,7 +20,7 @@ test('plain language replacement selects one slot, keeps route and filename',()=
 test('ambiguous requests cannot modify multiple slots; accepted items skip routine regeneration',()=>{
  assert.throws(()=>resolveSlot(project,'budget'));
  const j=plan(project,{replace:'Ecoasis'})[0];
- assert.equal(plan(project,{accepted:{[j.id]:j}}).length,72);
+ assert.equal(plan(project,{accepted:{[j.id]:j}}).length,73);
 });
 test('duplicate image bytes and near-duplicate fingerprints are flagged',()=>{
  const a={id:'x',sha256:'abc',dhash:'0'.repeat(64)};
@@ -35,4 +35,25 @@ test('approval changes exactly one target in projected HTML, leaves other links 
  assert.ok(out.includes(s.asset.replace(/^public\//,'')));
  assert.ok(out.includes('href="/ecoasis"'));assert.ok(out.includes('src="/other.webp"'));
  assert.throws(()=>applyApprovedVisuals(html+html,project,active));
+});
+
+test('screenshot batch selects exactly twelve independent targets',()=>{
+ const ids=project.repairBatches['screenshot-2026-12-05'];
+ const jobs=plan(project,{batch:'screenshot-2026-12-05'});
+ assert.equal(ids.length,12);
+ assert.deepEqual(jobs.map(j=>j.id),ids);
+ assert.equal(new Set(jobs.map(j=>j.asset)).size,12);
+ assert.ok(jobs.every(j=>j.prompt.length<=1000));
+ assert.throws(()=>plan(project,{batch:'missing'}));
+ assert.throws(()=>plan(project,{batch:'screenshot-2026-12-05',replace:'Ecoasis'}));
+});
+test('nested visual preview is replaced intact without touching the destination or title',()=>{
+ const s=project.slots.find(s=>s.id==='visual-connected');
+ const html='<a class="qp-restored-visual-tile" href="/v2/visuals.html#visual-connected"><span class="qp-visual-art-slot"><svg viewBox="0 0 10 10"></svg><span class="qp-visual-picture qp-original-scene qp-isolated-scene"><svg class="qp-scene-crop"></svg></span></span><span class="qp-feature-label"><strong>Interconnections</strong><span>See which research subjects intersect</span></span></a>';
+ const out=applyApprovedVisuals(html,project,{[s.id]:{asset:s.asset}});
+ assert.ok(out.includes(s.asset.replace(/^public\//,'')));
+ assert.ok(out.includes('href="/v2/visuals.html#visual-connected"'));
+ assert.ok(out.includes('<strong>Interconnections</strong>'));
+ assert.ok(!out.includes('qp-scene-crop'));
+ assert.ok(out.includes('viewBox="0 0 10 10"'));
 });
