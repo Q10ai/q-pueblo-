@@ -31,10 +31,13 @@ export function resolveSlot(p,request){
  requireThat(found.length===1,'Select one stable slot; '+(found.length?found.map(s=>s.id).join(', '):'no match: '+request));
  return found[0];
 }
-export function plan(p,{replace=null,change='',accepted={},limit=1000,force=false}={}){
+export function plan(p,{replace=null,batch=null,change='',accepted={},limit=1000,force=false}={}){
  validateProject(p);
  if(replace&&!change){const m=replace.match(/^(.+?)\s+with\s+(.+)$/i);if(m){replace=m[1];change=m[2];}}
- const selected=replace?[resolveSlot(p,replace)]:p.slots.filter(s=>force||!accepted[s.id]||accepted[s.id].themeHash!==hash(p.theme)||accepted[s.id].sceneHash!==hash(s.composition));
+ requireThat(!(batch&&replace),'Use either a repair batch or a single replacement');
+ const batchIds=batch?p.repairBatches?.[batch]:null;
+ if(batch)requireThat(Array.isArray(batchIds)&&batchIds.length>0&&new Set(batchIds).size===batchIds.length,'Unknown or invalid repair batch: '+batch);
+ const selected=batch?batchIds.map(id=>{const slot=p.slots.find(s=>s.id===id);requireThat(slot,'Unknown batch slot: '+id);return slot;}):replace?[resolveSlot(p,replace)]:p.slots.filter(s=>force||!accepted[s.id]||accepted[s.id].themeHash!==hash(p.theme)||accepted[s.id].sceneHash!==hash(s.composition));
  return selected.slice(0,limit).map(s=>{
  const prompt=[p.theme,'Single original square editorial illustration. Focal subject: '+s.composition,
  'Keep the focal object and framing distinct from every other scene. No text, logos, borders, collage or reused composition. Leave lower edge available for accessible HTML caption.',
@@ -83,7 +86,7 @@ export async function cli(args=process.argv.slice(2)){
  const [command,projectFile,...flags]=args;requireThat(projectFile,'Usage: visual-engine.mjs plan|generate|audit|install PROJECT.json [options]');
  const opt=k=>{const i=flags.indexOf(k);return i<0?null:flags[i+1]};const p=validateProject(read(projectFile));
  const dir=path.resolve(opt('--run')||'visual-candidate');const registry=opt('--accepted')||opt('--active');const accepted=registry&&fs.existsSync(registry)?read(registry):{};if(opt('--accepted')&&!fs.existsSync(opt('--accepted')))throw Error('Accepted registry missing');
- if(command==='plan'){const limit=Number(opt('--limit')||p.slots.length);requireThat(Number.isInteger(limit)&&limit>0,'Invalid limit');let jobs=plan(p,{replace:opt('--replace'),change:opt('--change')||'',accepted,limit});write(path.join(dir,'queue.json'),jobs);console.log(JSON.stringify({jobs:jobs.length,run:dir}));return;}
+ if(command==='plan'){const limit=Number(opt('--limit')||p.slots.length);requireThat(Number.isInteger(limit)&&limit>0,'Invalid limit');let jobs=plan(p,{replace:opt('--replace'),batch:opt('--batch'),change:opt('--change')||'',accepted,limit});write(path.join(dir,'queue.json'),jobs);console.log(JSON.stringify({jobs:jobs.length,run:dir}));return;}
  const jobs=read(path.join(dir,'queue.json'));
  if(command==='generate'){requireThat(flags.includes('--authorize-spend'),'Paid generation must be explicitly authorized');const max=Number(opt('--max-jobs'));requireThat(Number.isInteger(max)&&max>0&&jobs.length<=max,'Explicit job cap must cover queue');const key=process.env.RUNWAYML_API_SECRET;requireThat(key,'RUNWAYML_API_SECRET not configured; connected chat account is not an API key');const model=opt('--model')||'gen4_image';requireThat(model==='gen4_image','Only verified default adapter model enabled');
  const parallel=Math.min(4,Math.max(1,Number(opt('--parallel')||2)));requireThat(Number.isInteger(parallel),'Invalid concurrency');let next=0;const errors=[];
