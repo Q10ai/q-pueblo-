@@ -70,7 +70,7 @@ try{for(const width of [360,390,768,1440,1920]){
  }
  // Actual research summaries and detailed budget panels preserve their readable layouts.
  const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-feature-tile')].map(e=>{const art=e.querySelector('.qp-research-picture').getBoundingClientRect(),b=e.getBoundingClientRect(),copy=e.querySelector('.qp-feature-label').getBoundingClientRect();return {w:b.width,h:b.height,artW:art.width,artH:art.height,inside:copy.top>=b.top-1&&copy.bottom<=b.bottom+1};}));
- assert(editorial.length===5&&editorial.every(x=>x.w>100&&x.h>=x.w*.95&&x.h<=x.w*1.35&&x.artW>=x.w-5&&x.artH>=x.h-5&&x.inside),'All research entrances must use full-image, readable tiles');
+ assert(editorial.length===6&&editorial.every(x=>x.w>100&&x.h>=x.w*.95&&x.h<=x.w*1.35&&x.artW>=x.w-5&&x.artH>=x.h-5&&x.inside),'All research entrances must use full-image, readable tiles');
  const visual=await page.locator('.qp-restored-visual-tile').evaluateAll(xs=>xs.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('.qp-visual-art-slot').getBoundingClientRect();return {w:b.width,h:b.height,aw:a.width,ah:a.height};}));
  assert(visual.length===4&&visual.every(x=>x.h>=x.w*.95&&x.h<=x.w*1.35&&x.aw>=x.w-5&&x.ah>=x.h-5),'Visual tools use the same full-image tile geometry');
  console.log('UNIFIED_TILES',width,JSON.stringify({count:tiles.length,minWidth:Math.min(...sizes),maxWidth:Math.max(...sizes)}));
