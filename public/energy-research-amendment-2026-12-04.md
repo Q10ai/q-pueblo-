@@ -16,7 +16,7 @@ PUC summary [D01] describes $26.7M additional annual base revenue; residential b
 
 ## Utility price comparison
 
-EIA state 2025 average residential revenue/kWh is 15.69 cents [D07]. Utility-level secondary EIA derivative reports 18.71 cents for Black Hills Colorado Electric [D08]. Difference 3.02 cents, 19.25% relative to the state; 600 kWh at those aggregate prices implies $18.12 difference, not an actual bill or tariff. Utility service area includes other communities; statewide average includes different usage mixes and tariffs. Lower usage may produce a lower average bill despite higher price [D20]. Download raw EIA-861, reproduce revenue in dollars divided by MWh times 1,000, and reconcile utility ID 56146, class, geography and year [D15]. Compare Xcel, San Isabel and Colorado Springs Utilities at equal kWh, fixed charges, demand, riders and taxes before inferring a cheaper provider.
+EIA state 2025 average residential revenue/kWh is 15.69 cents [D07]. Utility-level secondary EIA derivative reports 18.71 cents for Black Hills Colorado Electric [D08]. Difference 3.02 cents, 19.25% relative to the state; 600 kWh at those aggregate prices implies $18.12 difference, not an actual bill or tariff. Utility service area includes other communities; statewide average includes different usage mixes and tariffs. Lower usage may produce a lower average bill despite higher price [D20]. Download raw EIA-861, reproduce 100 × revenue in dollars divided by (sales in MWh × 1,000) for cents/kWh, and reconcile utility ID 56146, class, geography and year [D15]. Compare Xcel, San Isabel and Colorado Springs Utilities at equal kWh, fixed charges, demand, riders and taxes before inferring a cheaper provider.
 
 ## Corporate structure and accountability
 
