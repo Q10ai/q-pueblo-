@@ -57,7 +57,7 @@ if(!candidate){
 }
 fs.mkdirSync(out,{recursive:true});
 fs.cpSync('public/v2',path.join(out,'v2'),{recursive:true,dereference:false});
-const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-riverwalk-hero-mobile.webp','q-pueblo-approved-logo.jpg','pueblo-entry-art.webp','pueblo-report-art.webp','qp-community-budget-perspectives.svg'];
+const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-riverwalk-hero-mobile.webp','q-pueblo-approved-logo.jpg','pueblo-entry-art.webp','pueblo-report-art.webp','qp-community-budget-perspectives.svg','ptdio-pueblo-infrastructure.svg'];
 for(const asset of art){
  const from=path.join(ROOT,'assets',asset);
  if(!fs.existsSync(from))throw Error('Required Pueblo artwork absent: '+asset);
@@ -81,6 +81,8 @@ for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources','qp-
 }
 
 
+// Explicit public-only registry; no raw observations or private records.
+write('data/qp-public-technology-observatory-2026-12-05.json',fs.readFileSync('public/data/qp-public-technology-observatory-2026-12-05.json'));
 write('_headers',fs.readFileSync('public/_headers'));
 // Retain old PUBLIC reference URLs without old scripts, style, forms or data
 // fetches. These newly rendered noindex pages are historical, not current.

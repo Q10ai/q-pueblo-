@@ -322,7 +322,7 @@ export function projectHomepage(input,entries,watchItems=[]){
  // Original-art cells are deliberately separate compositions, not duplicate subject pictures.
  const features=['report-0','report-7','report-1','report-12','entry-8','report-14','report-17'];
  let featureIndex=0;
- html=html.replace(/<img class="qp-research-picture" src="[^"]+"[^>]*>/g,()=>'<span class="qp-research-picture qp-original-scene" data-qp-scene="'+features[featureIndex++]+'" aria-hidden="true"></span>');
+ html=html.replace(/<img class="qp-research-picture" src="(?!\/assets\/ptdio-pueblo-infrastructure\.svg")[^"]+"[^>]*>/g,()=>'<span class="qp-research-picture qp-original-scene" data-qp-scene="'+features[featureIndex++]+'" aria-hidden="true"></span>');
  if(featureIndex!==features.length)throw Error('Unexpected research art count');
  const visualScenes=['report-18','report-10','report-15','report-13'];
  let visualIndex=0;
