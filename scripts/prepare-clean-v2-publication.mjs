@@ -1,3 +1,4 @@
+import {projectQ10Visuals} from './project-q10-visual.mjs';
 import {projectSemanticTopicQuality} from './project-semantic-topic-quality.mjs';
 import {auditReadingEstate} from './audit-reading-estate.mjs';
 import {artworkNames,restoreHomepageTiles} from './project-tile-restoration.mjs';
@@ -398,6 +399,7 @@ for(const name of artworkNames){
  write('assets/'+relative,fs.readFileSync(file));
 }
 for(const route of ['index.html','v2/index.html'])write(route,restoreHomepageTiles(read(route)));
+projectQ10Visuals({read,write,sourceRoot:ROOT});
 auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
