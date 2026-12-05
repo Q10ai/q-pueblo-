@@ -3,7 +3,7 @@ name: Regenerate public derived research assets
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: ['build/black-hills-regeneration-2026-12-04']
     paths:
       - '.github/workflows/regenerate-public-derived-assets.yml'
 permissions:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   regenerate:
-    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/build/black-hills-regeneration-2026-12-04'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
