@@ -72,7 +72,7 @@ try{
   for(const img of await vp.locator('.qp-research-picture').all()){
    const art=await img.evaluate(decodeAuditImage);assert(art.ok,'Illustration must decode '+JSON.stringify(art));
    const box=await img.boundingBox();assert(box&&box.width>0&&box.height>0&&box.x>=-2&&box.x+box.width<=width+2,'Illustration must fit '+width);
-   assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),await img.evaluate(el=>el.closest('.qp-finance-feature')?'cover':'contain'));
+   assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),await img.evaluate(el=>el.closest('.qp-finance-feature,.qp-feature-tile')?'cover':'contain'));
   }
   assert(await vp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage overflow at '+width);
   await vc.close();reports.push({width,visualMaintenance:true,uniqueDestinations:8});

@@ -1,0 +1,99 @@
+{
+  "schema": "qp.tile-restoration.v1",
+  "date": "2026-12-04",
+  "style": "Preserve owner-approved masthead, navy/gold full-image semi-illustrative tile family, permanent resident-first routes and researched section order.",
+  "artwork": [
+    {
+      "file": "public/assets/story-tiles/qp-bessemer-creative.webp",
+      "gitBlob": "0b29d38f7f7a8c66f494dbf2704efd25132c983f",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    },
+    {
+      "file": "public/assets/story-tiles/qp-cultural-discovery.webp",
+      "gitBlob": "081997cd6b97c029b61ddd8d29e6b3218989ed69",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    },
+    {
+      "file": "public/assets/story-tiles/qp-everyday-market.webp",
+      "gitBlob": "e1631c4033012948056ace5494c2ab2214255b52",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    },
+    {
+      "file": "public/assets/story-tiles/qp-learn-play.webp",
+      "gitBlob": "7ea461c93a4017a573e4c433d0f73a27db88f960",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    },
+    {
+      "file": "public/assets/story-tiles/qp-connected-region.webp",
+      "gitBlob": "6d7837c1930b54281cc89e7c4f624e50a90244e0",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    },
+    {
+      "file": "public/assets/story-tiles/qp-public-meeting.webp",
+      "gitBlob": "3a14cb208b8aae2be000c16c4ac2ca609304ad9e",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    },
+    {
+      "file": "public/assets/story-tiles/qp-source-records.webp",
+      "gitBlob": "9cd509e2ea5b6f48c90193456c2b44056d32a96a",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    },
+    {
+      "file": "public/assets/story-tiles/qp-public-spending.webp",
+      "gitBlob": "1e87153f331af82d9d8b58b87487847b1a2ef00e",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    },
+    {
+      "file": "public/assets/story-tiles/qp-public-contracts.webp",
+      "gitBlob": "1c8a099dcdb5e98162d6dd767437b2ef26313934",
+      "dimensions": [
+        384,
+        384
+      ],
+      "source": "Original AI-generated painterly Pueblo-inspired scene; not documentary evidence or exact landmark depiction",
+      "placement": "one independent canonical homepage entrance"
+    }
+  ],
+  "master": "Original source master preserved in private Q10 Drive for provenance; public build uses nine separate optimized WebP images.",
+  "limitations": "Nine replacement scenes, not all legacy artwork. The remaining old sheet cells are clipped individually; their low source resolution and repeated motifs require separate replacement. No aesthetic certification until rendered review."
+}

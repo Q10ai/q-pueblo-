@@ -1,5 +1,6 @@
 import {projectSemanticTopicQuality} from './project-semantic-topic-quality.mjs';
 import {auditReadingEstate} from './audit-reading-estate.mjs';
+import {artworkNames,restoreHomepageTiles} from './project-tile-restoration.mjs';
 import {projectReadableDestinations} from './project-readable-destinations.mjs';
 import {projectEntityNavigation} from './project-entity-navigation.mjs';
 import {projectFreshness} from './project-freshness.mjs';
@@ -387,6 +388,14 @@ projectSemanticTopicQuality({read,write});
  for(const collection of index.collections)collection.count=index.documents.filter(d=>d.collections.includes(collection.id)).length;
  write(indexPath,JSON.stringify(index)+'\n');
 }
+// Restore the existing tile family after all resident and research entrances have been integrated.
+for(const name of artworkNames){
+ const relative='story-tiles/qp-'+name+'.webp';
+ const file=path.join(ROOT,'assets',relative);
+ if(!fs.existsSync(file)||fs.statSync(file).size<1000)throw Error('Missing dedicated restoration art '+relative);
+ write('assets/'+relative,fs.readFileSync(file));
+}
+for(const route of ['index.html','v2/index.html'])write(route,restoreHomepageTiles(read(route)));
 auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
