@@ -17,7 +17,7 @@
   if(isNow){
    const grid=el('div');grid.className='change-grid';
    for(const r of archive){const card=document.getElementById(r.anchor);if(!card)continue;
-    card.prepend(el('p','Last known: '+r.asOf+' · Review date passed '+r.reviewDue));// Preserve the permanent entrance and its location. The dated review label is sufficient.}
+    card.prepend(el('p','Last known: '+r.asOf+' · Review date passed '+r.reviewDue));/* Preserve the permanent entrance and its location. */}
    for(const r of archive){const li=el('p');const a=el('a',r.title);a.href=r.route;li.append(a,document.createTextNode(' — Last known '+r.asOf));grid.append(li);}
    section.append(grid);
    const featured=document.getElementById('featured');

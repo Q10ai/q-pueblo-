@@ -1704,3 +1704,7 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 @media(max-width:880px){#home #main .support-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){#home #main .support-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile){border-radius:12px}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile) .tile-title{font-size:.93rem}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile) .tile-question{font-size:.84rem}}
 @media(max-width:360px){#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile){min-height:169px}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile) .tile-title{font-size:.82rem}#home #main :is(#budget-focus .qp-finance-tiles>a.qp-finance-feature,.qp-discovery-tile) .tile-question{font-size:.72rem}}
+
+/* Keep the added resident and finance entrances within the established tile family. */
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature{min-width:0;max-width:100%;margin:0}
+#home #main .qp-discovery-tile>img.art{display:block;object-fit:cover}

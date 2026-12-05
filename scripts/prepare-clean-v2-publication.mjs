@@ -347,7 +347,7 @@ projectSemanticTopicQuality({read,write});
  const data='/data/qp-bessemer-creativity-hub-2026-11-30.json';
  const packet=JSON.parse(read(data.slice(1)));
  if(packet.id!=='QP-CD-BESSEMER-ARTS-20261130'||packet.status!=='community_proposal_unapproved'||!read(route.slice(1)).includes('id="connections"'))throw Error('Bessemer proposal evidence boundary missing');
- const tile='<a class="subject-tile story-entry qp-extra-entrance" href="'+route+'"><span class="tile-body"><strong class="tile-title">Bessemer Creativity Hub</strong><span class="tile-question">Could a historic neighborhood building support artists, youth and local enterprise? Explore the community proposal.</span></span></a>';
+ const tile='<a class="subject-tile story-entry qp-extra-entrance" href="'+route+'"><img class="art" src="/assets/local-story-art/economic-downtown.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="tile-body"><strong class="tile-title">Bessemer Creativity Hub</strong><span class="tile-question">Could a historic building become a creative hub?</span></span></a>';
  for(const p of ['index.html','v2/index.html']){
   const page=read(p),marker=/<a class="subject-tile story-entry qp-extra-entrance" href="\/v2\/cultural-atlas\.html">[\s\S]*?<\/a>/;
   if(!marker.test(page)||page.includes('href="'+route+'"'))throw Error('Bessemer homepage tile anchor missing or duplicate: '+p);

@@ -53,7 +53,7 @@ try{
   await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
   assert.equal(await vp.locator('.qp-research-feature').count(),5);
   assert.equal(await vp.locator('.qp-finance-feature .qp-research-picture').count(),3);
-  assert.equal(await vp.locator('.qp-finance-feature .qp-community-budget-picture').count(),1);
+  assert.equal(await vp.locator('.qp-finance-feature .qp-community-civic-scene').count(),1);
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
@@ -72,7 +72,7 @@ try{
   for(const img of await vp.locator('.qp-research-picture').all()){
    const art=await img.evaluate(decodeAuditImage);assert(art.ok,'Illustration must decode '+JSON.stringify(art));
    const box=await img.boundingBox();assert(box&&box.width>0&&box.height>0&&box.x>=-2&&box.x+box.width<=width+2,'Illustration must fit '+width);
-   assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),'contain');
+   assert.equal(await img.evaluate(el=>getComputedStyle(el).objectFit),await img.evaluate(el=>el.closest('.qp-finance-feature')?'cover':'contain'));
   }
   assert(await vp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage overflow at '+width);
   await vc.close();reports.push({width,visualMaintenance:true,uniqueDestinations:8});
