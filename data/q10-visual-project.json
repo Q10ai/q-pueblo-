@@ -205,10 +205,12 @@
       "id": "subject-recreation",
       "label": "recreation",
       "motif": "whitewater-kayak",
-      "composition": "Kayaker navigating a whitewater wave",
+      "composition": "Children and teens playing soccer and basketball in a lively Pueblo-inspired public park, welcoming inclusive recreation, foothills beyond, no classroom or globe.",
       "asset": "public/assets/story-tiles/qp-dimensional-subject-recreation.webp",
       "route": "/v2/kos/recreation.html",
-      "aliases": [],
+      "aliases": [
+        "Youth activities, sports & recreation"
+      ],
       "referenceVerified": false
     },
     {
@@ -235,10 +237,12 @@
       "id": "subject-places",
       "label": "places",
       "motif": "mesa-junction-street",
-      "composition": "Mesa Junction storefront streetscape, verified reference",
+      "composition": "Welcoming Pueblo-inspired neighborhood street with pedestrians, varied homes and local storefronts; a regional community portrait, no passenger train.",
       "asset": "public/assets/story-tiles/qp-dimensional-subject-places.webp",
       "route": "/v2/kos/places.html",
-      "aliases": [],
+      "aliases": [
+        "Pueblo places & population"
+      ],
       "referenceVerified": false
     },
     {
@@ -503,7 +507,7 @@
       "id": "semantic-learning",
       "label": "Compare information",
       "motif": "semantic-optical-prisms",
-      "composition": "Optical prisms refracting the same data object into two distinct representations",
+      "composition": "Two distinct carefully lit physical representations of the same set of numeric counters, one as a bar chart and the other as proportional blocks; a clear metaphor for comparing information, no courthouse.",
       "asset": "public/assets/story-tiles/qp-dimensional-semantic-learning.webp",
       "aliases": [],
       "referenceVerified": false
@@ -548,9 +552,11 @@
       "id": "visual-connected",
       "label": "Visualize connected systems",
       "motif": "network-junction-manifold",
-      "composition": "Cross-sectional utility manifold showing interconnections",
+      "composition": "Dimensional cutaway of a Southwestern region showing interconnected roads, water lines, electrical networks and community buildings, coherent physical model, no floating neon graphic.",
       "asset": "public/assets/story-tiles/qp-dimensional-visual-connected.webp",
-      "aliases": [],
+      "aliases": [
+        "Interconnections"
+      ],
       "referenceVerified": false
     },
     {
@@ -606,9 +612,11 @@
       "id": "discovery-help",
       "label": "Find help and take part",
       "motif": "community-noticeboard",
-      "composition": "Community noticeboard with practical assistance flyers",
+      "composition": "Neighbors helping one another at a welcoming community resource center, food and practical assistance, expressive human scene, no money stacks.",
       "asset": "public/assets/story-tiles/qp-dimensional-discovery-help.webp",
-      "aliases": [],
+      "aliases": [
+        "Find help & take part"
+      ],
       "referenceVerified": false
     },
     {
@@ -633,7 +641,7 @@
       "id": "contact-correction",
       "label": "Suggest a correction",
       "motif": "proofreading-pencil",
-      "composition": "Red proofreading pencil and corrected typeset lines",
+      "composition": "A person's hand carefully reviewing a paper record with a pencil and a magnifying glass on a warm wooden desk, clear visual story of correcting information, no gavel.",
       "asset": "public/assets/story-tiles/qp-dimensional-contact-correction.webp",
       "aliases": [],
       "referenceVerified": false
@@ -642,7 +650,7 @@
       "id": "contact-topic",
       "label": "Suggest a topic or solution",
       "motif": "idea-sketchbook",
-      "composition": "Design sketchbook with geometric idea sketches",
+      "composition": "A sketchbook of community ideas, pencil and miniature physical model of a local neighborhood improvement, warm creative workspace, no produce or chile peppers.",
       "asset": "public/assets/story-tiles/qp-dimensional-contact-topic.webp",
       "aliases": [],
       "referenceVerified": false
@@ -651,7 +659,7 @@
       "id": "contact-collaborate",
       "label": "Collaborate with Q Pueblo",
       "motif": "collaboration-loom",
-      "composition": "Two collaborators weaving a shared textile on a loom",
+      "composition": "Diverse neighbors and researchers gathered around a table working on a shared regional map and notes, candid collaborative scene, no courthouse.",
       "asset": "public/assets/story-tiles/qp-dimensional-contact-collaborate.webp",
       "aliases": [],
       "referenceVerified": false
@@ -660,9 +668,11 @@
       "id": "contact-accessibility",
       "label": "Website feedback and accessibility",
       "motif": "accessible-tactile-keypad",
-      "composition": "Tactile keyboard and accessible input controls",
+      "composition": "A person using a laptop and accessible input controls with clear keyboard, magnifier and feedback note, realistic assistive design, no river reflections.",
       "asset": "public/assets/story-tiles/qp-dimensional-contact-accessibility.webp",
-      "aliases": [],
+      "aliases": [
+        "Website feedback & accessibility"
+      ],
       "referenceVerified": false
     },
     {
@@ -687,7 +697,7 @@
       "id": "heritage-stories",
       "label": "The stories beneath our city",
       "motif": "el-pueblo-adobe-excavation",
-      "composition": "El Pueblo trading post archaeological excavation and adobe layers, source referenced",
+      "composition": "Layered archaeological excavation of historic adobe foundations with carefully placed artifacts, archival photographs and a family-history album in the foreground, no repeated downtown facade.",
       "asset": "public/assets/story-tiles/qp-dimensional-heritage-stories.webp",
       "aliases": [],
       "referenceVerified": false
@@ -714,9 +724,11 @@
       "id": "atlas",
       "label": "Atlas maps",
       "motif": "atlas-contour-relief",
-      "composition": "Southern Colorado contour relief with mountain elevation bands",
+      "composition": "Dimensional relief map of Southern Colorado with layered mountain contours, river valleys, streets, an inset magnifying lens revealing an ant and celestial orbital paths above; coherent single atlas composition, no water-drop icon.",
       "asset": "public/assets/story-tiles/qp-dimensional-atlas.webp",
-      "aliases": [],
+      "aliases": [
+        "Regional Atlas — from ants to the universe"
+      ],
       "referenceVerified": false
     },
     {
@@ -726,6 +738,19 @@
       "composition": "Abstract layered intelligence architecture of sculpted metallic forms",
       "asset": "public/assets/story-tiles/qp-dimensional-q10-tools.webp",
       "aliases": [],
+      "referenceVerified": false
+    },
+    {
+      "id": "public-technology",
+      "label": "The Invisible Systems of Pueblo",
+      "motif": "municipal-technology-control-room",
+      "composition": "Dimensional painterly cutaway of municipal infrastructure, a network operations room connected to utility equipment and civic streets; tangible hardware and people, rich Southwestern lighting, no flat vector icons or charts pasted over scenery.",
+      "asset": "public/assets/story-tiles/qp-dimensional-public-technology.webp",
+      "route": "/v2/research/public-technology-observatory-2026-12-05.html",
+      "aliases": [
+        "Invisible systems of Pueblo",
+        "Technology, public money & privacy"
+      ],
       "referenceVerified": false
     }
   ],
@@ -975,5 +1000,21 @@
     "repository": "Q10ai/q10-core",
     "revision": "b37bb1ca4b861a9a9fec2c9c28ed2cacb6f816c5",
     "version": "0.1.0"
+  },
+  "repairBatches": {
+    "screenshot-2026-12-05": [
+      "contact-correction",
+      "contact-topic",
+      "contact-collaborate",
+      "contact-accessibility",
+      "semantic-learning",
+      "subject-recreation",
+      "discovery-help",
+      "heritage-stories",
+      "visual-connected",
+      "subject-places",
+      "atlas",
+      "public-technology"
+    ]
   }
 }
