@@ -71,3 +71,8 @@ Resident question → verified fact → fund or contractual distinction → scen
 ## Archive gate
 
 Story, abstract, text, source registry, packet and Council packet crosslink integrated together. This packet records evidence cutoff, not closure of the issue. Production evidence and closure must be appended separately after exact deployment. No duplicate article. Airport only.
+
+
+## December 4 production verification and NOLB disposition
+
+**Published and readback verified.** Source `54a3636b0299a7b9271d09efaa773a03cd5dd9f7` is live under OWNER_DIRECTED_RELEASE. [Production workflow](https://github.com/Q10ai/q-pueblo-/actions/runs/47482747280) succeeded; 929 files verified with zero failures, recorded 2026-12-05 05:17:38 UTC (December 4 Mountain time). [Readback artifact](https://github.com/Q10ai/q-pueblo-/actions/runs/47482747280/artifacts/15916892780); rollback `3aa82c96e45655c26a47c83c513daeb94c69ede6`. Live story and text returned HTTP 200; the source text matches the KOS authored paper exactly. AIR-10 is closed for this edition. AIR-01–AIR-09 remain open with their respective custodians and refresh triggers. The earlier pending statements are historical pre-release state. No new public content is changed by this archive receipt; no further deployment necessary. Expert-role and comprehensive literary review coverage is not independently certified; retain that as editorial improvement work, not a publication failure. No records request or separate private archive verification claimed. No twin activation.

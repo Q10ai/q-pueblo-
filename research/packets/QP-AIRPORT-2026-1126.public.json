@@ -3,7 +3,7 @@
   "id": "QP-AIRPORT-2026-1126",
   "version": "1.4.0",
   "asOf": "2026-12-04",
-  "state": "SOURCE_INTEGRATED_DEPLOYMENT_PENDING",
+  "state": "PUBLISHED_VERIFIED_DEVELOPING_RESEARCH",
   "canonical": {
     "paper": "paper:pueblo-airport-hangar-2026-11-26",
     "story": "/v2/research/pueblo-airport-hangar-2026-11-26.html",
@@ -254,10 +254,26 @@
     "AIR-06",
     "AIR-07",
     "AIR-08",
-    "AIR-09",
-    "AIR-10"
+    "AIR-09"
   ],
   "recordRequestsSubmitted": false,
   "twinActivation": false,
-  "previousCommit": "9d42921fbff66b899d20b5823714f2f4ad2fa6c7"
+  "previousCommit": "9d42921fbff66b899d20b5823714f2f4ad2fa6c7",
+  "completedEvidence": [
+    "AIR-10"
+  ],
+  "publication": {
+    "sourceCommit": "54a3636b0299a7b9271d09efaa773a03cd5dd9f7",
+    "mode": "OWNER_DIRECTED_RELEASE",
+    "workflowRun": 47482747280,
+    "readbackArtifact": 15916892780,
+    "readbackDigest": "sha256:b6dff013819950e2e7ad357da4c6415f1f9a77a3b3ce3e7a5c0165919884c7bf",
+    "rollbackCommit": "3aa82c96e45655c26a47c83c513daeb94c69ede6",
+    "verifiedFiles": 929,
+    "failures": 0,
+    "verifiedAt": "2026-12-05T05:17:38.5300991Z",
+    "liveStory": "https://qpueblo.pages.dev/v2/research/pueblo-airport-hangar-2026-11-26.html",
+    "liveDownload": "https://qpueblo.pages.dev/v2/research/pueblo-airport-hangar-2026-11-26.txt",
+    "researchOpen": true
+  }
 }
