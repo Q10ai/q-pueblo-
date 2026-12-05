@@ -72,7 +72,8 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(editorial.length>=5&&editorial.every(x=>x.sideBySide&&x.inside&&x.artWidth<=129&&x.copyWidth>100),'Research summaries retain readable copy');
  console.log('UNIFIED_TILES',width,JSON.stringify({count:tiles.length,minWidth:Math.min(...sizes),maxWidth:Math.max(...sizes)}));
  const budget=page.locator('#budget-focus .qp-finance-feature');
- assert.equal(await budget.count(),2,'Two budget cards expected');
+ assert.equal(await budget.count(),3,'City, County and community-perspective budget cards expected');
+ assert.equal(await budget.locator('a[href="/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives"]').count()+await page.locator('#budget-focus a.qp-finance-feature[href="/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives"]').count(),1,'Community-perspective entrance must be present exactly once');
  const budgetMetrics=()=>budget.evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return {ratio:t.width/b.width,inside:t.left>=b.left&&t.right<=b.right+1,height:b.height};}));
  assert((await budgetMetrics()).every(x=>x.ratio>=.53&&x.inside&&x.height<360),'Budget card text squeezed or clipped');
  // Reproduce the reported missing-art layout without depending on image-network failure.
