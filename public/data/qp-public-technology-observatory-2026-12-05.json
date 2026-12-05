@@ -156,8 +156,8 @@
       "date": "2025",
       "finding": "Annual report search excerpt identifies police and health collaboration on an unusual fentanyl increase; full report must be reopened.",
       "resolution": "Aggregate",
-      "gap": "No individual tracking established; confirm exact report context and data-sharing terms.",
-      "source": "https://www.pueblocounty.gov/public-health-department/community-health-improvement-plan",
+      "gap": "Indexed excerpt identifies collaboration; full PDF could not be reopened. No individual tracking established.",
+      "source": "https://www.pueblocounty.gov/sites/default/files/2026-02/2025CHIPAnnualReport.pdf#page=8",
       "sourceReviewed": "2026-12-05",
       "contractValue": null,
       "actualPayments": null,
@@ -398,6 +398,78 @@
       "parentCompany": null,
       "retention": null,
       "exitTerms": null
+    },
+    {
+      "id": "shotspotter",
+      "jurisdiction": "Pueblo city",
+      "entity": "Pueblo Police / SoundThinking",
+      "system": "ShotSpotter",
+      "status": "documented deployment",
+      "date": "2026-01",
+      "finding": "City reports expansion during 2025 and use in crime response.",
+      "resolution": "Acoustic event",
+      "gap": "Independent accuracy, costs and false alerts unknown.",
+      "source": "https://www.pueblo.us/m/NewsFlash/Home/Detail/4910",
+      "sourceReviewed": "2026-12-05",
+      "contractValue": null,
+      "actualPayments": null,
+      "parentCompany": null,
+      "retention": null,
+      "exitTerms": null
+    },
+    {
+      "id": "brinc",
+      "jurisdiction": "Pueblo city",
+      "entity": "Pueblo Police / SoundThinking / BRINC",
+      "system": "Drone and acoustic alert integration",
+      "status": "vendor-reported integration",
+      "date": "2026",
+      "finding": "Vendor describes integration and planned automated deployment capability.",
+      "resolution": "Event/video",
+      "gap": "Actual automation, human authorization and terms not established.",
+      "source": "https://www.soundthinking.com/blog/how-pueblo-pd-uses-shotspotter-and-brinc-drone-integration/",
+      "sourceReviewed": "2026-12-05",
+      "contractValue": null,
+      "actualPayments": null,
+      "parentCompany": null,
+      "retention": null,
+      "exitTerms": null
+    },
+    {
+      "id": "compstat",
+      "jurisdiction": "Pueblo city",
+      "entity": "Pueblo Police",
+      "system": "CompStat analytics",
+      "status": "documented use",
+      "date": "2026-01",
+      "finding": "City reports using crime statistics to guide strategy.",
+      "resolution": "Event/aggregate",
+      "gap": "Definitions, accuracy, bias controls and independent outcomes unknown.",
+      "source": "https://www.pueblo.us/m/NewsFlash/Home/Detail/4910",
+      "sourceReviewed": "2026-12-05",
+      "contractValue": null,
+      "actualPayments": null,
+      "parentCompany": null,
+      "retention": null,
+      "exitTerms": null
+    },
+    {
+      "id": "enforcement-staff",
+      "jurisdiction": "Pueblo city",
+      "entity": "City Council / Police",
+      "system": "Automated enforcement coordinator",
+      "status": "authorized (secondary report)",
+      "date": "2026-10-26",
+      "finding": "Meeting report describes a coordinator position estimated at $50,000 annually, anticipated to be supported by citation revenue.",
+      "resolution": "Administrative",
+      "gap": "Actual payroll and program revenues not established.",
+      "source": "https://coloradorecord.org/pueblo/meetings/2026-10-26-city-council-regular-session-oct-26-2026-2193a8e5-fde8-4843-a5d7-2b4d0c0c68eb",
+      "sourceReviewed": "2026-12-05",
+      "contractValue": null,
+      "actualPayments": null,
+      "parentCompany": null,
+      "retention": null,
+      "exitTerms": null
     }
   ],
   "additionalLeads": [
@@ -441,5 +513,92 @@
       "scope": "Retail analytics, telecom metadata, insurance telematics, banking identity systems and data centers; no local deployment presumed",
       "status": "unverified research lead"
     }
-  ]
+  ],
+  "relationships": [
+    {
+      "from": "CDOT",
+      "to": "Automated speed enforcement",
+      "type": "operates",
+      "evidence": [
+        "cdot-speed"
+      ]
+    },
+    {
+      "from": "City Council",
+      "to": "Obvio",
+      "type": "reported authorization",
+      "evidence": [
+        "obvio"
+      ]
+    },
+    {
+      "from": "Pueblo Police",
+      "to": "Genetec",
+      "type": "documented use",
+      "evidence": [
+        "genetec"
+      ]
+    },
+    {
+      "from": "Pueblo Police",
+      "to": "SoundThinking",
+      "type": "documented use",
+      "evidence": [
+        "shotspotter"
+      ]
+    },
+    {
+      "from": "SoundThinking",
+      "to": "BRINC",
+      "type": "vendor-reported integration",
+      "evidence": [
+        "brinc"
+      ]
+    },
+    {
+      "from": "Public health",
+      "to": "Pueblo Police",
+      "type": "reported aggregate collaboration",
+      "evidence": [
+        "health-police"
+      ]
+    },
+    {
+      "from": "Public health",
+      "to": "Biobot",
+      "type": "historical reported lab role",
+      "evidence": [
+        "biobot"
+      ]
+    },
+    {
+      "from": "Pueblo Water",
+      "to": "Badger Meter",
+      "type": "historical deployment",
+      "evidence": [
+        "water-meter"
+      ]
+    },
+    {
+      "from": "City finance",
+      "to": "Tyler",
+      "type": "historical acquisition proposal",
+      "evidence": [
+        "tyler"
+      ]
+    },
+    {
+      "from": "El Paso County Sheriff",
+      "to": "Flock",
+      "type": "discontinuation announced",
+      "evidence": [
+        "ep-flock"
+      ]
+    }
+  ],
+  "updatePolicy": {
+    "frequency": "weekly source availability; quarterly substantive human review; incident-triggered review",
+    "boundary": "No automatic factual changes, no personal data, no automatic publication",
+    "correction": "/participate.html"
+  }
 }

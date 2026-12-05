@@ -120,7 +120,7 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "e4489228de3b8465fda0c804bb1a74b44265ee5997ab7f81abcd451fc94d915d"
+      "sha256": "917ba804f4abfed8205e9fdf736f76dbcddfee7f14b65be2312cc000349c2f71"
     },
     {
       "file": "v2/library.html",
@@ -136,7 +136,7 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "7bc82d8b4a7c42032e856a1995ec20ca4c3a3eeb3bbbfe0c4f765097cd31395e"
+      "sha256": "ca8ce22ca7111fec43caeb2e7066c862ea33cca853233be45c2f0781b341ceb9"
     },
     {
       "file": "v2/now.html",
@@ -176,7 +176,7 @@
     },
     {
       "file": "v2/research/public-technology-observatory-2026-12-05.html",
-      "sha256": "cdd53035a53992b0290190de95e14b89249cf26bb2d6fd5ac76536dda2b3813c"
+      "sha256": "1001e41e468cf5ca5c508593f76cf8aed86a62a083aecbaa8ff3e740fea67052"
     }
   ]
 }
