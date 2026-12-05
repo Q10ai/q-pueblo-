@@ -53,8 +53,10 @@ try{for(const width of [360,390,768,1440,1920]){
  const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,6);
  const grid=page.locator('#resident-needs .qp-priority-subjects');
  const entrances=grid.locator(':scope > a.subject-tile');
- assert.equal(await entrances.count(),7,'Six everyday subjects plus the free resources entrance');
+ assert.equal(await entrances.count(),8,'Six everyday subjects plus free resources and cultural discovery entrances');
  assert.equal(await entrances.first().getAttribute('href'),'/v2/everyday-resources.html');
+ assert.equal(await entrances.nth(1).getAttribute('href'),'/v2/cultural-atlas.html');
+ const cultureArt=await entrances.nth(1).locator('img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
  const help=grid.locator('[data-topic="help"]');assert.equal(await help.count(),1);
  const resourceArt=entrances.first().locator('img.art');
  const decodedResourceArt=await resourceArt.evaluate(decodeAuditImage);assert(decodedResourceArt.ok&&decodedResourceArt.width>=192&&decodedResourceArt.height>=192,'Dedicated resource artwork must load: '+JSON.stringify(decodedResourceArt));
@@ -62,7 +64,7 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(actual.every(t=>Math.abs(t.w-daily[0].w)<3&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5&&!t.clipped),'Resource and everyday subject tiles must share the illustrated geometry at '+width);
  if(width<=650){
   for(let i=0;i+1<actual.length;i+=2)assert(Math.abs(actual[i].y-actual[i+1].y)<3&&actual[i+1].x>actual[i].x,'Everyday entrances must remain two across');
-  assert(actual[6].y>actual[5].y&&Math.abs(actual[6].x+actual[6].w/2-(actual[0].x+actual[1].x+actual[1].w)/2)<3,'Unpaired final tile must remain centered');
+  assert(actual[6].y>actual[5].y&&Math.abs(actual[6].y-actual[7].y)<3,'Final pair must remain aligned');
  }
  // Actual research summaries and detailed budget panels preserve their readable layouts.
  const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-research-layout')].map(e=>{

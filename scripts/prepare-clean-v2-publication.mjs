@@ -291,12 +291,53 @@ for(const [route,anchor,label] of [
 }
 if(!read('index.html').includes('id="contact-pueblo"'))throw Error('Current contact destination missing');
 projectSemanticTopicQuality({read,write});
+// Cultural discovery is an additive resident guide, not a new ranked issue or live feed.
+{
+ const atlas='/v2/cultural-atlas.html';
+ const tile='<a class="subject-tile story-entry qp-extra-entrance" href="'+atlas+'"><img class="art" src="/v2/cultural-atlas-art.svg" alt="" width="192" height="192" loading="lazy" decoding="async"><span class="tile-body"><strong class="tile-title">Discover Pueblo — art &amp; culture</strong><span class="tile-question">Find murals, sculptures, artists, neighborhood walks and cultural events.</span></span></a>';
+ for(const route of ['index.html','v2/index.html']){
+  const page=read(route);
+  const marker=/<div class="qp-priority-subjects"><a class="qp-resource-entrance[^"]*"[^>]*>[\s\S]*?<\/a>/;
+  if(!marker.test(page))throw Error('Cultural atlas resident tile anchor missing: '+route);
+  if(page.includes('href="'+atlas+'"'))throw Error('Duplicate cultural atlas entrance: '+route);
+  write(route,page.replace(marker,m=>m+tile));
+ }
+ for(const route of ['v2/community-life.html','v2/kos/culture.html','v2/read/subject-culture.html','v2/everyday-resources.html','v2/research/pueblo-living-heritage-2026-12-03.html']){
+  const page=read(route);
+  if(!page.includes('</main>'))throw Error('Cultural atlas related route missing main: '+route);
+  write(route,page.replace('</main>','<section aria-label="Discover local art"><h2>Discover Pueblo’s public art and living culture</h2><p><a href="'+atlas+'">Explore murals, artists, cultural events, neighborhood art walks and heritage sources</a>.</p></section></main>'));
+ }
+ const registry=JSON.parse(read('v2/data/qp-cultural-discovery-2026-12-04.json'));
+ const all=[...registry.records,...registry.events];
+ if(new Set(all.map(x=>x.id)).size!==all.length||all.some(x=>!x.source.startsWith('https://')||!x.title)||!read('v2/cultural-atlas.html').includes('id="contribute"'))throw Error('Cultural atlas registry failed validation');
+}
+
+// Extend the existing living heritage archive with a dated research edition, not a competing category.
+{
+ const history='/v2/research/pueblo-prohibition-history-2026-12-04.html';
+ const block='<section aria-label="Pueblo Prohibition history"><h2>Pueblo during Prohibition: the economy beneath the Steel City</h2><p>Explore legitimate businesses, organized crime, the Baxter Bridge source trail, flood recovery, labor and cultural history. Original case records remain unverified.</p><p><a href="'+history+'">Read the expanded story, research and evidence packet</a></p></section>';
+ for(const route of ['v2/research/pueblo-living-heritage-2026-12-03.html','v2/cultural-atlas.html','v2/kos/history.html','v2/read/subject-history.html','v2/economic-heritage.html','v2/kos/culture.html','v2/kos/safety.html','v2/kos/governance.html']){
+  const page=read(route);
+  if(!page.includes('</main>')||page.includes('href="'+history+'"'))throw Error('Historical research integration anchor missing or duplicate: '+route);
+  write(route,page.replace('</main>',block+'</main>'));
+ }
+ const packet=JSON.parse(read('v2/data/qp-pueblo-prohibition-2026-12-04.json'));
+ for(const field of ['claims','sources','lanes','gaps']){
+  const items=packet[field];
+  if(!Array.isArray(items)||new Set(items.map(x=>x.id)).size!==items.length)throw Error('Historical packet identity check: '+field);
+ }
+ const ids=new Set(packet.sources.map(x=>x.id));
+ if(packet.sources.some(x=>!x.url.startsWith('https://'))||[...packet.claims,...packet.lanes,...packet.gaps].some(x=>(x.sources||x.sourceIds).some(id=>!ids.has(id))))throw Error('Historical packet source closure');
+}
+
 // Index the public resident resource guides from their exact staged readings.
 // Do not conflate source directory entries, services, or provider identities.
 {
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ['v2/research/pueblo-prohibition-history-2026-12-04.html','Pueblo during Prohibition: the economy beneath the Steel City','2026-12-04','Developing historical research; original court records not retrieved'],
+  ['v2/cultural-atlas.html','Discover Pueblo: art, culture and living heritage','2026-12-04','Source-linked cultural discovery edition; not a complete inventory or live calendar'],
   ['v2/research/public-asset-intelligence-2026-12-04.html','Public buildings, property taxes and lifecycle costs','2026-12-04','Dated research candidate; costs and tax incidence not fully reconciled'],
   ['v2/community-life.html','Things to do, eat, see and create in Pueblo','2026-12-03','Dated organizer-linked directory; not a live calendar'],
   ['v2/everyday-resources.html','Enjoy, learn, find help and connect in Pueblo','2026-12-03','Initial living resource guide; check provider terms, hours and availability'],

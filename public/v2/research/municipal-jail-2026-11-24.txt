@@ -296,3 +296,53 @@ City Clerk/Attorney: IGA, offense schedule, roll call and charter interpretation
 - D19: Colorado Supreme Court 2025 CO 64 — https://www.coloradojudicial.gov/system/files/opinions-2025-12/24SA276_24SA308_24SA309.pdf
 
 Review target 2026-12-15 or on material change. No automated monitoring or independent local audit claimed.
+
+
+## December 4 leadership, detention and treatment evidence amendment
+
+December 4 evidence amendment: original Charter, certified canvass and patrol report visually checked; City offense and citation measures separately verified. The community questions are integrated as a nonpartisan institutional assessment, with legal, clinical, cost, leadership and records boundaries. No signed IGA, independent local endorsement or personal misconduct finding.
+
+### What the community is asking
+
+Residents question whether municipal booking expansion is justified, whether transition cooperation is adequate, how police leadership is evaluated, whether technology procurement works, and whether civil treatment capacity or diversion would produce better outcomes. This is a qualitative community perspective, not a poll or a finding of personal misconduct. The administration's concerns about repeat offending and victim protection and the sheriff-elect's request to review inherited obligations both deserve examination. The December 1 press conference followed the November 23 postponement. No signed IGA or final offense schedule obtained. [E10]
+
+### Who has authority?
+
+Charter 3-5(e) allows Council investigation of official acts and subpoenas; 3-5(h) restricts interference in executive removals. Sections 4-4(b), 4-5 and 4-7 assign removal and appointment principally to the mayor, with written reasons for department-head suspension or dismissal, personnel protections where applicable and confirmation of appointments. The deputy mayor is a cabinet member serving at the mayor's pleasure; holding both roles is not itself unlawful under the Charter. A direct Council firing vote is not the ordinary removal mechanism. A national recruitment exercise is a hypothetical lawful option only if authorized; no vacancy or recruitment is asserted. [E1]
+
+### Sheriff transition and comparable performance
+
+The November 24 certified canvass records Allen Medina 33,474 and Leroy Mora 33,129 (66,603 candidate votes; margin 345; 50.26% and 49.74%). Incoming authority starts at the legally effective transition, not election night; January 12 and January 25 remain reported transition and consideration dates. The 2024 Sheriff report's patrol calls declined from approximately 36,378 to 33,232, 8.65%; criminal calls fell 4.59%. The City reports 2025 Part One crime down 5%, homicide down 35%, aggravated assault up 4% (827 to 857). Calls and offenses, years and jurisdictions differ. No causal attribution to either leader. [E2,E3,E4]
+
+### Parks, youth and proportionate accountability
+
+City-reported 2025 park-curfew citations rose 135%, loitering 22%, minor loitering after curfew 8%; these are enforcement counts, not incidence or jail admissions. Section 11-1-103 bars a jail sentence for a Class 1 offense committed under age 18 and provides alternatives; Colorado juvenile confinement restrictions also apply. Age 18–19 is not the same legal category. The IGA offense schedule must be obtained before stating parks offenses are included, concealed or eligible for booking. Distinguish accusation, arrest, pretrial detention, conviction, sentence and lawful release; equivalent state offenses require penalty comparison under 2025 CO 64. [E4,E5,E15]
+
+### Independent evidence and treatment capacity
+
+Aizer/Doyle study marginal juvenile incarceration and find adverse education and adult-incarceration outcomes; Heaton/Mayson/Stevenson examine downstream misdemeanor pretrial detention effects in Harris County. Rochester FACT randomized 70 eligible participants and reported fewer mean jail days (21.5 versus 43.5), convictions (0.4 versus 0.9) and more treatment engagement; this is a small, selected sample, not a universal crime-reduction estimate. Denver STAR estimated a 34% reduction in targeted recorded low-level offenses in the evaluated pilot, not an all-crime effect. Colorado describes Pueblo's hospital as 516 beds in total; this is not the number of staffed or available civil beds. Obtain monthly funded, staffed, occupied, civil and forensic beds; wait times, transfers, admissions criteria, crisis stabilization and discharge continuity. Mental illness is not synonymous with violence. [E6–E9,E13,E14]
+
+### Financial scenarios and independent review
+
+Retain the existing simulator and competing reported $75, $77.16 and $83.47 rates. At 30 beds full-year use the housing-only range is $821,250–$913,996.50; at $77.16, $844,902. Rates and occupied/reserved terms are not verified. Test diversion, targeted enforcement, crisis response and hybrid models against lawful service floors, court access, victim harm, recurrence, staffing and consolidated regional resource cost; do not count intergovernmental transfers twice. PERF, DOJ COPS and independent municipal counsel/CPA/clinical and community reviewers are possible external sources, not retained reviewers or endorsements. [E11,E12]
+
+### LL and RX: leadership and public accountability
+
+Proposed transparent scorecard weights: crime and victim outcomes 20%, officer safety and retention 20%, rights and civil liability 20%, trust 15%, fiscal stewardship 10%, prevention/diversion 10%, interagency cooperation 5%. Apply equivalent definitions and jurisdiction-adjusted outcomes; no leader scored. Request actual IGA and every exhibit/version, legal offense matrix, certified votes and appointments, aggregate staffing and injury reviews, court dockets and judgments/settlements with denominators, surveillance invoices and performance evidence, civil capacity series and independent policy assessments. Distinguish lawsuits filed, resolved, dismissed, settled and adjudicated; no personal motive, responsibility for deaths, hidden clause or lawsuit-loss count established. Offer right of response. No request submitted or independent local review obtained. Reopen on contract, adoption, transition, or new evidence.
+
+### Source register
+- E1: City Charter, C-14, C-18 and C-19, visually checked — https://www.pueblo.us/DocumentCenter/View/21743/CityCharter
+- E2: November 24 certified election canvass, page 7, visually checked — https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Official%20Results%20-%20Canvass_0.pdf
+- E3: 2024 Sheriff's Accountability Report, PDF page 3, visually checked — https://www.pueblosheriff.com/Archive.aspx?ADID=5493
+- E4: City police 2025 statistics, official release — https://www.pueblo.us/m/newsflash/home/detail/4910
+- E5: Municipal General Offense Code, section 11-1-103 — https://library.municode.com/co/pueblo/codes/code_of_ordinances?nodeId=TITXIPORE_CH1GEOFCO
+- E6: Aizer and Doyle, juvenile incarceration (2015) — https://doi.org/10.1093/QJE/QJV003
+- E7: Heaton, Mayson and Stevenson, misdemeanor pretrial detention (2017) — https://www.law.virginia.edu/scholarship/publication/megan-t-stevenson/944941
+- E8: Lamberti et al., Rochester FACT randomized trial (2017) — https://pubmed.ncbi.nlm.nih.gov/28566028/
+- E9: Colorado civil and forensic mental health transparency — https://cdhs.colorado.gov/ocfmh-transparency
+- E10: December 1 press conference, attributed reporting — https://krdo.com/news/2026/12/01/city-of-pueblo-holds-press-conference-following-postponed-vote-to-jail-low-level-criminal-offenders-2/
+- E11: Police Executive Research Forum, possible independent review — https://www.policeforum.org/
+- E12: DOJ COPS collaborative reform, technical assistance — https://cops.usdoj.gov/criprogram
+- E13: Denver STAR evaluation (2022) — https://pmc.ncbi.nlm.nih.gov/articles/PMC9176742/
+- E14: Colorado Mental Health Hospital in Pueblo, state facility description — https://cdhs.colorado.gov/CMHHIP
+- E15: Colorado Supreme Court 2025 CO 64, retained legal source — https://www.coloradojudicial.gov/system/files/opinions-2025-12/24SA276_24SA308_24SA309.pdf
