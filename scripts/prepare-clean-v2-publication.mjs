@@ -330,12 +330,33 @@ projectSemanticTopicQuality({read,write});
  if(packet.sources.some(x=>!x.url.startsWith('https://'))||[...packet.claims,...packet.lanes,...packet.gaps].some(x=>(x.sources||x.sourceIds).some(id=>!ids.has(id))))throw Error('Historical packet source closure');
 }
 
+// Bessemer: active resident research, not a ranked issue or approved development.
+{
+ const route='/v2/research/bessemer-creativity-hub.html';
+ const data='/data/qp-bessemer-creativity-hub-2026-11-30.json';
+ const packet=JSON.parse(read(data.slice(1)));
+ if(packet.id!=='QP-CD-BESSEMER-ARTS-20261130'||packet.status!=='community_proposal_unapproved'||!read(route.slice(1)).includes('id="connections"'))throw Error('Bessemer proposal evidence boundary missing');
+ const tile='<a class="subject-tile story-entry qp-extra-entrance" href="'+route+'"><span class="tile-body"><strong class="tile-title">Bessemer Creativity Hub</strong><span class="tile-question">Could a historic neighborhood building support artists, youth and local enterprise? Explore the community proposal.</span></span></a>';
+ for(const p of ['index.html','v2/index.html']){
+  const page=read(p),marker=/<a class="subject-tile story-entry qp-extra-entrance" href="\/v2\/cultural-atlas\.html">[\s\S]*?<\/a>/;
+  if(!marker.test(page)||page.includes('href="'+route+'"'))throw Error('Bessemer homepage tile anchor missing or duplicate: '+p);
+  write(p,page.replace(marker,m=>m+tile));
+ }
+ const block='<section aria-label="Bessemer neighborhood creative economy"><h2>Bessemer Creativity Hub</h2><p>A community-originated proposal for the Swartz Building, linked to neighborhood access, historic preservation, public finance, youth learning and environmental feasibility. This is not an approved development or live Twin observation.</p><p><a href="'+route+'">Read the proposal, evidence, illustrative operating costs and connected research</a>.</p></section>';
+ for(const p of ['v2/cultural-atlas.html','v2/community-life.html','v2/kos/culture.html','v2/read/subject-culture.html','v2/read/subject-housing.html','v2/read/subject-money.html','v2/read/subject-education.html','twin.html','museums-culture.html','bessemer-creativity-hub.html']){
+  const page=read(p);
+  if(!page.includes('</main>'))throw Error('Bessemer navigation anchor missing: '+p);
+  if(!page.includes('href="'+route+'"'))write(p,page.replace('</main>',block+'</main>'));
+ }
+}
+
 // Index the public resident resource guides from their exact staged readings.
 // Do not conflate source directory entries, services, or provider identities.
 {
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ['v2/research/bessemer-creativity-hub.html','Bessemer Creativity Hub — Swartz Building and neighborhood revitalization','2026-11-30','Community-originated proposal; no property control, funding or development approval established'],
   ['v2/research/authorization-integrity-2026-12-04.html','When security interrupts legitimate work','2026-12-04','Source-linked public education; not a live security audit'],
   ['v2/research/pueblo-prohibition-history-2026-12-04.html','Pueblo during Prohibition: the economy beneath the Steel City','2026-12-04','Developing historical research; original court records not retrieved'],
   ['v2/cultural-atlas.html','Discover Pueblo: art, culture and living heritage','2026-12-04','Source-linked cultural discovery edition; not a complete inventory or live calendar'],
