@@ -336,6 +336,7 @@ projectSemanticTopicQuality({read,write});
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ['v2/research/authorization-integrity-2026-12-04.html','When security interrupts legitimate work','2026-12-04','Source-linked public education; not a live security audit'],
   ['v2/research/pueblo-prohibition-history-2026-12-04.html','Pueblo during Prohibition: the economy beneath the Steel City','2026-12-04','Developing historical research; original court records not retrieved'],
   ['v2/cultural-atlas.html','Discover Pueblo: art, culture and living heritage','2026-12-04','Source-linked cultural discovery edition; not a complete inventory or live calendar'],
   ['v2/research/public-asset-intelligence-2026-12-04.html','Public buildings, property taxes and lifecycle costs','2026-12-04','Dated research candidate; costs and tax incidence not fully reconciled'],
