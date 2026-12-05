@@ -95,5 +95,673 @@
     }
   ],
   "master": "Original source master preserved in private Q10 Drive for provenance; public build uses nine separate optimized WebP images.",
-  "limitations": "Nine replacement scenes, not all legacy artwork. The remaining old sheet cells are clipped individually; their low source resolution and repeated motifs require separate replacement. No aesthetic certification until rendered review."
+  "limitations": "Nine replacement scenes, not all legacy artwork. The remaining old sheet cells are clipped individually; their low source resolution and repeated motifs require separate replacement. No aesthetic certification until rendered review.",
+  "currentDirective": {
+    "date": "2026-12-05",
+    "status": "owner-approved-style-direction; replacements pending; no artistic acceptance claimed",
+    "reference": {
+      "repositoryPath": "public/assets/q-pueblo-approved-logo.jpg",
+      "blob": "aefc8088d45b2c4fff8a26e10d46aad714bb21b5",
+      "ownerApprovedConversationConcept": "Latest vivid stylized painterly preview; concept only, not a crop source"
+    },
+    "styleDNA": {
+      "medium": "Dimensional Southwestern mural illustration between realistic rendering and flat graphic art; sculpted forms, layered foreground/middle/background, crisp silhouettes, luminous rim lights, rich painterly texture",
+      "palette": [
+        "metallic teal",
+        "molten gold",
+        "deep navy",
+        "violet shadow",
+        "saturated terracotta",
+        "chile red",
+        "turquoise"
+      ],
+      "composition": "Distinct focal subject, camera angle and scene structure for every distinct entrance. The courthouse, Arkansas River, Riverwalk, mountains and steel heritage are legitimate recurring local motifs, not a license for duplicate compositions or recolored domes.",
+      "exclude": [
+        "photorealism",
+        "flat cartoons",
+        "generic stock imagery",
+        "sprite sheets",
+        "enlarged thumbnails",
+        "recolored duplicates",
+        "baked-in titles or borders",
+        "invented documentary depictions"
+      ],
+      "masters": {
+        "nativeSquare": [
+          1024,
+          1024
+        ],
+        "noUpscaling": true,
+        "delivery": "optimized WebP derivatives with responsive sizing; preserve master provenance",
+        "text": "Existing HTML remains the accessible title and question; no baked-in text"
+      }
+    },
+    "inventory": {
+      "status": "source-backed homepage planning inventory; rendered audit must reconcile additional and overlapping placements site-wide",
+      "minimumWorkItems": 73,
+      "items": [
+        {
+          "id": "subject-now",
+          "category": "subject",
+          "label": "now",
+          "route": "/v2/kos/now.html",
+          "composition": "Riverwalk from a low waterside angle with a luminous compass and changing seasons",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-now.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-governance",
+          "category": "subject",
+          "label": "governance",
+          "route": "/v2/kos/governance.html",
+          "composition": "Recognizable Pueblo County courthouse, faithful dome color, public decision-making details",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-governance.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-ai",
+          "category": "subject",
+          "label": "ai",
+          "route": "/v2/kos/ai.html",
+          "composition": "Creative fabrication lab with sculpted robotic arm and students' hands, no repeated downtown view",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-ai.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-energy",
+          "category": "subject",
+          "label": "energy",
+          "route": "/v2/kos/energy.html",
+          "composition": "Electrical transmission and glowing transformers against twilight plains",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-energy.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-money",
+          "category": "subject",
+          "label": "money",
+          "route": "/v2/kos/money.html",
+          "composition": "Macro composition of ledger, layered coins and an illuminated financial flow",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-money.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-water",
+          "category": "subject",
+          "label": "water",
+          "route": "/v2/kos/water.html",
+          "composition": "Pueblo Reservoir, blue water and sculpted spillway against dry ridges",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-water.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-help",
+          "category": "subject",
+          "label": "help",
+          "route": "/v2/kos/help.html",
+          "composition": "Open welcoming resource center doorway, helping hands and accessible services",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-help.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-economy",
+          "category": "subject",
+          "label": "economy",
+          "route": "/v2/kos/economy.html",
+          "composition": "Industrial workshop, skilled trades and glowing molten steel",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-economy.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-housing",
+          "category": "subject",
+          "label": "housing",
+          "route": "/v2/kos/housing.html",
+          "composition": "Bessemer residential block, porches and a family moving into a home",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-housing.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-healthcare",
+          "category": "subject",
+          "label": "healthcare",
+          "route": "/v2/kos/healthcare.html",
+          "composition": "Human-centered healthcare clinic with sculptural medical instruments",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-healthcare.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-social",
+          "category": "subject",
+          "label": "social",
+          "route": "/v2/kos/social.html",
+          "composition": "Multigenerational neighbors at a shaded neighborhood gathering",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-social.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-education",
+          "category": "subject",
+          "label": "education",
+          "route": "/v2/kos/education.html",
+          "composition": "Student exploring a tactile science model in a classroom",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-education.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-safety",
+          "category": "subject",
+          "label": "safety",
+          "route": "/v2/kos/safety.html",
+          "composition": "Emergency responders at a street intersection, no police portrait reuse",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-safety.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-law",
+          "category": "subject",
+          "label": "law",
+          "route": "/v2/kos/law.html",
+          "composition": "Bronze scales, legal volume and a sharply lit courthouse interior",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-law.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-infrastructure",
+          "category": "subject",
+          "label": "infrastructure",
+          "route": "/v2/kos/infrastructure.html",
+          "composition": "Road crew and engineering cross-section of water mains and paving",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-infrastructure.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-agriculture",
+          "category": "subject",
+          "label": "agriculture",
+          "route": "/v2/kos/agriculture.html",
+          "composition": "Pueblo chile harvest, rows of peppers, irrigation and farm workers",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-agriculture.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-environment",
+          "category": "subject",
+          "label": "environment",
+          "route": "/v2/kos/environment.html",
+          "composition": "Arkansas River cottonwoods, native wildlife and prairie habitat",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-environment.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-state-federal",
+          "category": "subject",
+          "label": "state-federal",
+          "route": "/v2/kos/state-federal.html",
+          "composition": "Interlocking state and federal institutional layers, Colorado landscape and official papers",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-state-federal.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-recreation",
+          "category": "subject",
+          "label": "recreation",
+          "route": "/v2/kos/recreation.html",
+          "composition": "Kayaker, bike trail and foothill terrain in an action composition",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-recreation.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-culture",
+          "category": "subject",
+          "label": "culture",
+          "route": "/v2/kos/culture.html",
+          "composition": "Local artist working on a vibrant Pueblo mural in an arts studio",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-culture.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-history",
+          "category": "subject",
+          "label": "history",
+          "route": "/v2/kos/history.html",
+          "composition": "Historical rail depot with layered archival objects and tracks",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-history.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-places",
+          "category": "subject",
+          "label": "places",
+          "route": "/v2/kos/places.html",
+          "composition": "Distinct Pueblo neighborhood street and wayfinding landmarks",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-places.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-media",
+          "category": "subject",
+          "label": "media",
+          "route": "/v2/kos/media.html",
+          "composition": "Local newsroom, printing press, radio microphone and open records",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-media.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-solutions",
+          "category": "subject",
+          "label": "solutions",
+          "route": "/v2/kos/solutions.html",
+          "composition": "Hands building a tangible regional planning model, collaborative design",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-solutions.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-ai-rights",
+          "category": "subject",
+          "label": "ai-rights",
+          "route": "/v2/kos/ai-rights.html",
+          "composition": "Privacy shield, human silhouette and accountable digital decision pathways",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-ai-rights.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "subject-kos",
+          "category": "subject",
+          "label": "kos",
+          "route": "/v2/kos/kos.html",
+          "composition": "Luminous layered open books and knowledge connections, not stock laptop art",
+          "asset": "public/assets/story-tiles/qp-dimensional-subject-kos.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-public-trust-transition-2027",
+          "category": "regional priority",
+          "label": "Can residents trust Pueblo's government decisions and spending?",
+          "route": "/v2/now.html#issue-public-trust-transition-2027",
+          "composition": "Public testimony at a civic meeting, microphone foreground, no courthouse exterior",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-public-trust-transition-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-regional-jobs-coordination-2027",
+          "category": "regional priority",
+          "label": "Pueblo at the Crossroads: budgets, land and the data-center opportunity",
+          "route": "/v2/research/data-centers-2026-11-30.html",
+          "composition": "Data center infrastructure alongside local industrial trades, distinct low-angle composition",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-regional-jobs-coordination-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-sheriff-staffing-2027",
+          "category": "regional priority",
+          "label": "County debt, layoffs and public safety",
+          "route": "/v2/research/county-fiscal-workforce-2026-12-04.html",
+          "composition": "Dispatch center and staffing roster, balanced human and operational focus",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-sheriff-staffing-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-county-budget-2027",
+          "category": "regional priority",
+          "label": "Pueblo County's 2027 budget: what will actually be funded?",
+          "route": "/v2/research/county-fiscal-workforce-2026-12-04.html",
+          "composition": "County facilities, rural roads and public-service allocation on a sculptural county map",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-county-budget-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-city-budget-2027",
+          "category": "regional priority",
+          "label": "Pueblo City's 2027 budget: services, staffing and projects",
+          "route": "/v2/now.html#issue-city-budget-2027",
+          "composition": "Municipal bus, park improvements and street repair, street-level composition",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-city-budget-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-energy-rate-2027",
+          "category": "regional priority",
+          "label": "Black Hills electric rates: hearing now, 2027 decision ahead",
+          "route": "/v2/research/black-hills-energy-2026-12-04.html",
+          "composition": "Household electric meter and power lines viewed through dimensional forms",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-energy-rate-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-medicaid-2027",
+          "category": "regional priority",
+          "label": "Medicaid changes begin affecting some adults in 2027",
+          "route": "/v2/now.html#issue-medicaid-2027",
+          "composition": "Family and clinic intake consultation with a simple document motif",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-medicaid-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-csac-2027",
+          "category": "regional priority",
+          "label": "Which Pueblo nonprofits will receive support in 2027?",
+          "route": "/v2/now.html#issue-csac-2027",
+          "composition": "Community nonprofit volunteers preparing food and neighborhood services",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-csac-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-pueblo-west-infrastructure-2027",
+          "category": "regional priority",
+          "label": "Pueblo West's 2027 water, wastewater and road decisions",
+          "route": "/v2/now.html#issue-pueblo-west-infrastructure-2027",
+          "composition": "Water tank, road construction and wastewater pipes in open prairie",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-pueblo-west-infrastructure-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "priority-ai-records-transition-2027",
+          "category": "regional priority",
+          "label": "The hidden cost of public information: can Pueblo move into the AI era without losing truth or access?",
+          "route": "/v2/now.html#issue-ai-records-transition-2027",
+          "composition": "Archive drawers transforming into organized illuminated digital records",
+          "asset": "public/assets/story-tiles/qp-dimensional-priority-ai-records-transition-2027.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "budget-county",
+          "category": "additional entrance",
+          "label": "County budget",
+          "composition": "County planning desk with funding allocations and service icons, no dome variation",
+          "asset": "public/assets/story-tiles/qp-dimensional-budget-county.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "budget-city",
+          "category": "additional entrance",
+          "label": "City budget",
+          "composition": "Distinct municipal architecture with public works equipment and street lighting",
+          "asset": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "budget-public-voices",
+          "category": "additional entrance",
+          "label": "Pueblo Speaks: public accountability",
+          "composition": "Residents at a microphone, different viewpoint and cast from civic meeting",
+          "asset": "public/assets/story-tiles/qp-dimensional-budget-public-voices.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "ecoasis",
+          "category": "additional entrance",
+          "label": "Ecoasis",
+          "composition": "Conceptual closed-loop agri-industrial park, greenhouse rows, water recovery and processing infrastructure; not Little Leaf or battery storage",
+          "asset": "public/assets/story-tiles/qp-dimensional-ecoasis.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "shared-regional-resources",
+          "category": "additional entrance",
+          "label": "Shared regional resources",
+          "composition": "Regional junction of water, rail, freight and utility routes, aerial relief",
+          "asset": "public/assets/story-tiles/qp-dimensional-shared-regional-resources.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "sheriff-workforce",
+          "category": "additional entrance",
+          "label": "Sheriff staffing",
+          "composition": "Shift briefing and workforce scheduling, not duplicated dispatch scene",
+          "asset": "public/assets/story-tiles/qp-dimensional-sheriff-workforce.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "free-resources",
+          "category": "additional entrance",
+          "label": "Free and affordable resources",
+          "composition": "Library shelves, free classes and a welcoming resource exchange",
+          "asset": "public/assets/story-tiles/qp-dimensional-free-resources.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "cultural-discovery",
+          "category": "additional entrance",
+          "label": "Cultural discovery",
+          "composition": "Colorful public mural, performance and local crafts",
+          "asset": "public/assets/story-tiles/qp-dimensional-cultural-discovery.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "bessemer-creativity",
+          "category": "additional entrance",
+          "label": "Bessemer creativity hub",
+          "composition": "Adaptive reuse of industrial brick building as an artist workshop",
+          "asset": "public/assets/story-tiles/qp-dimensional-bessemer-creativity.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "ai-safety",
+          "category": "additional entrance",
+          "label": "AI safety for every person",
+          "composition": "A family learning digital safety with a luminous shield and accessible devices",
+          "asset": "public/assets/story-tiles/qp-dimensional-ai-safety.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "airport-leases",
+          "category": "additional entrance",
+          "label": "Pueblo airport leases",
+          "composition": "Small aircraft outside open hangars, high-plains airfield, no false exact landmark claims",
+          "asset": "public/assets/story-tiles/qp-dimensional-airport-leases.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "county-recovery",
+          "category": "additional entrance",
+          "label": "County financial recovery",
+          "composition": "Maintenance worker repairing infrastructure beside a layered planning chart, not public budget scene",
+          "asset": "public/assets/story-tiles/qp-dimensional-county-recovery.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "semantic-learning",
+          "category": "additional entrance",
+          "label": "Compare information",
+          "composition": "Two different representations of one piece of information, optical sculpture and records",
+          "asset": "public/assets/story-tiles/qp-dimensional-semantic-learning.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "economic-heritage",
+          "category": "additional entrance",
+          "label": "Economic heritage",
+          "composition": "Steel mill history, historic workers and rail equipment in layered relief",
+          "asset": "public/assets/story-tiles/qp-dimensional-economic-heritage.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "contracts",
+          "category": "additional entrance",
+          "label": "Contracts and public assets",
+          "composition": "Open contract pages, keys and public buildings in sculptural still life",
+          "asset": "public/assets/story-tiles/qp-dimensional-contracts.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "visual-money",
+          "category": "additional entrance",
+          "label": "Visualize public money",
+          "composition": "Dimensional flow of revenue into public services",
+          "asset": "public/assets/story-tiles/qp-dimensional-visual-money.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "visual-decisions",
+          "category": "additional entrance",
+          "label": "Visualize decisions",
+          "composition": "Branching decision tree emerging from civic records",
+          "asset": "public/assets/story-tiles/qp-dimensional-visual-decisions.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "visual-connected",
+          "category": "additional entrance",
+          "label": "Visualize connected systems",
+          "composition": "Intersecting water, transport and power network relief",
+          "asset": "public/assets/story-tiles/qp-dimensional-visual-connected.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "visual-sources",
+          "category": "additional entrance",
+          "label": "Compare source coverage",
+          "composition": "Layered original documents and evidence comparison lens",
+          "asset": "public/assets/story-tiles/qp-dimensional-visual-sources.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "discovery-market",
+          "category": "additional entrance",
+          "label": "Things to do, eat, see and create",
+          "composition": "Outdoor food and artisan market, vibrant dimensional chile and ceramics motifs",
+          "asset": "public/assets/story-tiles/qp-dimensional-discovery-market.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "discovery-learning",
+          "category": "additional entrance",
+          "label": "Learn and play",
+          "composition": "Hands-on puzzle table and layered learning objects",
+          "asset": "public/assets/story-tiles/qp-dimensional-discovery-learning.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "discovery-twin",
+          "category": "additional entrance",
+          "label": "Connected Twin",
+          "composition": "Isometric regional model with interconnected visible infrastructure",
+          "asset": "public/assets/story-tiles/qp-dimensional-discovery-twin.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "discovery-entities",
+          "category": "additional entrance",
+          "label": "Regional entities and roles",
+          "composition": "Different public service institutions arranged as a civic network, no recurring face",
+          "asset": "public/assets/story-tiles/qp-dimensional-discovery-entities.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "discovery-help",
+          "category": "additional entrance",
+          "label": "Find help and take part",
+          "composition": "Community noticeboard and people exchanging practical support",
+          "asset": "public/assets/story-tiles/qp-dimensional-discovery-help.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "contact-information",
+          "category": "additional entrance",
+          "label": "Ask for more information",
+          "composition": "Open envelope and magnifying glass over regional records",
+          "asset": "public/assets/story-tiles/qp-dimensional-contact-information.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "contact-contribute",
+          "category": "additional entrance",
+          "label": "Contribute information",
+          "composition": "Hands passing an archival document into a shared collection",
+          "asset": "public/assets/story-tiles/qp-dimensional-contact-contribute.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "contact-correction",
+          "category": "additional entrance",
+          "label": "Suggest a correction",
+          "composition": "Pen marking an annotated source page",
+          "asset": "public/assets/story-tiles/qp-dimensional-contact-correction.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "contact-topic",
+          "category": "additional entrance",
+          "label": "Suggest a topic or solution",
+          "composition": "Idea sketch and sculpted lightbulb at a workbench",
+          "asset": "public/assets/story-tiles/qp-dimensional-contact-topic.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "contact-collaborate",
+          "category": "additional entrance",
+          "label": "Collaborate with Q Pueblo",
+          "composition": "Interlocking creative tools and hands building a shared model",
+          "asset": "public/assets/story-tiles/qp-dimensional-contact-collaborate.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "contact-accessibility",
+          "category": "additional entrance",
+          "label": "Website feedback and accessibility",
+          "composition": "Accessible device interface, keyboard and tactile controls",
+          "asset": "public/assets/story-tiles/qp-dimensional-contact-accessibility.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "news-pulse",
+          "category": "additional entrance",
+          "label": "Regional news and Pulse of the People",
+          "composition": "Street-level interview with an independent cast and microphone",
+          "asset": "public/assets/story-tiles/qp-dimensional-news-pulse.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "news-media",
+          "category": "additional entrance",
+          "label": "News, media and information infrastructure",
+          "composition": "Broadcast microphone and layered newsroom screens, no repeated interview",
+          "asset": "public/assets/story-tiles/qp-dimensional-news-media.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "heritage-stories",
+          "category": "additional entrance",
+          "label": "The stories beneath our city",
+          "composition": "Layered historical artifacts and underground urban foundations",
+          "asset": "public/assets/story-tiles/qp-dimensional-heritage-stories.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "heritage-atlas",
+          "category": "additional entrance",
+          "label": "Historical Atlas maps",
+          "composition": "Unfolded historical map with dimensional relief and archival landmarks",
+          "asset": "public/assets/story-tiles/qp-dimensional-heritage-atlas.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "aspen-recovery",
+          "category": "additional entrance",
+          "label": "Aspen recovery",
+          "composition": "Fire-affected forest transitioning to regenerating foothills, conceptual",
+          "asset": "public/assets/story-tiles/qp-dimensional-aspen-recovery.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "atlas",
+          "category": "additional entrance",
+          "label": "Atlas maps",
+          "composition": "Topographic relief of Southern Colorado with a prominent river network",
+          "asset": "public/assets/story-tiles/qp-dimensional-atlas.webp",
+          "status": "pending-original-art"
+        },
+        {
+          "id": "q10-tools",
+          "category": "additional entrance",
+          "label": "Q10ASI tools and custom builds",
+          "composition": "Abstract luminous layered intelligence architecture with teal-gold metallic edges, no generic laptop or fabricated logo",
+          "asset": "public/assets/story-tiles/qp-dimensional-q10-tools.webp",
+          "status": "pending-original-art"
+        }
+      ]
+    },
+    "publication": "Preserve existing research, route identity, approved header, layout and current live checkpoint. Do not publish an incomplete artwork migration as complete. Require actual rendered visual inspection and duplicate review; technical file verification alone is not artistic approval."
+  }
 }
