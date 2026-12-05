@@ -24,6 +24,7 @@ export function guidedQuestions(topic=''){
   direct('What does the 2027 city budget mean?','/year-end-06-city-budget.html#qp-city-budget-findings'),
   direct('What is happening with the county budget?','/v2/research/county-budget-recovery-2026.html'),
   direct('What is happening with county debt, layoffs and public safety?','/v2/research/county-fiscal-workforce-2026-12-04.html'),
+  direct('Can displaced county sheriff deputies apply to Pueblo police?','/v2/research/county-fiscal-workforce-2026-12-04.html#deputy-recruitment-20261204'),
   direct('Why are property taxes rising while county services are cut?','/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives'),
   direct('Where did marijuana taxes go and what are residents asking about county debt?','/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives'),
   direct('What are the municipal jail costs and options?','/municipal-jail-community-safety.html'),
