@@ -57,3 +57,12 @@ test('nested visual preview is replaced intact without touching the destination 
  assert.ok(!out.includes('qp-scene-crop'));
  assert.ok(out.includes('viewBox="0 0 10 10"'));
 });
+
+test('all owner-marked screenshots map to exactly 25 distinct existing asset slots',()=>{
+ const ids=project.repairBatches['screenshot-2026-12-05-all'];
+ const jobs=plan(project,{batch:'screenshot-2026-12-05-all'});
+ assert.equal(ids.length,25);
+ assert.deepEqual(jobs.map(j=>j.id),ids);
+ assert.equal(new Set(jobs.map(j=>j.asset)).size,25);
+ assert.ok(jobs.every(j=>j.prompt.length<=1000));
+});
