@@ -6,7 +6,7 @@ What happened
 County commissioners confirmed layoffs December 4; the union reports 22 active full-time patrol and detention posts targeted and proposes $1.775M concessions plus a $1.48M framework. These are not realized savings, and countywide final counts and dates remain open. The December 10 budget adoption hearing is the next decision point; check the official calendar before attending. The municipal detention proposal and actual adopted staffing plan are separate decisions.
 
 Abstract
-This living research amendment examines county budget stress, capital financing, debt controls, employee retention, service continuity and municipal detention. It reconciles dated preliminary and historical audited financial data with December 3–4 reporting, distinguishes commitments from actual spending and bargaining offers from booked savings, and proposes service-constrained fiscal recovery. It does not establish insolvency, individual misconduct, final construction costs or verified service degradation.
+This living research amendment examines county budget stress, capital financing, debt controls, employee retention, cross-jurisdiction recruitment, service continuity and municipal detention. It reconciles dated preliminary and historical audited financial data with December 3–4 reporting, distinguishes commitments from actual spending and bargaining offers from booked savings, and proposes service-constrained fiscal recovery. It does not establish insolvency, individual misconduct, final construction costs or verified service degradation.
 
 Financial baseline and source discrepancies
 The preliminary General Fund reports roughly $122.67M sources, $131.21M starting expenditures, $9.81M planned reductions, $121.40M resulting expenses and $1.26M annual surplus. The roughly $8.55M underlying deficit is not the same as the reduction target. Sheriff's additional target is $4,891,889, around half the total. The narrower union scope totals $3.255M; subtracting from the full target gives $1,636,889, but only if the proposals are incremental and comparable. Marijuana receipts fell from about $14.3M in 2021 to $5.4M in 2025; restricted revenue is not fungible. A 1% revenue miss nearly erases the rounded annual margin. Source PDF text reviewed in preceding investigation; visual budget verification unavailable.
@@ -53,3 +53,14 @@ Jail lifecycle — /nov18-jail-lifecycle.html
 Municipal detention — /v2/research/municipal-jail-2026-11-24.html
 Public contracts — /v2/research/contracts-public-assets.html
 Community resources — /v2/community-resources.html
+
+December 4 amendment: City recruitment of county deputies
+Mayor Heather Graham and County Commissioner Miles Lucero encouraged county sheriff deputies to seek Pueblo Police Department employment after county layoff confirmation. The announcement describes lateral pay up to the five-year officer step for qualified applicants with at least two years of patrol experience; expedited hiring may take about six weeks. The announced application window is December 20, 2026–January 9, 2027, with a March 2027 academy anticipated. These are recruitment terms, not guaranteed offers, transfers or filled vacancies. Detention experience alone does not establish lateral patrol eligibility.
+
+A city hire may retain a worker locally but does not restore county patrol or detention capacity. Distinguish authorized, funded, vacant and filled posts; patrol and detention roles; planned reductions and actual separations. Request aggregate counts of eligible applicants, offers, acceptances, starts, attrition, overtime, training costs, vacancies, service coverage and mutual-aid costs from City Civil Service, both finance offices and the Sheriff. Regional recurring cost change equals county payroll reduction plus city incremental payroll, training and overtime changes, with county savings entered as negative costs and intergovernmental transfers netted out. Compare against the already-funded city vacancy baseline; do not count hiring or union concessions as realized savings. Track support for all displaced county staff, not just deputies. No final net service or fiscal result is established.
+
+Sources and assistance (announcement supplied by reader; recruitment independently reported by KOAA; actual hiring and original release URL unverified):
+KOAA recruitment report — https://www.koaa.com/news/local-news/pueblo-officials-is-encouraging-deputies-to-apply-with-the-pueblo-police-department-amid-talks-of-layoffs
+City police career information — https://www.pueblo.us/2715/Police-Dept-Opportunities
+City job applications — https://www.governmentjobs.com/careers/pueblo
+Colorado unemployment resources — https://cdle.colorado.gov/unemployment
