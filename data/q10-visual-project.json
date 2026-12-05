@@ -42,10 +42,12 @@
       "id": "subject-ai",
       "label": "ai",
       "motif": "robotic-fabrication-arm",
-      "composition": "Robotic fabrication arm sculpting a metal component in a workshop",
+      "composition": "A small Pueblo-inspired manufacturing and community learning workshop, people using a robotic fabrication arm and practical computer tools, painterly human-centered scene, no floating AI symbols or Riverwalk repeat.",
       "asset": "public/assets/story-tiles/qp-dimensional-subject-ai.webp",
       "route": "/v2/kos/ai.html",
-      "aliases": [],
+      "aliases": [
+        "AI & Pueblo's Future"
+      ],
       "referenceVerified": false
     },
     {
@@ -115,10 +117,12 @@
       "id": "subject-healthcare",
       "label": "healthcare",
       "motif": "clinic-stethoscope",
-      "composition": "Stethoscope and clinician preparing a patient examination room",
+      "composition": "Welcoming community clinic interior where a clinician consults with a family, bright natural light, accessible environment and dignified human subjects, no repeat of Medicaid enrollment scene.",
       "asset": "public/assets/story-tiles/qp-dimensional-subject-healthcare.webp",
       "route": "/v2/kos/healthcare.html",
-      "aliases": [],
+      "aliases": [
+        "Healthcare & public health"
+      ],
       "referenceVerified": false
     },
     {
@@ -313,7 +317,7 @@
       "id": "priority-sheriff-staffing-2027",
       "label": "County debt, layoffs and public safety",
       "motif": "dispatch-console",
-      "composition": "Emergency dispatch console and headset",
+      "composition": "A county emergency dispatch workstation with headset and a dispatcher coordinating public services, restrained lighting and purposeful composition, no repeat of patrol cars.",
       "asset": "public/assets/story-tiles/qp-dimensional-priority-sheriff-staffing-2027.webp",
       "route": "/v2/research/county-fiscal-workforce-2026-12-04.html",
       "aliases": [],
@@ -323,7 +327,7 @@
       "id": "priority-county-budget-2027",
       "label": "Pueblo County's 2027 budget: what will actually be funded?",
       "motif": "county-road-grader",
-      "composition": "Rural county road grader maintaining an unpaved road",
+      "composition": "County public works road grader and maintenance crew on a rural Southern Colorado roadway, service funding illustrated through tangible work, no courthouse.",
       "asset": "public/assets/story-tiles/qp-dimensional-priority-county-budget-2027.webp",
       "route": "/v2/research/county-fiscal-workforce-2026-12-04.html",
       "aliases": [
@@ -357,20 +361,24 @@
       "id": "priority-medicaid-2027",
       "label": "Medicaid changes begin affecting some adults in 2027",
       "motif": "health-insurance-enrollment",
-      "composition": "Health coverage enrollment form and counseling table",
+      "composition": "A family seated across a desk from a health coverage navigator with enrollment papers, clear facial expressions and humane composition, no medical examination or clinic exterior.",
       "asset": "public/assets/story-tiles/qp-dimensional-priority-medicaid-2027.webp",
       "route": "/v2/now.html#issue-medicaid-2027",
-      "aliases": [],
+      "aliases": [
+        "Medicaid changes"
+      ],
       "referenceVerified": false
     },
     {
       "id": "priority-csac-2027",
       "label": "Which Pueblo nonprofits will receive support in 2027?",
       "motif": "nonprofit-food-pantry",
-      "composition": "Food pantry volunteer shelving donated groceries",
+      "composition": "Interior of a local nonprofit community center, volunteers arranging service materials while a coordinator reviews funding allocations, a distinct scene without produce handoff or stock photo pose.",
       "asset": "public/assets/story-tiles/qp-dimensional-priority-csac-2027.webp",
       "route": "/v2/now.html#issue-csac-2027",
-      "aliases": [],
+      "aliases": [
+        "Nonprofit funding"
+      ],
       "referenceVerified": false
     },
     {
@@ -397,7 +405,7 @@
       "id": "budget-county",
       "label": "County budget",
       "motif": "county-budget-fund-blocks",
-      "composition": "Physical blocks representing county fund allocations and service categories",
+      "composition": "A tabletop dimensional model of rural county roads, public facilities and service allocations alongside clear budget ledgers, no courthouse or coins.",
       "asset": "public/assets/story-tiles/qp-dimensional-budget-county.webp",
       "aliases": [],
       "referenceVerified": false
@@ -406,7 +414,7 @@
       "id": "budget-city",
       "label": "City budget",
       "motif": "municipal-fleet-garage",
-      "composition": "Municipal fleet maintenance garage and vehicle lift",
+      "composition": "Municipal public works fleet maintenance garage, transit and service vehicles being maintained, luminous painterly interior, no mountains pasted beside a facade.",
       "asset": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
       "aliases": [],
       "referenceVerified": false
@@ -415,7 +423,7 @@
       "id": "budget-public-voices",
       "label": "Pueblo Speaks: public accountability",
       "motif": "public-voices-amphitheater",
-      "composition": "Residents gathered in an outdoor discussion circle, no microphone or courthouse",
+      "composition": "Diverse Pueblo-inspired residents listening and speaking in a community discussion circle, expressive respectful faces, no giant face or courthouse.",
       "asset": "public/assets/story-tiles/qp-dimensional-budget-public-voices.webp",
       "aliases": [],
       "referenceVerified": false
@@ -442,7 +450,7 @@
       "id": "sheriff-workforce",
       "label": "Sheriff staffing",
       "motif": "sheriff-shift-lockers",
-      "composition": "Shift locker room and scheduling board, no identifiable badges",
+      "composition": "Sheriff workforce locker room with neatly arranged uniforms and shift-planning board, human-scale staffing and working conditions, no identifiable insignia or generic water imagery.",
       "asset": "public/assets/story-tiles/qp-dimensional-sheriff-workforce.webp",
       "aliases": [],
       "referenceVerified": false
@@ -489,7 +497,7 @@
       "id": "airport-leases",
       "label": "Pueblo airport leases",
       "motif": "airport-hangar",
-      "composition": "Small aircraft and open hangar on high plains, conceptual unless reference verified",
+      "composition": "Crisp high-plains aviation hangar and small parked aircraft in golden morning light, viewed at three-quarter angle from ground level, emphasis on leased infrastructure rather than generic runway.",
       "asset": "public/assets/story-tiles/qp-dimensional-airport-leases.webp",
       "aliases": [],
       "referenceVerified": false
@@ -498,7 +506,7 @@
       "id": "county-recovery",
       "label": "County financial recovery",
       "motif": "stormwater-culvert-repair",
-      "composition": "Crew repairing a stormwater culvert, recovery concept",
+      "composition": "A county financial planning workshop with a physical regional infrastructure model, service allocation documents and people reviewing recovery options, no coins or blurred skyline.",
       "asset": "public/assets/story-tiles/qp-dimensional-county-recovery.webp",
       "aliases": [],
       "referenceVerified": false
@@ -715,9 +723,11 @@
       "id": "aspen-recovery",
       "label": "Aspen recovery",
       "motif": "aspen-regeneration",
-      "composition": "Conceptual fire-affected hillside with new aspen shoots",
+      "composition": "Conceptual Southern Colorado wildfire recovery landscape, fire-affected woodland with green regeneration, recovery workers and erosion-control restoration in the distance, no invented documentary depiction.",
       "asset": "public/assets/story-tiles/qp-dimensional-aspen-recovery.webp",
-      "aliases": [],
+      "aliases": [
+        "Aspen Acres Fire — Recovery and Regional Impact"
+      ],
       "referenceVerified": false
     },
     {
@@ -1015,6 +1025,33 @@
       "subject-places",
       "atlas",
       "public-technology"
+    ],
+    "screenshot-2026-12-05-all": [
+      "contact-correction",
+      "contact-topic",
+      "contact-collaborate",
+      "contact-accessibility",
+      "semantic-learning",
+      "subject-recreation",
+      "discovery-help",
+      "heritage-stories",
+      "visual-connected",
+      "subject-places",
+      "atlas",
+      "public-technology",
+      "subject-ai",
+      "aspen-recovery",
+      "airport-leases",
+      "sheriff-workforce",
+      "priority-medicaid-2027",
+      "priority-csac-2027",
+      "priority-sheriff-staffing-2027",
+      "priority-county-budget-2027",
+      "county-recovery",
+      "budget-county",
+      "budget-city",
+      "budget-public-voices",
+      "subject-healthcare"
     ]
   }
 }
