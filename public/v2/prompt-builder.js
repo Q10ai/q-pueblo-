@@ -107,6 +107,7 @@
    if(/^[a-z][a-z0-9+.-]*:/i.test(entered)&&!/^https:\/\//i.test(entered)&&!(/^(?:[a-z0-9-]+\.)+[a-z0-9-]+:\d+(?:\/|$)/i.test(entered)))return null;
    const url=new URL(/^https:\/\//i.test(entered)?entered:'https://'+entered);
    if(url.protocol!=='https:'||!url.hostname||url.username||url.password)return null;
+   if(window.QPLinkPolicy?.classify(url.href).status==='block')return null;
    return url;
   }catch{return null;}
  };
@@ -115,7 +116,7 @@
   open.removeAttribute('href');open.classList.add('qp-prompt-link-disabled');open.setAttribute('aria-disabled','true');
   open.textContent='Enter a website';
   if(!dest.value.trim()){destStatus.textContent='Your prompt is not attached to links. Only you choose where to use it.';return;}
-  if(!url){destStatus.textContent='Enter an HTTPS web address, for example example.org. Other protocols and addresses with passwords are not supported.';return;}
+  if(!url){destStatus.textContent='Enter an HTTPS web address, for example example.org. Private, administrative or unreviewed project destinations are not supported.';return;}
   open.href=url.href;open.target='_blank';open.rel='noopener noreferrer';open.referrerPolicy='no-referrer';
   open.classList.remove('qp-prompt-link-disabled');open.removeAttribute('aria-disabled');open.textContent='Open '+url.hostname;
   destStatus.textContent='This opens '+url.hostname+' without sending your prompt. Review its privacy policy before pasting.';

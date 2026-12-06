@@ -120,7 +120,7 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "938383fc31adaf94125589ab8550d40d412ccd7c67ec71ceb36185536fb74b06"
+      "sha256": "838a01bb26fc46ff56fe9329d5e1a40da383749abea5fd8c6f92de5d9e3f5a0e"
     },
     {
       "file": "v2/library.html",
@@ -136,7 +136,7 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "b50170ed98c7c5a786e7b9bc2699aa7217d747bee5e8b06ba0ecf3a46229c285"
+      "sha256": "61f5b50d80955d6cd5faae3d3993b20c912f51fc3bf8edcd3fb76ecfac04fb77"
     },
     {
       "file": "v2/now.html",

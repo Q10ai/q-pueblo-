@@ -8,6 +8,7 @@
 const normalize=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const IGNORE=new Set('the and where what when which how does with that this pueblo city county near about from could might will have into these those'.split(' '));
 const safeUri=s=>{
+ if(typeof window!=='undefined'&&window.QPLinkPolicy?.classify(s).status==='block')return false;
  try{
   const u=new URL(s);
   if(u.protocol!=='https:'||u.username||u.password||u.hash||u.hostname==='localhost'
