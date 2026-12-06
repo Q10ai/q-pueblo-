@@ -397,5 +397,31 @@ try{
  assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Compact Ask overflow '+width);
  await cc.close();reports.push({width,compressedAsk:true,currentOverview:true});
  }
+ // Verify the new local-only models and every dated individual reading on a narrow viewport.
+ const ec=await browser.newContext({viewport:{width:390,height:850}}),ep=await ec.newPage();
+ const registry=await fetch(base+'/v2/data/qp-individual-evidence-2026-12-06.json').then(r=>{assert(r.ok);return r.json();});
+ assert.equal(registry.papers.length,15);assert.equal(registry.models.length,5);
+ const catalog=await fetch(base+'/v2/library-index.v1.json').then(r=>{assert(r.ok);return r.json();});
+ for(const record of registry.papers){
+  const route='/v2/research/dec6-'+record.id+'.html';await ep.goto(base+route,{waitUntil:'domcontentloaded'});
+  assert.equal(await ep.locator('h1').count(),1,route);
+  assert.equal(await ep.locator('h1').innerText(),record.title);
+  assert(catalog.documents.some(d=>d.url===route),'Missing search record '+route);
+  assert(await ep.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Evidence reading overflow '+route);
+ }
+ const errors=[];ep.on('pageerror',e=>errors.push(e.message));
+ const outgoing=[];ep.on('request',q=>{if(q.method()!=='GET'||!q.url().startsWith(base+'/'))outgoing.push(q.url());});
+ await ep.goto(base+'/v2/community-scenarios.html',{waitUntil:'domcontentloaded'});
+ await ep.waitForFunction(()=>document.querySelector('#model-change output')?.textContent.includes('Absolute difference'));
+ for(const [id,expected] of [['change','-32'],['childcare','Scenario places per 100: 40'],['family','200'],['capacity','Requests beyond capacity: 20'],['pet','8,500']]){
+  const section=ep.locator('#model-'+id);assert((await section.locator('output').innerText()).includes(expected),id);
+  await section.locator('details summary').click();
+  const report=JSON.parse(await section.locator('pre').innerText());assert.equal(report.model,id);assert.equal(report.schema,'qp.scenario-report.v1');
+  await section.locator('button[data-reset]').click();
+ }
+ await ep.locator('#change-prior').fill('0');await ep.locator('#model-change button[data-calculate]').click();assert((await ep.locator('#model-change output').innerText()).includes('zero baseline'));
+ await ep.locator('#childcare-children').fill('0');await ep.locator('#model-childcare button[data-calculate]').click();assert((await ep.locator('#model-childcare output').innerText()).includes('greater than zero'));
+ assert(await ep.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Scenario report overflow');
+ assert.deepEqual(errors,[]);assert.deepEqual(outgoing,[]);await ec.close();reports.push({individualEvidence:registry.papers.length,localModels:registry.models.length,zeroDenominator:true,localOnly:true,width:390});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
