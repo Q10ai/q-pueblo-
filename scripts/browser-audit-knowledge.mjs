@@ -1,4 +1,5 @@
 import {decodeAuditImage} from './audit-image-decode.mjs';
+import {financeTileArt} from './project-homepage.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import path from 'node:path';
@@ -55,7 +56,12 @@ try{
   assert.equal(await vp.locator('#public-technology-observatory a.qp-feature-tile[href="/v2/research/public-technology-observatory-2026-12-05.html"]').count(),1,'One public technology entrance');
   assert.equal(await vp.locator('.qp-research-feature').count(),6,'All six research entrances preserved');
   assert.equal(await vp.locator('.qp-finance-feature .qp-research-picture').count(),3);
-  assert.equal(await vp.locator('.qp-finance-feature .qp-community-civic-scene').count(),1);
+  for(const asset of Object.values(financeTileArt)){
+   const img=vp.locator('img[src="/assets/story-tiles/'+asset+'.webp"]');
+   assert.equal(await img.count(),1,'One original per finance subject');
+   const decoded=await img.evaluate(decodeAuditImage);
+   assert(decoded.ok&&decoded.width===1024&&decoded.height===1024,'Sharp, equal-sized finance artwork');
+  }
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
@@ -294,7 +300,7 @@ try{
    assert((await row.innerText()).includes('$7,160,000'),'One-time proceeds must change closing stock only');
    await scenarioB.getByLabel('Scenario dedicated revenue ($M)',{exact:true}).fill('2.37');
    assert((await row.innerText()).includes('$1,260,000'),'Unconfirmed debt gap must stay separate');
-   await scenarioB.getByLabel('Debt gap scope',{exact:true}).selectOption('include');
+   await scenarioB.getByRole('combobox',{name:'Debt gap scope',exact:false}).selectOption('include');
    assert((await row.innerText()).includes('$2,260,000'),'Confirmed delta must affect annual balance once');
    await connected.getByRole('button',{name:'Reset both scenarios'}).click();
    assert((await row.innerText()).includes('$2,160,000'),'Reset restores opening and annual balance');

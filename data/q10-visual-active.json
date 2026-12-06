@@ -52,5 +52,41 @@
     "height": 1024,
     "source": "owner-selected upload",
     "referenceVerified": false
+  },
+  "budget-county": {
+    "asset": "public/assets/story-tiles/qp-dimensional-budget-county.webp",
+    "sha256": "ea4f4460b01273aa031351cb3d538c3bb4db04748ae53e8737478c24dbae3d5c",
+    "masterSha256": "8d5537600c389dfc46e10eba66068735513eea080ccda7cdf97a316c1aa3f616",
+    "width": 1024,
+    "height": 1024,
+    "source": "Built-in image generation; owner-directed four-tile replacement, 2026-12-06",
+    "referenceVerified": false
+  },
+  "budget-city": {
+    "asset": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
+    "sha256": "50061e0a86436614294d499e9fe1ddd309ab85ca46c6c28ff9b1e48120227be4",
+    "masterSha256": "63bcdf8bc75d9af0365c3f71d04bbbfec063b9b8783463cab5627a84cf77e212",
+    "width": 1024,
+    "height": 1024,
+    "source": "Built-in image generation; owner-directed four-tile replacement, 2026-12-06",
+    "referenceVerified": false
+  },
+  "budget-public-voices": {
+    "asset": "public/assets/story-tiles/qp-dimensional-budget-public-voices.webp",
+    "sha256": "e727ace863676fbd0b42cfa14b606e8d0716b18ad4561bc06406e90cbff6d335",
+    "masterSha256": "2a9d0fcb87df3c5c0f1a06a0227236a18bb90bfa2d1a9d6439adb84b8bb078bd",
+    "width": 1024,
+    "height": 1024,
+    "source": "Built-in image generation; owner-directed four-tile replacement, 2026-12-06",
+    "referenceVerified": false
+  },
+  "county-recovery": {
+    "asset": "public/assets/story-tiles/qp-dimensional-county-recovery.webp",
+    "sha256": "e4eb2dfb9ebae7182fffd9acbe127005852f68d75428f9618984bcf61c0f9955",
+    "masterSha256": "72d9447e906094d372434780471018212ab55cd797d62b114ceb653f1997a635",
+    "width": 1024,
+    "height": 1024,
+    "source": "Built-in image generation; owner-directed four-tile replacement, 2026-12-06",
+    "referenceVerified": false
   }
 }

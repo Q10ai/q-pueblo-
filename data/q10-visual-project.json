@@ -404,8 +404,8 @@
     {
       "id": "budget-county",
       "label": "County budget",
-      "motif": "county-budget-fund-blocks",
-      "composition": "A tabletop dimensional model of rural county roads, public facilities and service allocations alongside clear budget ledgers, no courthouse or coins.",
+      "motif": "courthouse-budget-facade",
+      "composition": "Pueblo County Courthouse, recognizable pale neoclassical stone facade, copper green dome and broad stair, warm gold light and indigo sky; no text or mountains.",
       "asset": "public/assets/story-tiles/qp-dimensional-budget-county.webp",
       "aliases": [],
       "referenceVerified": false
@@ -413,8 +413,8 @@
     {
       "id": "budget-city",
       "label": "City budget",
-      "motif": "municipal-fleet-garage",
-      "composition": "Municipal public works fleet maintenance garage, transit and service vehicles being maintained, luminous painterly interior, no mountains pasted beside a facade.",
+      "motif": "city-hall-cupola",
+      "composition": "Pueblo City Hall and Memorial Hall, long pale stone facade, Ionic pilasters, arched fanlight and slender octagonal cupola, based on History Colorado reference; no courthouse dome, text or mountains.",
       "asset": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
       "aliases": [],
       "referenceVerified": false
@@ -422,8 +422,8 @@
     {
       "id": "budget-public-voices",
       "label": "Pueblo Speaks: public accountability",
-      "motif": "public-voices-amphitheater",
-      "composition": "Diverse Pueblo-inspired residents listening and speaking in a community discussion circle, expressive respectful faces, no giant face or courthouse.",
+      "motif": "resident-listening-table",
+      "composition": "Five fictional Pueblo residents at a community listening table and microphone, Union Avenue-inspired brick architecture, warm gold and indigo; no text or logo.",
       "asset": "public/assets/story-tiles/qp-dimensional-budget-public-voices.webp",
       "aliases": [],
       "referenceVerified": false
@@ -505,8 +505,8 @@
     {
       "id": "county-recovery",
       "label": "County financial recovery",
-      "motif": "stormwater-culvert-repair",
-      "composition": "A county financial planning workshop with a physical regional infrastructure model, service allocation documents and people reviewing recovery options, no coins or blurred skyline.",
+      "motif": "pueblo-steel-rail-renewal",
+      "composition": "Pueblo steel-and-rail economic identity, CF&I-inspired brick mill, paired narrow stacks, steel gantry and rolled rails; conceptual regional industry, not an exact factory or invented named landmark; no text or mountains.",
       "asset": "public/assets/story-tiles/qp-dimensional-county-recovery.webp",
       "aliases": [],
       "referenceVerified": false

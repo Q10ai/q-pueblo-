@@ -1,10 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {projectHomepage as project} from '../../scripts/project-homepage.mjs';
+import crypto from 'node:crypto';
+import {projectHomepage as project,financeTileArt} from '../../scripts/project-homepage.mjs';
 const canonicalWatch=JSON.parse(fs.readFileSync('public/v2/now-2027.json','utf8'));
 const projectHomepage=(src,entries,watch=canonicalWatch.items)=>project(src,entries,watch);
 import {homepageTile} from '../../scripts/project-information-hub.mjs';
+test('finance art survives source projection and agrees with the active artwork registry',()=>{
+ const {html}=projectHomepage(fs.readFileSync('public/v2/index.html','utf8'),JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json')).entries);
+ const active=JSON.parse(fs.readFileSync('data/q10-visual-active.json'));
+ const hashes=new Set();
+ for(const [id,name] of Object.entries(financeTileArt)){
+  const asset='public/assets/story-tiles/'+name+'.webp',bytes=fs.readFileSync(asset),digest=crypto.createHash('sha256').update(bytes).digest('hex');
+  assert.equal(html.split('/'+asset.slice(7)).length-1,1,'One placement per finance image');
+  assert.equal(active[id].asset,asset);assert.equal(active[id].sha256,digest);
+  assert.equal(active[id].width,1024);assert.equal(active[id].height,1024);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');assert(bytes.length<400000);
+  assert(!hashes.has(digest));hashes.add(digest);
+ }
+ assert.equal(hashes.size,4);
+ for(const scene of ['report-0','report-7','report-9','report-1'])assert(!html.includes('data-qp-scene="'+scene+'"'),'Rejected shared scene must not return');
+});
 test('release homepage preserves 26 routes and keyword coverage, with one canonical identity',()=>{
  const src=fs.readFileSync('public/v2/index.html','utf8');
  const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
@@ -36,7 +52,7 @@ test('illustrated research entrances preserve destinations and unique prompt pro
  const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;
  const {html}=projectHomepage(src,entries);
  assert.equal((html.match(/class="section wrap qp-research-feature /g)||[]).length,5);
- assert.equal((html.match(/class="(?:art )?qp-research-picture qp-original-scene(?: qp-community-civic-scene)?"/g)||[]).length,8);
+ assert.equal((html.match(/class="(?:art )?qp-research-picture qp-original-scene(?: qp-community-civic-scene)?"/g)||[]).length,4);
  assert.match(html,/id="airport-veto-briefing-20261130"[\s\S]*?href="\/v2\/research\/pueblo-airport-hangar-2026-11-26.html/);
  assert.match(html,/id="economic-heritage"[\s\S]*?href="\/v2\/economic-heritage.html"/);
  const section=html.match(/<div class="qp-prompt-destinations">([\s\S]*?)<\/div>/)[1];
@@ -121,8 +137,8 @@ test('priority art is unique, direct and complete; airport stays in transportati
  assert.match(html,/href="#airport-veto-briefing-20261130"/);
 });
 
-test('living heritage follows subjects; illustrated related entrances and original-art cells are distinct',()=>{const src=fs.readFileSync('public/v2/index.html','utf8'),entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert(html.indexOf('id="living-heritage"')>html.indexOf('id="explore"'));assert(html.indexOf('id="resident-needs"')<html.indexOf('id="living-heritage"'));assert.equal((html.match(/id="living-heritage"/g)||[]).length,1);const scenes=[...html.matchAll(/data-qp-scene="([^"]+)"/g)].map(x=>x[1]);assert.equal(scenes.length,new Set(scenes).size);assert.equal(scenes.length,31);for(const route of ['/v2/research/ecoasis-2026-11-30.html','/v2/research/regional-resource-economy-2026-11-30.html','/v2/research/pueblo-living-heritage-2026-12-03.html','/v2/maps.html#atlas-historical-maps'])assert(html.includes('qp-extra-entrance" href="'+route+'"'));});
+test('living heritage follows subjects; illustrated related entrances and original-art cells are distinct',()=>{const src=fs.readFileSync('public/v2/index.html','utf8'),entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert(html.indexOf('id="living-heritage"')>html.indexOf('id="explore"'));assert(html.indexOf('id="resident-needs"')<html.indexOf('id="living-heritage"'));assert.equal((html.match(/id="living-heritage"/g)||[]).length,1);const scenes=[...html.matchAll(/data-qp-scene="([^"]+)"/g)].map(x=>x[1]);assert.equal(scenes.length,new Set(scenes).size);assert.equal(scenes.length,27);for(const route of ['/v2/research/ecoasis-2026-11-30.html','/v2/research/regional-resource-economy-2026-11-30.html','/v2/research/pueblo-living-heritage-2026-12-03.html','/v2/maps.html#atlas-historical-maps'])assert(html.includes('qp-extra-entrance" href="'+route+'"'));});
 
-test('budget community tile has its own art and stable canonical research link',()=>{const src=fs.readFileSync('public/v2/index.html','utf8'),entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);const start=html.indexOf('id="budget-focus"'),end=html.indexOf('</section>',start);const budget=html.slice(start,end);assert.equal((budget.match(/qp-finance-feature/g)||[]).length,3);assert.match(budget,/county-fiscal-workforce-2026-12-04\.html#community-perspectives/);assert.match(budget,/data-qp-scene="report-9"/);assert(fs.existsSync('public/assets/qp-community-budget-perspectives.svg'));});
+test('budget community tile has its own art and stable canonical research link',()=>{const src=fs.readFileSync('public/v2/index.html','utf8'),entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);const start=html.indexOf('id="budget-focus"'),end=html.indexOf('</section>',start);const budget=html.slice(start,end);assert.equal((budget.match(/qp-finance-feature/g)||[]).length,3);assert.match(budget,/county-fiscal-workforce-2026-12-04\.html#community-perspectives/);assert.match(budget,/src="\/assets\/story-tiles\/qp-dimensional-budget-public-voices.webp"/);assert(!budget.includes('data-qp-scene='));});
 
 test('resident discovery leads and permanent death-care research remains accessible without a news lead',()=>{const src=fs.readFileSync('public/v2/index.html','utf8'),entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert(!html.includes('id="death-care-accountability-20261204"'));assert(html.includes('/v2/research/dignity-after-death-2026-12-04.html#family-help'));assert(html.indexOf('id="resident-needs"')<html.indexOf('/v2/research/dignity-after-death-2026-12-04.html'));assert.equal((html.match(/class="subject-tile story-entry qp-discovery-tile"/g)||[]).length,5);});

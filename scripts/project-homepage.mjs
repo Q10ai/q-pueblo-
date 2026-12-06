@@ -7,6 +7,24 @@ const decode=s=>String(s||'').replace(/&(amp|quot|apos|lt|gt|#39|#\d+|#x[0-9a-f]
 });
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+// Stable, independent artwork identities. Replace these assets, never the shared sheets.
+export const financeTileArt={
+ 'budget-county':'qp-dimensional-budget-county',
+ 'budget-city':'qp-dimensional-budget-city',
+ 'budget-public-voices':'qp-dimensional-budget-public-voices',
+ 'county-recovery':'qp-dimensional-county-recovery'
+};
+function replaceFinanceArtwork(html){
+ const scenes={'budget-county':'report-0','budget-city':'report-7','budget-public-voices':'report-9','county-recovery':'report-1'};
+ for(const [id,asset] of Object.entries(financeTileArt)){
+  const pattern=new RegExp('<span class="([^"]*qp-research-picture[^\"]*)" data-qp-scene="'+scenes[id]+'" aria-hidden="true"></span>','g');
+  let count=0;
+  html=html.replace(pattern,(_,classes)=>{count++;return '<img class="'+classes.replace(' qp-original-scene','').replace(' qp-community-civic-scene','')+' qp-dedicated-art" src="/assets/story-tiles/'+asset+'.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" title="Conceptual Pueblo illustration; not a documentary photograph.">';});
+  if(count!==1)throw Error('Expected exactly one dedicated finance artwork slot: '+id);
+ }
+ return html;
+}
+
 /* Reuse the site's approved illustrated assets and semantic vector diagrams. */
 const diagrams={
  money:'<path d="M34 40H166" stroke="#b0f0e8" stroke-width="3"/><path d="M63 34l9 6-9 6m44-12 9 6-9 6m44-12 9 6-9 6" fill="none" stroke="#b0f0e8" stroke-width="2"/>'+[25,75,125,175].map((x,i)=>'<rect x="'+(x-14)+'" y="26" width="28" height="28" rx="5" fill="#233b5e" stroke="#f4ce82" stroke-width="2"/><text x="'+x+'" y="75" text-anchor="middle" font-size="9" fill="#e9f4ff">'+['Plan','Approve','Pay','Deliver'][i]+'</text>').join(''),
@@ -388,5 +406,5 @@ export function projectHomepage(input,entries,watchItems=[]){
  const json=JSON.stringify({'@context':'https://schema.org','@type':'ItemList','@id':HOME+'#explore','name':'Explore the Pueblo region','numberOfItems':items.length,'itemListElement':items}).replace(/</g,'\\u003c');
  html=html.replace('</head>','<script type="application/ld+json">'+json+'</script></head>');
  if(!html.includes('id="home"')||!html.includes('rel="canonical" href="'+HOME+'"')||!html.includes('property="og:url" content="'+HOME+'"'))throw Error('Homepage metadata projection failed');
- return {html,keywords:{schema:'qp.v2.tile-keywords.v1',entries:keywords}};
+ return {html:replaceFinanceArtwork(html),keywords:{schema:'qp.v2.tile-keywords.v1',entries:keywords}};
 }
