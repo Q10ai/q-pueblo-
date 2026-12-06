@@ -51,6 +51,62 @@ function makeProducts(id,values){
 }
 const artModels=[["KO-FIN-001","Balance a budget",1],["KO-FIN-002","Budget under stress",2],["KO-FIN-003","Jail tax & payments",3],["KO-FIN-004","Cost of borrowing",4],["KO-FIN-005","Construction costs",5],["KO-FIN-006","Staffing & services",6],["KO-FIN-007","Buy or lease",7],["KO-FIN-008","Marijuana tax revenue",8],["KO-FIN-009","One-time financing",9],["KO-FIN-010","Long-term budget",10]];
 if(typeof module!=='undefined')Object.assign(module.exports.fiscalKO,{makeProducts,defaults,stories,artModels});
+
+// Connected QFiscal model: same scope, incremental deltas only; no automatic authority.
+const connected=(function connected(){
+ const version="1.0.0", limit=1000000;
+ const fields=[
+ ["revenue","Annual baseline revenue ($M)",122.67,0,limit],
+ ["spending","Annual baseline spending ($M)",121.41,0,limit],
+ ["opening","Hypothetical available opening balance ($M)",0.9,-limit,limit],
+ ["baseTax","Baseline dedicated revenue ($M)",1.37,0,limit],
+ ["basePayment","Baseline related debt payment ($M)",6,0,limit],
+ ["tax","Scenario dedicated revenue ($M)",1.37,0,limit],
+ ["payment","Scenario related debt payment ($M)",6,0,limit],
+ ["savings","Additional annual savings, not already budgeted ($M)",0,0,limit],
+ ["extra","Additional annual spending ($M)",0,0,limit],
+ ["oneTime","Net one-time proceeds less costs ($M)",0,-limit,limit],
+ ["rg","Annual baseline revenue growth (%)",0,-50,50],
+ ["sg","Annual baseline spending growth (%)",0,-50,50],
+ ["years","Years to display",5,1,20],
+ ["reserveFloor","Illustrative minimum closing balance ($M)",0,0,limit],
+ ["coverageFloor","Illustrative dedicated payment coverage (%)",100,0,1000]
+ ];
+ const defaults=()=>Object.fromEntries(fields.map(([k,label,v])=>[k,v]));
+ function run(v,includeDebt=false){
+  if(typeof includeDebt!=="boolean")throw Error("Specify debt scope explicitly.");
+  for(const [k,label,def,min,max] of fields){const n=v[k];if(typeof n!=="number"||!Number.isFinite(n)||n<min||n>max||(k==="years"&&!Number.isInteger(n)))throw Error("Invalid "+label);}
+  // The baseline contains the base gap if the user confirms matched funds, period,
+  // legal availability and existing inclusion. Only its change may affect the budget.
+  const gap=v.payment-v.tax,baseGap=v.basePayment-v.baseTax,delta=includeDebt?baseGap-gap:0;
+  const rows=[];let stock=v.opening;
+  for(let y=0;y<v.years;y++){
+   const revenue=v.revenue*(1+v.rg/100)**y,spending=v.spending*(1+v.sg/100)**y;
+   const balance=revenue-spending+delta+v.savings-v.extra,oneTime=y===0?v.oneTime:0;
+   stock+=balance+oneTime;
+   const coverage=v.payment>0?100*v.tax/v.payment:null;
+   rows.push({year:y+1,revenue,spending,debtGapAdjustment:delta,additionalSavings:v.savings,additionalCosts:v.extra,annualBalance:balance,oneTime,illustrativeClosingBalance:stock,coverage});
+  }
+  const warnings=[];
+  if(rows.some(r=>r.annualBalance<0))warnings.push("At least one modeled year has an annual shortfall.");
+  if(rows.some(r=>r.illustrativeClosingBalance<v.reserveFloor))warnings.push("Modeled closing balance crosses the user-selected floor.");
+  if(v.payment>0&&100*v.tax/v.payment<v.coverageFloor)warnings.push("Dedicated revenue coverage is below the user-selected threshold.");
+  if(v.payment===0)warnings.push("Coverage is not defined when the payment is zero.");
+  if(!includeDebt)warnings.push("Debt gap is shown separately; it is not added to the baseline.");
+  if(v.oneTime!==0)warnings.push("One-time proceeds or costs change the balance stock in year one only, never annual recurring balance.");
+  if(!rows.every(r=>Object.values(r).every(x=>x===null||Number.isFinite(x))))throw Error("Nonfinite result");
+  return{version,scopeIncluded:includeDebt,inputs:Object.fromEntries(fields.map(([k])=>[k,v[k]])),baseGap,gap,delta,rows,warnings};
+ }
+ function compare(a,b){if(a.rows.length!==b.rows.length)throw Error("Compare the same horizon.");return a.rows.map((r,i)=>({year:r.year,a:r.annualBalance,b:b.rows[i].annualBalance,difference:b.rows[i].annualBalance-r.annualBalance,aClosing:r.illustrativeClosingBalance,bClosing:b.rows[i].illustrativeClosingBalance}));}
+ function replay(events,date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error("Use a dated evidence cutoff.");return events.filter(e=>e.availableBy<=date);}
+ function packet(a,b,models,events,cutoff,trace,peer){return{schema:"qp.qified-fiscal-workbench.v1",status:"PROVISIONAL_LOCAL_PRODUCT",version,unit:"USD millions unless stated",boundary:"No aggregate across unlike models, funds or periods. No official forecast, verified payment, automated action or live data.",scenarioA:a,scenarioB:b,comparison:compare(a,b),knowledgeObjects:models,knownByCutoff:replay(events,cutoff),cutoff,trace,peer};}
+ return{version,fields,defaults,run,compare,replay,packet};
+})();
+const publicTrace=[{"id":"2009A","type":"Outstanding principal","amountUSD":21340000,"period":"2024-12-31","stage":"audited historical balance","recipient":null,"source":"S1 p61","detail":"Matures 2039; General Fund"},{"id":"2019","type":"Outstanding principal","amountUSD":10685000,"period":"2024-12-31","stage":"audited historical balance","recipient":null,"source":"S1 p61","detail":"Matures 2032; General Fund; expiring incentives"},{"id":"2021A","type":"Outstanding principal","amountUSD":50145000,"period":"2024-12-31","stage":"audited historical balance","recipient":null,"source":"S1 p61","detail":"Matures 2042; General Fund"},{"id":"2021B","type":"Outstanding principal","amountUSD":1815000,"period":"2024-12-31","stage":"audited historical balance","recipient":null,"source":"S1 p61","detail":"Matures 2031; General Fund; expiring incentives"},{"id":"2022A","type":"Outstanding principal","amountUSD":126355000,"period":"2024-12-31","stage":"audited historical balance","recipient":null,"source":"S1 p61","detail":"Matures 2052; Portion of marijuana sales tax increment"},{"id":"2023A","type":"Outstanding principal","amountUSD":54060000,"period":"2024-12-31","stage":"audited historical balance","recipient":null,"source":"S1 p61","detail":"Matures 2052; General Fund; expiring incentives"},{"id":"ASSET-2019","type":"Encumbered property","amountUSD":null,"period":"2024-12-31","stage":"audit description; title and lease schedule pending","recipient":null,"source":"S1 p63","detail":"Public Health and Environment, 101 W 9th St"},{"id":"ASSET-2021","type":"Encumbered property","amountUSD":null,"period":"2024-12-31","stage":"audit description; title and lease schedule pending","recipient":null,"source":"S1 p63","detail":"Judicial Complex, 201 W 8th St (audit description; verify parcel/legal description)"},{"id":"ASSET-2022","type":"Encumbered property","amountUSD":null,"period":"2024-12-31","stage":"audit description; title and lease schedule pending","recipient":null,"source":"S1 p63","detail":"New jail"},{"id":"ASSET-2023","type":"Encumbered property","amountUSD":null,"period":"2024-12-31","stage":"audit description; title and lease schedule pending","recipient":null,"source":"S1 p63","detail":"County courthouse and adjacent property"},{"id":"BUDGET-2027","type":"Proposed reductions","amountUSD":9811000,"period":"2027 proposed","stage":"preliminary budget, not payment","recipient":null,"source":"S2 p6","detail":"No realized savings or vendor disbursement established."}];
+const replayEvents=[{"availableBy":"2026-12-05","eventPeriod":"2024-12-31","stage":"historical audited balance; conservative availability cutoff for this compilation","title":"COP principal and future nominal interest","detail":"264.4M principal; 197.589M interest in the historical 2024 schedule; not a 2026 balance.","source":"S1"},{"availableBy":"2026-12-05","eventPeriod":"2026-07-01","stage":"enacted law; conservative compilation cutoff","title":"State marijuana distribution ended","detail":"Local taxes remain distinct; verify legal restrictions and actual receipts.","source":"S3"},{"availableBy":"2026-12-05","eventPeriod":"2026-10","stage":"dated preliminary financial outlook; conservative compilation cutoff","title":"2027 proposed General Fund reductions","detail":"9.811M proposed; not adoption or realized savings.","source":"S2"},{"availableBy":"2026-12-05","eventPeriod":"2026-12-05","stage":"research edition","title":"Independent Q Pueblo debt ledger","detail":"The evidence is available in this compilation; historical replay before this date excludes these rows rather than claiming what officials knew.","source":"QP-FIN-2007-2026-001"}];
+const historicSchedule=[{"period":"2025","principalUSD":6040000,"interestUSD":11267810,"totalUSD":17307810},{"period":"2026","principalUSD":6220000,"interestUSD":11059306,"totalUSD":17279306},{"period":"2027","principalUSD":6420000,"interestUSD":10838474,"totalUSD":17258474},{"period":"2028","principalUSD":6630000,"interestUSD":10600633,"totalUSD":17230633},{"period":"2029","principalUSD":6600000,"interestUSD":10361028,"totalUSD":16961028},{"period":"2030-2034","principalUSD":34670000,"interestUSD":47501691,"totalUSD":82171691},{"period":"2035-2039","principalUSD":38175000,"interestUSD":39904624,"totalUSD":78079624},{"period":"2040-2044","principalUSD":48525000,"interestUSD":31547241,"totalUSD":80072241},{"period":"2045-2049","principalUSD":63410000,"interestUSD":20128825,"totalUSD":83538825},{"period":"2050-2052","principalUSD":47710000,"interestUSD":4379181,"totalUSD":52089181}];
+const peerOptions=[{"name":"Pueblo County","status":"Dated local baseline; use ledger and adopted budgets to reconcile","reference":"County audit and budget archives"},{"name":"El Paso County / Colorado Springs region","status":"No matched county fiscal values imported. Compare El Paso County with counties; compare cities separately.","reference":"Colorado Local Government Information System and state auditor"},{"name":"Other Colorado county","status":"User-entered illustrative comparison; match fund, stage, fiscal year and accounting basis","reference":"Colorado Local Government Information System and state auditor"}];
+if(typeof module!=='undefined')Object.assign(module.exports.fiscalKO,{connected,publicTrace,replayEvents,historicSchedule,peerOptions});
 if(!root)return;
 const doc=root.document,host=doc.getElementById('q-fiscal-ko');if(!host)return;
 const el=(tag,text,cls)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -115,4 +171,72 @@ for(const [name,label] of [['report','Report'],['ko','Knowledge Object'],['qifie
  grid.append(input,output);panel.append(grid,product);update();
 }
 question.addEventListener('change',render);render();
+
+function renderConnected(){
+ const section=el('section',undefined,'qf-products qf-connected');section.id='qf-connected';
+ section.append(el('p','QFISCAL · CONNECTED SCENARIOS · V1','qf-eyebrow'),el('h3','Build a financial scenario across the whole system'),el('p','Start with two comparable scenarios. Change revenue, spending, financing and coverage; compare annual results and an illustrative balance stock. Keep the ten calculators above for detailed calculations. All values are hypothetical or dated starting examples, not current balances.'));
+ const shared=el('p','Starting budget figures are the rounded October preliminary proposal. They are treated as recurring only for this illustration. The $0.9M opening value is an earlier projected budgetary balance, not verified available cash. The jail defaults are attributed article figures, not the full debt schedule. Use the original records before decisions.');
+ section.append(shared);
+ const grid=el('div',undefined,'qf-grid'),maps=[],scope=[],presets=[];
+ for(const label of ['A · Starting scenario','B · Alternative scenario']){
+  const card=el('section',undefined,'qf-card'),controls=new Map();card.append(el('h3',label));
+  const [presetLabel,preset]=select('Scenario preset',[['custom','Custom / current values'],['base','Starting example'],['stress','Revenue down 2%, spending up 3% annually'],['one','One-time proceeds $5M (illustrative)']]);card.append(presetLabel);presets.push(preset);
+  const [scopeLabel,scopeSelect]=select('Debt gap scope',[['separate','Keep debt gap separate (default)'],['include','Apply only change in gap: same fund, matched period, legally available revenue and baseline already includes gap']]);scope.push(scopeSelect);card.append(scopeLabel);
+  const f=el('div',undefined,'qf-fields');
+  for(const [key,title,def,min,max] of connected.fields){const label=el('label',title,'qf-label'),i=el('input');i.type='number';i.min=min;i.max=max;i.step=key==='years'?'1':'any';i.value=def;i.required=true;label.append(i);f.append(label);controls.set(key,i);}
+  maps.push(controls);card.append(f);grid.append(card);
+ }
+ section.append(grid);
+ const status=el('p','Choose or edit scenarios.','qf-status');status.setAttribute('role','status');
+ const output=el('div',undefined,'qf-card');output.append(el('h3','Side-by-side results and early warnings'));
+ const tableHost=el('div',undefined,'qf-table-wrap'),warnings=el('div');output.append(status,tableHost,warnings);
+ const bridge=el('section',undefined,'qf-card');bridge.append(el('h3','Reuse an individual calculator result'),el('p','Only one selected input is changed. Confirm common fund, period and legal availability yourself; the integrated debt scope remains separate unless you explicitly include the change. Staffing net savings must be additional, recurring and not already in the baseline; a loan payment is hypothetical, not actual COP service.'));
+ const [bridgeLabel,bridgeChoice]=select('Copy latest valid detailed model result into scenario B',[['staff','Staffing net savings → additional annual savings'],['jailtax','Jail dedicated revenue → scenario dedicated revenue'],['jailpay','Jail entered payment → scenario debt payment'],['loan','Hypothetical borrowing payment → scenario debt payment'],['marijuana','Combined marijuana receipts → no automatic transfer (restricted streams)']]);bridge.append(bridgeLabel);
+ const [confirmLabel,confirm]=select('Confirm classification before copying',[['no','Not verified / do not copy'],['yes','I confirm this is a comparable hypothetical amount and not already counted']]);bridge.append(confirmLabel);
+ const bridgeStatus=el('p','', 'qf-status');bridgeStatus.setAttribute('role','status');
+ bridge.append(button('Apply selected link to scenario B',()=>{
+  if(confirm.value!=='yes'){bridgeStatus.textContent='Confirm the scope first; nothing changed.';return;}
+  const choice=bridgeChoice.value;
+  if(choice==='marijuana'){bridgeStatus.textContent='Combined tax revenue cannot be treated as dedicated jail revenue. No transfer made.';return;}
+  const id=choice==='staff'?'KO-FIN-006':choice==='loan'?'KO-FIN-004':'KO-FIN-003';
+  const m=models.find(x=>x.id===id),values=saved.get(id)||defaults(m),result=calculate(id,values);
+  if(choice==='staff'&&(values.year!==100||result.net<0)){bridgeStatus.textContent='Partial-year or negative savings cannot be copied as positive recurring savings.';return;}
+  const key=choice==='staff'?'savings':choice==='jailtax'?'tax':'payment',value=choice==='staff'?result.net:choice==='loan'?result.annual:choice==='jailtax'?values.tax:values.payment;
+  const field=maps[1].get(key);if(value<Number(field.min)||value>Number(field.max)){bridgeStatus.textContent='Value is outside the linked input bounds.';return;}
+  field.value=value;presets[1].value='custom';confirm.value='no';bridgeStatus.textContent='Copied '+id+' to scenario B. Review assumptions and recalculate.';update();
+ }),bridgeStatus);section.append(bridge,output);
+ const fff=el('section',undefined,'qf-card');fff.append(el('h3','Follow the money · obligations and asset register'),el('p','These are dated evidence records, not a vendor payment register. No actual recipient or amount paid is verified in this dataset. Empty amounts and recipients stay unknown. Never add an outstanding balance to its payment schedule.'));
+ const [typeLabel,type]=select('Filter evidence',[['all','All records'],['Outstanding principal','Outstanding principal'],['Encumbered property','Encumbered property'],['Proposed reductions','Proposed reductions']]);fff.append(typeLabel);
+ const traceHost=el('div',undefined,'qf-table-wrap');fff.append(traceHost);
+ const debt=el('details',undefined,'qf-details');debt.append(el('summary','Historical principal and interest payment calendar (2024 audit)'),el('p','Multi-year groups are totals, not annual amounts; no current balance inferred.'));
+ const schedHost=el('div',undefined,'qf-table-wrap');debt.append(schedHost);fff.append(debt,el('p','Obtain executed contracts, amendments, payment ledgers, recipient identifiers, deeds and current trustee schedules to turn these leads into transaction-level evidence.'));
+ section.append(fff);
+ const historical=el('section',undefined,'qf-card');historical.append(el('h3','Historical replay · what evidence was available?'),el('p','Choose an evidence cutoff. A historical event date is not its verified publication date. This first edition uses the conservative compilation date December 5, 2026; earlier cutoffs may be empty.'));
+ const dateLabel=el('label','Evidence cutoff','qf-label'),date=el('input');date.type='date';date.value='2026-12-05';dateLabel.append(date);historical.append(dateLabel);const histHost=el('div',undefined,'qf-table-wrap');historical.append(histHost);section.append(historical);
+ const peer=el('section',undefined,'qf-card');peer.append(el('h3','Regional comparison · compare like with like'),el('p','Use a county-to-county comparison with the same fund, fiscal year, budget stage and accounting basis. Do not compare Pueblo County with a city budget. No peer values have been imported; manual inputs are illustrative.'));
+ const [peerLabel,peerSelect]=select('Comparison jurisdiction',peerOptions.map(x=>[x.name,x.name]));peer.append(peerLabel);
+ const peerFields=new Map();
+ for(const [key,label] of [['revenue','Peer comparable annual revenue ($M)'],['spending','Peer comparable annual spending ($M)'],['population','Peer population for same jurisdiction/year (optional)']]){const l=el('label',label,'qf-label'),i=el('input');i.type='number';i.min=key==='population'?1:0;i.max=1000000000;i.step=key==='population'?'1':'any';l.append(i);peer.append(l);peerFields.set(key,i);}
+ const peerNote=el('p','', 'qf-status');peerNote.setAttribute('role','status');peer.append(peerNote);section.append(peer);
+ const products=el('section',undefined,'qf-products');products.append(el('h3','Combined Qified scenario package'),el('p','Snapshot both scenarios and all ten detailed KOs (latest valid values or clearly marked defaults), source boundaries, replay and ledger. Outputs with different units or periods are not added together.'));
+ const exportText=button('Download combined readable report',()=>exportResult('report')),exportJSON=button('Download combined Qified + KOs (.json)',()=>exportResult('json'));
+ const actions=el('div',undefined,'qf-actions');actions.append(exportText,exportJSON,button('Reset both scenarios',()=>{maps.forEach((m,i)=>{scope[i].value='separate';presets[i].value='base';apply(i,connected.defaults());});update();},'qf-secondary'));products.append(actions);section.append(products);
+ host.append(section);
+ const usd=n=>n===null?'Unknown':fmt(n,'USD'),money=n=>n===null?'Not defined':fmt(n,'USD millions');
+ function tab(target,caption,headers,rows){const table=el('table',undefined,'qf-data-table'),cap=el('caption',caption),head=el('thead'),tr=el('tr'),body=el('tbody');headers.forEach(x=>{const h=el('th',x);h.scope='col';tr.append(h);});head.append(tr);rows.forEach(r=>{const t=el('tr');r.forEach(x=>t.append(el('td',String(x??'Unknown'))));body.append(t);});table.append(cap,head,body);target.replaceChildren(table);}
+ function apply(index,v){for(const [k,i] of maps[index])i.value=v[k];}
+ function read(index){return connected.run(Object.fromEntries([...maps[index]].map(([k,i])=>[k,i.valueAsNumber])),scope[index].value==='include');}
+ function getPeer(){const choice=peerOptions.find(p=>p.name===peerSelect.value);const val=key=>{const i=peerFields.get(key);return i.value===''?null:i.valueAsNumber;};const revenue=val('revenue'),spending=val('spending'),population=val('population');if([revenue,spending,population].some(x=>x!==null&&(!Number.isFinite(x)||x<0||x>1000000000))||(population!==null&&(!Number.isInteger(population)||population<1)))throw Error('Enter valid peer figures.');return {...choice,values:{revenue,spending,population},balance:revenue===null||spending===null?null:revenue-spending,balancePerPersonUSD:revenue===null||spending===null||population===null?null:(revenue-spending)*1000000/population};}
+ function snapshot(){return models.map(m=>({inputState:saved.has(m.id)?'last valid calculated values':'default example',...makeProducts(m.id,saved.get(m.id)||defaults(m)).ko}));}
+ function getPacket(){const a=read(0),b=read(1),peer=getPeer();return connected.packet(a,b,snapshot(),replayEvents,date.value,publicTrace,peer);}
+ function updateTrace(){const filtered=publicTrace.filter(r=>type.value==='all'||type.value===r.type);tab(traceHost,'Evidence rows (amounts in USD)',['ID','Measure','Amount','Stage / date','Recipient','Evidence'],filtered.map(r=>[r.id,r.type,usd(r.amountUSD),r.stage+' · '+r.period,r.recipient||'Not established',r.source+' · '+r.detail]));}
+ function updateReplay(){try{const r=connected.replay(replayEvents,date.value);tab(histHost,'Evidence available by selected cutoff',['Event period','Evidence available by','Status','Evidence'],r.map(x=>[x.eventPeriod,x.availableBy,x.stage,x.title+' — '+x.detail+' ['+x.source+']']));if(!r.length)histHost.append(el('p','No rows with verified availability by this cutoff. This does not mean no decisions occurred.'));}catch(e){histHost.replaceChildren(el('p',e.message));}}
+ function update(){try{const a=read(0),b=read(1),comparison=connected.compare(a,b),p=getPeer();status.textContent='Calculated · both scenarios use the same horizon; no official forecast.';tab(tableHost,'Annual balance and illustrative closing balance ($M converted to dollars)',['Year','A annual','B annual','B minus A','A closing','B closing'],comparison.map(r=>[r.year,money(r.a),money(r.b),money(r.difference),money(r.aClosing),money(r.bClosing)]));warnings.replaceChildren(el('p','Dedicated gap A: '+money(a.gap)+' · B: '+money(b.gap)+'; delta applied A: '+money(a.delta)+' · B: '+money(b.delta)));for(const [label,rs] of [['A',a.warnings],['B',b.warnings]]){const ul=el('ul');rs.forEach(w=>ul.append(el('li',label+': '+w)));warnings.append(ul);}peerNote.textContent=p.balance===null?p.status:'User-entered annual balance: '+money(p.balance)+(p.balancePerPersonUSD===null?'':' · '+usd(p.balancePerPersonUSD)+' per person')+'. Verify definitions before interpreting.';connected.replay(replayEvents,date.value);exportText.disabled=exportJSON.disabled=false;}catch(e){status.textContent=e.message;tableHost.replaceChildren();warnings.replaceChildren();exportText.disabled=exportJSON.disabled=true;}}
+ function exportResult(kind){try{const p=getPacket();if(kind==='json')save('qp-qfiscal-connected-qified.json',JSON.stringify(p,null,2),'application/json');else{const lines=['Q Pueblo | Connected QFiscal report',p.boundary,'Scenario A inputs: '+JSON.stringify(p.scenarioA.inputs),'Scenario B inputs: '+JSON.stringify(p.scenarioB.inputs),'Debt gap scope A/B: '+p.scenarioA.scopeIncluded+' / '+p.scenarioB.scopeIncluded,'Scenario comparisons (USD millions):',...p.comparison.map(r=>JSON.stringify(r)),'Early warnings',...p.scenarioA.warnings,...p.scenarioB.warnings,'Detail models (last valid or default)',...p.knowledgeObjects.map(k=>k.model.id+' '+k.inputState+' '+JSON.stringify(k.results)+' · '+k.model.note),'Evidence cutoff '+p.cutoff,...p.knownByCutoff.map(x=>x.title+' ['+x.source+']'),'Ledger rows (not payments)',...p.trace.map(x=>JSON.stringify(x)),'Peer input (not official data): '+JSON.stringify(p.peer)];save('qp-qfiscal-connected-report.txt',lines.join('\n\n'),'text/plain;charset=utf-8');}}catch(e){status.textContent=e.message;}}
+ maps.forEach((m,index)=>{m.forEach((i,k)=>i.addEventListener('input',()=>{presets[index].value='custom';if(k==='years'){maps[1-index].get('years').value=i.value;presets[1-index].value='custom';}update();}));scope[index].addEventListener('change',update);presets[index].addEventListener('change',()=>{const p=presets[index].value;if(p==='custom')return;const v=connected.defaults();v.years=maps[1-index].get('years').valueAsNumber||5;if(p==='stress'){v.rg=-2;v.sg=3;}if(p==='one')v.oneTime=5;apply(index,v);update();});});
+ peerFields.forEach(i=>i.addEventListener('input',update));peerSelect.addEventListener('change',update);type.addEventListener('change',updateTrace);date.addEventListener('change',()=>{updateReplay();update();});
+ tab(schedHost,'Scheduled amounts at 2024 year end (USD)',['Period','Principal','Interest','Total'],historicSchedule.map(r=>[r.period,usd(r.principalUSD),usd(r.interestUSD),usd(r.totalUSD)]));updateTrace();updateReplay();update();
+}
+renderConnected();
+
 })(typeof window!=='undefined'?window:null);

@@ -1,0 +1,37 @@
+{
+  "schema": "q10.fiscal-workbench-contract.v1",
+  "id": "Q10-FISCAL-WORKBENCH",
+  "version": "1.0.0",
+  "state": "candidate_non_operational",
+  "implementation": "QPueblo browser-local deterministic reference adapter",
+  "boundary": "Educational, deterministic local scenario. Not a cash forecast, certified ledger, solvency assessment, legal authority, actual payment or service determination. No submission or network access. Baseline scopes and classifications must be verified before use.",
+  "units": "USD millions internally; explicit USD on historical source rows",
+  "interfaces": [
+    "defaults()",
+    "run(inputs, includeDebt=false)",
+    "compare(A,B)",
+    "replay(events, cutoff)",
+    "packet(A,B,models,events,cutoff,trace,peer)"
+  ],
+  "invariants": [
+    "Do not sum unlike KOs, balance stocks and flows, or issue proceeds and outstanding balances.",
+    "Apply only incremental matched-fund gap delta when explicitly confirmed; otherwise separate.",
+    "One-time amounts affect first-year modeled stock only.",
+    "Unknown recipient or actual payment is null, not zero.",
+    "Historical evidence visibility is bounded by documented availability; event date alone is insufficient.",
+    "Peer comparison requires same jurisdiction type, fund, year, accounting basis and stage; no rank or unsupported estimates.",
+    "Human retains decision authority; no server intake, external actions, autonomous publishing or live monitoring."
+  ],
+  "testPlan": [
+    "baseline and stress arithmetic",
+    "debt delta gate",
+    "one-time isolation",
+    "bounds and null denominator",
+    "equal horizon",
+    "historical cutoff",
+    "trace unknowns",
+    "browser behavior, download parity and accessibility"
+  ],
+  "publicEvidence": "QP-FIN-2007-2026-001",
+  "inheritance": "Contract candidate; downstream communities need local data adapters, verification, tests and independent release."
+}

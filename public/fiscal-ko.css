@@ -38,3 +38,6 @@
 @media(max-width:520px){.qf-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.qf-hero,.qf-product-intro{grid-template-columns:1fr}.qf-hero .qf-art,.qf-product-intro .qf-art{max-width:150px}.qf-icon-steps{gap:.55rem}}
 @media(prefers-reduced-motion:reduce){.qf-workbench button.qf-model-tile{transition:none}}
 @media print{.qf-model-nav,.qf-hero,.qf-product-intro .qf-art,.qf-icon-steps{display:none}}
+
+/* Connected model: preserve the original QFiscal visual family. */
+.qf-connected{display:grid;gap:1rem;scroll-margin-top:2rem}.qf-connected .qf-card{margin:0}.qf-connected .qf-table-wrap{max-width:100%;overflow-x:auto}.qf-data-table{width:100%;border-collapse:collapse;color:var(--qf-text);font-size:.88rem}.qf-data-table caption{text-align:left;color:var(--qf-gold);font-weight:700;padding:.6rem 0}.qf-data-table td,.qf-data-table th{padding:.55rem;border-bottom:1px solid #9275a5;text-align:left;vertical-align:top;color:var(--qf-text)}.qf-data-table th{background:#43305f}.qf-connected .qf-card li{color:var(--qf-text)}.qf-connected .qf-fields{align-items:start}.qf-connected input[type=date]{min-height:44px}@media print{.qf-data-table td,.qf-data-table th,.qf-data-table caption{color:black!important;background:white!important}}
