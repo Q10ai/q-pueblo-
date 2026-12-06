@@ -385,12 +385,343 @@ projectSemanticTopicQuality({read,write});
  }
 }
 
+// December 6 dated regional maintenance edition. No historical edition dates are rewritten.
+{
+ const ledger={
+  "schema": "qp.regional-maintenance-edition.v1",
+  "asOf": "2026-12-06",
+  "scope": "Dated public-source review; not exhaustive or live. Statuses distinguish reported events, official resources, scheduled events and unresolved outcomes.",
+  "records": [
+    {
+      "id": "county-budget",
+      "jurisdiction": "Pueblo County",
+      "subject": "Money and services",
+      "eventDate": "2026-12-04",
+      "status": "reported; final appropriation pending",
+      "summary": "County officials face a reported shortfall of nearly $10 million and have announced spending cuts and layoffs. The December 10 hearing is the next reported budget decision.",
+      "next": "Reconcile adopted appropriations, fund restrictions, debt, actual cash receipts and service levels. Do not treat projected savings as audited.",
+      "sources": [
+        "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-faces-nearly-10-million-budget-shortfall-commissioners-announce-layoffs-and-spending-cuts",
+        "https://county.pueblo.org/budget-and-finance-department/2027-budget"
+      ]
+    },
+    {
+      "id": "sheriff-workforce",
+      "jurisdiction": "Pueblo County",
+      "subject": "Public safety and jobs",
+      "eventDate": "2026-12-03",
+      "status": "reported union offer; not agreement",
+      "summary": "The employee union reports 22 full-time patrol and detention positions targeted and proposes $1.775 million in concessions. Other reported staffing totals use different populations.",
+      "next": "Request position-level totals by funded, vacant, filled and separated roles; distinguish concessions, net savings, overtime and capacity.",
+      "sources": [
+        "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/",
+        "https://www.aol.com/articles/pueblo-county-sheriffs-office-cut-002042000.html"
+      ]
+    },
+    {
+      "id": "city-budget",
+      "jurisdiction": "City of Pueblo",
+      "subject": "Money and services",
+      "eventDate": "2026-11-24",
+      "status": "reported council action",
+      "summary": "A late-November meeting transcript reports passage of the 2027 city budget on reconsideration. The city and county budgets are separate.",
+      "next": "Retrieve signed city ordinances, adopted schedules and fund-level reconciliation before updating calculator baselines.",
+      "sources": [
+        "https://coloradorecord.org/pueblo/meetings/46d081be-235d-4caa-881a-1e833d677333",
+        "https://www.pueblo.us/92/Finance"
+      ]
+    },
+    {
+      "id": "police-recruitment",
+      "jurisdiction": "City and County of Pueblo",
+      "subject": "Public safety and jobs",
+      "eventDate": "2026-12-04",
+      "status": "reported recruitment invitation",
+      "summary": "City and county officials encouraged affected Sheriff's Office employees to apply to the city police department.",
+      "next": "Track official application window, eligibility, hires, city vacancies and residual county coverage separately.",
+      "sources": [
+        "https://krdo.com/news/2026/12/04/pueblo-sheriff-layoffs-police-hiring/"
+      ]
+    },
+    {
+      "id": "police-transition",
+      "jurisdiction": "City of Pueblo",
+      "subject": "Public safety and governance",
+      "eventDate": "2026-12-02",
+      "status": "reported future retirement",
+      "summary": "Police Chief Chris Noeller announced retirement effective January 18, 2027.",
+      "next": "Track appointment authority, interim leadership and actual effective dates.",
+      "sources": [
+        "https://krdo.com/news/top-stories/2026/12/02/pueblo-police-chief-chris-noeller-announces-retirement/"
+      ]
+    },
+    {
+      "id": "jail-agreement",
+      "jurisdiction": "City and County of Pueblo",
+      "subject": "Public safety and governance",
+      "eventDate": "2026-12-01",
+      "status": "reported postponed agreement",
+      "summary": "A proposed municipal detention agreement was postponed until the incoming sheriff takes office. City officials and the incoming sheriff expressed differing views about timing.",
+      "next": "Obtain agreement text, votes, bed capacity, legal obligations, costs and diversion alternatives. No future agreement presumed.",
+      "sources": [
+        "https://krdo.com/news/2026/12/01/city-of-pueblo-holds-press-conference-following-postponed-vote-to-jail-low-level-criminal-offenders-2/"
+      ]
+    },
+    {
+      "id": "crime-center",
+      "jurisdiction": "City of Pueblo",
+      "subject": "Technology and privacy",
+      "eventDate": "2026-12-03",
+      "status": "reported grant; procurement not reconciled",
+      "summary": "Reporting on police leadership describes a $1 million state grant to expand the Real-Time Crime Center.",
+      "next": "Obtain award and contracts; distinguish Genetec, Flock and other vendors; track purpose, retention, access, audit and effectiveness.",
+      "sources": [
+        "https://www.koaa.com/news/pueblo-police-chief-announces-retirement-after-30-years-with-department"
+      ]
+    },
+    {
+      "id": "electric-rates",
+      "jurisdiction": "Black Hills Colorado service territory",
+      "subject": "Utilities and affordability",
+      "eventDate": "2026-12-04",
+      "status": "reported hearing; proposed rates",
+      "summary": "The December 2 Pueblo PUC hearing occurred. Reporting describes a requested $26.7 million annual revenue increase and illustrative 14.7% or 8.8% bill impacts depending on refunds. These are not final rates.",
+      "next": "Retrieve docket, tariff, usage assumptions and final order; update household scenarios separately from actual bills.",
+      "sources": [
+        "https://www.koaa.com/news/local-news/in-your-community/pueblo/colorado-regulators-hear-public-pushback-on-black-hills-energys-proposed-8-8-rate-hike",
+        "https://gooddaypueblo.com/local-news/editions/12-05-2026",
+        "https://www.blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/colorado-rates-and-regulatory-information"
+      ]
+    },
+    {
+      "id": "pueblo-west-rates",
+      "jurisdiction": "Pueblo West Metropolitan District",
+      "subject": "Utilities and affordability",
+      "eventDate": "2026-12-14",
+      "status": "scheduled; not decided",
+      "summary": "Formal consideration of proposed 2027 domestic water and sewer rates is scheduled for December 14 at 5:30 p.m.",
+      "next": "Check final resolutions, rate schedule, fixed fees and customer class. Keep Pueblo West separate from Pueblo Water.",
+      "sources": [
+        "https://www.sdaco.org/transparency-notice?notice=a2xVw0000048HNsIAM",
+        "https://pueblowestmetro.us/1639/Water-Sewer-Rates"
+      ]
+    },
+    {
+      "id": "coco-tax",
+      "jurisdiction": "Front Range Passenger Rail District; Wheat Ridge",
+      "subject": "Transport and taxes",
+      "eventDate": "2026-12-07",
+      "status": "scheduled board meeting; disputed timing",
+      "summary": "Wheat Ridge announces January 1, 2027 collection of the 0.333% district tax. Reporting identifies July 2027 in the financing plan. A district meeting is scheduled December 7.",
+      "next": "Compare signed resolutions, statutory authority, financing plan, state collection notices and Pueblo-specific instructions. Do not declare the change unlawful without legal evidence.",
+      "sources": [
+        "https://www.ci.wheatridge.co.us/AlertCenter.aspx?AID=Effective-January-1-2027-the-combined-sa-306",
+        "https://www.frprdistrict.com/board-meetings",
+        "https://krdo.com/news/2026/11/04/ballot-issue-7a-passes/"
+      ]
+    },
+    {
+      "id": "little-leaf",
+      "jurisdiction": "City of Pueblo; airport industrial park",
+      "subject": "Jobs and development",
+      "eventDate": "2026-11-24",
+      "status": "reported approval; implementation unverified",
+      "summary": "A meeting transcript reports approval of a $6,169,600 incentive agreement with Little Leaf Farms and projected employment exceeding 200 jobs. The project is not equivalent to Ecoasis or Cloudbreak.",
+      "next": "Obtain executed agreement, milestones, land records, water and energy requirements, clawbacks and verified job counts.",
+      "sources": [
+        "https://coloradorecord.org/pueblo/meetings/46d081be-235d-4caa-881a-1e833d677333"
+      ]
+    },
+    {
+      "id": "airport-zoning",
+      "jurisdiction": "City of Pueblo",
+      "subject": "Land and infrastructure",
+      "eventDate": "2026-12-14",
+      "status": "scheduled hearing",
+      "summary": "A meeting summary lists a December 14 hearing on the airport west annexation area rezoning.",
+      "next": "Confirm official agenda, ordinances, parcel identities and outcome; do not equate rezoning with completed construction.",
+      "sources": [
+        "https://coloradorecord.org/pueblo/development/pueblo-memorial-airport-west-annexation-area"
+      ]
+    },
+    {
+      "id": "county-resources",
+      "jurisdiction": "Pueblo County",
+      "subject": "Housing, food and household help",
+      "eventDate": "2026-12-06",
+      "status": "official resource directory; availability not verified",
+      "summary": "County directories provide housing and utility assistance information. LEAP addresses home heating costs for eligible households; it is distinct from Q's planning method.",
+      "next": "Check eligibility, actual funding, application status and provider hours; never promise assistance.",
+      "sources": [
+        "https://www.pueblocounty.gov/human-services-department/housing-programs",
+        "https://pueblocounty.gov/human-services/colorado-leap-program",
+        "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working"
+      ]
+    },
+    {
+      "id": "library-budget",
+      "jurisdiction": "Pueblo City-County Library District",
+      "subject": "Education and culture",
+      "eventDate": "2026-12-08",
+      "status": "reported scheduled hearing",
+      "summary": "A public notice lists a proposed budget hearing on December 8 at 3:30 p.m. at Rawlings Library.",
+      "next": "Confirm agenda, any adoption date, service impacts and final budget.",
+      "sources": [
+        "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-246012"
+      ]
+    },
+    {
+      "id": "schools",
+      "jurisdiction": "Pueblo School Districts 60 and 70",
+      "subject": "Education and governance",
+      "eventDate": "2026-10",
+      "status": "official state decision; follow-up pending",
+      "summary": "The state education board remanded a Pueblo School for the Arts and Sciences charter application to D60 for reconsideration in October.",
+      "next": "Check current D60 and D70 board packets, enrollment, school changes and student resources; do not infer December decisions.",
+      "sources": [
+        "https://ed.cde.state.co.us/newsbureau/newsrelease/sbe-remands-pueblo-application",
+        "https://www.pueblod60.org/",
+        "https://www.district70.org/"
+      ]
+    },
+    {
+      "id": "wastewater-health",
+      "jurisdiction": "Pueblo County",
+      "subject": "Public health and data",
+      "eventDate": "2026-12-06",
+      "status": "official dashboard; latest values not retrieved",
+      "summary": "PDPHE maintains an aggregate wastewater dashboard for several substances, including fentanyl and naloxone.",
+      "next": "Retrieve dated measurements and methodology; wastewater signals are not counts of individual users or proof of neighborhood criminal activity.",
+      "sources": [
+        "https://county.pueblo.org/public-health-department/substance-use-wastewater-dashboard"
+      ]
+    },
+    {
+      "id": "regional-pfas",
+      "jurisdiction": "Colorado Springs area — regional comparator, not Pueblo",
+      "subject": "Housing and water",
+      "eventDate": "2026-12-04",
+      "status": "reported concerns; local applicability unverified",
+      "summary": "Circle Drive mobile-home residents raised rent, maintenance and PFAS concerns. This is a regional comparison, not evidence of contamination in Pueblo.",
+      "next": "Check Pueblo-specific water-system monitoring and official notices independently; do not transfer locations or exposure claims.",
+      "sources": [
+        "https://www.koaa.com/news/local-news/in-your-community/southeast-side/circle-drive-tenants-seek-solutions-to-rent-water-issues",
+        "https://pikespeakbulletin.org/news/the-rent-eats-first-residents-of/"
+      ]
+    },
+    {
+      "id": "public-health-budget",
+      "jurisdiction": "Pueblo County",
+      "subject": "Health and public money",
+      "eventDate": "2026-12-22",
+      "status": "reported scheduled hearing",
+      "summary": "A public notice lists a hearing on the proposed 2027 public health budget.",
+      "next": "Confirm official agency notice, adopted budget and service impacts.",
+      "sources": [
+        "https://www.noticeregistry.com/colorado/city/pueblo?subcategory=Bid+Notice"
+      ]
+    },
+    {
+      "id": "heritage",
+      "jurisdiction": "City of Pueblo",
+      "subject": "Culture and public assets",
+      "eventDate": "2026-11",
+      "status": "reported continuing dispute",
+      "summary": "Meeting summaries describe public discussion over the Heritage Center property and its nonprofit occupants.",
+      "next": "Obtain appraisals, agreements, current property status and decision records; distinguish proposed sale from completed conveyance.",
+      "sources": [
+        "https://www.openpublica.com/pueblo-colorado/meetings",
+        "https://coloradorecord.org/pueblo/meetings"
+      ]
+    },
+    {
+      "id": "ai-law",
+      "jurisdiction": "Colorado; QPueblo applicability review",
+      "subject": "AI, privacy and governance",
+      "eventDate": "2026-12-06",
+      "status": "enacted law; final rules not established in this review",
+      "summary": "Colorado SB26-189 addresses automated decision-making technology. The Attorney General describes related rulemaking and chatbot safety protections; the listed October comment deadline has passed.",
+      "next": "Retrieve final rules and effective dates before relying on them; map actual QPueblo capabilities, human oversight and public data boundaries. No compliance certification.",
+      "sources": [
+        "https://leg.colorado.gov/bills/sb26-189",
+        "https://coag.gov/ai/"
+      ]
+    }
+  ],
+  "dates": [
+    {
+      "date": "2026-12-07",
+      "title": "Rail board meeting, 9 a.m.",
+      "recordId": "coco-tax"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Library budget hearing, 3:30 p.m.",
+      "recordId": "library-budget"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "County budget hearing",
+      "recordId": "county-budget"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Pueblo West water and sewer rates, 5:30 p.m.",
+      "recordId": "pueblo-west-rates"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Airport-area zoning hearing",
+      "recordId": "airport-zoning"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Public health budget hearing",
+      "recordId": "public-health-budget"
+    },
+    {
+      "date": "2027-01-18",
+      "title": "Announced police chief retirement",
+      "recordId": "police-transition"
+    }
+  ],
+  "coverageGaps": [
+    "Current provider hours, eligibility and capacity",
+    "Complete city and county adopted budgets and audit records",
+    "All school, fire, special district and nonprofit meeting outcomes",
+    "Individual procurement contracts, payments and project milestones",
+    "Full link, calculator, and KOS regression testing",
+    "Final Colorado AI rules and actual Q10 applicability"
+  ],
+  "automationActive": false
+};
+ const route='v2/december-regional-update-2026-12-06.html', href='/'+route;
+ const data='v2/data/qp-regional-maintenance-2026-12-06.json';
+ const e=escapeReading;
+ if(new Set(ledger.records.map(x=>x.id)).size!==ledger.records.length||ledger.records.some(x=>!x.sources.length||x.sources.some(s=>!s.startsWith('https://')))||ledger.dates.some(x=>!ledger.records.some(r=>r.id===x.recordId)))throw Error('December maintenance evidence closure');
+ write(data,JSON.stringify(ledger,null,2)+'\n');
+ const cards=ledger.records.map(x=>'<section id="'+e(x.id)+'"><h2>'+e(x.subject)+' — '+e(x.id.replaceAll('-',' '))+'</h2><p><strong>'+e(x.jurisdiction)+'</strong> · '+e(x.eventDate)+' · '+e(x.status)+'</p><p>'+e(x.summary)+'</p><p><strong>What still needs checking:</strong> '+e(x.next)+'</p><ul>'+x.sources.map((s,i)=>'<li><a href="'+e(s)+'">Source '+(i+1)+'</a></li>').join('')+'</ul></section>').join('');
+ const calendar='<section id="calendar"><h2>Upcoming decision and implementation dates</h2><p>Check the original notice before attending; these are not completed decisions.</p><ul>'+ledger.dates.map(x=>'<li>'+e(x.date)+' — <a href="#'+e(x.recordId)+'">'+e(x.title)+'</a></li>').join('')+'</ul></section>';
+ const gaps='<section><h2>Coverage still missing</h2><ul>'+ledger.coverageGaps.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul><p>QPueblo is an independent, evolving research service, not a government service or an emergency alert feed.</p></section>';
+ const page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>December 6 Pueblo regional update | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/v2/now.html">Updates</a> · <a href="/v2/library.html">Research library</a> · <a href="/v2/community-resources.html">Find help</a></nav></div></header><main class="wrap story-shell" id="main"><h1>What is changing in Pueblo?</h1><p><strong>December 6, 2026 regional edition.</strong> Public decisions, household costs, jobs, health and local technology. Earlier stories retain their dates; this is a source-linked snapshot, not a live feed or a complete audit.</p><p><a href="/'+data+'">Download source and status ledger (JSON)</a> · <a href="/v2/kos/ask.html">Explore related research with Q</a></p>'+calendar+cards+gaps+'</main><footer class="site-footer"><div class="wrap"><a href="/#contact-pueblo">Suggest a correction</a></div></footer></body></html>';
+ write(route,page);
+ const links=[['index.html',''],['v2/index.html',''],['v2/now.html',''],['v2/kos/money.html','#county-budget'],['v2/kos/safety.html','#sheriff-workforce'],['v2/kos/governance.html','#ai-law'],['v2/kos/economy.html','#little-leaf'],['v2/kos/healthcare.html','#wastewater-health'],['v2/read/subject-housing.html','#county-resources'],['v2/read/subject-education.html','#schools'],['v2/kos/culture.html','#heritage'],['v2/community-resources.html','#county-resources'],['v2/research/county-budget-recovery-2026.html','#county-budget'],['v2/research/county-fiscal-workforce-2026-12-04.html','#sheriff-workforce']];
+ for(const [target,anchor] of links){
+  const html=read(target);
+  if(!html.includes('</main>')||html.includes('href="'+href+anchor+'"'))throw Error('December update integration target missing or duplicate: '+target);
+  const note='<section class="qp-connected-reading" aria-label="December regional update"><h2>December 6 regional update</h2><p><a href="'+href+anchor+'">Read the latest dated research and decision calendar</a>. Includes newer developments, sources and unresolved questions.</p></section>';
+  // Keep the homepage tile layout unchanged; current updates get the link immediately after the heading.
+  write(target,target==='v2/now.html'&&html.includes('</h1>')?html.replace('</h1>','</h1>'+note):html.replace('</main>',note+'</main>'));
+ }
+}
+
 // Index the public resident resource guides from their exact staged readings.
 // Do not conflate source directory entries, services, or provider identities.
 {
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ['v2/december-regional-update-2026-12-06.html','What is changing in Pueblo? December 6 regional update','2026-12-06','Dated public-source review; reported decisions, scheduled events and unresolved evidence'],
   ['v2/research/county-budget-recovery-2026.html','Pueblo County budget: evidence, debt and recovery','2026-12-04','Preliminary budget; dated amendments and conditional scenarios, not audited savings'],
   ['v2/research/county-fiscal-workforce-2026-12-04.html','Pueblo County debt, layoffs and public safety','2026-12-04','Reported workforce changes and alternatives; actual outcomes unresolved'],
   ['v2/research/bessemer-creativity-hub.html','Bessemer Creativity Hub — Swartz Building and neighborhood revitalization','2026-11-30','Community-originated proposal; no property control, funding or development approval established'],
