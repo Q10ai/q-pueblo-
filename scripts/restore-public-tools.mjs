@@ -56,6 +56,40 @@ export function restorePublicTools({sourceRoot,stageRoot,read,write}){
   const archive=read(s.source);write(s.source,archive.replace('</main>','<section><h2>Restored interactive edition</h2><p><a href="'+route+'">Open the working calculators</a></p></section></main>'));
   receipt.push({route,source:s.source,sourceSha256:digest(original),scriptSha256:digest(js),forms:s.forms,subjects:s.targets,example:s.example});
  }
+
+ // December 6 Colorado Connector: explicitly migrate this reviewed local-only
+ // calculator and its public evidence, rather than copying the legacy frontend.
+ const cocoSource=fs.readFileSync(path.join(sourceRoot,'colorado-connector.html'),'utf8');
+ const cocoScript=fs.readFileSync(path.join(sourceRoot,'coco-kos.js'),'utf8');
+ assert(!/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval|Function)\s*(?:\(|\.)|\.cookie\b|https?:\/\//.test(cocoScript),'Unexpected network or storage in CoCo calculator');
+ const cocoRoute='/v2/tools/colorado-connector.html';
+ const cocoBody=cocoSource.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+ assert(cocoBody,'Missing CoCo reading');
+ let cocoReading=cocoBody.replace(/\sstyle="[^"]*"/g,'')
+  .replace(/src="assets\/(coco-(?:rail|household|records)\.svg)"/g,'src="/assets/$1" class="qp-coco-illustration"')
+  .replace('href="data/qp-coco-2026-12-06.json"','href="/v2/tools/coco-evidence.json"')
+  .replace(/href="(q-tools|follow-money|about)\.html"/g,'href="/$1.html"');
+ assert(!/<(?:script|iframe|object|embed|video|audio|link|style)\b|\bon[a-z]+\s*=|\b(?:action|formaction|method)\s*=|\b(?:javascript|data):/i.test(cocoReading),'Unexpected CoCo markup');
+ for(const file of ['coco-rail.svg','coco-household.svg','coco-records.svg']){
+  const asset=fs.readFileSync(path.join(sourceRoot,'assets',file),'utf8');
+  assert(/<svg\b/.test(asset)&&!/<(?:script|foreignObject|iframe|object|embed)\b|\bon[a-z]+\s*=|\b(?:href|src)\s*=|<!DOCTYPE|<!ENTITY/i.test(asset),'Unexpected active SVG content');
+  write('assets/'+file,asset);
+ }
+ const cocoData=fs.readFileSync(path.join(sourceRoot,'data/qp-coco-2026-12-06.json'),'utf8');
+ assert(JSON.parse(cocoData).schema==='qp.coco.research.v1');
+ assert(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|sk-proj-[A-Za-z0-9]|ghp_[A-Za-z0-9]/.test(cocoData));
+ write('v2/tools/coco-evidence.json',cocoData);
+ write('v2/tools/coco-kos.js',cocoScript);
+ write('v2/tools/coco-kos.css','.qp-coco-illustration{max-width:100%;height:auto;display:block;margin:1rem 0}.qp-coco-tool label{display:block;margin-top:.8rem}.qp-coco-tool input,.qp-coco-tool select{max-width:100%;font:inherit}.qp-coco-tool #result{white-space:pre-line;overflow-wrap:anywhere;margin:1rem 0}\n');
+ write(cocoRoute.slice(1),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colorado Connector — Follow the Money | Q Pueblo</title><link rel="icon" href="/assets/pueblo-mark.webp"><link rel="stylesheet" href="/v2/site.css"><link rel="stylesheet" href="/v2/tools/coco-kos.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav class="nav-links" aria-label="Main navigation"><a href="/">Home</a><a href="/v2/kos/money.html">Public money</a><a href="/v2/kos/ask.html">Ask Q</a></nav></div></header><main id="main" class="wrap story-shell qp-coco-tool">'+cocoReading+'<p>Browser-local educational calculations; no submission, live financial determination or official tax advice.</p></main><script defer src="/v2/tools/coco-kos.js"></script></body></html>');
+ for(const slug of ['money','infrastructure','governance']){
+  const route='v2/kos/'+slug+'.html',p=read(route);
+  write(route,p.replace('</main>','<section class="qp-restored-product"><h2>Colorado Connector: test the rail tax figures</h2><p>Compare hypothetical January and July tax starts, household spending and opening dates. Legal authority and actual collections are not established.</p><p><a href="'+cocoRoute+'">Open the working rail tax calculator and research packet</a></p></section></main>'));
+ }
+ const cocoArchive=read('colorado-connector.html');
+ write('colorado-connector.html',cocoArchive.replace('</main>','<section><h2>Interactive research edition</h2><p><a href="'+cocoRoute+'">Open the rail tax calculator and evidence packet</a></p></section></main>'));
+ write('v2/tools/coco-restoration-receipt.v1.json',JSON.stringify({schema:'qp.coco.local-tool-restoration.v1',route:cocoRoute,sourceSha256:digest(cocoSource),scriptSha256:digest(cocoScript),evidenceSha256:digest(cocoData),boundary:'Local scenario tool; not an official tax determination or an independently verified current collection schedule.'},null,2)+'\n');
+
  write('v2/tools/enable-local-forms.js',"'use strict';for(const form of document.querySelectorAll('.qp-restored-tool form')){form.addEventListener('submit',e=>e.preventDefault());form.removeAttribute('inert');}\n");
  const record={schema:'qp.restored-public-tools.v1',pages:receipt,calculatorForms:receipt.reduce((n,p)=>n+p.forms,0),boundary:'Original browser-local calculators only. No legacy runtime, live data or operational authority. No private files imported.'};
  write('v2/tools/restoration-receipt.v1.json',JSON.stringify(record,null,2)+'\n');

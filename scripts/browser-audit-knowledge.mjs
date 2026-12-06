@@ -314,6 +314,16 @@ try{
   reports.push({restoredTool:slug,workedExample:true,width:360});
   await p.close();
  }
+ const coco=await tc.newPage();
+ await coco.goto(base+'/v2/tools/colorado-connector.html',{waitUntil:'domcontentloaded'});
+ assert((await coco.locator('#result').innerText()).includes('$59.94'),'CoCo annual tax worked example');
+ assert((await coco.locator('#result').innerText()).includes('$29.97'),'CoCo half-year tax worked example');
+ await coco.locator('#spend').fill('3000');
+ assert((await coco.locator('#result').innerText()).includes('$119.88'),'CoCo adjusted spending');
+ assert.equal(await coco.locator('a[href="/v2/tools/coco-evidence.json"]').count(),1);
+ assert((await fetch(base+'/v2/tools/coco-evidence.json')).ok,'CoCo evidence packet missing');
+ assert(await coco.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'CoCo mobile overflow');
+ await coco.close();reports.push({cocoTaxScenario:true,evidencePacket:true,width:360});
  await tc.close();
  for(const width of [320,390,768,1024,1440]){
  const ac=await browser.newContext({viewport:{width,height:850}});const ap=await ac.newPage();
