@@ -1515,12 +1515,666 @@ projectSemanticTopicQuality({read,write});
  }
 }
 
+// December 6 individual evidence editions and local-only scenario tools.
+{
+ const papers=[
+  {
+    "id": "housing-market",
+    "title": "Why Pueblo homes are selling more slowly",
+    "hub": "pulse",
+    "lead": "Pueblo County single-family closings fell from 161 in October 2025 to 129 in October 2026, while the reported median closing price rose to $290,000.",
+    "findings": [
+      "32 fewer closings means a 19.9% year-over-year decline. The reported median price rose 5.5%.",
+      "The first ten months recorded 1,623 closings versus 1,683 in 2025 (about 3.6% fewer).",
+      "The Housing Authority posted a November 18 notice about proposed 2027 small-area fair market rents. This is a separate rental assistance policy, not a sale-price measure."
+    ],
+    "meaning": "A smaller transaction sample can have a higher median even if individual properties have not appreciated. Demand, financing, listings and the mix of sold homes all matter. Slower turnover could affect local moving, repair and brokerage activity.",
+    "actions": "Track monthly closed sales, listings, days on market and sale-to-list ratios within the same property class. Compare housing costs with income and rental assistance separately; check actual housing authority payment standards and effective dates.",
+    "limits": "MLS coverage is incomplete; these are not appraisals, forecasts or proof of individual financial distress.",
+    "sources": [
+      {
+        "name": "Colorado Association of REALTORS October report",
+        "url": "https://coloradorealtors.com/2026/11/12/colorado-housing-market-hits-the-brakes-as-october-sales-fall-nearly-19/"
+      },
+      {
+        "name": "KOAA local October report",
+        "url": "https://www.koaa.com/news/local-news/pueblo-housing-market-slows-as-home-sales-drop-nearly-20-in-october-vs-2025"
+      },
+      {
+        "name": "Housing Authority notices",
+        "url": "https://hapueblo.org/public-notices/"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "October closings 2025",
+        "value": 161,
+        "unit": "homes",
+        "period": "2025-10",
+        "source": 0
+      },
+      {
+        "label": "October closings 2026",
+        "value": 129,
+        "unit": "homes",
+        "period": "2026-10",
+        "source": 0
+      },
+      {
+        "label": "Median closing price",
+        "value": 290000,
+        "unit": "USD",
+        "period": "2026-10",
+        "source": 0
+      },
+      {
+        "label": "Jan–Oct closings 2026",
+        "value": 1623,
+        "unit": "homes",
+        "period": "2026-01–10",
+        "source": 1
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "construction-permits",
+    "title": "What Pueblo's construction permits can actually tell us",
+    "hub": "pulse",
+    "lead": "The building-permit system changed January 1, 2026. A falling count in one feed is not necessarily a collapse in construction.",
+    "findings": [
+      "Pueblo County launched a separate building division; the city and county systems must be reconciled.",
+      "An October regional aggregator counted 254 electrical and 195 building records; neither count equals new homes.",
+      "Census/FRED separately measures housing units authorized in the Pueblo metropolitan area. Use unadjusted monthly counts for same-month comparisons."
+    ],
+    "meaning": "Permits indicate intended work, not its completion. Repairs, trade permits, plan reviews and complaints may be attached to one project. A new warehouse or apartment building can have many permits, while one permit can authorize multiple homes.",
+    "actions": "Obtain both agency exports, label jurisdiction and permit type, deduplicate projects by public project identifiers, and reconcile applications, issued permits, inspections and occupancy. Compare annualized counts only after reporting coverage is established.",
+    "limits": "No address-level resident profiles. No claim of a complete countywide 2026 count or forecast.",
+    "sources": [
+      {
+        "name": "County transition notice",
+        "url": "https://pueblopermits.com/pueblo-county-building-division-transition/"
+      },
+      {
+        "name": "Southern Colorado Building Department",
+        "url": "https://socobd.com/"
+      },
+      {
+        "name": "Pueblo Ledger permit trends",
+        "url": "https://puebloledger.com/permits/trends/"
+      },
+      {
+        "name": "Census/FRED unadjusted series",
+        "url": "https://fred.stlouisfed.org/series/PUEB308BPPRIV"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Electrical records",
+        "value": 254,
+        "unit": "records",
+        "period": "2026-10",
+        "source": 2
+      },
+      {
+        "label": "Building records",
+        "value": 195,
+        "unit": "records",
+        "period": "2026-10",
+        "source": 2
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "wages",
+    "title": "Pueblo wages, jobs and purchasing power",
+    "hub": "pulse",
+    "lead": "A December analysis of BLS data reported a 2025 average weekly covered-job wage of $1,118 in Pueblo County compared with $1,618 statewide.",
+    "findings": [
+      "The $500 weekly difference is 30.9% of the statewide figure; annualizing at 52 weeks gives a $26,000 difference, not a person's salary forecast.",
+      "The analysis reported 61,592 covered jobs in 2025. Sector examples include manufacturing ($1,500/week), retail ($756) and accommodation/food services ($465).",
+      "Industry mix and differences in hours, seniority and occupations can affect the aggregate comparison."
+    ],
+    "meaning": "A regional wage gap affects household affordability, childcare choices and business recruitment. Higher wages alone do not establish better purchasing power; housing, transport, benefits and other costs matter.",
+    "actions": "Reproduce the annual-average all-ownership QCEW extract for FIPS 08101 and 08000. Compare industries with matched definitions and inflation-adjusted dollars; track median household income separately.",
+    "limits": "Source is a secondary analysis of BLS data, not an independently reproduced raw extract. Covered jobs are not unique workers; averages are not medians.",
+    "sources": [
+      {
+        "name": "Pueblo Ledger wage analysis",
+        "url": "https://puebloledger.com/government-watch/pueblo-wages-by-industry-2025/"
+      },
+      {
+        "name": "BLS QCEW",
+        "url": "https://www.bls.gov/qcew/"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Pueblo weekly average",
+        "value": 1118,
+        "unit": "USD/week",
+        "period": "2025",
+        "source": 0
+      },
+      {
+        "label": "Colorado weekly average",
+        "value": 1618,
+        "unit": "USD/week",
+        "period": "2025",
+        "source": 0
+      },
+      {
+        "label": "Pueblo covered jobs",
+        "value": 61592,
+        "unit": "jobs",
+        "period": "2025",
+        "source": 0
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "local-commerce",
+    "title": "Sales taxes and the changing local economy",
+    "hub": "pulse",
+    "lead": "A November analysis of city reports puts January–September 2026 sales and use tax receipts at $64.3 million, approximately 4.8% above the same period in 2025.",
+    "findings": [
+      "An increase in tax receipts can reflect prices, taxable mix, compliance or timing, not only growth in goods sold.",
+      "Remote sellers should be separated from local establishments and use tax.",
+      "Registrations, licenses, actual openings and sustained jobs represent distinct stages of business activity."
+    ],
+    "meaning": "Overall fiscal recovery can coexist with weak individual sectors. A meaningful local commerce monitor needs sales categories, seasonal adjustment, business churn and tax-policy changes, not a single headline.",
+    "actions": "Reconcile the city's archive to ledger summaries; preserve gross versus net collections and reporting revisions. Publish sector-level trends when denominators and categories align. Pair new licenses with aggregate occupancy and closure measures.",
+    "limits": "Reported receipts are secondary-source figures; no estimate of physical sales volume or local retailer profitability.",
+    "sources": [
+      {
+        "name": "Pueblo Ledger sales tax analysis",
+        "url": "https://puebloledger.com/government-watch/pueblo-sales-tax-collections-sept-2026/"
+      },
+      {
+        "name": "City sales tax division",
+        "url": "https://www.pueblo.us/180/Sales-Tax-Division"
+      },
+      {
+        "name": "Colorado sales tax rate changes",
+        "url": "https://tax.colorado.gov/sales-tax-rate-changes"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Jan–Sep 2026 receipts",
+        "value": 64300000,
+        "unit": "USD",
+        "period": "2026-01–09",
+        "source": 0
+      },
+      {
+        "label": "Reported year-over-year change",
+        "value": 4.8,
+        "unit": "percent",
+        "period": "2026-01–09",
+        "source": 0
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "childcare-access",
+    "title": "Childcare capacity, funding and family affordability",
+    "hub": "child",
+    "lead": "A November analysis found 36.2 licensed slots per 100 children under five in Pueblo County, or 33.9 after excluding school-age-only types. These are licensed capacity ratios, not actual vacancies.",
+    "findings": [
+      "The denominator is 9,027 children under five from 2020–2024 ACS estimates; the licensing file was read November 13, 2026.",
+      "The analysis counted 210 slots at school-age centers. Removing those yields a more relevant but still imperfect proxy for under-five care.",
+      "CCCAP helps eligible families meet childcare costs while working, seeking employment or studying. Availability and eligibility must be checked with county staff."
+    ],
+    "meaning": "Childcare is infrastructure for children's development and family employment. A shortage of infant places, full-day hours or affordable slots can be concealed by an overall capacity count.",
+    "actions": "Link the existing November 30 CCCAP funding paper. Model age-specific staffed capacity, vacancies, hours, prices, travel and subsidy acceptance; compare family homes, centers and preschool without assuming interchangeable slots. Explore shared services and provider workforce support.",
+    "limits": "Not every child needs outside care; licensing does not establish staffing, affordability or unmet need. No individual provider quality ranking or child-level data.",
+    "sources": [
+      {
+        "name": "Pueblo Ledger methodology",
+        "url": "https://puebloledger.com/government-watch/pueblo-county-child-care-slots/"
+      },
+      {
+        "name": "Pueblo County CCCAP",
+        "url": "https://www.pueblocounty.gov/human-services-department/colorado-child-care-assistance-program"
+      },
+      {
+        "name": "State licensing data",
+        "url": "https://data.colorado.gov/Early-childhood/Colorado-Licensed-Child-Care-Facilities-Report/a9rr-k8mu"
+      },
+      {
+        "name": "Children First",
+        "url": "https://pueblocc.edu/ChildrenFirst"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Under-five population estimate",
+        "value": 9027,
+        "unit": "children",
+        "period": "ACS 2020–2024",
+        "source": 0
+      },
+      {
+        "label": "All licensed slots per 100",
+        "value": 36.2,
+        "unit": "ratio",
+        "period": "2026-11",
+        "source": 0
+      },
+      {
+        "label": "Age-filtered proxy per 100",
+        "value": 33.9,
+        "unit": "ratio",
+        "period": "2026-11",
+        "source": 0
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "lead-health",
+    "title": "Lead cleanup: what the proposed standards mean for Pueblo families",
+    "hub": "child",
+    "lead": "On September 1, 2026, EPA proposed reducing the Colorado Smelter residential soil cleanup level from 350 to 240 ppm and indoor dust from 275 to 110 ppm.",
+    "findings": [
+      "The proposed soil threshold is about 31.4% lower and the proposed indoor dust threshold 60% lower.",
+      "EPA says previously sampled properties below the former cutoff would be reevaluated under the new standard. It did not anticipate revisiting completed whole-yard cleanups.",
+      "Sampling remains available according to the proposal announcement. Final adoption and individual property eligibility have not been established in this review."
+    ],
+    "meaning": "A more protective cleanup level could increase the number of properties considered for action. A concentration threshold is not a diagnosis or a guarantee of safety at a particular home.",
+    "actions": "Follow EPA's decision and cleanup progress; connect families with county public health and qualified clinicians for testing guidance. Compare aggregate properties sampled, eligible, remediated and pending by edition.",
+    "limits": "No resident-specific exposure inference, no medical diagnosis, and no claim that a proposal is already binding.",
+    "sources": [
+      {
+        "name": "EPA September proposal",
+        "url": "https://www.epa.gov/newsreleases/epa-proposes-lower-cleanup-level-pueblo-homes"
+      },
+      {
+        "name": "EPA site and sampling",
+        "url": "https://www.epa.gov/co-smelter"
+      },
+      {
+        "name": "Pueblo County smelter information",
+        "url": "https://www.pueblocounty.gov/public-health-department/colorado-smelter"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Existing soil level",
+        "value": 350,
+        "unit": "ppm",
+        "period": "2026-09 proposal",
+        "source": 0
+      },
+      {
+        "label": "Proposed soil level",
+        "value": 240,
+        "unit": "ppm",
+        "period": "2026-09 proposal",
+        "source": 0
+      },
+      {
+        "label": "Existing indoor dust level",
+        "value": 275,
+        "unit": "ppm",
+        "period": "2026-09 proposal",
+        "source": 0
+      },
+      {
+        "label": "Proposed indoor dust level",
+        "value": 110,
+        "unit": "ppm",
+        "period": "2026-09 proposal",
+        "source": 0
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "community-health",
+    "title": "Healthcare access and service capacity in Pueblo",
+    "hub": "life",
+    "lead": "Pueblo Community Health Center reports 26,645 patients and 138,093 visits during 2025, including 15,361 behavioral health visits.",
+    "findings": [
+      "The provider reports 99,141 medical visits, 15,202 dental visits, 1,770 substance-use-disorder visits and 474 babies delivered.",
+      "The total is about 5.18 visits per reported patient, but this is an average across services and patients, not a recommended level of care.",
+      "Provider-reported utilization is evidence of service activity, not available appointments or a census of all residents."
+    ],
+    "meaning": "To understand healthcare access, combine demand, staffed capacity, insurance, transportation, language accessibility, appointment delays and continuity of care. High visits may indicate both access and high need.",
+    "actions": "Use HRSA UDS definitions and local community health assessment; compare multiple providers only after harmonizing metrics. Prioritize pediatric, dental, behavioral, prenatal and aging services. Explore mobile and navigator services as evaluated options.",
+    "limits": "No individual health data or clinical advice. The numbers concern one provider and 2025, not the entire regional system or current availability.",
+    "sources": [
+      {
+        "name": "PCHC about and 2025 activity",
+        "url": "https://www.pueblochc.org/about/"
+      },
+      {
+        "name": "PCHC annual reports",
+        "url": "https://www.pueblochc.org/about/annual-reports/"
+      },
+      {
+        "name": "HRSA UDS",
+        "url": "https://data.hrsa.gov/topics/health-centers/uds"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Patients",
+        "value": 26645,
+        "unit": "people",
+        "period": "2025",
+        "source": 0
+      },
+      {
+        "label": "Total visits",
+        "value": 138093,
+        "unit": "visits",
+        "period": "2025",
+        "source": 0
+      },
+      {
+        "label": "Behavioral health visits",
+        "value": 15361,
+        "unit": "visits",
+        "period": "2025",
+        "source": 0
+      },
+      {
+        "label": "Babies delivered",
+        "value": 474,
+        "unit": "births",
+        "period": "2025",
+        "source": 0
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "pet-welfare",
+    "title": "Pueblo shelter outcomes and keeping families together",
+    "hub": "life",
+    "lead": "The Pueblo HSPPR PACFA reports show 8,990 dog and cat intakes in 2024 and 8,907 in 2025. Adoptions rose, but owner relinquishments and euthanasia also rose.",
+    "findings": [
+      "Summing adult and juvenile dogs and cats gives 2,832 to 2,960 owner relinquishments (+4.5%), 2,450 to 2,654 adoptions (+8.3%), and 988 to 1,190 euthanasia outcomes (+20.4%).",
+      "Returns to owners declined from 1,505 to 1,440. The reports contain transfers, other outcomes and year-end inventory, so adoption plus euthanasia is not a complete outcome accounting.",
+      "Colorado Pet Pantry announced a Pueblo warehouse opening August 31, 2026, a potential improvement in pet food distribution."
+    ],
+    "meaning": "Pet welfare is linked to housing, household costs, veterinary access and emergencies. Counts cannot explain why a particular animal was surrendered or euthanized.",
+    "actions": "Compare species, age and outcome definitions; obtain aggregate reasons where reliably available, capacity, length of stay, service contract funding and preventive-care access. Evaluate pet food, temporary fostering, affordable veterinary care and reunification.",
+    "limits": "Primary shelter forms reviewed visually. No individual owners, cases or blame assigned; no live release rate or estimated lives saved inferred.",
+    "sources": [
+      {
+        "name": "HSPPR 2024 Pueblo PACFA report",
+        "url": "https://www.hsppr.org/wp-content/uploads/2024-PACFA-Report-Pueblo_.pdf"
+      },
+      {
+        "name": "HSPPR 2025 Pueblo PACFA report",
+        "url": "https://www.hsppr.org/wp-content/uploads/2025-HSPPR-PUEBLO-PACFA_.pdf"
+      },
+      {
+        "name": "Colorado Pet Pantry warehouse announcement",
+        "url": "https://coloradopetpantry.org/inside-our-warehouses-a-new-space-and-incredible-volunteers/"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Dog and cat intake",
+        "value": 8990,
+        "unit": "intakes",
+        "period": "2024",
+        "source": 0
+      },
+      {
+        "label": "Dog and cat intake",
+        "value": 8907,
+        "unit": "intakes",
+        "period": "2025",
+        "source": 1
+      },
+      {
+        "label": "Owner relinquishments",
+        "value": 2832,
+        "unit": "intakes",
+        "period": "2024",
+        "source": 0
+      },
+      {
+        "label": "Owner relinquishments",
+        "value": 2960,
+        "unit": "intakes",
+        "period": "2025",
+        "source": 1
+      },
+      {
+        "label": "Adoptions",
+        "value": 2450,
+        "unit": "outcomes",
+        "period": "2024",
+        "source": 0
+      },
+      {
+        "label": "Adoptions",
+        "value": 2654,
+        "unit": "outcomes",
+        "period": "2025",
+        "source": 1
+      },
+      {
+        "label": "Euthanasia",
+        "value": 988,
+        "unit": "outcomes",
+        "period": "2024",
+        "source": 0
+      },
+      {
+        "label": "Euthanasia",
+        "value": 1190,
+        "unit": "outcomes",
+        "period": "2025",
+        "source": 1
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "public-benefits",
+    "title": "Colorado's new public assistance accountability system",
+    "hub": "life",
+    "lead": "HB26-1429 requires state departments to publish a shared county-level and statewide monthly public assistance performance dashboard beginning January 2027.",
+    "findings": [
+      "The enacted bill addresses consolidated administration of several benefit programs, including Medicaid, children's basic health coverage, SNAP, CCCAP and TANF.",
+      "Colorado's early childhood department reports an implementation work group developing transition recommendations.",
+      "The forthcoming dashboard is an opportunity to compare service delivery with appropriate denominators and context, not to rank individual applicants."
+    ],
+    "meaning": "A family can rely on multiple programs with different eligibility and renewal processes. Administrative changes may affect continuity, burden and access even when benefit rules remain unchanged.",
+    "actions": "Review the first published dashboard, definitions, timeliness measures and appeal protections. Build aggregate comparisons and link official benefit assistance. Separate administrative delays from eligibility and program outcomes.",
+    "limits": "The dashboard has not yet been verified as live. No individual eligibility decision, fraud score or automated case management.",
+    "sources": [
+      {
+        "name": "Enacted Colorado bill",
+        "url": "https://www.leg.colorado.gov/bills/HB26-1429"
+      },
+      {
+        "name": "CDEC July implementation update",
+        "url": "https://content.govdelivery.com/accounts/CODEC/bulletins/41e3a67"
+      },
+      {
+        "name": "Pueblo human services",
+        "url": "https://www.pueblocounty.gov/human-services-department/all-human-services"
+      }
+    ],
+    "metrics": [],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "development-opportunities",
+    "title": "Who is shaping Pueblo's next development projects?",
+    "hub": "pulse",
+    "lead": "PURA's official solicitation page lists seven development and service opportunities, with hotel and former call-center submissions due January 11, 2027.",
+    "findings": [
+      "The seven cover a hotel site, reuse of 100 S. Main, 125 Riverwalk Place lease, two East Second Street duplexes, landscaping, managed IT/cybersecurity and website accessibility.",
+      "Five listed deadlines were November 30, 2026; the official page lists the two January opportunities at 5 p.m. Mountain Time. Check amendments before relying on dates.",
+      "Separately, secondary procurement listings identify city economic-development partner solicitation 26-054, due December 23. Verify the original OpenGov notice before acting."
+    ],
+    "meaning": "These projects can change public land use, local employment, housing, tourism and service delivery. An invitation to bid is not a sale, award, executed contract or finished project.",
+    "actions": "Track original solicitation, amendments, authorized selection, executed terms, funding, measurable public benefit, construction and occupancy. Compare project costs and opportunity costs without conflating PURA and city authority.",
+    "limits": "No award, operator replacement, or project financing established by these notices.",
+    "sources": [
+      {
+        "name": "PURA official opportunities",
+        "url": "https://puebloura.org/rfps/"
+      },
+      {
+        "name": "City procurement portal",
+        "url": "https://procurement.opengov.com/portal/pueblo"
+      },
+      {
+        "name": "RFP 26-054 secondary listing",
+        "url": "https://civiciq.com/public-rfp/city-of-pueblo-economic-development-partner-rfp-26-054-2026"
+      }
+    ],
+    "metrics": [],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "marinas",
+    "title": "Lake Pueblo marina ownership and public access",
+    "hub": "pulse",
+    "lead": "The O’Neil Group announced its acquisition of South Shore Marina effective November 19, 2026. It already operated North Shore Marina, according to reporting.",
+    "findings": [
+      "The company announcement says existing services will continue. That is an operator statement, not a verified contract commitment.",
+      "Colorado Parks and Wildlife maintains the state park's official access and recreation information. North marina work has affected boat-ramp access.",
+      "Separate ownership of a private operating business from public land, water, state concession and access rights."
+    ],
+    "meaning": "A single operator at both marinas could change investment coordination, service offerings and competition. Whether it affects prices or public access depends on contract terms and actual practices.",
+    "actions": "Retrieve CPW concession agreements, transfer approval, pricing rules, service obligations, construction milestones and complaint mechanisms. Compare public access and fee schedules before and after changes.",
+    "limits": "No finding of unlawful monopoly, no assertion of public-land transfer and no current ramp availability guarantee.",
+    "sources": [
+      {
+        "name": "Company acquisition announcement",
+        "url": "https://www.einpresswire.com/article/960093181/the-o-neil-group-acquires-south-shore-marina-expands-investment-at-lake-pueblo"
+      },
+      {
+        "name": "Marina industry report",
+        "url": "https://www.marinaworld.com/news/oneil-group-acquires-south-shore-marina-lake-pueblo-colorado"
+      },
+      {
+        "name": "Colorado Parks and Wildlife park information",
+        "url": "https://cpw.state.co.us/state-parks/lake-pueblo-state-park"
+      }
+    ],
+    "metrics": [],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "workforce-credentials",
+    "title": "Pueblo's role in Colorado's workforce credential system",
+    "hub": "pulse",
+    "lead": "Colorado Community College System announced September 24 that Pueblo Community College and CCCS were selected for a $10,771,053 federal workforce grant.",
+    "findings": [
+      "PCC is the lead institution; the effort involves a statewide consortium rather than funding reserved entirely for Pueblo.",
+      "The announced purpose is connecting education, skills and employment through a statewide credential system.",
+      "A December 3 project-director posting provides a subsequent implementation signal, not proof of completed infrastructure or jobs created."
+    ],
+    "meaning": "Credentials could make training and skills easier to communicate across employers, but usefulness depends on employer recognition, accessibility, privacy and actual employment outcomes.",
+    "actions": "Track grant scope, awarded versus spent funds, employer adoption, completion, portability, earnings and job placement. Compare apprenticeships and community college pathways, including access for young adults.",
+    "limits": "No claim all award dollars are spent locally, that all participants gain employment, or that any Q10 system is part of the grant.",
+    "sources": [
+      {
+        "name": "CCCS grant announcement",
+        "url": "https://cccs.edu/press-releases/colorado-secures-competitive-federal-investment-to-position-learners-for-economic-mobility-and-employers-for-a-changing-workforce/"
+      },
+      {
+        "name": "CCCS project director posting",
+        "url": "https://hr.cccs.edu/jobs/project-director-scc6-grant-pueblo-colorado-united-states"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Statewide grant award",
+        "value": 10771053,
+        "unit": "USD",
+        "period": "2026-09-24",
+        "source": 0
+      }
+    ],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "library-ai-amendment",
+    "title": "Library AI: access, privacy and responsible learning",
+    "hub": "life",
+    "lead": "PCCLD's initiative page describes an AI learning effort with a staff-first approach. A library computer's access to AI services does not itself establish a district-funded account for every patron.",
+    "findings": [
+      "The November 27 branch amendment adds a district initiative-page source to the earlier narrative paper. The current main paper is preserved; the amendment is connected rather than replacing later research.",
+      "Vendor privacy claims must be checked against executed district terms, subprocessors, retention, deletion and actual configuration.",
+      "Library users should avoid entering identifying or sensitive details into prompts or uploaded files unless they understand the applicable protections."
+    ],
+    "meaning": "Public AI literacy can expand learning opportunities, but the library's role requires accountability, accessibility, privacy and alternatives for people who do not want to use AI.",
+    "actions": "Review executed procurement agreement, approved uses, retention and deletion terms, human oversight, accessibility and aggregate educational outcomes. Connect age-appropriate digital literacy to QChildren.",
+    "limits": "No adverse finding about the district or vendor. No inference about private user activity, or verified contract details.",
+    "sources": [
+      {
+        "name": "PCCLD Libraries + AI",
+        "url": "https://www.pueblolibrary.org/libraries-ai"
+      },
+      {
+        "name": "Earlier public research branch #185",
+        "url": "https://github.com/Q10ai/q-pueblo-/pull/185"
+      }
+    ],
+    "metrics": [],
+    "edition": "2026-12-06"
+  }
+],models=[{"id":"change","title":"Compare two periods","description":"Calculate an absolute and percentage difference using comparable figures. Example: October home closings.","fields":[["prior","Earlier value",161],["current","Later value",129]],"formula":"Later minus earlier; percentage = difference / earlier × 100.","unit":"units","paper":"housing-market"},{"id":"childcare","title":"Childcare capacity scenario","description":"Explore licensed or staffed places per 100 children. Defaults are hypothetical, not Pueblo vacancies.","fields":[["children","Children in age group",1000],["slots","Comparable places",340],["added","Additional places",60]],"formula":"(Places + added places) / children × 100. Difference in places is not unmet demand.","unit":"places per 100","paper":"childcare-access"},{"id":"family","title":"Family monthly affordability","description":"Estimate money left after expenses with hypothetical values or your own anonymous inputs. This is not a benefit eligibility test.","fields":[["income","Monthly take-home income ($)",3500],["housing","Housing and utilities ($)",1400],["care","Childcare ($)",600],["food","Food ($)",600],["other","Transportation, health and other expenses ($)",700]],"formula":"Income minus housing, childcare, food and other expenses.","unit":"USD/month","paper":"wages"},{"id":"capacity","title":"Community service pressure","description":"Compare requests and available service capacity over the same period. Example: hypothetical monthly appointments.","fields":[["demand","Requests in period",120],["capacity","Available comparable appointments",100]],"formula":"Requests / available capacity × 100; excess requests = max(0, requests − capacity).","unit":"percent","paper":"community-health"},{"id":"pet","title":"Pet retention support scenario","description":"Explore the cost of a proposed assistance program, not lives saved. Defaults are hypothetical.","fields":[["families","Households assisted",100],["cost","Average assistance per household ($)",75],["admin","Additional program overhead ($)",1000]],"formula":"Households × assistance + overhead.","unit":"USD","paper":"pet-welfare"}],e=escapeReading;
+ const packet={schema:'qp.individual-evidence-editions.v1',edition:'2026-12-06',scope:'Dated source review; original records and reported secondary figures separately labelled.',papers,models,boundaries:['No live ingestion','No personal data collection','No diagnosis or eligibility decisions','No automatic publication']};
+ const routes=papers.map(p=>'v2/research/dec6-'+p.id+'.html');
+ const data='v2/data/qp-individual-evidence-2026-12-06.json',lab='v2/community-scenarios.html';
+ if(new Set(routes).size!==routes.length||papers.some(p=>p.sources.some(s=>!s.url.startsWith('https://'))||p.metrics.some(m=>!p.sources[m.source])))throw Error('Individual evidence provenance closure');
+ write(data,JSON.stringify(packet,null,2)+'\n');
+ const shell=(title,body,script='')=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(title)+' | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/v2/library.html">Research library</a> · <a href="/v2/community-resources.html">Find help</a></nav></div></header><main class="wrap story-shell" id="main">'+body+'</main><footer class="site-footer"><div class="wrap"><a href="/#contact-pueblo">Suggest a correction</a></div></footer>'+script+'</body></html>';
+ const hubRoutes={pulse:'v2/where-pueblo-is-going.html',life:'v2/people-pets-wellbeing.html',child:'v2/children-families.html'};
+ for(const [i,p] of papers.entries()){
+  const metrics=p.metrics.length?'<section><h2>Figures and definitions</h2><table><caption>Dated evidence, not live measurements</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Period</th><th scope="col">Source</th></tr></thead><tbody>'+p.metrics.map(m=>'<tr><td>'+e(m.label)+'</td><td>'+e(m.value.toLocaleString('en-US')+' '+m.unit)+'</td><td>'+e(m.period)+'</td><td><a href="#source-'+(m.source+1)+'">'+(m.source+1)+'</a></td></tr>').join('')+'</tbody></table></section>':'';
+  write(routes[i],shell(p.title,'<h1>'+e(p.title)+'</h1><p>Living research · December 6, 2026 · Dated evidence edition</p><p>'+e(p.lead)+'</p><section><h2>What the evidence shows</h2><ul>'+p.findings.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul></section>'+metrics+'<section><h2>Why this matters</h2><p>'+e(p.meaning)+'</p></section><section><h2>What Pueblo can do next</h2><p>'+e(p.actions)+'</p><p><a href="/'+hubRoutes[p.hub]+'">Related community resources and research</a> · <a href="/'+lab+'">Explore local scenario calculators</a></p></section><section><h2>What is not established</h2><p>'+e(p.limits)+'</p></section><section><h2>Sources and provenance</h2><ol>'+p.sources.map((s,j)=>'<li id="source-'+(j+1)+'"><a href="'+e(s.url)+'">'+e(s.name)+'</a></li>').join('')+'</ol><p><a href="/'+data+'">Download QKOS evidence and model registry (JSON)</a></p></section>'));
+ }
+ const modelHTML=models.map(m=>'<section id="model-'+e(m.id)+'"><h2>'+e(m.title)+'</h2><p>'+e(m.description)+'</p><p>'+e(m.formula)+'</p>'+m.fields.map(([key,label,value])=>'<p><label for="'+m.id+'-'+key+'">'+e(label)+'</label> <input id="'+m.id+'-'+key+'" name="'+key+'" type="number" min="0" max="1000000000000" step="any" required value="'+value+'"></p>').join('')+'<p><button type="button" data-calculate>Calculate</button> <button type="button" data-reset>Reset example</button></p><p><output aria-live="polite">Enable JavaScript to calculate.</output></p><details><summary>Scenario report (copy or print)</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">No scenario calculated.</pre></details><p><a href="/v2/research/dec6-'+m.paper+'.html">Evidence and interpretation</a></p></section>').join('');
+ write(lab,shell('Community scenario calculators','<h1>Community scenario calculators</h1><p>Compare changes, childcare capacity, family costs, service demand and pet support. These calculators run locally in your browser. No inputs are sent to Q Pueblo. Examples are illustrative unless explicitly described as historical evidence.</p>'+modelHTML+'<p><a href="/'+data+'">Model definitions and evidence registry</a></p>','<script type="module" src="/v2/community-scenarios.mjs"></script>'));
+ write('v2/community-scenarios.mjs',"const models=[{\"id\":\"change\",\"title\":\"Compare two periods\",\"description\":\"Calculate an absolute and percentage difference using comparable figures. Example: October home closings.\",\"fields\":[[\"prior\",\"Earlier value\",161],[\"current\",\"Later value\",129]],\"formula\":\"Later minus earlier; percentage = difference / earlier × 100.\",\"unit\":\"units\",\"paper\":\"housing-market\"},{\"id\":\"childcare\",\"title\":\"Childcare capacity scenario\",\"description\":\"Explore licensed or staffed places per 100 children. Defaults are hypothetical, not Pueblo vacancies.\",\"fields\":[[\"children\",\"Children in age group\",1000],[\"slots\",\"Comparable places\",340],[\"added\",\"Additional places\",60]],\"formula\":\"(Places + added places) / children × 100. Difference in places is not unmet demand.\",\"unit\":\"places per 100\",\"paper\":\"childcare-access\"},{\"id\":\"family\",\"title\":\"Family monthly affordability\",\"description\":\"Estimate money left after expenses with hypothetical values or your own anonymous inputs. This is not a benefit eligibility test.\",\"fields\":[[\"income\",\"Monthly take-home income ($)\",3500],[\"housing\",\"Housing and utilities ($)\",1400],[\"care\",\"Childcare ($)\",600],[\"food\",\"Food ($)\",600],[\"other\",\"Transportation, health and other expenses ($)\",700]],\"formula\":\"Income minus housing, childcare, food and other expenses.\",\"unit\":\"USD/month\",\"paper\":\"wages\"},{\"id\":\"capacity\",\"title\":\"Community service pressure\",\"description\":\"Compare requests and available service capacity over the same period. Example: hypothetical monthly appointments.\",\"fields\":[[\"demand\",\"Requests in period\",120],[\"capacity\",\"Available comparable appointments\",100]],\"formula\":\"Requests / available capacity × 100; excess requests = max(0, requests − capacity).\",\"unit\":\"percent\",\"paper\":\"community-health\"},{\"id\":\"pet\",\"title\":\"Pet retention support scenario\",\"description\":\"Explore the cost of a proposed assistance program, not lives saved. Defaults are hypothetical.\",\"fields\":[[\"families\",\"Households assisted\",100],[\"cost\",\"Average assistance per household ($)\",75],[\"admin\",\"Additional program overhead ($)\",1000]],\"formula\":\"Households × assistance + overhead.\",\"unit\":\"USD\",\"paper\":\"pet-welfare\"}];\nfunction calculate(id,v){\n const nums=Object.values(v);if(!nums.every(n=>Number.isFinite(n)&&n>=0&&n<=1e12))throw Error(\"Enter nonnegative finite values within the stated range.\");\n switch(id){\n case \"change\":return {difference:v.current-v.prior,percent:v.prior>0?100*(v.current-v.prior)/v.prior:null};\n case \"childcare\":if(v.children<=0)throw Error(\"Children must be greater than zero.\");return {existing:100*v.slots/v.children,scenario:100*(v.slots+v.added)/v.children};\n case \"family\":return {remaining:v.income-v.housing-v.care-v.food-v.other};\n case \"capacity\":if(v.capacity<=0)throw Error(\"Capacity must be greater than zero.\");return {pressure:100*v.demand/v.capacity,excess:Math.max(0,v.demand-v.capacity)};\n case \"pet\":return {cost:v.families*v.cost+v.admin};\n default:throw Error(\"Unknown model\");\n }\n}\nconst names={difference:\"Absolute difference\",percent:\"Percentage change (%)\",existing:\"Existing places per 100\",scenario:\"Scenario places per 100\",remaining:\"Monthly balance ($)\",pressure:\"Service pressure (%)\",excess:\"Requests beyond capacity\",cost:\"Illustrative total cost ($)\"};\nfor(const model of models){const section=document.getElementById(\"model-\"+model.id);if(!section)continue;const inputs=[...section.querySelectorAll(\"input\")],result=section.querySelector(\"output\"),report=section.querySelector(\"pre\");const run=()=>{try{if(inputs.some(x=>!x.validity.valid||x.value.trim()===\"\"))throw Error(\"Fill every field with a valid number.\");const values=Object.fromEntries(inputs.map(x=>[x.name,Number(x.value)]));const outputs=calculate(model.id,values);result.textContent=Object.entries(outputs).map(([k,v])=>names[k]+\": \"+(v===null?\"Not defined (zero baseline)\":new Intl.NumberFormat(\"en-US\",{maximumFractionDigits:2}).format(v))).join(\" | \");report.textContent=JSON.stringify({schema:\"qp.scenario-report.v1\",edition:\"2026-12-06\",model:model.id,inputs:values,outputs,formula:model.formula,source:\"/v2/research/dec6-\"+model.paper+\".html\",status:\"illustrative user-input scenario; not a prediction or eligibility decision\"},null,2);}catch(e){result.textContent=e.message;report.textContent=\"No valid scenario report.\";}};section.querySelector(\"button[data-calculate]\").addEventListener(\"click\",run);section.querySelector(\"button[data-reset]\").addEventListener(\"click\",()=>{inputs.forEach((x,i)=>x.value=model.fields[i][2]);run();});run();}\n");
+ for(const [hub,target] of Object.entries(hubRoutes)){
+  const html=read(target),items=papers.filter(p=>p.hub===hub);
+  if(!html.includes('</main>'))throw Error('Individual research hub missing '+target);
+  const more='<section class="qp-connected-reading"><h2>Explore the individual investigations</h2><ul>'+items.map(p=>'<li><a href="/v2/research/dec6-'+p.id+'.html">'+e(p.title)+'</a></li>').join('')+'</ul><p><a href="/'+lab+'">Try community scenario calculators</a></p></section>';
+  write(target,html.replace('</main>',more+'</main>'));
+ }
+ const cross=[['v2/kos/money.html',['local-commerce','wages']],['v2/kos/economy.html',['housing-market','construction-permits','development-opportunities','workforce-credentials','marinas']],['v2/kos/healthcare.html',['community-health','lead-health','pet-welfare','public-benefits']],['v2/read/subject-education.html',['childcare-access','workforce-credentials','library-ai-amendment']],['v2/read/subject-social.html',['childcare-access','public-benefits','pet-welfare']]];
+ for(const [target,ids] of cross){const html=read(target);if(!html.includes('</main>'))throw Error('Evidence crosswalk missing '+target);write(target,html.replace('</main>','<section class="qp-connected-reading"><h2>Related December evidence</h2><ul>'+ids.map(id=>'<li><a href="/v2/research/dec6-'+id+'.html">'+e(papers.find(p=>p.id===id).title)+'</a></li>').join('')+'</ul></section></main>'));}
+}
+
 // Index the public resident resource guides from their exact staged readings.
 // Do not conflate source directory entries, services, or provider identities.
 {
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ["v2/research/dec6-housing-market.html","Why Pueblo homes are selling more slowly","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-construction-permits.html","What Pueblo's construction permits can actually tell us","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-wages.html","Pueblo wages, jobs and purchasing power","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-local-commerce.html","Sales taxes and the changing local economy","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-childcare-access.html","Childcare capacity, funding and family affordability","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-lead-health.html","Lead cleanup: what the proposed standards mean for Pueblo families","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-community-health.html","Healthcare access and service capacity in Pueblo","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-pet-welfare.html","Pueblo shelter outcomes and keeping families together","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-public-benefits.html","Colorado's new public assistance accountability system","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-development-opportunities.html","Who is shaping Pueblo's next development projects?","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-marinas.html","Lake Pueblo marina ownership and public access","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-workforce-credentials.html","Pueblo's role in Colorado's workforce credential system","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/research/dec6-library-ai-amendment.html","Library AI: access, privacy and responsible learning","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
+  ["v2/community-scenarios.html","Community scenario calculators","2026-12-06","Local-only illustrative models with copyable reports"],
   ['v2/where-pueblo-is-going.html','Where Pueblo Is Going — economic and development signals','2026-12-06','Public-source discovery guide; data ingestion and quantitative reconciliation pending'],
   ['v2/people-pets-wellbeing.html','People, Pets & Wellbeing in Pueblo','2026-12-06','Dated resource navigation; capacity and outcome baselines pending'],
   ['v2/children-families.html','Growing Up in Pueblo — Children and Families','2026-12-06','Whole-child resource navigation and aggregate research agenda; provider capacity unverified'],
