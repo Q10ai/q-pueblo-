@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 143,
+    "htmlRoutes": 144,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -588,6 +588,21 @@
       "canonicalIssueIds": [],
       "supportingFiles": [
         "data/qp-civic-observatory-pilot.json"
+      ]
+    },
+    {
+      "route": "colorado-connector.html",
+      "title": "Colorado Connector — Follow the Money",
+      "group": "infrastructure",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-coco-2026-12-06.json",
+        "coco-kos.js",
+        "assets/coco-rail.svg",
+        "assets/coco-household.svg",
+        "assets/coco-records.svg"
       ]
     },
     {
