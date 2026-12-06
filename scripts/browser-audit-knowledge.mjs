@@ -61,7 +61,11 @@ try{
    assert.equal(await img.count(),1,'One original per finance subject');
    const decoded=await img.evaluate(decodeAuditImage);
    assert(decoded.ok&&decoded.width===1024&&decoded.height===1024,'Sharp, equal-sized finance artwork');
+   assert.equal(await img.evaluate(e=>getComputedStyle(e).filter),'none','Use the original crisp palette');
   }
+  const financeSizes=await vp.locator('#budget-focus .qp-finance-feature,[aria-label="County financial recovery research"] .qp-feature-tile').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();return [b.width,b.height];}));
+  assert.equal(financeSizes.length,4);
+  assert(financeSizes.every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'All four finance tiles share the same dimensions at '+width);
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
