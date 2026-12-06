@@ -285,6 +285,22 @@ try{
   const resultNode=slug==='museums-culture-tools'?p.locator(result):p.locator(form+' '+result);
   assert((await resultNode.innerText()).includes(expected),slug+' worked result mismatch: '+await resultNode.innerText());
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Restored tool mobile overflow: '+slug);
+  if(slug==='regional-transition-tools'){
+   const connected=p.locator('#qf-connected');
+   assert.equal(await connected.count(),1);
+   const scenarioB=connected.locator('.qf-grid > .qf-card').nth(1);
+   await scenarioB.getByLabel('Net one-time proceeds less costs ($M)',{exact:true}).fill('5');
+   const row=connected.locator('.qf-data-table').first().locator('tbody tr').first();
+   assert((await row.innerText()).includes('$7,160,000'),'One-time proceeds must change closing stock only');
+   await scenarioB.getByLabel('Scenario dedicated revenue ($M)',{exact:true}).fill('2.37');
+   assert((await row.innerText()).includes('$1,260,000'),'Unconfirmed debt gap must stay separate');
+   await scenarioB.getByLabel('Debt gap scope',{exact:true}).selectOption('include');
+   assert((await row.innerText()).includes('$2,260,000'),'Confirmed delta must affect annual balance once');
+   await connected.getByRole('button',{name:'Reset both scenarios'}).click();
+   assert((await row.innerText()).includes('$2,160,000'),'Reset restores opening and annual balance');
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Connected QFiscal mobile overflow');
+   reports.push({connectedQFiscal:true,oneTimeIsolation:true,scopeGate:true,reset:true});
+  }
   reports.push({restoredTool:slug,workedExample:true,width:360});
   await p.close();
  }
