@@ -19,9 +19,11 @@ test('homepage starts with original Pueblo art, short Q introduction, how-to, th
  assert(html.includes('id="ask-q-inline"'),'Visitor can ask in plain English after 26 entry tiles');
  const q10=html.indexOf('class="qp-q10-service-card"'),prompt=html.indexOf('id="q10-prompt-builder"'),visual=html.indexOf('class="qp-visual-preview"');
  assert(q10>last&&prompt>q10&&visual>prompt&&ask>visual,'Q10 service tile and Prompt Builder introduction must follow subject tiles before search');
- assert(html.includes('https://q10asi.com/tools/'),'Q10 services must point to canonical Q10 site');
- assert(html.includes('https://q10asi.com/build/'),'Custom builds must point to the existing human-governed Q10 planning path');
- assert(html.includes('mailto:cindylearussell@gmail.com?subject=Q10ASI%20Tools'),'Email Q10 should open a subject-prefilled message');
+ assert(html.includes('class="qp-q10-main-link" href="#q10-prompt-builder"'),'Q10 tools stay on the public workbench until external destinations are reviewed');
+ assert(html.includes('href="/support.html">Plan a Q build'),'Custom builds use the public contact route');
+ assert(html.includes('mailto:Q10pueblo@gmail.com?subject=Q10ASI%20public'),'Only the designated public project inbox is used');
+ assert(!/href="https:\/\/q10asi\.com\//i.test(html),'Unverified cross-project links must not be active');
+ assert(!/mailto:(?!q10pueblo@gmail\.com)[^"@]+@gmail\.com/i.test(html),'Personal consumer email links are prohibited');
  assert(html.includes('id="qp-prompt-form"'),'Q Pueblo must host a functional prompt-building form');
  assert(html.includes('id="qp-prompt-output"'),'Q Pueblo must show an editable generated prompt');
  assert(html.includes('id="qp-prompt-copy"'),'Q Pueblo must offer copy');

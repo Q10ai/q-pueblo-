@@ -138,6 +138,10 @@ try{
  assert.equal(await aiSafety.count(),1,'AI safety is an independent research entrance, not a third news tile');
  const safetyArt=await aiSafety.locator('img').evaluate(decodeAuditImage);assert(safetyArt.ok,'AI safety illustration must load: '+JSON.stringify(safetyArt));console.log('AI_SAFETY_ART_PASS',JSON.stringify(safetyArt));
  assert.equal(await page.locator('main > section').last().getAttribute('id'),'q10-services-footer','Q10 services must finish the homepage after all contacts');
+ assert(await page.evaluate(()=>Boolean(window.QPLinkPolicy)),'QLink policy must load on public home');
+ assert.equal(await page.locator('a[href^="https://q10asi.com/"]').count(),0);
+ assert(await page.locator('a[href^="mailto:"]').evaluateAll(xs=>xs.every(a=>!a.href.toLowerCase().includes('@gmail.com')||a.href.toLowerCase().startsWith('mailto:q10pueblo@gmail.com'))));
+ assert.equal(await page.evaluate(async()=>{const a=document.createElement('a');a.href='https://github.com/example/private-repo';a.textContent='Test blocked navigation';document.body.append(a);await new Promise(r=>setTimeout(r,0));const valid=!a.hasAttribute('href')&&a.getAttribute('aria-disabled')==='true';a.remove();return valid;}),true,'Dynamic anchors fail closed');
  assert.equal(await page.locator('#q10-contact').count(),1);assert.equal(await page.locator('#explore #q10-contact').count(),0);
  assert(await page.locator('#contact-pueblo').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#q10-services-footer'))&Node.DOCUMENT_POSITION_FOLLOWING)));
  const ranked=await (await fetch(base+'/v2/now-2027.json')).json();assert.deepEqual(await page.locator('#regional-priorities .qp-top10-card').evaluateAll(xs=>xs.map(x=>x.dataset.watchId)),ranked.featuredIssueIds);

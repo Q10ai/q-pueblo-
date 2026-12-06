@@ -38,7 +38,7 @@
    return result('allow','registered-public-research-repository');
   }
   if(h.endsWith('.github.io'))return repoDocs.has(h)?result('allow','registered-public-research-documentation'):result('block','unreviewed-code-host');
-  if(h==='drive.google.com'||h==='docs.google.com'||h==='forms.gle'||h.endsWith('.sharepoint.com')||h==='bit.ly'||h==='tinyurl.com'||h==='t.co')return result('review','permission-or-redirect-review');
+  if((h.endsWith('.google.com')&&['drive','docs'].includes(h.split('.')[0]))||h==='forms.gle'||h.endsWith('.sharepoint.com')||h==='bit.ly'||h==='tinyurl.com'||h==='t.co')return result('review','permission-or-redirect-review');
   return result('review','external-destination-not-reverified');
  }
  function applyLink(a){
