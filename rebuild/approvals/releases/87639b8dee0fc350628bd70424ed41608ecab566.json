@@ -1,0 +1,8 @@
+{
+  "schema": "qp.owner-directed-release.v1",
+  "commit": "87639b8dee0fc350628bd70424ed41608ecab566",
+  "decision": "PUBLISH",
+  "publisher": "Cindy (QPueblo owner)",
+  "approvedAt": "2026-12-06T19:09:50Z",
+  "target": "qpueblo"
+}
