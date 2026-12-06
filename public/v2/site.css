@@ -1836,3 +1836,11 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
  width:calc((100% - (var(--qp-art-cols,4) - 1)*var(--qp-art-gap,.82rem))/var(--qp-art-cols,4));
  max-width:100%;min-width:0;border-radius:var(--qp-art-radius,16px);min-height:var(--qp-art-min,180px)
 }
+
+/* Owner-selected art: use the existing gold-bordered card and its HTML caption. */
+#home #main img.qp-dedicated-art{object-position:center 40%;image-rendering:auto;filter:none}
+#home #main .qp-restored-visual-tile .qp-visual-art-slot:has(>img.qp-dedicated-art)>svg{display:none}
+#home #main .qp-restored-visual-tile .qp-visual-art-slot>img.qp-dedicated-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+#home #main #public-technology-observatory .qp-feature-tile:has(>img.qp-dedicated-art)>.qp-research-picture{height:100%;object-fit:cover;object-position:center top}
+/* The approved Atlas includes a baked-in title. Frame the illustration above its printed title and leave the site's caption intact. */
+#home #main .featured-entry>a[href="/v2/maps.html"]:has(>img.qp-dedicated-art)>.art{object-fit:cover;object-position:center top}

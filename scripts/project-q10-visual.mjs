@@ -57,7 +57,7 @@ export function applyApprovedVisuals(html,project,active){
   const range=artworkRange(block);if(!range)throw Error('Approved visual missing artwork slot: '+s.id);
   const classes=range.classes.filter(c=>c&&!/^qp-(?:original-scene|isolated-scene)$/.test(c)&&!/^art-\d+$/.test(c)).join(' ');
   const visual=range.classes.includes('qp-visual-art-slot');
-  const img='<img class="'+(visual?'qp-visual-picture qp-dedicated-art':classes+' qp-dedicated-art')+'" src="/'+s.asset.replace(/^public\//,'')+'" width="768" height="768" alt="" loading="lazy" decoding="async">';
+  const img='<img class="'+(visual?'qp-visual-picture qp-dedicated-art':classes+' qp-dedicated-art')+'" src="/'+s.asset.replace(/^public\//,'')+'" width="'+(active[s.id].width||768)+'" height="'+(active[s.id].height||768)+'" alt="" loading="lazy" decoding="async" title="Conceptual illustration; not a documentary photograph.">';
   const fallback=visual?(block.slice(range.start,range.end).match(/<svg\b[\s\S]*?<\/svg>/)?.[0]||''):'';
   const replacement=visual?'<span class="qp-visual-art-slot" aria-hidden="true">'+fallback+img+'</span>':img;
   const next=block.slice(0,range.start)+replacement+block.slice(range.end);

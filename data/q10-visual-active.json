@@ -1,1 +1,56 @@
-{}
+{
+  "atlas": {
+    "asset": "public/assets/story-tiles/qp-dimensional-atlas.webp",
+    "sha256": "ec38914d99176f2e3a219d59fcc7ae9ac97100b4bb5d7920517f66a50fe6873c",
+    "masterSha256": "ec38914d99176f2e3a219d59fcc7ae9ac97100b4bb5d7920517f66a50fe6873c",
+    "width": 1536,
+    "height": 1536,
+    "source": "owner-selected upload",
+    "referenceVerified": false
+  },
+  "visual-connected": {
+    "asset": "public/assets/story-tiles/qp-dimensional-visual-connected.webp",
+    "sha256": "5e465b7b59699127ec18e06dba0f7033d3cd6d243e17ecc93ed5771dd3f7f51b",
+    "masterSha256": "5e465b7b59699127ec18e06dba0f7033d3cd6d243e17ecc93ed5771dd3f7f51b",
+    "width": 1536,
+    "height": 1536,
+    "source": "owner-selected upload",
+    "referenceVerified": false
+  },
+  "semantic-learning": {
+    "asset": "public/assets/story-tiles/qp-dimensional-semantic-learning.webp",
+    "sha256": "f94c0ed4cc91fa70e73062cd1e9103be5d9574c349ba35d517d0884f0ff4cfcc",
+    "masterSha256": "f94c0ed4cc91fa70e73062cd1e9103be5d9574c349ba35d517d0884f0ff4cfcc",
+    "width": 1536,
+    "height": 1536,
+    "source": "owner-selected upload",
+    "referenceVerified": false
+  },
+  "public-technology": {
+    "asset": "public/assets/story-tiles/qp-dimensional-public-technology.webp",
+    "sha256": "269c8d13ce45fed68ecb9a2b0cc8ee75039a46d6cafc749f5efc9013abd2accc",
+    "masterSha256": "269c8d13ce45fed68ecb9a2b0cc8ee75039a46d6cafc749f5efc9013abd2accc",
+    "width": 1536,
+    "height": 1024,
+    "source": "owner-selected upload",
+    "referenceVerified": false
+  },
+  "contact-correction": {
+    "asset": "public/assets/story-tiles/qp-dimensional-contact-correction.webp",
+    "sha256": "a69cdb076ca33ec1f853ebba5afdd111f187714782fdde79974c63ce73ae704e",
+    "masterSha256": "a69cdb076ca33ec1f853ebba5afdd111f187714782fdde79974c63ce73ae704e",
+    "width": 1536,
+    "height": 1536,
+    "source": "owner-selected upload",
+    "referenceVerified": false
+  },
+  "subject-places": {
+    "asset": "public/assets/story-tiles/qp-dimensional-subject-places.webp",
+    "sha256": "e4e3cff43ad4d608668551397ffd7b7e6b6c67d1b67cfd75f7680432cb0d75b1",
+    "masterSha256": "e4e3cff43ad4d608668551397ffd7b7e6b6c67d1b67cfd75f7680432cb0d75b1",
+    "width": 1536,
+    "height": 1024,
+    "source": "owner-selected upload",
+    "referenceVerified": false
+  }
+}
