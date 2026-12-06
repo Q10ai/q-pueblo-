@@ -115,3 +115,6 @@
 // The primary navigation is authored in HTML. Do not append duplicate search links.
 
 (()=>{const form=document.getElementById("subject-jump-form"),select=document.getElementById("subject-jump");if(!form||!select)return;form.addEventListener("submit",event=>{const route=select.selectedOptions[0]?.dataset.route;if(!route||!/^\/v2\/kos\/[a-z0-9-]+\.html$/.test(route))return;event.preventDefault();location.assign(route);});})();
+
+// Preserve informative artwork fallbacks after dedicated image replacement. Error events do not bubble.
+(()=>{const selector='img.qp-visual-picture,img.qp-news-picture';const failed=img=>{if(img.matches(selector))img.classList.add('qp-art-failed');};document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)failed(e.target);},true);document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.matches(selector))e.target.classList.remove('qp-art-failed');},true);for(const img of document.querySelectorAll(selector))if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))failed(img);})();
