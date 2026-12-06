@@ -15,3 +15,13 @@ test('fiscal KO arithmetic and breakpoints',()=>{
  near(calc('KO-FIN-001').balance,1.26);near(calc('KO-FIN-002').balance,.0333);near(calc('KO-FIN-003').gap,4.63);near(calc('KO-FIN-004',{principal:30,rate:0,years:10}).annual,3);near(calc('KO-FIN-005').change,5.9);near(calc('KO-FIN-006').net,2.145);near(calc('KO-FIN-007').advantage,4.08);near(calc('KO-FIN-008').projected,5.94);near(calc('KO-FIN-009',{actualSale:0,actualBorrow:0}).balance,-21.1);near(calc('KO-FIN-010',{revenue:10,spending:10,rg:5,sg:5}).balance,0);
 });
 test('invalid input rejected',()=>{assert.throws(()=>calc('KO-FIN-003',{payment:0}));assert.throws(()=>calc('KO-FIN-004',{years:1.5}));assert.throws(()=>calc('KO-FIN-006',{salary:NaN}));assert.throws(()=>k.calculate('unknown',{}));});
+
+test('guided scenario products preserve inputs, evidence, baseline and computed results',()=>{
+ const m=get('KO-FIN-003'),v={...defaults(m),tax:2,payment:6};const p=k.makeProducts(m.id,v);
+ near(p.ko.results.gap,4);near(p.ko.baselineResults.gap,4.63);
+ assert.equal(p.qified.state,'PROVISIONAL_LOCAL_PRODUCT');assert.deepEqual(p.qified.knowledgeObject,p.ko);
+ assert.match(p.report,/4,000,000/);assert.match(p.report,/MATHEMATICS/);assert.match(p.report,/BEFORE ACTING/);
+ assert.equal(p.ko.scenarioInputs.tax,2);assert.equal(defaults(m).tax,1.37);
+ for(const m of k.models){const r=k.makeProducts(m.id,defaults(m));assert.ok(r.report.length>200);assert.equal(r.ko.model.id,m.id);assert.ok(r.qified.evidence.limitations);assert.ok(r.rows.every(x=>x.change===0));}
+ assert.throws(()=>k.makeProducts(m.id,{...v,payment:0}));
+});
