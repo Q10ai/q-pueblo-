@@ -1841,7 +1841,7 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home #main img.qp-dedicated-art{object-position:center 40%;image-rendering:auto;filter:none}
 /* Keep the four finance replacements in the shared frame, including narrow phones. */
 #home #main [aria-label="County financial recovery research"] .qp-feature-tile{width:100%;max-width:100%}
-#home #main #budget-focus .qp-finance-feature>img.qp-dedicated-art{filter:none;object-position:center 40%}
+#home #main #budget-focus .qp-finance-tiles>a.subject-tile.story-entry.qp-finance-feature>img.art.qp-dedicated-art{filter:none;object-position:center 40%}
 #home #main .qp-restored-visual-tile .qp-visual-art-slot:has(>img.qp-dedicated-art:not(.qp-art-failed))>svg{display:none}
 #home #main .qp-restored-visual-tile .qp-visual-art-slot:has(>img.qp-art-failed)>svg{display:block;width:100%;height:100%;object-fit:contain}
 #home #main .qp-restored-visual-tile .qp-visual-art-slot>img.qp-dedicated-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
