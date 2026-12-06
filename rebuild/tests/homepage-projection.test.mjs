@@ -14,8 +14,15 @@ test('finance art survives source projection and agrees with the active artwork 
   const asset='public/assets/story-tiles/'+name+'.webp',bytes=fs.readFileSync(asset),digest=crypto.createHash('sha256').update(bytes).digest('hex');
   assert.equal(html.split('/'+asset.slice(7)).length-1,1,'One placement per finance image');
   assert.equal(active[id].asset,asset);assert.equal(active[id].sha256,digest);
-  assert.equal(active[id].width,1024);assert.equal(active[id].height,1024);
-  assert.equal(bytes.toString('ascii',8,12),'WEBP');assert(bytes.length<400000);
+  assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert(bytes.length<400000);
+  const format=bytes.toString('ascii',12,16);let nativeWidth,nativeHeight;
+  if(format==='VP8 '){assert.deepEqual([...bytes.subarray(23,26)],[157,1,42]);nativeWidth=bytes.readUInt16LE(26)&16383;nativeHeight=bytes.readUInt16LE(28)&16383;}
+  else if(format==='VP8X'){nativeWidth=1+bytes.readUIntLE(24,3);nativeHeight=1+bytes.readUIntLE(27,3);}
+  else if(format==='VP8L'){assert.equal(bytes[20],47);nativeWidth=1+(bytes[21]|((bytes[22]&63)<<8));nativeHeight=1+((bytes[22]>>6)|(bytes[23]<<2)|((bytes[24]&15)<<10));}
+  else assert.fail('Unsupported WebP chunk '+format);
+  assert.equal(active[id].width,nativeWidth);assert.equal(active[id].height,nativeHeight);
+  assert.equal(nativeWidth,nativeHeight);assert(nativeWidth>=504);
+  assert(html.includes('src="/'+asset.slice(7)+'" width="'+nativeWidth+'" height="'+nativeHeight+'"'),'Correct native image metadata');
   assert(!hashes.has(digest));hashes.add(digest);
  }
  assert.equal(hashes.size,4);
