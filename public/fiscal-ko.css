@@ -1,3 +1,40 @@
 /* QFiscal, scoped to the financial workbench. Q Pueblo purple/gold/teal. */
 .qf-workbench{--qf-deep:#211738;--qf-panel:#33234e;--qf-gold:#f7cf82;--qf-teal:#b0f0e8;--qf-text:#fff9f1;--qf-muted:#e6d9ef;color:var(--qf-text);background:linear-gradient(145deg,#3c2859,#211738);border:1px solid #9877ab;border-radius:22px;padding:clamp(16px,3vw,30px);margin:1.1rem 0 2rem;min-width:0}
 .qf-workbench h3{color:var(--qf-gold);font-family:Georgia,serif;font-size:clamp(1.35rem,2.4vw,1.8rem);margin:0 0 .8rem}.qf-workbench p{color:var(--qf-text)}.qf-workbench a{color:var(--qf-teal)}.qf-steps,.qf-eyebrow{color:var(--qf-gold)!important;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:700}.qf-story{padding:1.3rem 0 1.5rem}.qf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}.qf-card,.qf-products{background:var(--qf-deep);border:1px solid #9275a5;border-radius:16px;padding:clamp(14px,2.5vw,24px);min-width:0}.qf-products{margin:1rem 0}.qf-label{display:flex;flex-direction:column;gap:.3rem;font-size:.95rem;font-weight:650;color:var(--qf-text);min-width:0;margin:0 0 .8rem}.qf-label small,.qf-footnote,.qf-metric small{font-weight:400;color:var(--qf-muted);font-size:.8rem}.qf-workbench select,.qf-workbench input{width:100%;min-width:0;max-width:100%;background:#f9f3fb;color:#241637;border:1px solid #cdb4de;border-radius:9px;padding:.65rem .75rem;font:inherit;font-size:1rem;min-height:44px}.qf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.qf-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.qf-workbench button{min-height:44px;border:1px solid var(--qf-gold);border-radius:9px;background:var(--qf-gold);color:#281a38;padding:.65rem .9rem;font-weight:700;cursor:pointer;white-space:normal}.qf-workbench button.qf-secondary{background:transparent;color:var(--qf-gold)}.qf-workbench button:disabled{opacity:.55;cursor:not-allowed}.qf-workbench :is(button,input,select,summary,a):focus-visible{outline:3px solid var(--qf-teal);outline-offset:3px}.qf-metrics{display:grid;gap:.6rem}.qf-metric{display:grid;gap:.3rem;padding:1rem;border-radius:12px;border:1px solid #977bb2;background:linear-gradient(135deg,#43305f,#302344)}.qf-metric strong{color:var(--qf-gold);font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.15;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.qf-status{font-size:.85rem;color:var(--qf-teal)!important}.qf-comparison{margin:1rem 0}.qf-change{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem;margin-top:.9rem;font-size:.9rem}.qf-bar{display:grid;gap:.15rem;font-size:.8rem;color:var(--qf-muted);margin:.3rem 0}.qf-bar progress{width:100%;height:10px;accent-color:#79d8cc}.qf-bar:nth-of-type(odd) progress{accent-color:#e7b96e}.qf-details{border:1px solid #9679a9;border-radius:10px;padding:.75rem;margin:.8rem 0}.qf-details summary{cursor:pointer;color:var(--qf-teal);font-weight:650}.qf-report{font:inherit;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:28rem;overflow:auto;padding:.8rem;color:var(--qf-text)}@media(max-width:760px){.qf-grid{grid-template-columns:1fr}.qf-fields{grid-template-columns:1fr}.qf-actions button{flex:1 1 100%}}@media print{.qf-workbench{background:white;color:black;border:0}.qf-workbench button,.qf-workbench input,.qf-workbench select{display:none}.qf-workbench :is(p,h3,strong,span,small,summary,pre){color:black!important}.qf-card,.qf-products,.qf-metric{background:white;border-color:#aaa}}
+
+/* QFiscal original illustrated art family. Each crop is uniquely mapped by model ID. */
+.qf-hero,.qf-product-intro{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:1.2rem;align-items:center;margin:0 0 1rem}
+.qf-art{display:block;aspect-ratio:1;min-width:0;background-image:url('/assets/qfiscal/qfiscal-art-master.webp');background-size:400% 300%;background-repeat:no-repeat;background-color:#43305f;border-radius:12px;border:1px solid #bd98a6}
+.qf-cell-0{background-position:0% 0%}
+.qf-cell-1{background-position:33.333333333333336% 0%}
+.qf-cell-2{background-position:66.66666666666667% 0%}
+.qf-cell-3{background-position:100% 0%}
+.qf-cell-4{background-position:0% 50%}
+.qf-cell-5{background-position:33.333333333333336% 50%}
+.qf-cell-6{background-position:66.66666666666667% 50%}
+.qf-cell-7{background-position:100% 50%}
+.qf-cell-8{background-position:0% 100%}
+.qf-cell-9{background-position:33.333333333333336% 100%}
+.qf-cell-10{background-position:66.66666666666667% 100%}
+.qf-cell-11{background-position:100% 100%}
+.qf-hero .qf-art,.qf-product-intro .qf-art{width:100%;max-width:180px;box-shadow:0 6px 18px #130d2666}
+.qf-icon-steps{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;font-size:.83rem;color:var(--qf-muted)}
+.qf-icon-steps>span{display:inline-flex;align-items:center;gap:.4rem}
+.qf-icon{display:inline-block;width:32px;height:32px;flex:0 0 32px;background-image:url('/assets/qfiscal/qfiscal-icons.svg');background-size:600% 100%;background-repeat:no-repeat}
+.qf-icon-question{background-position:0% 0}
+.qf-icon-adjust{background-position:20% 0}
+.qf-icon-compare{background-position:40% 0}
+.qf-icon-report{background-position:60% 0}
+.qf-icon-ko{background-position:80% 0}
+.qf-icon-qified{background-position:100% 0}
+.qf-model-nav{margin:1.25rem 0 1.5rem}.qf-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.qf-workbench button.qf-model-tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;justify-content:flex-start;min-width:0;padding:0;border-radius:13px;overflow:hidden;background:#241838;color:#fff1d0;border:1px solid #a98ab9;box-shadow:0 3px 10px #1a112c55;transition:border-color .15s,box-shadow .15s}
+.qf-model-tile .qf-art{width:100%;border-radius:0;border:0}
+.qf-tile-label{display:flex;align-items:center;min-height:3.6rem;padding:.6rem;font:700 clamp(.82rem,1.4vw,1rem)/1.25 Georgia,serif;overflow-wrap:anywhere}
+.qf-workbench button.qf-model-tile:hover{border-color:#f7cf82}
+.qf-workbench button.qf-model-tile[aria-pressed="true"]{border:2px solid #f7cf82;box-shadow:0 0 0 2px #f7cf8266;background:#4b3265}
+.qf-panel{scroll-margin-top:1.25rem}
+@media(max-width:850px){.qf-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.qf-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.qf-hero,.qf-product-intro{grid-template-columns:1fr}.qf-hero .qf-art,.qf-product-intro .qf-art{max-width:150px}.qf-icon-steps{gap:.55rem}}
+@media(prefers-reduced-motion:reduce){.qf-workbench button.qf-model-tile{transition:none}}
+@media print{.qf-model-nav,.qf-hero,.qf-product-intro .qf-art,.qf-icon-steps{display:none}}

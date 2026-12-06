@@ -40,7 +40,14 @@ export function restorePublicTools({sourceRoot,stageRoot,read,write}){
   const route='/v2/tools/'+s.slug+'.html',script='/v2/tools/'+s.script;
   const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safe(s.title)+' | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"><link rel="icon" href="/assets/pueblo-mark.webp"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/v2/index.html">Q Pueblo</a><nav class="nav-links" aria-label="Main navigation"><a href="/v2/index.html">Home</a><a href="/v2/library.html">Research library</a><a href="/v2/kos/ask.html">Ask Q</a></nav></div></header><main id="main" class="wrap story-shell qp-restored-tool"><p class="eyebrow">Recovered Q Pueblo working tools · Original November 2026 edition</p><h1>'+safe(s.title)+'</h1><p>Browser-local educational calculators, using dated or hypothetical assumptions. No account, network submission, eligibility determination or automated authority. Current official records control real decisions.</p><p class="qp-worked-example">'+safe(s.example)+'</p><noscript><p>Interactive inputs are disabled without JavaScript. Read the worked example and original research; no form will submit.</p></noscript>'+body+'<p><a href="/'+s.source+'">Preserved earlier tool edition and source context</a></p></main><script defer src="'+script+'"></script><script defer src="/v2/tools/enable-local-forms.js"></script></body></html>';
   write(route.slice(1),s.slug==='regional-transition-tools'?html.replace('</head>','<link rel="stylesheet" href="/v2/tools/fiscal-ko.css"></head>'):html);write(script.slice(1),js);
-  if(s.slug==='regional-transition-tools')write('v2/tools/fiscal-ko.css',fs.readFileSync(path.join(sourceRoot,'fiscal-ko.css'),'utf8'));
+  if(s.slug==='regional-transition-tools'){
+   write('v2/tools/fiscal-ko.css',fs.readFileSync(path.join(sourceRoot,'fiscal-ko.css'),'utf8'));
+   for(const name of ['qfiscal-art-master.webp','qfiscal-icons.svg','artwork.v1.json']){
+    const relative='assets/qfiscal/'+name;
+    const bytes=fs.readFileSync(path.join(sourceRoot,relative));
+    assert(bytes.length>100,'Missing QFiscal asset '+name);write(relative,bytes);
+   }
+  }
   // Make the working product visible on each relevant subject page.
   for(const target of s.targets){
    const file='v2/kos/'+target+'.html',p=read(file),card='<section class="qp-restored-product"><h2>'+safe(s.title)+'</h2><p>'+safe(s.example)+'</p><p><a href="'+route+'">'+(s.slug==='regional-transition-tools'?'Follow the money: choose a question, test the numbers and make a report':'Use the recovered working calculators')+'</a></p></section>';

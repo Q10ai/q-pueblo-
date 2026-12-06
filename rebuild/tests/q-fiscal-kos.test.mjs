@@ -25,3 +25,15 @@ test('guided scenario products preserve inputs, evidence, baseline and computed 
  for(const m of k.models){const r=k.makeProducts(m.id,defaults(m));assert.ok(r.report.length>200);assert.equal(r.ko.model.id,m.id);assert.ok(r.qified.evidence.limitations);assert.ok(r.rows.every(x=>x.change===0));}
  assert.throws(()=>k.makeProducts(m.id,{...v,payment:0}));
 });
+
+test('QFiscal artwork has unique model destinations and a complete crop manifest',async()=>{
+ const fs=await import('node:fs');
+ const art=JSON.parse(fs.readFileSync(new URL('../../public/assets/qfiscal/artwork.v1.json',import.meta.url)));
+ assert.equal(art.placements.length,12);
+ assert.equal(new Set(art.placements.map(x=>x.cell)).size,12);
+ assert.deepEqual(k.artModels.map(x=>x[0]),k.models.map(x=>x.id));
+ for(const [id,label,cell] of k.artModels)assert.ok(art.placements.some(x=>x.id===id&&x.label===label&&x.cell===cell));
+ const bytes=fs.readFileSync(new URL('../../public/assets/qfiscal/qfiscal-art-master.webp',import.meta.url));
+ assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+ assert.ok(bytes.length>100000);
+});

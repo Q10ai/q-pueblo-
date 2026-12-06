@@ -49,7 +49,8 @@ function makeProducts(id,values){
  const qified={schema:'qp.qified-fiscal-scenario.v1',state:'PROVISIONAL_LOCAL_PRODUCT',kind:'scenario brief',question:s[0],answer,story:s[1],interpretation:s[2],comparison:rows,evidence:{edition,sourceUrl:definition.sourceUrl,sourceKey:definition.sourceKey,limitations:m.note},nextVerification:s[3],knowledgeObject:ko,report,boundary};
  return {report,ko,qified,answer,rows};
 }
-if(typeof module!=='undefined')Object.assign(module.exports.fiscalKO,{makeProducts,defaults,stories});
+const artModels=[["KO-FIN-001","Balance a budget",1],["KO-FIN-002","Budget under stress",2],["KO-FIN-003","Jail tax & payments",3],["KO-FIN-004","Cost of borrowing",4],["KO-FIN-005","Construction costs",5],["KO-FIN-006","Staffing & services",6],["KO-FIN-007","Buy or lease",7],["KO-FIN-008","Marijuana tax revenue",8],["KO-FIN-009","One-time financing",9],["KO-FIN-010","Long-term budget",10]];
+if(typeof module!=='undefined')Object.assign(module.exports.fiscalKO,{makeProducts,defaults,stories,artModels});
 if(!root)return;
 const doc=root.document,host=doc.getElementById('q-fiscal-ko');if(!host)return;
 const el=(tag,text,cls)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -59,13 +60,25 @@ const save=(filename,data,mime)=>{const url=URL.createObjectURL(new Blob([data],
 host.classList.add('qf-workbench');
 const step=el('p','01 / Choose a question  ·  02 / Test figures  ·  03 / Take your results','qf-steps');
 const [questionLabel,question]=select('What would you like to understand?',models.map((m,i)=>[m.id,stories[i][0]]));
-const panel=el('div',undefined,'qf-panel');host.append(step,questionLabel,panel);
+const panel=el('div',undefined,'qf-panel');
+const art=cell=>{const n=el('span',undefined,'qf-art qf-cell-'+cell);n.setAttribute('aria-hidden','true');return n;};
+const symbol=name=>{const n=el('span',undefined,'qf-icon qf-icon-'+name);n.setAttribute('aria-hidden','true');return n;};
+const hero=el('div',undefined,'qf-hero'),heroCopy=el('div');heroCopy.append(el('p','Q PUEBLO · QFISCAL','qf-eyebrow'),el('h3','Follow the money. Test the numbers.'),el('p','Choose a question, read the story, change the figures and take a report or knowledge object with you.'));
+const legend=el('div',undefined,'qf-icon-steps');
+for(const [name,label] of [['question','Choose a question'],['adjust','Test the numbers'],['compare','Understand the results']]){const x=el('span');x.append(symbol(name),el('span',label));legend.append(x);}heroCopy.append(legend);hero.append(art(0),heroCopy);
+const tileNav=el('section',undefined,'qf-model-nav');tileNav.setAttribute('aria-label','Choose a financial model');
+tileNav.append(el('h3','Explore the financial models'),el('p','Choose an illustrated tile or use the dropdown below.'));
+const tiles=el('div',undefined,'qf-tiles'),tileButtons=new Map();
+for(const [id,title,cell] of artModels){const b=button('',()=>{question.value=id;render();question.focus({preventScroll:true});panel.scrollIntoView({block:'start',behavior:'auto'});},'qf-model-tile');b.setAttribute('aria-pressed','false');b.append(art(cell),el('span',title,'qf-tile-label'));tileButtons.set(id,b);tiles.append(b);}
+tileNav.append(tiles);host.append(hero,step,tileNav,questionLabel,panel);
+
 const registry=button('Download the complete model library (JSON)',()=>save('qp-fiscal-ko-library.json',JSON.stringify({schema,version,models:models.map(meta)},null,2),'application/json'),'qf-secondary');
 host.append(registry);
 const saved=new Map();
 function render(){
  panel.replaceChildren();
  const m=models.find(x=>x.id===question.value)||models[0],s=stories[models.indexOf(m)],initial=saved.get(m.id)||defaults(m);
+ for(const [id,b] of tileButtons)b.setAttribute('aria-pressed',String(id===m.id));
  const story=el('section',undefined,'qf-story');story.append(el('p',m.id+' · '+edition,'qf-eyebrow'),el('h3',s[0]),el('p',s[1]));
  const evidence=el('details',undefined,'qf-details');evidence.append(el('summary','Where did the figures come from?'),el('p',m.note),el('p','Formula: '+m.formula));if(sources[m.source]){const link=el('a','Read the original source');link.href=sources[m.source];evidence.append(link);}story.append(evidence);panel.append(story);
  const grid=el('div',undefined,'qf-grid'),input=el('section',undefined,'qf-card'),output=el('section',undefined,'qf-card qf-result');
@@ -75,7 +88,10 @@ function render(){
  for(const [key,label,unit,d,min,max] of m.inputs){const l=el('label',label,'qf-label'),hint=el('small',unit+' · starting value '+d),i=el('input');i.name=key;i.type='number';i.required=true;i.min=min;i.max=max;i.step=unit==='count'?'1':'any';i.value=initial[key];l.append(hint,i);fields.append(l);controls.set(key,i);}
  input.append(fields);
  const status=el('p','', 'qf-status');status.setAttribute('role','status');const stats=el('div',undefined,'qf-metrics');const compare=el('div',undefined,'qf-comparison');const meaning=el('p',s[2]);output.append(el('h3','3 · What the figures tell us'),el('p','Compare your scenario with the original starting example.'),status,stats,compare,meaning);
- const product=el('section',undefined,'qf-products');product.append(el('h3','4 · Take your results with you'),el('p','Your report explains the numbers; the KO preserves the calculations; the Qified brief packages the story, evidence and verification needs. All are generated on this device.'));
+ const product=el('section',undefined,'qf-products'),productIntro=el('div',undefined,'qf-product-intro'),productCopy=el('div');
+productCopy.append(el('h3','4 · Take your results with you'),el('p','Your report explains the numbers; the KO preserves the calculations; the Qified brief packages the story, evidence and verification needs. All are generated on this device.'));
+const productIcons=el('div',undefined,'qf-icon-steps');
+for(const [name,label] of [['report','Report'],['ko','Knowledge Object'],['qified','Qified brief']]){const x=el('span');x.append(symbol(name),el('span',label));productIcons.append(x);}productCopy.append(productIcons);productIntro.append(art(11),productCopy);product.append(productIntro);
  const [kindLabel,kind]=select('Choose an output',[['report','Readable scenario report (.txt)'],['ko','Reusable Knowledge Object (.json)'],['qified','Qified scenario brief (.json)']]);
  const preview=el('details',undefined,'qf-details'),previewBody=el('pre',undefined,'qf-report');preview.append(el('summary','Preview the report'),previewBody);
  let products=null;

@@ -1,0 +1,88 @@
+{
+  "schema": "qp.fiscal-artwork.v1",
+  "edition": "2026-12-05",
+  "asset": "/assets/qfiscal/qfiscal-art-master.webp",
+  "source": "QPueblo original generated 12-panel illustration, made from existing approved QPueblo artwork and palette references",
+  "boundary": "Illustrative Pueblo-inspired scenes, not documentary photographs or exact depictions of named facilities.",
+  "dimensions": {
+    "width": 1448,
+    "height": 1086,
+    "columns": 4,
+    "rows": 3,
+    "cell": 362
+  },
+  "palette": {
+    "indigo": "#17102f",
+    "violet": "#68387d",
+    "gold": "#f7cf82",
+    "teal": "#b0f0e8"
+  },
+  "placements": [
+    {
+      "id": "entrance",
+      "cell": 0
+    },
+    {
+      "id": "KO-FIN-001",
+      "label": "Balance a budget",
+      "cell": 1
+    },
+    {
+      "id": "KO-FIN-002",
+      "label": "Budget under stress",
+      "cell": 2
+    },
+    {
+      "id": "KO-FIN-003",
+      "label": "Jail tax & payments",
+      "cell": 3
+    },
+    {
+      "id": "KO-FIN-004",
+      "label": "Cost of borrowing",
+      "cell": 4
+    },
+    {
+      "id": "KO-FIN-005",
+      "label": "Construction costs",
+      "cell": 5
+    },
+    {
+      "id": "KO-FIN-006",
+      "label": "Staffing & services",
+      "cell": 6
+    },
+    {
+      "id": "KO-FIN-007",
+      "label": "Buy or lease",
+      "cell": 7
+    },
+    {
+      "id": "KO-FIN-008",
+      "label": "Marijuana tax revenue",
+      "cell": 8
+    },
+    {
+      "id": "KO-FIN-009",
+      "label": "One-time financing",
+      "cell": 9
+    },
+    {
+      "id": "KO-FIN-010",
+      "label": "Long-term budget",
+      "cell": 10
+    },
+    {
+      "id": "report",
+      "cell": 11
+    }
+  ],
+  "icons": [
+    "question",
+    "adjust",
+    "compare",
+    "report",
+    "ko",
+    "qified"
+  ]
+}
