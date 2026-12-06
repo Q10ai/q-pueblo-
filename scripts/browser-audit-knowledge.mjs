@@ -397,6 +397,7 @@ try{
  assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Compact Ask overflow '+width);
  await cc.close();reports.push({width,compressedAsk:true,currentOverview:true});
  }
+ {
  // Verify the new local-only models and every dated individual reading on a narrow viewport.
  const ec=await browser.newContext({viewport:{width:390,height:850}}),ep=await ec.newPage();
  const registry=await fetch(base+'/v2/data/qp-individual-evidence-2026-12-06.json').then(r=>{assert(r.ok);return r.json();});
@@ -423,5 +424,6 @@ try{
  await ep.locator('#childcare-children').fill('0');await ep.locator('#model-childcare button[data-calculate]').click();assert((await ep.locator('#model-childcare output').innerText()).includes('greater than zero'));
  assert(await ep.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Scenario report overflow');
  assert.deepEqual(errors,[]);assert.deepEqual(outgoing,[]);await ec.close();reports.push({individualEvidence:registry.papers.length,localModels:registry.models.length,zeroDenominator:true,localOnly:true,width:390});
+ }
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
