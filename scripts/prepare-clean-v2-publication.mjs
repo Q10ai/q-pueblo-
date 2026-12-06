@@ -2306,7 +2306,7 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
   let page=read(route);const counts={airport:0,future:0,safety:0,rail:0};
   page=page.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g,a=>{
    if(a.includes('class="qp-feature-tile"')&&a.includes('pueblo-airport-hangar-2026-11-26.html')&&a.includes('Pueblo airport leases')){counts.airport++;return replaceArt(a,'qp-corrected-airport','qp-research-picture');}
-   if(a.includes('subject-tile')&&/AI\s*&amp;\s*Pueblo[’']s future/i.test(a)){counts.future++;return replaceArt(a,'qp-corrected-ai-future','art');}
+   if(a.includes('subject-tile')&&/AI\s*(?:&amp;|&)\s*Pueblo(?:[’']|&#39;|&apos;)s future/i.test(a)){counts.future++;return replaceArt(a,'qp-corrected-ai-future','art');}
    if(a.includes('qp-ai-safety-entrance')){counts.safety++;return replaceArt(a,'qp-ai-safety','art');}
    return a;
   });
