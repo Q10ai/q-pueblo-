@@ -52,6 +52,9 @@ try{
   const vc=await browser.newContext({viewport:{width,height:900}});
   const vp=await vc.newPage();
   await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
+  assert.equal(await vp.locator('#home-subjects .qp-primary-subject:visible').count(),10);
+  assert(await vp.locator('#home-question').isVisible());
+  const archive=vp.locator('#more-research');assert.equal(await archive.evaluate(e=>e.open),false);await archive.locator(':scope > summary').click();
   assert.equal(await vp.locator('section.qp-research-feature .qp-feature-tile').count(),5,'Five existing canonical research entrances');
   assert.equal(await vp.locator('#public-technology-observatory a.qp-feature-tile[href="/v2/research/public-technology-observatory-2026-12-05.html"]').count(),1,'One public technology entrance');
   assert.equal(await vp.locator('.qp-research-feature').count(),6,'All six research entrances preserved');
@@ -97,11 +100,12 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await page.locator('#more-research > summary').click();
  assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome must lead the homepage');
  assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
- assert.equal(await page.locator('header.site .nav-links a[href="#rrr"]').count(),1,'Top navigation retains one direct Ask Q shortcut without duplicate hero buttons');
+ assert.equal(await page.locator('header.site .nav-links a[href="/v2/kos/ask.html"]').count(),1,'Top navigation retains one direct Ask Q shortcut');
  const safety=page.locator('#ai-future .qp-priority-subjects>a').first();assert(await safety.evaluate(e=>e.classList.contains('qp-ai-safety-entrance')),'AI Safety must lead the three AI entrances');
  const safetyHref=await safety.getAttribute('href');assert.equal(safetyHref,'/v2/research/universal-ai-safety-2026-12-03.html');assert.equal(await safety.locator('img').getAttribute('src'),'/assets/story-tiles/qp-ai-safety.webp');
  const safetyResponse=await fetch(base+safetyHref);assert(safetyResponse.ok);const safetyText=await safetyResponse.text();assert(!safetyText.includes('universal-ai-safety-art.svg')&&!safetyText.includes('/assets/story-tiles/qp-ai-safety.webp'),'Article must not duplicate safety tile artwork');for(const id of ['fears','how-to-use','abstract','checklist','gaps','sources'])assert(safetyText.includes('id="'+id+'"'),'Safety section missing '+id);
