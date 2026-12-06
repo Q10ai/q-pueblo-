@@ -3684,6 +3684,93 @@
           "url": "https://krdo.com/the-coroners-secret-room/2026/08/21/davis-mortuary-bodies-vigil/"
         }
       ]
+    },
+    {
+      "id": "paper:county-money-ledger-2026-12-05",
+      "title": "Where did Pueblo County's money go, and what are we still paying for?",
+      "url": "/v2/research/county-money-ledger-2026-12-05.html",
+      "download": "/v2/research/county-money-ledger-2026-12-05.txt",
+      "edition": "2026-12-05",
+      "editionMeaning": "Source-bounded December 5 independent evidence ledger",
+      "status": "Historical audited schedule; preliminary budget; unresolved current balances",
+      "collections": [
+        "living",
+        "curated",
+        "pages"
+      ],
+      "abstract": "Independent Q Pueblo public-money evidence ledger: the 2024 audited schedule lists $264.4M outstanding certificates of participation principal and $197.589M scheduled nominal interest (2025–2052 as of December 31, 2024). The preliminary 2027 budget reports $9.811M General Fund reductions. The study separates historical debt, proposed operating changes, marijuana revenue restrictions, encumbered properties and actual expenditures, and includes legacy learning, open-source options and a source-bounded record contract. It does not establish a current debt balance, final budget, transaction audit, causation or wrongdoing.",
+      "keywords": "Pueblo County finances debt jail COP certificates participation principal interest marijuana taxes budget layoffs collateral encumbrance Wells Fargo property Workday OpenGov KOS Qify legacy learning fiscal health open source public money",
+      "text": "Where did Pueblo County's money go, and what are we still paying for?\n\nDecember 5, 2026 | QP-FIN-2007-2026-001 | Developing independent research\n\nIndependent Q Pueblo public-money evidence ledger: the 2024 audited schedule lists $264.4M outstanding certificates of participation principal and $197.589M scheduled nominal interest (2025–2052 as of December 31, 2024). The preliminary 2027 budget reports $9.811M General Fund reductions. The study separates historical debt, proposed operating changes, marijuana revenue restrictions, encumbered properties and actual expenditures, and includes legacy learning, open-source options and a source-bounded record contract. It does not establish a current debt balance, final budget, transaction audit, causation or wrongdoing.\n\nOriginal article lead: Nicki Hart, Hart Beat of the City, December 5, 2026; supplied article is not reproduced and its full source register has not been reviewed.\n\nHistorical outstanding COP principal (USD), source S1 printed p. 61\n\n2009A: 21340000; maturity 2039; General Fund\n\n2019: 10685000; maturity 2032; General Fund; expiring incentives\n\n2021A: 50145000; maturity 2042; General Fund\n\n2021B: 1815000; maturity 2031; General Fund; expiring incentives\n\n2022A: 126355000; maturity 2052; Portion of marijuana sales tax increment\n\n2023A: 54060000; maturity 2052; General Fund; expiring incentives\n\nHistorical scheduled debt service (USD), S1 p. 63\n\n2025: principal 6040000; interest 11267810; total 17307810\n\n2026: principal 6220000; interest 11059306; total 17279306\n\n2027: principal 6420000; interest 10838474; total 17258474\n\n2028: principal 6630000; interest 10600633; total 17230633\n\n2029: principal 6600000; interest 10361028; total 16961028\n\n2030-2034: principal 34670000; interest 47501691; total 82171691\n\n2035-2039: principal 38175000; interest 39904624; total 78079624\n\n2040-2044: principal 48525000; interest 31547241; total 80072241\n\n2045-2049: principal 63410000; interest 20128825; total 83538825\n\n2050-2052: principal 47710000; interest 4379181; total 52089181\n\nTotal principal 264400000; interest 197588813; total 461988813. Separate financed purchases total 2983741. No double-counting; later adjustments and interest subsidies not netted.\n\nEncumbered public property\n\n2019: Public Health and Environment, 101 W 9th St\n\n2021: Judicial Complex, 201 W 8th St (audit description; verify parcel/legal description)\n\n2022: New jail\n\n2023: County courthouse and adjacent property\n\nPreliminary 2027 proposal: $9.811M reductions; $1.264M proposed surplus, not adopted or actual. 15% target applies to eligible personnel and health allocation, not total spending. State marijuana distribution eliminated effective July 1, 2026, not local taxes (S3–S4).\n\nLegacy learning\n\nJefferson County, Alabama (2011): Sewer construction debt contributed to fiscal crisis; test full lifecycle costs and revenue coverage before commitments. [S14]\n\nStockton, California (2012–2015): Financial distress involving operating obligations; council documented post-bankruptcy budget amendments and refinancing. Track cash, recurring balance and transfers separately. [S13/S14]\n\nDetroit, Michigan (2013): Pension and operating obligations formed part of the crisis. Track service continuity, liabilities and multi-year recovery milestones. [S14]\n\nColorado peer governments (State fiscal health framework): Apply state ratios to comparable counties using identical fund definitions, years and population; no peer ranking or insolvency prediction established. [S10/S17]\n\nOpen source candidates (reference only; not installed)\n\nOpen Book: Municipal budget presentation; study its data model before adoption; https://github.com/Allen-Lab-for-Democracy-Renovation/Open-Book\n\nOpenSpending: Fiscal data packages and budget visualization; review maintenance; https://github.com/openspending\n\nOCDS: Contract, award, amendment and implementation identifiers; https://github.com/open-contracting/standard\n\nDatasette: Read-only SQLite evidence search; https://github.com/simonw/datasette\n\nOpenRefine: Vendor and fund name normalization with human review; https://github.com/OpenRefine/OpenRefine\n\nQify: The 2024 audited COP schedule shows $264.4M principal and $197.589M future nominal interest; the 2027 preliminary proposal includes $9.811M General Fund reductions. Different time periods and measures; not a current balance or attribution of the gap to one cause.\n\nEvidence gaps\n\n2025 ACFR and 2026 actuals; reconcile debt roll-forward, refunds, redemptions, new issuance and interest subsidies\n\nExecuted lease schedules and parcel records for encumbered properties; reconcile 201 W 8th St description\n\nJail original offering and amendments, final contract/change orders, paid invoices, staffing and lifecycle costs\n\nMarijuana tax receipts by legal stream, restricted balances, transfer authority and payments\n\nWells Fargo purchase, improvements, rental receipts, avoided rent, occupancy, property taxes and collateral\n\nWorkday/OpenGov contracts, implementation invoices, reconciled monthly statements, completeness and access history\n\nFinal 2027 budget, headcount and service metrics by office; identify vacancies separately from occupied positions\n\nVerify Hart Beat of the City source register and historical votes independently; supplied article is a lead, not adopted as Q evidence\n\nSources\n\nS1: Pueblo County 2024 ACFR, printed pp. 61–63 (PDF pp. 90–92) — https://pueblocounty.gov/sites/default/files/2025-11/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202024.pdf — Audited historical principal, interest and encumbered properties; source page images reviewed\n\nS2: Pueblo County preliminary 2027 budget, p. 6 — https://county.pueblo.org/budget-and-finance-department/2027-budget — Budget message retrieved as indexed text; original PDF image unavailable; proposal not adopted\n\nS3: HB26-1409 enacted measure — https://leg.colorado.gov/bills/hb26-1409 — State redistribution, effective 2026-07-01\n\nS4: Colorado Department of Revenue marijuana tax guidance — https://tax.colorado.gov/marijuana-tax-information-for-local-governments — State vs local taxes\n\nS5: County financial reform progress — https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working — Officially reported initiatives, not proof of effectiveness\n\nS6: County financial report archive — https://pueblocounty.gov/budget-and-finance-department/annual-comprehensive-financial-report-acfr — Historical actuals and debt notes\n\nS7: County budget archive — https://pueblocounty.gov/budget-and-finance-department/county-budget — Appropriations\n\nS8: County OpenGov — https://county.pueblo.org/budget-and-finance-department/opengov — Interim reporting entry; coverage gaps require separate verification\n\nS9: County single audit archive — https://county.pueblo.org/budget-and-finance-department/single-audit-reports — Federal awards audit scope\n\nS10: Colorado state auditor fiscal health — https://content.leg.colorado.gov/agencies/office-state-auditor/fiscal-health — Peer ratio framework\n\nS11: Colorado LGIS — https://dola.colorado.gov/dlg_lgis_ui_pu/publicTerms.jsf — Local government budget and election filing access\n\nS12: EMMA — https://emma.msrb.org/ — Securities disclosures; individual 2025–26 issues not reconciled here\n\nS13: Stockton council 2015 budget update — https://stockton.legistar.com/LegislationDetail.aspx?GUID=52664F87-57DB-42E1-AB02-5BA1D122BFCA&ID=2527544&Options=&Search= — Post-crisis transfers, refinancing and expenditure monitoring\n\nS14: IMF 2014 municipal fiscal distress overview — https://www.elibrary.imf.org/view/journals/002/2014/222/article-A005-en.xml — Historical comparison: Jefferson County, Stockton, Detroit, Vallejo\n\nS15: US Courts Chapter 9 overview — https://www.uscourts.gov/court-programs/bankruptcy/bankruptcy-basics/chapter-9-bankruptcy-basics — Eligibility limitations; no assertion of Pueblo bankruptcy\n\nS16: County budget cuts, KOAA, December 4 reporting — https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-faces-nearly-10-million-budget-shortfall-commissioners-announce-layoffs-and-spending-cuts — Reported cuts and layoffs\n\nS17: Colorado state auditor local government — https://content.leg.colorado.gov/agencies/office-state-auditor/local-government — Audit filing oversight\n\nDownload structured data: https://qpueblo.pages.dev/v2/data/qp-county-money-ledger-2026-12-05.json\n\nReview due December 10, 2026. This is not a financial audit or an allegation of wrongdoing.\n",
+      "sources": [
+        {
+          "title": "Pueblo County 2024 ACFR, printed pp. 61–63 (PDF pp. 90–92)",
+          "url": "https://pueblocounty.gov/sites/default/files/2025-11/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202024.pdf"
+        },
+        {
+          "title": "Pueblo County preliminary 2027 budget, p. 6",
+          "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget"
+        },
+        {
+          "title": "HB26-1409 enacted measure",
+          "url": "https://leg.colorado.gov/bills/hb26-1409"
+        },
+        {
+          "title": "Colorado Department of Revenue marijuana tax guidance",
+          "url": "https://tax.colorado.gov/marijuana-tax-information-for-local-governments"
+        },
+        {
+          "title": "County financial reform progress",
+          "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working"
+        },
+        {
+          "title": "County financial report archive",
+          "url": "https://pueblocounty.gov/budget-and-finance-department/annual-comprehensive-financial-report-acfr"
+        },
+        {
+          "title": "County budget archive",
+          "url": "https://pueblocounty.gov/budget-and-finance-department/county-budget"
+        },
+        {
+          "title": "County OpenGov",
+          "url": "https://county.pueblo.org/budget-and-finance-department/opengov"
+        },
+        {
+          "title": "County single audit archive",
+          "url": "https://county.pueblo.org/budget-and-finance-department/single-audit-reports"
+        },
+        {
+          "title": "Colorado state auditor fiscal health",
+          "url": "https://content.leg.colorado.gov/agencies/office-state-auditor/fiscal-health"
+        },
+        {
+          "title": "Colorado LGIS",
+          "url": "https://dola.colorado.gov/dlg_lgis_ui_pu/publicTerms.jsf"
+        },
+        {
+          "title": "EMMA",
+          "url": "https://emma.msrb.org/"
+        },
+        {
+          "title": "Stockton council 2015 budget update",
+          "url": "https://stockton.legistar.com/LegislationDetail.aspx?GUID=52664F87-57DB-42E1-AB02-5BA1D122BFCA&ID=2527544&Options=&Search="
+        },
+        {
+          "title": "IMF 2014 municipal fiscal distress overview",
+          "url": "https://www.elibrary.imf.org/view/journals/002/2014/222/article-A005-en.xml"
+        },
+        {
+          "title": "US Courts Chapter 9 overview",
+          "url": "https://www.uscourts.gov/court-programs/bankruptcy/bankruptcy-basics/chapter-9-bankruptcy-basics"
+        },
+        {
+          "title": "County budget cuts, KOAA, December 4 reporting",
+          "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-faces-nearly-10-million-budget-shortfall-commissioners-announce-layoffs-and-spending-cuts"
+        },
+        {
+          "title": "Colorado state auditor local government",
+          "url": "https://content.leg.colorado.gov/agencies/office-state-auditor/local-government"
+        }
+      ]
     }
   ]
 }
