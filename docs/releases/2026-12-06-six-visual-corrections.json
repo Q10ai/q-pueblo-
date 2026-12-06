@@ -9,42 +9,48 @@
       "gitBlob": "a9846fca4e86c93710d60cd2482e2a11690819c2",
       "sha256": "792d67d7c72b9b1bd3ad00fabd33ed19127e88796d35d98f595d7e896eb2baa0",
       "width": 504,
-      "height": 504
+      "height": 504,
+      "slot": "budget-county"
     },
     {
       "path": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
       "gitBlob": "5db687df873f06500126cf61ae19dc3f2afd0f00",
       "sha256": "f4281cba3ddc65060d3d8f11bf4b9680ea9d7f013e6fb7e46a2f3122749e97ed",
       "width": 504,
-      "height": 504
+      "height": 504,
+      "slot": "budget-city"
     },
     {
       "path": "public/assets/story-tiles/qp-corrected-airport.webp",
       "gitBlob": "fc039a789da69818aafd478d00b04c5bf82d8470",
       "sha256": "82e37265496fbe43ef0ce41d420d6fd9e88c373629245ec6a3d82f90db1a9e19",
       "width": 504,
-      "height": 504
+      "height": 504,
+      "slot": "airport-leases"
     },
     {
       "path": "public/assets/story-tiles/qp-ai-safety.webp",
       "gitBlob": "5ea69d19acb5a0d3c223be42a198d6b105b53d26",
       "sha256": "f6c601c4e0d7cfe7fe60ed323680f745ab052aaea3b0873918fcefef6863cc9e",
       "width": 504,
-      "height": 504
+      "height": 504,
+      "slot": "ai-safety"
     },
     {
       "path": "public/assets/story-tiles/qp-corrected-ai-future.webp",
       "gitBlob": "02b1de1211ba9972a886cbac7c1b14e6fa31c7f2",
-      "sha256": "32f85a42ee314283eca38124eeebc9e5050eea628f295250eb5e0ec7d01e3",
+      "sha256": "32f85a42ee314283eca38124eeebc9e5050eea628f295795250eb5e0ec7d01e3",
       "width": 504,
-      "height": 504
+      "height": 504,
+      "slot": "ai-future"
     },
     {
       "path": "public/assets/story-tiles/qp-corrected-coco-rail.webp",
       "gitBlob": "8aed5e6416a5ff83af81ac52c19a51f5e5c06608",
       "sha256": "db1c61bf17069e0c7bebf85e8225a2067689dc202063cacfe4f1d6462e0dea0b",
       "width": 504,
-      "height": 504
+      "height": 504,
+      "slot": "coco-rail"
     }
   ],
   "checks": [
@@ -54,5 +60,12 @@
     "mobile and desktop proportions",
     "production parity"
   ],
-  "note": "Visual quality and location fidelity are not independent documentary verification. Existing public-voices artwork remains unchanged."
+  "note": "Visual quality and location fidelity are not independent documentary verification. Existing public-voices artwork remains unchanged.",
+  "byteVerification": {
+    "method": "Read each committed WebP via GitHub Contents API, decode base64, independently compute SHA-256 and parse VP8 native dimensions; all six Git blob IDs matched",
+    "distinct": true,
+    "width": 504,
+    "height": 504,
+    "visualAcceptance": "pending projected browser and owner review"
+  }
 }
