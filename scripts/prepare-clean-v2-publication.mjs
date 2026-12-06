@@ -715,12 +715,520 @@ projectSemanticTopicQuality({read,write});
  }
 }
 
+// Whole-child resident hub: public-source navigation and a separate aggregate research agenda.
+{
+ const packet={
+  "schema": "qp.whole-child.v1",
+  "edition": "2026-12-06",
+  "scope": "Pueblo County and relevant Colorado resources, prenatal through age 17 with a separate 18–24 transition lane",
+  "status": "dated_resource_review_not_live_service_availability",
+  "ages": [
+    {
+      "age": "Pregnancy to 2",
+      "groups": [
+        "baby",
+        "care",
+        "health",
+        "needs",
+        "caregivers"
+      ]
+    },
+    {
+      "age": "3–5",
+      "groups": [
+        "care",
+        "disability",
+        "play",
+        "health"
+      ]
+    },
+    {
+      "age": "6–10",
+      "groups": [
+        "school",
+        "play",
+        "safety",
+        "environment"
+      ]
+    },
+    {
+      "age": "11–13",
+      "groups": [
+        "school",
+        "teens",
+        "health",
+        "play",
+        "safety"
+      ]
+    },
+    {
+      "age": "14–17",
+      "groups": [
+        "teens",
+        "school",
+        "health",
+        "safety"
+      ]
+    },
+    {
+      "age": "18–24 transition",
+      "groups": [
+        "teens",
+        "disability",
+        "needs"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "urgent",
+      "title": "Get help now",
+      "summary": "For immediate danger call 911. For mental health crisis call or text 988. Report suspected abuse or neglect to 1-844-264-5437 or Pueblo's 719-583-6901 line. Safe2Tell is for anonymous safety concerns, not a substitute for emergency response.",
+      "links": [
+        {
+          "name": "County child welfare",
+          "url": "https://county.pueblo.org/human-services-department/child-welfare"
+        },
+        {
+          "name": "Pueblo mental health resources",
+          "url": "https://pueblocounty.gov/public-health-department/mental-health"
+        },
+        {
+          "name": "Safe2Tell",
+          "url": "https://safe2tell.org/"
+        }
+      ]
+    },
+    {
+      "id": "baby",
+      "title": "Pregnancy, babies and toddlers",
+      "summary": "Find prenatal and postpartum support, WIC, breastfeeding, safe sleep, immunizations, developmental screening and early intervention. Ask a qualified clinician about medical concerns; resource links are not diagnosis.",
+      "links": [
+        {
+          "name": "Pueblo childhood resources",
+          "url": "https://pueblocounty.gov/public-health-department/pueblo-county-childhood-resources"
+        },
+        {
+          "name": "Colorado Bluesky early intervention, birth to three",
+          "url": "https://coloradobluesky.org/early-intervention/"
+        },
+        {
+          "name": "Child Health Plan Plus",
+          "url": "https://hcpf.colorado.gov/child-health-plan-plus"
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": "Childcare and preschool",
+      "summary": "Look for licensed providers, check records and current openings, ask about hours, fees, infant care and assistance. Universal preschool and childcare subsidies have different eligibility rules.",
+      "links": [
+        {
+          "name": "PCC child care finder",
+          "url": "https://pueblocc.edu/ChildCare"
+        },
+        {
+          "name": "Colorado Shines provider search",
+          "url": "https://decl.my.salesforce-sites.com/search"
+        },
+        {
+          "name": "Universal Preschool",
+          "url": "https://upk.colorado.gov/"
+        },
+        {
+          "name": "County child care assistance",
+          "url": "https://www.pueblocounty.gov/human-services-department/colorado-child-care-assistance-program"
+        },
+        {
+          "name": "Early Childhood Council",
+          "url": "https://pueblocc.edu/ChildhoodCouncil"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "Schools, learning and educational rights",
+      "summary": "Find enrollment, school meals, attendance support, transportation, gifted learning, charter and alternative education, homeschooling information, literacy and graduation pathways. Verify requirements with the applicable district.",
+      "links": [
+        {
+          "name": "District 60 family resources",
+          "url": "https://www.pueblod60.org/parent-and-family-resources"
+        },
+        {
+          "name": "District 70 student services",
+          "url": "https://www.district70.org/district-information/district-departments/student-services"
+        },
+        {
+          "name": "Colorado education data and tools",
+          "url": "https://ed.cde.state.co.us/data-and-reporting-tools"
+        }
+      ]
+    },
+    {
+      "id": "disability",
+      "title": "Disability, development and special healthcare needs",
+      "summary": "Ask about Child Find, evaluations, IEPs, Section 504 accommodations, assistive technology, speech and occupational therapy, respite and adult-care transitions. Eligibility is determined by the relevant agency.",
+      "links": [
+        {
+          "name": "District 60 Child Find",
+          "url": "https://www.pueblod60.org/departments/exceptional-student-services-ess/child-find"
+        },
+        {
+          "name": "District 70 Exceptional Student Services",
+          "url": "https://www.district70.org/district-information/district-departments/exceptional-student-services"
+        },
+        {
+          "name": "Pueblo HCP care coordination",
+          "url": "https://www.pueblocounty.gov/public-health-department/hcp"
+        },
+        {
+          "name": "Early intervention",
+          "url": "https://coloradobluesky.org/early-intervention/"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Physical, dental and emotional health",
+      "summary": "Find pediatric and preventive care, dental and vision services, health coverage, mental health support, youth substance-use prevention, age-appropriate sexual health information and crisis assistance.",
+      "links": [
+        {
+          "name": "Pueblo childhood resources",
+          "url": "https://pueblocounty.gov/public-health-department/pueblo-county-childhood-resources"
+        },
+        {
+          "name": "County mental health resources",
+          "url": "https://pueblocounty.gov/public-health-department/mental-health"
+        },
+        {
+          "name": "D60 mental health resources",
+          "url": "https://www.pueblod60.org/departments/student-support-services/mental-health"
+        },
+        {
+          "name": "Child Health Plan Plus",
+          "url": "https://hcpf.colorado.gov/child-health-plan-plus"
+        }
+      ]
+    },
+    {
+      "id": "needs",
+      "title": "Food, housing and family finances",
+      "summary": "Explore WIC, food assistance, school meals, clothing, diapers, housing, utilities and transportation. Students without stable housing may have school enrollment and support protections. Poverty is not by itself proof of neglect.",
+      "links": [
+        {
+          "name": "County family programs",
+          "url": "https://www.pueblocounty.gov/human-services-department/family-programs"
+        },
+        {
+          "name": "Pueblo child programs",
+          "url": "https://pueblocounty.gov/human-services-department/child-programs"
+        },
+        {
+          "name": "D60 homeless and unaccompanied youth education",
+          "url": "https://www.pueblod60.org/departments/federal-programs/mckinney-vento"
+        },
+        {
+          "name": "D70 student services",
+          "url": "https://www.district70.org/district-information/district-departments/student-services"
+        },
+        {
+          "name": "Colorado 211",
+          "url": "https://www.211colorado.org/"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Safety, family stability and youth rights",
+      "summary": "Cover abuse prevention, child welfare, kinship and foster care, adoption, bullying, violence prevention, youth justice, safe transportation, drowning prevention and online safety. Do not investigate individual cases in the public site.",
+      "links": [
+        {
+          "name": "County child welfare",
+          "url": "https://county.pueblo.org/human-services-department/child-welfare"
+        },
+        {
+          "name": "Foster care and adoption",
+          "url": "https://www.pueblocounty.gov/human-services-department/foster-care-and-adoption"
+        },
+        {
+          "name": "CASA of Pueblo",
+          "url": "https://www.casaofpueblo.org/"
+        },
+        {
+          "name": "D60 justice-engaged youth support",
+          "url": "https://www.pueblod60.org/departments/school-culture-wellness-safety/child-welfare-and-justice"
+        },
+        {
+          "name": "Safe2Tell",
+          "url": "https://safe2tell.org/"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Healthy homes and neighborhoods",
+      "summary": "Explore lead, water, air quality, wildfire smoke, extreme temperatures, safe housing, parks and safe routes to school. Contact public health for testing guidance; do not infer a child's exposure from a map.",
+      "links": [
+        {
+          "name": "Pueblo lead program",
+          "url": "https://county.pueblo.org/public-health-department/lead-program"
+        },
+        {
+          "name": "EPA Colorado Smelter",
+          "url": "https://www.epa.gov/co-smelter"
+        },
+        {
+          "name": "EPA cleanup progress",
+          "url": "https://www.epa.gov/co-smelter/site-progress"
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": "Play, creativity, sports and belonging",
+      "summary": "Find after-school clubs, free and low-cost learning, reading, art, music, science, museums, recreation, swimming lessons, outdoor activities and opportunities to build friendships. Confirm cost, age limits and availability with organizers.",
+      "links": [
+        {
+          "name": "Boys and Girls Clubs",
+          "url": "https://www.bgcpckids.org/Programs"
+        },
+        {
+          "name": "Pueblo Library",
+          "url": "https://www.pueblolibrary.org/"
+        },
+        {
+          "name": "Library teen resources",
+          "url": "https://www.pueblolibrary.org/teen-resources"
+        },
+        {
+          "name": "City recreation",
+          "url": "https://www.pueblo.us/326/Recreation"
+        },
+        {
+          "name": "County recreation center",
+          "url": "https://www.pueblocounty.gov/parks-recreation-department/pueblo-county-recreation-center"
+        },
+        {
+          "name": "Pueblo Zoo",
+          "url": "https://www.pueblozoo.org/visit"
+        }
+      ]
+    },
+    {
+      "id": "teens",
+      "title": "Teen years, technology and future pathways",
+      "summary": "Explore puberty, relationships, consent, identity, supportive adults, digital literacy, cyberbullying, gaming, AI, financial education, apprenticeships and college. Young adults ages 18–24 have distinct service eligibility; no child profile or tracking.",
+      "links": [
+        {
+          "name": "Library teen resources",
+          "url": "https://www.pueblolibrary.org/teen-resources"
+        },
+        {
+          "name": "D60 family resources",
+          "url": "https://www.pueblod60.org/parent-and-family-resources"
+        },
+        {
+          "name": "Pueblo Workforce Center",
+          "url": "https://www.pueblocounty.gov/human-services-department/colorado-workforce-center"
+        },
+        {
+          "name": "Pueblo Community College",
+          "url": "https://pueblocc.edu/"
+        }
+      ]
+    },
+    {
+      "id": "caregivers",
+      "title": "Parents, grandparents and caregivers",
+      "summary": "Find parenting resources, kinship support, respite, caregiver wellbeing, family benefits, child support, and assistance caring for children with complex needs.",
+      "links": [
+        {
+          "name": "Children First",
+          "url": "https://pueblocc.edu/ChildrenFirst"
+        },
+        {
+          "name": "County childhood resources",
+          "url": "https://pueblocounty.gov/public-health-department/pueblo-county-childhood-resources"
+        },
+        {
+          "name": "County family programs",
+          "url": "https://www.pueblocounty.gov/human-services-department/family-programs"
+        },
+        {
+          "name": "Pueblo HCP",
+          "url": "https://www.pueblocounty.gov/public-health-department/hcp"
+        }
+      ]
+    },
+    {
+      "id": "pets",
+      "title": "Children, pets and animals",
+      "summary": "Explore animal companionship, humane education, safe interactions with animals, veterinary and pet food support, family emergency planning and outdoor learning. Do not handle unfamiliar or sick wildlife.",
+      "links": [
+        {
+          "name": "Pueblo Zoo",
+          "url": "https://www.pueblozoo.org/visit"
+        },
+        {
+          "name": "Humane Society of the Pikes Peak Region",
+          "url": "https://www.hsppr.org/"
+        }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "id": "population",
+      "title": "Child population and economic security",
+      "question": "County age cohorts, births, child poverty, housing instability and insurance; compare consistent periods and denominators.",
+      "source": "https://coloradokids.org/kids-count-in-colorado/",
+      "status": "research_pending_quantitative_baseline"
+    },
+    {
+      "id": "capacity",
+      "title": "Childcare supply and affordability",
+      "question": "Licensed capacity by provider type, actual staffing, vacancies, price, age coverage, CCCAP access and travel time. A November 2026 secondary analysis reported 36 licensed slots per 100 young children; independently reproduce before making planning estimates.",
+      "source": "https://data.colorado.gov/Early-childhood/Colorado-Licensed-Child-Care-Facilities-Report/a9rr-k8mu",
+      "status": "research_pending_quantitative_baseline"
+    },
+    {
+      "id": "education",
+      "title": "Education access and outcomes",
+      "question": "Enrollment, attendance, mobility, graduation, student supports, staffing, budgets, facilities and school transportation. Preserve school and district definitions.",
+      "source": "https://ed.cde.state.co.us/data-and-reporting-tools",
+      "status": "research_pending_quantitative_baseline"
+    },
+    {
+      "id": "wellbeing",
+      "title": "Youth mental and physical wellbeing",
+      "question": "Use fall 2025 Healthy Kids Colorado Survey and other aggregate sources. Local estimates require sufficient samples; do not attribute survey outcomes to individuals.",
+      "source": "https://ed.cde.state.co.us/shs/cdchealthyschoolsgrant",
+      "status": "research_pending_quantitative_baseline"
+    },
+    {
+      "id": "environment",
+      "title": "Environmental exposure and prevention",
+      "question": "Track remediation, lead testing access, public health reports, housing quality, air and water; do not map identifiable children or infer individual exposure.",
+      "source": "https://www.epa.gov/co-smelter",
+      "status": "research_pending_quantitative_baseline"
+    },
+    {
+      "id": "protection",
+      "title": "Child protection and family support",
+      "question": "Measure aggregate referrals, response timeliness, placements, reunification, kinship support and service availability. Separate allegations, findings and outcomes; protect identities.",
+      "source": "https://county.pueblo.org/human-services-department/child-welfare",
+      "status": "research_pending_quantitative_baseline"
+    },
+    {
+      "id": "disability",
+      "title": "Disability access and transitions",
+      "question": "Track assessment and service access, staffing, wait times and transitions using public aggregate reports. Do not publish individual IEP or health records.",
+      "source": "https://www.district70.org/district-information/district-departments/exceptional-student-services",
+      "status": "research_pending_quantitative_baseline"
+    },
+    {
+      "id": "play",
+      "title": "Youth activities and safe access",
+      "question": "Track age eligibility, fees, hours, transit access and scholarships from organizer records. Do not promise places or availability.",
+      "source": "https://www.pueblo.us/326/Recreation",
+      "status": "research_pending_quantitative_baseline"
+    },
+    {
+      "id": "funding",
+      "title": "Child impact of public decisions",
+      "question": "Trace city, county, school, state and federal program budgets and actual outcomes. Distinguish appropriations, payments, capacity and impact; examine changes to transport, housing, food, health, childcare and recreation.",
+      "source": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "status": "research_pending_quantitative_baseline"
+    }
+  ],
+  "ideas": [
+    {
+      "name": "Childcare access planner",
+      "description": "Compare age, hours, licensed capacity and travel; actual availability must be confirmed.",
+      "status": "proposal"
+    },
+    {
+      "name": "Family cost calculator",
+      "description": "Model childcare, housing, transport and food expenses without storing household details.",
+      "status": "proposal"
+    },
+    {
+      "name": "Child-impact review",
+      "description": "For each public decision, identify affected age groups, service changes, costs, accessibility and measured outcomes.",
+      "status": "proposal"
+    },
+    {
+      "name": "Free and low-cost activities guide",
+      "description": "Filter by age, cost, season, accessibility and organizer; verify listings before use.",
+      "status": "proposal"
+    },
+    {
+      "name": "Safe routes to school",
+      "description": "Analyze public sidewalks, crossings and transit at infrastructure level without tracking children's journeys.",
+      "status": "proposal"
+    },
+    {
+      "name": "Environmental health guide",
+      "description": "Connect public monitoring, lead testing and remediation resources.",
+      "status": "proposal"
+    },
+    {
+      "name": "Youth opportunity pathways",
+      "description": "Connect reading, creative arts, mentoring, career exploration and learning.",
+      "status": "proposal"
+    },
+    {
+      "name": "Family-pet stability",
+      "description": "Explore pet food support, temporary fostering and pet-inclusive emergency preparedness.",
+      "status": "proposal"
+    }
+  ],
+  "limits": [
+    "No personal records or profiling of children",
+    "No intake of child disclosures, private messages or medical files",
+    "No maps of vulnerable individuals or confidential facilities",
+    "No automated diagnosis, risk prediction, eligibility decision or case management",
+    "No unsupervised youth social features",
+    "Aggregate indicators only; suppress small cells and protect against reidentification",
+    "Source review date is not a provider availability check",
+    "No automatic publication or live monitoring"
+  ],
+  "maintenance": {
+    "resourceReview": "monthly and on material changes",
+    "criticalContacts": "verify before each release",
+    "indicators": "on source release",
+    "schoolCalendar": "each term",
+    "childImpact": "on material public decisions"
+  }
+};
+ const route='v2/children-families.html', href='/'+route, data='v2/data/qp-whole-child-2026-12-06.json', e=escapeReading;
+ const ids=new Set(packet.groups.map(g=>g.id));
+ if(ids.size!==packet.groups.length||packet.ages.some(x=>x.groups.some(g=>!ids.has(g)))||packet.groups.some(x=>x.links.some(l=>!l.url.startsWith('https://')))||packet.research.some(x=>!x.source.startsWith('https://')))throw Error('Whole-child source and navigation closure');
+ write(data,JSON.stringify(packet,null,2)+'\n');
+ const groupLinks=packet.groups.map(g=>'<li><a href="#'+e(g.id)+'">'+e(g.title)+'</a></li>').join('');
+ const ageLinks=packet.ages.map(a=>'<details><summary>'+e(a.age)+'</summary><ul>'+a.groups.map(id=>'<li><a href="#'+id+'">'+e(packet.groups.find(g=>g.id===id).title)+'</a></li>').join('')+'</ul></details>').join('');
+ const groups=packet.groups.map(g=>'<section id="'+e(g.id)+'"><h2>'+e(g.title)+'</h2><p>'+e(g.summary)+'</p><ul>'+g.links.map(l=>'<li><a href="'+e(l.url)+'">'+e(l.name)+'</a></li>').join('')+'</ul></section>').join('');
+ const research=packet.research.map(x=>'<details><summary>'+e(x.title)+'</summary><p>'+e(x.question)+'</p><p><a href="'+e(x.source)+'">Original data or agency source</a>. Quantitative baseline not yet verified for this edition.</p></details>').join('');
+ const ideas=packet.ideas.map(x=>'<li><strong>'+e(x.name)+'</strong> — '+e(x.description)+'</li>').join('');
+ const limits=packet.limits.map(x=>'<li>'+e(x)+'</li>').join('');
+ write(route,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Growing Up in Pueblo — Children and Families | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/v2/community-resources.html">Find help</a> · <a href="/v2/library.html">Research library</a></nav></div></header><main class="wrap story-shell" id="main"><h1>Growing Up in Pueblo</h1><p>Every child deserves safety, care, learning, play and opportunities. Find resources for children, teenagers, parents, grandparents and caregivers — from pregnancy through the transition to adulthood.</p><p><strong>Resource edition: December 6, 2026.</strong> Dated guide, not a live directory, medical advice, emergency service or eligibility decision. Confirm hours, fees, openings and eligibility directly.</p><p><a href="#urgent">Get urgent help</a> · <a href="#ages">Explore by age</a> · <a href="#needs-nav">Find help by need</a> · <a href="#observatory">Understand what affects children</a></p><section id="ages"><h2>Explore by age</h2>'+ageLinks+'</section><section id="needs-nav"><h2>What do you need?</h2><ul>'+groupLinks+'</ul></section>'+groups+'<section id="observatory"><h2>Whole-child observatory: how is Pueblo doing?</h2><p>Track population needs, service capacity, access, public decisions and outcomes separately. No individual profiles or rankings.</p>'+research+'</section><section id="ideas"><h2>Ideas worth exploring</h2><p>These are proposed tools and initiatives, not operational programs.</p><ul>'+ideas+'</ul></section><section><h2>Privacy and evidence boundaries</h2><ul>'+limits+'</ul><p><a href="/'+data+'">Download dated public source and research registry (JSON)</a> · <a href="/v2/kos/ask.html">Explore existing public research</a></p></section></main><footer class="site-footer"><div class="wrap"><a href="/#contact-pueblo">Suggest a resource or correction (do not send private child information)</a></div></footer></body></html>');
+ const block='<section class="qp-connected-reading" aria-label="Children and families"><h2>Growing Up in Pueblo</h2><p>From pregnancy and early childhood to the teen years: health, school, childcare, family support, safety, play and future opportunities.</p><p><a href="'+href+'">Explore children and family resources</a>.</p></section>';
+ for(const target of ['index.html','v2/index.html','v2/community-resources.html','v2/community-life.html','v2/everyday-resources.html','v2/read/subject-education.html','v2/read/subject-social.html','v2/kos/healthcare.html','v2/kos/governance.html','v2/kos/safety.html']){
+  const page=read(target);
+  if(!page.includes('</main>')||page.includes('href="'+href+'"'))throw Error('Whole-child route missing or duplicate '+target);
+  // Preserve approved artwork and fixed tile inventory. Add a prominent text entrance before the resource tile family on home.
+  const marker='<div class="qp-priority-subjects">';
+  write(target,(target==='index.html'||target==='v2/index.html')&&page.includes(marker)?page.replace(marker,block+marker):page.replace('</main>',block+'</main>'));
+ }
+}
+
 // Index the public resident resource guides from their exact staged readings.
 // Do not conflate source directory entries, services, or provider identities.
 {
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ['v2/children-families.html','Growing Up in Pueblo — Children and Families','2026-12-06','Whole-child resource navigation and aggregate research agenda; provider capacity unverified'],
   ['v2/december-regional-update-2026-12-06.html','What is changing in Pueblo? December 6 regional update','2026-12-06','Dated public-source review; reported decisions, scheduled events and unresolved evidence'],
   ['v2/research/county-budget-recovery-2026.html','Pueblo County budget: evidence, debt and recovery','2026-12-04','Preliminary budget; dated amendments and conditional scenarios, not audited savings'],
   ['v2/research/county-fiscal-workforce-2026-12-04.html','Pueblo County debt, layoffs and public safety','2026-12-04','Reported workforce changes and alternatives; actual outcomes unresolved'],
