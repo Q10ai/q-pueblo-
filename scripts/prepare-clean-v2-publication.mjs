@@ -711,7 +711,11 @@ projectSemanticTopicQuality({read,write});
   if(!html.includes('</main>')||html.includes('href="'+href+anchor+'"'))throw Error('December update integration target missing or duplicate: '+target);
   const note='<section class="qp-connected-reading" aria-label="December regional update"><h2>December 6 regional update</h2><p><a href="'+href+anchor+'">Read the latest dated research and decision calendar</a>. Includes newer developments, sources and unresolved questions.</p></section>';
   // Keep the homepage tile layout unchanged; current updates get the link immediately after the heading.
-  write(target,target==='v2/now.html'&&html.includes('</h1>')?html.replace('</h1>','</h1>'+note):html.replace('</main>',note+'</main>'));
+  if(target==='index.html'||target==='v2/index.html'){
+   const marker='<section class="section wrap" id="regional-priorities"';
+   if(!html.includes(marker))throw Error('Current developments homepage anchor missing: '+target);
+   write(target,html.replace(marker,note+marker));
+  }else write(target,target==='v2/now.html'&&html.includes('</h1>')?html.replace('</h1>','</h1>'+note):html.replace('</main>',note+'</main>'));
  }
 }
 
@@ -783,7 +787,7 @@ projectSemanticTopicQuality({read,write});
     {
       "id": "urgent",
       "title": "Get help now",
-      "summary": "For immediate danger call 911. For mental health crisis call or text 988. Report suspected abuse or neglect to 1-844-264-5437 or Pueblo's 719-583-6901 line. Safe2Tell is for anonymous safety concerns, not a substitute for emergency response.",
+      "summary": "For immediate danger call 911. For mental health crisis call or text 988. Report suspected abuse or neglect to 1-844-264-5437. Safe2Tell is for anonymous safety concerns, not a substitute for emergency response.",
       "links": [
         {
           "name": "County child welfare",
@@ -1217,8 +1221,297 @@ projectSemanticTopicQuality({read,write});
   const page=read(target);
   if(!page.includes('</main>')||page.includes('href="'+href+'"'))throw Error('Whole-child route missing or duplicate '+target);
   // Preserve approved artwork and fixed tile inventory. Add a prominent text entrance before the resource tile family on home.
-  const marker='<div class="qp-priority-subjects">';
-  write(target,(target==='index.html'||target==='v2/index.html')&&page.includes(marker)?page.replace(marker,block+marker):page.replace('</main>',block+'</main>'));
+  if(target==='index.html'||target==='v2/index.html'){
+   const marker=/<section\b[^>]*\bid="resident-needs"[^>]*>[\s\S]*?<\/h2>/;
+   if(!marker.test(page))throw Error('Resident needs homepage anchor missing: '+target);
+   write(target,page.replace(marker,m=>m+'<p class="qp-connected-reading"><strong>Growing Up in Pueblo:</strong> <a href="'+href+'">Find children and family resources, by age or need.</a></p>'));
+  }else write(target,page.replace('</main>',block+'</main>'));
+ }
+}
+
+// Consolidated QPulse / QLife / QDiscovery public reading entrances.
+{
+ const packet={
+  "schema": "qp.regional-discovery-portfolios.v1",
+  "edition": "2026-12-06",
+  "scope": "Dated research and resource navigation; no live feeds or verified capacity.",
+  "movement": [
+    {
+      "id": "permits",
+      "title": "Building activity",
+      "summary": "City of Pueblo and Boone permits versus county jurisdiction; avoid combining trades, complaints and permits as unique homes.",
+      "sources": [
+        "https://socobd.com/",
+        "https://pueblopermits.com/"
+      ]
+    },
+    {
+      "id": "housing",
+      "title": "Housing and real estate",
+      "summary": "Compare closed sales with asking prices, active inventory, market time, price changes and foreclosures; distinguish metro and county boundaries.",
+      "sources": [
+        "https://puebloco-search.gsacorp.io/",
+        "https://www.realtor.com/research/data/",
+        "https://www.pueblocounty.gov/treasurers-department/public-trustee"
+      ]
+    },
+    {
+      "id": "land",
+      "title": "Land, ownership and development",
+      "summary": "Track recorded deeds, parcels, plats, zoning and annexations. Use institutional transactions and aggregate household trends; do not publish individual residential dossiers.",
+      "sources": [
+        "https://county.pueblo.org/clerk-and-recorder-department/recording",
+        "https://www.pueblocounty.gov/information-technology/gis-data-reports",
+        "https://www.pueblo.us/151/Planning-Zoning-Commission"
+      ]
+    },
+    {
+      "id": "commerce",
+      "title": "Business formation and local sales",
+      "summary": "Compare new business licenses, entity filings, dissolutions, sales-tax collections and economic activity; registration does not prove a business opened.",
+      "sources": [
+        "https://www.pueblo.us/Archive.aspx?AMID=78",
+        "https://www.pueblo.us/Archive.aspx?AMID=104",
+        "https://data.colorado.gov/Business/Business-Entities-in-Colorado/4ykn-tg5h/data_preview"
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Employment and wages",
+      "summary": "Compare payroll employment, occupational wages and posted jobs; track public layoff notices and credential programs without treating postings as hires.",
+      "sources": [
+        "https://www.bls.gov/cew/",
+        "https://www.pueblo.us/2820/Economic-Dashboard"
+      ]
+    },
+    {
+      "id": "utilities",
+      "title": "Water, sewer, energy and transport",
+      "summary": "Track taps, extensions, treatment capacity, utility approvals, road traffic, transit and occupancy. Confirm actual infrastructure commitments separately from development applications.",
+      "sources": [
+        "https://www.pueblowestmetro.us/1641/Water-Tap-Policy",
+        "https://www.pacog.net/maps-gis",
+        "https://waterdata.usgs.gov/"
+      ]
+    },
+    {
+      "id": "procurement",
+      "title": "Contracts, grants and public investment",
+      "summary": "Trace solicitations, amendments, awards, executed contracts, change orders, payments and completion. A bid is not a contract.",
+      "sources": [
+        "https://procurement.opengov.com/portal/pueblo",
+        "https://www.open-contracting.org/data-standard/"
+      ]
+    },
+    {
+      "id": "discovery",
+      "title": "Additional public records and research leads",
+      "summary": "Cross-check local aggregators against original records, document date ranges, licensing and geographic scope. No automated data collection is active.",
+      "sources": [
+        "https://puebloledger.com/",
+        "https://coloradorecord.org/pueblo/meetings",
+        "https://data.colorado.gov/",
+        "https://www.census.gov/data/developers.html"
+      ]
+    }
+  ],
+  "life": [
+    {
+      "id": "health",
+      "title": "Healthcare and public health",
+      "summary": "Access to primary, dental and mental health care, insurance, treatment capacity, maternal health and prevention.",
+      "sources": [
+        "https://www.pueblochc.org/",
+        "https://www.pueblocounty.gov/public-health-department/community-health-assessment",
+        "https://pueblocounty.gov/public-health-department/community-health-improvement-plan"
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food and essential needs",
+      "summary": "Food pantries, meals, housing, utility help, family benefits and transport. Confirm hours and eligibility directly.",
+      "sources": [
+        "https://pueblofoodmap.com/resources",
+        "https://www.211colorado.org/",
+        "https://www.pueblocounty.gov/human-services-department/all-human-services"
+      ]
+    },
+    {
+      "id": "family",
+      "title": "Children and caregivers",
+      "summary": "Prenatal through young adulthood, childcare, disability, education, safety, recreation and household stability. Use the dedicated children and families guide.",
+      "sources": [
+        "https://pueblocc.edu/ChildrenFirst",
+        "https://pueblocounty.gov/public-health-department/pueblo-county-childhood-resources"
+      ]
+    },
+    {
+      "id": "older",
+      "title": "Older adults, disability and independent living",
+      "summary": "Track access, respite, transport, nutrition, accessible housing, social connection and caregiver support.",
+      "sources": [
+        "https://www.pueblocounty.gov/human-services-department/pueblo-area-agency-aging-paaa",
+        "https://www.211colorado.org/"
+      ]
+    },
+    {
+      "id": "pets",
+      "title": "Pets, animal welfare and family stability",
+      "summary": "Find adoption, pet food, preventive veterinary services and alternatives to surrender. Track aggregate shelter outcomes and public contracts; never infer reasons from counts.",
+      "sources": [
+        "https://www.hsppr.org/",
+        "https://coloradopetpantry.org/how-to-get-pet-food/pet-food-banks/",
+        "https://pawspueblo.org/",
+        "https://www.shelteranimalscount.org/"
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "One Health: people, animals and environment",
+      "summary": "Study environmental monitoring, lead remediation, disease prevention and emergency preparedness. No individual health or household profiles.",
+      "sources": [
+        "https://www.epa.gov/co-smelter",
+        "https://county.pueblo.org/public-health-department/substance-use-wastewater-dashboard",
+        "https://www.cdc.gov/places/"
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Community opportunities and belonging",
+      "summary": "Arts, recreation, libraries, youth activities, volunteering, accessible events and cultural history. Verify organizer schedules before attending.",
+      "sources": [
+        "https://www.pueblolibrary.org/",
+        "https://www.pueblo.us/326/Recreation",
+        "https://www.bgcpckids.org/Programs"
+      ]
+    },
+    {
+      "id": "measurement",
+      "title": "Community wellbeing indicators",
+      "summary": "Compare aggregate demand, staffed service capacity, utilization, accessibility and outcomes with consistent definitions. Missing data is not zero; suppress small cells.",
+      "sources": [
+        "https://data.hrsa.gov/topics/health-centers/uds",
+        "https://www.census.gov/quickfacts/pueblocountycolorado",
+        "https://civhc.org/"
+      ]
+    }
+  ],
+  "discovery": [
+    {
+      "id": "wages",
+      "title": "Pueblo wage and purchasing-power gap",
+      "next": "BLS QCEW; align county, period and industry.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "lead",
+      "title": "Bessemer and former smelter remediation",
+      "next": "EPA Colorado Smelter; verify proposed versus final thresholds.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "childcare",
+      "title": "Childcare access and cost",
+      "next": "Licensed capacity, staffing and actual vacancies separately; connect child hub.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "housing",
+      "title": "Housing vouchers and foreclosure trends",
+      "next": "Housing authority and Public Trustee; aggregate only.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "marina",
+      "title": "Lake Pueblo marina ownership and public concessions",
+      "next": "State park and concession records; verify public access and fee terms.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "workforce",
+      "title": "Workforce credentials and apprenticeships",
+      "next": "PCC, CCCS and workforce agencies; verify grant and participation outcomes.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "food",
+      "title": "Food access geography",
+      "next": "Public health and Pueblo Food Map; protect household privacy.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "development",
+      "title": "Economic-development procurement and PURA opportunities",
+      "next": "City OpenGov and PURA; trace bid to award and implementation.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "heritage",
+      "title": "Archives, local artists and neighborhood history",
+      "next": "Library, CSU Pueblo, historical society and historic newspapers; check rights.",
+      "status": "lead_requires_source_reconciliation"
+    },
+    {
+      "id": "health",
+      "title": "Animal welfare and healthcare capacity",
+      "next": "PACFA and provider annual reports; harmonize definitions and periods.",
+      "status": "lead_requires_source_reconciliation"
+    }
+  ],
+  "developmentStages": [
+    "Land acquisition",
+    "Application",
+    "Approval",
+    "Financing",
+    "Infrastructure commitment",
+    "Permits",
+    "Inspections and occupancy",
+    "Operation",
+    "Measured outcomes"
+  ],
+  "maintenance": {
+    "daily": "Review new public notices and material changes when staff or tools are available",
+    "weekly": "Reconcile source status, new leads and existing investigations",
+    "monthly": "Review aggregate indicators, resources and links",
+    "eventTriggered": "Major decisions or verified corrections",
+    "automationActive": false
+  },
+  "boundaries": [
+    "No personal profiles, addresses of vulnerable people or child tracking",
+    "No forecasts presented as observed facts",
+    "No collection without source terms and privacy review",
+    "No automatic publication or private Q10 activation",
+    "Unverified quantitative chat figures remain research leads, not published baselines"
+  ]
+},e=escapeReading;
+ const data='v2/data/qp-regional-discovery-portfolios-2026-12-06.json';
+ if([...packet.movement,...packet.life].some(x=>!x.sources.length||x.sources.some(u=>!u.startsWith('https://'))))throw Error('Regional discovery source closure');
+ write(data,JSON.stringify(packet,null,2)+'\n');
+ const render=(route,title,intro,items,extra)=>{
+  const sections=items.map(x=>'<section id="'+e(x.id)+'"><h2>'+e(x.title)+'</h2><p>'+e(x.summary)+'</p><ul>'+x.sources.map((u,i)=>'<li><a href="'+e(u)+'">Source '+(i+1)+' — '+e(new URL(u).hostname)+'</a></li>').join('')+'</ul></section>').join('');
+  write(route,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(title)+' | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/v2/now.html">Updates</a> · <a href="/v2/library.html">Research library</a> · <a href="/v2/community-resources.html">Find help</a></nav></div></header><main class="wrap story-shell" id="main"><h1>'+e(title)+'</h1><p>'+e(intro)+'</p><p><strong>December 6, 2026 source-discovery edition.</strong> Dated guide, not a live feed, forecast or comprehensive audit. Source links are starting points; coverage and availability require confirmation.</p><nav aria-label="On this page"><ul>'+items.map(x=>'<li><a href="#'+e(x.id)+'">'+e(x.title)+'</a></li>').join('')+'</ul></nav>'+sections+extra+'<section><h2>Evidence and privacy</h2><ul>'+packet.boundaries.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul><p><a href="/'+data+'">Download the research and source registry</a> · <a href="/v2/kos/ask.html">Explore related research</a></p></section></main><footer class="site-footer"><div class="wrap"><a href="/#contact-pueblo">Suggest a correction</a></div></footer></body></html>');
+ };
+ const pulse='v2/where-pueblo-is-going.html',life='v2/people-pets-wellbeing.html';
+ const leads='<section><h2>New investigations to follow</h2><p>These are leads, not completed findings.</p><ul>'+packet.discovery.map(x=>'<li><strong>'+e(x.title)+'</strong>: '+e(x.next)+'</li>').join('')+'</ul></section>';
+ render(pulse,'Where Pueblo Is Going','Follow permits, property sales, business activity, land use, jobs, infrastructure and public investment. Understand what each signal can and cannot tell us.',packet.movement,'<section><h2>From proposal to actual outcomes</h2><ol>'+packet.developmentStages.map(x=>'<li>'+e(x)+'</li>').join('')+'</ol><p>Development can stall or change at any stage. Compare reporting boundaries before calculating trends.</p></section>'+leads);
+ render(life,'People, Pets &amp; Wellbeing'.replace('&amp;','&'),'Find resources and explore how Pueblo responds to household needs, health, animal care and community wellbeing.',packet.life,'<section><h2>Children and families</h2><p><a href="/v2/children-families.html">Growing Up in Pueblo — explore by age or need</a>.</p><h2>How Pueblo could respond</h2><p>Explore mobile clinics, pet food support, temporary fostering, accessible transport, community gardens, caregiver respite and intergenerational learning. These are proposals to assess, not programs guaranteed to exist.</p></section>');
+ const links=[
+ ['index.html',pulse,life],['v2/index.html',pulse,life],
+ ['v2/now.html',pulse,life],['v2/kos/economy.html',pulse],['v2/kos/money.html',pulse],['v2/kos/governance.html',pulse],
+ ['v2/community-resources.html',life],['v2/everyday-resources.html',life],['v2/community-life.html',life],['v2/kos/healthcare.html',life],['v2/read/subject-social.html',life],
+ ['v2/december-regional-update-2026-12-06.html',pulse,life],['v2/children-families.html',life]];
+ for(const [target,...routes] of links){
+  const page=read(target);
+  const note='<p class="qp-connected-reading">'+routes.map(x=>'<a href="/'+x+'">'+(x===pulse?'Where Pueblo Is Going — development and economic signals':'People, Pets &amp; Wellbeing — resources and community health')+'</a>').join(' · ')+'</p>';
+  if(routes.some(x=>page.includes('href="/'+x+'"')))throw Error('Duplicate discovery navigation '+target);
+  if(target==='index.html'||target==='v2/index.html'){
+   const marker=/<section\b[^>]*\bid="resident-needs"[^>]*>[\s\S]*?<\/h2>/;
+   if(!marker.test(page))throw Error('Discovery homepage anchor missing '+target);
+   write(target,page.replace(marker,m=>m+note));
+  }else{
+   if(!page.includes('</main>'))throw Error('Discovery navigation anchor missing '+target);
+   write(target,page.replace('</main>',note+'</main>'));
+  }
  }
 }
 
@@ -1228,6 +1521,8 @@ projectSemanticTopicQuality({read,write});
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ['v2/where-pueblo-is-going.html','Where Pueblo Is Going — economic and development signals','2026-12-06','Public-source discovery guide; data ingestion and quantitative reconciliation pending'],
+  ['v2/people-pets-wellbeing.html','People, Pets & Wellbeing in Pueblo','2026-12-06','Dated resource navigation; capacity and outcome baselines pending'],
   ['v2/children-families.html','Growing Up in Pueblo — Children and Families','2026-12-06','Whole-child resource navigation and aggregate research agenda; provider capacity unverified'],
   ['v2/december-regional-update-2026-12-06.html','What is changing in Pueblo? December 6 regional update','2026-12-06','Dated public-source review; reported decisions, scheduled events and unresolved evidence'],
   ['v2/research/county-budget-recovery-2026.html','Pueblo County budget: evidence, debt and recovery','2026-12-04','Preliminary budget; dated amendments and conditional scenarios, not audited savings'],
