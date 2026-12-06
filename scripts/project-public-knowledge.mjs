@@ -96,6 +96,7 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:county-money-ledger-2026-12-05':['money:1','money:5','money:7','governance:2','governance:5','governance:12'],
  'paper:advance-pueblo-2026-12-03':['economy:7','economy:9','economy:10','economy:11','economy:12','money:4','money:5','money:8','governance:5','governance:8','governance:11','law:5','law:7'],
  'paper:pueblo-living-heritage-2026-12-03':['history:1','history:2','history:3','history:4','history:5','history:6','culture:1','culture:4','culture:5','places:1','places:4','agriculture:2','agriculture:3','economy:2','education:6','kos:2','kos:4','ai-rights:1'],
  'paper:universal-ai-safety-2026-12-03':['ai-rights:1','ai-rights:2','ai-rights:3','ai-rights:5','ai-rights:6','ai:2','ai:3','ai:5','ai:8','education:6','safety:5','help:3','kos:2','solutions:6'],
