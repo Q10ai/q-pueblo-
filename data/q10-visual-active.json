@@ -55,20 +55,20 @@
   },
   "budget-county": {
     "asset": "public/assets/story-tiles/qp-dimensional-budget-county.webp",
-    "sha256": "ea4f4460b01273aa031351cb3d538c3bb4db04748ae53e8737478c24dbae3d5c",
-    "masterSha256": "8d5537600c389dfc46e10eba66068735513eea080ccda7cdf97a316c1aa3f616",
-    "width": 1024,
-    "height": 1024,
-    "source": "Built-in image generation; owner-directed four-tile replacement, 2026-12-06",
+    "sha256": "792d67d7c72b9b1bd3ad00fabd33ed19127e88796d35d98f595d7e896eb2baa0",
+    "masterSha256": "792d67d7c72b9b1bd3ad00fabd33ed19127e88796d35d98f595d7e896eb2baa0",
+    "width": 504,
+    "height": 504,
+    "source": "Owner-directed December 6 correction; independent native-resolution crop from AI-generated conceptual illustration; visual acceptance not independently certified",
     "referenceVerified": false
   },
   "budget-city": {
     "asset": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
-    "sha256": "50061e0a86436614294d499e9fe1ddd309ab85ca46c6c28ff9b1e48120227be4",
-    "masterSha256": "63bcdf8bc75d9af0365c3f71d04bbbfec063b9b8783463cab5627a84cf77e212",
-    "width": 1024,
-    "height": 1024,
-    "source": "Built-in image generation; owner-directed four-tile replacement, 2026-12-06",
+    "sha256": "f4281cba3ddc65060d3d8f11bf4b9680ea9d7f013e6fb7e46a2f3122749e97ed",
+    "masterSha256": "f4281cba3ddc65060d3d8f11bf4b9680ea9d7f013e6fb7e46a2f3122749e97ed",
+    "width": 504,
+    "height": 504,
+    "source": "Owner-directed December 6 correction; independent native-resolution crop from AI-generated conceptual illustration; visual acceptance not independently certified",
     "referenceVerified": false
   },
   "budget-public-voices": {

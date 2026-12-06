@@ -60,9 +60,14 @@ try{
    const img=vp.locator('img[src="/assets/story-tiles/'+asset+'.webp"]');
    assert.equal(await img.count(),1,'One original per finance subject');
    const decoded=await img.evaluate(decodeAuditImage);
-   assert(decoded.ok&&decoded.width===1024&&decoded.height===1024,'Sharp, equal-sized finance artwork');
+   const expected=asset===financeTileArt['budget-county']||asset===financeTileArt['budget-city']?504:1024;assert(decoded.ok&&decoded.width===expected&&decoded.height===expected,'Native-resolution square finance artwork');
    assert.equal(await img.evaluate(e=>getComputedStyle(e).filter),'none','Use the original crisp palette');
   }
+  for(const [selector,asset] of [['#airport-veto-briefing-20261130 .qp-feature-tile img','qp-corrected-airport'],['#ai-future .qp-ai-safety-entrance img','qp-ai-safety'],['#ai-future img[src="/assets/story-tiles/qp-corrected-ai-future.webp"]','qp-corrected-ai-future'],['.qp-coco-corrected .qp-feature-tile img','qp-corrected-coco-rail']]){
+   const image=vp.locator(selector);assert.equal(await image.count(),1,asset);
+   const decoded=await image.evaluate(decodeAuditImage);assert(decoded.ok&&decoded.width===504&&decoded.height===504&&decoded.src.endsWith('/'+asset+'.webp'),asset);
+  }
+  const rail=vp.locator('.qp-coco-corrected .qp-feature-tile');const airport=vp.locator('#airport-veto-briefing-20261130 .qp-feature-tile');const rb=await rail.boundingBox(),ab=await airport.boundingBox();assert(rb&&ab&&Math.abs(rb.width-ab.width)<3&&Math.abs(rb.height-ab.height)<3,'CoCo matches airport tile geometry '+width);
   const financeSizes=await vp.locator('#budget-focus .qp-finance-feature,[aria-label="County financial recovery research"] .qp-feature-tile').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();return [b.width,b.height];}));
   assert.equal(financeSizes.length,4);
   assert(financeSizes.every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'All four finance tiles share the same dimensions at '+width);

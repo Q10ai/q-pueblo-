@@ -2281,6 +2281,46 @@ for(const name of artworkNames){
 }
 for(const route of ['index.html','v2/index.html'])write(route,restoreHomepageTiles(read(route)));
 projectQ10Visuals({read,write,sourceRoot:ROOT});
+// Owner-directed six-slot visual correction, 2026-12-06.
+// Preserve every label and destination; no replacement of unrelated approved artwork.
+{
+ const assets=[{"name":"qp-dimensional-budget-county","sha256":"792d67d7c72b9b1bd3ad00fabd33ed19127e88796d35d98f595d7e896eb2baa0"},{"name":"qp-dimensional-budget-city","sha256":"f4281cba3ddc65060d3d8f11bf4b9680ea9d7f013e6fb7e46a2f3122749e97ed"},{"name":"qp-corrected-airport","sha256":"82e37265496fbe43ef0ce41d420d6fd9e88c373629245ec6a3d82f90db1a9e19"},{"name":"qp-ai-safety","sha256":"f6c601c4e0d7cfe7fe60ed323680f745ab052aaea3b0873918fcefef6863cc9e"},{"name":"qp-corrected-ai-future","sha256":"32f85a42ee314283eca38124eeebc9e5050eea628f295250eb5e0ec7d01e3"},{"name":"qp-corrected-coco-rail","sha256":"db1c61bf17069e0c7bebf85e8225a2067689dc202063cacfe4f1d6462e0dea0b"}];
+ for(const {name,sha256} of assets){
+  const rel='assets/story-tiles/'+name+'.webp', bytes=fs.readFileSync(path.join(ROOT,rel));
+  if(hash(bytes)!==sha256)throw Error('Visual correction integrity: '+name);
+  write(rel,bytes);
+ }
+ const img=(name,cls)=>'<img class="'+cls+' qp-dedicated-art" src="/assets/story-tiles/'+name+'.webp" width="504" height="504" alt="" loading="lazy" decoding="async" title="Conceptual Pueblo-inspired illustration; not a documentary photograph.">';
+ const replaceArt=(anchor,name,classes)=>{
+  const match=/<(?:img|span)\b[^>]*class="[^"]*\b(?:qp-research-picture|art)\b[^"]*"[^>]*>/.exec(anchor);
+  if(!match)throw Error('Corrected artwork slot missing: '+name);
+  let end=match.index+match[0].length;
+  if(match[0].startsWith('<span')){
+   const spans=/<\/?span\b[^>]*>/g;spans.lastIndex=end;let depth=1,t;
+   while((t=spans.exec(anchor))){depth+=t[0].startsWith('</')?-1:1;if(depth===0){end=spans.lastIndex;break;}}
+   if(depth!==0)throw Error('Unclosed artwork: '+name);
+  }
+  return anchor.slice(0,match.index)+img(name,classes)+anchor.slice(end);
+ };
+ for(const route of ['index.html','v2/index.html']){
+  let page=read(route);const counts={airport:0,future:0,safety:0,rail:0};
+  page=page.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g,a=>{
+   if(a.includes('class="qp-feature-tile"')&&a.includes('pueblo-airport-hangar-2026-11-26.html')&&a.includes('Pueblo airport leases')){counts.airport++;return replaceArt(a,'qp-corrected-airport','qp-research-picture');}
+   if(a.includes('subject-tile')&&/AI\s*&amp;\s*Pueblo[’']s future/i.test(a)){counts.future++;return replaceArt(a,'qp-corrected-ai-future','art');}
+   if(a.includes('qp-ai-safety-entrance')){counts.safety++;return replaceArt(a,'qp-ai-safety','art');}
+   return a;
+  });
+  page=page.replace(/<section\b[^>]*aria-label="Colorado Connector research"[^>]*>[\s\S]*?<\/section>/g,old=>{
+   const href=old.match(/<a href="([^"]+)"/)?.[1];if(!href||!old.includes('Colorado Connector'))throw Error('CoCo destination missing');
+   counts.rail++;
+   return '<section class="section wrap qp-coco-corrected" aria-label="Colorado Connector research"><div class="qp-restored-feature"><h2><a class="qp-feature-tile" href="'+href+'">'+img('qp-corrected-coco-rail','qp-research-picture')+'<span class="qp-feature-label"><strong>Colorado Connector — Follow the Money</strong><span>Explore rail taxes, Pueblo service and public spending.</span></span></a></h2></div></section>';
+  });
+  if(Object.values(counts).some(n=>n!==1))throw Error('Exact visual correction slots '+route+': '+JSON.stringify(counts));
+  write(route,page);
+ }
+ write('v2/site.css',read('v2/site.css')+'\n#home #main .qp-coco-corrected .qp-restored-feature{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}#home #main .qp-coco-corrected .qp-feature-tile{width:100%;max-width:100%}\n');
+}
+
 auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
