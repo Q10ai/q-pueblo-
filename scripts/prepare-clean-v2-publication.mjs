@@ -2324,7 +2324,7 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
   if(Object.values(counts).some(n=>n!==1))throw Error('Exact visual correction slots '+route+': '+JSON.stringify(counts));
   write(route,page);
  }
- write('v2/site.css',read('v2/site.css')+'\n#home #main .qp-coco-corrected .qp-restored-feature{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}#home #main .qp-coco-corrected .qp-feature-tile{width:100%;max-width:100%}\n');
+ write('v2/site.css',read('v2/site.css')+'\n#home #main .qp-coco-corrected .qp-restored-feature{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}#home #main .qp-coco-corrected .qp-feature-tile{width:100%;max-width:100%}#home #main .qp-coco-corrected .qp-restored-feature h2{min-width:0;box-sizing:border-box}\n');
 }
 
 auditReadingEstate({stageRoot:out,read,write});
