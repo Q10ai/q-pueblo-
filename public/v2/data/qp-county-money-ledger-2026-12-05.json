@@ -1,0 +1,393 @@
+{
+  "schema": "qp.money.evidence-ledger.v1",
+  "id": "QP-FIN-2007-2026-001",
+  "edition": "2026-12-05",
+  "status": "developing independent research",
+  "reviewDue": "2026-12-10",
+  "jurisdiction": "Pueblo County, Colorado",
+  "sourceBoundary": "2024 historical audited schedule, 2027 proposal, official law and reported reform; not a transaction audit or current debt balance. Article by Nicki Hart, Dec 5 2026, supplied as a lead; underlying 120-record register not reviewed.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Pueblo County 2024 ACFR, printed pp. 61–63 (PDF pp. 90–92)",
+      "url": "https://pueblocounty.gov/sites/default/files/2025-11/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202024.pdf",
+      "boundary": "Audited historical principal, interest and encumbered properties; source page images reviewed"
+    },
+    {
+      "id": "S2",
+      "title": "Pueblo County preliminary 2027 budget, p. 6",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "boundary": "Budget message retrieved as indexed text; original PDF image unavailable; proposal not adopted"
+    },
+    {
+      "id": "S3",
+      "title": "HB26-1409 enacted measure",
+      "url": "https://leg.colorado.gov/bills/hb26-1409",
+      "boundary": "State redistribution, effective 2026-07-01"
+    },
+    {
+      "id": "S4",
+      "title": "Colorado Department of Revenue marijuana tax guidance",
+      "url": "https://tax.colorado.gov/marijuana-tax-information-for-local-governments",
+      "boundary": "State vs local taxes"
+    },
+    {
+      "id": "S5",
+      "title": "County financial reform progress",
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working",
+      "boundary": "Officially reported initiatives, not proof of effectiveness"
+    },
+    {
+      "id": "S6",
+      "title": "County financial report archive",
+      "url": "https://pueblocounty.gov/budget-and-finance-department/annual-comprehensive-financial-report-acfr",
+      "boundary": "Historical actuals and debt notes"
+    },
+    {
+      "id": "S7",
+      "title": "County budget archive",
+      "url": "https://pueblocounty.gov/budget-and-finance-department/county-budget",
+      "boundary": "Appropriations"
+    },
+    {
+      "id": "S8",
+      "title": "County OpenGov",
+      "url": "https://county.pueblo.org/budget-and-finance-department/opengov",
+      "boundary": "Interim reporting entry; coverage gaps require separate verification"
+    },
+    {
+      "id": "S9",
+      "title": "County single audit archive",
+      "url": "https://county.pueblo.org/budget-and-finance-department/single-audit-reports",
+      "boundary": "Federal awards audit scope"
+    },
+    {
+      "id": "S10",
+      "title": "Colorado state auditor fiscal health",
+      "url": "https://content.leg.colorado.gov/agencies/office-state-auditor/fiscal-health",
+      "boundary": "Peer ratio framework"
+    },
+    {
+      "id": "S11",
+      "title": "Colorado LGIS",
+      "url": "https://dola.colorado.gov/dlg_lgis_ui_pu/publicTerms.jsf",
+      "boundary": "Local government budget and election filing access"
+    },
+    {
+      "id": "S12",
+      "title": "EMMA",
+      "url": "https://emma.msrb.org/",
+      "boundary": "Securities disclosures; individual 2025–26 issues not reconciled here"
+    },
+    {
+      "id": "S13",
+      "title": "Stockton council 2015 budget update",
+      "url": "https://stockton.legistar.com/LegislationDetail.aspx?GUID=52664F87-57DB-42E1-AB02-5BA1D122BFCA&ID=2527544&Options=&Search=",
+      "boundary": "Post-crisis transfers, refinancing and expenditure monitoring"
+    },
+    {
+      "id": "S14",
+      "title": "IMF 2014 municipal fiscal distress overview",
+      "url": "https://www.elibrary.imf.org/view/journals/002/2014/222/article-A005-en.xml",
+      "boundary": "Historical comparison: Jefferson County, Stockton, Detroit, Vallejo"
+    },
+    {
+      "id": "S15",
+      "title": "US Courts Chapter 9 overview",
+      "url": "https://www.uscourts.gov/court-programs/bankruptcy/bankruptcy-basics/chapter-9-bankruptcy-basics",
+      "boundary": "Eligibility limitations; no assertion of Pueblo bankruptcy"
+    },
+    {
+      "id": "S16",
+      "title": "County budget cuts, KOAA, December 4 reporting",
+      "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-faces-nearly-10-million-budget-shortfall-commissioners-announce-layoffs-and-spending-cuts",
+      "boundary": "Reported cuts and layoffs"
+    },
+    {
+      "id": "S17",
+      "title": "Colorado state auditor local government",
+      "url": "https://content.leg.colorado.gov/agencies/office-state-auditor/local-government",
+      "boundary": "Audit filing oversight"
+    }
+  ],
+  "series": [
+    {
+      "id": "2009A",
+      "principalUSD": 21340000,
+      "maturity": 2039,
+      "funding": "General Fund",
+      "asOf": "2024-12-31",
+      "source": "S1 p61"
+    },
+    {
+      "id": "2019",
+      "principalUSD": 10685000,
+      "maturity": 2032,
+      "funding": "General Fund; expiring incentives",
+      "asOf": "2024-12-31",
+      "source": "S1 p61"
+    },
+    {
+      "id": "2021A",
+      "principalUSD": 50145000,
+      "maturity": 2042,
+      "funding": "General Fund",
+      "asOf": "2024-12-31",
+      "source": "S1 p61"
+    },
+    {
+      "id": "2021B",
+      "principalUSD": 1815000,
+      "maturity": 2031,
+      "funding": "General Fund; expiring incentives",
+      "asOf": "2024-12-31",
+      "source": "S1 p61"
+    },
+    {
+      "id": "2022A",
+      "principalUSD": 126355000,
+      "maturity": 2052,
+      "funding": "Portion of marijuana sales tax increment",
+      "asOf": "2024-12-31",
+      "source": "S1 p61"
+    },
+    {
+      "id": "2023A",
+      "principalUSD": 54060000,
+      "maturity": 2052,
+      "funding": "General Fund; expiring incentives",
+      "asOf": "2024-12-31",
+      "source": "S1 p61"
+    }
+  ],
+  "schedule": [
+    {
+      "period": "2025",
+      "principalUSD": 6040000,
+      "interestUSD": 11267810,
+      "totalUSD": 17307810,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2026",
+      "principalUSD": 6220000,
+      "interestUSD": 11059306,
+      "totalUSD": 17279306,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2027",
+      "principalUSD": 6420000,
+      "interestUSD": 10838474,
+      "totalUSD": 17258474,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2028",
+      "principalUSD": 6630000,
+      "interestUSD": 10600633,
+      "totalUSD": 17230633,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2029",
+      "principalUSD": 6600000,
+      "interestUSD": 10361028,
+      "totalUSD": 16961028,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2030-2034",
+      "principalUSD": 34670000,
+      "interestUSD": 47501691,
+      "totalUSD": 82171691,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2035-2039",
+      "principalUSD": 38175000,
+      "interestUSD": 39904624,
+      "totalUSD": 78079624,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2040-2044",
+      "principalUSD": 48525000,
+      "interestUSD": 31547241,
+      "totalUSD": 80072241,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2045-2049",
+      "principalUSD": 63410000,
+      "interestUSD": 20128825,
+      "totalUSD": 83538825,
+      "source": "S1 p63"
+    },
+    {
+      "period": "2050-2052",
+      "principalUSD": 47710000,
+      "interestUSD": 4379181,
+      "totalUSD": 52089181,
+      "source": "S1 p63"
+    }
+  ],
+  "totals": {
+    "principalUSD": 264400000,
+    "interestUSD": 197588813,
+    "nominalUSD": 461988813,
+    "financedPurchasesPrincipalUSD": 2884805,
+    "financedPurchasesInterestUSD": 98936,
+    "financedPurchasesTotalUSD": 2983741
+  },
+  "encumbrances": [
+    {
+      "series": "2019",
+      "property": "Public Health and Environment, 101 W 9th St",
+      "source": "S1 p63"
+    },
+    {
+      "series": "2021",
+      "property": "Judicial Complex, 201 W 8th St (audit description; verify parcel/legal description)",
+      "source": "S1 p63"
+    },
+    {
+      "series": "2022",
+      "property": "New jail",
+      "source": "S1 p63"
+    },
+    {
+      "series": "2023",
+      "property": "County courthouse and adjacent property",
+      "source": "S1 p63"
+    }
+  ],
+  "proposal": {
+    "year": 2027,
+    "stage": "preliminary",
+    "generalFundReductionsUSD": 9811000,
+    "reportedSurplusUSD": 1264000,
+    "reportedSourcesApproxUSD": 122600000,
+    "reportedSpendingApproxUSD": 121400000,
+    "source": "S2 p6",
+    "note": "15% of eligible personnel costs and health allocation, not 15% of all spending; no realized savings inferred"
+  },
+  "legacyLearning": [
+    {
+      "place": "Jefferson County, Alabama",
+      "period": "2011",
+      "lesson": "Sewer construction debt contributed to fiscal crisis; test full lifecycle costs and revenue coverage before commitments.",
+      "source": "S14"
+    },
+    {
+      "place": "Stockton, California",
+      "period": "2012–2015",
+      "lesson": "Financial distress involving operating obligations; council documented post-bankruptcy budget amendments and refinancing. Track cash, recurring balance and transfers separately.",
+      "source": "S13/S14"
+    },
+    {
+      "place": "Detroit, Michigan",
+      "period": "2013",
+      "lesson": "Pension and operating obligations formed part of the crisis. Track service continuity, liabilities and multi-year recovery milestones.",
+      "source": "S14"
+    },
+    {
+      "place": "Colorado peer governments",
+      "period": "State fiscal health framework",
+      "lesson": "Apply state ratios to comparable counties using identical fund definitions, years and population; no peer ranking or insolvency prediction established.",
+      "source": "S10/S17"
+    }
+  ],
+  "openSourceCandidates": [
+    {
+      "name": "Open Book",
+      "url": "https://github.com/Allen-Lab-for-Democracy-Renovation/Open-Book",
+      "use": "Municipal budget presentation; study its data model before adoption",
+      "status": "reference only; not installed or security/license tested"
+    },
+    {
+      "name": "OpenSpending",
+      "url": "https://github.com/openspending",
+      "use": "Fiscal data packages and budget visualization; review maintenance",
+      "status": "reference only; not installed or security/license tested"
+    },
+    {
+      "name": "OCDS",
+      "url": "https://github.com/open-contracting/standard",
+      "use": "Contract, award, amendment and implementation identifiers",
+      "status": "reference only; not installed or security/license tested"
+    },
+    {
+      "name": "Datasette",
+      "url": "https://github.com/simonw/datasette",
+      "use": "Read-only SQLite evidence search",
+      "status": "reference only; not installed or security/license tested"
+    },
+    {
+      "name": "OpenRefine",
+      "url": "https://github.com/OpenRefine/OpenRefine",
+      "use": "Vendor and fund name normalization with human review",
+      "status": "reference only; not installed or security/license tested"
+    }
+  ],
+  "gaps": [
+    "2025 ACFR and 2026 actuals; reconcile debt roll-forward, refunds, redemptions, new issuance and interest subsidies",
+    "Executed lease schedules and parcel records for encumbered properties; reconcile 201 W 8th St description",
+    "Jail original offering and amendments, final contract/change orders, paid invoices, staffing and lifecycle costs",
+    "Marijuana tax receipts by legal stream, restricted balances, transfer authority and payments",
+    "Wells Fargo purchase, improvements, rental receipts, avoided rent, occupancy, property taxes and collateral",
+    "Workday/OpenGov contracts, implementation invoices, reconciled monthly statements, completeness and access history",
+    "Final 2027 budget, headcount and service metrics by office; identify vacancies separately from occupied positions",
+    "Verify Hart Beat of the City source register and historical votes independently; supplied article is a lead, not adopted as Q evidence"
+  ],
+  "recordContract": {
+    "required": [
+      "record_id",
+      "jurisdiction",
+      "fund",
+      "project_id",
+      "measure_type",
+      "amount_usd",
+      "period",
+      "stage",
+      "source_url",
+      "source_page",
+      "retrieved_at",
+      "verification",
+      "revision"
+    ],
+    "optional": [
+      "vendor_id",
+      "instrument_id",
+      "parcel_id",
+      "parent_record_id",
+      "restriction",
+      "approval_id",
+      "payment_id"
+    ],
+    "rules": [
+      "No double counting refinancing, transfers or commitments as spending",
+      "Use null for missing amounts",
+      "Keep proposal, actual, principal, interest, asset and outcome distinct",
+      "No personal banking data; retain public record provenance",
+      "Corrections append revision; never silently overwrite"
+    ]
+  },
+  "qify": {
+    "questions": [
+      "Why is the county cutting jobs?",
+      "How much does Pueblo County owe?",
+      "What properties are tied to county debt?",
+      "What happened to marijuana taxes?",
+      "What can we learn from other cities?"
+    ],
+    "answer": "The 2024 audited COP schedule shows $264.4M principal and $197.589M future nominal interest; the 2027 preliminary proposal includes $9.811M General Fund reductions. Different time periods and measures; not a current balance or attribution of the gap to one cause.",
+    "related": [
+      "/v2/kos/money.html",
+      "/v2/fiscal-recovery-2026-11-28.html",
+      "/v2/research/county-fiscal-workforce-2026-12-04.html",
+      "/v2/research/pueblo-public-asset-accountability-2026-11-30.html",
+      "/county-financial-transparency.html"
+    ]
+  }
+}
