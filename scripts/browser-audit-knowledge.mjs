@@ -106,6 +106,20 @@ try{
  const preview=page.locator('.qp-visual-art-slot').last();
  await preview.locator('.qp-visual-picture').evaluate(art=>art.dispatchEvent(new Event('error')));
  assert(await preview.locator('svg').isVisible(),'Visual diagram must remain available when art fails');
+ // Exercise the observatory's actual browser controls and native reset timing.
+ const ptdio=await ctx.newPage();
+ await ptdio.goto(base+'/v2/research/public-technology-observatory-2026-12-05.html',{waitUntil:'domcontentloaded'});
+ const ptdioCost=ptdio.locator('#ptdio-cost-output'),ptdioRisk=ptdio.locator('#ptdio-risk-output');
+ await ptdio.waitForFunction(()=>document.getElementById('ptdio-cost-output')?.textContent.includes('$6,001,527'));
+ await ptdio.locator('#ptdio-cost [name="growth"]').fill('0');assert((await ptdioCost.innerText()).includes('$5,500,000'));
+ await ptdio.locator('#ptdio-cost [name="purchase"]').fill('');assert((await ptdioCost.innerText()).includes('Complete every input'));
+ await ptdio.locator('#ptdio-cost button[type="reset"]').click();await ptdio.waitForFunction(()=>document.getElementById('ptdio-cost-output').textContent.includes('$6,001,527'));
+ assert((await ptdioRisk.innerText()).includes('0.0–100.0'));
+ await ptdio.locator('#ptdio-risk [name="factor0"]').selectOption('5');assert((await ptdioRisk.innerText()).includes('15.0–100.0'));assert((await ptdioRisk.innerText()).includes('independent review'));
+ for(let i=0;i<8;i++)await ptdio.locator('#ptdio-risk [name="factor'+i+'"]').selectOption('5');assert((await ptdioRisk.innerText()).includes('100.0 / 100'));
+ await ptdio.locator('#ptdio-risk button[type="reset"]').click();await ptdio.waitForFunction(()=>document.getElementById('ptdio-risk-output').textContent.includes('no final score'));
+ assert(await ptdio.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Observatory mobile overflow');
+ await ptdio.close();console.log('PTDIO_BROWSER_CONTROLS_PASS');
  const news=pulseTile;
  await news.locator('img').evaluate(img=>img.dispatchEvent(new Event('error')));
  assert(await news.locator('.qp-news-fallback').isVisible(),'News fallback should be readable');
