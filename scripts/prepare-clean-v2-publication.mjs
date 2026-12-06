@@ -2284,13 +2284,19 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
 // Owner-directed six-slot visual correction, 2026-12-06.
 // Preserve every label and destination; no replacement of unrelated approved artwork.
 {
- const assets=[{"name":"qp-dimensional-budget-county","sha256":"792d67d7c72b9b1bd3ad00fabd33ed19127e88796d35d98f595d7e896eb2baa0"},{"name":"qp-dimensional-budget-city","sha256":"f4281cba3ddc65060d3d8f11bf4b9680ea9d7f013e6fb7e46a2f3122749e97ed"},{"name":"qp-corrected-airport","sha256":"82e37265496fbe43ef0ce41d420d6fd9e88c373629245ec6a3d82f90db1a9e19"},{"name":"qp-ai-safety","sha256":"f6c601c4e0d7cfe7fe60ed323680f745ab052aaea3b0873918fcefef6863cc9e"},{"name":"qp-corrected-ai-future","sha256":"32f85a42ee314283eca38124eeebc9e5050eea628f295250eb5e0ec7d01e3"},{"name":"qp-corrected-coco-rail","sha256":"db1c61bf17069e0c7bebf85e8225a2067689dc202063cacfe4f1d6462e0dea0b"}];
- for(const {name,sha256} of assets){
-  const rel='assets/story-tiles/'+name+'.webp', bytes=fs.readFileSync(path.join(ROOT,rel));
+ const correctionRegistry=JSON.parse(fs.readFileSync('docs/releases/2026-12-06-six-visual-corrections.json','utf8'));
+ const slotNames={'budget-county':'qp-dimensional-budget-county','budget-city':'qp-dimensional-budget-city','airport-leases':'qp-corrected-airport','ai-safety':'qp-ai-safety','ai-future':'qp-corrected-ai-future','coco-rail':'qp-corrected-coco-rail'};
+ const records=correctionRegistry.assets;
+ if(!Array.isArray(records)||records.length!==Object.keys(slotNames).length||new Set(records.map(x=>x.slot)).size!==records.length||new Set(records.map(x=>x.sha256)).size!==records.length)throw Error('Visual correction registry closure');
+ for(const {slot,path:assetPath,sha256,width,height} of records){
+  const name=slotNames[slot];
+  if(!name||assetPath!=='public/assets/story-tiles/'+name+'.webp'||!(/^[0-9a-f]{64}$/).test(sha256)||!Number.isInteger(width)||!Number.isInteger(height)||width!==height||width<504)throw Error('Invalid visual correction record: '+slot);
+  const rel=assetPath.slice(7),bytes=fs.readFileSync(path.join(ROOT,rel));
   if(hash(bytes)!==sha256)throw Error('Visual correction integrity: '+name);
+  if(bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,12)!=='WEBP')throw Error('Invalid correction WebP: '+name);
   write(rel,bytes);
  }
- const img=(name,cls)=>'<img class="'+cls+' qp-dedicated-art" src="/assets/story-tiles/'+name+'.webp" width="504" height="504" alt="" loading="lazy" decoding="async" title="Conceptual Pueblo-inspired illustration; not a documentary photograph.">';
+ const img=(name,cls)=>{const record=records.find(x=>slotNames[x.slot]===name);if(!record)throw Error('Unregistered corrected image '+name);return '<img class="'+cls+' qp-dedicated-art" src="/assets/story-tiles/'+name+'.webp" width="'+record.width+'" height="'+record.height+'" alt="" loading="lazy" decoding="async" title="Conceptual Pueblo-inspired illustration; not a documentary photograph.">';};
  const replaceArt=(anchor,name,classes)=>{
   const match=/<(?:img|span)\b[^>]*class="[^"]*\b(?:qp-research-picture|art)\b[^"]*"[^>]*>/.exec(anchor);
   if(!match)throw Error('Corrected artwork slot missing: '+name);
