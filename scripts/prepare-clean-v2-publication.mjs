@@ -2129,6 +2129,74 @@ projectSemanticTopicQuality({read,write});
     ],
     "metrics": [],
     "edition": "2026-12-06"
+  },
+  {
+    "id": "pueblo-west-finance",
+    "title": "Pueblo West: from the October finance report to 2027 utility decisions",
+    "hub": "pulse",
+    "lead": "The district has published proposed 2027 water and sewer rates. Its public notice schedules consideration for December 14, 2026, at 5:30 p.m.",
+    "findings": [
+      "An older November 30 research packet in PR #203 records October figures of $44.55 million year-to-date revenues and $41.74 million expenditures from an attributed meeting preview. The original October packet was not retrieved; these are unverified historical inputs, not adopted figures.",
+      "The arithmetic difference is $2.81 million. This does not establish cash, available reserves, solvency, or a fund-level surplus; transfers, commitments and restricted funds matter.",
+      "The district separately publishes annual budgets, audited financial reports, utility rates and a water-tap policy."
+    ],
+    "meaning": "The upcoming rate decisions affect affordability and infrastructure reliability. Comparing original appropriations with actual expenditures without considering capital schedules and restricted funds can be misleading.",
+    "actions": "Retrieve the October packet and board disposition, reconcile transfers and commitments by fund, examine the cost-of-service study and compare proposed rates with final adoption. Keep the existing Pueblo West water and road investigations as the canonical related record.",
+    "limits": "Historical branch figures are not verified by this edition. No finding of missing funds, misconduct, legal deficit or rate approval.",
+    "sources": [
+      {
+        "name": "District rate information",
+        "url": "https://www.pueblowestmetro.us/1639/Water-Sewer-Rates"
+      },
+      {
+        "name": "District finance reports",
+        "url": "https://www.pueblowestmetro.us/548/Budget-and-Annual-Financial-Reports"
+      },
+      {
+        "name": "December 14 public notice",
+        "url": "https://www.sdaco.org/transparency-notice?notice=a2xVw0000048HNsIAM"
+      },
+      {
+        "name": "Historical research branch #203",
+        "url": "https://github.com/Q10ai/q-pueblo-/pull/203"
+      }
+    ],
+    "metrics": [],
+    "edition": "2026-12-06"
+  },
+  {
+    "id": "heritage-continuity",
+    "title": "Preserving Pueblo's heritage museum and public memory",
+    "hub": "life",
+    "lead": "The Pueblo Historical Society says the Heritage Museum has been under its umbrella since January 1, 2025. November reporting describes uncertainty over the city-owned historic freight-station building.",
+    "findings": [
+      "November 27 reporting describes a potential subdivision-and-sale arrangement and further conversations, not a signed settlement.",
+      "An earlier research paper in PR #186 proposes secure tenure, capital-liability allocation, collections stewardship and preservation partnerships.",
+      "Building ownership, collection ownership, occupancy rights, restoration grants and long-term operating costs are separate evidence questions."
+    ],
+    "meaning": "A museum's value includes education, public access, archives, volunteer knowledge and neighborhood heritage, not just a real estate price. Financially unsustainable ownership can also threaten institutional continuity.",
+    "actions": "Compare long lease, acquisition, shared stewardship and alternative-site options. Obtain title, appraisal, lease, engineering feasibility, grant restrictions and operating projections; preserve collections and public access during negotiations. Consider a cultural district and consent-based digital preservation.",
+    "limits": "No appraisal, executed sale, actual museum accounts or binding subdivision terms established by this edition. Proposed models are not city decisions.",
+    "sources": [
+      {
+        "name": "Historical Society museum page",
+        "url": "https://pueblohistory.org/pueblo-heritage-museum/"
+      },
+      {
+        "name": "CPR November 11 reporting",
+        "url": "https://www.cpr.org/2026/11/11/pueblo-heritage-center-building-future-unclear/"
+      },
+      {
+        "name": "November 27 follow-up",
+        "url": "https://www.aol.com/articles/pueblo-mayor-proposes-solution-keep-113039000.html"
+      },
+      {
+        "name": "Historical research branch #186",
+        "url": "https://github.com/Q10ai/q-pueblo-/pull/186"
+      }
+    ],
+    "metrics": [],
+    "edition": "2026-12-06"
   }
 ],models=[{"id":"change","title":"Compare two periods","description":"Calculate an absolute and percentage difference using comparable figures. Example: October home closings.","fields":[["prior","Earlier value",161],["current","Later value",129]],"formula":"Later minus earlier; percentage = difference / earlier × 100.","unit":"units","paper":"housing-market"},{"id":"childcare","title":"Childcare capacity scenario","description":"Explore licensed or staffed places per 100 children. Defaults are hypothetical, not Pueblo vacancies.","fields":[["children","Children in age group",1000],["slots","Comparable places",340],["added","Additional places",60]],"formula":"(Places + added places) / children × 100. Difference in places is not unmet demand.","unit":"places per 100","paper":"childcare-access"},{"id":"family","title":"Family monthly affordability","description":"Estimate money left after expenses with hypothetical values or your own anonymous inputs. This is not a benefit eligibility test.","fields":[["income","Monthly take-home income ($)",3500],["housing","Housing and utilities ($)",1400],["care","Childcare ($)",600],["food","Food ($)",600],["other","Transportation, health and other expenses ($)",700]],"formula":"Income minus housing, childcare, food and other expenses.","unit":"USD/month","paper":"wages"},{"id":"capacity","title":"Community service pressure","description":"Compare requests and available service capacity over the same period. Example: hypothetical monthly appointments.","fields":[["demand","Requests in period",120],["capacity","Available comparable appointments",100]],"formula":"Requests / available capacity × 100; excess requests = max(0, requests − capacity).","unit":"percent","paper":"community-health"},{"id":"pet","title":"Pet retention support scenario","description":"Explore the cost of a proposed assistance program, not lives saved. Defaults are hypothetical.","fields":[["families","Households assisted",100],["cost","Average assistance per household ($)",75],["admin","Additional program overhead ($)",1000]],"formula":"Households × assistance + overhead.","unit":"USD","paper":"pet-welfare"}],e=escapeReading;
  const packet={schema:'qp.individual-evidence-editions.v1',edition:'2026-12-06',scope:'Dated source review; original records and reported secondary figures separately labelled.',papers,models,boundaries:['No live ingestion','No personal data collection','No diagnosis or eligibility decisions','No automatic publication']};
@@ -2136,13 +2204,14 @@ projectSemanticTopicQuality({read,write});
  const data='v2/data/qp-individual-evidence-2026-12-06.json',lab='v2/community-scenarios.html';
  if(new Set(routes).size!==routes.length||papers.some(p=>p.sources.some(s=>!s.url.startsWith('https://'))||p.metrics.some(m=>!p.sources[m.source])))throw Error('Individual evidence provenance closure');
  write(data,JSON.stringify(packet,null,2)+'\n');
- const shell=(title,body,script='')=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(title)+' | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/v2/library.html">Research library</a> · <a href="/v2/community-resources.html">Find help</a></nav></div></header><main class="wrap story-shell" id="main">'+body+'</main><footer class="site-footer"><div class="wrap"><a href="/#contact-pueblo">Suggest a correction</a></div></footer>'+script+'</body></html>';
+ const shell=(title,body,script='')=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(title)+' | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"><link rel="stylesheet" href="/v2/community-evidence.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/v2/library.html">Research library</a> · <a href="/v2/community-resources.html">Find help</a></nav></div></header><main class="wrap story-shell" id="main">'+body+'</main><footer class="site-footer"><div class="wrap"><a href="/#contact-pueblo">Suggest a correction</a></div></footer>'+script+'</body></html>';
  const hubRoutes={pulse:'v2/where-pueblo-is-going.html',life:'v2/people-pets-wellbeing.html',child:'v2/children-families.html'};
  for(const [i,p] of papers.entries()){
   const metrics=p.metrics.length?'<section><h2>Figures and definitions</h2><table><caption>Dated evidence, not live measurements</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Period</th><th scope="col">Source</th></tr></thead><tbody>'+p.metrics.map(m=>'<tr><td>'+e(m.label)+'</td><td>'+e(m.value.toLocaleString('en-US')+' '+m.unit)+'</td><td>'+e(m.period)+'</td><td><a href="#source-'+(m.source+1)+'">'+(m.source+1)+'</a></td></tr>').join('')+'</tbody></table></section>':'';
   write(routes[i],shell(p.title,'<h1>'+e(p.title)+'</h1><p>Living research · December 6, 2026 · Dated evidence edition</p><p>'+e(p.lead)+'</p><section><h2>What the evidence shows</h2><ul>'+p.findings.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul></section>'+metrics+'<section><h2>Why this matters</h2><p>'+e(p.meaning)+'</p></section><section><h2>What Pueblo can do next</h2><p>'+e(p.actions)+'</p><p><a href="/'+hubRoutes[p.hub]+'">Related community resources and research</a> · <a href="/'+lab+'">Explore local scenario calculators</a></p></section><section><h2>What is not established</h2><p>'+e(p.limits)+'</p></section><section><h2>Sources and provenance</h2><ol>'+p.sources.map((s,j)=>'<li id="source-'+(j+1)+'"><a href="'+e(s.url)+'">'+e(s.name)+'</a></li>').join('')+'</ol><p><a href="/'+data+'">Download QKOS evidence and model registry (JSON)</a></p></section>'));
  }
- const modelHTML=models.map(m=>'<section id="model-'+e(m.id)+'"><h2>'+e(m.title)+'</h2><p>'+e(m.description)+'</p><p>'+e(m.formula)+'</p>'+m.fields.map(([key,label,value])=>'<p><label for="'+m.id+'-'+key+'">'+e(label)+'</label> <input id="'+m.id+'-'+key+'" name="'+key+'" type="number" min="0" max="1000000000000" step="any" required value="'+value+'"></p>').join('')+'<p><button type="button" data-calculate>Calculate</button> <button type="button" data-reset>Reset example</button></p><p><output aria-live="polite">Enable JavaScript to calculate.</output></p><details><summary>Scenario report (copy or print)</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">No scenario calculated.</pre></details><p><a href="/v2/research/dec6-'+m.paper+'.html">Evidence and interpretation</a></p></section>').join('');
+ write('v2/community-evidence.css','.story-shell table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9rem}.story-shell td,.story-shell th{overflow-wrap:anywhere;padding:.45rem;text-align:left;vertical-align:top;border-bottom:1px solid currentColor}.story-shell input[type=number]{max-width:100%;width:12rem;display:block}.qp-scenario-report{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.story-shell output{display:block;overflow-wrap:anywhere;font-weight:600}.story-shell button{margin:.25rem 0;padding:.55rem .8rem}\n');
+ const modelHTML=models.map(m=>'<section id="model-'+e(m.id)+'"><h2>'+e(m.title)+'</h2><p>'+e(m.description)+'</p><p>'+e(m.formula)+'</p>'+m.fields.map(([key,label,value])=>'<p><label for="'+m.id+'-'+key+'">'+e(label)+'</label> <input id="'+m.id+'-'+key+'" name="'+key+'" type="number" min="0" max="1000000000000" step="any" required value="'+value+'"></p>').join('')+'<p><button type="button" data-calculate>Calculate</button> <button type="button" data-reset>Reset example</button></p><p><output aria-live="polite">Enable JavaScript to calculate.</output></p><details><summary>Scenario report (copy or print)</summary><pre class="qp-scenario-report">No scenario calculated.</pre></details><p><a href="/v2/research/dec6-'+m.paper+'.html">Evidence and interpretation</a></p></section>').join('');
  write(lab,shell('Community scenario calculators','<h1>Community scenario calculators</h1><p>Compare changes, childcare capacity, family costs, service demand and pet support. These calculators run locally in your browser. No inputs are sent to Q Pueblo. Examples are illustrative unless explicitly described as historical evidence.</p>'+modelHTML+'<p><a href="/'+data+'">Model definitions and evidence registry</a></p>','<script type="module" src="/v2/community-scenarios.mjs"></script>'));
  write('v2/community-scenarios.mjs',"const models=[{\"id\":\"change\",\"title\":\"Compare two periods\",\"description\":\"Calculate an absolute and percentage difference using comparable figures. Example: October home closings.\",\"fields\":[[\"prior\",\"Earlier value\",161],[\"current\",\"Later value\",129]],\"formula\":\"Later minus earlier; percentage = difference / earlier × 100.\",\"unit\":\"units\",\"paper\":\"housing-market\"},{\"id\":\"childcare\",\"title\":\"Childcare capacity scenario\",\"description\":\"Explore licensed or staffed places per 100 children. Defaults are hypothetical, not Pueblo vacancies.\",\"fields\":[[\"children\",\"Children in age group\",1000],[\"slots\",\"Comparable places\",340],[\"added\",\"Additional places\",60]],\"formula\":\"(Places + added places) / children × 100. Difference in places is not unmet demand.\",\"unit\":\"places per 100\",\"paper\":\"childcare-access\"},{\"id\":\"family\",\"title\":\"Family monthly affordability\",\"description\":\"Estimate money left after expenses with hypothetical values or your own anonymous inputs. This is not a benefit eligibility test.\",\"fields\":[[\"income\",\"Monthly take-home income ($)\",3500],[\"housing\",\"Housing and utilities ($)\",1400],[\"care\",\"Childcare ($)\",600],[\"food\",\"Food ($)\",600],[\"other\",\"Transportation, health and other expenses ($)\",700]],\"formula\":\"Income minus housing, childcare, food and other expenses.\",\"unit\":\"USD/month\",\"paper\":\"wages\"},{\"id\":\"capacity\",\"title\":\"Community service pressure\",\"description\":\"Compare requests and available service capacity over the same period. Example: hypothetical monthly appointments.\",\"fields\":[[\"demand\",\"Requests in period\",120],[\"capacity\",\"Available comparable appointments\",100]],\"formula\":\"Requests / available capacity × 100; excess requests = max(0, requests − capacity).\",\"unit\":\"percent\",\"paper\":\"community-health\"},{\"id\":\"pet\",\"title\":\"Pet retention support scenario\",\"description\":\"Explore the cost of a proposed assistance program, not lives saved. Defaults are hypothetical.\",\"fields\":[[\"families\",\"Households assisted\",100],[\"cost\",\"Average assistance per household ($)\",75],[\"admin\",\"Additional program overhead ($)\",1000]],\"formula\":\"Households × assistance + overhead.\",\"unit\":\"USD\",\"paper\":\"pet-welfare\"}];\nfunction calculate(id,v){\n const nums=Object.values(v);if(!nums.every(n=>Number.isFinite(n)&&n>=0&&n<=1e12))throw Error(\"Enter nonnegative finite values within the stated range.\");\n switch(id){\n case \"change\":return {difference:v.current-v.prior,percent:v.prior>0?100*(v.current-v.prior)/v.prior:null};\n case \"childcare\":if(v.children<=0)throw Error(\"Children must be greater than zero.\");return {existing:100*v.slots/v.children,scenario:100*(v.slots+v.added)/v.children};\n case \"family\":return {remaining:v.income-v.housing-v.care-v.food-v.other};\n case \"capacity\":if(v.capacity<=0)throw Error(\"Capacity must be greater than zero.\");return {pressure:100*v.demand/v.capacity,excess:Math.max(0,v.demand-v.capacity)};\n case \"pet\":return {cost:v.families*v.cost+v.admin};\n default:throw Error(\"Unknown model\");\n }\n}\nconst names={difference:\"Absolute difference\",percent:\"Percentage change (%)\",existing:\"Existing places per 100\",scenario:\"Scenario places per 100\",remaining:\"Monthly balance ($)\",pressure:\"Service pressure (%)\",excess:\"Requests beyond capacity\",cost:\"Illustrative total cost ($)\"};\nfor(const model of models){const section=document.getElementById(\"model-\"+model.id);if(!section)continue;const inputs=[...section.querySelectorAll(\"input\")],result=section.querySelector(\"output\"),report=section.querySelector(\"pre\");const run=()=>{try{if(inputs.some(x=>!x.validity.valid||x.value.trim()===\"\"))throw Error(\"Fill every field with a valid number.\");const values=Object.fromEntries(inputs.map(x=>[x.name,Number(x.value)]));const outputs=calculate(model.id,values);result.textContent=Object.entries(outputs).map(([k,v])=>names[k]+\": \"+(v===null?\"Not defined (zero baseline)\":new Intl.NumberFormat(\"en-US\",{maximumFractionDigits:2}).format(v))).join(\" | \");report.textContent=JSON.stringify({schema:\"qp.scenario-report.v1\",edition:\"2026-12-06\",model:model.id,inputs:values,outputs,formula:model.formula,source:\"/v2/research/dec6-\"+model.paper+\".html\",status:\"illustrative user-input scenario; not a prediction or eligibility decision\"},null,2);}catch(e){result.textContent=e.message;report.textContent=\"No valid scenario report.\";}};section.querySelector(\"button[data-calculate]\").addEventListener(\"click\",run);section.querySelector(\"button[data-reset]\").addEventListener(\"click\",()=>{inputs.forEach((x,i)=>x.value=model.fields[i][2]);run();});run();}\n");
  for(const [hub,target] of Object.entries(hubRoutes)){
@@ -2151,7 +2220,7 @@ projectSemanticTopicQuality({read,write});
   const more='<section class="qp-connected-reading"><h2>Explore the individual investigations</h2><ul>'+items.map(p=>'<li><a href="/v2/research/dec6-'+p.id+'.html">'+e(p.title)+'</a></li>').join('')+'</ul><p><a href="/'+lab+'">Try community scenario calculators</a></p></section>';
   write(target,html.replace('</main>',more+'</main>'));
  }
- const cross=[['v2/kos/money.html',['local-commerce','wages']],['v2/kos/economy.html',['housing-market','construction-permits','development-opportunities','workforce-credentials','marinas']],['v2/kos/healthcare.html',['community-health','lead-health','pet-welfare','public-benefits']],['v2/read/subject-education.html',['childcare-access','workforce-credentials','library-ai-amendment']],['v2/read/subject-social.html',['childcare-access','public-benefits','pet-welfare']]];
+ const cross=[['v2/kos/money.html',['local-commerce','wages','pueblo-west-finance']],['v2/kos/economy.html',['housing-market','construction-permits','development-opportunities','workforce-credentials','marinas']],['v2/kos/healthcare.html',['community-health','lead-health','pet-welfare','public-benefits']],['v2/read/subject-education.html',['childcare-access','workforce-credentials','library-ai-amendment']],['v2/read/subject-social.html',['childcare-access','public-benefits','pet-welfare','heritage-continuity']]];
  for(const [target,ids] of cross){const html=read(target);if(!html.includes('</main>'))throw Error('Evidence crosswalk missing '+target);write(target,html.replace('</main>','<section class="qp-connected-reading"><h2>Related December evidence</h2><ul>'+ids.map(id=>'<li><a href="/v2/research/dec6-'+id+'.html">'+e(papers.find(p=>p.id===id).title)+'</a></li>').join('')+'</ul></section></main>'));}
 }
 
@@ -2161,6 +2230,8 @@ projectSemanticTopicQuality({read,write});
  const indexPath='v2/library-index.v1.json';
  const index=JSON.parse(read(indexPath));
  const guides=[
+  ["v2/research/dec6-pueblo-west-finance.html","Pueblo West: from the October finance report to 2027 utility decisions","2026-12-06","Dated evidence amendment; historical inputs and source limitations preserved"],
+  ["v2/research/dec6-heritage-continuity.html","Preserving Pueblo's heritage museum and public memory","2026-12-06","Dated evidence amendment; historical inputs and source limitations preserved"],
   ["v2/research/dec6-housing-market.html","Why Pueblo homes are selling more slowly","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
   ["v2/research/dec6-construction-permits.html","What Pueblo's construction permits can actually tell us","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
   ["v2/research/dec6-wages.html","Pueblo wages, jobs and purchasing power","2026-12-06","Dated individual evidence edition; stated source and outcome limits"],
