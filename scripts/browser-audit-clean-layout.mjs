@@ -12,20 +12,25 @@ try{for(const width of [360,390,768,1440,1920]){
   assert.equal(await page.locator('#resident-needs a[href="'+href+'"]').count(),0,'No loose unrelated links in everyday tile section');
   const match=subjects.match(new RegExp('<section id="'+id+'"[^>]*>[\\s\\S]*?<\\/section>'));assert(match?.[0].includes('href="'+href+'"'),'Correct subject guide: '+id);
  }
- const archive=page.locator('#more-research');assert.equal(await archive.evaluate(e=>e.open),false);assert.equal(await page.locator('#home-subjects .qp-primary-subject:visible').count(),10);await archive.locator(':scope > summary').click();
+ const archive=page.locator('#more-research');assert.equal(await archive.evaluate(e=>e.open),false);assert.equal(await page.locator('#home-subjects .qp-primary-subject:visible').count(),10);// Validate the visible primary family before expanding legacy research.
+ const primary=await page.locator('#home-subjects .qp-primary-subject').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),i=e.querySelector('img'),r=i.getBoundingClientRect(),t=e.querySelector('.tile-body').getBoundingClientRect();const c=getComputedStyle(e);return {w:b.width,h:b.height,x:b.x,y:b.y,artW:r.width,artH:r.height,fit:getComputedStyle(i).objectFit,border:c.borderTopColor,bodyInside:t.top>=b.top-1&&t.bottom<=b.bottom+1};}));
+ assert.equal(primary.length,10);assert(primary.every(x=>x.w>100&&x.h>=x.w*.95&&x.h<=x.w*1.4&&x.artW>=x.w-5&&x.artH>=x.h-5&&x.fit==='cover'&&x.border==='rgb(244, 206, 130)'&&x.bodyInside),'Full-bleed primary tiles '+JSON.stringify(primary));
+ assert(primary.every(x=>Math.abs(x.w-primary[0].w)<2&&Math.abs(x.h-primary[0].h)<3),'Consistent primary tile size');
+ if(width<=760)assert(Math.abs(primary[0].y-primary[1].y)<2&&primary[2].y>primary[0].y,'Two mobile tile columns');
+ await archive.locator(':scope > summary').click();
  const frame=await page.evaluate(()=>{
   const box=s=>{const e=document.querySelector(s),b=e?.getBoundingClientRect();return b?{x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}:null};
   const img=document.querySelector('.qp-top-masthead img'),banner=box('.qp-top-masthead'),art=box('.qp-top-masthead img');
   return {banner,art,background:getComputedStyle(document.querySelector('.qp-top-masthead'),'::before').backgroundImage,source:img.currentSrc,artFilter:getComputedStyle(img).filter,artMask:getComputedStyle(img).maskImage,naturalRatio:img.naturalWidth/img.naturalHeight,openingBorders:['header.site .nav-inner','.qp-compact-welcome','.qp-first-discovery'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.borderLeftWidth,c.borderRightWidth]}),welcomeText:document.querySelector('.qp-compact-welcome').innerText,welcomeOrder:!!(document.querySelector('.qp-compact-welcome>div').compareDocumentPosition(document.querySelector('.qp-first-discovery'))&Node.DOCUMENT_POSITION_FOLLOWING),nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),welcomeCopy:box('.qp-compact-welcome>div'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
  });
- assert(width<=520?Math.abs(frame.naturalRatio-4/3)<.03:frame.naturalRatio>4&&frame.naturalRatio<4.4,'Approved mobile identity or complete desktop panorama');
+ assert(width<=760?Math.abs(frame.naturalRatio-4/3)<.03:frame.naturalRatio>4&&frame.naturalRatio<4.4,'Approved mobile identity or complete desktop panorama');
  assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
  assert(frame.banner.h<=Math.max(355,frame.banner.w/frame.naturalRatio+3),'Masthead uses excessive vertical space at '+width+': '+frame.banner.h);
  for(const k of ['banner','nav','welcome','needs','prompt','contacts']){
   assert(frame[k]&&Math.abs(frame[k].x-frame.welcome.x)<=2&&Math.abs(frame[k].right-frame.welcome.right)<=2,'Shared content frame mismatch: '+k+' at '+width);
  }
  assert(frame.background==='none'&&frame.artFilter==='none'&&frame.artMask==='none','No blurred or duplicated banner layers');
- assert(frame.source.endsWith(width<=520?'q-pueblo-approved-logo.jpg':'pueblo-riverwalk-hero.webp'),'Expected sharp responsive artwork');
+ assert(frame.source.endsWith(width<=760?'q-pueblo-approved-logo.jpg':'pueblo-riverwalk-hero.webp'),'Expected sharp responsive artwork');
  assert(Math.abs(frame.art.w/frame.art.h-frame.naturalRatio)<.03&&Math.abs(frame.art.w-frame.banner.w)<=3,'Artwork must fill the common frame without stretching or cropping');
  assert(frame.welcomeOrder&&frame.welcomeText.includes('Welcome to Q Pueblo')&&frame.welcomeText.includes('people in control'),'Welcoming regional narrative and mission must precede search');
  assert(frame.topic.h>=47&&frame.topic.bottom<950,'Direct subject selector must remain accessible near the beginning');
