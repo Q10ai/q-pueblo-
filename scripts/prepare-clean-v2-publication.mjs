@@ -227,6 +227,37 @@ for(const [route,prefix] of Object.entries(staticRecordGroups)){
  const block='<section><h2>Browse available public records</h2><p>Earlier indexed records, not necessarily current findings. '+records.length+' entries in this collection.</p><ul>'+records.map(d=>'<li><details class="qp-kos-popout"><summary>'+escapeReading(d.title)+'</summary><p>'+escapeReading(d.status||'Review status not recorded')+' · Edition: '+escapeReading(d.edition||'Not recorded')+'</p>'+'<p>This is a historical research entry, not an authored finding.</p>'+'<p><a href="'+escapeReading(d.url)+'">Read exact record</a> · <a href="/v2/kos/ask.html?q='+encodeURIComponent(d.title.slice(0,180))+'&amp;record='+encodeURIComponent(d.id)+'#qified">Make a Qified product</a></p></details></li>').join('')+'</ul></section>';
  write(route,read(route).replace('</main>',block+'</main>'));
 }
+// Restore previously public catalog entries as static HTML, without importing legacy JS.
+if(fs.existsSync(path.join(out,'sources.html'))){
+ const raw=fs.readFileSync(path.join(ROOT,'data/q-pueblo-public-catalog-2026-11-08.js'),'utf8');
+ const catalog=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+ const sources=catalog.sources;
+ if(!Array.isArray(sources)||sources.length!==catalog.stats.publicSourceLinks||new Set(sources.map(s=>s.id)).size!==sources.length)throw Error('Historical source inventory mismatch');
+ const rows=sources.map(s=>{
+  const url=new URL(s.url);
+  if(!['https:','http:'].includes(url.protocol)||url.username||url.password)throw Error('Invalid public catalog URL: '+s.id);
+  return '<li><a href="'+escapeReading(s.url)+'" rel="noopener noreferrer">'+escapeReading(s.title)+'</a> — '+escapeReading(s.publisher)+' · '+escapeReading(s.type)+' · Source date: '+escapeReading(s.asOf)+' · '+escapeReading(s.id)+'</li>';
+ }).join('');
+ const block='<section id="historical-source-inventory"><h2>Historical public source inventory</h2><p>'+sources.length+' public links from the November 8, 2026 catalog; source dates are historical metadata, not current verification. Links may have changed.</p><ol>'+rows+'</ol></section>';
+ write('sources.html',read('sources.html').replace('</main>',block+'</main>'));
+}
+for(const [route,title,entries] of [
+ ['follow-money.html','Read the current public-money research',[
+ ['/v2/research/county-money-ledger-2026-12-05.html','County debt and public services'],
+ ['/v2/research/county-fiscal-workforce-2026-12-04.html','County budget and workforce'],
+ ['/v2/fiscal-recovery-2026-11-28.html','Fiscal recovery options'],
+ ['/v2/research/black-hills-energy-2026-12-04.html','Electricity rates and household costs'],
+ ['/v2/kos/money.html','Public money research and original records']]],
+ ['qify.html','Browse public research without interactive tools',[
+ ['/v2/library.html','Published research library'],
+ ['/v2/now.html','Current regional research'],
+ ['/sources.html','Historical source library'],
+ ['/v2/records-access.html','Evidence and public records']]]
+]){
+ if(!fs.existsSync(path.join(out,route)))continue;
+ const block='<section><h2>'+escapeReading(title)+'</h2><p>These links work without JavaScript. Historical records remain dated; the linked research explains evidence and limitations.</p><ul>'+entries.map(([url,label])=>'<li><a href="'+escapeReading(url)+'">'+escapeReading(label)+'</a></li>').join('')+'</ul></section>';
+ write(route,read(route).replace('</main>',block+'</main>'));
+}
 // Keep old research dates intact and surface the newer existing editorial watch.
 const watch=JSON.parse(read('v2/now-2027.json'));
 if(fs.existsSync(path.join(out,'updates.html'))){
@@ -234,12 +265,28 @@ if(fs.existsSync(path.join(out,'updates.html'))){
  write('updates.html',read('updates.html').replace('</main>',block+'</main>'));
 }
 if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
- const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked on November 23, 2026: it lists preliminary budget materials and presentations; its adopted-budget section did not list a document. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
+ const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked again on December 7, 2026: preliminary budget materials were listed, and no adopted document was located. A <a href="https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195">published hearing notice</a> identifies December 10 as the anticipated adoption hearing. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
  write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 if(fs.existsSync(path.join(out,'topics.html'))){
- const block='<p>The eight earlier cross-system learning entryways and the ten historical issue-library categories are different organizational schemes. The current Q Pueblo homepage has 26 topic entrances.</p>';
+ const block='<p>The eight earlier cross-system learning entryways and the ten historical issue-library categories are different organizational schemes. The current Q Pueblo homepage has 26 topic entrances. The historical catalog includes 174 records; 150 denotes an earlier selection, not current topics.</p>';
  write('topics.html',read('topics.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
+}
+// Archive supplements are explicitly separate from the original fingerprinted text.
+const legacyReviewDates={
+ 'report-csac-2027.html':'2026-11-16','report-budget-2026.html':'2026-11-16',
+ 'report-food-assistance.html':'2026-11-22','report-aspen-recovery-costs.html':'2026-11-21',
+ 'county-financial-transparency.html':'2026-12-02','county-audit-cost-and-delay.html':'2026-12-02',
+ 'county-commissioner-compensation.html':'2026-12-02','county-budget-explanation-reconciled.html':'2026-12-02','county-pension-and-workforce.html':'2026-12-02'
+};
+for(const [route,day] of Object.entries(legacyReviewDates)){
+ if(!fs.existsSync(path.join(out,route)))continue;
+ const block='<section aria-label="Evidence freshness"><h2>Historical evidence — review date passed</h2><p>Recorded review date: '+day+'. This archived edition has not been fully reverified. Its original source dates and limitations still apply.</p><p><a href="/v2/now.html">Check newer research</a> · <a href="/v2/records-access.html">Find original records</a></p></section>';
+ write(route,read(route).replace('<section class="archive-text">',block+'<section class="archive-text">'));
+}
+if(fs.existsSync(path.join(out,'report-city-mill-levy-2026.html'))){
+ const block='<section><h2>December 7 calculation note</h2><p>At full collection, $1,386,854,524 × 15.633 ÷ 1,000 = $21,680,696.77. The published net estimate of $21,280,697 is about $400,000 lower (1.845% of gross). The background paper identifies estimated uncollectible taxes; the exact allowance and conflicting fiscal-year labels still require clarification.</p></section>';
+ write('report-city-mill-levy-2026.html',read('report-city-mill-levy-2026.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 // Bring the actual existing public research into the reader and KOS before release verification.
 const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write,additionalAuthoredPapers:[createPaper()]});
