@@ -227,6 +227,37 @@ for(const [route,prefix] of Object.entries(staticRecordGroups)){
  const block='<section><h2>Browse available public records</h2><p>Earlier indexed records, not necessarily current findings. '+records.length+' entries in this collection.</p><ul>'+records.map(d=>'<li><details class="qp-kos-popout"><summary>'+escapeReading(d.title)+'</summary><p>'+escapeReading(d.status||'Review status not recorded')+' · Edition: '+escapeReading(d.edition||'Not recorded')+'</p>'+'<p>This is a historical research entry, not an authored finding.</p>'+'<p><a href="'+escapeReading(d.url)+'">Read exact record</a> · <a href="/v2/kos/ask.html?q='+encodeURIComponent(d.title.slice(0,180))+'&amp;record='+encodeURIComponent(d.id)+'#qified">Make a Qified product</a></p></details></li>').join('')+'</ul></section>';
  write(route,read(route).replace('</main>',block+'</main>'));
 }
+// Restore previously public catalog entries as static HTML, without importing legacy JS.
+if(fs.existsSync(path.join(out,'sources.html'))){
+ const raw=fs.readFileSync(path.join(ROOT,'data/q-pueblo-public-catalog-2026-11-08.js'),'utf8');
+ const catalog=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+ const sources=catalog.sources;
+ if(!Array.isArray(sources)||sources.length!==catalog.stats.publicSourceLinks||new Set(sources.map(s=>s.id)).size!==sources.length)throw Error('Historical source inventory mismatch');
+ const rows=sources.map(s=>{
+  const url=new URL(s.url);
+  if(!['https:','http:'].includes(url.protocol)||url.username||url.password)throw Error('Invalid public catalog URL: '+s.id);
+  return '<li><a href="'+escapeReading(s.url)+'" rel="noopener noreferrer">'+escapeReading(s.title)+'</a> — '+escapeReading(s.publisher)+' · '+escapeReading(s.type)+' · Source date: '+escapeReading(s.asOf)+' · '+escapeReading(s.id)+'</li>';
+ }).join('');
+ const block='<section id="historical-source-inventory"><h2>Historical public source inventory</h2><p>'+sources.length+' public links from the November 8, 2026 catalog; source dates are historical metadata, not current verification. Links may have changed.</p><ol>'+rows+'</ol></section>';
+ write('sources.html',read('sources.html').replace('</main>',block+'</main>'));
+}
+for(const [route,title,entries] of [
+ ['follow-money.html','Read the current public-money research',[
+ ['/v2/research/county-money-ledger-2026-12-05.html','County debt and public services'],
+ ['/v2/research/county-fiscal-workforce-2026-12-04.html','County budget and workforce'],
+ ['/v2/fiscal-recovery-2026-11-28.html','Fiscal recovery options'],
+ ['/v2/research/black-hills-energy-2026-12-04.html','Electricity rates and household costs'],
+ ['/v2/kos/money.html','Public money research and original records']]],
+ ['qify.html','Browse public research without interactive tools',[
+ ['/v2/library.html','Published research library'],
+ ['/v2/now.html','Current regional research'],
+ ['/sources.html','Historical source library'],
+ ['/v2/records-access.html','Evidence and public records']]]
+]){
+ if(!fs.existsSync(path.join(out,route)))continue;
+ const block='<section><h2>'+escapeReading(title)+'</h2><p>These links work without JavaScript. Historical records remain dated; the linked research explains evidence and limitations.</p><ul>'+entries.map(([url,label])=>'<li><a href="'+escapeReading(url)+'">'+escapeReading(label)+'</a></li>').join('')+'</ul></section>';
+ write(route,read(route).replace('</main>',block+'</main>'));
+}
 // Keep old research dates intact and surface the newer existing editorial watch.
 const watch=JSON.parse(read('v2/now-2027.json'));
 if(fs.existsSync(path.join(out,'updates.html'))){
