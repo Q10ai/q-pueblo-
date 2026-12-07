@@ -52,6 +52,7 @@ try{
   const vc=await browser.newContext({viewport:{width,height:900}});
   const vp=await vc.newPage();
   await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
+  await vp.locator('#qp-research-archive > summary').click();await vp.locator('#qp-current-stories > summary').click();
   assert.equal(await vp.locator('section.qp-research-feature .qp-feature-tile').count(),5,'Five existing canonical research entrances');
   assert.equal(await vp.locator('#public-technology-observatory a.qp-feature-tile[href="/v2/research/public-technology-observatory-2026-12-05.html"]').count(),1,'One public technology entrance');
   assert.equal(await vp.locator('.qp-research-feature').count(),6,'All six research entrances preserved');
@@ -92,6 +93,7 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome must lead the homepage');
  assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
@@ -175,8 +177,8 @@ try{
  assert.equal(await page.locator('#resident-needs .qp-priority-subjects > .qp-resource-entrance[href="/v2/everyday-resources.html"]').count(),1);
  const freeTile=page.locator('#resident-needs .qp-resource-entrance');
  assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').first().getAttribute('href'),'/v2/everyday-resources.html');
- assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').nth(1).getAttribute('href'),'/v2/cultural-atlas.html');
- const cultureTile=page.locator('#resident-needs .qp-priority-subjects > a[href="/v2/cultural-atlas.html"]');assert.equal(await cultureTile.count(),1);
+ assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').nth(1).getAttribute('href'),'/v2/kos/help.html');
+ const cultureTile=page.locator('#living-heritage a[href="/v2/cultural-atlas.html"]');assert.equal(await cultureTile.count(),1);
  const cultureArt=await cultureTile.locator('img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork');
  const freeArt=await freeTile.locator('img.art').evaluate(decodeAuditImage);assert(freeArt.ok&&freeArt.width>=192&&freeArt.height>=192,'Free resource artwork: '+JSON.stringify(freeArt));console.log('FREE_RESOURCE_ART_PASS',JSON.stringify(freeArt));
  const freeRect=await freeTile.boundingBox(),neighbor=await page.locator('#resident-needs [data-topic="safety"]').boundingBox();

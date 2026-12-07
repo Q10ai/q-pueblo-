@@ -1,3 +1,4 @@
+import {organizePublicSubjects} from './project-topic-organization.mjs';
 import {projectPublicLinks} from './project-public-links.mjs';
 import {projectQ10Visuals} from './project-q10-visual.mjs';
 import {projectSemanticTopicQuality} from './project-semantic-topic-quality.mjs';
@@ -526,6 +527,7 @@ for(const route of ['index.html','v2/index.html']){
 }
 
 write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo .qp-connect-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center;width:100%;min-height:64px;padding:.85rem 1rem;box-sizing:border-box;border:1px solid #d3ad70;border-radius:10px;background:#18253c;color:#fff4d9;text-decoration:none}#home #contact-pueblo .qp-connect-link span{font-size:.9rem;font-weight:400;color:#e1ecf4}#home #contact-pueblo .qp-connect-link:hover,#home #contact-pueblo .qp-connect-link:focus-visible{background:#2b3654;text-decoration:underline}\n');
+organizePublicSubjects({read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
