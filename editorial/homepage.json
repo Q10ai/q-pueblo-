@@ -1,0 +1,15 @@
+{
+  "schema": "qp.editorial.homepage.v1",
+  "regionalPriorities": {
+    "heading": "🏙️ What’s happening now",
+    "description": "Follow significant decisions and developments shaping the Pueblo region, and see how they connect to everyday life."
+  },
+  "regionalResilience": {
+    "heading": "Long-running regional issues",
+    "description": "Follow the changing conditions and long-term consequences beyond any one news cycle."
+  },
+  "contact": {
+    "heading": "Connect, ask & contribute",
+    "description": "Help us learn what is missing, incorrect or changing in Pueblo. Share a question, local resource, experience, public record or idea. Choose a tile to prepare an editable message; nothing is sent until you send it yourself."
+  }
+}
