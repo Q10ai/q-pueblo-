@@ -1,0 +1,31 @@
+# January 1, 2027 public readiness
+Owner direction: December 6, 2026. This is a private-workflow specification, not public website copy, a completed certification or a new production approval gate. Keep it outside the public package. Do not record personal data or secret values in audit reports.
+
+## Current assessment
+- Production run 47750127218 verified the prior budget-art release. Run 47751869665 failed its exact-revision prerequisite; deployment skipped. PR 305 is the later visual and navigation correction, not yet certified live at the initial assessment.
+- Latest source-tree privacy scan (47753813913) covered 813 files, including 723 text files, with no detected signatures; excludes binary contents, general personal data and full Git history.
+- Existing link policy blocks private account and administrative destinations but leaves unknown external HTTPS and some sharing URLs clickable for review. Link reachability is not permission, ownership or claim verification.
+- Existing reading-estate audit uses cues and dates, not actual claim substantiation. Advance Pueblo paper uses technical terms and work-process descriptions. Public community guide has broad introductions and explicitly incomplete child, pet and health provider coverage.
+- Existing headers contain CSP, HSTS and denied camera/microphone/geolocation; live header behavior and controlled endpoint abuse testing remain unverified here.
+- No new survey ranking claimed; use owner-approved resident priorities, AI, then categories.
+
+## Acceptance checklist and owner roles
+P0 privacy/security: stage and deployed bytes, raw downloads, searchable JSON, image metadata, links, redirects, data collection, historical repository exposure (review privately), credentials and administrative destinations. Remove or replace unsafe content and restrict data at origin; merely hiding links is not enough. Verify intentional public organization contacts; no personal owner information. Do not publish secrets or raw audit findings. Technical security review covers dependency provenance, workflow permissions, branch protection, deployment, rollback, CSP and function allowlist/default-off behavior.
+P1 frontend: approved mobile logo, desktop panorama, full-bleed consistent subject tiles, resident priority/AI/category order, keyboard and screen-reader support, mobile widths 320–760, desktop/tablet, no clipping, duplicate art or empty frames. Test direct resident tasks and public search, source links, contact and calculator behavior.
+P1 professional editing: every public page and downloadable article: title, lead, narrative, numbers, consequences, what remains unknown, sources and as-of date. Explain terms in plain English; around grade 10, not a numerical score alone. Remove implementation narration, private terminology, author notes, work queues, release language and personal references. Retain substantive uncertainty and methodology for transparency. Separate public story from internal work; source-preserving changes only.
+P1 substantive fact check: each material claim mapped to exact primary source/date/page/table and status (verified, attributed, illustrative, disputed, historical, stale, unsupported). Check jurisdiction, date, units, denominator, arithmetic and source conflicts. Distinguish proposal, approval, contract, payment, outcome. Check current eligibility, hours, contact and availability with actual providers. Do not silently change or promote claims. Mark unavailable as unavailable, never fabricate verification. Full claim coverage is not established.
+P1 coverage: all 10 broad categories, detailed subjects and living investigations mapped to a canonical story plus crosslinks. Prioritize children/families, health, pets, assistance, jobs, budgets, utilities, growth and AI safety. Separate City, County, Pueblo West and regional geographies.
+P2 operational resilience: recoverable edits, revision checkpoints, tested rollback, no uncontrolled publishing or private intake, lightweight scheduled source watch only where authorized.
+
+## Proposed schedule (targets, not promised execution)
+Dec 6–12: inventory, privacy, engineering, link and layout audit; remove verified critical defects.
+Dec 13–20: professional story-first edit and high-impact primary-source checks.
+Dec 21–27: complete remaining coverage and dated evidence review; exercise resident journeys and accessibility.
+Dec 28–30: refresh time-sensitive January information, fix remaining material problems; require qualified independent human review for unresolved high-impact claims where needed.
+Dec 31: exact revision and production readback; hold unsupported claims or label clearly and publish safe verified portions. Jan 1: public baseline with visible corrections route. Do not delay unrelated safe pages for incomplete investigations.
+
+## First substantive sample, December 6
+Advance Pueblo official City hub https://www.pueblo.us/3078/Advance-Pueblo directly supports municipal business-assistance/incentive role. Indexed State of the City 2026 page 7 supports City-reported summer 2025 launch; full document could not be reopened in this session, so evidence remains attributed to City, indexed extract only. 2026 adopted budget C-3 (PDF page 20) https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5351 inspected and confirms 0.5% economic-development tax outside General Fund. This is 2026 scope, not a statement of current 2027 rates. October and September cash recap URLs 5684 and 5672 could not be retrieved anew; existing dated figures must not be relabeled reverified. October arithmetic: 19,421,457 + 76,158,938 = 95,580,395, $1 below stated 95,580,396; $6,169,600 / 200 = $30,848 conditional gross incentive per job, not realized outcome. Litigation status requires current primary docket. Full financial/source verification remains open.
+
+## Output contract
+Use existing CI audit artifact and master issue #107. Script audit-january-readiness.mjs produces report-only route-level triage on exact staged bytes; no sensitive values or source URL query strings. Do not expose report via public navigation. Binary/semantic/source/coverage flags require manual review. Keep the existing release gate and owner authorization; no extra bureaucratic gate or autonomous publication.
