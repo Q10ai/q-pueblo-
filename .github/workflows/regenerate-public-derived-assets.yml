@@ -1,5 +1,5 @@
 name: Regenerate public derived research assets
-# December 2 airport evidence amendment: regenerate exact candidate on this bounded trigger.
+# December 7 audit remediation: regenerate exact candidate on this bounded trigger.
 on:
   workflow_dispatch:
   push:
