@@ -24,3 +24,9 @@
 #home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected,[aria-label="County financial recovery research"]) .qp-restored-feature h2{display:block;width:calc((100% - (var(--qp-art-cols) - 1)*var(--qp-art-gap))/var(--qp-art-cols));max-width:100%;padding:0;margin:0;min-width:0;box-sizing:border-box}
 #home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected,[aria-label="County financial recovery research"]) .qp-feature-tile{width:100%;max-width:100%;height:auto;aspect-ratio:var(--qp-art-ratio);min-height:var(--qp-art-min);box-sizing:border-box}
 #home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature{height:auto;aspect-ratio:var(--qp-art-ratio);min-height:var(--qp-art-min)}
+
+/* Constrain the primary grid to its actual containing frame, including 320px phones. */
+#home #main #home-subjects .qp-public-subject-grid{width:100%;max-width:100%;min-width:0;box-sizing:border-box;grid-template-columns:repeat(var(--qp-art-cols,4),minmax(0,1fr));margin-inline:0;padding:0}
+#home #main #home-subjects .qp-public-subject-grid>a.qp-primary-subject{width:100%;max-width:100%;min-width:0;min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+#home #main #home-subjects .qp-primary-subject :is(.tile-title,.tile-description){min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:760px){#home #main #home-subjects .qp-public-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
