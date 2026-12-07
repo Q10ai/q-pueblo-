@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 144,
+    "htmlRoutes": 145,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -615,6 +615,18 @@
       "supportingFiles": [
         "community-input-research-packet.json",
         "community-input-research-paper.md"
+      ]
+    },
+    {
+      "route": "community-resources.html",
+      "title": "Community Resources — December 7 supplement",
+      "group": "housing",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-community-resources-2026-12-07.json",
+        "community-resources.js"
       ]
     },
     {
