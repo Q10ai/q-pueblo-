@@ -6,30 +6,11 @@ export function guidedQuestions(topic=''){
  const t=String(topic).trim().slice(0,110), n=t.toLowerCase();
  const query=(q,label=q)=>({label,href:'/v2/kos/ask.html?q='+encodeURIComponent(q.slice(0,180))+(t?'&topic='+encodeURIComponent(t):'')});
  const direct=(label,href)=>({label,href});
- if(/things to do, eat, see and create|community life/.test(n))return [
-  direct('Find food trucks','/v2/community-life.html#food-trucks'),
-  direct('Find restaurants and cafés','/v2/community-life.html#dining'),
-  direct('Find specialty shops and markets','/v2/community-life.html#shopping'),
-  direct('Find churches and bazaars','/v2/community-life.html#faith'),
-  direct('Find church bazaars and fundraisers','/v2/community-life.html#bazaars'),
-  direct('Explore local art and classes','/v2/community-life.html#arts'),
-  direct('Find dances, music and entertainment','/v2/community-life.html#entertainment'),
-  direct('Find sports and leagues','/v2/community-life.html#sports'),
-  direct('Find running and cycling events','/v2/community-life.html#races'),
-  direct('Find festivals, fairs and holidays','/v2/community-life.html#festivals'),
-  direct('Find family activities','/v2/community-life.html#family'),
-  direct('Find parks and outdoor recreation','/v2/community-life.html#outdoors')];
  if(/regional news|pulse of the people/.test(n)||!t)return [
   direct('What changed in Pueblo recently?','/v2/regional-pulse-2026-11-27.html#county-budget'),
   direct('What does the 2027 city budget mean?','/year-end-06-city-budget.html#qp-city-budget-findings'),
   direct('What is happening with the county budget?','/v2/research/county-budget-recovery-2026.html'),
-  direct('What is happening with county debt, layoffs and public safety?','/v2/research/county-fiscal-workforce-2026-12-04.html'),
-  direct('Can displaced county sheriff deputies apply to Pueblo police?','/v2/research/county-fiscal-workforce-2026-12-04.html#deputy-recruitment-20261204'),
-  direct('Why are property taxes rising while county services are cut?','/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives'),
-  direct('Where did marijuana taxes go and what are residents asking about county debt?','/v2/research/county-fiscal-workforce-2026-12-04.html#community-perspectives'),
   direct('What are the municipal jail costs and options?','/municipal-jail-community-safety.html'),
-  direct('Can Pueblo City Council remove the police chief?','/v2/research/municipal-jail-2026-11-24.html#leadership-evidence-20261204'),
-  direct('What does independent research say about municipal detention, youth and civil mental health treatment?','/v2/research/municipal-jail-2026-11-24.html#leadership-evidence-20261204'),
   direct('What is happening with Project Falcon?','/v2/research/project-falcon-2026-11-24.html'),
   direct('What are people discussing?','/v2/regional-pulse-2026-11-27.html#pulse'),
   direct('How do I find a full research report?','/v2/library.html')];

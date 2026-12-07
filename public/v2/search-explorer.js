@@ -173,7 +173,7 @@
   for(const g of groups)themes.append(option(g.title,g.description,()=>showSubjects(g),(g.slugs||[]).length+" related topics"));
   choices[0].replaceChildren(mk("p","Choose a topic directly. Each has more subjects and explanations underneath it.","guide-hint"),...direct,themes);
   summary(0,"Choose from all 26 topics");
-  status.textContent="Each of the 26 topics is a starting point. Choose another at any time; the research and available findings change over time.";
+  status.textContent="Select any topic to see its detailed options. The seven optional groups are only a way to organize these 26 topics.";
   root.dataset.ready="true";
  }).catch(()=>{
   choices[0].replaceChildren(mk("p","The guided list cannot load right now. You can still use the question search or the illustrated topic tiles above."));

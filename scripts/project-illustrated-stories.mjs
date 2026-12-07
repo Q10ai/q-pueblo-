@@ -63,16 +63,14 @@ export function illustratedPage(html,route){
   if(count!==26)throw Error('Illustrated subject directory must retain all 26 links; got '+count);
  }
  if(route==='v2/maps.html'){
-  // One artwork crop per control; no skipped or duplicated previews.
-  const preview=index=>'<span class="qp-atlas-preview" data-atlas-art="'+index+'" aria-hidden="true"></span>';
-  let n=0;html=html.replace(/(<a class="qp-atlas-view"[^>]*>)/g,(_,a)=>a+preview(n++));
-  if(n!==14)throw Error('Expected 14 Atlas map entrances');
-  const practice={all:14,streets:15,nature:16,land:17,services:18,compare:19};
-  html=html.replace(/(<button type="button" data-studio-preset="([^"]+)"[^>]*>)/g,(_,a,id)=>{if(id==='water')return a+art(presets[id],'qp-mode-art');if(!Object.hasOwn(practice,id))throw Error('Unknown Atlas practice view '+id);return a+preview(practice[id]);});
-  html=html.replace('Maps may have different dates,','Tile previews are concept illustrations, not measured map layers. Maps may have different dates,');
+  // Repeated decorative pictures are not required for every map control. Keep all labels and links.
+  const atlasArt=(name,cls='qp-story-picture')=>{if(!name||usedArt.has(name))return '';usedArt.add(name);return art(name,cls);};
+  let n=0;html=html.replace(/(<a class="qp-atlas-view"[^>]*>)/g,(_,a)=>a+atlasArt(viewArts[n++],'qp-mode-art'));
+  // The water practice placeholder is replaced by its own unique local artwork in projectLocalArt.
+  html=html.replace(/(<button type="button" data-studio-preset="([^"]+)"[^>]*>)/g,(_,a,id)=>a+(id==='water'?art(presets[id],'qp-mode-art'):atlasArt(presets[id],'qp-mode-art')));
   html=html.replace(/(<section class="qp-visual-card atlas-studio" id="atlas-studio">)/,(_,a)=>a+'<p class="qp-tool-intro"><strong>See how a map tells a story.</strong> Choose a view, see what changes, then explore individual layers if you want.</p>');
   html=html.replace(/(<section class="qp-visual-card" id="atlas-sandbox">)/,(_,a)=>a+'<p class="qp-tool-intro"><strong>Imagine you are helping a fictional town.</strong> You have only 12 tokens. Which services will you protect first?</p>');
-  html=html.replace('<label for="sandbox-scenario">Choose a fictional disruption</label>','<h3>1. Choose your story</h3><div class="qp-game-scenarios">'+games.map(([id,title,desc,image],index)=>'<button type="button" data-sandbox-choice="'+id+'" aria-pressed="'+(id==='weather')+'">'+preview(20+index)+'<strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span></button>').join('')+'</div><label for="sandbox-scenario">Or choose from the menu</label>');
+  html=html.replace('<label for="sandbox-scenario">Choose a fictional disruption</label>','<h3>1. Choose your story</h3><div class="qp-game-scenarios">'+games.map(([id,title,desc,image])=>'<button type="button" data-sandbox-choice="'+id+'" aria-pressed="'+(id==='weather')+'">'+atlasArt(image,'qp-mode-art')+'<strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span></button>').join('')+'</div><label for="sandbox-scenario">Or choose from the menu</label>');
   html=html.replace('<fieldset><legend>Allocate up to 12 whole tokens</legend>','<h3>2. Make your choices</h3><fieldset><legend>Allocate up to 12 whole tokens</legend>').replace('<p id="sandbox-status"','<h3>3. See what happened</h3><p id="sandbox-status"').replace('<details><summary>How the model works</summary>','<h3>4. What can we learn?</h3><p>Try moving tokens between services. Look for tradeoffs: helping one service may leave fewer tokens for another. These are practice results, not real forecasts.</p><details><summary>How the model works</summary>');
  }
  html=editorialReadings(html,route);

@@ -4,7 +4,7 @@
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const stop=new Set('a an and are about at can could did do does for from get has have how i in is it me more much my of on or our please show tell the their this to was were what when where which who why will with would you your pueblo regional research report information latest current update know'.split(' '));
 const words=s=>[...new Set(norm(s).split(' ').filter(x=>x.length>2&&!stop.has(x)))];
-const valid=p=>p&&/^paper:[a-z0-9-]+$/.test(p.id)&&typeof p.title==='string'&&typeof p.abstract==='string'&&typeof p.text==='string'&&(/^\/v2\/(?:research|kos)\/[a-z0-9/-]+\.html(?:#[a-z0-9-]+)?$/.test(p.url)||(p.id==='paper:pueblo-economic-heritage-2026-11-30'&&p.url==='/v2/economic-heritage.html')||(p.id==='paper:public-records-access-2026-11-30'&&p.url==='/v2/records-access.html'))&&/^\/v2\/research\/[a-z0-9/-]+\.txt$/.test(p.download);
+const valid=p=>p&&/^paper:[a-z0-9-]+$/.test(p.id)&&typeof p.title==='string'&&typeof p.abstract==='string'&&typeof p.text==='string'&&/^\/v2\/(?:research|kos)\/[a-z0-9/-]+\.html(?:#[a-z0-9-]+)?$/.test(p.url)&&/^\/v2\/research\/[a-z0-9/-]+\.txt$/.test(p.download);
 const exact={'connected:reg-025':['paper:aspen-acres','paper:aspen-research-02','paper:aspen-cascade-01','paper:aspen-money-01','paper:aspen-products-01'],'connected:reg-007':['paper:project-falcon-2026-11-24','paper:pueblo-production-falcon-2026'],'connected:safe-006':['paper:municipal-jail-2026-11-24','paper:living-jail-lifecycle'],'connected:fisc-001':['paper:county-budget-recovery-2026','paper:living-county-fiscal'],'connected:heal-001':['paper:living-gap-healthcare-4','paper:living-gap-healthcare-6']};
 const families=[[/\becoasis\b/,p=>/ecoasis/i.test(p.title)],[/\bdata centers?\b/,p=>/data centers?|ecoasis|shared resources/i.test(p.title)],[/\bmedicaid\b.*\b(children|child|disability|waiver|caregiver|ces|chrp)\b|\b(?:children|child|disability|waiver|caregiver)\b.*\bmedicaid\b/,p=>/children.*medicaid|disability.*medicaid|service continuity/i.test(p.title)],[/\bdrones?\b|\bunmanned aircraft\b/,p=>/drones?/i.test(p.title)],[/\baspen acres\b|\bburn scar\b/,p=>/^paper:aspen-/.test(p.id)||/aspen|burn scar/i.test(p.title)],[/\bfalcon\b|\blittle leaf\b/,p=>/falcon|little leaf|production/i.test(p.title)],[/\bjail\b|\bdetention\b/,p=>/jail|detention|municipal enforcement/i.test(p.title)],[/\bcounty\b.*\b(budget|fiscal|pension|audit)\b/,p=>/county.*(budget|fiscal|pension|financial|audit)|commissioner/i.test(p.title)],[/\bblack hills\b|\belectricity\b|\belectric rates\b/,p=>/energy|electric|black hills|utility/i.test(p.title)]];
 function isCurrentOverview(q){
@@ -57,7 +57,7 @@ function questionHelp(doc,topic){
 // Return source excerpts, never generated facts. Keep complete source sentences/lines,
 // including their original qualifiers. No matching detail is an explicit gap.
 const intents=[
- ['cost',/\b(costs?|money|funding|budget|incentives?|spending|pay|taxes?|price|rents?|rental|revenue|appropriations?|payments?)\b/,/financial|cost|funding|budget|incentive|money|tax|wage|payment|expenditure|rent|revenue|appropriation/],
+ ['cost',/\b(costs?|money|funding|budget|incentives?|spending|pay|taxes?|price)\b/,/financial|cost|funding|budget|incentive|money|tax|wage|payment|expenditure/],
  ['jobs',/\b(jobs?|employment|workers?|wages?|hiring|staffing)\b/,/employment|jobs|workforce|wage|labor|staffing|hiring/],
  ['water',/\b(water|cooling|electricity|power|energy|heat)\b/,/water|cooling|energy|electric|heat|utility|thermal/],
  ['decision',/\b(approved|approval|vote|decision|timeline|when|status|happened)\b/,/timeline|approval|approved|decision|milestone|history|status|proposal|meeting/],
@@ -80,35 +80,5 @@ function passages(p,q){
  const seen=new Set();
  return rows.sort((a,b)=>b.score-a.score).filter(x=>{const k=norm(x.text);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,3);
 }
-
- // Route practical discovery to the actual public directory, not a loosely matched research paper.
- function communityDestination(q,topic=''){
-  const n=norm(q), t=norm(topic);
-  if(/\b(budget|tax|subsidy|lawsuit|court|zoning|ordinance|regulation|policy|funding|crime|investigation|economic impact|history of)\b/.test(n))return null;
-  const rules=[
-   [/\b(food trucks?|mobile food|food truck union)\b/,'food-trucks','Food trucks and mobile food'],
-   [/\b(restaurants?|dining|cafes?|bakeries|where to eat|places to eat)\b/,'dining','Restaurants, cafés and bakeries'],
-   [/\b(bazaars?|rummage sales?|craft fairs?)\b/,'bazaars','Bazaars and fundraisers'],
-   [/\b(churches?|faith communities|worship|congregations?)\b/,'faith','Churches and faith communities'],
-   [/\b(farmers markets?|specialty markets?|shopping|antique shops?|thrift stores?)\b/,'shopping','Shopping and specialty markets'],
-   [/\b(art classes|art galleries|arts?|artists?|murals?|pottery|painting|ceramics|creative corridor|art walk)\b/,'arts','Art and creative opportunities'],
-   [/\b(dances?|dancing|concerts?|live music|theater|theatre|entertainment|karaoke|comedy)\b/,'entertainment','Music, dance and entertainment'],
-   [/\b(5ks?|races?|running clubs?|cycling events?)\b/,'races','Running, cycling and races'],
-   [/\b(sports|leagues?|teams?|recreation registration)\b/,'sports','Sports and leagues'],
-   [/\b(festivals?|fairs?|holiday events?|parades?|holiday lights)\b/,'festivals','Festivals, fairs and holidays'],
-   [/\b(family activities|kids activities|senior activities|community clubs)\b/,'family','Family and community activities'],
-   [/\b(hiking|camping|parks|trails|outdoor recreation|fishing)\b/,'outdoors','Parks and outdoor recreation']
-  ];
-  if(/\b(things to do|things to do eat see and create|community life|events calendar|local events|what to do|what is there to do)\b/.test(n)||/^(what is known so far|current findings|what can i find)$/.test(n)&&/things to do|community life/.test(t))return {url:'/v2/community-life.html',label:'Things to do, eat, see and create'};
-  const hit=rules.find(r=>r[0].test(n));return hit?{url:'/v2/community-life.html#'+hit[1],label:hit[2]}:null;
- }
-function exactTopicMatches(rows,q,topic=''){
- const n=norm(q).replace(/ in pueblo$/,'').replace(/ current findings$/,'').replace(/ in pueblo$/,'');
- const t=norm(topic);
- const matches=(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r.title==='string'&&typeof r.answer==='string'&&/^\/v2\/kos\/[a-z-]+\.html#topic-[a-z0-9-]+$/.test(r.url)&&norm(r.title)===n);
- if(matches.length>1){const narrowed=matches.filter(r=>norm(r.subject)===t);if(narrowed.length===1)return narrowed;}
- return matches;
-}
-function exactTopicDestination(rows,q,topic=''){const matches=exactTopicMatches(rows,q,topic);return matches.length===1?matches[0]:null;}
-const api={exactTopicMatches,exactTopicDestination,communityDestination,rank,loadPapers,updates,questionChoices,questionHelp,isCurrentOverview,passages};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
+const api={rank,loadPapers,updates,questionChoices,questionHelp,isCurrentOverview,passages};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.QPAnswerDelivery=api;
 })(typeof window==='undefined'?globalThis:window);

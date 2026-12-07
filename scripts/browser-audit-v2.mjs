@@ -60,14 +60,6 @@ try{
       if(await page.getByText(/Be Ready Pueblo|Pueblo Community College/i).count())issues.push('unrelated-initiative-in-aspen-research');
     }
     if(r.name==="home"){
-      const primary=page.locator("#home-subjects .qp-primary-subject");
-      assert.equal(await primary.count(),10,"Ten public subjects");
-      assert.equal(await page.locator("#home-subjects .qp-primary-subject:visible").count(),10,"All primary subjects visible before opening archive");
-      assert(await page.locator("#home-question").isVisible(),"Direct public question");
-      const archive=page.locator("#more-research");
-      assert.equal(await archive.evaluate(el=>el.open),false,"Advanced archive starts closed");
-      await archive.locator(":scope > summary").click();
-      assert(await archive.evaluate(el=>el.open),"Advanced archive can be opened");
       const featureLayout=await page.locator('#explore .featured-entry a.story-entry').evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return {width:b.width,body:t.width,left:t.left,right:t.right,cl:c.getBoundingClientRect().left,cr:c.getBoundingClientRect().right};}));
       if(featureLayout.some(c=>c.body<c.width*.55||c.left<c.cl-2||c.right>c.cr+2))issues.push('featured-tile-copy-squeezed-or-clipped');
       const count=await page.locator("[data-entry-card]").count();
@@ -235,9 +227,7 @@ try{
        if(!await page.getByRole('heading',{name:'What Q Pueblo knows'}).count())issues.push('direct-answer-before-records-missing');
        await input.fill('zzzzzzzzzzzzzzzzzz');
        await page.getByRole('button',{name:'Find answers',exact:true}).click();
-       if(await page.locator('#library-results > :not(.qp-no-match-navigation), #library-results .direct-answer').count())issues.push('archive-search-fabricated-match');
-       const fallback=page.locator('#library-results > .qp-no-match-navigation');
-       if(await fallback.count()!==1||await fallback.locator('a').count()!==5||!(await fallback.innerText()).includes('No exact answer is established'))issues.push('archive-no-match-navigation-missing');
+       if(await page.locator('#library-results a').count())issues.push('archive-search-fabricated-match');
        if(!(await page.locator('#library-status').textContent()).includes('No close match'))issues.push('archive-no-match-status');
      }
      if(r.name==="economy"){

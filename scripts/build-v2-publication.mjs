@@ -218,9 +218,6 @@ for(const row of inv.rows.filter(r=>r.route!=='404.html')){
 const dataCenterRoute='v2/research/data-centers-2026-11-30.html';
 const dataCenterHtml=read(dataCenterRoute);
 documents.push({id:'route:'+dataCenterRoute,title:'When the cloud comes to Pueblo',url:'/'+dataCenterRoute,collections:['pages','living'],edition:'2026-11-30',editionMeaning:'Dated preliminary research',status:'Proposal and public-value analysis; not a project approval',recordIds:[],text:text(dataCenterHtml),input:dataCenterRoute,inputSHA256:hash(dataCenterHtml)});
-const technologyRoute='v2/research/public-technology-observatory-2026-12-05.html';
-const technologyHtml=read(technologyRoute);
-documents.push({id:'route:'+technologyRoute,title:'The Invisible Systems of Pueblo',url:'/'+technologyRoute,collections:['pages','living'],edition:'2026-12-05',editionMeaning:'Dated preliminary research',status:'Source-linked provisional inventory; not a complete audit',recordIds:[],text:text(technologyHtml),input:technologyRoute,inputSHA256:hash(technologyHtml)});
 for(const issue of issues)documents.push({id:issue.id,title:issue.title,url:issueURL(issue.slug),collections:['current'],edition:issue.asOf,editionMeaning:'Research edition',status:issue.stateLabel,recordIds:[issue.id],text:issueSearchText(issue),input:'v2/now-2027.json'});
 for(const s of subjects)documents.push({id:'subject:'+s.slug,title:s.title,url:subjectURL(s.slug),collections:['subjects'],edition:watch.asOf,editionMeaning:'Guide edition',status:'Educational subject guide',recordIds:['subject:'+s.slug],text:subjectSearchText(s),input:'v2/subjects.v1.json'});
 for(const i of historical.issues)documents.push({id:'historical:'+i.id,title:i.title,url:'/v2/record.html?id='+encodeURIComponent('historical:'+i.id),collections:['historical'],edition:i.lastReviewed||null,editionMeaning:'Historical recorded review; not fresh verification',status:i.status,recordIds:['historical:'+i.id],text:[i.domain,i.category,i.geography,...(i.availableSourceUrls||[])].join(' '),input:inv.registers.historical});
@@ -356,15 +353,11 @@ put('v2/research/municipal-jail-2026-11-24.html',read('v2/research/municipal-jai
 put('v2/research/data-centers-2026-11-30.html',read('v2/research/data-centers-2026-11-30.html'));
 // The Aspen Acres investigation is a standalone historical feature, not a subject entrance.
 put('v2/research/aspen-acres.html',read('v2/research/aspen-acres.html'));
-// Register the public community directory, distinct from the research subject tile set.
-put('v2/community-life.html',read('v2/community-life.html'));
-put('v2/research/public-technology-observatory-2026-12-05.html',read('v2/research/public-technology-observatory-2026-12-05.html'));
-put('v2/community-stories.html',read('v2/community-stories.html'));
 // Include every generated read in the sitemap without altering legacy entries.
 let sitemap=read('sitemap.xml').replace(/<url><loc>https:\/\/qpueblo\.pages\.dev\/v2[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>\s*/g,'');
 const southPueblo={route:'v2/research/south-pueblo-traffic-2026.html',lastmod:load('v2/data/qp-south-pueblo-traffic-2026-11-23.json').effective_as_of};
 if(!fs.existsSync(path.join(root,southPueblo.route)))throw Error('Missing declared South Pueblo case');
-sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+(route==='v2/community-stories.html'?'2026-12-06':route==='v2/research/public-technology-observatory-2026-12-05.html'?'2026-12-05':route==='v2/community-life.html'?'2026-12-03':route==='v2/regional-pulse-2026-11-27.html'?'2026-11-27':route==='v2/research/aspen-acres.html'?'2026-11-25':route==='v2/council-watch-2026-11-23.html'||route==='v2/research/project-falcon-2026-11-24.html'||route==='v2/research/municipal-jail-2026-11-24.html'?'2026-11-24':watch.asOf)+'</lastmod></url>').concat('<url><loc>https://qpueblo.pages.dev/'+southPueblo.route+'</loc><lastmod>'+southPueblo.lastmod+'</lastmod></url>').concat('<url><loc>https://qpueblo.pages.dev/v2/research/pueblo-living-heritage-2026-12-03.html</loc><lastmod>2026-12-03</lastmod></url>').join('\n')+'\n</urlset>');
+sitemap=sitemap.replace('</urlset>',[...outputs.keys()].filter(p=>p.endsWith('.html')).map(route=>'<url><loc>https://qpueblo.pages.dev/'+route+'</loc><lastmod>'+(route==='v2/regional-pulse-2026-11-27.html'?'2026-11-27':route==='v2/research/aspen-acres.html'?'2026-11-25':route==='v2/council-watch-2026-11-23.html'||route==='v2/research/project-falcon-2026-11-24.html'||route==='v2/research/municipal-jail-2026-11-24.html'?'2026-11-24':watch.asOf)+'</lastmod></url>').concat('<url><loc>https://qpueblo.pages.dev/'+southPueblo.route+'</loc><lastmod>'+southPueblo.lastmod+'</lastmod></url>').join('\n')+'\n</urlset>');
 put('sitemap.xml',sitemap);
 const manifest={schema:'qp.v2.publication-build.v1',asOf:watch.asOf,automaticPublication:false,humanEditorialApproval:'PENDING',engineeringBuild:'STATIC_REVIEW_CANDIDATE',generatedReadingPages:subjects.length,topTenSummaries:issues.length,searchEntries:documents.length,counts:inv.counts,collectionBoundary:index.countBoundary,generatedFiles:[...outputs].filter(([p])=>p!=='sitemap.xml').map(([file,content])=>({file,sha256:hash(content)}))};
 put('v2/publication-build.v1.json',JSON.stringify(manifest,null,2)+'\n');

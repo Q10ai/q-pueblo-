@@ -52,12 +52,6 @@
       "name": "Knowledge library",
       "url": "https://qpueblo.pages.dev/v2/library.html",
       "description": "Find dated public research by subject."
-    },
-    {
-      "id": "regional-commerce",
-      "name": "Regional commerce and business resources",
-      "url": "https://qpueblo.pages.dev/v2/regional-commerce.html",
-      "description": "Source-linked chambers, economic development programs, comparative research and disclosure sources."
     }
   ],
   "locationResources": [

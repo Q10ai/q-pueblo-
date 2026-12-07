@@ -1,6 +1,6 @@
 {
   "schema": "qp.v2.2027-now.v1",
-  "asOf": "2026-12-04",
+  "asOf": "2026-11-21",
   "status": "MANUALLY_CURATED_SOURCE_BOUND",
   "scope": "Regional Pueblo macro-to-micro impact watch. Not an autonomous incident feed or an official alert service.",
   "ordering": "Editorial Top 10 for current regional relevance, not measured popularity. Consider potential human/service impact, decision urgency, breadth of affected Pueblo communities and availability of dated source records. Placement is editorial and subject to human review; it is not a quantified score.",
@@ -617,174 +617,6 @@
       "researchRoute": "/v2/research/data-centers-2026-11-30.html"
     },
     {
-      "id": "qp:change:sheriff-staffing-2027",
-      "slug": "sheriff-staffing-2027",
-      "priority": 4,
-      "category": "Public safety and workforce",
-      "jurisdiction": "Pueblo County",
-      "state": "REPORTED_PROPOSED_CUTS",
-      "stateLabel": "Layoffs reported · budget adoption pending",
-      "asOf": "2026-12-04",
-      "effectiveAt": "2027",
-      "decisionAt": "2026-12-10",
-      "reviewDue": "2026-12-10",
-      "subjects": [
-        "safety",
-        "money",
-        "governance",
-        "economy",
-        "law"
-      ],
-      "title": "County debt, layoffs and public safety",
-      "lead": "County commissioners confirmed layoffs; the sheriff union reports 22 targeted posts and a $1.775M concession offer plus a $1.48M framework. The preliminary county budget, credit downgrade and detention capacity need joint scrutiny.",
-      "whoDecides": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
-      "timeline": "A November 18, 2026 news report reproduces Sheriff Lucero's warning and describes county requests for budget reductions. Decisions for 2027 remain under consideration. December 3–4: union reports targeted positions and offers alternatives; commissioners confirm cuts. December 10: scheduled budget adoption hearing.",
-      "sources": [
-        {
-          "publisher": "KRDO13",
-          "title": "November 18 reporting with sheriff's message and official/union responses",
-          "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/"
-        },
-        {
-          "publisher": "Pueblo County",
-          "title": "County 2027 preliminary budget and budget calendar",
-          "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget"
-        },
-        {
-          "publisher": "Pueblo County",
-          "title": "Board of County Commissioners: statutory budgeting responsibility",
-          "url": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners"
-        },
-        {
-          "publisher": "KRDO",
-          "title": "December 3 union report",
-          "url": "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/"
-        },
-        {
-          "publisher": "KKTV",
-          "title": "December 4 concessions proposal",
-          "url": "https://www.kktv.com/news/pueblo-county-police-union-offers-1-775m-in-concessions-to-save-22-deputy-jobs"
-        },
-        {
-          "publisher": "KOAA",
-          "title": "December 4 county confirmation",
-          "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-faces-nearly-10-million-budget-shortfall-commissioners-announce-layoffs-and-spending-cuts"
-        },
-        {
-          "publisher": "The Bond Buyer",
-          "title": "November 25 credit downgrade report",
-          "url": "https://www.bondbuyer.com/news/s-p-downgrades-colorado-county-in-wake-of-late-default-notice"
-        }
-      ],
-      "story": [
-        "Pueblo County is preparing a difficult 2027 budget. On November 18, KRDO reported that Sheriff Dave Lucero had warned Sheriff's Office employees about possible layoffs. His message said decisions about numbers and types of positions were still being evaluated. Labor representatives challenged the proposed reductions, while county commissioners explained why they believed cost controls were necessary.",
-        "The question is not just how much a proposed budget line changes. Sheriff's Office services include patrol, investigations and detention responsibilities, and positions may require specialized training. A reduction in spending does not automatically prove a reduction in public safety; demonstrating effects would require the adopted budget, the staffing plan, actual service data and lawful employment decisions.",
-        "The Sheriff's Office also faces a leadership transition. KOS should follow the incoming administration's decisions, exact adopted appropriations, the distinction between vacant positions and employees being laid off, labor/contract rights and any measured changes to staffing or service delivery. Possible payroll concerns or future response impacts are not confirmed outcomes.",
-        "December 4: commissioners confirmed layoffs; union reports 22 targeted active posts and proposes alternatives. The preliminary sheriff target is $4.89M; the countywide target is $9.81M. The Bond Buyer reported a November 24 downgrade to BBB, negative outlook, after delayed disclosure of short-lived debt payment defaults. Neither a downgrade nor a deficit proves insolvency.",
-        "December 4 community perspectives amendment: residents raise taxes, debt, capital projects, pay, safety, revenue diversification and access to evidence. Supplied screenshots are a partial qualitative source, not a poll. Read the linked investigation for evidence and open questions."
-      ],
-      "impact": [
-        [
-          "Federal",
-          "Federal labor and funding conditions may apply to particular positions or programs, if identified.",
-          "TO_MONITOR"
-        ],
-        [
-          "Colorado",
-          "State duties, jail standards and legal employment requirements continue regardless of local funding choices.",
-          "CONFIRMED_SCOPE"
-        ],
-        [
-          "Regional",
-          "Patrol and detention functions affect unincorporated county communities and wider criminal-justice partners.",
-          "CONFIRMED_SCOPE"
-        ],
-        [
-          "City & county",
-          "Commissioners set appropriations; Sheriff's Office leadership evaluates lawful staffing and service plans.",
-          "CONFIRMED_SCOPE"
-        ],
-        [
-          "Neighborhood",
-          "Changes in patrol availability or response require actual operational and geographic measurements.",
-          "TO_MONITOR"
-        ],
-        [
-          "Household",
-          "Employee livelihoods and public service accessibility may be affected if reductions occur, but decisions remain pending.",
-          "PROPOSAL"
-        ]
-      ],
-      "follow": [
-        "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
-        "Track documented staffing actions, union responses, due process and leadership transition.",
-        "Measure actual service and safety effects with comparable data rather than projected claims.",
-        "Obtain debt disclosures and payment records; reconcile the union offer against the full target.",
-        "Trace community questions to original records and compare competing explanations without presuming misconduct."
-      ],
-      "risks": [
-        "Potential layoffs can be inaccurately reported as already finalized.",
-        "Budget targets, department reductions and actual eliminated positions are different measures.",
-        "An institution's budget dispute must not become a presumption of misconduct."
-      ],
-      "provenance": "Dated journalistic reporting reproducing a sheriff email and statements, cross-referenced with County official budget and authority materials. No personnel files accessed. December 4 attributed reports and linked fiscal research amendment.",
-      "identityClass": "EDITORIAL_WATCH_KEY_NOT_CANONICAL_ISSUE_ID",
-      "relatedWatchKeys": [
-        "county-budget-2027",
-        "city-budget-2027"
-      ],
-      "leap": {
-        "schema": "qp.kos.leap-feature.v1",
-        "epistemicStatus": "ANALYTICAL_POSSIBILITIES_NOT_OFFICIAL_PROPOSALS",
-        "purpose": "Reasonable pathways worth comparing, not predicted outcomes or an institution's adopted plan.",
-        "possiblePaths": [
-          {
-            "optionKey": "sheriff-staffing-2027-path-1",
-            "title": "Evaluate essential functions before staffing decisions",
-            "mechanism": "Leadership could test staffing plans against legally required detention and response functions and documented workload.",
-            "potentialBenefit": "Makes operational consequences visible before irreversible changes.",
-            "potentialDownside": "May limit the immediate savings available.",
-            "risk": "Rushed staffing changes could affect worker safety and training coverage.",
-            "needs": "Current staffing data, legal responsibilities, union rights, service measures and costs.",
-            "decisionAuthority": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
-            "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
-          },
-          {
-            "optionKey": "sheriff-staffing-2027-path-2",
-            "title": "Compare alternative cost-reduction paths",
-            "mechanism": "County and Sheriff's Office decision-makers could compare lawful non-personnel savings, vacancy management and phased actions where feasible.",
-            "potentialBenefit": "May widen the range of choices beyond one personnel target.",
-            "potentialDownside": "Not all alternatives will produce sufficient or timely savings.",
-            "risk": "Projected savings could be overstated without verified figures.",
-            "needs": "Actual spending, contract obligations, position types and written budget authority.",
-            "decisionAuthority": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
-            "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
-          }
-        ],
-        "nextVerification": [
-          "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
-          "Track documented staffing actions, union responses, due process and leadership transition.",
-          "Measure actual service and safety effects with comparable data rather than projected claims."
-        ],
-        "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
-        "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
-        "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
-      },
-      "publicAnswer": {
-        "answer": "County commissioners confirmed layoffs; the sheriff union reports 22 targeted posts and a $1.775M concession offer plus a $1.48M framework. The preliminary county budget, credit downgrade and detention capacity need joint scrutiny.",
-        "facts": [
-          "Commissioners confirmed layoffs December 4.",
-          "The union reports 22 targeted posts; concessions are not realized savings.",
-          "The preliminary countywide reduction target is $9.81M."
-        ],
-        "impact": "Staffing changes could affect patrol, detention, investigations, and employees, depending on the final plan.",
-        "unknown": "Final countywide counts, adopted appropriations, signed labor agreement, current debt balance and service impacts remain open.",
-        "edition": "2026-12-04",
-        "sourceBasis": "DATED_ORIGINAL_BUDGET_AND_ATTRIBUTED_REPORTING"
-      },
-      "researchRoute": "/v2/research/county-fiscal-workforce-2026-12-04.html"
-    },
-    {
       "id": "qp:change:county-budget-2027",
       "slug": "county-budget-2027",
       "priority": 3,
@@ -823,8 +655,7 @@
       "story": [
         "Pueblo County's 2027 budget determines how county government plans to fund departments, employees, services and capital responsibilities. The County has published a preliminary budget, a meeting calendar and financial-outlook materials. A preliminary budget communicates proposed priorities; it is not proof that every line item has been finally adopted, contracted or spent.",
         "The important research question is not only which totals went up or down. KOS must connect the County's proposed figures with the responsible departments, legal obligations, grants and payments, staffing assumptions, and the services people actually receive. A reduction proposed for one office may have a different effect from the same nominal reduction in another service.",
-        "Residents need to know when commissioners decide, which appropriations are final, how changes compare with previous years and which consequences are directly supported by official records. Neighborhood and household impacts should not be asserted until affected services, locations or populations can be identified from evidence.",
-        "December 4 community perspectives amendment: residents raise taxes, debt, capital projects, pay, safety, revenue diversification and access to evidence. Supplied screenshots are a partial qualitative source, not a poll. Read the linked investigation for evidence and open questions."
+        "Residents need to know when commissioners decide, which appropriations are final, how changes compare with previous years and which consequences are directly supported by official records. Neighborhood and household impacts should not be asserted until affected services, locations or populations can be identified from evidence."
       ],
       "impact": [
         [
@@ -861,8 +692,7 @@
       "follow": [
         "Track preliminary versus adopted budgets and later amendments.",
         "Crosswalk each material change to department, program, fund, contract and payment stage.",
-        "Monitor countywide services, employee impacts and capital maintenance without inventing neighborhood effects.",
-        "Trace community questions to original records and compare competing explanations without presuming misconduct."
+        "Monitor countywide services, employee impacts and capital maintenance without inventing neighborhood effects."
       ],
       "risks": [
         "Proposed cuts may be presented as completed layoffs or service closures.",
@@ -923,8 +753,7 @@
         "unknown": "Final approved figures and specific neighborhood or household effects are not established in the preliminary edition.",
         "edition": "2026-11-21",
         "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
-      },
-      "researchRoute": "/v2/research/county-fiscal-workforce-2026-12-04.html"
+      }
     },
     {
       "id": "qp:change:city-budget-2027",
@@ -1067,10 +896,10 @@
       "jurisdiction": "Colorado PUC / Southern Colorado",
       "state": "REGULATORY_PROPOSAL",
       "stateLabel": "Rate proposal · decision pending",
-      "asOf": "2026-12-04",
+      "asOf": "2026-11-21",
       "effectiveAt": null,
       "decisionAt": "2027-Q2-expected",
-      "reviewDue": "2026-12-11",
+      "reviewDue": "2026-12-03",
       "subjects": [
         "energy",
         "money",
@@ -1079,9 +908,9 @@
         "economy"
       ],
       "title": "Black Hills electric rates: hearing now, 2027 decision ahead",
-      "lead": "Residents opposed the pending Black Hills electric rate request at the December 2 hearing. Regulators have not established a final new tariff in the records reviewed. A temporary credit reduces the illustrative 14.7% residential increase to 8.8%.",
+      "lead": "Black Hills has requested a rate change; the Colorado PUC has not made its final decision. Pueblo residents have a public comment opportunity December 2.",
       "whoDecides": "The Colorado Public Utilities Commission decides whether to approve proposed rates. Black Hills Energy is the applicant; customers and other parties may comment.",
-      "timeline": "June 12 filing; October 26 Council opposition; December 2 Pueblo hearing drew opposition; January 19, 2027 virtual public comment reported, subject to confirmation. Applicant requests March 2027; PUC targets spring 2027. Final order and effective date remain unverified.",
+      "timeline": "Pueblo public-comment hearing: December 2, 2026, 4:30–6:30 p.m., Barkman Branch Library. The City's PUC notice expects a decision in the second quarter of 2027. Black Hills had requested a March 2027 start; this timing difference needs continued checking.",
       "sources": [
         {
           "publisher": "City of Pueblo / Colorado PUC notice",
@@ -1092,49 +921,12 @@
           "publisher": "Black Hills Energy",
           "title": "2026 Colorado electric rate review and proposed bill effects",
           "url": "https://blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review"
-        },
-        {
-          "publisher": "Colorado PUC",
-          "title": "Regulator summary of rate request and proposed credits",
-          "url": "https://content.govdelivery.com/accounts/CODORA/bulletins/423911b"
-        },
-        {
-          "publisher": "KOAA",
-          "title": "December 2 Pueblo public hearing coverage",
-          "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/colorado-regulators-hear-public-pushback-on-black-hills-energys-proposed-8-8-rate-hike"
-        },
-        {
-          "publisher": "City of Pueblo / GDS",
-          "title": "2025 initial feasibility report",
-          "url": "https://www.pueblo.us/DocumentCenter/View/38195/City-of-Pueblo-CO---Initial-Feasibility-Report"
-        },
-        {
-          "publisher": "Brattle for Black Hills",
-          "title": "2025 preliminary feasibility report",
-          "url": "https://www.brattle.com/wp-content/uploads/2025/03/Preliminary-Feasibility-Study.pdf"
-        },
-        {
-          "publisher": "SEC",
-          "title": "November 2026 merger closing filing",
-          "url": "https://www.sec.gov/Archives/edgar/data/1130464/000110465926127601/tm2629827d1_8k.htm"
-        },
-        {
-          "publisher": "EIA",
-          "title": "2025 average state electricity price",
-          "url": "https://www.eia.gov/electricity/Annual/secrev-map.php"
-        },
-        {
-          "publisher": "StatNorth",
-          "title": "Utility-level EIA-derived 2025 average price",
-          "url": "https://energy.statnorth.us/utilities/black-hills-colorado-electric-llc-56146"
         }
       ],
       "story": [
         "Black Hills Energy has asked Colorado regulators to approve additional electric revenue for its Southern Colorado service area. The company says it is seeking to recover investments in electric infrastructure and operating costs. The Colorado Public Utilities Commission must review the request; a filing is not an approved customer bill.",
         "Black Hills describes a proposed average residential increase of $10.90 per month, or 8.8 percent, with a temporary customer-refund proposal affecting the bill calculation. Actual outcomes depend on the PUC decision, the tariff structure and a household's usage. The City posted a PUC notice inviting residents to comment in Pueblo on December 2.",
-        "Two published timelines need to be kept distinct: the utility requested a March 2027 effective date, while the City's notice says the PUC expects a final decision during the second quarter of 2027. KOS should follow the official docket and final tariff before saying which rate or effective date is established.",
-        "The December 2 hearing drew public opposition, including supplied testimony calling for examination of lower existing rates. Attendance estimate and petition are unverified; comments are not representative survey results. The 2025 utility-level EIA derivative reports 18.71 cents/kWh residential average versus 15.69 cents statewide; compare matched tariffs, not just averages.",
-        "The 2025 city-commissioned GDS study and utility-commissioned Brattle study both find major city-only financial barriers under different assumptions; acquisition-related estimates are $383–503M in 2030 dollars and roughly $1.01B in 2032 dollars respectively. Regional options require new evidence. November 13 SEC filing confirms the Black Hills–NorthWestern merger closed and the former Black Hills parent became Bright Horizon Energy."
+        "Two published timelines need to be kept distinct: the utility requested a March 2027 effective date, while the City's notice says the PUC expects a final decision during the second quarter of 2027. KOS should follow the official docket and final tariff before saying which rate or effective date is established."
       ],
       "impact": [
         [
@@ -1169,23 +961,20 @@
         ]
       ],
       "follow": [
-        "Retrieve official hearing transcript and verify January 19 virtual hearing.",
-        "Track proceeding 26AL-0232E and final order, effective tariffs and refund ledger.",
-        "Reconcile raw EIA data, matched tariffs and hardship outcomes.",
-        "Reconcile city and utility feasibility study scopes; obtain updated regional supply, engineering and financing inputs.",
-        "Retrieve primary campaign finance, merger conditions and affiliate allocation evidence."
+        "Check the December 2 Pueblo public-comment hearing and official proceeding 26AL-0232E.",
+        "Track the PUC's final decision, approved tariff and effective date.",
+        "Compare actual billing classes, low-income assistance proposals and delivered infrastructure outcomes."
       ],
       "risks": [
         "Proposed average bill figures can be mistaken for approved individual bills.",
         "Conflicting expected decision dates require explicit reconciliation."
       ],
-      "provenance": "December 4 regulator summary, applicant page, local hearing reporting, SEC and commissioned studies, EIA aggregate and utility derivative; community testimony kept separate.",
+      "provenance": "Utility applicant explanation and City-posted PUC notice, with proposal status retained.",
       "identityClass": "EDITORIAL_WATCH_KEY_NOT_CANONICAL_ISSUE_ID",
       "relatedWatchKeys": [
         "city-budget-2027",
         "pueblo-west-infrastructure-2027",
-        "regional-jobs-coordination-2027",
-        "county-budget-2027"
+        "regional-jobs-coordination-2027"
       ],
       "leap": {
         "schema": "qp.kos.leap-feature.v1",
@@ -1213,44 +1002,29 @@
             "needs": "Verified cost of service, actual assets and legally permitted rate options.",
             "decisionAuthority": "The Colorado Public Utilities Commission decides whether to approve proposed rates. Black Hills Energy is the applicant; customers and other parties may comment.",
             "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
-          },
-          {
-            "optionKey": "energy-rate-2027-path-3",
-            "title": "Reassess regional ownership and supply pathways",
-            "mechanism": "Compare joint purchasing, distributed resources, municipal or cooperative options and the incumbent using equal reliability and lifecycle costs.",
-            "potentialBenefit": "May identify options not covered by city-only studies.",
-            "potentialDownside": "Debt, legal, integration and staffing costs could outweigh savings.",
-            "risk": "A generation technology alone does not replace distribution infrastructure.",
-            "needs": "Verified asset inventory, procurement bids, hourly loads, reliability and lifecycle model, financing and public authority.",
-            "decisionAuthority": "Relevant public authorities, regulators and residents within lawful roles.",
-            "sourceBound": "GDS suggests exploring regional alternatives; no new feasibility finding."
           }
         ],
         "nextVerification": [
-          "Retrieve official hearing transcript and verify January 19 virtual hearing.",
-          "Track proceeding 26AL-0232E and final order, effective tariffs and refund ledger.",
-          "Reconcile raw EIA data, matched tariffs and hardship outcomes.",
-          "Reconcile city and utility feasibility study scopes; obtain updated regional supply, engineering and financing inputs.",
-          "Retrieve primary campaign finance, merger conditions and affiliate allocation evidence."
+          "Check the December 2 Pueblo public-comment hearing and official proceeding 26AL-0232E.",
+          "Track the PUC's final decision, approved tariff and effective date.",
+          "Compare actual billing classes, low-income assistance proposals and delivered infrastructure outcomes."
         ],
         "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
         "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
       "publicAnswer": {
-        "answer": "The pending rate request is $26.7M annual base revenue. The illustrative residential increase is 14.7% before the temporary credit and 8.8% after; no final tariff established in the reviewed record.",
+        "answer": "Black Hills Energy requested an increase in electric rates; it was not a final approved bill in the November 21 source edition. Its proposal described an average residential increase of $10.90 per month, or 8.8%. Individual bills could differ.",
         "facts": [
-          "December 2 hearing drew public opposition.",
-          "The credit is proposed for two years, not permanent rate relief.",
-          "The 2025 city-only studies identified major financing obstacles under different assumptions.",
-          "The corporate merger closed November 13, 2026."
+          "The Colorado Public Utilities Commission reviews the proposed rate.",
+          "A Pueblo public-comment hearing was scheduled for December 2, 2026.",
+          "The company's requested start date differs from the City's published expected decision period."
         ],
-        "impact": "Actual bills depend on approved rates, class and usage. Compare household energy burden, industrial costs and reliability.",
-        "unknown": "Final order, cost prudence, transcript, petition, audited local impacts and updated alternative feasibility remain open.",
-        "edition": "2026-12-04",
-        "sourceBasis": "DATED_SOURCE_SYNTHESIS_REVIEW_CANDIDATE"
-      },
-      "researchRoute": "/v2/research/black-hills-energy-2026-12-04.html"
+        "impact": "An approved increase could raise electric costs for some Pueblo households.",
+        "unknown": "The final rate, effective date, and amount for a particular home were not decided in the cited edition.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
+      }
     },
     {
       "id": "qp:change:medicaid-2027",
@@ -1389,6 +1163,149 @@
         ],
         "impact": "Affected Pueblo residents may need to respond to eligibility and renewal notices.",
         "unknown": "An individual's eligibility and the number of affected Pueblo residents cannot be determined from general state guidance.",
+        "edition": "2026-11-21",
+        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
+      }
+    },
+    {
+      "id": "qp:change:sheriff-staffing-2027",
+      "slug": "sheriff-staffing-2027",
+      "priority": 4,
+      "category": "Public safety and workforce",
+      "jurisdiction": "Pueblo County",
+      "state": "REPORTED_PROPOSED_CUTS",
+      "stateLabel": "Staffing reductions under consideration",
+      "asOf": "2026-11-21",
+      "effectiveAt": "2027",
+      "decisionAt": null,
+      "reviewDue": "2026-12-05",
+      "subjects": [
+        "safety",
+        "money",
+        "governance",
+        "economy",
+        "law"
+      ],
+      "title": "Sheriff's Office staffing: what could change in 2027?",
+      "lead": "The Sheriff's Office has warned employees about possible layoffs amid the County's budget shortfall. Reporting and the sheriff's message distinguish potential reductions from finalized personnel actions.",
+      "whoDecides": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
+      "timeline": "A November 18, 2026 news report reproduces Sheriff Lucero's warning and describes county requests for budget reductions. Decisions for 2027 remain under consideration.",
+      "sources": [
+        {
+          "publisher": "KRDO13",
+          "title": "November 18 reporting with sheriff's message and official/union responses",
+          "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/"
+        },
+        {
+          "publisher": "Pueblo County",
+          "title": "County 2027 preliminary budget and budget calendar",
+          "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget"
+        },
+        {
+          "publisher": "Pueblo County",
+          "title": "Board of County Commissioners: statutory budgeting responsibility",
+          "url": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners"
+        }
+      ],
+      "story": [
+        "Pueblo County is preparing a difficult 2027 budget. On November 18, KRDO reported that Sheriff Dave Lucero had warned Sheriff's Office employees about possible layoffs. His message said decisions about numbers and types of positions were still being evaluated. Labor representatives challenged the proposed reductions, while county commissioners explained why they believed cost controls were necessary.",
+        "The question is not just how much a proposed budget line changes. Sheriff's Office services include patrol, investigations and detention responsibilities, and positions may require specialized training. A reduction in spending does not automatically prove a reduction in public safety; demonstrating effects would require the adopted budget, the staffing plan, actual service data and lawful employment decisions.",
+        "The Sheriff's Office also faces a leadership transition. KOS should follow the incoming administration's decisions, exact adopted appropriations, the distinction between vacant positions and employees being laid off, labor/contract rights and any measured changes to staffing or service delivery. Possible payroll concerns or future response impacts are not confirmed outcomes."
+      ],
+      "impact": [
+        [
+          "Federal",
+          "Federal labor and funding conditions may apply to particular positions or programs, if identified.",
+          "TO_MONITOR"
+        ],
+        [
+          "Colorado",
+          "State duties, jail standards and legal employment requirements continue regardless of local funding choices.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "Regional",
+          "Patrol and detention functions affect unincorporated county communities and wider criminal-justice partners.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "City & county",
+          "Commissioners set appropriations; Sheriff's Office leadership evaluates lawful staffing and service plans.",
+          "CONFIRMED_SCOPE"
+        ],
+        [
+          "Neighborhood",
+          "Changes in patrol availability or response require actual operational and geographic measurements.",
+          "TO_MONITOR"
+        ],
+        [
+          "Household",
+          "Employee livelihoods and public service accessibility may be affected if reductions occur, but decisions remain pending.",
+          "PROPOSAL"
+        ]
+      ],
+      "follow": [
+        "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
+        "Track documented staffing actions, union responses, due process and leadership transition.",
+        "Measure actual service and safety effects with comparable data rather than projected claims."
+      ],
+      "risks": [
+        "Potential layoffs can be inaccurately reported as already finalized.",
+        "Budget targets, department reductions and actual eliminated positions are different measures.",
+        "An institution's budget dispute must not become a presumption of misconduct."
+      ],
+      "provenance": "Dated journalistic reporting reproducing a sheriff email and statements, cross-referenced with County official budget and authority materials. No personnel files accessed.",
+      "identityClass": "EDITORIAL_WATCH_KEY_NOT_CANONICAL_ISSUE_ID",
+      "relatedWatchKeys": [
+        "county-budget-2027",
+        "city-budget-2027"
+      ],
+      "leap": {
+        "schema": "qp.kos.leap-feature.v1",
+        "epistemicStatus": "ANALYTICAL_POSSIBILITIES_NOT_OFFICIAL_PROPOSALS",
+        "purpose": "Reasonable pathways worth comparing, not predicted outcomes or an institution's adopted plan.",
+        "possiblePaths": [
+          {
+            "optionKey": "sheriff-staffing-2027-path-1",
+            "title": "Evaluate essential functions before staffing decisions",
+            "mechanism": "Leadership could test staffing plans against legally required detention and response functions and documented workload.",
+            "potentialBenefit": "Makes operational consequences visible before irreversible changes.",
+            "potentialDownside": "May limit the immediate savings available.",
+            "risk": "Rushed staffing changes could affect worker safety and training coverage.",
+            "needs": "Current staffing data, legal responsibilities, union rights, service measures and costs.",
+            "decisionAuthority": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
+            "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
+          },
+          {
+            "optionKey": "sheriff-staffing-2027-path-2",
+            "title": "Compare alternative cost-reduction paths",
+            "mechanism": "County and Sheriff's Office decision-makers could compare lawful non-personnel savings, vacancy management and phased actions where feasible.",
+            "potentialBenefit": "May widen the range of choices beyond one personnel target.",
+            "potentialDownside": "Not all alternatives will produce sufficient or timely savings.",
+            "risk": "Projected savings could be overstated without verified figures.",
+            "needs": "Actual spending, contract obligations, position types and written budget authority.",
+            "decisionAuthority": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
+            "sourceBound": "The current issue's source records ground the setting; this option is a provisional editorial possibility."
+          }
+        ],
+        "nextVerification": [
+          "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
+          "Track documented staffing actions, union responses, due process and leadership transition.",
+          "Measure actual service and safety effects with comparable data rather than projected claims."
+        ],
+        "crossSystem": "Use federal/state/regional/city-neighborhood-household impact layers only where facts support a relation.",
+        "historyAndLearning": "Record the eventual decisions and results so LEAP can compare what was anticipated with what occurred.",
+        "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
+      },
+      "publicAnswer": {
+        "answer": "Pueblo County's sheriff warned employees that job cuts were possible amid budget pressure. The November 18 reporting described possible reductions, not a confirmed final list of layoffs.",
+        "facts": [
+          "A news report reproduced the sheriff's warning to employees.",
+          "Decisions about the number and kinds of positions were still being evaluated.",
+          "A proposed budget cut is not the same as a completed layoff or proven change in public safety."
+        ],
+        "impact": "Staffing changes could affect patrol, detention, investigations, and employees, depending on the final plan.",
+        "unknown": "The final staffing actions and their effects on services were not established in this edition.",
         "edition": "2026-11-21",
         "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
@@ -1874,11 +1791,11 @@
   "featuredIssueIds": [
     "qp:change:public-trust-transition-2027",
     "qp:change:regional-jobs-coordination-2027",
-    "qp:change:sheriff-staffing-2027",
     "qp:change:county-budget-2027",
     "qp:change:city-budget-2027",
     "qp:change:energy-rate-2027",
     "qp:change:medicaid-2027",
+    "qp:change:sheriff-staffing-2027",
     "qp:change:csac-2027",
     "qp:change:pueblo-west-infrastructure-2027",
     "qp:change:ai-records-transition-2027"

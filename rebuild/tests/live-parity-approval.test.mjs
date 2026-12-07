@@ -25,10 +25,3 @@ test('owner provisional publication uses exact packager and rejects pending inte
  assert.equal(resolveLiveApproval([{file:'provisional.json',approval}],SHA).mode,'full-review');
  assert.throws(()=>resolveLiveApproval([{file:'pending.json',approval:{...approval,decision:'PENDING'}}],SHA));
 });
-
-test('owner-directed release resolves without fabricated audit receipts',()=>{
- const approval={schema:'qp.owner-directed-release.v1',commit:SHA,decision:'PUBLISH',target:'qpueblo'};
- assert.equal(resolveLiveApproval([{file:'direct.json',approval}],SHA).mode,'full-review');
- assert.throws(()=>resolveLiveApproval([{file:'pending.json',approval:{...approval,decision:'PENDING'}}],SHA));
- assert.throws(()=>resolveLiveApproval([{file:'other.json',approval:{...approval,target:'other'}}],SHA));
-});

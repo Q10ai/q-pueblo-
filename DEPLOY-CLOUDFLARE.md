@@ -1,10 +1,5 @@
 # Publish Q Pueblo on the existing Cloudflare Pages project
 
-## Current streamlined owner-directed release (December 4, 2026)
-
-The owner may say **publish** once. Add one new immutable `rebuild/approvals/releases/<source SHA>.json` containing `schema: qp.owner-directed-release.v1`, `commit` (exact main source SHA), `decision: PUBLISH`, `publisher`, `approvedAt` and `target: qpueblo`. That single record starts the existing production workflow. No separately created review issue, manually assembled engineering or rollback receipt hashes, individual issue approvals, or independent-audit attestations are required for this path. The workflow automatically captures the actual prior live revision, validates the exact source, packages the allowlisted public site, preserves the protected production environment, compares the live revision again immediately before deployment, and performs exact-byte readback. Historical approval schemas continue to work. Ordinary research commits remain drafts until owner-directed release; research completeness is not a release prerequisite. Only actual unsafe material or failing engineering/security checks should block the affected release; do not misrepresent unverified claims as facts or expose private evidence. The record is authorization, not an independent editorial/privacy audit. All earlier instructions below describing compulsory receipt paperwork apply only to their legacy approval schemas. Release status is reported from actual production readback; Git commits alone are not deployment.
-
-
 Production project: **qpueblo**. Public hostname: **https://qpueblo.pages.dev**.
 Repository: **Q10ai/q-pueblo-**. Keep this project and hostname; do not delete, recreate or attempt to convert the existing direct-upload project to Git integration.
 

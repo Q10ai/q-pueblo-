@@ -17,21 +17,20 @@ export function projectStoryPage(html,route,paper){
  const subject=html.match(/<section class="qp-topic-answer"[^>]*>[\s\S]*?<\/section>/)?.[0];
  if(subject&&/^v2\/kos\/[a-z0-9-]+\.html$/.test(route)){
   if(form)html=html.replace(form,'');
-  html=html.replace(subject,()=>subject.replace('<h2>In brief</h2>','<h2>The story so far</h2>'));
-  if(guidance)html=html.replace('</main>',()=>guidance+'</main>');
+  html=html.replace(subject,()=>subject.replace('<h2>In brief</h2>','<h2>The story so far</h2>').replace(/(<\/p>)/,'$1'+guidance));
   mode='subject-abstract';
  }else if(existing||paper||route==='municipal-jail-community-safety.html'||html.includes('id="qp-available-findings"')||html.includes('id="qp-city-budget-findings"')){
   if(form)html=html.replace(form,'');
-  if(existing){html=html.replace(existing,()=>existing.replace('<section ','<section data-story-abstract="true" '));if(guidance)html=html.replace('</main>',()=>guidance+'</main>');mode='existing-abstract';}
-  else if(paper){html=html.replace(h,()=>h+storyAbstract(paper)+'<div id="qp-complete-research" class="qp-story-start"><h2>Full story</h2></div>');if(guidance)html=html.replace('</main>',()=>guidance+'</main>');mode='authored-abstract';}
+  if(existing){html=html.replace(existing,()=>existing.replace('<section ','<section data-story-abstract="true" ')+guidance);mode='existing-abstract';}
+  else if(paper){html=html.replace(h,()=>h+storyAbstract(paper)+guidance+'<div id="qp-complete-research" class="qp-story-start"><h2>Full story</h2></div>');mode='authored-abstract';}
   else if(route==='municipal-jail-community-safety.html'){
    html=html.replace(h,()=>h+'<section class="qp-story-abstract"><h2>Abstract</h2><p>The proposed municipal jail agreement connects public safety, court access, detention staffing, public spending and treatment. The November 19 paper is historical; the November 24 amendment reports postponement and competing rates. At 30 beds the reported $77.16 and $83.47 daily rates imply $844,902 and $913,996.50 annually at full use. Neither rate is an adopted contract here. The question is whether any option reduces repeat harm while protecting rights and controlling real regional costs.</p><p><a href="'+jailRoute+'">Read the complete updated investigation and cost model</a></p></section>'+jailBaseline+guidance);
    html=foldHistoricalNotes(html).replace('Earlier edition and research notes (historical)','Read the original 40-section paper and historical research notes').replace('0 of 10 selected.','Historical checklist state at the time of publication; no active checklist or submission.');mode='jail-abstract';
   }else{
    const f=html.match(/<section class="qp-knowledge-reading" id="qp-(?:available-findings|city-budget-findings)">[\s\S]*?<\/section>/)?.[0];
-   if(f){if(guidance)html=html.replace('</main>',()=>guidance+'</main>');mode='available-findings';}
+   if(f){html=html.replace(f,()=>f+guidance);mode='available-findings';}
   }
- }else if(form){html=html.replace(form,'').replace('</main>',()=>guidance+'</main>');mode='guided-only';}
+ }else if(form){html=html.replace(form,()=>guidance);mode='guided-only';}
  if(route===jailRoute.slice(1)){html=html.replace('<section id="municipal-jail-update"',()=>jailBaseline+'<section id="municipal-jail-update"');}
  // Translate exact technical phrases for public reading, without changing the underlying authored downloads.
  if(route==='v2/research/regional-information-infrastructure.html'){

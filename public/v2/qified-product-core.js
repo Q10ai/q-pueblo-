@@ -2,7 +2,7 @@
 (function(root){
  'use strict';
  const clean=(s,max=1600)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,max);
- const safe=s=>{if(typeof window!=='undefined'&&window.QPLinkPolicy?.classify(s).status==='block')return false;try{const u=new URL(s,'https://qpueblo.pages.dev');return u.protocol==='https:'&&!u.username&&!u.password&&!/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(u.hostname)&&!/\.(local|internal)$/.test(u.hostname)&&![...u.searchParams.keys()].some(k=>/^(token|key|api_key|secret|password|signature|sig|access_token)$/i.test(k));}catch{return false;}};
+ const safe=s=>{try{const u=new URL(s,'https://qpueblo.pages.dev');return u.protocol==='https:'&&!u.username&&!u.password&&!/^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(u.hostname)&&!/\.(local|internal)$/.test(u.hostname)&&![...u.searchParams.keys()].some(k=>/^(token|key|api_key|secret|password|signature|sig|access_token)$/i.test(k));}catch{return false;}};
  const link=s=>safe(s)?new URL(s,'https://qpueblo.pages.dev').href:'';
 
  // Exact public register identity, not a fuzzy association or a new verification.

@@ -85,10 +85,6 @@
   if(message)message.textContent=matches.length
     ?(matches.length>12?"Showing 12 of "+matches.length+" matching stories. Try a more specific word.":matches.length+" matching Pueblo "+(matches.length===1?"story":"stories")+". Select a topic or use the guided choices.")
     :"No clear match yet. Try a shorter word, another name, or browse the guided choices.";
-  if(!matches.length&&directResults.isConnected){
-   const options=[["/v2/kos/ask.html?q="+encodeURIComponent(input.value.trim().slice(0,180)),"Ask Q"],["/v2/library.html?q="+encodeURIComponent(input.value.trim().slice(0,180)),"Search all research"],["/v2/everyday-resources.html","Community resources"],["#contact-pueblo","Request more information"]];
-   for(const [href,label] of options){const a=document.createElement("a");a.href=href;a.textContent=label;directResults.append(a);}
-  }
  };
  // The release projection moves long keyword strings out of the first HTML response.
  // The existing source/dev build still works with inline keywords. No duplicate fetch.
@@ -115,6 +111,3 @@
 // The primary navigation is authored in HTML. Do not append duplicate search links.
 
 (()=>{const form=document.getElementById("subject-jump-form"),select=document.getElementById("subject-jump");if(!form||!select)return;form.addEventListener("submit",event=>{const route=select.selectedOptions[0]?.dataset.route;if(!route||!/^\/v2\/kos\/[a-z0-9-]+\.html$/.test(route))return;event.preventDefault();location.assign(route);});})();
-
-// Preserve informative artwork fallbacks after dedicated image replacement. Error events do not bubble.
-(()=>{const selector='img.qp-visual-picture,img.qp-news-picture';const failed=img=>{if(img.matches(selector))img.classList.add('qp-art-failed');};document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)failed(e.target);},true);document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement&&e.target.matches(selector))e.target.classList.remove('qp-art-failed');},true);for(const img of document.querySelectorAll(selector))if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))failed(img);})();

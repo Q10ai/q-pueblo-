@@ -96,10 +96,6 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
- 'paper:county-money-ledger-2026-12-05':['money:1','money:5','money:7','governance:2','governance:5','governance:12'],
- 'paper:advance-pueblo-2026-12-03':['economy:7','economy:9','economy:10','economy:11','economy:12','money:4','money:5','money:8','governance:5','governance:8','governance:11','law:5','law:7'],
- 'paper:pueblo-living-heritage-2026-12-03':['history:1','history:2','history:3','history:4','history:5','history:6','culture:1','culture:4','culture:5','places:1','places:4','agriculture:2','agriculture:3','economy:2','education:6','kos:2','kos:4','ai-rights:1'],
- 'paper:universal-ai-safety-2026-12-03':['ai-rights:1','ai-rights:2','ai-rights:3','ai-rights:5','ai-rights:6','ai:2','ai:3','ai:5','ai:8','education:6','safety:5','help:3','kos:2','solutions:6'],
  'paper:regional-service-continuity-2026-12-01':['help:1','help:2','help:3','money:1','money:4','money:5','money:7','governance:5','governance:12','economy:1','education:1','education:4','safety:5','infrastructure:2','ai-rights:1','solutions:2'],
  'paper:regional-drones-2026-12-01':['safety:1','safety:5','safety:6','ai:2','ai:5','ai-rights:1','ai-rights:2','money:1','money:4','money:5','money:9','agriculture:2','agriculture:3','agriculture:6','water:4','environment:2','environment:3','education:4','economy:2','economy:3','infrastructure:2','infrastructure:6'],
  'paper:pueblo-west-finance-october-2026':["money:1","money:5","water:5","governance:12"],
@@ -122,11 +118,8 @@ const authored={
  'paper:library-ai-governed-intelligence':['ai:2','ai:3','ai:4','ai:5','ai:7','ai:8','ai:9','ai-rights:1','ai-rights:2','ai-rights:3','ai-rights:5','ai-rights:6','education:6','governance:5','governance:7','governance:10','kos:2','kos:4','kos:5','solutions:6'],
  'paper:food-water-security-2026':['agriculture:2','agriculture:3','agriculture:4','agriculture:5','water:2','water:4','money:4','economy:10','help:1','safety:5','healthcare:3','infrastructure:6'],
  'paper:county-budget-recovery-2026':['money:1','governance:2'],
- 'paper:black-hills-energy-2026-12-04':['energy:3','energy:4','energy:6','money:2','governance:3','infrastructure:7','economy:7'],
- 'paper:dignity-after-death-2026-12-04':['law:3','law:8','safety:3','governance:2','governance:5','money:5','healthcare:5','help:3','kos:4'],
- 'paper:county-fiscal-workforce-2026-12-04':['money:1','money:5','governance:2','safety:3','law:8'],
  'paper:project-falcon-2026-11-24':['economy:9','money:8','infrastructure:7'],
- 'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5','governance:2','governance:10','healthcare:5','social:3','ai-rights:1'],
+ 'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5'],
  'paper:pueblo-production-falcon-2026':['economy:2','economy:6','agriculture:4'],
  'paper:atlas-visual-intelligence-2026-11-24':['places:4','ai:4','kos:3'],
  'paper:civic-learning-empowerment-2026':['education:6','solutions:6','ai-rights:2','kos:1'],

@@ -16,33 +16,10 @@
   return a;
  };
  const section=(title)=>{const s=el('section'),h=el('h2',title);s.append(h);local.append(s);return s;};
- function renderCrosswalk(){
-  if(!window.QPCrosswalk||!research)return;
-  const result=window.QPCrosswalk.retrieve({question:input.value,documents:research.map(r=>r.doc),indexEdition:crosswalkEdition,limit:1000});
-  if(!result.pilotApplicable)return;
-  const outer=section('Connected research across subjects');
-  outer.append(el('p','Q searches its existing public index for related questions, dates and records. Connections are discovery leads, not proof of a causal relationship or a new fact-check.','micro'));
-  if(result.lanes.some(l=>l.id==='assets'))outer.append(link('/v2/research/public-asset-intelligence-2026-12-04.html','Read the public buildings, taxes and asset lifecycle investigation'));
-  outer.append(el('p','Index edition: '+(result.indexEdition||'unknown')+' · '+result.distinctEligibleRoutes+' distinct eligible routes. Private research, unindexed files and external source contents are not searched.','micro'));
-  for(const lane of result.lanes){
-   if(!lane.candidateCount)continue;
-   const d=el('details');d.append(el('summary',lane.label+' ('+lane.candidateCount+')'));
-   const ul=el('ul');for(const row of lane.records){const li=el('li');li.append(link(row.url,row.title),el('p',(row.edition||'Edition unknown')+' · '+row.status,'micro'));ul.append(li);}d.append(ul);
-   if(lane.omittedCount)d.append(el('p',lane.omittedCount+' additional matches omitted from this bounded display.','micro'));
-   outer.append(d);
-  }
- }
- function renderNextSteps(title='Still looking for an answer?'){
-  const next=section(title);
-  next.append(el('p','Browse another topic, find local resources, build a research prompt, or request more information. A missing record is not a finding.'));
-  const choices=[['/v2/kos/index.html','Browse all topics'],['/v2/everyday-resources.html','Find community resources'],['/v2/library.html','Search the research library'],['/#q10-prompt-builder','Build a reusable research prompt'],['/#contact-pueblo','Request more information or suggest a correction']];
-  const list=el('ul');for(const [url,label] of choices){const li=el('li');li.append(link(url,label));list.append(li);}
-  next.append(list,el('p','No request is sent or stored by these links. Choose what to share; use public information only.','micro'));
- }
  const params=new URLSearchParams(location.search);
  input.value=(params.get('q')||'').slice(0,180);
- let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0,crosswalkEdition=null;
- let productContext=null,recordData={},utm=null,utmSearch=[],answerExtensions={},semanticTopics=[];
+ let research=null,resources=null,categories=null,featured=[],papers=[],ready=false,timer=0;
+ let productContext=null,recordData={},utm=null,utmSearch=[],answerExtensions={};
  const output=$('qified-output'),productStatus=$('qified-status'),copy=$('qified-copy'),save=$('qified-save');
  const nowDay=()=>{
   const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -53,36 +30,6 @@
   const q=input.value.trim().slice(0,180);const originalQuery=q===(params.get('q')||'').trim();const topic=originalQuery?(params.get('topic')||'').slice(0,180):'';
   local.replaceChildren();wide.replaceChildren();
   if(!q){productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}status.textContent='Ask about any Pueblo issue, person, organization, service, or contract.';return;}
-  const exactTopics=(!params.get('record')||!originalQuery)?(window.QPAnswerDelivery?.exactTopicMatches(semanticTopics,q,topic)||[]):[];
-  if(exactTopics.length>1){
-   productContext=null;if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
-   status.textContent='More than one exact topic matches; choose the subject.';
-   const answer=section('Choose the relevant subject');
-   const list=el('ul');for(const row of exactTopics){const item=el('li');item.append(link(row.url,row.title+' — '+row.subject.replace(/-/g,' ')));list.append(item);}answer.append(list);
-   return;
-  }
-  const exactTopic=exactTopics[0];
-  if(exactTopic){
-   productContext=null;
-   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
-   status.textContent='Exact published subject · dated research and guidance.';
-   const answer=section(exactTopic.title);
-   if(exactTopic.relatedReading?.excerpt){answer.append(el('h3','Related published research: '+exactTopic.relatedReading.title),el('p',exactTopic.relatedReading.excerpt),el('p','This is a related dated reading, not a new finding or proof that it answers every aspect of the question.','micro'));}
-   answer.append(el('p',exactTopic.answer),link(exactTopic.url,'Read the matching topic and its source-linked research'));
-   if(exactTopic.practicalRoute)answer.append(el('p','Local services and information:'),link(exactTopic.practicalRoute,'Open the related directory or service guide'));
-   answer.append(el('p','This is topic-specific guidance, not a new verified finding. The linked readings retain their own dates and limitations.'));
-   return;
-  }
-  // A practical directory is a direct answer path; do not rank unrelated civic papers.
-  const direct=(!params.get('record')||!originalQuery)&&window.QPAnswerDelivery?.communityDestination(q,topic);
-  if(direct){
-   productContext=null;
-   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;}
-   status.textContent='Matching local directory · organizer dates and availability may change.';
-   const answer=section(direct.label);
-   answer.append(el('p','Open the relevant Pueblo directory section for local providers, venues and organizer calendars. It is a dated source guide, not a live schedule.'),link(direct.url,'Open '+direct.label),el('p','If your question is about a particular event, check the organizer’s current listing. Q Pueblo does not invent dates or availability.'));
-   return;
-  }
   // Broad news questions are a dated briefing, not a search for an architecture paper.
   if((!params.get('record')||!originalQuery)&&window.QPAnswerDelivery?.isCurrentOverview(q)){
    productContext={question:q,doc:null,related:[],relatedPapers:[],asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:[]};
@@ -117,9 +64,9 @@
   productContext={question:q,doc:first||null,featured:featured.find(x=>x.id===first?.id),record:window.QPQifiedProduct?.recordContext(first,recordData),related,paper:papers.find(p=>p.id===first?.id)||null,relatedPapers,asOf:nowDay(),comparisonPlace:compare.value,sourceLeads:window.QPKOSResearch.rankSources(q,resources,{today:nowDay(),max:7})};
   if(output){output.value='';const readable=$('qified-readable');if(readable)readable.textContent='';copy.disabled=true;save.disabled=true;productStatus.textContent='Assembling the available research…';}
   status.textContent=hits.total?'Found '+hits.total+' related public records. Here are the closest published matches; they may not answer the exact question.':'No close match in our published records. Q Pueblo does not have an established answer yet.';
-  if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';renderNextSteps();return;}
+  if(exactRequested&&!first){status.textContent='This exact public record is unavailable in this edition. No different record was substituted.';return;}
   if(exactRequested)status.textContent=first.id===exact?'Opened the exact published record.':'Opened the exact published record with related published research; index metadata remains distinct.';
-  if(!first){const gap=section('What Q Pueblo can establish');gap.append(el('p','No exact answer is established in the available research. Q Pueblo retains responsibility for researching the gap; the reader does not need to perform the investigation. Live research is not currently enabled.'));const p=el('p');p.append(link('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request further research by email'));gap.append(p,el('p','This opens your email app. Nothing is sent automatically, and your question is not included unless you choose to add it. Share only public information.','micro'));renderMoment(q,null);renderCrosswalk();refreshProduct();renderNextSteps();return;}
+  if(!first){const gap=section('What Q Pueblo can establish');gap.append(el('p','No exact answer is established in the available research. Q Pueblo retains responsibility for researching the gap; the reader does not need to perform the investigation. Live research is not currently enabled.'));const p=el('p');p.append(link('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Request further research by email'));gap.append(p,el('p','This opens your email app. Nothing is sent automatically, and your question is not included unless you choose to add it. Share only public information.','micro'));renderMoment(q,null);refreshProduct();return;}
   const featuredAnswer=featured.find(x=>x.id===first.id);
   const paper=papers.find(x=>x.id===first.id);
   const answer=section('The available answer');
@@ -175,7 +122,7 @@
    for(const row of sourceLeads){const li=el('li');li.append(link(row.url,row.title+' — '+row.publisher,true));ul.append(li);}
    d.append(ul);sec.append(d);
   }
-  renderExtensions(first,seen);renderMoment(q,first);renderCrosswalk();refreshProduct();renderNextSteps();
+  renderExtensions(first,seen);renderMoment(q,first);refreshProduct();
  }
  function renderExtensions(first,seen=new Set()){
   const route=String(first?.url||'').split('#')[0],x=answerExtensions[route];if(!x)return;
@@ -225,13 +172,12 @@
       data[1].schema!=='qp.v2.public-resources-projection.v1'||
       data[2].schema!=='qp.kos.public-search-categories.v1'||!Array.isArray(data[3]?.items))throw Error('Source manifest mismatch');
    const authored=await fetch('/v2/research-papers.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null);
-   papers=authored?.schema==='qp.kos.authored-papers.v1'&&Array.isArray(authored.papers)?authored.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&(/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)||(p.id==='paper:pueblo-economic-heritage-2026-11-30'&&p.url==='/v2/economic-heritage.html')||(p.id==='paper:public-records-access-2026-11-30'&&p.url==='/v2/records-access.html'))&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'):[];
+   papers=authored?.schema==='qp.kos.authored-papers.v1'&&Array.isArray(authored.papers)?authored.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'):[];
    const packetIndex=await fetch("/v2/research/aspen-acres-packets.v1.json",{credentials:"omit"}).then(r=>r.ok?r.json():null).catch(()=>null);
    if(packetIndex?.schema==="qp.aspen.public-packets.v1"&&Array.isArray(packetIndex.papers))papers.push(...packetIndex.papers.filter(p=>/^paper:aspen-[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/aspen-acres\.html#packet-[a-z0-9-]+$/.test(p.url)&&/^\/v2\/research\/aspen-packets\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==="string"&&typeof p.text==="string"));
 
    const recovered=await fetch('/v2/research/knowledge-editions.v1.json',{credentials:'omit'}).then(r=>r.ok?r.json():null).catch(()=>null);
    if(recovered?.schema==='qp.public-knowledge-editions.v1'&&Array.isArray(recovered.papers))papers.push(...recovered.papers.filter(p=>/^paper:(?:canonical|living)-[a-z0-9-]+$/.test(p.id)&&/^\/v2\/kos\/[a-z0-9-]+\.html#knowledge-(?:canonical|living)-[a-z0-9-]+$/.test(p.url)&&/^\/v2\/research\/knowledge-editions\/(?:canonical|living)-[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'));
-   crosswalkEdition=data[0].asOf||null;
    research=window.QPLibrarySearch.prepare([...data[0].documents,...papers.map(p=>({...p,text:p.keywords+' '+p.abstract+' '+p.text}))]);
    resources=data[1].resources.filter(r=>window.QPKOSResearch.safeUri(r.url));
    categories=data[2].categories;featured=data[3].items;
@@ -254,7 +200,6 @@
    const optional=[['historical','/data/q-pueblo-issue-index-2026-11-09.json'],['graph','/data/qp-three-hop-2026-11-13.json'],['subjects','/v2/subjects.v1.json']];
    await Promise.allSettled(optional.map(async ([key,url])=>{const res=await fetch(url,{credentials:'omit'});if(res.ok)recordData[key]=await res.json();}));
    try{const r=await fetch('/v2/research/answer-extensions.v1.json',{credentials:'omit'});if(r.ok){const j=await r.json();if(j.schema==='qp.answer-extensions.v1')answerExtensions=j.routes||{};}}catch{/* optional related information */}
-   try{const r=await fetch('/v2/semantic-topic-index.v1.json',{credentials:'omit'});if(r.ok){const j=await r.json();if(j.schema==='qp.semantic-topic-index.v1'&&Array.isArray(j.topics))semanticTopics=j.topics;}}catch{/* optional exact-topic registry */}
    ready=true;run();
   }catch{status.textContent='Published research is temporarily unavailable. Q Pueblo will not invent an answer.';}
  }

@@ -19,8 +19,6 @@ jobs:
         run: node scripts/civic-source-watch.mjs
       - name: Collect issue, contract and entity source candidates across full public inventory
         run: node scripts/kos-public-evidence-agents.mjs
-      - name: Build dated UTM review candidates from existing source-watch artifact (no publishing)
-        run: node scripts/kos-utm-review-bridge.mjs
       - name: Restore last available feed-watch artifact (daily lane)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,12 +40,6 @@ jobs:
             node scripts/civic-signals/run-feed-watch.mjs --manual
           else
             node scripts/civic-signals/run-feed-watch.mjs
-          fi
-      - name: Summarize due reviews and observed coverage (daily lane, no additional fetch)
-        if: always()
-        run: |
-          if [ "$(date -u +%H)" = 14 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then
-            node scripts/update-review-queue.mjs
           fi
       - name: Preserve source availability and KOS evidence candidates for controlled synthesis
         if: always()

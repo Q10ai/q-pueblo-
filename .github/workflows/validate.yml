@@ -1,29 +1,8 @@
 name: Q-Pueblo Public Beta Validation
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'public/**'
-      - 'scripts/**'
-      - 'rebuild/**'
-      - 'functions/**'
-      - 'docs/**'
-      - 'research/**'
-      - '.github/workflows/**'
-      - '*'
-      - '!rebuild/approvals/**'
   pull_request:
-    paths:
-      - 'public/**'
-      - 'scripts/**'
-      - 'rebuild/**'
-      - 'functions/**'
-      - 'docs/**'
-      - 'research/**'
-      - '.github/workflows/**'
-      - '*'
-      - '!rebuild/approvals/**'
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -102,7 +81,6 @@ jobs:
           node scripts/check-regional-transition.mjs
           node scripts/check-priority-navigation.mjs
           node scripts/check-unified-reconciliation.mjs
-          node scripts/check-ptdio.mjs
           test -s public/site.css
           test -s public/_headers
           grep -q 'Q-PUEBLO' public/index.html

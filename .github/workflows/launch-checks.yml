@@ -1,29 +1,8 @@
 name: Q-Pueblo Launch Candidate Integrity
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - 'public/**'
-      - 'scripts/**'
-      - 'rebuild/**'
-      - 'functions/**'
-      - 'docs/**'
-      - 'research/**'
-      - '.github/workflows/**'
-      - '*'
-      - '!rebuild/approvals/**'
   pull_request:
-    paths:
-      - 'public/**'
-      - 'scripts/**'
-      - 'rebuild/**'
-      - 'functions/**'
-      - 'docs/**'
-      - 'research/**'
-      - '.github/workflows/**'
-      - '*'
-      - '!rebuild/approvals/**'
 permissions:
   contents: read
 jobs:
