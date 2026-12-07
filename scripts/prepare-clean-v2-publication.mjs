@@ -2373,7 +2373,7 @@ for(const route of ['index.html','v2/index.html']){
  let page=read(route);
  const mobile='<source media="(max-width: 760px)" type="image/webp" srcset="/assets/pueblo-riverwalk-hero-mobile.webp">';
  if(!page.includes(mobile))throw Error('Expected mobile banner source '+route);
- page=page.replace(mobile,'<source media="(max-width: 520px)" type="image/jpeg" srcset="/assets/q-pueblo-approved-logo.jpg" width="1536" height="1152">');
+ page=page.replace(mobile,'<source media="(max-width: 760px)" type="image/jpeg" srcset="/assets/q-pueblo-approved-logo.jpg" width="1536" height="1152">');
  // Turn only standalone research entrances into compact reading rows. Primary illustrated subject tiles stay intact.
  page=page.replace(/<section\b[^>]*>/g,tag=>/\bqp-research-feature\b|\bqp-coco-corrected\b|id="public-technology-observatory"/.test(tag)?tag.replace(/class="([^"]*)"/,'class="$1 qp-story-entrance"'):tag);
  page=page.replace(/<details class="qp-feature-related"><summary>About this research &amp; related links<\/summary>([\s\S]*?)<\/details>/g,'<div class="qp-feature-related">$1</div>');
@@ -2396,6 +2396,36 @@ for(const route of ['index.html','v2/index.html']){
  write(route,html);
 }
 write('v2/site.css',read('v2/site.css')+"\n/* Story-first reading layout. Keep square artwork for primary subject grids only. */\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) .qp-restored-feature{display:block;width:100%;min-width:0;padding:0;gap:0}\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) h2:has(>.qp-feature-tile){width:100%;max-width:none;margin:0;font:inherit}\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) .qp-feature-tile{display:grid;grid-template-columns:clamp(88px,16vw,144px) minmax(0,1fr);align-items:center;justify-content:start;gap:.9rem;width:100%;max-width:none;min-height:0;height:auto;aspect-ratio:auto;padding:0;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) .qp-feature-tile::after{display:none;content:none}\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) .qp-feature-tile>.qp-research-picture{position:static;display:block;width:100%;height:auto;max-width:144px;max-height:none;aspect-ratio:1;object-fit:cover;border:1px solid #d3ad70;border-radius:8px;margin:0;z-index:auto;box-sizing:border-box}\n#home #main .qp-story-entrance .qp-feature-label{display:flex;align-items:flex-start;justify-content:center;text-align:left;padding:0;margin:0;gap:.35rem;width:100%;min-width:0}\n#home #main .qp-story-entrance .qp-feature-label>strong{font:700 clamp(1.1rem,2.4vw,1.65rem)/1.23 Georgia,serif;color:#ffe2a4;text-align:left;text-transform:none;text-shadow:none;text-wrap:wrap}\n#home #main .qp-story-entrance .qp-feature-label>span{font:400 .98rem/1.5 system-ui,sans-serif;text-align:left;text-wrap:wrap}\n#home #main .qp-story-entrance .qp-research-copy{width:100%;max-width:none;margin:.55rem 0 0}\n#home #main .qp-story-entrance .qp-feature-related{font-size:1rem;line-height:1.55;text-align:left}\n#home #main .qp-story-entrance .qp-feature-related p{max-width:86ch;margin:.45rem 0}\n#home #main #public-technology-observatory.qp-story-entrance .qp-research-feature{display:block;justify-content:initial}\nmain .change-grid:has(>.change-card:only-child){display:block}\nmain .change-grid>.change-card:only-child{display:block;width:100%;max-width:none;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}\nmain .change-grid>.change-card:only-child p{max-width:86ch;font-size:1rem;line-height:1.65;color:inherit}\n#home #main #q10-services-footer{display:block}\n#home #main #q10-services-footer>#q10-contact.qp-plain-service{display:block;min-height:0;padding:.35rem 0;background:none;border:0;box-shadow:none}\n#home #main #q10-services-footer>#q10-contact.qp-plain-service p{margin:.35rem 0}\n\n");
+// Ensure the specific technology-art rule cannot stretch a compact illustration.
+write('v2/site.css',read('v2/site.css')+'\n#home #main #public-technology-observatory.qp-story-entrance .qp-feature-tile:has(>img.qp-dedicated-art)>.qp-research-picture{height:clamp(88px,16vw,144px);width:100%;aspect-ratio:1;align-self:center;object-fit:cover}\n');
+// Owner-approved homepage order: resident priorities, AI, complete categories, then optional research.
+for(const route of ['index.html','v2/index.html']){
+ let html=read(route);
+ const take=id=>{
+  const matches=[...html.matchAll(/<section\b[^>]*>/g)].filter(m=>m[0].includes('id="'+id+'"'));
+  if(matches.length!==1)throw Error('Expected one homepage section '+id);
+  const start=matches[0].index,tags=/<\/?section\b[^>]*>/g;tags.lastIndex=start;let depth=0,end=-1;
+  for(let m;m=tags.exec(html);){depth+=m[0].startsWith('</')?-1:1;if(depth===0){end=tags.lastIndex;break;}}
+  if(end<0)throw Error('Unclosed homepage section '+id);
+  const result=html.slice(start,end);html=html.slice(0,start)+html.slice(end);return result;
+ };
+ let daily=take('resident-needs'),budget=take('budget-focus'),ai=take('ai-future'),categories=take('home-subjects'),more=take('explore');
+ // Keep every existing priority tile; put immediate resident needs before individual cultural proposals.
+ daily=daily.replace(/(<div class="qp-priority-subjects">)([\s\S]*?)(<\/div>)/,(_,start,body,end)=>{
+  const cards=[...body.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map(m=>m[0]);
+  const order=['/v2/everyday-resources.html','/v2/kos/help.html','/v2/kos/healthcare.html','/v2/kos/economy.html','/v2/kos/safety.html','/v2/kos/energy.html','/v2/kos/infrastructure.html','/v2/cultural-atlas.html','/v2/research/bessemer-creativity-hub.html'];
+  if(cards.length!==order.length||body.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g,'').trim())throw Error('Unexpected resident tile content');
+  const sorted=order.map(href=>{const found=cards.filter(c=>c.includes('href="'+href+'"'));if(found.length!==1)throw Error('Missing resident priority '+href);return found[0]});
+  return start+sorted.join('')+end;
+ });
+ categories=categories.replace('<h2>Get to know Pueblo</h2>','<h2>Explore all Pueblo categories</h2>');
+ const anchor=/<details\b[^>]*id="more-research"[^>]*>/;
+ if(!anchor.test(html))throw Error('Missing optional research disclosure');
+ html=html.replace(anchor,m=>daily+budget+ai+categories+more+m);
+ write(route,html);
+}
+// Prevent a narrow-screen suggestion panel from creating an intrinsic-width overflow.
+write('v2/site.css',read('v2/site.css')+'\n@media(max-width:520px){#home #main .qp-tile-suggestions,#home #main .qp-tile-suggestion-links{width:100%;min-width:0;max-width:100%;box-sizing:border-box}#home #main .qp-tile-suggestion-links{grid-template-columns:minmax(0,1fr)}#home #main .qp-tile-suggestion-links a{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}#home #main .qp-story-entrance .qp-feature-label{min-width:0;overflow-wrap:anywhere}#home #main .qp-story-entrance .qp-feature-label :is(strong,span){min-width:0;max-width:100%;overflow-wrap:anywhere}}\n');
 auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});

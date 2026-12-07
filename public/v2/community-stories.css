@@ -1,6 +1,21 @@
-.qp-primary-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-bottom:1px solid #a27ca9}.qp-primary-subject{min-height:0}#home-subjects .qp-public-subject-grid{display:grid;gap:.9rem;grid-template-columns:repeat(5,minmax(0,1fr))}#more-research>summary{cursor:pointer;font-weight:700}#home-subjects .search button{min-height:44px}@media(max-width:1050px){#home-subjects .qp-public-subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:690px){#home-subjects .qp-public-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:350px){#home-subjects .qp-public-subject-grid{grid-template-columns:1fr}}
+/* Owner-approved primary tile family: one illustrated face, no inset thumbnails. */
+#home-subjects .qp-public-subject-grid{display:grid;grid-template-columns:repeat(var(--qp-art-cols,4),minmax(0,1fr));gap:var(--qp-art-gap,.82rem)}
+#home-subjects a.qp-primary-subject{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;aspect-ratio:var(--qp-art-ratio,1/1.04);min-height:var(--qp-art-min,180px);height:auto;min-width:0;box-sizing:border-box;overflow:hidden;border:2px solid #f4ce82;border-radius:var(--qp-art-radius,16px);padding:0;margin:0;background:#15243e;text-decoration:none;color:#fff}
+#home-subjects a.qp-primary-subject>.qp-primary-art{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;max-height:none;min-width:0;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:center;border:0;border-radius:0;margin:0;filter:none}
+#home-subjects a.qp-primary-subject::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 15%,#06102735 34%,#061027c9 67%,#061027fa 100%);pointer-events:none}
+#home-subjects a.qp-primary-subject>.tile-body{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;max-width:none;min-width:0;box-sizing:border-box;margin:auto 0 0;padding:1.1rem .45rem .6rem;gap:.32rem;text-align:center;background:none}
+#home-subjects a.qp-primary-subject .tile-title{font:850 var(--qp-art-title,.97rem)/1.2 system-ui,sans-serif;color:#fff4d9;text-transform:uppercase;text-align:center;text-wrap:balance;text-shadow:0 2px 4px #061027}
+#home-subjects a.qp-primary-subject .tile-description{display:block;font:680 var(--qp-art-question,.82rem)/1.35 system-ui,sans-serif;color:#fff;text-align:center;text-wrap:balance}
+#home-subjects a.qp-primary-subject .tile-link{display:none}
+#home-subjects a.qp-primary-subject:focus-visible{outline:3px solid #fff0a4;outline-offset:3px}
+#home #main #home-subjects{width:var(--qp-frame);max-width:1320px;box-sizing:border-box;padding-inline:0}
+@media(max-width:1000px){#home-subjects{--qp-art-cols:3}}
+@media(max-width:760px){#home-subjects{--qp-art-cols:2;--qp-art-gap:.55rem;--qp-art-min:169px;--qp-art-radius:12px;--qp-art-title:.93rem;--qp-art-question:.76rem}}
+@media(max-width:390px){#home-subjects{--qp-art-title:.82rem;--qp-art-question:.72rem}}
+@media(max-width:340px){#home-subjects a.qp-primary-subject{min-height:180px}}
+#more-research>summary{cursor:pointer;font-weight:700}#home-subjects .search button{min-height:44px}
 
-#more-research{width:100%;max-width:none;box-sizing:border-box;padding-inline:0}#more-research>summary{width:min(100% - 2rem,1210px);margin-inline:auto}#home-subjects .qp-primary-art{object-fit:contain;background:#32244d}#home-subjects .qp-primary-subject{min-width:0}
+#more-research{width:100%;max-width:none;box-sizing:border-box;padding-inline:0}#more-research>summary{width:min(100% - 2rem,1210px);margin-inline:auto}
 
 /* The optional archive is a disclosure, not a second nested content frame. */
 #home #main #more-research{width:100%;max-width:none;padding:0;border:0;margin:1.25rem 0;background:transparent;box-sizing:border-box}
@@ -9,3 +24,9 @@
 #home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected,[aria-label="County financial recovery research"]) .qp-restored-feature h2{display:block;width:calc((100% - (var(--qp-art-cols) - 1)*var(--qp-art-gap))/var(--qp-art-cols));max-width:100%;padding:0;margin:0;min-width:0;box-sizing:border-box}
 #home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected,[aria-label="County financial recovery research"]) .qp-feature-tile{width:100%;max-width:100%;height:auto;aspect-ratio:var(--qp-art-ratio);min-height:var(--qp-art-min);box-sizing:border-box}
 #home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature{height:auto;aspect-ratio:var(--qp-art-ratio);min-height:var(--qp-art-min)}
+
+/* Constrain the primary grid to its actual containing frame, including 320px phones. */
+#home #main #home-subjects .qp-public-subject-grid{width:100%;max-width:100%;min-width:0;box-sizing:border-box;grid-template-columns:repeat(var(--qp-art-cols,4),minmax(0,1fr));margin-inline:0;padding:0}
+#home #main #home-subjects .qp-public-subject-grid>a.qp-primary-subject{width:100%;max-width:100%;min-width:0;min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+#home #main #home-subjects .qp-primary-subject :is(.tile-title,.tile-description){min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+@media(max-width:760px){#home #main #home-subjects .qp-public-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
