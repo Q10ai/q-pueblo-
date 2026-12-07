@@ -1848,3 +1848,9 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home #main #public-technology-observatory .qp-feature-tile:has(>img.qp-dedicated-art)>.qp-research-picture{height:100%;object-fit:cover;object-position:center top}
 /* The approved Atlas includes a baked-in title. Frame the illustration above its printed title and leave the site's caption intact. */
 #home #main .featured-entry>a[href="/v2/maps.html"]:has(>img.qp-dedicated-art)>.art{object-fit:cover;object-position:center top}
+
+/* Top 10 evidence links sit outside the illustrated tile; never nest anchors. */
+#home #main .qp-top10-card{flex-direction:column;align-items:stretch;gap:.35rem}
+#home #main .qp-top10-evidence{font:500 .75rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere;padding:0 .2rem .3rem}
+#home #main .qp-top10-evidence a{text-decoration:underline;text-underline-offset:.15em}
+#home #main .qp-top10-evidence a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
