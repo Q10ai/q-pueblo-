@@ -7,12 +7,18 @@ const browser=await chromium.launch({headless:true});
 try{for(const width of [360,390,768,1440,1920]){
  const page=await browser.newPage({viewport:{width,height:900}});
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
+ const subjects=await page.request.get('http://127.0.0.1:8766/v2/community-stories.html').then(r=>r.text());
+ for(const [id,href] of [['children','/v2/children-families.html'],['health','/v2/people-pets-wellbeing.html'],['growth','/v2/where-pueblo-is-going.html']]){
+  assert.equal(await page.locator('#resident-needs a[href="'+href+'"]').count(),0,'No loose unrelated links in everyday tile section');
+  const match=subjects.match(new RegExp('<section id="'+id+'"[^>]*>[\\s\\S]*?<\\/section>'));assert(match?.[0].includes('href="'+href+'"'),'Correct subject guide: '+id);
+ }
  const archive=page.locator('#more-research');assert.equal(await archive.evaluate(e=>e.open),false);assert.equal(await page.locator('#home-subjects .qp-primary-subject:visible').count(),10);await archive.locator(':scope > summary').click();
  const frame=await page.evaluate(()=>{
   const box=s=>{const e=document.querySelector(s),b=e?.getBoundingClientRect();return b?{x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}:null};
   const img=document.querySelector('.qp-top-masthead img'),banner=box('.qp-top-masthead'),art=box('.qp-top-masthead img');
   return {banner,art,background:getComputedStyle(document.querySelector('.qp-top-masthead'),'::before').backgroundImage,source:img.currentSrc,artFilter:getComputedStyle(img).filter,artMask:getComputedStyle(img).maskImage,naturalRatio:img.naturalWidth/img.naturalHeight,openingBorders:['header.site .nav-inner','.qp-compact-welcome','.qp-first-discovery'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.borderLeftWidth,c.borderRightWidth]}),welcomeText:document.querySelector('.qp-compact-welcome').innerText,welcomeOrder:!!(document.querySelector('.qp-compact-welcome>div').compareDocumentPosition(document.querySelector('.qp-first-discovery'))&Node.DOCUMENT_POSITION_FOLLOWING),nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),welcomeCopy:box('.qp-compact-welcome>div'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
  });
+ assert(frame.naturalRatio>4&&frame.naturalRatio<4.4,'Complete uncropped original panorama, not the clipped mobile asset');
  assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
  assert(frame.banner.h<=Math.max(355,frame.banner.w/frame.naturalRatio+3),'Masthead uses excessive vertical space at '+width+': '+frame.banner.h);
  for(const k of ['banner','nav','welcome','needs','prompt','contacts']){
@@ -91,6 +97,17 @@ try{for(const width of [360,390,768,1440,1920]){
 
 
 
+ // The reported resource article must use its full card width without cropped art or nested gutters.
+ if(width<=760){
+  const resource=await browser.newPage({viewport:{width,height:900}});
+  await resource.goto('http://127.0.0.1:8766/v2/everyday-resources.html',{waitUntil:'networkidle'});
+  const hero=resource.locator('.qp-story-hero[data-qp-illustrated-story]').first();
+  const art=hero.locator(':scope > .qp-story-picture');
+  await art.evaluate(async e=>{await e.decode()});
+  const metrics=await hero.evaluate(e=>{const i=e.querySelector('.qp-story-picture'),h=e.querySelector('.qp-story-heading'),b=e.getBoundingClientRect(),r=i.getBoundingClientRect(),c=h.getBoundingClientRect();return {left:r.left-b.left,right:b.right-r.right,ratio:r.width/r.height,natural:i.naturalWidth/i.naturalHeight,gap:c.top-r.bottom,overflow:document.documentElement.scrollWidth-innerWidth}});
+  assert(metrics.left<=3&&metrics.right<=3&&Math.abs(metrics.ratio-metrics.natural)<.04&&metrics.gap<=3&&metrics.overflow<=3,'Article art must fill mobile frame with no distortion: '+JSON.stringify(metrics));
+  await resource.close();
+ }
  // Confirm the same illustrated entrance treatment on the standalone subject directory.
  const directory=await browser.newPage({viewport:{width,height:900}});
  await directory.goto('http://127.0.0.1:8766/v2/kos/index.html',{waitUntil:'domcontentloaded'});

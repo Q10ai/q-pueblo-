@@ -1222,9 +1222,8 @@ projectSemanticTopicQuality({read,write});
   if(!page.includes('</main>')||page.includes('href="'+href+'"'))throw Error('Whole-child route missing or duplicate '+target);
   // Preserve approved artwork and fixed tile inventory. Add a prominent text entrance before the resource tile family on home.
   if(target==='index.html'||target==='v2/index.html'){
-   const marker=/<section\b[^>]*\bid="resident-needs"[^>]*>[\s\S]*?<\/h2>/;
-   if(!marker.test(page))throw Error('Resident needs homepage anchor missing: '+target);
-   write(target,page.replace(marker,m=>m+'<p class="qp-connected-reading"><strong>Growing Up in Pueblo:</strong> <a href="'+href+'">Find children and family resources, by age or need.</a></p>'));
+   // Homepage uses the established Children & Families subject entrance. Do not insert unrelated links above the everyday tile grid.
+   continue;
   }else write(target,page.replace('</main>',block+'</main>'));
  }
 }
@@ -1505,9 +1504,8 @@ projectSemanticTopicQuality({read,write});
   const note='<p class="qp-connected-reading">'+routes.map(x=>'<a href="/'+x+'">'+(x===pulse?'Where Pueblo Is Going — development and economic signals':'People, Pets &amp; Wellbeing — resources and community health')+'</a>').join(' · ')+'</p>';
   if(routes.some(x=>page.includes('href="/'+x+'"')))throw Error('Duplicate discovery navigation '+target);
   if(target==='index.html'||target==='v2/index.html'){
-   const marker=/<section\b[^>]*\bid="resident-needs"[^>]*>[\s\S]*?<\/h2>/;
-   if(!marker.test(page))throw Error('Discovery homepage anchor missing '+target);
-   write(target,page.replace(marker,m=>m+note));
+   // Development and wellbeing belong inside their respective primary subjects, not an unrelated homepage link band.
+   continue;
   }else{
    if(!page.includes('</main>'))throw Error('Discovery navigation anchor missing '+target);
    write(target,page.replace('</main>',note+'</main>'));
@@ -2327,6 +2325,21 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
  write('v2/site.css',read('v2/site.css')+'\n#home #main .qp-coco-corrected .qp-restored-feature{display:flex;justify-content:center;align-items:center;width:100%;min-width:0}#home #main .qp-coco-corrected .qp-feature-tile{width:100%;max-width:100%}#home #main .qp-coco-corrected .qp-restored-feature h2{min-width:0;box-sizing:border-box}\n');
 }
 
+// Exact subject routing: one canonical guide entry per subject, with existing KOS crosslinks retained.
+{
+ const route='v2/community-stories.html';let html=read(route);
+ for(const [id,href,label] of [
+  ['children','/v2/children-families.html','Growing Up in Pueblo — children and family resources by age or need'],
+  ['health','/v2/people-pets-wellbeing.html','People, Pets &amp; Wellbeing — health and household resources'],
+  ['growth','/v2/where-pueblo-is-going.html','Where Pueblo Is Going — permits, property and economic signals']
+ ]){
+  const pattern=new RegExp('(<section id="'+id+'"[^>]*>[\\s\\S]*?<h3>Continue the story<\\/h3><ul>)','g');
+  let count=0;html=html.replace(pattern,(_,start)=>{count++;return start+'<li><a href="'+href+'">'+label+'</a></li>';});
+  if(count!==1)throw Error('Expected one canonical subject entrance for '+id);
+ }
+ write(route,html);
+}
+write('v2/site.css',read('v2/site.css')+"\n/* Mobile editorial art: flush image edges, natural proportions, separate readable caption. */\n@media(max-width:760px){\n .qp-story-hero[data-qp-illustrated-story]{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;overflow:hidden;min-width:0}\n .qp-story-hero[data-qp-illustrated-story]>.qp-story-picture{display:block;box-sizing:border-box;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border:0;border-radius:0;margin:0;background:transparent}\n .qp-story-hero[data-qp-illustrated-story]>.qp-story-heading{padding:.65rem .8rem .8rem;min-width:0}\n .qp-story-hero[data-qp-illustrated-story] .qp-art-note{display:block;margin-top:.25rem}\n}\n");
 auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
