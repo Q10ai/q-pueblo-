@@ -68,3 +68,15 @@ content:
       - { name: source, label: Public source URL, type: string }
       - { name: summary, label: Public-safe summary — no private details, type: text, required: true }
       - { name: relatedIssue, label: Existing issue ID if known, type: string }
+  - name: featuredNominations
+    label: Featured priority nominations
+    type: file
+    path: editorial/priority-candidates.json
+    operations: false
+    list: true
+    fields:
+      - { name: title, label: Suggested story title, type: string, required: true }
+      - { name: issueId, label: Existing issue ID if known, type: string }
+      - { name: decisionDate, label: Decision date (YYYY-MM-DD if known), type: string }
+      - { name: reason, label: Why it matters now, type: text, required: true }
+      - { name: source, label: Public evidence URL, type: string }
