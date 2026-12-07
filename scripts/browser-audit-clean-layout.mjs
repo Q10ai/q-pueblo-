@@ -18,14 +18,14 @@ try{for(const width of [360,390,768,1440,1920]){
   const img=document.querySelector('.qp-top-masthead img'),banner=box('.qp-top-masthead'),art=box('.qp-top-masthead img');
   return {banner,art,background:getComputedStyle(document.querySelector('.qp-top-masthead'),'::before').backgroundImage,source:img.currentSrc,artFilter:getComputedStyle(img).filter,artMask:getComputedStyle(img).maskImage,naturalRatio:img.naturalWidth/img.naturalHeight,openingBorders:['header.site .nav-inner','.qp-compact-welcome','.qp-first-discovery'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.borderLeftWidth,c.borderRightWidth]}),welcomeText:document.querySelector('.qp-compact-welcome').innerText,welcomeOrder:!!(document.querySelector('.qp-compact-welcome>div').compareDocumentPosition(document.querySelector('.qp-first-discovery'))&Node.DOCUMENT_POSITION_FOLLOWING),nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),welcomeCopy:box('.qp-compact-welcome>div'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
  });
- assert(frame.naturalRatio>4&&frame.naturalRatio<4.4,'Complete uncropped original panorama, not the clipped mobile asset');
+ assert(width<=520?Math.abs(frame.naturalRatio-4/3)<.03:frame.naturalRatio>4&&frame.naturalRatio<4.4,'Approved mobile identity or complete desktop panorama');
  assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
  assert(frame.banner.h<=Math.max(355,frame.banner.w/frame.naturalRatio+3),'Masthead uses excessive vertical space at '+width+': '+frame.banner.h);
  for(const k of ['banner','nav','welcome','needs','prompt','contacts']){
   assert(frame[k]&&Math.abs(frame[k].x-frame.welcome.x)<=2&&Math.abs(frame[k].right-frame.welcome.right)<=2,'Shared content frame mismatch: '+k+' at '+width);
  }
  assert(frame.background==='none'&&frame.artFilter==='none'&&frame.artMask==='none','No blurred or duplicated banner layers');
- assert(frame.source.endsWith(width<=760?'pueblo-riverwalk-hero-mobile.webp':'pueblo-riverwalk-hero.webp'),'Expected sharp responsive artwork');
+ assert(frame.source.endsWith(width<=520?'q-pueblo-approved-logo.jpg':'pueblo-riverwalk-hero.webp'),'Expected sharp responsive artwork');
  assert(Math.abs(frame.art.w/frame.art.h-frame.naturalRatio)<.03&&Math.abs(frame.art.w-frame.banner.w)<=3,'Artwork must fill the common frame without stretching or cropping');
  assert(frame.welcomeOrder&&frame.welcomeText.includes('Welcome to Q Pueblo')&&frame.welcomeText.includes('people in control'),'Welcoming regional narrative and mission must precede search');
  assert(frame.topic.h>=47&&frame.topic.bottom<950,'Direct subject selector must remain accessible near the beginning');
@@ -76,8 +76,9 @@ try{for(const width of [360,390,768,1440,1920]){
   assert(actual[8].y>actual[7].y&&Math.abs(actual[6].y-actual[7].y)<3,'The ninth tile wraps after the fourth pair');
  }
  // Actual research summaries and detailed budget panels preserve their readable layouts.
- const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-feature-tile')].map(e=>{const art=e.querySelector('.qp-research-picture').getBoundingClientRect(),b=e.getBoundingClientRect(),copy=e.querySelector('.qp-feature-label').getBoundingClientRect();return {w:b.width,h:b.height,artW:art.width,artH:art.height,inside:copy.top>=b.top-1&&copy.bottom<=b.bottom+1};}));
- assert(editorial.length===6&&editorial.every(x=>x.w>100&&x.h>=x.w*.95&&x.h<=x.w*1.35&&x.artW>=x.w-5&&x.artH>=x.h-5&&x.inside),'All research entrances must use full-image, readable tiles');
+ const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-feature-tile')].map(e=>{const art=e.querySelector('.qp-research-picture').getBoundingClientRect(),b=e.getBoundingClientRect(),copy=e.querySelector('.qp-feature-label').getBoundingClientRect(),section=e.closest('section').getBoundingClientRect();return {w:b.width,h:b.height,artW:art.width,artH:art.height,copyWidth:copy.width,copyLeft:copy.left,artRight:art.right,sectionW:section.width};}));
+ assert(editorial.length===6&&editorial.every(x=>x.w>=x.sectionW*.85&&x.h<250&&x.artW<=145&&Math.abs(x.artW-x.artH)<3&&x.copyWidth>100&&x.copyLeft>=x.artRight),'Standalone research uses compact readable story rows '+JSON.stringify(editorial));
+
  const visual=await page.locator('.qp-restored-visual-tile').evaluateAll(xs=>xs.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('.qp-visual-art-slot').getBoundingClientRect();return {w:b.width,h:b.height,aw:a.width,ah:a.height};}));
  assert(visual.length===4&&visual.every(x=>x.h>=x.w*.95&&x.h<=x.w*1.35&&x.aw>=x.w-5&&x.ah>=x.h-5),'Visual tools use the same full-image tile geometry');
  console.log('UNIFIED_TILES',width,JSON.stringify({count:tiles.length,minWidth:Math.min(...sizes),maxWidth:Math.max(...sizes)}));
@@ -92,8 +93,7 @@ try{for(const width of [360,390,768,1440,1920]){
  if(!await archive.evaluate(e=>e.open))await archive.locator(':scope > summary').click();
  const prompt=await page.locator('#q10-prompt-builder').boundingBox();
  assert(prompt&&prompt.x>=0&&prompt.x+prompt.width<=width+1,'Prompt Builder exceeds viewport');
- const contacts=await page.locator('#contact-pueblo .qp-contact-tile').evaluateAll(cards=>cards.map(c=>{const b=c.getBoundingClientRect(),t=c.querySelector('.tile-body').getBoundingClientRect();return t.width/b.width;}));
- assert(contacts.length===6&&contacts.every(x=>x>.8),'Contact card copy squeezed');
+ const connect=page.locator('#contact-pueblo a.qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await connect.getAttribute('href'),'/v2/connect.html');assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);
 
 
 

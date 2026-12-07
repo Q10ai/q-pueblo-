@@ -2340,6 +2340,62 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
  write(route,html);
 }
 write('v2/site.css',read('v2/site.css')+"\n/* Mobile editorial art: flush image edges, natural proportions, separate readable caption. */\n@media(max-width:760px){\n .qp-story-hero[data-qp-illustrated-story]{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;overflow:hidden;min-width:0}\n .qp-story-hero[data-qp-illustrated-story]>.qp-story-picture{display:block;box-sizing:border-box;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border:0;border-radius:0;margin:0;background:transparent}\n .qp-story-hero[data-qp-illustrated-story]>.qp-story-heading{padding:.65rem .8rem .8rem;min-width:0}\n .qp-story-hero[data-qp-illustrated-story] .qp-art-note{display:block;margin-top:.25rem}\n}\n");
+// Consolidate participation into one homepage link and one accessible options page.
+{
+ const destination='/v2/connect.html';
+ let options='';
+ for(const route of ['index.html','v2/index.html']){
+  let page=read(route);
+  const pattern=/<section\b[^>]*id="contact-pueblo"[^>]*>[\s\S]*?<\/section>/g;
+  let hits=0;
+  page=page.replace(pattern,block=>{
+   hits++;
+   if(route==='index.html'){
+    options=block.replace(/<details class="subject-tile story-entry qp-contact-tile">[\s\S]*?<\/details>/g,card=>{
+     const title=card.match(/<strong class="tile-title">([\s\S]*?)<\/strong>/)?.[1];
+     const guide=card.match(/<div class="qp-contact-guide">[\s\S]*<\/div>(?=<\/details>$)/)?.[0];
+     if(!title||!guide)throw Error('Contact option missing title or editable draft');
+     return '<details class="qp-contact-option"><summary>'+title+'</summary>'+guide+'</details>';
+    }).replace('Choose a tile to prepare an editable message','Choose an option to prepare an editable message').replace('class="qp-community-grid qp-contact-grid"','class="qp-contact-options"');
+    if((options.match(/class="qp-contact-option"/g)||[]).length!==6)throw Error('Preserve six contact options');
+   }
+   return '<section class="section wrap" id="contact-pueblo" aria-label="Connect with Q Pueblo"><p><a class="qp-connect-link" href="'+destination+'">Connect, Ask &amp; Contribute</a></p></section>';
+  });
+  if(hits!==1)throw Error('Expected one contact entrance '+route);
+  write(route,page);
+ }
+ write('v2/connect.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect, Ask &amp; Contribute | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"><script defer src="/v2/rrr-entry.js"></script></head><body id="qp-connect-page"><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/">Home</a> · <a href="/v2/kos/ask.html">Ask Q</a></nav></div></header><main id="main" class="wrap story-shell">'+options.replace('<h2 id="contact-pueblo-title">','<h1 id="contact-pueblo-title">').replace('contribute</h2>','contribute</h1>')+'</main></body></html>');
+ write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo{padding:.75rem 0}#home #contact-pueblo p{margin:0}#home .qp-connect-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}#qp-connect-page .qp-contact-options{display:grid;gap:.5rem}#qp-connect-page .qp-contact-option{border:1px solid #b69fca;border-radius:8px;padding:.65rem;background:#18253c;min-width:0}#qp-connect-page .qp-contact-option>summary{cursor:pointer;min-height:44px;display:list-item;font-weight:700;color:#ffe2a4;padding:.45rem}#qp-connect-page .qp-contact-guide{position:static;width:100%;max-width:100%;box-sizing:border-box;margin:0;padding:.6rem;overflow-wrap:anywhere}#qp-connect-page .qp-contact-guide :is(input,textarea){width:100%;max-width:100%;box-sizing:border-box}\n');
+}
+
+// Restore the earlier approved mobile identity; narrow phones use the legible logo, wider screens retain the panorama.
+for(const route of ['index.html','v2/index.html']){
+ let page=read(route);
+ const mobile='<source media="(max-width: 760px)" type="image/webp" srcset="/assets/pueblo-riverwalk-hero-mobile.webp">';
+ if(!page.includes(mobile))throw Error('Expected mobile banner source '+route);
+ page=page.replace(mobile,'<source media="(max-width: 520px)" type="image/jpeg" srcset="/assets/q-pueblo-approved-logo.jpg" width="1536" height="1152">');
+ // Turn only standalone research entrances into compact reading rows. Primary illustrated subject tiles stay intact.
+ page=page.replace(/<section\b[^>]*>/g,tag=>/\bqp-research-feature\b|\bqp-coco-corrected\b|id="public-technology-observatory"/.test(tag)?tag.replace(/class="([^"]*)"/,'class="$1 qp-story-entrance"'):tag);
+ page=page.replace(/<details class="qp-feature-related"><summary>About this research &amp; related links<\/summary>([\s\S]*?)<\/details>/g,'<div class="qp-feature-related">$1</div>');
+ page=page.replace('Learn how to compare budgets, map boundaries and forecasts without confusing different definitions. Free interactive example using invented data.','Two reports can show the same number and describe different things. Imagine one report says 100 jobs were promised, while another counts 100 jobs that already exist. The numbers match, but the results do not. The same distinction matters when comparing a proposed budget with actual spending. Our free learning example uses invented figures to show how to spot the difference.');
+ page=page.replace(/<article id="q10-contact" class="qp-q10-service-card"[^>]*>[\s\S]*?<\/article>/g,block=>{
+  const links=block.match(/<div class="qp-q10-service-actions"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  if(!links)throw Error('Missing service destinations');
+  return '<article id="q10-contact" class="qp-plain-service" aria-labelledby="qp-q10-service-title"><h2 id="qp-q10-service-title">Q10ASI Tools &amp; Custom Builds</h2><p>Research, AI tools, governance and security.</p><p>'+links.replace(/<\/a>\s*<a/g,'</a> · <a')+'</p></article>';
+ });
+ write(route,page);
+}
+// Explain the findings on the economy subject itself rather than making the reader open a narrow link card.
+{
+ const route='v2/kos/economy.html';let html=read(route),hits=0;
+ html=html.replace(/(<section id="advance-pueblo"[^>]*>)[\s\S]*?<\/section>/g,(_,start)=>{
+  hits++;
+  return start+'<h2>Who is shaping Pueblo’s economic future?</h2><p>Pueblo is changing how it attracts businesses and creates jobs. In summer 2025, the City says it established Advance Pueblo, its own economic development initiative. PEDCO is a separate nonprofit that has worked on regional business recruitment and retention. The City announced an end to its PEDCO services contract in December 2025; the legal effect of that termination is disputed.</p><h3>Follow the money</h3><p>Our December 4 research amendment examined the September and October City cash reports for the half-cent economic development fund. The October report listed about $95.58 million in cash, $19.42 million committed and $76.16 million uncommitted. This is a restricted fund, not Advance Pueblo’s operating budget or unrestricted money for other city services. The reported totals have a $1 reconciliation difference.</p><h3>What does it mean for residents?</h3><p>November 23 meeting reporting described approval of a $6.17 million employment incentive for Little Leaf Farms. If the full incentive were paid and 200 jobs were sustained, the direct incentive would be about $30,848 per job. That is an example, not a verified result. Approved incentives, money actually paid, jobs promised and jobs delivered are different measures. We have not established the total operating cost of Advance Pueblo, its long-term job results or the final outcome of the PEDCO dispute.</p><p class="micro">Research dated December 3–4, 2026. Provisional findings, not a financial audit or legal determination.</p><p><a href="/v2/research/advance-pueblo-2026-12-03.html">Read the full investigation and evidence</a> · <a href="/v2/research/advance-pueblo-2026-12-03.html#money">See the original cash-report figures and reconciliation</a></p></section>';
+ });
+ if(hits!==1)throw Error('Expected one Advance Pueblo subject story');
+ write(route,html);
+}
+write('v2/site.css',read('v2/site.css')+"\n/* Story-first reading layout. Keep square artwork for primary subject grids only. */\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) .qp-restored-feature{display:block;width:100%;min-width:0;padding:0;gap:0}\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) h2:has(>.qp-feature-tile){width:100%;max-width:none;margin:0;font:inherit}\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) .qp-feature-tile{display:grid;grid-template-columns:clamp(88px,16vw,144px) minmax(0,1fr);align-items:center;justify-content:start;gap:.9rem;width:100%;max-width:none;min-height:0;height:auto;aspect-ratio:auto;padding:0;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none}\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) .qp-feature-tile::after{display:none;content:none}\n#home #main .qp-story-entrance:is(#semantic-learning,#economic-heritage,#contracts-public-assets,#airport-veto-briefing-20261130,#public-technology-observatory,[aria-label=\"County financial recovery research\"],.qp-coco-corrected) .qp-feature-tile>.qp-research-picture{position:static;display:block;width:100%;height:auto;max-width:144px;max-height:none;aspect-ratio:1;object-fit:cover;border:1px solid #d3ad70;border-radius:8px;margin:0;z-index:auto;box-sizing:border-box}\n#home #main .qp-story-entrance .qp-feature-label{display:flex;align-items:flex-start;justify-content:center;text-align:left;padding:0;margin:0;gap:.35rem;width:100%;min-width:0}\n#home #main .qp-story-entrance .qp-feature-label>strong{font:700 clamp(1.1rem,2.4vw,1.65rem)/1.23 Georgia,serif;color:#ffe2a4;text-align:left;text-transform:none;text-shadow:none;text-wrap:wrap}\n#home #main .qp-story-entrance .qp-feature-label>span{font:400 .98rem/1.5 system-ui,sans-serif;text-align:left;text-wrap:wrap}\n#home #main .qp-story-entrance .qp-research-copy{width:100%;max-width:none;margin:.55rem 0 0}\n#home #main .qp-story-entrance .qp-feature-related{font-size:1rem;line-height:1.55;text-align:left}\n#home #main .qp-story-entrance .qp-feature-related p{max-width:86ch;margin:.45rem 0}\n#home #main #public-technology-observatory.qp-story-entrance .qp-research-feature{display:block;justify-content:initial}\nmain .change-grid:has(>.change-card:only-child){display:block}\nmain .change-grid>.change-card:only-child{display:block;width:100%;max-width:none;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}\nmain .change-grid>.change-card:only-child p{max-width:86ch;font-size:1rem;line-height:1.65;color:inherit}\n#home #main #q10-services-footer{display:block}\n#home #main #q10-services-footer>#q10-contact.qp-plain-service{display:block;min-height:0;padding:.35rem 0;background:none;border:0;box-shadow:none}\n#home #main #q10-services-footer>#q10-contact.qp-plain-service p{margin:.35rem 0}\n\n");
 auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});

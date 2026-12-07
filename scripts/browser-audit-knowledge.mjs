@@ -70,10 +70,10 @@ try{
    const image=vp.locator(selector);assert.equal(await image.count(),1,asset);
    const decoded=await image.evaluate(decodeAuditImage);assert(decoded.ok&&decoded.width===504&&decoded.height===504&&decoded.src.endsWith('/'+asset+'.webp'),asset);
   }
-  const rail=vp.locator('.qp-coco-corrected .qp-feature-tile');const airport=vp.locator('#airport-veto-briefing-20261130 .qp-feature-tile');const rb=await rail.boundingBox(),ab=await airport.boundingBox();assert(rb&&ab&&Math.abs(rb.width-ab.width)<3&&Math.abs(rb.height-ab.height)<3,'CoCo matches airport tile geometry '+width);
+  const rail=vp.locator('.qp-coco-corrected .qp-feature-tile');const airport=vp.locator('#airport-veto-briefing-20261130 .qp-feature-tile');const rb=await rail.boundingBox(),ab=await airport.boundingBox();assert(rb&&ab&&Math.abs(rb.width-ab.width)<3&&rb.height<250&&ab.height<250,'CoCo and airport use compact full-width story entrances '+width);
   const financeSizes=await vp.locator('#budget-focus .qp-finance-feature,[aria-label="County financial recovery research"] .qp-feature-tile').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();return [b.width,b.height];}));
   assert.equal(financeSizes.length,4);
-  assert(financeSizes.every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'All four finance tiles share the same dimensions at '+width);
+  assert(financeSizes.slice(0,3).every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'Three budget navigation tiles share geometry');assert(financeSizes[3][0]>=financeSizes[0][0]&&financeSizes[3][1]<250,'County recovery is a compact story entrance');
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
@@ -158,42 +158,20 @@ try{
  const priorityArt=await Promise.all((await page.locator('.qp-top10-art').all()).map(img=>img.evaluate(decodeAuditImage)));assert.equal(priorityArt.length,10);assert.equal(new Set(priorityArt.map(x=>x.src)).size,10);assert(priorityArt.every(x=>x.ok),'Priority artwork: '+JSON.stringify(priorityArt));console.log('PRIORITY_ART_PASS',JSON.stringify(priorityArt));
  assert(await page.locator('#regional-resilience').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#airport-veto-briefing-20261130'))&Node.DOCUMENT_POSITION_FOLLOWING)));
  for(const route of ['/','/v2/index.html']){const raw=await (await fetch(base+route)).text();assert(raw.indexOf('id="contact-pueblo"')>=0&&raw.indexOf('id="q10-services-footer"')>raw.indexOf('id="contact-pueblo"'));assert.equal((raw.match(/class="qp-top10-art"/g)||[]).length,10);}
- const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
- assert.equal(await contactCards.count(),6);
- const contactLayout=await contactCards.evaluateAll(cards=>cards.map(c=>{const tile=c.querySelector('summary'),b=tile.getBoundingClientRect(),img=tile.querySelector('.qp-contact-picture').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,artWidth:img.width,artHeight:img.height};}));
- assert(Math.abs(contactLayout[0].y-contactLayout[1].y)<2&&contactLayout[1].x>contactLayout[0].x,'Mobile contact tiles must be two across');
- assert(contactLayout.every(b=>b.width>120&&b.height>=b.width*.95&&b.height<=b.width*1.3&&b.artWidth>=b.width-5&&b.artHeight>=b.height-5),'Contact art must fill near-square tiles');
-
+ const connect=page.locator('#contact-pueblo a.qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);
+ const cp=await ctx.newPage();await cp.goto(base+'/v2/connect.html',{waitUntil:'domcontentloaded'});
+ const contactCards=cp.locator('.qp-contact-option');assert.equal(await contactCards.count(),6);assert.equal(await contactCards.locator('img').count(),0);
  const contactLinks=await contactCards.locator('.qp-contact-guide a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
- assert.equal(contactLinks.length,6);
- assert.equal(new Set(contactLinks).size,6);
- assert(contactLinks.every(h=>h.startsWith('mailto:Q10pueblo@gmail.com?subject=')));
+ assert.equal(contactLinks.length,6);assert.equal(new Set(contactLinks).size,6);assert(contactLinks.every(h=>h.startsWith('mailto:Q10pueblo@gmail.com?subject=')));
  for(const card of await contactCards.all()){
-  assert.equal(await card.locator('summary .qp-contact-picture').count(),1);
-  assert.equal(await card.locator('summary a').count(),0);
-  assert.equal(await card.locator('.qp-contact-guide').isVisible(),false);
-  const before=page.url();
-  await card.locator('summary').click();
-  assert.equal(page.url(),before);
-  assert(await card.locator('.qp-contact-guide').isVisible());
-  assert(await card.locator('.qp-contact-address').isVisible());
-  const draft=card.locator('.qp-contact-message');
-  await draft.fill('Please share the public record for this topic.');
-  const draftLink=await card.locator('.qp-contact-mail').getAttribute('href');
-  assert.match(decodeURIComponent(draftLink),/body=Please share the public record for this topic\./);
-  await draft.fill('x'.repeat(2500));
-  assert(!(await card.locator('.qp-contact-mail').getAttribute('href')).includes('&body='),'Long email must retain a copy fallback');
-  assert.match(await card.locator('.qp-contact-status').innerText(),/Copy your message/);
-  assert(await card.locator('.qp-contact-copy').isVisible());
-
-  const art=await card.locator('.qp-contact-picture').boundingBox();
-  const entry=await card.locator('summary').boundingBox();
-  assert(art&&entry&&art.width>=entry.width-5&&art.height>=entry.height-5,'Contact picture must fill the illustrated entrance');
-  assert(entry.width<=contactLayout[0].width+3,'Opening the draft must not enlarge the entrance tile');
-  const panel=await card.locator('.qp-contact-guide').boundingBox();
-  assert(panel&&panel.width>=entry.width*1.8,'Opened mobile draft must have a readable full-width panel');
-  await card.locator('summary').click();
+  assert.equal(await card.locator('.qp-contact-guide').isVisible(),false);const before=cp.url();await card.locator('summary').click();assert.equal(cp.url(),before);
+  assert(await card.locator('.qp-contact-guide').isVisible());assert(await card.locator('.qp-contact-address').isVisible());
+  const draft=card.locator('.qp-contact-message');await draft.fill('Please share the public record for this topic.');
+  assert.match(decodeURIComponent(await card.locator('.qp-contact-mail').getAttribute('href')),/body=Please share the public record for this topic\./);
+  await draft.fill('x'.repeat(2500));assert(!(await card.locator('.qp-contact-mail').getAttribute('href')).includes('&body='));assert.match(await card.locator('.qp-contact-status').innerText(),/Copy your message/);assert(await card.locator('.qp-contact-copy').isVisible());
+  const panel=await card.locator('.qp-contact-guide').boundingBox(),entry=await card.locator('summary').boundingBox();assert(panel&&entry&&panel.width>=entry.width*.9,'Readable full-width draft');await card.locator('summary').click();
  }
+ assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Contact page mobile horizontal overflow');await cp.close();
 
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage mobile horizontal overflow');
  assert.equal(await page.locator('#rrr-suggestion optgroup').count(),6);
