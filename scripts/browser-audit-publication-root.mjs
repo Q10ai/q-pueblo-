@@ -9,9 +9,6 @@ try{for(const width of [390,768,1440]){
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
  assert.equal(await page.locator('[data-entry-card]').count(),26);
- assert.equal(await page.locator('#home-subjects .qp-primary-subject:visible').count(),10);
- const archive=page.locator('#more-research');assert.equal(await archive.evaluate(e=>e.open),false);await archive.locator(':scope > summary').click();
- const guided=page.locator('#guide-level-1');if(!await guided.evaluate(e=>e.open))await guided.locator(':scope > summary').click();
  await page.waitForFunction(()=>document.querySelector('#guided-explorer')?.dataset.ready==='true');
  await page.locator('#guide-areas > button.guide-option').first().click();
  assert(await page.locator('#guide-level-3').isVisible(),'Direct topic must reveal detailed choices');

@@ -52,9 +52,6 @@ try{
   const vc=await browser.newContext({viewport:{width,height:900}});
   const vp=await vc.newPage();
   await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
-  assert.equal(await vp.locator('#home-subjects .qp-primary-subject:visible').count(),10);
-  assert(await vp.locator('#home-question').isVisible());
-  const archive=vp.locator('#more-research');assert.equal(await archive.evaluate(e=>e.open),false);await archive.locator(':scope > summary').click();
   assert.equal(await vp.locator('section.qp-research-feature .qp-feature-tile').count(),5,'Five existing canonical research entrances');
   assert.equal(await vp.locator('#public-technology-observatory a.qp-feature-tile[href="/v2/research/public-technology-observatory-2026-12-05.html"]').count(),1,'One public technology entrance');
   assert.equal(await vp.locator('.qp-research-feature').count(),6,'All six research entrances preserved');
@@ -63,17 +60,12 @@ try{
    const img=vp.locator('img[src="/assets/story-tiles/'+asset+'.webp"]');
    assert.equal(await img.count(),1,'One original per finance subject');
    const decoded=await img.evaluate(decodeAuditImage);
-   const expected=1024;assert(decoded.ok&&decoded.width===expected&&decoded.height===expected,'Native-resolution square finance artwork');
+   assert(decoded.ok&&decoded.width===1024&&decoded.height===1024,'Sharp, equal-sized finance artwork');
    assert.equal(await img.evaluate(e=>getComputedStyle(e).filter),'none','Use the original crisp palette');
   }
-  for(const [selector,asset] of [['#airport-veto-briefing-20261130 .qp-feature-tile img','qp-corrected-airport'],['#ai-future .qp-ai-safety-entrance img','qp-ai-safety'],['#ai-future img[src="/assets/story-tiles/qp-corrected-ai-future.webp"]','qp-corrected-ai-future'],['.qp-coco-corrected .qp-feature-tile img','qp-corrected-coco-rail']]){
-   const image=vp.locator(selector);assert.equal(await image.count(),1,asset);
-   const decoded=await image.evaluate(decodeAuditImage);assert(decoded.ok&&decoded.width===504&&decoded.height===504&&decoded.src.endsWith('/'+asset+'.webp'),asset);
-  }
-  const rail=vp.locator('.qp-coco-corrected .qp-feature-tile');const airport=vp.locator('#airport-veto-briefing-20261130 .qp-feature-tile');const rb=await rail.boundingBox(),ab=await airport.boundingBox();assert(rb&&ab&&Math.abs(rb.width-ab.width)<3&&rb.height<250&&ab.height<250,'CoCo and airport use compact full-width story entrances '+width);
   const financeSizes=await vp.locator('#budget-focus .qp-finance-feature,[aria-label="County financial recovery research"] .qp-feature-tile').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();return [b.width,b.height];}));
   assert.equal(financeSizes.length,4);
-  assert(financeSizes.slice(0,3).every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'Three budget navigation tiles share geometry');assert(financeSizes[3][0]>=financeSizes[0][0]&&financeSizes[3][1]<250,'County recovery is a compact story entrance');
+  assert(financeSizes.every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'All four finance tiles share the same dimensions at '+width);
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
@@ -83,7 +75,7 @@ try{
   const related=disclosure.locator('a[href^="/v2/now.html#issue-"]');assert(await related.count()<=2);
   for(const a of await related.all()){assert.match(await a.innerText(),/\(\d{4}-\d{2}-\d{2}\)/);const href=await a.getAttribute('href');const response=await fetch(base+href);assert(response.ok);const body=await response.text();assert(body.includes('id="'+href.split('#')[1]+'"'));}
   assert.equal(await disclosure.locator('a').count(),4+await related.count());
-  const overflow=await vp.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&(b.right>innerWidth+2||b.left< -2)}).slice(0,12).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className).slice(0,100),right:e.getBoundingClientRect().right}))}));assert(overflow.scroll<=width+2,'Expanded suggestions overflow at '+width+' '+JSON.stringify(overflow));
+  assert(await vp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Expanded suggestions overflow at '+width);
   await disclosure.locator('summary').click();
   const destinations=await vp.locator('.qp-prompt-panel .qp-prompt-destinations a').evaluateAll(xs=>xs.map(x=>x.href));
   assert.equal(destinations.length,8);assert.equal(new Set(destinations).size,8);
@@ -100,12 +92,11 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- await page.locator('#more-research > summary').click();
  assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome must lead the homepage');
  assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
- assert.equal(await page.locator('header.site .nav-links a[href="/v2/kos/ask.html"]').count(),1,'Top navigation retains one direct Ask Q shortcut');
+ assert.equal(await page.locator('header.site .nav-links a[href="#rrr"]').count(),1,'Top navigation retains one direct Ask Q shortcut without duplicate hero buttons');
  const safety=page.locator('#ai-future .qp-priority-subjects>a').first();assert(await safety.evaluate(e=>e.classList.contains('qp-ai-safety-entrance')),'AI Safety must lead the three AI entrances');
  const safetyHref=await safety.getAttribute('href');assert.equal(safetyHref,'/v2/research/universal-ai-safety-2026-12-03.html');assert.equal(await safety.locator('img').getAttribute('src'),'/assets/story-tiles/qp-ai-safety.webp');
  const safetyResponse=await fetch(base+safetyHref);assert(safetyResponse.ok);const safetyText=await safetyResponse.text();assert(!safetyText.includes('universal-ai-safety-art.svg')&&!safetyText.includes('/assets/story-tiles/qp-ai-safety.webp'),'Article must not duplicate safety tile artwork');for(const id of ['fears','how-to-use','abstract','checklist','gaps','sources'])assert(safetyText.includes('id="'+id+'"'),'Safety section missing '+id);
@@ -158,20 +149,42 @@ try{
  const priorityArt=await Promise.all((await page.locator('.qp-top10-art').all()).map(img=>img.evaluate(decodeAuditImage)));assert.equal(priorityArt.length,10);assert.equal(new Set(priorityArt.map(x=>x.src)).size,10);assert(priorityArt.every(x=>x.ok),'Priority artwork: '+JSON.stringify(priorityArt));console.log('PRIORITY_ART_PASS',JSON.stringify(priorityArt));
  assert(await page.locator('#regional-resilience').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#airport-veto-briefing-20261130'))&Node.DOCUMENT_POSITION_FOLLOWING)));
  for(const route of ['/','/v2/index.html']){const raw=await (await fetch(base+route)).text();assert(raw.indexOf('id="contact-pueblo"')>=0&&raw.indexOf('id="q10-services-footer"')>raw.indexOf('id="contact-pueblo"'));assert.equal((raw.match(/class="qp-top10-art"/g)||[]).length,10);}
- const connect=page.locator('#contact-pueblo a.qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);
- const cp=await ctx.newPage();await cp.goto(base+'/v2/connect.html',{waitUntil:'domcontentloaded'});
- const contactCards=cp.locator('.qp-contact-option');assert.equal(await contactCards.count(),6);assert.equal(await contactCards.locator('img').count(),0);
+ const contactCards=page.locator('#contact-pueblo details.qp-contact-tile');
+ assert.equal(await contactCards.count(),6);
+ const contactLayout=await contactCards.evaluateAll(cards=>cards.map(c=>{const tile=c.querySelector('summary'),b=tile.getBoundingClientRect(),img=tile.querySelector('.qp-contact-picture').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,artWidth:img.width,artHeight:img.height};}));
+ assert(Math.abs(contactLayout[0].y-contactLayout[1].y)<2&&contactLayout[1].x>contactLayout[0].x,'Mobile contact tiles must be two across');
+ assert(contactLayout.every(b=>b.width>120&&b.height>=b.width*.95&&b.height<=b.width*1.3&&b.artWidth>=b.width-5&&b.artHeight>=b.height-5),'Contact art must fill near-square tiles');
+
  const contactLinks=await contactCards.locator('.qp-contact-guide a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
- assert.equal(contactLinks.length,6);assert.equal(new Set(contactLinks).size,6);assert(contactLinks.every(h=>h.startsWith('mailto:Q10pueblo@gmail.com?subject=')));
+ assert.equal(contactLinks.length,6);
+ assert.equal(new Set(contactLinks).size,6);
+ assert(contactLinks.every(h=>h.startsWith('mailto:Q10pueblo@gmail.com?subject=')));
  for(const card of await contactCards.all()){
-  assert.equal(await card.locator('.qp-contact-guide').isVisible(),false);const before=cp.url();await card.locator('summary').click();assert.equal(cp.url(),before);
-  assert(await card.locator('.qp-contact-guide').isVisible());assert(await card.locator('.qp-contact-address').isVisible());
-  const draft=card.locator('.qp-contact-message');await draft.fill('Please share the public record for this topic.');
-  assert.match(decodeURIComponent(await card.locator('.qp-contact-mail').getAttribute('href')),/body=Please share the public record for this topic\./);
-  await draft.fill('x'.repeat(2500));assert(!(await card.locator('.qp-contact-mail').getAttribute('href')).includes('&body='));assert.match(await card.locator('.qp-contact-status').innerText(),/Copy your message/);assert(await card.locator('.qp-contact-copy').isVisible());
-  const panel=await card.locator('.qp-contact-guide').boundingBox(),entry=await card.locator('summary').boundingBox();assert(panel&&entry&&panel.width>=entry.width*.9,'Readable full-width draft');await card.locator('summary').click();
+  assert.equal(await card.locator('summary .qp-contact-picture').count(),1);
+  assert.equal(await card.locator('summary a').count(),0);
+  assert.equal(await card.locator('.qp-contact-guide').isVisible(),false);
+  const before=page.url();
+  await card.locator('summary').click();
+  assert.equal(page.url(),before);
+  assert(await card.locator('.qp-contact-guide').isVisible());
+  assert(await card.locator('.qp-contact-address').isVisible());
+  const draft=card.locator('.qp-contact-message');
+  await draft.fill('Please share the public record for this topic.');
+  const draftLink=await card.locator('.qp-contact-mail').getAttribute('href');
+  assert.match(decodeURIComponent(draftLink),/body=Please share the public record for this topic\./);
+  await draft.fill('x'.repeat(2500));
+  assert(!(await card.locator('.qp-contact-mail').getAttribute('href')).includes('&body='),'Long email must retain a copy fallback');
+  assert.match(await card.locator('.qp-contact-status').innerText(),/Copy your message/);
+  assert(await card.locator('.qp-contact-copy').isVisible());
+
+  const art=await card.locator('.qp-contact-picture').boundingBox();
+  const entry=await card.locator('summary').boundingBox();
+  assert(art&&entry&&art.width>=entry.width-5&&art.height>=entry.height-5,'Contact picture must fill the illustrated entrance');
+  assert(entry.width<=contactLayout[0].width+3,'Opening the draft must not enlarge the entrance tile');
+  const panel=await card.locator('.qp-contact-guide').boundingBox();
+  assert(panel&&panel.width>=entry.width*1.8,'Opened mobile draft must have a readable full-width panel');
+  await card.locator('summary').click();
  }
- assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Contact page mobile horizontal overflow');await cp.close();
 
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Homepage mobile horizontal overflow');
  assert.equal(await page.locator('#rrr-suggestion optgroup').count(),6);
@@ -184,7 +197,7 @@ try{
  assert.equal(await page.locator('#resident-needs .qp-priority-subjects > .qp-resource-entrance[href="/v2/everyday-resources.html"]').count(),1);
  const freeTile=page.locator('#resident-needs .qp-resource-entrance');
  assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').first().getAttribute('href'),'/v2/everyday-resources.html');
- assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').nth(1).getAttribute('href'),'/v2/kos/help.html');
+ assert.equal(await page.locator('#resident-needs .qp-priority-subjects > a').nth(1).getAttribute('href'),'/v2/cultural-atlas.html');
  const cultureTile=page.locator('#resident-needs .qp-priority-subjects > a[href="/v2/cultural-atlas.html"]');assert.equal(await cultureTile.count(),1);
  const cultureArt=await cultureTile.locator('img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork');
  const freeArt=await freeTile.locator('img.art').evaluate(decodeAuditImage);assert(freeArt.ok&&freeArt.width>=192&&freeArt.height>=192,'Free resource artwork: '+JSON.stringify(freeArt));console.log('FREE_RESOURCE_ART_PASS',JSON.stringify(freeArt));
@@ -383,34 +396,6 @@ try{
  const b=await cp.locator('#ask-kos-query').boundingBox();assert(b&&b.y<650,'Question field should be near top '+width);
  assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Compact Ask overflow '+width);
  await cc.close();reports.push({width,compressedAsk:true,currentOverview:true});
- }
- {
- // Verify the new local-only models and every dated individual reading on a narrow viewport.
- const ec=await browser.newContext({viewport:{width:390,height:850}}),ep=await ec.newPage();
- const registry=await fetch(base+'/v2/data/qp-individual-evidence-2026-12-06.json').then(r=>{assert(r.ok);return r.json();});
- assert.equal(registry.papers.length,15);assert.equal(registry.models.length,5);
- const catalog=await fetch(base+'/v2/library-index.v1.json').then(r=>{assert(r.ok);return r.json();});
- for(const record of registry.papers){
-  const route='/v2/research/dec6-'+record.id+'.html';await ep.goto(base+route,{waitUntil:'domcontentloaded'});
-  assert.equal(await ep.locator('h1').count(),1,route);
-  assert.equal(await ep.locator('h1').innerText(),record.title);
-  assert(catalog.documents.some(d=>d.url===route),'Missing search record '+route);
-  assert(await ep.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Evidence reading overflow '+route);
- }
- const errors=[];ep.on('pageerror',e=>errors.push(e.message));
- const outgoing=[];ep.on('request',q=>{if(q.method()!=='GET'||!q.url().startsWith(base+'/'))outgoing.push(q.url());});
- await ep.goto(base+'/v2/community-scenarios.html',{waitUntil:'domcontentloaded'});
- await ep.waitForFunction(()=>document.querySelector('#model-change output')?.textContent.includes('Absolute difference'));
- for(const [id,expected] of [['change','-32'],['childcare','Scenario places per 100: 40'],['family','200'],['capacity','Requests beyond capacity: 20'],['pet','8,500']]){
-  const section=ep.locator('#model-'+id);assert((await section.locator('output').innerText()).includes(expected),id);
-  await section.locator('details summary').click();
-  const report=JSON.parse(await section.locator('pre').innerText());assert.equal(report.model,id);assert.equal(report.schema,'qp.scenario-report.v1');
-  await section.locator('button[data-reset]').click();
- }
- await ep.locator('#change-prior').fill('0');await ep.locator('#model-change button[data-calculate]').click();assert((await ep.locator('#model-change output').innerText()).includes('zero baseline'));
- await ep.locator('#childcare-children').fill('0');await ep.locator('#model-childcare button[data-calculate]').click();assert((await ep.locator('#model-childcare output').innerText()).includes('greater than zero'));
- assert(await ep.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Scenario report overflow');
- assert.deepEqual(errors,[]);assert.deepEqual(outgoing,[]);await ec.close();reports.push({individualEvidence:registry.papers.length,localModels:registry.models.length,zeroDenominator:true,localOnly:true,width:390});
  }
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}

@@ -136,7 +136,7 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "25fe1796599f395788821aabd5f79f8444a3a1d37d188b6258c2e8f5562fd3dd"
+      "sha256": "61f5b50d80955d6cd5faae3d3993b20c912f51fc3bf8edcd3fb76ecfac04fb77"
     },
     {
       "file": "v2/now.html",
@@ -177,10 +177,6 @@
     {
       "file": "v2/research/public-technology-observatory-2026-12-05.html",
       "sha256": "1001e41e468cf5ca5c508593f76cf8aed86a62a083aecbaa8ff3e740fea67052"
-    },
-    {
-      "file": "v2/community-stories.html",
-      "sha256": "5c1a940bb0dc286f2adc1cf635df49771a0f6ba2f4aa49896a234b680077b954"
     }
   ]
 }
