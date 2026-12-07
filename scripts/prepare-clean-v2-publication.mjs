@@ -2319,7 +2319,7 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
   page=page.replace(/<section\b[^>]*aria-label="Colorado Connector research"[^>]*>[\s\S]*?<\/section>/g,old=>{
    const href=old.match(/<a href="([^"]+)"/)?.[1];if(!href||!old.includes('Colorado Connector'))throw Error('CoCo destination missing');
    counts.rail++;
-   return '<section class="section wrap qp-coco-corrected" aria-label="Colorado Connector research"><div class="qp-restored-feature"><h2><a class="qp-feature-tile" href="'+href+'">'+img('qp-corrected-coco-rail','qp-research-picture')+'<span class="qp-feature-label"><strong>Colorado Connector — Follow the Money</strong><span>Explore rail taxes, Pueblo service and public spending.</span></span></a></h2></div></section>';
+   return '<section class="section wrap qp-coco-corrected" aria-label="Colorado Connector research"><div class="qp-research-layout qp-restored-feature"><h2><a class="qp-feature-tile" href="'+href+'">'+img('qp-corrected-coco-rail','qp-research-picture')+'<span class="qp-feature-label"><strong>Colorado Connector — Follow the Money</strong><span>Explore rail taxes, Pueblo service and public spending.</span></span></a></h2></div></section>';
   });
   if(Object.values(counts).some(n=>n!==1))throw Error('Exact visual correction slots '+route+': '+JSON.stringify(counts));
   write(route,page);
