@@ -265,12 +265,27 @@ if(fs.existsSync(path.join(out,'updates.html'))){
  write('updates.html',read('updates.html').replace('</main>',block+'</main>'));
 }
 if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
- const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked on November 23, 2026: it lists preliminary budget materials and presentations; its adopted-budget section did not list a document. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
+ const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked again on December 7, 2026: preliminary budget materials were listed, and no adopted document was located. A <a href="https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195">published hearing notice</a> identifies December 10 as the anticipated adoption hearing. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
  write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 if(fs.existsSync(path.join(out,'topics.html'))){
  const block='<p>The eight earlier cross-system learning entryways and the ten historical issue-library categories are different organizational schemes. The current Q Pueblo homepage has 26 topic entrances.</p>';
  write('topics.html',read('topics.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
+}
+// Archive supplements are explicitly separate from the original fingerprinted text.
+const legacyReviewDates={
+ 'report-csac-2027.html':'2026-11-16','report-budget-2026.html':'2026-11-16',
+ 'report-food-assistance.html':'2026-11-22','report-aspen-recovery-costs.html':'2026-11-21',
+ 'county-financial-transparency.html':'2026-12-02','county-audit-cost-and-delay.html':'2026-12-02'
+};
+for(const [route,day] of Object.entries(legacyReviewDates)){
+ if(!fs.existsSync(path.join(out,route)))continue;
+ const block='<section aria-label="Evidence freshness"><h2>Historical evidence — review date passed</h2><p>Recorded review date: '+day+'. This archived edition has not been fully reverified. Its original source dates and limitations still apply.</p><p><a href="/v2/now.html">Check newer research</a> · <a href="/v2/records-access.html">Find original records</a></p></section>';
+ write(route,read(route).replace('<section class="archive-text">',block+'<section class="archive-text">'));
+}
+if(fs.existsSync(path.join(out,'report-city-mill-levy-2026.html'))){
+ const block='<section><h2>December 7 calculation note</h2><p>At full collection, $1,386,854,524 × 15.633 ÷ 1,000 = $21,680,696.77. The published net estimate of $21,280,697 is about $400,000 lower (1.845% of gross). The background paper identifies estimated uncollectible taxes; the exact allowance and conflicting fiscal-year labels still require clarification.</p></section>';
+ write('report-city-mill-levy-2026.html',read('report-city-mill-levy-2026.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 // Bring the actual existing public research into the reader and KOS before release verification.
 const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write,additionalAuthoredPapers:[createPaper()]});
