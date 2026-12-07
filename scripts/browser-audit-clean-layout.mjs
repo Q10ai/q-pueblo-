@@ -7,6 +7,8 @@ const browser=await chromium.launch({headless:true});
 try{for(const width of [360,390,768,1440,1920]){
  const page=await browser.newPage({viewport:{width,height:900}});
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
+ assert.equal(await page.locator('#qp-research-archive').evaluate(e=>e.open),false);assert.equal(await page.locator('#qp-current-stories').evaluate(e=>e.open),false);
+ await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  const frame=await page.evaluate(()=>{
   const box=s=>{const e=document.querySelector(s),b=e?.getBoundingClientRect();return b?{x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}:null};
   const img=document.querySelector('.qp-top-masthead img'),banner=box('.qp-top-masthead'),art=box('.qp-top-masthead img');
@@ -53,14 +55,14 @@ try{for(const width of [360,390,768,1440,1920]){
  else assert(aiCards[2].y>aiCards[0].y,'Third AI entrance wraps on phones');
  // The six stable everyday subjects are joined by a separate resource entrance.
  // Check the actual complete visual grid, not a filtered subset that skips its first tile.
- const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,6);
+ const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,7);
  const grid=page.locator('#resident-needs .qp-priority-subjects');
  const entrances=grid.locator(':scope > a.subject-tile');
- assert.equal(await entrances.count(),9,'Six everyday subjects, free resources, cultural discovery and Bessemer proposal entrances');
+ assert.equal(await entrances.count(),8,'Eight resident essentials');
  assert.equal(await entrances.first().getAttribute('href'),'/v2/everyday-resources.html');
- assert.equal(await entrances.nth(1).getAttribute('href'),'/v2/cultural-atlas.html');
- const cultureArt=await entrances.nth(1).locator('img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
- const bessemer=entrances.nth(2);assert.equal(await bessemer.getAttribute('href'),'/v2/research/bessemer-creativity-hub.html');
+ assert.equal(await entrances.nth(1).getAttribute('href'),'/v2/kos/help.html');assert.equal(await entrances.nth(2).getAttribute('href'),'/v2/kos/social.html');
+ const cultureArt=await page.locator('#living-heritage a[href="/v2/cultural-atlas.html"] img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
+ const bessemer=page.locator('#living-heritage a[href="/v2/research/bessemer-creativity-hub.html"]');assert.equal(await bessemer.getAttribute('href'),'/v2/research/bessemer-creativity-hub.html');
  const bessemerArt=await bessemer.locator('img.art').evaluate(decodeAuditImage);assert(bessemerArt.ok&&bessemerArt.width>=192&&bessemerArt.height>=192,'Bessemer tile illustration must load');
  const help=grid.locator('[data-topic="help"]');assert.equal(await help.count(),1);
  const resourceArt=entrances.first().locator('img.art');
@@ -69,7 +71,7 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(actual.every(t=>Math.abs(t.w-daily[0].w)<3&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5&&!t.clipped),'Resource and everyday subject tiles must share the illustrated geometry at '+width);
  if(width<=650){
   for(let i=0;i+1<actual.length;i+=2)assert(Math.abs(actual[i].y-actual[i+1].y)<3&&actual[i+1].x>actual[i].x,'Everyday entrances must remain two across');
-  assert(actual[8].y>actual[7].y&&Math.abs(actual[6].y-actual[7].y)<3,'The ninth tile wraps after the fourth pair');
+  assert(Math.abs(actual[6].y-actual[7].y)<3,'The eighth tile completes the fourth pair');
  }
  // Actual research summaries and detailed budget panels preserve their readable layouts.
  const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-feature-tile')].map(e=>{const art=e.querySelector('.qp-research-picture').getBoundingClientRect(),b=e.getBoundingClientRect(),copy=e.querySelector('.qp-feature-label').getBoundingClientRect();return {w:b.width,h:b.height,artW:art.width,artH:art.height,inside:copy.top>=b.top-1&&copy.bottom<=b.bottom+1};}));
@@ -85,10 +87,11 @@ try{for(const width of [360,390,768,1440,1920]){
  await budget.first().locator('.art').evaluate(art=>art.remove());
  assert((await budgetMetrics())[0].copyWidth>=(await budgetMetrics())[0].width-5,'Budget text must remain legible if art is absent');
  await page.reload({waitUntil:'networkidle'});
+ await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  const prompt=await page.locator('#q10-prompt-builder').boundingBox();
  assert(prompt&&prompt.x>=0&&prompt.x+prompt.width<=width+1,'Prompt Builder exceeds viewport');
  const connect=page.locator('#contact-pueblo .qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await connect.getAttribute('href'),'/v2/connect.html');assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo');
- for(const [name,dimension] of [['qp-corrected-airport',504],['qp-dimensional-heritage-stories',1024],['qp-dimensional-heritage-atlas',1024],['qp-dimensional-discovery-help',1024]]){const img=page.locator('img[src="/assets/story-tiles/'+name+'.webp"]');assert.equal(await img.count(),1);const d=await img.evaluate(decodeAuditImage);assert(d.ok&&d.width===dimension&&d.height===dimension,'Recovered illustration '+name);}
+ for(const [name,dimension] of [['qp-corrected-airport',504],['qp-dimensional-heritage-stories',1024],['qp-dimensional-heritage-atlas',1024]]){const img=page.locator('img[src="/assets/story-tiles/'+name+'.webp"]');assert.equal(await img.count(),1);const d=await img.evaluate(decodeAuditImage);assert(d.ok&&d.width===dimension&&d.height===dimension,'Recovered illustration '+name);}
 
 
 
