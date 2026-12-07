@@ -430,6 +430,24 @@ for(const route of ['index.html','v2/index.html']){
  write(route,html.replace(source,'<source media="(max-width: 760px)" type="image/jpeg" srcset="/assets/q-pueblo-approved-logo.jpg" width="1536" height="1152">'));
 }
 auditReadingEstate({stageRoot:out,read,write});
+// One public safety entrance. Keep the historical staffing report and all dated research reachable.
+for(const route of ['index.html','v2/index.html']){
+ let html=read(route),removed=0;
+ html=html.replace(/<a\b[^>]*href="\/nov18-sheriff-workforce\.html"[^>]*>[\s\S]*?<\/a>/g,card=>{
+  if(!/Sheriff staffing/i.test(card))return card;
+  removed++;return '';
+ });
+ if(removed!==1)throw Error('Expected one redundant sheriff staffing entrance: '+route);
+ write(route,html);
+}
+{
+ const route='v2/kos/safety.html';let html=read(route);
+ const anchor=/<article\b[^>]*id="topic-police-and-sheriff"[^>]*>\s*<h3\b[^>]*>[\s\S]*?<\/h3>/;
+ if(!anchor.test(html))throw Error('Missing police and sheriff subject');
+ html=html.replace(anchor,m=>m+'<div id="city-police"><h4>Pueblo Police Department — City of Pueblo</h4><p>City police officers respond to calls, investigate crime and enforce traffic laws within the city. Their staffing and budget are separate from the county sheriff’s budget. In December 2026, city officials encouraged eligible county deputies affected by budget reductions to apply for city police jobs. Hiring is not guaranteed, and moving an officer to a city job does not replace a lost county position.</p><p><a href="https://www.pueblo.us/1589/Operations-Bureau">City police operations</a> · <a href="/v2/research/county-fiscal-workforce-2026-12-04.html#deputy-recruitment-20261204">December 4 recruitment research</a></p></div><div id="county-sheriff"><h4>Pueblo County Sheriff’s Office</h4><p>The Sheriff’s Office provides patrol and investigative services across unincorporated Pueblo County and operates the county detention facility. Our December 4 research examines budget reductions, staffing proposals, labor negotiations and possible effects on public services. Proposed savings are not the same as final spending or actual job losses. The final effects on staffing and service coverage were not established in that edition.</p><p><a href="/nov18-sheriff-workforce.html">Earlier sheriff staffing and labor agreement research</a> · <a href="/v2/research/county-fiscal-workforce-2026-12-04.html">County finances, staffing and recovery options</a></p><p><a href="https://www.pueblosheriff.com/182/Law-Enforcement">Sheriff’s law enforcement services</a> · <a href="https://www.pueblosheriff.com/31/Detention-Center">County detention center</a></p></div><h4>How the two agencies connect</h4><p>Both serve the Pueblo region, but their roles, budgets and staffing are not interchangeable. Our research follows each agency separately, including shared responsibilities and how changes in one can affect the other. For an emergency, call 911.</p>');
+ write(route,html);
+}
+
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');

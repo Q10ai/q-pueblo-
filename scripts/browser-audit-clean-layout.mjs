@@ -98,6 +98,16 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(ds.every(t=>t.w>100&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5),'Directory artwork geometry at '+width);
  assert(await directory.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Directory overflow');
  await directory.close();
+ // Public safety is one subject; its two agencies have separate reading sections.
+ assert.equal(await page.locator('#regional-priorities a[href="/nov18-sheriff-workforce.html"]').count(),0,'No duplicate sheriff staffing homepage tile');
+ assert.equal(await page.locator('#resident-needs a[href="/v2/kos/safety.html"]').count(),1,'One public safety entrance in resident priorities');
+ const safetyPage=await browser.newPage({viewport:{width,height:900}});
+ await safetyPage.goto('http://127.0.0.1:8766/v2/kos/safety.html',{waitUntil:'domcontentloaded'});
+ assert.equal(await safetyPage.locator('#city-police').count(),1);assert.equal(await safetyPage.locator('#county-sheriff').count(),1);
+ assert.equal(await safetyPage.locator('#county-sheriff a[href="/nov18-sheriff-workforce.html"]').count(),1,'Retain original staffing research');
+ assert.equal(await safetyPage.locator('#city-police a[href$="#deputy-recruitment-20261204"]').count(),1);
+ assert(await safetyPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Public safety reading overflow');
+ await safetyPage.close();
  // Direct discovery: one link from home to named topic index and one to entity directory.
  const direct=page.locator('nav[aria-label="Find information directly"]');
  assert.equal(await direct.count(),1);
