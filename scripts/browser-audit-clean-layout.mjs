@@ -13,6 +13,7 @@ try{for(const width of [360,390,768,1440,1920]){
   const match=subjects.match(new RegExp('<section id="'+id+'"[^>]*>[\\s\\S]*?<\\/section>'));assert(match?.[0].includes('href="'+href+'"'),'Correct subject guide: '+id);
  }
  const archive=page.locator('#more-research');assert.equal(await archive.evaluate(e=>e.open),false);assert.equal(await page.locator('#home-subjects .qp-primary-subject:visible').count(),10);// Validate the visible primary family before expanding legacy research.
+ assert(await page.evaluate(()=>{const ids=['resident-needs','budget-focus','ai-future','home-subjects','explore','more-research'];const els=ids.map(id=>document.getElementById(id));return els.every(e=>e&&!e.closest('details:not([open])')||e?.id==='more-research')&&els.slice(0,-1).every((e,i)=>Boolean(e.compareDocumentPosition(els[i+1])&Node.DOCUMENT_POSITION_FOLLOWING));}),'Resident priorities, AI, categories, optional research in owner order');
  const primary=await page.locator('#home-subjects .qp-primary-subject').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),i=e.querySelector('img'),r=i.getBoundingClientRect(),t=e.querySelector('.tile-body').getBoundingClientRect();const c=getComputedStyle(e);return {w:b.width,h:b.height,x:b.x,y:b.y,artW:r.width,artH:r.height,fit:getComputedStyle(i).objectFit,border:c.borderTopColor,bodyInside:t.top>=b.top-1&&t.bottom<=b.bottom+1};}));
  assert.equal(primary.length,10);assert(primary.every(x=>x.w>100&&x.h>=x.w*.95&&x.h<=x.w*1.4&&x.artW>=x.w-5&&x.artH>=x.h-5&&x.fit==='cover'&&x.border==='rgb(244, 206, 130)'&&x.bodyInside),'Full-bleed primary tiles '+JSON.stringify(primary));
  assert(primary.every(x=>Math.abs(x.w-primary[0].w)<2&&Math.abs(x.h-primary[0].h)<3),'Consistent primary tile size');
@@ -67,9 +68,9 @@ try{for(const width of [360,390,768,1440,1920]){
  const entrances=grid.locator(':scope > a.subject-tile');
  assert.equal(await entrances.count(),9,'Six everyday subjects, free resources, cultural discovery and Bessemer proposal entrances');
  assert.equal(await entrances.first().getAttribute('href'),'/v2/everyday-resources.html');
- assert.equal(await entrances.nth(1).getAttribute('href'),'/v2/cultural-atlas.html');
- const cultureArt=await entrances.nth(1).locator('img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
- const bessemer=entrances.nth(2);assert.equal(await bessemer.getAttribute('href'),'/v2/research/bessemer-creativity-hub.html');
+ assert.equal(await entrances.nth(1).getAttribute('href'),'/v2/kos/help.html');
+ const cultureArt=await entrances.locator('img.art').nth(7).evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
+ const bessemer=entrances.nth(8);assert.equal(await bessemer.getAttribute('href'),'/v2/research/bessemer-creativity-hub.html');
  const bessemerArt=await bessemer.locator('img.art').evaluate(decodeAuditImage);assert(bessemerArt.ok&&bessemerArt.width>=192&&bessemerArt.height>=192,'Bessemer tile illustration must load');
  const help=grid.locator('[data-topic="help"]');assert.equal(await help.count(),1);
  const resourceArt=entrances.first().locator('img.art');
