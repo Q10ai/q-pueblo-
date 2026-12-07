@@ -442,12 +442,23 @@ for(const route of ['index.html','v2/index.html']){
 }
 {
  const route='v2/kos/safety.html';let html=read(route);
- const anchor=/<article\b[^>]*id="topic-police-and-sheriff"[^>]*>\s*<h3\b[^>]*>[\s\S]*?<\/h3>/;
+ const anchor=/<article\b[^>]*id="topic-police-and-sheriff"[^>]*>(?:(?!<\/article>)[\s\S])*?<h3\b[^>]*>[\s\S]*?<\/h3>/;
  if(!anchor.test(html))throw Error('Missing police and sheriff subject');
  html=html.replace(anchor,m=>m+'<div id="city-police"><h4>Pueblo Police Department — City of Pueblo</h4><p>City police officers respond to calls, investigate crime and enforce traffic laws within the city. Their staffing and budget are separate from the county sheriff’s budget. In December 2026, city officials encouraged eligible county deputies affected by budget reductions to apply for city police jobs. Hiring is not guaranteed, and moving an officer to a city job does not replace a lost county position.</p><p><a href="https://www.pueblo.us/1589/Operations-Bureau">City police operations</a> · <a href="/v2/research/county-fiscal-workforce-2026-12-04.html#deputy-recruitment-20261204">December 4 recruitment research</a></p></div><div id="county-sheriff"><h4>Pueblo County Sheriff’s Office</h4><p>The Sheriff’s Office provides patrol and investigative services across unincorporated Pueblo County and operates the county detention facility. Our December 4 research examines budget reductions, staffing proposals, labor negotiations and possible effects on public services. Proposed savings are not the same as final spending or actual job losses. The final effects on staffing and service coverage were not established in that edition.</p><p><a href="/nov18-sheriff-workforce.html">Earlier sheriff staffing and labor agreement research</a> · <a href="/v2/research/county-fiscal-workforce-2026-12-04.html">County finances, staffing and recovery options</a></p><p><a href="https://www.pueblosheriff.com/182/Law-Enforcement">Sheriff’s law enforcement services</a> · <a href="https://www.pueblosheriff.com/31/Detention-Center">County detention center</a></p></div><h4>How the two agencies connect</h4><p>Both serve the Pueblo region, but their roles, budgets and staffing are not interchangeable. Our research follows each agency separately, including shared responsibilities and how changes in one can affect the other. For an emergency, call 911.</p>');
  write(route,html);
 }
 
+// Restore the existing dedicated rail illustration and common framed layout.
+write('assets/story-tiles/qp-corrected-coco-rail.webp',fs.readFileSync(path.join(ROOT,'assets/story-tiles/qp-corrected-coco-rail.webp')));
+for(const route of ['index.html','v2/index.html']){
+ let html=read(route);
+ const re=/<section\b[^>]*aria-label="Colorado Connector research"[^>]*>[\s\S]*?<\/section>/g;
+ let count=0;
+ html=html.replace(re,()=>{count++;return '<section class="section wrap" id="coco-research" aria-label="Colorado Connector research"><div class="qp-priority-subjects"><a class="subject-tile story-entry" href="/colorado-connector.html"><img class="art qp-dedicated-art" src="/assets/story-tiles/qp-corrected-coco-rail.webp" alt="" width="504" height="504" loading="lazy" decoding="async"><span class="tile-body"><strong class="tile-title">Colorado Connector — Follow the Money</strong><span class="tile-question">Explore rail taxes, Pueblo service and public spending.</span></span></a></div></section>';});
+ if(count!==1)throw Error('Expected one Colorado Connector research entrance: '+route);
+ write(route,html);
+}
+write('v2/site.css',read('v2/site.css')+'\n/* Keep the navigation gradient inside the shared opening frame. */\n#home header.site{background:transparent;box-shadow:none;border-bottom:0}\n#home header.site>.nav-inner{background:linear-gradient(100deg,#08152d,#25204a 53%,#503065);border-bottom:1px solid #d3ad70;max-width:1320px;box-sizing:border-box}\n#home #main #coco-research .qp-priority-subjects{margin:0;min-width:0;max-width:100%}\n');
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
