@@ -163,7 +163,10 @@ export function organizeHomepage(html,watchItems){
   const research=item.researchRoute;
   if(research&&!/^\/v2\/research\/[a-z0-9-]+\.html$/.test(research))throw Error('Invalid featured research route');
   const tile=top10TileArt[item.slug];if(!tile)throw Error('Missing dedicated priority art: '+item.slug);
-  return '<li class="qp-top10-card" data-watch-id="'+esc(item.id)+'"'+(item.slug==='regional-jobs-coordination-2027'?' aria-label="Pueblo at the Crossroads"':'')+'><a class="qp-top10-tile" href="'+esc(research||route)+'" data-record-href="'+esc(route)+'" aria-label="'+esc('Priority '+(i+1)+': '+item.title)+'"><img class="qp-top10-art" src="/assets/story-tiles/'+esc(tile.asset)+'.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="qp-top10-copy"><span class="qp-top10-rank">'+String(i+1).padStart(2,'0')+' · '+esc(item.asOf)+'</span><strong>'+esc(tile.title)+'</strong><span class="qp-top10-question">'+esc(tile.question)+'</span></span></a></li>';
+  const sources=Array.isArray(item.sources)?item.sources:[];
+  const listedSource=sources.find(s=>{try{return new URL(s.url).protocol==='https:';}catch{return false;}});
+  const evidence='<div class="qp-top10-evidence"><span>'+sources.length+' listed source'+(sources.length===1?'':'s')+'</span> · <a href="'+esc(route)+'">Evidence record</a>'+(listedSource?' · <a href="'+esc(listedSource.url)+'" aria-label="'+esc('Listed source for '+tile.title+': '+listedSource.publisher)+'">Source</a>':'')+'</div>';
+  return '<li class="qp-top10-card" data-watch-id="'+esc(item.id)+'"'+(item.slug==='regional-jobs-coordination-2027'?' aria-label="Pueblo at the Crossroads"':'')+'><a class="qp-top10-tile" href="'+esc(research||route)+'" data-record-href="'+esc(route)+'" aria-label="'+esc('Priority '+(i+1)+': '+item.title)+'"><img class="qp-top10-art" src="/assets/story-tiles/'+esc(tile.asset)+'.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="qp-top10-copy"><span class="qp-top10-rank">'+String(i+1).padStart(2,'0')+' · Research updated '+esc(item.asOf)+'</span><strong>'+esc(tile.title)+'</strong><span class="qp-top10-question">'+esc(tile.question)+'</span></span></a>'+evidence+'</li>';
  }).join('');
 
  const take=(needle,optional=false)=>{
