@@ -63,7 +63,7 @@ try{
    const img=vp.locator('img[src="/assets/story-tiles/'+asset+'.webp"]');
    assert.equal(await img.count(),1,'One original per finance subject');
    const decoded=await img.evaluate(decodeAuditImage);
-   const expected=asset===financeTileArt['budget-county']||asset===financeTileArt['budget-city']?504:1024;assert(decoded.ok&&decoded.width===expected&&decoded.height===expected,'Native-resolution square finance artwork');
+   const expected=1024;assert(decoded.ok&&decoded.width===expected&&decoded.height===expected,'Native-resolution square finance artwork');
    assert.equal(await img.evaluate(e=>getComputedStyle(e).filter),'none','Use the original crisp palette');
   }
   for(const [selector,asset] of [['#airport-veto-briefing-20261130 .qp-feature-tile img','qp-corrected-airport'],['#ai-future .qp-ai-safety-entrance img','qp-ai-safety'],['#ai-future img[src="/assets/story-tiles/qp-corrected-ai-future.webp"]','qp-corrected-ai-future'],['.qp-coco-corrected .qp-feature-tile img','qp-corrected-coco-rail']]){

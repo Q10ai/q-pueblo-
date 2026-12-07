@@ -2282,7 +2282,7 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
 // Owner-directed six-slot visual correction, 2026-12-06.
 // Preserve every label and destination; no replacement of unrelated approved artwork.
 {
- const correctionRegistry=JSON.parse(fs.readFileSync('docs/releases/2026-12-06-six-visual-corrections.json','utf8'));
+ const correctionRegistry=JSON.parse(fs.readFileSync('docs/releases/2026-12-06-finance-visual-supersession.json','utf8'));
  const slotNames={'budget-county':'qp-dimensional-budget-county','budget-city':'qp-dimensional-budget-city','airport-leases':'qp-corrected-airport','ai-safety':'qp-ai-safety','ai-future':'qp-corrected-ai-future','coco-rail':'qp-corrected-coco-rail'};
  const records=correctionRegistry.assets;
  if(!Array.isArray(records)||records.length!==Object.keys(slotNames).length||new Set(records.map(x=>x.slot)).size!==records.length||new Set(records.map(x=>x.sha256)).size!==records.length)throw Error('Visual correction registry closure');

@@ -1,0 +1,70 @@
+{
+  "edition": "2026-12-06",
+  "scope": "Six screenshot-directed corrections, with two superseding December 6 finance illustrations; preserve all unaffected artwork, titles and links",
+  "source": "Two separate generated conceptual finance illustrations converted to 1024 × 1024 WebP; other four assets unchanged from prior 504 × 504 correction",
+  "referenceVerified": false,
+  "assets": [
+    {
+      "path": "public/assets/story-tiles/qp-dimensional-budget-county.webp",
+      "gitBlob": "cad7ccc473cd35b7e64c4fca0f1c45ad35b5af75",
+      "sha256": "34ac0ba49ab3b6a01ff58f88759746b5a22e7a2324db6c0bac51ec07be5e5e2a",
+      "width": 1024,
+      "height": 1024,
+      "slot": "budget-county"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
+      "gitBlob": "d14e58fd4b531dfb2ac1354e0521f4da2e18434b",
+      "sha256": "1f1d14f2bfddb6fc06a562dd23157f65cb3eeddd6ea013d31090d3abea68c824",
+      "width": 1024,
+      "height": 1024,
+      "slot": "budget-city"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-corrected-airport.webp",
+      "gitBlob": "fc039a789da69818aafd478d00b04c5bf82d8470",
+      "sha256": "82e37265496fbe43ef0ce41d420d6fd9e88c373629245ec6a3d82f90db1a9e19",
+      "width": 504,
+      "height": 504,
+      "slot": "airport-leases"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-ai-safety.webp",
+      "gitBlob": "5ea69d19acb5a0d3c223be42a198d6b105b53d26",
+      "sha256": "f6c601c4e0d7cfe7fe60ed323680f745ab052aaea3b0873918fcefef6863cc9e",
+      "width": 504,
+      "height": 504,
+      "slot": "ai-safety"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-corrected-ai-future.webp",
+      "gitBlob": "02b1de1211ba9972a886cbac7c1b14e6fa31c7f2",
+      "sha256": "32f85a42ee314283eca38124eeebc9e5050eea628f295795250eb5e0ec7d01e3",
+      "width": 504,
+      "height": 504,
+      "slot": "ai-future"
+    },
+    {
+      "path": "public/assets/story-tiles/qp-corrected-coco-rail.webp",
+      "gitBlob": "8aed5e6416a5ff83af81ac52c19a51f5e5c06608",
+      "sha256": "db1c61bf17069e0c7bebf85e8225a2067689dc202063cacfe4f1d6462e0dea0b",
+      "width": 504,
+      "height": 504,
+      "slot": "coco-rail"
+    }
+  ],
+  "checks": [
+    "exact slot binding",
+    "distinct files",
+    "decode and native resolution",
+    "mobile and desktop proportions",
+    "production parity"
+  ],
+  "note": "Visual quality and location fidelity are not independent documentary verification. Existing public-voices artwork remains unchanged.",
+  "byteVerification": {
+    "method": "New WebP bytes checked against local SHA-256, authenticated Drive metadata, and returned Git blob IDs. Four earlier assets unchanged; release builder verifies SHA-256 of all six.",
+    "distinct": true,
+    "visualAcceptance": "pending deployed browser and owner review"
+  },
+  "supersedes": "docs/releases/2026-12-06-six-visual-corrections.json"
+}
