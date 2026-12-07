@@ -269,14 +269,15 @@ if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
  write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 if(fs.existsSync(path.join(out,'topics.html'))){
- const block='<p>The eight earlier cross-system learning entryways and the ten historical issue-library categories are different organizational schemes. The current Q Pueblo homepage has 26 topic entrances.</p>';
+ const block='<p>The eight earlier cross-system learning entryways and the ten historical issue-library categories are different organizational schemes. The current Q Pueblo homepage has 26 topic entrances. The historical catalog includes 174 records; 150 denotes an earlier selection, not current topics.</p>';
  write('topics.html',read('topics.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 // Archive supplements are explicitly separate from the original fingerprinted text.
 const legacyReviewDates={
  'report-csac-2027.html':'2026-11-16','report-budget-2026.html':'2026-11-16',
  'report-food-assistance.html':'2026-11-22','report-aspen-recovery-costs.html':'2026-11-21',
- 'county-financial-transparency.html':'2026-12-02','county-audit-cost-and-delay.html':'2026-12-02'
+ 'county-financial-transparency.html':'2026-12-02','county-audit-cost-and-delay.html':'2026-12-02',
+ 'county-commissioner-compensation.html':'2026-12-02','county-budget-explanation-reconciled.html':'2026-12-02','county-pension-and-workforce.html':'2026-12-02'
 };
 for(const [route,day] of Object.entries(legacyReviewDates)){
  if(!fs.existsSync(path.join(out,route)))continue;
