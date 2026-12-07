@@ -69,7 +69,7 @@ try{for(const width of [360,390,768,1440,1920]){
  assert.equal(await entrances.count(),9,'Six everyday subjects, free resources, cultural discovery and Bessemer proposal entrances');
  assert.equal(await entrances.first().getAttribute('href'),'/v2/everyday-resources.html');
  assert.equal(await entrances.nth(1).getAttribute('href'),'/v2/kos/help.html');
- const cultureArt=await entrances.locator('img.art').nth(7).evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
+ const cultureArt=await entrances.nth(7).locator('img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
  const bessemer=entrances.nth(8);assert.equal(await bessemer.getAttribute('href'),'/v2/research/bessemer-creativity-hub.html');
  const bessemerArt=await bessemer.locator('img.art').evaluate(decodeAuditImage);assert(bessemerArt.ok&&bessemerArt.width>=192&&bessemerArt.height>=192,'Bessemer tile illustration must load');
  const help=grid.locator('[data-topic="help"]');assert.equal(await help.count(),1);
