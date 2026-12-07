@@ -28,6 +28,9 @@ try{for(const width of [360,390,768,1440,1920]){
  assert.equal(await page.locator('.qp-first-discovery a[href="#rrr"]').count(),1,'Direct Ask Q shortcut next to welcome');
  assert(frame.openingBorders.every(b=>b.every(v=>parseFloat(v)>=1)),'Aligned opening frame missing');
  assert(frame.overflow<=3,'Horizontal page overflow at '+width);
+ assert.equal(await page.locator('header.site').evaluate(e=>getComputedStyle(e).backgroundImage),'none','Header color must not extend into the margins');
+ const rail=page.locator('#coco-research a.subject-tile');assert.equal(await rail.count(),1);const railArt=await rail.locator('img.art').evaluate(decodeAuditImage);assert(railArt.ok&&railArt.width===504&&railArt.height===504,'Restore dedicated rail artwork');
+ const railBox=await rail.boundingBox(),railSection=await page.locator('#coco-research').boundingBox();assert(railBox&&railSection&&railBox.x>=railSection.x-1&&railBox.x+railBox.width<=railSection.x+railSection.width+1,'Rail tile stays inside common frame');
 
  // All 26 subject entrances use the same size and full-bleed artwork, independent of priority group.
  const tiles=await page.evaluate(()=>{
