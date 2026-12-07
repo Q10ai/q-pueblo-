@@ -97,6 +97,17 @@ try{for(const width of [360,390,768,1440,1920]){
 
 
 
+ // The reported resource article must use its full card width without cropped art or nested gutters.
+ if(width<=760){
+  const resource=await browser.newPage({viewport:{width,height:900}});
+  await resource.goto('http://127.0.0.1:8766/v2/everyday-resources.html',{waitUntil:'networkidle'});
+  const hero=resource.locator('.qp-story-hero[data-qp-illustrated-story]').first();
+  const art=hero.locator(':scope > .qp-story-picture');
+  await art.evaluate(async e=>{await e.decode()});
+  const metrics=await hero.evaluate(e=>{const i=e.querySelector('.qp-story-picture'),h=e.querySelector('.qp-story-heading'),b=e.getBoundingClientRect(),r=i.getBoundingClientRect(),c=h.getBoundingClientRect();return {left:r.left-b.left,right:b.right-r.right,ratio:r.width/r.height,natural:i.naturalWidth/i.naturalHeight,gap:c.top-r.bottom,overflow:document.documentElement.scrollWidth-innerWidth}});
+  assert(metrics.left<=3&&metrics.right<=3&&Math.abs(metrics.ratio-metrics.natural)<.04&&metrics.gap<=3&&metrics.overflow<=3,'Article art must fill mobile frame with no distortion: '+JSON.stringify(metrics));
+  await resource.close();
+ }
  // Confirm the same illustrated entrance treatment on the standalone subject directory.
  const directory=await browser.newPage({viewport:{width,height:900}});
  await directory.goto('http://127.0.0.1:8766/v2/kos/index.html',{waitUntil:'domcontentloaded'});

@@ -2339,6 +2339,7 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
  }
  write(route,html);
 }
+write('v2/site.css',read('v2/site.css')+"\n/* Mobile editorial art: flush image edges, natural proportions, separate readable caption. */\n@media(max-width:760px){\n .qp-story-hero[data-qp-illustrated-story]{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;overflow:hidden;min-width:0}\n .qp-story-hero[data-qp-illustrated-story]>.qp-story-picture{display:block;box-sizing:border-box;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border:0;border-radius:0;margin:0;background:transparent}\n .qp-story-hero[data-qp-illustrated-story]>.qp-story-heading{padding:.65rem .8rem .8rem;min-width:0}\n .qp-story-hero[data-qp-illustrated-story] .qp-art-note{display:block;margin-top:.25rem}\n}\n");
 auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
