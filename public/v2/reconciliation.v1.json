@@ -2,7 +2,7 @@
   "schema": "qp.archive-reconciliation.v1",
   "asOf": "2026-12-04",
   "counts": {
-    "htmlRoutes": 144,
+    "htmlRoutes": 145,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
