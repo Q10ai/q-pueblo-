@@ -2,5 +2,10 @@
 
 #more-research{width:100%;max-width:none;box-sizing:border-box;padding-inline:0}#more-research>summary{width:min(100% - 2rem,1210px);margin-inline:auto}#home-subjects .qp-primary-art{object-fit:contain;background:#32244d}#home-subjects .qp-primary-subject{min-width:0}
 
-/* Shared frame for the two independent research entrances. */
-#home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected) .qp-restored-feature{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;width:100%;padding:0;border:0}#home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected) .qp-restored-feature h2{display:block;width:clamp(130px,calc((100vw - 3rem) / var(--qp-art-cols,4)),280px);max-width:100%;padding:0;margin:0;min-width:0;box-sizing:border-box}#home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected) .qp-feature-tile{width:100%;max-width:100%;height:auto;aspect-ratio:1/1.04;min-height:var(--qp-art-min,180px);box-sizing:border-box}
+/* The optional archive is a disclosure, not a second nested content frame. */
+#home #main #more-research{width:100%;max-width:none;padding:0;border:0;margin:1.25rem 0;background:transparent;box-sizing:border-box}
+#home #main #more-research>summary{width:var(--qp-frame);max-width:1320px;margin-inline:auto;box-sizing:border-box;padding:.8rem;border:1px solid #d3ad70;border-radius:10px}
+#home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected,[aria-label="County financial recovery research"]) .qp-restored-feature{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;width:100%;padding:0;border:0}
+#home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected,[aria-label="County financial recovery research"]) .qp-restored-feature h2{display:block;width:calc((100% - (var(--qp-art-cols) - 1)*var(--qp-art-gap))/var(--qp-art-cols));max-width:100%;padding:0;margin:0;min-width:0;box-sizing:border-box}
+#home #main :is(#airport-veto-briefing-20261130,.qp-coco-corrected,[aria-label="County financial recovery research"]) .qp-feature-tile{width:100%;max-width:100%;height:auto;aspect-ratio:var(--qp-art-ratio);min-height:var(--qp-art-min);box-sizing:border-box}
+#home #main #budget-focus .qp-finance-tiles>a.qp-finance-feature{height:auto;aspect-ratio:var(--qp-art-ratio);min-height:var(--qp-art-min)}
