@@ -18,7 +18,10 @@ const renderCard=(item,index)=>{
  line(card,reader?.story||item.lead);
  if(item.follow?.length)line(card,"What to watch: "+item.follow[0],"card-follow");
  line(card,"How the story connects: "+(item.impact||[]).map(v=>v[0]).join(" → "),"micro");
- line(card,"Source edition: "+item.asOf,"meta");
+ line(card,"Research updated: "+item.asOf+" · "+(item.sources?.length||0)+" listed sources","meta");
+ if(item.reviewDue)line(card,"Review due: "+item.reviewDue+" (not live verification)","meta");
+ const source=(item.sources||[]).find(s=>{try{return new URL(s.url).protocol==="https:";}catch{return false;}});
+ if(source){const a=node("a","Listed source: "+source.publisher,"read");a.href=source.url;card.append(a);}
  if(item.researchRoute){const a=node("a","Read the story and research","read");a.href=item.researchRoute;card.append(a);}else card.append(anchor("Read the full story and check the sources",item.slug));
  return card;
 };
