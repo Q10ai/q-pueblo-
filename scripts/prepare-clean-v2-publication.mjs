@@ -2340,6 +2340,34 @@ projectQ10Visuals({read,write,sourceRoot:ROOT});
  write(route,html);
 }
 write('v2/site.css',read('v2/site.css')+"\n/* Mobile editorial art: flush image edges, natural proportions, separate readable caption. */\n@media(max-width:760px){\n .qp-story-hero[data-qp-illustrated-story]{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;overflow:hidden;min-width:0}\n .qp-story-hero[data-qp-illustrated-story]>.qp-story-picture{display:block;box-sizing:border-box;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border:0;border-radius:0;margin:0;background:transparent}\n .qp-story-hero[data-qp-illustrated-story]>.qp-story-heading{padding:.65rem .8rem .8rem;min-width:0}\n .qp-story-hero[data-qp-illustrated-story] .qp-art-note{display:block;margin-top:.25rem}\n}\n");
+// Consolidate participation into one homepage link and one accessible options page.
+{
+ const destination='/v2/connect.html';
+ let options='';
+ for(const route of ['index.html','v2/index.html']){
+  let page=read(route);
+  const pattern=/<section\b[^>]*id="contact-pueblo"[^>]*>[\s\S]*?<\/section>/g;
+  let hits=0;
+  page=page.replace(pattern,block=>{
+   hits++;
+   if(route==='index.html'){
+    options=block.replace(/<details class="subject-tile story-entry qp-contact-tile">[\s\S]*?<\/details>/g,card=>{
+     const title=card.match(/<strong class="tile-title">([\s\S]*?)<\/strong>/)?.[1];
+     const guide=card.match(/<div class="qp-contact-guide">[\s\S]*<\/div>(?=<\/details>$)/)?.[0];
+     if(!title||!guide)throw Error('Contact option missing title or editable draft');
+     return '<details class="qp-contact-option"><summary>'+title+'</summary>'+guide+'</details>';
+    }).replace('Choose a tile to prepare an editable message','Choose an option to prepare an editable message').replace('class="qp-community-grid qp-contact-grid"','class="qp-contact-options"');
+    if((options.match(/class="qp-contact-option"/g)||[]).length!==6)throw Error('Preserve six contact options');
+   }
+   return '<section class="section wrap" id="contact-pueblo" aria-label="Connect with Q Pueblo"><p><a class="qp-connect-link" href="'+destination+'">Connect, Ask &amp; Contribute</a></p></section>';
+  });
+  if(hits!==1)throw Error('Expected one contact entrance '+route);
+  write(route,page);
+ }
+ write('v2/connect.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect, Ask &amp; Contribute | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"><script defer src="/v2/rrr-entry.js"></script></head><body id="qp-connect-page"><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/">Home</a> · <a href="/v2/kos/ask.html">Ask Q</a></nav></div></header><main id="main" class="wrap story-shell">'+options.replace('<h2 id="contact-pueblo-title">','<h1 id="contact-pueblo-title">').replace('contribute</h2>','contribute</h1>')+'</main></body></html>');
+ write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo{padding:.75rem 0}#home #contact-pueblo p{margin:0}#home .qp-connect-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}#qp-connect-page .qp-contact-options{display:grid;gap:.5rem}#qp-connect-page .qp-contact-option{border:1px solid #b69fca;border-radius:8px;padding:.65rem;background:#18253c;min-width:0}#qp-connect-page .qp-contact-option>summary{cursor:pointer;min-height:44px;display:list-item;font-weight:700;color:#ffe2a4;padding:.45rem}#qp-connect-page .qp-contact-guide{position:static;width:100%;max-width:100%;box-sizing:border-box;margin:0;padding:.6rem;overflow-wrap:anywhere}#qp-connect-page .qp-contact-guide :is(input,textarea){width:100%;max-width:100%;box-sizing:border-box}\n');
+}
+
 auditReadingEstate({stageRoot:out,read,write});
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
