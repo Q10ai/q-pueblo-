@@ -1,0 +1,8 @@
+{
+  "schema": "qp.owner-directed-release.v1",
+  "commit": "b0a2a6581dd9222610d10efbdf65ebb83916a868",
+  "decision": "PUBLISH",
+  "publisher": "QPueblo owner-directed request via ChatGPT",
+  "approvedAt": "2026-12-07T14:30:00-07:00",
+  "target": "qpueblo"
+}
