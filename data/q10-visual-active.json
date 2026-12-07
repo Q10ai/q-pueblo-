@@ -55,21 +55,25 @@
   },
   "budget-county": {
     "asset": "public/assets/story-tiles/qp-dimensional-budget-county.webp",
-    "sha256": "792d67d7c72b9b1bd3ad00fabd33ed19127e88796d35d98f595d7e896eb2baa0",
-    "masterSha256": "792d67d7c72b9b1bd3ad00fabd33ed19127e88796d35d98f595d7e896eb2baa0",
-    "width": 504,
-    "height": 504,
-    "source": "Owner-directed December 6 correction; independent native-resolution crop from AI-generated conceptual illustration; visual acceptance not independently certified",
-    "referenceVerified": false
+    "sha256": "34ac0ba49ab3b6a01ff58f88759746b5a22e7a2324db6c0bac51ec07be5e5e2a",
+    "masterSha256": "17774d170d07898f438de9669089d053eddca66f404e7097780d7e961c750366",
+    "width": 1024,
+    "height": 1024,
+    "source": "Owner-directed December 6 replacement; distinct AI-generated conceptual scene, native-resolution square crop and WebP conversion",
+    "referenceVerified": false,
+    "masterWidth": 1122,
+    "masterHeight": 1402
   },
   "budget-city": {
     "asset": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
-    "sha256": "f4281cba3ddc65060d3d8f11bf4b9680ea9d7f013e6fb7e46a2f3122749e97ed",
-    "masterSha256": "f4281cba3ddc65060d3d8f11bf4b9680ea9d7f013e6fb7e46a2f3122749e97ed",
-    "width": 504,
-    "height": 504,
-    "source": "Owner-directed December 6 correction; independent native-resolution crop from AI-generated conceptual illustration; visual acceptance not independently certified",
-    "referenceVerified": false
+    "sha256": "1f1d14f2bfddb6fc06a562dd23157f65cb3eeddd6ea013d31090d3abea68c824",
+    "masterSha256": "e88cf387a3f93e166f29a122ef51f8eda751ad22341761ffb4e3f98465e7ca69",
+    "width": 1024,
+    "height": 1024,
+    "source": "Owner-directed December 6 replacement; distinct AI-generated conceptual scene, native-resolution square crop and WebP conversion",
+    "referenceVerified": false,
+    "masterWidth": 1122,
+    "masterHeight": 1402
   },
   "budget-public-voices": {
     "asset": "public/assets/story-tiles/qp-dimensional-budget-public-voices.webp",

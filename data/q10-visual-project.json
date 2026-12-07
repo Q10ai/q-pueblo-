@@ -404,8 +404,8 @@
     {
       "id": "budget-county",
       "label": "County budget",
-      "motif": "courthouse-budget-facade",
-      "composition": "Pueblo County Courthouse, recognizable pale neoclassical stone facade, copper green dome and broad stair, warm gold light and indigo sky; no text or mountains.",
+      "motif": "countywide-services-and-open-land",
+      "composition": "Countywide public services, regional roads, farmland and a courthouse-inspired landmark; conceptual landscape, not a map or documentary depiction.",
       "asset": "public/assets/story-tiles/qp-dimensional-budget-county.webp",
       "aliases": [],
       "referenceVerified": false
@@ -413,8 +413,8 @@
     {
       "id": "budget-city",
       "label": "City budget",
-      "motif": "city-hall-cupola",
-      "composition": "Pueblo City Hall and Memorial Hall, long pale stone facade, Ionic pilasters, arched fanlight and slender octagonal cupola, based on History Colorado reference; no courthouse dome, text or mountains.",
+      "motif": "municipal-streets-transit-and-residents",
+      "composition": "Street-level residents, public works, transit and municipal civic architecture; conceptual scene, not a verified photograph.",
       "asset": "public/assets/story-tiles/qp-dimensional-budget-city.webp",
       "aliases": [],
       "referenceVerified": false
