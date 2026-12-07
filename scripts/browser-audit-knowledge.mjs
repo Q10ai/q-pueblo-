@@ -137,18 +137,18 @@ try{
  const aiSafety=page.locator('#ai-future a[href="/v2/research/universal-ai-safety-2026-12-03.html"]');
  assert.equal(await aiSafety.count(),1,'AI safety is an independent research entrance, not a third news tile');
  const safetyArt=await aiSafety.locator('img').evaluate(decodeAuditImage);assert(safetyArt.ok,'AI safety illustration must load: '+JSON.stringify(safetyArt));console.log('AI_SAFETY_ART_PASS',JSON.stringify(safetyArt));
- assert.equal(await page.locator('main > section').last().getAttribute('id'),'q10-services-footer','Q10 services must finish the homepage after all contacts');
+ assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo','Contact must finish the homepage');
  assert(await page.evaluate(()=>Boolean(window.QPLinkPolicy)),'QLink policy must load on public home');
  assert.equal(await page.locator('a[href^="https://q10asi.com/"]').count(),0);
  assert(await page.locator('a[href^="mailto:"]').evaluateAll(xs=>xs.every(a=>!a.href.toLowerCase().includes('@gmail.com')||a.href.toLowerCase().startsWith('mailto:q10pueblo@gmail.com'))));
  assert.equal(await page.evaluate(async()=>{const a=document.createElement('a');a.href='https://github.com/example/private-repo';a.textContent='Test blocked navigation';document.body.append(a);await new Promise(r=>setTimeout(r,0));const valid=!a.hasAttribute('href')&&a.getAttribute('aria-disabled')==='true';a.remove();return valid;}),true,'Dynamic anchors fail closed');
  assert.equal(await page.locator('#q10-contact').count(),1);assert.equal(await page.locator('#explore #q10-contact').count(),0);
- assert(await page.locator('#contact-pueblo').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#q10-services-footer'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+ assert(await page.locator('#contact-pueblo').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#q10-services-footer'))&Node.DOCUMENT_POSITION_PRECEDING)));
  const ranked=await (await fetch(base+'/v2/now-2027.json')).json();assert.deepEqual(await page.locator('#regional-priorities .qp-top10-card').evaluateAll(xs=>xs.map(x=>x.dataset.watchId)),ranked.featuredIssueIds);
  assert.equal(await page.locator('#regional-priorities .qp-top10-card').count(),10);
  const priorityArt=await Promise.all((await page.locator('.qp-top10-art').all()).map(img=>img.evaluate(decodeAuditImage)));assert.equal(priorityArt.length,10);assert.equal(new Set(priorityArt.map(x=>x.src)).size,10);assert(priorityArt.every(x=>x.ok),'Priority artwork: '+JSON.stringify(priorityArt));console.log('PRIORITY_ART_PASS',JSON.stringify(priorityArt));
  assert(await page.locator('#regional-resilience').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#airport-veto-briefing-20261130'))&Node.DOCUMENT_POSITION_FOLLOWING)));
- for(const route of ['/','/v2/index.html']){const raw=await (await fetch(base+route)).text();assert(raw.indexOf('id="contact-pueblo"')>=0&&raw.indexOf('id="q10-services-footer"')>raw.indexOf('id="contact-pueblo"'));assert.equal((raw.match(/class="qp-top10-art"/g)||[]).length,10);}
+ for(const route of ['/','/v2/index.html']){const raw=await (await fetch(base+route)).text();assert(raw.indexOf('id="contact-pueblo"')>=0&&raw.indexOf('id="q10-services-footer"')<raw.indexOf('id="contact-pueblo"'));assert.equal((raw.match(/class="qp-top10-art"/g)||[]).length,10);}
  const connect=page.locator('#contact-pueblo .qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);
  const cp=await page.context().newPage();await cp.goto(base+'/v2/connect.html',{waitUntil:'domcontentloaded'});
  const contactCards=cp.locator('.qp-contact-option');assert.equal(await contactCards.count(),6);assert.equal(await contactCards.locator('img').count(),0);

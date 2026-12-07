@@ -478,7 +478,7 @@ write('v2/site.css',read('v2/site.css')+'\n/* Keep the navigation gradient insid
     }).replace('Choose a tile to prepare an editable message','Choose an option to prepare an editable message').replace('class="qp-community-grid qp-contact-grid"','class="qp-contact-options"');
     if((options.match(/class="qp-contact-option"/g)||[]).length!==6)throw Error('Preserve six contact options');
    }
-   return '<section class="section wrap" id="contact-pueblo" aria-label="Connect with Q Pueblo"><p><a class="qp-connect-link" href="'+destination+'">Connect, Ask &amp; Contribute</a></p></section>';
+   return '<section class="section wrap" id="contact-pueblo" aria-label="Connect with Q Pueblo"><p><a class="qp-connect-link" href="'+destination+'"><strong>Connect, Ask &amp; Contribute</strong><span>Questions, corrections, information and feedback</span></a></p></section>';
   });
   if(hits!==1)throw Error('Expected one contact entrance '+route);
   write(route,page);
@@ -492,7 +492,8 @@ write('v2/site.css',read('v2/site.css')+'\n/* Keep the navigation gradient insid
 const recoveredArt=[
  ['#airport','Pueblo airport leases','qp-corrected-airport',504,'qp-research-picture'],
  ['#heritage','The stories beneath our city','qp-dimensional-heritage-stories',1024,'art'],
- ['#atlas','Historical Atlas maps','qp-dimensional-heritage-atlas',1024,'art']
+ ['#atlas','Historical Atlas maps','qp-dimensional-heritage-atlas',1024,'art'],
+ ['#help','Find Help &amp; Take Part','qp-dimensional-discovery-help',1024,'art']
 ];
 for(const [,label,name] of recoveredArt)write('assets/story-tiles/'+name+'.webp',fs.readFileSync(path.join(ROOT,'assets/story-tiles/'+name+'.webp')));
 for(const route of ['index.html','v2/index.html']){
@@ -514,12 +515,17 @@ for(const route of ['index.html','v2/index.html']){
   });
   if(hits!==1)throw Error('Expected one recovered artwork slot '+label+' '+hits);
  }
- // Participation is a function, not another subject tile. Preserve the assistance route.
- html=html.replace(/<article class="support-card qp-discovery-card">[\s\S]*?<\/article>/g,block=>/Find Help &amp; Take Part/i.test(block)?'<article class="support-card qp-discovery-card"><p><a href="/v2/kos/help.html">Find help, services and benefits</a> · <a href="/v2/connect.html">Connect, Ask &amp; Contribute</a></p></article>':block);
+ // Keep the existing help entrance, with its secondary link pointing to the bottom contact entry.
+ html=html.replace(/(<article class="support-card qp-discovery-card">)([\s\S]*?)(<\/article>)/g,(block,open,body,close)=>/Find Help &amp; Take Part/i.test(body)?open+body.replace(/href="\/#contact-pueblo"/g,'href="#contact-pueblo"')+close:block);
+ // The single contact entry follows every other homepage section, immediately above the footer.
+ const contact=/<section\b[^>]*id="contact-pueblo"[^>]*>[\s\S]*?<\/section>/;
+ const entry=html.match(contact);if(!entry)throw Error('Single contact entrance absent '+route);
+ html=html.replace(entry[0],'').replace('</main>',entry[0]+'</main>');
  html=html.replace('Each story should explain the evidence, responsible institutions, what is disputed, what remains unknown, practical effects and possible responses.','Our stories explain what the evidence tells us, what remains uncertain and how local decisions affect residents.');
  write(route,html);
 }
 
+write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo .qp-connect-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center;width:100%;min-height:64px;padding:.85rem 1rem;box-sizing:border-box;border:1px solid #d3ad70;border-radius:10px;background:#18253c;color:#fff4d9;text-decoration:none}#home #contact-pueblo .qp-connect-link span{font-size:.9rem;font-weight:400;color:#e1ecf4}#home #contact-pueblo .qp-connect-link:hover,#home #contact-pueblo .qp-connect-link:focus-visible{background:#2b3654;text-decoration:underline}\n');
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
