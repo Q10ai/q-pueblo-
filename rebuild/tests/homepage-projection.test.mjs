@@ -132,6 +132,9 @@ test('priority art is unique, direct and complete; airport stays in transportati
  const imgs=[...html.matchAll(/class="qp-top10-art" src="([^"]+)"/g)].map(m=>m[1]);assert.equal(imgs.length,10);assert.equal(new Set(imgs).size,10);
  for(const url of imgs){const buf=fs.readFileSync('public'+url);assert.equal(buf.toString('ascii',8,12),'WEBP');assert(buf.length>1000&&buf.length<100000);}
  assert.equal((html.match(/class="qp-top10-tile" href=/g)||[]).length,10);
+ assert.equal((html.match(/class="qp-top10-evidence"/g)||[]).length,10);
+ assert.equal((html.match(/Research updated \d{4}-\d{2}-\d{2}/g)||[]).length,10);
+ assert.equal((html.match(/>Evidence record<\/a>/g)||[]).length,10);
  assert(html.indexOf('id="regional-resilience"')<html.indexOf('id="airport-veto-briefing-20261130"'));
  assert.match(html,/href="\/v2\/kos\/infrastructure.html#pueblo-airport-aviation"/);
  assert.match(html,/href="#airport-veto-briefing-20261130"/);
