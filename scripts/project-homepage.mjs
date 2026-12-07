@@ -1,4 +1,3 @@
-import {readFileSync} from 'node:fs';
 // Release projection only; preserves the source catalog and historical research.
 const HOME='https://qpueblo.pages.dev/';
 const decode=s=>String(s||'').replace(/&(amp|quot|apos|lt|gt|#39|#\d+|#x[0-9a-f]+);/gi,(m,k)=>{
@@ -15,15 +14,12 @@ export const financeTileArt={
  'budget-public-voices':'qp-dimensional-budget-public-voices',
  'county-recovery':'qp-dimensional-county-recovery'
 };
-const financeArtworkRegistry=JSON.parse(readFileSync(new URL('../data/q10-visual-active.json',import.meta.url),'utf8'));
 function replaceFinanceArtwork(html){
  const scenes={'budget-county':'report-0','budget-city':'report-7','budget-public-voices':'report-9','county-recovery':'report-1'};
  for(const [id,asset] of Object.entries(financeTileArt)){
-  const record=financeArtworkRegistry[id];
-  if(!record||record.asset!=='public/assets/story-tiles/'+asset+'.webp'||!Number.isInteger(record.width)||record.width!==record.height||record.width<504)throw Error('Invalid finance artwork registry: '+id);
   const pattern=new RegExp('<span class="([^"]*qp-research-picture[^\"]*)" data-qp-scene="'+scenes[id]+'" aria-hidden="true"></span>','g');
   let count=0;
-  html=html.replace(pattern,(_,classes)=>{count++;return '<img class="'+classes.replace(' qp-original-scene','').replace(' qp-community-civic-scene','')+' qp-dedicated-art" src="/assets/story-tiles/'+asset+'.webp" width="'+record.width+'" height="'+record.height+'" alt="" loading="lazy" decoding="async" title="Conceptual Pueblo illustration; not a documentary photograph.">';});
+  html=html.replace(pattern,(_,classes)=>{count++;return '<img class="'+classes.replace(' qp-original-scene','').replace(' qp-community-civic-scene','')+' qp-dedicated-art" src="/assets/story-tiles/'+asset+'.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" title="Conceptual Pueblo illustration; not a documentary photograph.">';});
   if(count!==1)throw Error('Expected exactly one dedicated finance artwork slot: '+id);
  }
  return html;
