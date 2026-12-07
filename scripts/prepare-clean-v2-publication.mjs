@@ -459,6 +459,67 @@ for(const route of ['index.html','v2/index.html']){
  write(route,html);
 }
 write('v2/site.css',read('v2/site.css')+'\n/* Keep the navigation gradient inside the shared opening frame. */\n#home header.site{background:transparent;box-shadow:none;border-bottom:0}\n#home header.site>.nav-inner{background:linear-gradient(100deg,#08152d,#25204a 53%,#503065);border-bottom:1px solid #d3ad70;max-width:1320px;box-sizing:border-box}\n#home #main #coco-research .qp-priority-subjects{margin:0;min-width:0;max-width:100%}\n');
+// Consolidate participation into one homepage link and one accessible options page.
+{
+ const destination='/v2/connect.html';
+ let options='';
+ for(const route of ['index.html','v2/index.html']){
+  let page=read(route);
+  const pattern=/<section\b[^>]*id="contact-pueblo"[^>]*>[\s\S]*?<\/section>/g;
+  let hits=0;
+  page=page.replace(pattern,block=>{
+   hits++;
+   if(route==='index.html'){
+    options=block.replace(/<details class="subject-tile story-entry qp-contact-tile">[\s\S]*?<\/details>/g,card=>{
+     const title=card.match(/<strong class="tile-title">([\s\S]*?)<\/strong>/)?.[1];
+     const guide=card.match(/<div class="qp-contact-guide">[\s\S]*<\/div>(?=<\/details>$)/)?.[0];
+     if(!title||!guide)throw Error('Contact option missing title or editable draft');
+     return '<details class="qp-contact-option"><summary>'+title+'</summary>'+guide+'</details>';
+    }).replace('Choose a tile to prepare an editable message','Choose an option to prepare an editable message').replace('class="qp-community-grid qp-contact-grid"','class="qp-contact-options"');
+    if((options.match(/class="qp-contact-option"/g)||[]).length!==6)throw Error('Preserve six contact options');
+   }
+   return '<section class="section wrap" id="contact-pueblo" aria-label="Connect with Q Pueblo"><p><a class="qp-connect-link" href="'+destination+'">Connect, Ask &amp; Contribute</a></p></section>';
+  });
+  if(hits!==1)throw Error('Expected one contact entrance '+route);
+  write(route,page);
+ }
+ write('v2/connect.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect, Ask &amp; Contribute | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"><script defer src="/v2/rrr-entry.js"></script></head><body id="qp-connect-page"><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Main navigation"><a href="/">Home</a> · <a href="/v2/kos/ask.html">Ask Q</a></nav></div></header><main id="main" class="wrap story-shell">'+options.replace('<h2 id="contact-pueblo-title">','<h1 id="contact-pueblo-title">').replace('contribute</h2>','contribute</h1>')+'</main></body></html>');
+ write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo{padding:.75rem 0}#home #contact-pueblo p{margin:0}#home .qp-connect-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}#qp-connect-page .qp-contact-options{display:grid;gap:.5rem}#qp-connect-page .qp-contact-option{border:1px solid #b69fca;border-radius:8px;padding:.65rem;background:#18253c;min-width:0}#qp-connect-page .qp-contact-option>summary{cursor:pointer;min-height:44px;display:list-item;font-weight:700;color:#ffe2a4;padding:.45rem}#qp-connect-page .qp-contact-guide{position:static;width:100%;max-width:100%;box-sizing:border-box;margin:0;padding:.6rem;overflow-wrap:anywhere}#qp-connect-page .qp-contact-guide :is(input,textarea){width:100%;max-width:100%;box-sizing:border-box}\n');
+}
+
+
+// Restore individual approved artwork from the preserved edition without changing the layout.
+const recoveredArt=[
+ ['#airport','Pueblo airport leases','qp-corrected-airport',504,'qp-research-picture'],
+ ['#heritage','The stories beneath our city','qp-dimensional-heritage-stories',1024,'art'],
+ ['#atlas','Historical Atlas maps','qp-dimensional-heritage-atlas',1024,'art']
+];
+for(const [,label,name] of recoveredArt)write('assets/story-tiles/'+name+'.webp',fs.readFileSync(path.join(ROOT,'assets/story-tiles/'+name+'.webp')));
+for(const route of ['index.html','v2/index.html']){
+ let html=read(route);
+ for(const [,label,name,size,cls] of recoveredArt){
+  let hits=0;
+  html=html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g,block=>{
+   if(!block.includes('qp-feature-tile')&&!block.includes('subject-tile'))return block;
+   const title=block.match(/<strong\b[^>]*>([\s\S]*?)<\/strong>/)?.[1];
+   if(title?.toLowerCase()!==label.toLowerCase())return block;
+   const img=/<img\b[^>]*class="[^"]*(?:qp-research-picture|\bart\b)[^"]*"[^>]*>/;
+   if(img.test(block)){hits++;return block.replace(img,'<img class="'+cls+' qp-dedicated-art" src="/assets/story-tiles/'+name+'.webp" width="'+size+'" height="'+size+'" alt="" loading="lazy" decoding="async">');}
+   const art=/<span\b[^>]*class="[^"]*(?:qp-research-picture|\bart\b)[^"]*"[^>]*>/;
+   const start=block.match(art);if(!start)throw Error('Artwork missing: '+label);
+   const tags=/<\/?span\b[^>]*>/g;tags.lastIndex=start.index+start[0].length;let depth=1,end=-1;
+   for(let t;t=tags.exec(block);){depth+=t[0].startsWith('</')?-1:1;if(depth===0){end=tags.lastIndex;break;}}
+   if(end<0)throw Error('Artwork wrapper unclosed: '+label);
+   hits++;return block.slice(0,start.index)+'<img class="'+cls+' qp-dedicated-art" src="/assets/story-tiles/'+name+'.webp" width="'+size+'" height="'+size+'" alt="" loading="lazy" decoding="async">'+block.slice(end);
+  });
+  if(hits!==1)throw Error('Expected one recovered artwork slot '+label+' '+hits);
+ }
+ // Participation is a function, not another subject tile. Preserve the assistance route.
+ html=html.replace(/<article class="support-card qp-discovery-card">[\s\S]*?<\/article>/g,block=>/Find Help &amp; Take Part/i.test(block)?'<article class="support-card qp-discovery-card"><p><a href="/v2/kos/help.html">Find help, services and benefits</a> · <a href="/v2/connect.html">Connect, Ask &amp; Contribute</a></p></article>':block);
+ html=html.replace('Each story should explain the evidence, responsible institutions, what is disputed, what remains unknown, practical effects and possible responses.','Our stories explain what the evidence tells us, what remains uncertain and how local decisions affect residents.');
+ write(route,html);
+}
+
 const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
