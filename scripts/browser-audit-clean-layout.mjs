@@ -87,8 +87,8 @@ try{for(const width of [360,390,768,1440,1920]){
  await page.reload({waitUntil:'networkidle'});
  const prompt=await page.locator('#q10-prompt-builder').boundingBox();
  assert(prompt&&prompt.x>=0&&prompt.x+prompt.width<=width+1,'Prompt Builder exceeds viewport');
- const connect=page.locator('#contact-pueblo .qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await connect.getAttribute('href'),'/v2/connect.html');assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);
- for(const [name,dimension] of [['qp-corrected-airport',504],['qp-dimensional-heritage-stories',1024],['qp-dimensional-heritage-atlas',1024]]){const img=page.locator('img[src="/assets/story-tiles/'+name+'.webp"]');assert.equal(await img.count(),1);const d=await img.evaluate(decodeAuditImage);assert(d.ok&&d.width===dimension&&d.height===dimension,'Recovered illustration '+name);}
+ const connect=page.locator('#contact-pueblo .qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await connect.getAttribute('href'),'/v2/connect.html');assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo');
+ for(const [name,dimension] of [['qp-corrected-airport',504],['qp-dimensional-heritage-stories',1024],['qp-dimensional-heritage-atlas',1024],['qp-dimensional-discovery-help',1024]]){const img=page.locator('img[src="/assets/story-tiles/'+name+'.webp"]');assert.equal(await img.count(),1);const d=await img.evaluate(decodeAuditImage);assert(d.ok&&d.width===dimension&&d.height===dimension,'Recovered illustration '+name);}
 
 
 
