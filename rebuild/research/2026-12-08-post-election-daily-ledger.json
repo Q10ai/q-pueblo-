@@ -468,18 +468,59 @@
           "sourceUrl": "https://puebloledger.com/meetings/",
           "checked": "2026-12-08",
           "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        },
+        {
+          "id": "qp-fresh-2026-12-04-1",
+          "domain": "Energy",
+          "description": "Secondary report of proposed 8.8% Black Hills rate increase and public opposition; final PUC order pending",
+          "sourceUrl": "https://gooddaypueblo.com/local-news/editions/12-04-2026",
+          "affected": [
+            "energy",
+            "household costs"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
         }
       ]
     },
     {
       "date": "2026-12-05",
-      "coverage": "NOT_YET_RESEARCHED",
-      "entries": []
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-fresh-2026-12-05-0",
+          "domain": "Public safety",
+          "description": "Secondary account of sheriff Dec 4 statement: 58 occupied and 58 previously eliminated vacant positions; reconcile with union 22 active patrol/detention positions",
+          "sourceUrl": "https://gooddaypueblo.com/co/pueblo/news/2026-12-05/county-budget-cuts",
+          "affected": [
+            "workforce",
+            "county budget"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        }
+      ]
     },
     {
       "date": "2026-12-06",
-      "coverage": "NOT_YET_RESEARCHED",
-      "entries": []
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-fresh-2026-12-06-0",
+          "domain": "Public safety",
+          "description": "Secondary report of union temporary $1.775m concessions and proposed $41.44m sheriff budget; neither realized savings nor final adopted budget established",
+          "sourceUrl": "https://gooddaypueblo.com/local-news/editions/12-06-2026",
+          "affected": [
+            "county budget",
+            "workforce"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        }
+      ]
     },
     {
       "date": "2026-12-07",
@@ -502,6 +543,35 @@
           "sourceUrl": "https://puebloledger.com/meetings/",
           "checked": "2026-12-08",
           "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        },
+        {
+          "id": "qp-fresh-2026-12-07-2",
+          "domain": "Education",
+          "description": "D70 statement reported revised SRO agreement maintains officers at three high schools; district funds salaries and additional coverage stipends; signed agreement and costs pending",
+          "sourceUrl": "https://krdo.com/news/2026/12/07/pueblo-school-district-70-loses-half-of-school-resource-officer-positions-amid-county-budget-cuts/",
+          "affected": [
+            "county budget",
+            "sheriff",
+            "education",
+            "child impacts"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        },
+        {
+          "id": "qp-fresh-2026-12-07-3",
+          "domain": "Transportation",
+          "description": "CBS reports dispute over Jan versus July rail tax collection; signed board decision not established",
+          "sourceUrl": "https://www.cbsnews.com/colorado/news/tax-collection-colorado-connector-train-voters/",
+          "affected": [
+            "rail",
+            "tax",
+            "authority"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
         }
       ]
     },
@@ -526,6 +596,20 @@
           "sourceUrl": "https://puebloledger.com/meetings/",
           "checked": "2026-12-08",
           "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        },
+        {
+          "id": "qp-fresh-2026-12-08-2",
+          "domain": "Finance",
+          "description": "Secondary analysis identifies preliminary jail interest account 474021 printed page 64, approximately $5.9m; primary reconciliation pending",
+          "sourceUrl": "https://puebloledger.com/government-watch/pueblo-county-jail-budget-interest-2027/",
+          "affected": [
+            "debt",
+            "jail",
+            "county budget"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
         }
       ]
     }
