@@ -2482,7 +2482,638 @@
       "modelExecution": "NOT_ESTABLISHED"
     }
   ],
-  "resources": [],
+  "resources": [
+    {
+      "id": "city-meetings",
+      "title": "City Council recordings and agendas",
+      "url": "https://pueblo.granicus.com/ViewPublisher.php?view_id=4",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "county-meetings",
+      "title": "County Commissioners recordings",
+      "url": "https://county.pueblo.org/clerk-and-recorder-department/clerk-board",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "city-youtube",
+      "title": "City of Pueblo YouTube",
+      "url": "https://www.youtube.com/channel/UC0PbGIkez20fnU7uGqFOrkg",
+      "role": "official_communication",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "mayor-mixtape",
+      "title": "The Mayor's Mixtape",
+      "url": "https://podcasts.apple.com/us/podcast/the-mayors-mixtape/id1798750195",
+      "role": "official_communication",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "voices-pueblo",
+      "title": "Voices of Pueblo: Digging Deeper",
+      "url": "https://voicesofpueblo.podbean.com/",
+      "role": "journalism",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "city-social",
+      "title": "City transparency and official social channels",
+      "url": "https://www.pueblo.us/1622/Transparency-Portal",
+      "role": "official_communication",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "police-social",
+      "title": "Police information channels",
+      "url": "https://www.pueblo.us/1828/Social-Media",
+      "role": "official_communication",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "health-social",
+      "title": "Public health communications",
+      "url": "https://pueblocounty.gov/public-health-department/office-communications",
+      "role": "official_communication",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "library-video",
+      "title": "Library video collection",
+      "url": "https://www.pueblolibrary.org/pccldvideos",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "library-archive",
+      "title": "Pueblo digital collections",
+      "url": "https://cdm16620.contentdm.oclc.org/digital/",
+      "role": "archive",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "oral-history",
+      "title": "Pueblo Legacy oral histories",
+      "url": "https://pcclddigitalcollection.contentdm.oclc.org/digital/collection/p16620coll14",
+      "role": "archive",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "historic-news",
+      "title": "Historic Newspapers of Pueblo",
+      "url": "https://pcclddigitalcollection.contentdm.oclc.org/digital/collection/p16620coll15",
+      "role": "archive",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "historical-society",
+      "title": "Edward Broadhead Library",
+      "url": "https://pueblohistory.org/library/",
+      "role": "archive",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "csu-archives",
+      "title": "CSU Pueblo digital archives",
+      "url": "https://www.csupueblo.edu/archives-and-special-collections/digital-collections.html",
+      "role": "archive",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "csu-research",
+      "title": "CSU Pueblo Digital Repository",
+      "url": "https://www.csupueblo.edu/library/services/digital-repository.html",
+      "role": "research",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "library-databases",
+      "title": "Library research databases",
+      "url": "https://www.pueblolibrary.org/databases2_0",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "shared-memories",
+      "title": "Shared Memories",
+      "url": "https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome",
+      "role": "archive",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "county-gis",
+      "title": "County GIS",
+      "url": "https://county.pueblo.org/information-technology/geographic-information-gis",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "city-gis",
+      "title": "City GIS additional resources",
+      "url": "https://www.pueblo.us/1812/Additional-Resources",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "demography",
+      "title": "State Demography Office",
+      "url": "https://demography.dola.colorado.gov/",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "health-data",
+      "title": "Pueblo public health data",
+      "url": "https://pueblocounty.gov/public-health-department/pueblo-department-public-health-and-environment-data",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "nature-center",
+      "title": "Nature & Wildlife Discovery Center",
+      "url": "https://www.hikeandlearn.org/",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "ledger",
+      "title": "Pueblo Ledger data and sources",
+      "url": "https://puebloledger.com/data/",
+      "role": "secondary_data",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "smithsonian",
+      "title": "Smithsonian Learning Lab",
+      "url": "https://learninglab.si.edu/",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2027-02-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "loc-classroom",
+      "title": "Library of Congress classroom materials",
+      "url": "https://www.loc.gov/programs/teachers/classroom-materials/",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2027-02-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "dpla-sets",
+      "title": "Primary Source Sets",
+      "url": "https://dp.la/primary-source-sets",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2027-02-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "openlearn",
+      "title": "OpenLearn courses",
+      "url": "https://www.open.edu/openlearn/free-courses",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2027-02-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "usgs-water-school",
+      "title": "Water Science School",
+      "url": "https://www.usgs.gov/water-science-school",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2027-02-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "cfpb-learning",
+      "title": "Financial education resources",
+      "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/adult-financial-education/tools-and-resources/",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2027-02-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "bls-careers",
+      "title": "Career exploration",
+      "url": "https://www.bls.gov/k12/students/careers/career-exploration.htm",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2027-02-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "nist-ai-learning",
+      "title": "AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "role": "education",
+      "checked": "2026-11-14",
+      "reviewBy": "2027-02-14",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "d70-board",
+      "title": "District 70 Board of Education",
+      "url": "https://www.district70.org/district-information/directory-of-staff",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-01",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "cde-erboces",
+      "title": "ERBOCES dissolution guidance and records",
+      "url": "https://ed.cde.state.co.us/erboces-family-info",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-01",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "cde-psas",
+      "title": "PSAS charter remand",
+      "url": "https://ed.cde.state.co.us/newsbureau/newsrelease/sbe-remands-pueblo-application",
+      "role": "official_communication",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-01",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "school-finance-law",
+      "title": "School Finance Act SB26-023",
+      "url": "https://leg.colorado.gov/bills/sb26-023",
+      "role": "official_record",
+      "checked": "2026-11-14",
+      "reviewBy": "2026-12-01",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-survey",
+      "title": "2024 City of Pueblo Community Survey",
+      "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5094",
+      "role": "official_record",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-cjr",
+      "title": "For Pueblo",
+      "url": "https://www.cjr.org/special_report/for-pueblo.php",
+      "role": "journalism",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-printing",
+      "title": "Future of Printing working group",
+      "url": "https://coloradomediaproject.com/the-future-of-printing-findings-and-solutions-from-a-collaborative-working-group/",
+      "role": "research",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-press",
+      "title": "Southern Colorado Press Club closure",
+      "url": "https://colabnews.co/projects/inside-the-news-press-club-shuts-down-in-southern-colorado-citing-a-decline-in-participation/",
+      "role": "journalism",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-state",
+      "title": "State of News Colorado 2026",
+      "url": "https://colabnews.co/state-of-news-colorado-2026/",
+      "role": "research",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-finance",
+      "title": "Financing Dies in Darkness?",
+      "url": "https://ideas.repec.org/a/eee/jfinec/v135y2020i2p445-467.html",
+      "role": "research",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-pew",
+      "title": "Google searches with AI summaries",
+      "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+      "role": "research",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-ebu",
+      "title": "News Integrity in AI Assistants",
+      "url": "https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants",
+      "role": "research",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-sunshine",
+      "title": "Sunshine Meetings corrections",
+      "url": "https://sunshinemeetings.org/updates",
+      "role": "method_example",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-cdp",
+      "title": "Council Data Project",
+      "url": "https://councildataproject.org/",
+      "role": "method_example",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-openco",
+      "title": "OpenColorado",
+      "url": "https://arapahoecounty.myopencolorado.org/about",
+      "role": "method_example",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-townpost",
+      "title": "TownPost",
+      "url": "https://www.townpost.io/about",
+      "role": "method_example",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-sunlight",
+      "title": "Civic Sunlight",
+      "url": "https://civicsunlight.ai/",
+      "role": "method_example",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-moab",
+      "title": "Moab Sun News AI policies",
+      "url": "https://moabsunnews.com/policies/",
+      "role": "method_example",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-libraryai",
+      "title": "Pueblo Library AI initiative",
+      "url": "https://krdo.com/news/2026/09/02/pueblo-library-district-partners-with-ai-platform-boodlebox/",
+      "role": "journalism",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-library",
+      "title": "Library research and databases",
+      "url": "https://www.pueblolibrary.org/databases_cards",
+      "role": "archive",
+      "checked": "2026-11-26",
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-county",
+      "title": "County commissioner records",
+      "url": "https://pueblocounty.gov/board-county-commissioners/board-county-commissioners",
+      "role": "official_record",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-citizenportal",
+      "title": "Citizen Portal Pueblo",
+      "url": "https://citizenportal.ai/feed/4964/pueblo?type=meetings",
+      "role": "secondary_index",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-documenters",
+      "title": "Documenters Network",
+      "url": "https://www.documenters.org/",
+      "role": "method_example",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-ldrs",
+      "title": "UK local democracy reporting",
+      "url": "https://www.gov.uk/government/publications/local-news-provision-and-local-public-service-performance/local-news-provision-and-local-public-service-performance",
+      "role": "method_example",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-yle",
+      "title": "Digital News Report Finland",
+      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/finland",
+      "role": "method_example",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-cityrecord",
+      "title": "City Record developer resources",
+      "url": "https://thecityrecord.org/developers",
+      "role": "method_example",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-medill",
+      "title": "State of Local News",
+      "url": "https://localnewsinitiative.northwestern.edu/projects/state-of-local-news/2025/",
+      "role": "research",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-cmp",
+      "title": "Local news as a public good",
+      "url": "https://coloradomediaproject.org/local-news-is-a-public-good/",
+      "role": "research",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-chieftain",
+      "title": "Pueblo Chieftain",
+      "url": "https://www.chieftain.com/",
+      "role": "journalism",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-star",
+      "title": "Pueblo Star Journal",
+      "url": "https://pueblostarjournal.org/",
+      "role": "journalism",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-cucaracha",
+      "title": "La Cucaracha News",
+      "url": "https://lacucarachanews.com/",
+      "role": "journalism",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-pnn",
+      "title": "Pueblo News Network",
+      "url": "https://pueblonewsnetwork.com/",
+      "role": "journalism",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-goodday",
+      "title": "Good Day Pueblo",
+      "url": "https://gooddaypueblo.com/",
+      "role": "secondary_index",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-cpr",
+      "title": "Colorado Public Radio",
+      "url": "https://www.cpr.org/",
+      "role": "journalism",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-koaa",
+      "title": "KOAA",
+      "url": "https://www.koaa.com/",
+      "role": "journalism",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-krdo",
+      "title": "KRDO",
+      "url": "https://krdo.com/",
+      "role": "journalism",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-fox",
+      "title": "FOX21",
+      "url": "https://www.fox21news.com/",
+      "role": "journalism",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-history",
+      "title": "Pueblo Historical Society",
+      "url": "https://pueblohistory.org/",
+      "role": "archive",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    },
+    {
+      "id": "info-newsbank",
+      "title": "Chieftain archives",
+      "url": "https://chieftain.newsbank.com/",
+      "role": "archive",
+      "checked": null,
+      "reviewBy": "2026-12-26",
+      "verification": "HISTORICAL_REGISTRY_ONLY"
+    }
+  ],
   "identityStates": {
     "id-title-match-candidate": 28,
     "id-match-scope-review": 10,
