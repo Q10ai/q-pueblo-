@@ -1,0 +1,3032 @@
+{
+  "schema": "qp.output-dependency-recovery.v1",
+  "asOf": "2026-12-08",
+  "inputs": [
+    {
+      "path": "public/data/qp-current-reports.json",
+      "sha": "0fa13533c78d5e965ed4db6a050313c014af07ce"
+    },
+    {
+      "path": "public/data/qp-site-inventory.json",
+      "sha": "b78f864a79a86fc0c140f148ab3cfcd6562fb214"
+    },
+    {
+      "path": "public/v2/subjects.v1.json",
+      "sha": "b5cab47736e679dee37360f962d437ed27534f6b"
+    },
+    {
+      "path": "public/v2/entry-stories.v1.json",
+      "sha": "7258a245b852bac4645702c6c902e84ab9d03997"
+    },
+    {
+      "path": "public/data/qp-living-research-discovery-2026-11-19.json",
+      "sha": "32b36a1285ee7f361d64390857a822911d42489a"
+    }
+  ],
+  "routes": [
+    {
+      "route": "404.html",
+      "title": "Page not found",
+      "group": "reference",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "about.html",
+      "title": "About",
+      "group": "reference",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "ai-citizen-learning.html",
+      "title": "Ai Citizen Learning",
+      "group": "learning",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "ai-education.html",
+      "title": "Ai Education",
+      "group": "learning",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "ai-learn.html",
+      "title": "Ai Learn",
+      "group": "learning",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "ai-readiness.html",
+      "title": "Ai Readiness",
+      "group": "twin",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "ai-world.html",
+      "title": "Ai World",
+      "group": "twin",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "areas.html",
+      "title": "Areas",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "ask-guide.html",
+      "title": "Ask Guide",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "backup.html",
+      "title": "Backup",
+      "group": "reference",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "be-ready-pueblo.html",
+      "title": "Be Ready Pueblo — emergency preparedness",
+      "group": "safety",
+      "livingId": "preparedness",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "be-ready-pueblo.js",
+        "data/qp-be-ready-pueblo-2026-11-19.json",
+        "research/be-ready-pueblo-2026-11-19.md"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "preparedness"
+      ]
+    },
+    {
+      "route": "bessemer-creativity-hub.html",
+      "title": "Bessemer Creativity Hub — community proposal",
+      "group": "culture",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-bessemer-creativity-hub-2026-11-30.json"
+      ],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "case-library.html",
+      "title": "Case Library",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "civic-finance-observatory.html",
+      "title": "Civic Finance Observatory",
+      "group": "fiscal",
+      "livingId": "civic-finance",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "civic-finance-observatory.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "civic-finance"
+      ]
+    },
+    {
+      "route": "civic-observatory.html",
+      "title": "Regional Civic Entity Observatory",
+      "group": "governance",
+      "livingId": "entity-observatory",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-civic-observatory-pilot.json"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "entity-observatory"
+      ]
+    },
+    {
+      "route": "colorado-connector.html",
+      "title": "Colorado Connector — Follow the Money",
+      "group": "infrastructure",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-coco-2026-12-06.json",
+        "coco-kos.js",
+        "assets/coco-rail.svg",
+        "assets/coco-household.svg",
+        "assets/coco-records.svg"
+      ],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "community-input-to-action.html",
+      "title": "Community input to civic action",
+      "group": "governance",
+      "livingId": "community-input",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "community-input-research-packet.json",
+        "community-input-research-paper.md"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "community-input"
+      ]
+    },
+    {
+      "route": "community-resources.html",
+      "title": "Community Resources — December 7 supplement",
+      "group": "housing",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-community-resources-2026-12-07.json",
+        "community-resources.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "community-signals-2026-11-18.html",
+      "title": "Community signals and accountability — November 18 edition",
+      "group": "governance",
+      "livingId": "community-signals-18",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "community-signals-18"
+      ]
+    },
+    {
+      "route": "connections.html",
+      "title": "Connections",
+      "group": "network",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "council-attorney-funding.html",
+      "title": "Council attorney funding",
+      "group": "fiscal",
+      "livingId": "council-attorney",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "council-attorney-reconciliation.js",
+        "council-attorney-reconciliation.csv"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "council-attorney"
+      ]
+    },
+    {
+      "route": "county-audit-cost-and-delay.html",
+      "title": "County audit timing and accounting support costs",
+      "group": "fiscal",
+      "livingId": "county-audit",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "county-audit"
+      ]
+    },
+    {
+      "route": "county-budget-explanation-reconciled.html",
+      "title": "County budget explanation and revenue reconciliation",
+      "group": "fiscal",
+      "livingId": "county-budget-explanation",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-desert-hawk-budget-reconciliation-2026-11-18.json",
+        "regional-transition-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "county-budget-explanation"
+      ]
+    },
+    {
+      "route": "county-commissioner-compensation.html",
+      "title": "Commissioner compensation and county worker comparison",
+      "group": "governance",
+      "livingId": "commissioner-compensation",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "commissioner-compensation"
+      ]
+    },
+    {
+      "route": "county-financial-transparency.html",
+      "title": "County financial records and transparency",
+      "group": "governance",
+      "livingId": "county-financial-transparency",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "county-financial-transparency"
+      ]
+    },
+    {
+      "route": "county-fiscal-recovery-2026-11-19.html",
+      "title": "County fiscal recovery and essential services",
+      "group": "fiscal",
+      "livingId": "county-fiscal",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/county-fiscal-recovery-2026-11-19.json",
+        "county-fiscal-recovery-2026-11-19.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "county-fiscal"
+      ]
+    },
+    {
+      "route": "county-pension-and-workforce.html",
+      "title": "County pension funding and workforce obligations",
+      "group": "fiscal",
+      "livingId": "county-pension",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "county-pension"
+      ]
+    },
+    {
+      "route": "county-public-financial-review.html",
+      "title": "County audited fund balances and proposed fiscal outlook",
+      "group": "fiscal",
+      "livingId": "county-financial-review",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "county-financial-review"
+      ]
+    },
+    {
+      "route": "county-public-safety-school-resource-officers.html",
+      "title": "Sheriff staffing, detention and school safety",
+      "group": "safety",
+      "livingId": "county-public-safety",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-public-safety-child-2026-11-18.json"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "county-public-safety"
+      ]
+    },
+    {
+      "route": "creative-future.html",
+      "title": "Creative Future",
+      "group": "culture",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "culture-learning.html",
+      "title": "Culture Learning",
+      "group": "learning",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "decision-tools.html",
+      "title": "Decision Tools",
+      "group": "tools",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "desert-hawk-public-finances.html",
+      "title": "Golf course debt, public assets and water costs",
+      "group": "fiscal",
+      "livingId": "desert-hawk",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-desert-hawk-budget-reconciliation-2026-11-18.json",
+        "regional-transition-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "desert-hawk"
+      ]
+    },
+    {
+      "route": "digital-twins.html",
+      "title": "Digital Twins",
+      "group": "twin",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "discover.html",
+      "title": "Discover",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "edu-review.html",
+      "title": "Edu Review",
+      "group": "learning",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "energy-governance-supplement-2026.html",
+      "title": "Energy governance, compensation and mutual aid",
+      "group": "utilities",
+      "livingId": "energy-governance",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-energy-governance-supplement-2026-11-19.json",
+        "energy-governance-supplement-2026.md"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "energy-governance"
+      ]
+    },
+    {
+      "route": "energy-research-paper-2026.html",
+      "title": "Electricity affordability and rate case",
+      "group": "utilities",
+      "livingId": "energy-rates",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "energy-rates"
+      ]
+    },
+    {
+      "route": "entities.html",
+      "title": "Entities",
+      "group": "network",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "es.html",
+      "title": "Información en español",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "evidence-desk.html",
+      "title": "Evidence Desk",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "exit.html",
+      "title": "Exit",
+      "group": "reference",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "explore.html",
+      "title": "Explore",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "follow-money.html",
+      "title": "Follow Money",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "governance-entities.html",
+      "title": "Governance Entities",
+      "group": "network",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "governance-topics.html",
+      "title": "Governance Topics",
+      "group": "network",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "governance.html",
+      "title": "Governance",
+      "group": "governance",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "hot-topics.html",
+      "title": "Hot Topics",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "index.html",
+      "title": "Home",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "issues.html",
+      "title": "Issues",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "launch.html",
+      "title": "Launch",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "learn-pueblo.html",
+      "title": "Learn Pueblo",
+      "group": "education",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "learning-library.html",
+      "title": "Learning Library",
+      "group": "learning",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "living-research.html",
+      "title": "Living Research",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "method.html",
+      "title": "Method",
+      "group": "reference",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "municipal-jail-community-safety.html",
+      "title": "Municipal jail and community safety",
+      "group": "safety",
+      "livingId": "municipal-jail",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-municipal-jail-2026-11-19.json",
+        "municipal-jail-research-paper.md",
+        "municipal-jail.css",
+        "municipal-jail.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "municipal-jail"
+      ]
+    },
+    {
+      "route": "museums-culture-research.html",
+      "title": "Museums and culture — regional research",
+      "group": "culture",
+      "livingId": "museums",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "museums"
+      ]
+    },
+    {
+      "route": "museums-culture-tools.html",
+      "title": "Museums Culture Tools",
+      "group": "culture",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "museums-culture.html",
+      "title": "Museums Culture",
+      "group": "culture",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "nonprofit-funding-continuity.html",
+      "title": "Nonprofit funding and continuity",
+      "group": "fiscal",
+      "livingId": "nonprofit",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "nonprofit"
+      ]
+    },
+    {
+      "route": "nov18-county-fiscal-recovery.html",
+      "title": "County fiscal recovery — November 18 edition",
+      "group": "fiscal",
+      "livingId": "county-fiscal-20261118",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "nov18-county-fiscal-recovery.md",
+        "nov18-research.css",
+        "nov18-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "county-fiscal-20261118"
+      ]
+    },
+    {
+      "route": "nov18-jail-lifecycle.html",
+      "title": "New county jail: capital and lifecycle costs",
+      "group": "safety",
+      "livingId": "jail-lifecycle",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "nov18-jail-lifecycle.md",
+        "nov18-research.css",
+        "nov18-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "jail-lifecycle"
+      ]
+    },
+    {
+      "route": "nov18-municipal-enforcement.html",
+      "title": "Municipal detention and repeat offending — November 18 edition",
+      "group": "safety",
+      "livingId": "municipal-enforcement-20261118",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "nov18-municipal-enforcement.md",
+        "nov18-research.css",
+        "nov18-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "municipal-enforcement-20261118"
+      ]
+    },
+    {
+      "route": "nov18-north-elizabeth-renewal.html",
+      "title": "North Elizabeth Street renewal",
+      "group": "infrastructure",
+      "livingId": "north-elizabeth",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "nov18-north-elizabeth-renewal.md",
+        "nov18-research.css",
+        "nov18-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "north-elizabeth"
+      ]
+    },
+    {
+      "route": "nov18-research.html",
+      "title": "Nov18 Research",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "nov18-school-safety.html",
+      "title": "School safety and resource officers",
+      "group": "education",
+      "livingId": "school-safety",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "nov18-school-safety.md",
+        "nov18-research.css",
+        "nov18-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "school-safety"
+      ]
+    },
+    {
+      "route": "nov18-sheriff-workforce.html",
+      "title": "Sheriff workforce and labor agreement",
+      "group": "safety",
+      "livingId": "sheriff-workforce",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "nov18-sheriff-workforce.md",
+        "nov18-research.css",
+        "nov18-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "sheriff-workforce"
+      ]
+    },
+    {
+      "route": "nov18-tif-accountability.html",
+      "title": "Tax increment financing accountability",
+      "group": "economy",
+      "livingId": "tif-accountability",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "nov18-tif-accountability.md",
+        "nov18-research.css",
+        "nov18-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "tif-accountability"
+      ]
+    },
+    {
+      "route": "now.html",
+      "title": "Now",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "packets.html",
+      "title": "Packets",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "participate.html",
+      "title": "Participate",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "priorities.html",
+      "title": "Priorities",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "project-falcon.html",
+      "title": "Project Falcon",
+      "group": "economy",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "public-information-transparency.html",
+      "title": "Public information and transparency",
+      "group": "governance",
+      "livingId": "transparency",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-public-transparency-20261119.json"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "transparency"
+      ]
+    },
+    {
+      "route": "pueblo-2027-transition.html",
+      "title": "Pueblo 2027 transition and decision calendar",
+      "group": "governance",
+      "livingId": "transition-2027",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-2027-transition.json",
+        "pueblo-2027-transition.md",
+        "pueblo-2027-transition-calendar.csv"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "transition-2027"
+      ]
+    },
+    {
+      "route": "pueblo-ai-readiness.html",
+      "title": "Pueblo AI-era readiness",
+      "group": "future",
+      "livingId": "ai",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "ai"
+      ]
+    },
+    {
+      "route": "pueblo-air-service-2027.html",
+      "title": "Pueblo 2027 Essential Air Service",
+      "group": "infrastructure",
+      "livingId": "air-service",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-pueblo-air-service-2027.json"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "air-service"
+      ]
+    },
+    {
+      "route": "pueblo-boulevard-pura-repayment.html",
+      "title": "Pueblo Boulevard PURA repayment",
+      "group": "fiscal",
+      "livingId": "pura",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "pura"
+      ]
+    },
+    {
+      "route": "pueblo-mountain-park-recovery.html",
+      "title": "Pueblo Mountain Park recovery",
+      "group": "safety",
+      "livingId": "mountain-park",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-pueblo-mountain-park-2026-11-19.json",
+        "research/pueblo-mountain-park-2026-11-19.md"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "mountain-park"
+      ]
+    },
+    {
+      "route": "pueblo-west-tract-367.html",
+      "title": "Pueblo West Tract 367 and grocery development",
+      "group": "economy",
+      "livingId": "tract-367",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-tract-367-2026-11-19.json",
+        "tract-367-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "tract-367"
+      ]
+    },
+    {
+      "route": "q-tools.html",
+      "title": "Q Tools",
+      "group": "tools",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "qify.html",
+      "title": "Ask Q",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "regional-ai-compatible-packets.html",
+      "title": "AI-compatible public records and living packets",
+      "group": "future",
+      "livingId": "compatible-packets",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "compatible-packets"
+      ]
+    },
+    {
+      "route": "regional-assurance.html",
+      "title": "Regional Assurance",
+      "group": "safety",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "regional-financial-transition.html",
+      "title": "Regional Financial Transition",
+      "group": "future",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "regional-fragmentation.html",
+      "title": "Regional reporting fragmentation and coordination",
+      "group": "governance",
+      "livingId": "regional-fragmentation",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "regional-fragmentation"
+      ]
+    },
+    {
+      "route": "regional-information-infrastructure.html",
+      "title": "Regional information infrastructure",
+      "group": "future",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "v2/library-ai-efficiency.js",
+        "v2/library-ai-evaluation.csv"
+      ],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "regional-transition-and-leap.html",
+      "title": "Regional transition and LEAP: examples and costs",
+      "group": "future",
+      "livingId": "regional-leap",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "regional-leap"
+      ]
+    },
+    {
+      "route": "regional-transition-tools.html",
+      "title": "Regional Transition Tools",
+      "group": "future",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "release-check.html",
+      "title": "Release Check",
+      "group": "reference",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "report-aspen-recovery-costs.html",
+      "title": "What has Pueblo County reported about Aspen Acres recovery?",
+      "group": "safety",
+      "livingId": null,
+      "canonicalId": "QP-20261114-ASPEN-RECOVERY-COSTS",
+      "canonicalIssueIds": [
+        "REG-025"
+      ],
+      "reportMatch": [
+        "QP-20261114-ASPEN-RECOVERY-COSTS"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-aspen-recovery.html",
+      "title": "Aspen Acres recovery: a disaster declaration is not the same as individual assistance",
+      "group": "safety",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-007",
+      "canonicalIssueIds": [
+        "REG-025"
+      ],
+      "reportMatch": [
+        "QP-QIFY-2026-007"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-black-hills-rate-case-2026.html",
+      "title": "Report Black Hills Rate Case 2026",
+      "group": "utilities",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "report-budget-2026.html",
+      "title": "Pueblo’s 2026 adopted budget: what the ordinance actually authorizes",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": "QP-FIN-2026-001",
+      "canonicalIssueIds": [],
+      "reportMatch": [
+        "QP-FIN-2026-001"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-city-mill-levy-2026.html",
+      "title": "City of Pueblo 2026 property tax mill levy — Ordinance 11074",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": "QP-CITY-TAX-2026-005",
+      "canonicalIssueIds": [],
+      "reportMatch": [
+        "QP-CITY-TAX-2026-005"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-county-budget-2027.html",
+      "title": "What does Pueblo County's 2027 budget proposal mean for services?",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": "QP-20261114-COUNTY-BUDGET-2027",
+      "canonicalIssueIds": [
+        "REG-069",
+        "fisc-001"
+      ],
+      "reportMatch": [
+        "QP-20261114-COUNTY-BUDGET-2027"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-county-priorities-2026.html",
+      "title": "Pueblo County commissioners priorities dashboard — August 2026",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": "QP-COUNTY-2026-004",
+      "canonicalIssueIds": [],
+      "reportMatch": [
+        "QP-COUNTY-2026-004"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-csac-2027.html",
+      "title": "2027 nonprofit funding: requests versus proposed City support",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": "QP-SOC-2027-003",
+      "canonicalIssueIds": [
+        "REG-049"
+      ],
+      "reportMatch": [
+        "QP-SOC-2027-003"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-d60-preschool-2026.html",
+      "title": "How can families apply for District 60 preschool in 2026–27?",
+      "group": "education",
+      "livingId": null,
+      "canonicalId": "QP-20261114-D60-PRESCHOOL-2026",
+      "canonicalIssueIds": [
+        "edu-006"
+      ],
+      "reportMatch": [
+        "QP-20261114-D60-PRESCHOOL-2026"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-food-assistance.html",
+      "title": "Where can Pueblo households get help with food?",
+      "group": "housing",
+      "livingId": null,
+      "canonicalId": "QP-20261114-FOOD-ASSISTANCE",
+      "canonicalIssueIds": [
+        "heal-010"
+      ],
+      "reportMatch": [
+        "QP-20261114-FOOD-ASSISTANCE"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-half-cent-2026.html",
+      "title": "Half-Cent Economic Development Fund: commitments are not cash spent",
+      "group": "economy",
+      "livingId": null,
+      "canonicalId": "QP-MONEY-2026-002",
+      "canonicalIssueIds": [
+        "REG-001",
+        "REG-004"
+      ],
+      "reportMatch": [
+        "QP-MONEY-2026-002"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-housing-pipeline.html",
+      "title": "Pueblo housing: permitted, financed, built and occupied are different outcomes",
+      "group": "housing",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-006",
+      "canonicalIssueIds": [
+        "REG-046",
+        "REG-068"
+      ],
+      "reportMatch": [
+        "QP-QIFY-2026-006"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-lime-road-costs.html",
+      "title": "Lime Road and St Charles: what a commitment line can—and cannot—tell us",
+      "group": "economy",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-008",
+      "canonicalIssueIds": [
+        "REG-007",
+        "REG-008"
+      ],
+      "reportMatch": [
+        "QP-QIFY-2026-008"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-permits-jurisdiction.html",
+      "title": "Building permits: location determines the responsible authority",
+      "group": "housing",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-004",
+      "canonicalIssueIds": [
+        "REG-074"
+      ],
+      "reportMatch": [
+        "QP-QIFY-2026-004"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-pueblo-boulevard-agenda.html",
+      "title": "Pueblo Boulevard: reconciling the funding listed on the October 26 agenda",
+      "group": "fiscal",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-012",
+      "canonicalIssueIds": [],
+      "reportMatch": [
+        "QP-QIFY-2026-012"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-pueblo-flood-history.html",
+      "title": "The 1921 Pueblo flood: connecting historical evidence to present resilience",
+      "group": "safety",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-011",
+      "canonicalIssueIds": [],
+      "reportMatch": [
+        "QP-QIFY-2026-011"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-records-request.html",
+      "title": "Getting the records that could resolve a disputed public-spending claim",
+      "group": "governance",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-010",
+      "canonicalIssueIds": [
+        "REG-036"
+      ],
+      "reportMatch": [
+        "QP-QIFY-2026-010"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-wastewater-2026.html",
+      "title": "Arkansas River sewage discharge: repair, water testing and accountability are different questions",
+      "group": "utilities",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-005",
+      "canonicalIssueIds": [
+        "REG-050"
+      ],
+      "reportMatch": [
+        "QP-QIFY-2026-005"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "report-water-budget-evidence.html",
+      "title": "Pueblo Water: a budget, an audit and a household bill answer different questions",
+      "group": "utilities",
+      "livingId": null,
+      "canonicalId": "QP-QIFY-2026-009",
+      "canonicalIssueIds": [],
+      "reportMatch": [
+        "QP-QIFY-2026-009"
+      ],
+      "livingMatch": []
+    },
+    {
+      "route": "reports-static.html",
+      "title": "Reports Static",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "reports.html",
+      "title": "Reports",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "research-depth.html",
+      "title": "Research Depth",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "research/economic-development-20261119.html",
+      "title": "Economic development accountability",
+      "group": "economy",
+      "livingId": "economic-development",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [],
+      "reportMatch": [],
+      "livingMatch": [
+        "economic-development"
+      ]
+    },
+    {
+      "route": "resilience-aspen-five-year.html",
+      "title": "Aspen Acres recovery through 2031",
+      "group": "safety",
+      "livingId": "aspen-five-year",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-resilience-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "aspen-five-year"
+      ]
+    },
+    {
+      "route": "resilience-burn-scar-mitigation.html",
+      "title": "Rye and Beulah burn-scar mitigation",
+      "group": "safety",
+      "livingId": "burn-scar",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-resilience-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "burn-scar"
+      ]
+    },
+    {
+      "route": "resilience-regional-shock.html",
+      "title": "Regional SHOCK and continuity",
+      "group": "safety",
+      "livingId": "regional-shock",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-resilience-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "regional-shock"
+      ]
+    },
+    {
+      "route": "resilience-spill-infrastructure.html",
+      "title": "Arkansas River spill infrastructure",
+      "group": "utilities",
+      "livingId": "spill-infrastructure",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-resilience-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "spill-infrastructure"
+      ]
+    },
+    {
+      "route": "resilience-tools.html",
+      "title": "Resilience Tools",
+      "group": "tools",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "resilience-wastewater-health.html",
+      "title": "Wastewater and public health",
+      "group": "safety",
+      "livingId": "wastewater-health",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-resilience-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "wastewater-health"
+      ]
+    },
+    {
+      "route": "resilience-water-drought-budget.html",
+      "title": "Water security through 2031",
+      "group": "utilities",
+      "livingId": "water-drought",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-resilience-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "water-drought"
+      ]
+    },
+    {
+      "route": "resilience-water-users-industry.html",
+      "title": "Water users and industry",
+      "group": "utilities",
+      "livingId": "water-users",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-resilience-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "water-users"
+      ]
+    },
+    {
+      "route": "resilience.html",
+      "title": "Resilience",
+      "group": "utilities",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "resource-library.html",
+      "title": "Resource Library",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "rumor-mill.html",
+      "title": "Rumor Mill",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "rx.html",
+      "title": "Rx",
+      "group": "tools",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "shock-recovery.html",
+      "title": "Shock Recovery",
+      "group": "utilities",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "site-inventory.html",
+      "title": "Complete site directory",
+      "group": "reference",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "sources.html",
+      "title": "Sources",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "support.html",
+      "title": "Support",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "surveillance-accountability.html",
+      "title": "Surveillance Accountability",
+      "group": "safety",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "topics.html",
+      "title": "Topics",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "twin.html",
+      "title": "Twin Pueblo",
+      "group": "future",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "updates.html",
+      "title": "Updates",
+      "group": "start",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "water-security.html",
+      "title": "Water Security",
+      "group": "utilities",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "who-governs.html",
+      "title": "Who Governs",
+      "group": "governance",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "workbench.html",
+      "title": "Workbench",
+      "group": "tools",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    },
+    {
+      "route": "year-end-01-county-financial-crisis.html",
+      "title": "County financial crisis — year-end edition",
+      "group": "fiscal",
+      "livingId": "year-end-county",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "year-end-county"
+      ]
+    },
+    {
+      "route": "year-end-02-sheriff-staffing.html",
+      "title": "Sheriff staffing — year-end edition",
+      "group": "safety",
+      "livingId": "year-end-sheriff",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "year-end-sheriff"
+      ]
+    },
+    {
+      "route": "year-end-03-new-jail.html",
+      "title": "New jail operations — year-end edition",
+      "group": "safety",
+      "livingId": "year-end-jail",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "year-end-jail"
+      ]
+    },
+    {
+      "route": "year-end-04-municipal-offenses.html",
+      "title": "Municipal offenses — year-end edition",
+      "group": "safety",
+      "livingId": "year-end-offenses",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "year-end-offenses"
+      ]
+    },
+    {
+      "route": "year-end-05-sheriff-transition.html",
+      "title": "Sheriff transition tracker — year-end edition",
+      "group": "governance",
+      "livingId": "year-end-sheriff-transition",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "year-end-sheriff-transition"
+      ]
+    },
+    {
+      "route": "year-end-06-city-budget.html",
+      "title": "City 2027 budget — year-end edition",
+      "group": "fiscal",
+      "livingId": "year-end-city-budget",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "year-end-city-budget"
+      ]
+    },
+    {
+      "route": "year-end-07-ai-governance.html",
+      "title": "AI governance — year-end edition",
+      "group": "future",
+      "livingId": "year-end-ai",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "year-end-ai"
+      ]
+    },
+    {
+      "route": "year-end-08-leap-2027.html",
+      "title": "LEAP 2027 — year-end edition",
+      "group": "future",
+      "livingId": "year-end-leap",
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-year-end-2026-11-18.json",
+        "resilience.css",
+        "resilience-tools.js"
+      ],
+      "reportMatch": [],
+      "livingMatch": [
+        "year-end-leap"
+      ]
+    },
+    {
+      "route": "year-end-issues.html",
+      "title": "Year End Issues",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "reportMatch": [],
+      "livingMatch": []
+    }
+  ],
+  "subjects": [
+    {
+      "slug": "governance",
+      "title": "Governance & Accountability",
+      "description": "Who makes decisions, holds authority, and answers to the public",
+      "overview": "Government is about who is allowed to make decisions, how those decisions are recorded, and how residents can question them. City, county, state and federal bodies have different responsibilities. Understanding a decision starts with finding the actual governing authority and its dated records. The 2027 transition also makes financial oversight, fair treatment, conflicts disclosures and the status of public legal disputes especially important.",
+      "subtopics": [
+        "Mayor and city council",
+        "County commissioners and departments",
+        "Boards, districts and appointments",
+        "Public meetings and decisions",
+        "Oversight and accountability",
+        "Current and incoming officials",
+        "Public trust, fair treatment and ethics",
+        "Lawsuits and disputed public decisions",
+        "2027 leadership transitions",
+        "Contract and conflict-of-interest disclosures",
+        "Economic-development responsibilities and public contracts",
+        "City–County–Pueblo West transition and coordination"
+      ],
+      "related": [
+        "money",
+        "law",
+        "state-federal",
+        "places"
+      ]
+    },
+    {
+      "slug": "ai",
+      "title": "AI & Pueblo's Future",
+      "description": "Artificial intelligence, human control, jobs and local consequences",
+      "overview": "AI may change how people learn, work, receive services and understand information. Useful questions include what the system actually does, who oversees it, what evidence supports its claims and what can happen when it is wrong. KOS also examines fragmented old records, incorrect or duplicated information, learning new systems, accessibility, adoption barriers, the cost of running old and new workflows simultaneously, ongoing maintenance and the right to question AI outputs. These issues apply across all 25 subjects, not only technology.",
+      "subtopics": [
+        "AI in jobs and services",
+        "Real capabilities and limitations",
+        "Digital access",
+        "AI and public institutions",
+        "Skills and careers",
+        "Long-term possibilities",
+        "Fragmented information and source verification",
+        "Old-to-new transitions, training and lifetime costs",
+        "AI-era trust and understandable public accountability"
+      ],
+      "related": [
+        "ai-rights",
+        "education",
+        "economy",
+        "kos"
+      ]
+    },
+    {
+      "slug": "money",
+      "title": "Public Money & Finance",
+      "description": "Budgets, taxes, grants, contracts, payments and outcomes",
+      "overview": "A public budget is a plan, not proof of a payment or a finished result. Following money means distinguishing proposals, approvals, contracts, actual spending and outcomes, and tracing who has authority at each step.",
+      "subtopics": [
+        "Proposed and adopted budgets",
+        "Taxes, rates and fees",
+        "Grants and transfers",
+        "Contracts and procurement",
+        "Actual spending and debt",
+        "Delivered results",
+        "Claims, settlements, audit findings and legal costs",
+        "Economic development incentives and verified job outcomes",
+        "Training, migration, ongoing costs and future obligations"
+      ],
+      "related": [
+        "governance",
+        "economy",
+        "infrastructure",
+        "state-federal"
+      ]
+    },
+    {
+      "slug": "water",
+      "title": "Water & Water Rights",
+      "description": "Supply, rights, rivers, treatment, conservation and drought",
+      "overview": "Pueblo's water questions involve the Arkansas River basin, drinking water, water rights, treatment, conservation, agriculture and public costs. These systems affect one another, but a proposed project, a water right and a measured water-quality result are different kinds of evidence.",
+      "subtopics": [
+        "Rivers and reservoirs",
+        "Water rights and governance",
+        "Drinking water and treatment",
+        "Irrigation and drought",
+        "Rates and affordability",
+        "Water quality and wastewater"
+      ],
+      "related": [
+        "environment",
+        "agriculture",
+        "energy",
+        "infrastructure"
+      ]
+    },
+    {
+      "slug": "energy",
+      "title": "Energy & Utility Bills",
+      "description": "Power, gas, proposed and approved rates, and reliability",
+      "overview": "Energy connects household bills, electric and gas service, infrastructure, reliability and regulation. A requested rate increase, a regulator's approval and a household's actual bill must be kept separate when explaining costs.",
+      "subtopics": [
+        "Electricity service and reliability",
+        "Gas service and heating",
+        "Utility rates and hearings",
+        "Energy projects and supplies",
+        "Outages and backups",
+        "Affordability"
+      ],
+      "related": [
+        "money",
+        "governance",
+        "infrastructure",
+        "water"
+      ]
+    },
+    {
+      "slug": "help",
+      "title": "Help, Services & Benefits",
+      "description": "Public assistance, community support, eligibility and contacts",
+      "overview": "Community support can come from government programs, schools, nonprofits and neighbors. A useful guide explains who provides a service, who may qualify and how to confirm current contact details, hours and availability.",
+      "subtopics": [
+        "Food and basic needs",
+        "Housing assistance",
+        "Kinship and caregiver support",
+        "Benefits and eligibility",
+        "Disability and senior resources",
+        "Veteran and family services"
+      ],
+      "related": [
+        "social",
+        "healthcare",
+        "housing",
+        "education"
+      ]
+    },
+    {
+      "slug": "economy",
+      "title": "Jobs, Business & Industry",
+      "description": "Major employers, regional recruitment, workforce, incentives and real job outcomes",
+      "overview": "Pueblo residents want employers that create lasting, well-paid jobs. Regional recruitment involves separate City, County, Pueblo West, state, utility, workforce and private responsibilities. The City–PEDCO partnership ended, a contractual dispute followed, and different institutions continue outreach. KOS explains how prospects become real investments, which decisions are legally approved, what infrastructure and training cost, who benefits, and why political disputes cannot automatically be blamed for a business decision.",
+      "subtopics": [
+        "Jobs, wages and benefits",
+        "Manufacturing and steel",
+        "Business development",
+        "Small businesses",
+        "Workforce and unions",
+        "Investment outcomes",
+        "Regional investment and business-attraction coordination",
+        "Site-readiness, utilities and permitting",
+        "Public incentives, business agreements and actual results",
+        "Business retention and expansion",
+        "Disagreements, lawsuits and transition costs",
+        "Who recruits, approves, funds and delivers projects"
+      ],
+      "related": [
+        "money",
+        "agriculture",
+        "education",
+        "infrastructure",
+        "governance",
+        "water",
+        "energy",
+        "housing",
+        "law",
+        "solutions"
+      ]
+    },
+    {
+      "slug": "housing",
+      "title": "Housing & Neighborhoods",
+      "description": "Rent, homeownership, homelessness, construction and places people live",
+      "overview": "Housing affects a household's cost of living, stability, transportation, access to services and neighborhood life. To understand a housing issue, distinguish plans and permits from homes that exist, and compare costs with people's circumstances.",
+      "subtopics": [
+        "Rent and affordability",
+        "Homeownership",
+        "Homelessness and shelter",
+        "Development and zoning",
+        "Neighborhood conditions",
+        "Displacement and accessibility"
+      ],
+      "related": [
+        "help",
+        "social",
+        "places",
+        "governance"
+      ]
+    },
+    {
+      "slug": "healthcare",
+      "title": "Healthcare & Public Health",
+      "description": "Hospitals, care, insurance, public health, mental health and costs",
+      "overview": "Healthcare includes hospitals, clinics, public health, insurance, mental health and the people who provide care. Programs and coverage change over time; the source and effective date matter when a family needs a usable answer.",
+      "subtopics": [
+        "Hospitals and clinics",
+        "Insurance and coverage",
+        "Public health",
+        "Mental health and recovery",
+        "Children and older adults",
+        "Costs and workforce"
+      ],
+      "related": [
+        "help",
+        "social",
+        "education",
+        "money"
+      ]
+    },
+    {
+      "slug": "social",
+      "title": "Families & Social Issues",
+      "description": "Grandfamilies, youth, poverty, addiction, recovery and community support",
+      "overview": "Family and community issues are connected to housing, work, healthcare, schools and relationships. This includes grandparents raising grandchildren, substance use, youth needs and the resources people use to stay safe and supported.",
+      "subtopics": [
+        "Grandparents raising grandchildren",
+        "Substance use and recovery",
+        "Youth and family support",
+        "Poverty and food access",
+        "Mental wellbeing",
+        "Seniors, disability and veterans"
+      ],
+      "related": [
+        "help",
+        "housing",
+        "healthcare",
+        "recreation"
+      ]
+    },
+    {
+      "slug": "education",
+      "title": "Education & Schools",
+      "description": "Preschool, K–12, colleges, vocational paths and lifelong learning",
+      "overview": "Education starts before kindergarten and continues through adult learning, workforce training and community research. Understanding it means looking at access, funding, actual learning opportunities and the needs of students and families.",
+      "subtopics": [
+        "Early childhood learning",
+        "K–12 schools",
+        "Colleges and universities",
+        "Workforce training",
+        "Special education and access",
+        "Lifelong learning"
+      ],
+      "related": [
+        "recreation",
+        "history",
+        "healthcare",
+        "money"
+      ]
+    },
+    {
+      "slug": "safety",
+      "title": "Law Enforcement & Public Safety",
+      "description": "Police, sheriff, detention, crime, victim protections and oversight",
+      "overview": "Public safety involves law enforcement, emergency response, detention, victims' rights and public oversight. It is not the owner of every disaster: drought, power failure, disease and cyber disruptions are examined across all affected subjects.",
+      "subtopics": [
+        "Police and sheriff",
+        "Crime and reporting",
+        "Detention and corrections",
+        "Victim services",
+        "Emergency response",
+        "Rights and oversight"
+      ],
+      "related": [
+        "law",
+        "governance",
+        "social",
+        "infrastructure"
+      ]
+    },
+    {
+      "slug": "law",
+      "title": "Law, Courts & Rights",
+      "description": "Legal systems, civil rights, courts, legal services and remedies",
+      "overview": "Law explains rights, duties, courts and the processes available when people disagree. A complaint, allegation, formal charge, legal ruling and final outcome are not the same, and a trustworthy explanation keeps them distinct. Lawsuits, public accusations, agency complaints and court rulings are covered as separate procedural stages with evidence and the response of involved parties.",
+      "subtopics": [
+        "Courts and legal procedures",
+        "Civil rights",
+        "Administrative law",
+        "Legal help",
+        "Contracts and obligations",
+        "Historical legal changes",
+        "Lawsuits, complaints and allegations",
+        "Civil and criminal proceedings",
+        "Ethics, public-interest and administrative reviews",
+        "Judgments, settlements and appeals"
+      ],
+      "related": [
+        "governance",
+        "safety",
+        "solutions",
+        "state-federal"
+      ]
+    },
+    {
+      "slug": "infrastructure",
+      "title": "Infrastructure & Transportation",
+      "description": "Roads, bridges, rail, airport, buildings, facilities and networks",
+      "overview": "Infrastructure is the connected physical systems that let communities function: roads, bridges, water systems, airports, communications and public facilities. Their condition, maintenance, costs and dependencies matter as much as new construction.",
+      "subtopics": [
+        "Roads and bridges",
+        "Rail, transit and airport",
+        "Public buildings",
+        "Water, sewer and drainage",
+        "Broadband and communications",
+        "Maintenance and lifecycle costs",
+        "Development sites, business readiness and capacity",
+        "Who pays for enabling roads, water, power and repairs"
+      ],
+      "related": [
+        "water",
+        "energy",
+        "money",
+        "places"
+      ]
+    },
+    {
+      "slug": "agriculture",
+      "title": "Agriculture & Food Systems",
+      "description": "Pueblo chile, farming, ranching, irrigation and regional food security",
+      "overview": "Agriculture ties farms and ranches to land, water, workers, food markets and Pueblo's heritage. Weather, irrigation, transport and supply chains can all affect production and the food people can buy.",
+      "subtopics": [
+        "Pueblo chile",
+        "Farms and ranches",
+        "Irrigation and water",
+        "Food processing and distribution",
+        "Agricultural workforce",
+        "Drought and crop health"
+      ],
+      "related": [
+        "water",
+        "environment",
+        "economy",
+        "history"
+      ]
+    },
+    {
+      "slug": "environment",
+      "title": "Environment & Natural Systems",
+      "description": "Land, air, habitats, wildlife, parks and conservation",
+      "overview": "The region's environment includes air, rivers, land, wildlife, parks and ecosystems. Real environmental findings should distinguish what was measured, what caused it, who is affected and what restoration options exist.",
+      "subtopics": [
+        "Air and water quality",
+        "Land and habitat",
+        "Wildfire and smoke",
+        "Pollution and cleanup",
+        "Parks and conservation",
+        "Climate and drought"
+      ],
+      "related": [
+        "water",
+        "agriculture",
+        "healthcare",
+        "infrastructure"
+      ]
+    },
+    {
+      "slug": "state-federal",
+      "title": "State & Federal Changes",
+      "description": "Policy, leadership, funding, benefits, legal changes and local impacts",
+      "overview": "State and federal laws, budgets, agencies and court decisions can affect Pueblo even when the decisions are made elsewhere. A proposed policy, enacted rule and effective requirement need different explanations.",
+      "subtopics": [
+        "State legislation",
+        "Federal policies",
+        "Public funding changes",
+        "Benefits and services",
+        "Regulators and agencies",
+        "Upcoming effective dates"
+      ],
+      "related": [
+        "governance",
+        "money",
+        "law",
+        "healthcare"
+      ]
+    },
+    {
+      "slug": "recreation",
+      "title": "Youth Activities, Sports & Recreation",
+      "description": "Clubs, sports, parks, activities, events and recreation",
+      "overview": "Recreation includes affordable youth activities, sports, parks, clubs, outdoor access and community events. The useful details are what people can actually participate in, costs, accessibility and who runs each program.",
+      "subtopics": [
+        "Youth activities",
+        "Sports and leagues",
+        "Parks and trails",
+        "Clubs and mentoring",
+        "Outdoor recreation",
+        "Events and accessibility"
+      ],
+      "related": [
+        "social",
+        "culture",
+        "education",
+        "places"
+      ]
+    },
+    {
+      "slug": "culture",
+      "title": "Culture, Museums & Churches",
+      "description": "Arts, faith communities, heritage, festivals and living cultures",
+      "overview": "Pueblo's culture is expressed through museums, churches, music, arts, festivals, living communities and historic places. Each has a story, a purpose, people who sustain it and often important funding or preservation questions.",
+      "subtopics": [
+        "Museums and collections",
+        "Churches and faith communities",
+        "Arts and music",
+        "Living cultural traditions",
+        "Historic buildings",
+        "Festivals and preservation"
+      ],
+      "related": [
+        "history",
+        "recreation",
+        "places",
+        "money"
+      ]
+    },
+    {
+      "slug": "history",
+      "title": "History & Legacy Learning",
+      "description": "Regional timelines, archives, primary sources and History of Histories",
+      "overview": "History helps explain how Pueblo became what it is today, which stories have been preserved and which evidence needs a closer look. Legacy Learning links original records and different interpretations to the decisions that shape the present.",
+      "subtopics": [
+        "Indigenous histories",
+        "Early Pueblo and the region",
+        "Steel, rail and labor",
+        "Floods and recovery",
+        "Neighborhood and family history",
+        "Archives and oral histories"
+      ],
+      "related": [
+        "culture",
+        "places",
+        "governance",
+        "education"
+      ]
+    },
+    {
+      "slug": "places",
+      "title": "Pueblo Places & Population",
+      "description": "Neighborhoods, Pueblo West, rural communities, maps and demographics",
+      "overview": "Pueblo is made of many different neighborhoods, towns, rural communities and overlapping service areas. Maps and population figures are useful only when they use the right boundaries, year and source.",
+      "subtopics": [
+        "Pueblo neighborhoods",
+        "Pueblo West",
+        "Beulah, Rye and rural areas",
+        "Regional maps",
+        "Population and demographics",
+        "Boundaries and services"
+      ],
+      "related": [
+        "housing",
+        "infrastructure",
+        "governance",
+        "history"
+      ]
+    },
+    {
+      "slug": "media",
+      "title": "News & Public Information",
+      "description": "Local reporting, public notices, access to evidence and misinformation",
+      "overview": "Public information includes journalism, government notices, public records, libraries and online claims. A reliable account distinguishes first-hand documents, reporting, commentary and information that has not been verified.",
+      "subtopics": [
+        "Local news and journalism",
+        "Public notices",
+        "Records and archives",
+        "Digital access",
+        "Rumors and claim checking",
+        "Communication systems"
+      ],
+      "related": [
+        "kos",
+        "governance",
+        "ai",
+        "history"
+      ]
+    },
+    {
+      "slug": "solutions",
+      "title": "Conflicts, Options & Solutions",
+      "description": "Rights, disputes, alternatives, remedies and real-world outcomes",
+      "overview": "Problems rarely have one consequence-free solution. Comparing approaches means understanding who is affected, who has authority, rights, costs, benefits, risks and what could happen if an option fails.",
+      "subtopics": [
+        "Conflict and mediation",
+        "Possible remedies",
+        "Positive and negative effects",
+        "Costs and practical needs",
+        "Risks and gaps",
+        "Measuring outcomes"
+      ],
+      "related": [
+        "law",
+        "governance",
+        "money",
+        "social"
+      ]
+    },
+    {
+      "slug": "ai-rights",
+      "title": "AI Rights & Governance",
+      "description": "AI safety, privacy, regulation, oversight and human authority",
+      "overview": "People must retain control when AI affects consequential decisions. Useful safeguards include clear responsibility, privacy, understandable reasons, human review, correction and ways to stop or reverse harmful automated actions.",
+      "subtopics": [
+        "Privacy and data use",
+        "Human oversight",
+        "Children and vulnerable people",
+        "AI regulation",
+        "Audits and appeals",
+        "Shutdown and rollback"
+      ],
+      "related": [
+        "ai",
+        "law",
+        "media",
+        "kos"
+      ]
+    },
+    {
+      "slug": "kos",
+      "title": "Ask Q & Connected KOS Research",
+      "description": "Q Core, crosswalking, Qification, sources and full contextual papers",
+      "overview": "Q Pueblo's research approach is designed to connect sources, history, institutions, money and consequences into understandable stories. Source records, disagreements and review dates matter more than how many automated tools are involved.",
+      "subtopics": [
+        "Understand a subject",
+        "Original sources and provenance",
+        "People and organization links",
+        "History and Legacy Learning",
+        "Options and outcomes",
+        "Corrections and review",
+        "Fragmentation, transition burdens and real lifecycle costs",
+        "Transparent cost stages, source gaps and decision tradeoffs"
+      ],
+      "related": [
+        "media",
+        "history",
+        "solutions",
+        "governance"
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "order": 1,
+      "slug": "now",
+      "question": "What's changing in Pueblo next?",
+      "story": "A budget, a utility rate, or a new law could change daily life. See what's known, who decides, and what happens next.",
+      "visualAnchor": "Pueblo Riverwalk and civic skyline",
+      "scene": "riverwalk",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 2,
+      "slug": "governance",
+      "question": "Who makes decisions for Pueblo?",
+      "story": "City, county, and state leaders have different jobs. Find out who decides, how to check the record, and how people can speak up.",
+      "visualAnchor": "Pueblo County Courthouse",
+      "scene": "courthouse",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 3,
+      "slug": "ai",
+      "question": "How could AI change life here?",
+      "story": "AI might help with work and services, but it can be wrong. Learn how people can check it and stay in control.",
+      "visualAnchor": "Pueblo steelworks and digital systems",
+      "scene": "steel",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 4,
+      "slug": "energy",
+      "question": "Why might your utility bill change?",
+      "story": "A utility may ask to raise rates, but regulators review the request. See the proposal, the decision, and possible costs.",
+      "visualAnchor": "Pueblo power lines and industrial skyline",
+      "scene": "energy",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 5,
+      "slug": "money",
+      "question": "Where does public money go?",
+      "story": "A budget shows a plan, not the final bill. Follow approvals, contracts, spending, and what the public actually gets.",
+      "visualAnchor": "Pueblo civic buildings and financial records",
+      "scene": "money",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 6,
+      "slug": "water",
+      "question": "Where does Pueblo's water come from?",
+      "story": "Homes, farms, and businesses share a complex water system. See how the Arkansas River, Pueblo Reservoir, and water rights connect.",
+      "visualAnchor": "Pueblo Reservoir and Arkansas River basin",
+      "scene": "reservoir",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 7,
+      "slug": "help",
+      "question": "Where can Pueblo residents find help?",
+      "story": "Food, housing, health, and family support come from different groups. Find who offers each service and where to start.",
+      "visualAnchor": "Pueblo neighborhood and service center",
+      "scene": "help",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 8,
+      "slug": "economy",
+      "question": "What brings good jobs to Pueblo?",
+      "story": "A new business needs workers, land, water, power, and clear plans. See what each partner does and which jobs are real.",
+      "visualAnchor": "Pueblo steel and manufacturing",
+      "scene": "industry",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 9,
+      "slug": "housing",
+      "question": "What makes a home affordable?",
+      "story": "Pay, housing costs, repairs, and location all matter. Explore what affects Pueblo neighborhoods and the choices families face.",
+      "visualAnchor": "Pueblo residential neighborhoods",
+      "scene": "homes",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 10,
+      "slug": "healthcare",
+      "question": "How can families get the care they need?",
+      "story": "Doctors, hospitals, insurance, and public programs each play a role. See where costs and access may change.",
+      "visualAnchor": "Pueblo healthcare community",
+      "scene": "health",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 11,
+      "slug": "social",
+      "question": "What pressures do Pueblo families face?",
+      "story": "Caring for children or elders, paying bills, and finding support can be hard. Learn what help exists and where gaps remain.",
+      "visualAnchor": "Pueblo families and community parks",
+      "scene": "family",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 12,
+      "slug": "education",
+      "question": "What paths can Pueblo students take?",
+      "story": "Schools, CSU Pueblo, and training programs offer different routes. Explore learning, costs, jobs, and ways to keep growing.",
+      "visualAnchor": "Colorado State University Pueblo",
+      "scene": "school",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 13,
+      "slug": "safety",
+      "question": "Who responds when Pueblo needs help?",
+      "story": "Police, deputies, firefighters, and emergency teams have different duties. Learn how services, staffing, and safety connect.",
+      "visualAnchor": "Pueblo emergency response",
+      "scene": "safety",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 14,
+      "slug": "law",
+      "question": "What happens when a case goes to court?",
+      "story": "A claim is not proof. Follow the filings, responses, hearings, and rulings before drawing a conclusion.",
+      "visualAnchor": "Pueblo County Courthouse and legal records",
+      "scene": "law",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 15,
+      "slug": "infrastructure",
+      "question": "What keeps Pueblo working every day?",
+      "story": "Roads, bridges, pipes, and airports need upkeep. Follow project plans, costs, delays, and results.",
+      "visualAnchor": "Historic Arkansas Riverwalk bridge and roads",
+      "scene": "bridge",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 16,
+      "slug": "agriculture",
+      "question": "Why is Pueblo farming important?",
+      "story": "Pueblo chile, water, land, and farm jobs are connected. See how farming choices affect food and local families.",
+      "visualAnchor": "Pueblo chile fields",
+      "scene": "chile",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 17,
+      "slug": "environment",
+      "question": "How healthy are our land, air, and water?",
+      "story": "Parks, rivers, forests, and industry all affect the region. See what is measured, what is changing, and what needs care.",
+      "visualAnchor": "Lake Pueblo and southern Colorado landscapes",
+      "scene": "nature",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 18,
+      "slug": "state-federal",
+      "question": "How do state and federal choices reach Pueblo?",
+      "story": "A law or funding change made elsewhere can affect Pueblo services. Trace the rule, who carries it out, and who is affected.",
+      "visualAnchor": "Colorado State Capitol in Denver",
+      "scene": "capitol",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 19,
+      "slug": "recreation",
+      "question": "Where can young people play and belong?",
+      "story": "Parks, teams, trails, and programs bring people together. Find local opportunities and learn who supports them.",
+      "visualAnchor": "Lake Pueblo State Park",
+      "scene": "recreation",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 20,
+      "slug": "culture",
+      "question": "What makes Pueblo's culture worth saving?",
+      "story": "Museums, art, music, food, and faith groups tell different parts of our story. Explore their value and their future.",
+      "visualAnchor": "Pueblo Union Depot and historic arts",
+      "scene": "depot",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 21,
+      "slug": "history",
+      "question": "How did Pueblo become the place it is?",
+      "story": "Explore steel, railroads, the Arkansas River, and the people who built local communities. Follow records, not just legends.",
+      "visualAnchor": "Pueblo Union Depot and historic steelworks",
+      "scene": "history",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 22,
+      "slug": "places",
+      "question": "How are Pueblo's communities connected?",
+      "story": "City neighborhoods, Pueblo West, and rural places face different needs. Explore the maps, people, and shared systems.",
+      "visualAnchor": "Pueblo and Pueblo West geographic landscape",
+      "scene": "places",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 23,
+      "slug": "media",
+      "question": "How can you tell if a local claim is true?",
+      "story": "A headline, post, or rumor is not the full record. Find the original source and learn what it really says.",
+      "visualAnchor": "Pueblo public records and local news",
+      "scene": "news",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 24,
+      "slug": "solutions",
+      "question": "What can change when people disagree?",
+      "story": "Look at the evidence, hear the sides, and compare real choices. See who can act, what it may cost, and what could go wrong.",
+      "visualAnchor": "Pueblo Riverwalk community meeting",
+      "scene": "solutions",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 25,
+      "slug": "ai-rights",
+      "question": "Who is responsible when AI gets it wrong?",
+      "story": "People need privacy, clear answers, and a way to appeal. Learn how human review and safeguards should work.",
+      "visualAnchor": "Pueblo civic records and human oversight",
+      "scene": "ai-rights",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    },
+    {
+      "order": 26,
+      "slug": "kos",
+      "question": "How can I research a Pueblo question?",
+      "story": "Search Pueblo's public research, compare dated sources, and follow connected issues. Learn what the records establish, which claims need checking, and where to explore the wider picture.",
+      "visualAnchor": "Pueblo public library, records and regional research",
+      "scene": "kos",
+      "language": "plain-English grade 9 target",
+      "visualNature": "illustration, not documentary photo"
+    }
+  ],
+  "storyContainerKeys": [
+    "schema",
+    "edition",
+    "intendedReader",
+    "principles",
+    "entries"
+  ],
+  "reports": [
+    {
+      "id": "QP-FIN-2026-001",
+      "issueIds": [],
+      "sourceIds": [
+        "budget-ordinance",
+        "finance-page",
+        "state-2026"
+      ],
+      "claimIds": [
+        "QP-FIN-2026-001-C01",
+        "QP-FIN-2026-001-C02",
+        "QP-FIN-2026-001-C03",
+        "QP-FIN-2026-001-C04"
+      ],
+      "routes": [
+        "report-budget-2026.html"
+      ],
+      "reviewDue": "2026-11-16"
+    },
+    {
+      "id": "QP-MONEY-2026-002",
+      "issueIds": [
+        "REG-001",
+        "REG-004"
+      ],
+      "sourceIds": [
+        "half-cent-april",
+        "city-finance"
+      ],
+      "claimIds": [
+        "QP-MONEY-2026-002-C01",
+        "QP-MONEY-2026-002-C02",
+        "QP-MONEY-2026-002-C03",
+        "QP-MONEY-2026-002-C04"
+      ],
+      "routes": [
+        "report-half-cent-2026.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-SOC-2027-003",
+      "issueIds": [
+        "REG-049"
+      ],
+      "sourceIds": [
+        "csac-release",
+        "city-csac",
+        "finance-2027"
+      ],
+      "claimIds": [
+        "QP-SOC-2027-003-C01",
+        "QP-SOC-2027-003-C02",
+        "QP-SOC-2027-003-C03",
+        "QP-SOC-2027-003-C04"
+      ],
+      "routes": [
+        "report-csac-2027.html"
+      ],
+      "reviewDue": "2026-11-16"
+    },
+    {
+      "id": "QP-COUNTY-2026-004",
+      "issueIds": [],
+      "sourceIds": [
+        "county-dashboard"
+      ],
+      "claimIds": [
+        "QP-COUNTY-2026-004-C01",
+        "QP-COUNTY-2026-004-C02",
+        "QP-COUNTY-2026-004-C03",
+        "QP-COUNTY-2026-004-C04"
+      ],
+      "routes": [
+        "report-county-priorities-2026.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-CITY-TAX-2026-005",
+      "issueIds": [],
+      "sourceIds": [
+        "ordinance11074"
+      ],
+      "claimIds": [
+        "QP-CITY-TAX-2026-005-C01",
+        "QP-CITY-TAX-2026-005-C02",
+        "QP-CITY-TAX-2026-005-C03",
+        "QP-CITY-TAX-2026-005-C04"
+      ],
+      "routes": [
+        "report-city-mill-levy-2026.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-QIFY-2026-004",
+      "issueIds": [
+        "REG-074"
+      ],
+      "sourceIds": [
+        "county-permits",
+        "socobd"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-004-C01",
+        "QP-QIFY-2026-004-C02",
+        "QP-QIFY-2026-004-C03"
+      ],
+      "routes": [
+        "report-permits-jurisdiction.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-QIFY-2026-005",
+      "issueIds": [
+        "REG-050"
+      ],
+      "sourceIds": [
+        "city-spill"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-005-C01",
+        "QP-QIFY-2026-005-C02",
+        "QP-QIFY-2026-005-C03"
+      ],
+      "routes": [
+        "report-wastewater-2026.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-QIFY-2026-006",
+      "issueIds": [
+        "REG-046",
+        "REG-068"
+      ],
+      "sourceIds": [
+        "city-housing",
+        "housing-help"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-006-C01",
+        "QP-QIFY-2026-006-C02",
+        "QP-QIFY-2026-006-C03"
+      ],
+      "routes": [
+        "report-housing-pipeline.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-QIFY-2026-007",
+      "issueIds": [
+        "REG-025"
+      ],
+      "sourceIds": [
+        "county-recovery",
+        "federal-amendment"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-007-C01",
+        "QP-QIFY-2026-007-C02",
+        "QP-QIFY-2026-007-C03"
+      ],
+      "routes": [
+        "report-aspen-recovery.html"
+      ],
+      "reviewDue": "2026-11-16"
+    },
+    {
+      "id": "QP-QIFY-2026-008",
+      "issueIds": [
+        "REG-007",
+        "REG-008"
+      ],
+      "sourceIds": [
+        "ed-april"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-008-C01",
+        "QP-QIFY-2026-008-C02",
+        "QP-QIFY-2026-008-C03"
+      ],
+      "routes": [
+        "report-lime-road-costs.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-QIFY-2026-009",
+      "issueIds": [],
+      "sourceIds": [
+        "water-finance",
+        "water-acfr"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-009-C01",
+        "QP-QIFY-2026-009-C02",
+        "QP-QIFY-2026-009-C03"
+      ],
+      "routes": [
+        "report-water-budget-evidence.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-QIFY-2026-010",
+      "issueIds": [
+        "REG-036"
+      ],
+      "sourceIds": [
+        "cora-summary"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-010-C01",
+        "QP-QIFY-2026-010-C02",
+        "QP-QIFY-2026-010-C03"
+      ],
+      "routes": [
+        "report-records-request.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-QIFY-2026-011",
+      "issueIds": [],
+      "sourceIds": [
+        "csu-flood"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-011-C01",
+        "QP-QIFY-2026-011-C02",
+        "QP-QIFY-2026-011-C03"
+      ],
+      "routes": [
+        "report-pueblo-flood-history.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-QIFY-2026-012",
+      "issueIds": [],
+      "sourceIds": [
+        "council-oct26"
+      ],
+      "claimIds": [
+        "QP-QIFY-2026-012-C01",
+        "QP-QIFY-2026-012-C02",
+        "QP-QIFY-2026-012-C03",
+        "QP-QIFY-2026-012-C04",
+        "QP-QIFY-2026-012-C05"
+      ],
+      "routes": [
+        "report-pueblo-boulevard-agenda.html"
+      ],
+      "reviewDue": "2026-12-09"
+    },
+    {
+      "id": "QP-20261114-COUNTY-BUDGET-2027",
+      "issueIds": [
+        "REG-069",
+        "fisc-001"
+      ],
+      "sourceIds": [
+        "county27",
+        "proposal"
+      ],
+      "claimIds": [
+        "QP-county-budget-2027-C01",
+        "QP-county-budget-2027-C02",
+        "QP-county-budget-2027-C03",
+        "QP-county-budget-2027-C04",
+        "QP-county-budget-2027-C05",
+        "QP-county-budget-2027-C06"
+      ],
+      "routes": [
+        "report-county-budget-2027.html"
+      ],
+      "reviewDue": "2026-11-15"
+    },
+    {
+      "id": "QP-20261114-FOOD-ASSISTANCE",
+      "issueIds": [
+        "heal-010"
+      ],
+      "sourceIds": [
+        "tefap",
+        "eats",
+        "snap",
+        "pcsk",
+        "coop",
+        "bgcc",
+        "care",
+        "pfp",
+        "pmap",
+        "twooneone",
+        "srda",
+        "now",
+        "d60",
+        "agape",
+        "countyfood"
+      ],
+      "claimIds": [
+        "QP-food-assistance-C01",
+        "QP-food-assistance-C02",
+        "QP-food-assistance-C03",
+        "QP-food-assistance-C04",
+        "QP-food-assistance-pcsk",
+        "QP-food-assistance-coop",
+        "QP-food-assistance-bgcc",
+        "QP-food-assistance-care",
+        "QP-food-assistance-pfp",
+        "QP-food-assistance-pmap",
+        "QP-food-assistance-twooneone",
+        "QP-food-assistance-srda",
+        "QP-food-assistance-now",
+        "QP-food-assistance-d60",
+        "QP-food-assistance-agape",
+        "QP-food-assistance-countyfood"
+      ],
+      "routes": [
+        "report-food-assistance.html"
+      ],
+      "reviewDue": "2026-11-22"
+    },
+    {
+      "id": "QP-20261114-D60-PRESCHOOL-2026",
+      "issueIds": [
+        "edu-006"
+      ],
+      "sourceIds": [
+        "d60-apply",
+        "d60-four"
+      ],
+      "claimIds": [
+        "QP-d60-preschool-2026-C01",
+        "QP-d60-preschool-2026-C02",
+        "QP-d60-preschool-2026-C03",
+        "QP-d60-preschool-2026-C04",
+        "QP-d60-preschool-2026-C05"
+      ],
+      "routes": [
+        "report-d60-preschool-2026.html"
+      ],
+      "reviewDue": "2026-11-21"
+    },
+    {
+      "id": "QP-20261114-ASPEN-RECOVERY-COSTS",
+      "issueIds": [
+        "REG-025"
+      ],
+      "sourceIds": [
+        "recovery"
+      ],
+      "claimIds": [
+        "QP-aspen-recovery-costs-C01",
+        "QP-aspen-recovery-costs-C02",
+        "QP-aspen-recovery-costs-C03",
+        "QP-aspen-recovery-costs-C04",
+        "QP-aspen-recovery-costs-C05"
+      ],
+      "routes": [
+        "report-aspen-recovery-costs.html"
+      ],
+      "reviewDue": "2026-11-21"
+    }
+  ],
+  "boundary": "Exact identifier and normalized route matching only; no semantic relationship or live route validation implied"
+}
