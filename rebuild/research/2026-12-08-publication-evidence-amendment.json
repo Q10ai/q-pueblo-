@@ -1,0 +1,93 @@
+{
+  "schema": "qp.reviewed-evidence-amendment.v1",
+  "asOf": "2026-12-08",
+  "status": "READY_FOR_EDITORIAL_REVIEW_NOT_PUBLISHED",
+  "claims": [
+    {
+      "id": "county-fy27-preliminary",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://county.pueblo.org/sites/default/files/2026-10/Final%20Pueblo%20County%202027%20Preliminary%20Budget%20Book--2.pdf#page=22",
+      "values": {
+        "revenueAndOther": 122666601,
+        "baseExpenditures": 131213309,
+        "reportedShortfall": 8546709,
+        "reductions": 9811472,
+        "proposedExpenditures": 121401837,
+        "reportedSurplus": 1264763
+      },
+      "boundary": "Preliminary not adopted; one-dollar discrepancy; annual surplus not ending reserves",
+      "affected": [
+        "county budget",
+        "sheriff",
+        "financial models"
+      ]
+    },
+    {
+      "id": "county-budget-basis",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://county.pueblo.org/sites/default/files/2026-10/Final%20Pueblo%20County%202027%20Preliminary%20Budget%20Book--2.pdf#page=13",
+      "finding": "2025 recorded results unaudited; 2027 detailed accounts before reductions; pending is not zero; transfers not new revenue",
+      "affected": [
+        "financial research"
+      ]
+    },
+    {
+      "id": "sheriff-union",
+      "class": "REPORTED_CLAIM",
+      "source": "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/",
+      "finding": "Union reports 22 active patrol and detention positions eliminated and proposes $1.775m temporary concessions; Sheriff reports $4.9m reduction target and earlier 58 vacancies eliminated",
+      "affected": [
+        "sheriff",
+        "county budget",
+        "workforce"
+      ]
+    },
+    {
+      "id": "sheriff-scope",
+      "class": "REPORTED_CLAIM",
+      "source": "https://gooddaypueblo.com/co/pueblo/news/2026-12-05/county-budget-cuts",
+      "finding": "Sheriff reported 58 occupied and 58 previously vacant positions; do not add union count",
+      "affected": [
+        "sheriff"
+      ]
+    },
+    {
+      "id": "d70-sro",
+      "class": "REPORTED_CLAIM",
+      "source": "https://krdo.com/news/2026/12/07/pueblo-school-district-70-loses-half-of-school-resource-officer-positions-amid-county-budget-cuts/",
+      "finding": "District statement says three high schools retain officers; district funds salaries and additional coverage stipends",
+      "affected": [
+        "education",
+        "child impacts",
+        "county budget"
+      ]
+    },
+    {
+      "id": "jail-interest",
+      "class": "REPORTED_CLAIM",
+      "source": "https://puebloledger.com/government-watch/pueblo-county-jail-budget-interest-2027/",
+      "finding": "$5,909,025 preliminary 2027 interest on 2022A financing, account 474021; not total jail cost",
+      "affected": [
+        "debt",
+        "jail"
+      ]
+    },
+    {
+      "id": "rail-meeting",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://www.frprdistrict.com/board-meetings",
+      "finding": "December 7 board meeting notice recovered; final action not established",
+      "affected": [
+        "rail",
+        "tax"
+      ]
+    }
+  ],
+  "nextGates": [
+    "December 10 county hearing and adopted budget",
+    "signed D70 agreement",
+    "staffing reconciliation",
+    "rail signed board action"
+  ],
+  "publicationBoundary": "No claims of final adoption, net savings or safety outcomes; existing production unchanged"
+}
