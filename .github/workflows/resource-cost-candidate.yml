@@ -1,0 +1,44 @@
+name: Resource cost public candidate
+on:
+  push:
+    branches: ['research/resource-cost-feature-v0.1']
+    paths: ['rebuild/public-tools/task-resource-cost/**','scripts/restore-public-tools.mjs','scripts/project-homepage.mjs','.github/workflows/resource-cost-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test inherited engine and static projection
+        run: |
+          set -euo pipefail
+          source_dir=rebuild/public-tools/task-resource-cost
+          node --experimental-default-type=module "$source_dir/reference.test.mjs"
+          node --input-type=module --check < "$source_dir/resource-cost-ui.js"
+          node --input-type=module --check < "$source_dir/task-resource-cost.js"
+          node scripts/prepare-clean-v2-publication.mjs --candidate --out "$RUNNER_TEMP/qp-resource-candidate"
+          grep -q 'id="resource-cost-feature"' "$RUNNER_TEMP/qp-resource-candidate/index.html"
+          grep -q 'resource-cost-ui.js' "$RUNNER_TEMP/qp-resource-candidate/v2/tools/resource-cost.html"
+          cmp "$source_dir/task-resource-cost.js" "$RUNNER_TEMP/qp-resource-candidate/v2/tools/task-resource-cost.js"
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qp-resource-audit" --no-audit --no-fund --ignore-scripts --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/qp-resource-audit/node_modules/.bin/playwright" install chromium
+      - name: Verify mobile and interactive resource calculations
+        env:
+          AUDIT_TOOLS: ${{ runner.temp }}/qp-resource-audit
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/qp-resource-candidate" > "$RUNNER_TEMP/resource-server.log" 2>&1 &
+          for n in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8766/ -o /dev/null && break || sleep 1; done
+          node --input-type=commonjs <<'JS'
+          const { chromium }=require(process.env.AUDIT_TOOLS+'/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:360,height:800}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:8766/v2/tools/resource-cost.html');await page.locator('#results').getByText('0.12 kWh total;', {exact:false}).waitFor();assert.match(await page.locator('#results').innerText(),/0\.0158 kWh/);assert.match(await page.locator('#results').innerText(),/Incomplete; known/);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),360);await page.locator('#preset').selectOption('code');await page.locator('#load-preset').click();assert.match(await page.locator('#summary').innerText(),/requires both methods/);await page.locator('#reset').click();await page.locator('#results').getByText('0.12 kWh total;', {exact:false}).waitFor();assert.deepEqual(errors,[]);await browser.close();console.log('PASS mobile layout, flyer arithmetic, missing water, acceptance gate and reset');})().catch(e=>{console.error(e);process.exit(1)});
+          JS
