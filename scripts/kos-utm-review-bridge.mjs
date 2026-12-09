@@ -69,14 +69,14 @@ export function dependencyReviewCandidates({graph,queue,knownIds}){
 }
 export function validateEditionIndex(index,load){
  if(index?.schema!=='qp.kos.update-to-moment-index.v1'||!Array.isArray(index.editions)||index.editions.length===0||index.editions.length>1000)throw Error('Invalid UTM edition index');
- let prior='';
+ let prior='',previousLedger=null;
  for(const e of index.editions){
   if(!day(e.edition)||e.edition<=prior||e.path!=='/v2/data/qp-update-to-moment-'+e.edition+'.json')throw Error('Invalid ordered edition');
   const j=load(e.path);
   if(j?.schema!=='qp.kos.update-to-moment.v1'||j.edition!==e.edition||!Array.isArray(j.updates)||!j.sources||j.policy?.automaticPublication!==false)throw Error('Invalid retained edition');
   const ids=new Set();
-  for(const u of j.updates){if(!id(u.id)||ids.has(u.id)||!day(u.reviewDue)||u.reviewDue<j.edition||!Array.isArray(u.sourceIds)||!u.sourceIds.every(k=>Object.hasOwn(j.sources,k)))throw Error('Invalid edition update');ids.add(u.id);}
-  prior=e.edition;
+  for(const u of j.updates){if(!id(u.id)||ids.has(u.id)||!day(u.reviewDue)||!Array.isArray(u.sourceIds)||!u.sourceIds.every(k=>Object.hasOwn(j.sources,k)))throw Error('Invalid edition update');if(u.reviewDue<j.edition||u.carriedFromEdition){const old=previousLedger?.updates.find(x=>x.id===u.id);if(!old||u.carriedFromEdition!==previousLedger.edition||u.carryForward!=='LAST_KNOWN_NOT_RECHECKED'||u.sourceCheck!==(old.sourceCheck||previousLedger.edition)||u.reviewDue!==old.reviewDue||!day(u.sourceCheck)||u.reviewDue<u.sourceCheck||['title','state','change','unknown','authority','leap'].some(k=>u[k]!==old[k])||JSON.stringify(u.sourceIds)!==JSON.stringify(old.sourceIds)||u.sourceIds.some(k=>JSON.stringify(j.sources[k])!==JSON.stringify(previousLedger.sources[k])))throw Error('Invalid retained update');}ids.add(u.id);}
+  prior=e.edition;previousLedger=j;
  }
  if(index.latest!==index.editions.at(-1).path)throw Error('Latest pointer must match newest retained edition');
  return index.latest;
