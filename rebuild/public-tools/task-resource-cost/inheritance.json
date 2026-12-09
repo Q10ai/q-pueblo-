@@ -1,10 +1,10 @@
 {
   "schema": "q.resource-cost.inheritance.v1",
-  "sourceVersion": "0.1",
-  "sourceCommit": "689ef495cd200e55cbc9977a87b25671b8c6b7c2",
-  "sourceBlob": "e4790b47bc9ed565ac5a52f33f8c598ed8267f5d",
+  "sourceVersion": "0.2",
+  "sourceCommit": "e2a88168aa9639514502b95e3d7708b55db03d89",
+  "sourceBlob": "0029e9ab2d01bdfba7a87c9c13cddf4480204b3e",
   "scope": "Sanitized standalone arithmetic reference only",
   "containsPrivateData": false,
   "operational": false,
-  "release": "CANDIDATE_ONLY"
+  "release": "TSLP_CANDIDATE_ONLY"
 }
