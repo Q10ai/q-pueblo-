@@ -156,6 +156,88 @@
         "tax",
         "authority"
       ]
+    },
+    {
+      "id": "ltss-november-policy-package",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://content.leg.colorado.gov/sites/default/files/Final%20LTSS%20November%20Commission%20Fact%20Sheet.pdf#page=8",
+      "values": {
+        "policies": [
+          [
+            "homemaker",
+            14400000
+          ],
+          [
+            "family-caregiver",
+            53500000
+          ],
+          [
+            "personal-care",
+            9300000
+          ],
+          [
+            "accompaniment",
+            11700000
+          ],
+          [
+            "protective-oversight",
+            15600000
+          ],
+          [
+            "meals",
+            2000000
+          ],
+          [
+            "evv",
+            12000000
+          ]
+        ],
+        "total": 118500000
+      },
+      "boundary": "Projected statewide annual General Fund savings, most FY2028-29, EVV FY2029-30; sum not reconciled for interactions; EVV combines claims edits and exemption removal",
+      "affected": [
+        "healthcare",
+        "caregivers",
+        "children",
+        "state budget"
+      ],
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "evv-memo-supersession",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://hcpf.colorado.gov/sites/hcpf/files/HCPF%20OM%2025-068%20Temporary%20Pause%20of%20the%20Provider%20Portal%20EVV%20Exemption%20Process%20for%20Live-in%20Caregivers.pdf#page=1",
+      "finding": "OM 25-068 supersedes OM 25-008; pauses portal exemption process, not exemption elimination",
+      "effective": "2025-11-05",
+      "checked": "2026-12-08",
+      "affected": [
+        "healthcare",
+        "caregivers"
+      ]
+    },
+    {
+      "id": "falcon-dec14-hearing",
+      "class": "REPORTED_CLAIM",
+      "source": "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-245398",
+      "finding": "Reproduced City Clerk notice schedules final MOU consideration December 14 at 17:30; official agenda and signed action pending",
+      "decisionAt": "2026-12-14",
+      "checked": "2026-12-08",
+      "affected": [
+        "economic development",
+        "land",
+        "incentives"
+      ]
+    },
+    {
+      "id": "falcon-land-option",
+      "class": "REPORTED_CLAIM",
+      "source": "https://coloradorecord.org/pueblo/development/project-falcon-option-to-purchase",
+      "finding": "Reported October 26 unanimous option approval for approximately 297 acres; option not completed purchase or binding incentive package",
+      "checked": "2026-12-08",
+      "affected": [
+        "economic development",
+        "land"
+      ]
     }
   ],
   "nextGates": [
