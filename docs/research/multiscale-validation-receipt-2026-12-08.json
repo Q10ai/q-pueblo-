@@ -1,0 +1,68 @@
+{
+  "schema": "qp.multiscale.validation-receipt.v1",
+  "asOf": "2026-12-08",
+  "checkedRevision": "c0158b9de4562dd8319931012383bc912f4d779e",
+  "inputs": {
+    "docs/research/multiscale-consolidated-handoff-2026-12-08.json": "487be653ffff5242c1e1f4a8af94c3ae5c5fe720",
+    "docs/research/multiscale-retrieval-sweep-2026-12-08.json": "dd065cd3f2684b6c9f8584d3b41644554bdf8bfa",
+    "docs/research/multiscale-geography-contract-2026-12-08.json": "182a6bee06c56cfb2e45382f719a5f99c1d6d52f",
+    "public/v2/research-papers.v1.json": "2b60da18dd340e869a306dd2604f11d68d7dead6",
+    "public/v2/library-index.v1.json": "5e298b7d96e989e156d79807a557448cf323200f",
+    "public/data/qp-current-reports.json": "0fa13533c78d5e965ed4db6a050313c014af07ce",
+    "public/v2/subjects.v1.json": "b5cab47736e679dee37360f962d437ed27534f6b",
+    "docs/research/multiscale-subject-data-plan-2026-12-08.json": "9137aa37f669649dc8de85e080c5f73a27ab682f"
+  },
+  "checks": {
+    "namespacedRows": true,
+    "retrievalCoverage": true,
+    "paperEdgeUniqueness": true,
+    "paperReferences": true,
+    "retrievalReferences": true,
+    "sourceGapRouting": true,
+    "subjectCoverage": true,
+    "healthGeography": true,
+    "noGammaDependency": true
+  },
+  "scope": "Direct readback and cross-reference checks against repository connector responses. Not a complete local Node run, browser test, substantive issue review or production acceptance.",
+  "staticReportMetadata": "18 of 18 pages passed direct readback of directory membership, sections, source dates, review dates, canonical/social metadata and interactive-download link. 18 unique titles. This does not supersede failing CI.",
+  "ci": [
+    {
+      "name": "Civic signal prototype tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/48226115070"
+    },
+    {
+      "name": "Q Pueblo v2 context and site checks",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/48226115103"
+    },
+    {
+      "name": "Public browser and accessibility audit",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/48226115083"
+    },
+    {
+      "name": "Q-Pueblo Cloudflare Pages deployment",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/48226114997"
+    },
+    {
+      "name": "Q-Pueblo Public Beta Validation",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/48226114985"
+    },
+    {
+      "name": "Q-Pueblo Launch Candidate Integrity",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/Q10ai/q-pueblo-/actions/runs/48226115074"
+    }
+  ],
+  "releaseBlocker": "Public Beta Validation, Launch Candidate Integrity and Cloudflare validation reported failure in check-experience.mjs around report-county-budget-2027.html source/review date assertion. Direct readback at checked revision did not reproduce mismatch. Root cause unresolved; do not weaken assertion. Direct git checkout unavailable in this runtime (DNS failure). No merge or production deployment authorized by this receipt.",
+  "releaseState": "draft, not published"
+}

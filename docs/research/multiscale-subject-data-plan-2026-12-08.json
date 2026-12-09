@@ -1,0 +1,806 @@
+{
+  "schema": "qp.multiscale.subject-data-plan.v1",
+  "asOf": "2026-12-08",
+  "scope": "All 25 existing subject slugs. Initial data discovery only; no claim that all links cover each specific variable.",
+  "privacy": "No private household profiles, minors, sensitive case records or small-cell disclosures; no inference of individual traits from area aggregates.",
+  "sources": [
+    {
+      "id": "geo-county",
+      "title": "Pueblo County GIS Data & Reports",
+      "url": "https://www.pueblocounty.gov/information-technology/gis-data-reports",
+      "scale": "county, parcel, block, subdivision",
+      "limit": "Layer dates and licensing vary; no bulk download or fee authorized",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "geo-pacog",
+      "title": "PACOG maps and GIS",
+      "url": "https://www.pacog.net/maps-gis",
+      "scale": "regional, city, county",
+      "limit": "Check official geometry and vintage",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "geo-property",
+      "title": "Pueblo County property information",
+      "url": "https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services",
+      "scale": "parcel, neighborhood",
+      "limit": "No publication of owner-level profiles",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "geo-neighborhood",
+      "title": "City GIS neighborhood polygons",
+      "url": "https://www.arcgis.com/home/item.html?id=0bf7f77a6b144e25b64cf27933612e2f",
+      "scale": "neighborhood",
+      "limit": "Check geometry vintage; neighborhoods are not census tracts",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "acs",
+      "title": "Census ACS 5-year small-area estimates",
+      "url": "https://www.census.gov/data/developers/data-sets/acs-5year.2023.html",
+      "scale": "nation to block group",
+      "limit": "Block group is finest ACS geography; use margin of error and survey vintage",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "acs-limit",
+      "title": "Census block-group FAQ",
+      "url": "https://www.census.gov/help/topics/faq.where-can-i-find-block-group-level-estimates-for-the-acs.html",
+      "scale": "block group",
+      "limit": "Not household or individual data",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "sdo",
+      "title": "Colorado State Demography Office",
+      "url": "https://demography.dola.colorado.gov/",
+      "scale": "state, region, county, municipality",
+      "limit": "Estimates and forecasts are different",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "dola",
+      "title": "Colorado local government information system",
+      "url": "https://dola.colorado.gov/dlg_lgis_ui_pu/publicTerms.jsf",
+      "scale": "state, district, municipality",
+      "limit": "Verify current filing and legal authority",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "district",
+      "title": "Colorado special district mapping",
+      "url": "https://gis.dola.colorado.gov/CO_SpecialDistrict/",
+      "scale": "district",
+      "limit": "Verify legal boundaries with district",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "health",
+      "title": "Pueblo Community Health Assessment",
+      "url": "https://county.pueblo.org/public-health-department/community-health-assessment",
+      "scale": "county and published subareas",
+      "limit": "Do not infer individual conditions",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "school",
+      "title": "Colorado SchoolView",
+      "url": "https://www.cde.state.co.us/schoolview/explore/official/2700",
+      "scale": "school and district",
+      "limit": "Suppression and cohort definitions",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "jobs",
+      "title": "BLS Pueblo area",
+      "url": "https://www.bls.gov/regions/mountain-plains/co_pueblo_msa.htm",
+      "scale": "metro, county where available",
+      "limit": "Revisions and release lags",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "lmi",
+      "title": "Colorado LMI Gateway",
+      "url": "https://www.colmigateway.com/vosnet/default.aspx",
+      "scale": "state, county, region",
+      "limit": "Check data vintage and gaps",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "commute",
+      "title": "Census OnTheMap FAQ",
+      "url": "https://lehd.ces.census.gov/applications/help/onthemap/faqs.html",
+      "scale": "workplace and residence geography",
+      "limit": "Aggregate model data; not individual commuting records",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "road",
+      "title": "CDOT traffic data",
+      "url": "https://dtdapps.codot.gov/otis/trafficdata",
+      "scale": "road segments",
+      "limit": "Counts are not household trip histories",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "transit",
+      "title": "Pueblo transit and transportation maps",
+      "url": "https://www.pueblo.us/1759/Pueblo-Transit-and-Transportation-Maps",
+      "scale": "routes, stops, city",
+      "limit": "Schedule versus observed service",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "childcare",
+      "title": "Colorado licensed childcare county dashboard",
+      "url": "https://data.colorado.gov/stories/s/Colorado-Licensed-Child-Care-Facilities-County-Das/ukut-mhzu/",
+      "scale": "county and licensed provider inventory",
+      "limit": "Licensed slots not actual available slots",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "air",
+      "title": "CDPHE air monitoring",
+      "url": "https://www.colorado.gov/airquality/air_quality.aspx/search.aspx",
+      "scale": "monitor site, region",
+      "limit": "Provisional measurements; no block extrapolation",
+      "status": "public source page located via web search; data not ingested",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "budget",
+      "title": "County budget repository",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "scale": "county",
+      "limit": "Existing QPueblo source lead; proposal versus adoption",
+      "status": "existing repository source lead; not newly retrieved",
+      "asOf": "2026-12-08"
+    },
+    {
+      "id": "emma",
+      "title": "MSRB EMMA",
+      "url": "https://emma.msrb.org/",
+      "scale": "issuer, instrument",
+      "limit": "Existing QPueblo source lead; debt instrument versus expense",
+      "status": "existing repository source lead; not newly retrieved",
+      "asOf": "2026-12-08"
+    }
+  ],
+  "rows": [
+    {
+      "subject": "governance",
+      "macroResearchQuestion": "Federal/state authority and delegated funding",
+      "regionalInstitutionalResearchQuestion": "District and local meeting decisions; service jurisdiction",
+      "microResearchQuestion": "Access, wait times, complaint resolution",
+      "sourceLeads": [
+        "dola",
+        "district",
+        "geo-county",
+        "budget"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "ai",
+      "macroResearchQuestion": "Model providers, standards, procurement and energy",
+      "regionalInstitutionalResearchQuestion": "Local agency tools and human oversight",
+      "microResearchQuestion": "Access, literacy, correction and time cost",
+      "sourceLeads": [
+        "dola",
+        "acs",
+        "geo-pacog"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "money",
+      "macroResearchQuestion": "Federal/state grants, debt markets, tax constraints",
+      "regionalInstitutionalResearchQuestion": "County/city/district budgets, parcels and debt",
+      "microResearchQuestion": "Household tax burden and service affordability",
+      "sourceLeads": [
+        "budget",
+        "emma",
+        "dola",
+        "district",
+        "geo-property",
+        "acs"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "water",
+      "macroResearchQuestion": "Basin policy, water rights and drought",
+      "regionalInstitutionalResearchQuestion": "Regional utility capacity and infrastructure",
+      "microResearchQuestion": "Bills, outages and block-level assets where public",
+      "sourceLeads": [
+        "geo-county",
+        "geo-pacog",
+        "dola"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "energy",
+      "macroResearchQuestion": "Grid and regulation, fuel and capital costs",
+      "regionalInstitutionalResearchQuestion": "Utilities, facilities, industrial demand",
+      "microResearchQuestion": "Energy burden, service reliability, efficiency",
+      "sourceLeads": [
+        "acs",
+        "geo-pacog",
+        "dola"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "help",
+      "macroResearchQuestion": "Program rules and state allocations",
+      "regionalInstitutionalResearchQuestion": "County and nonprofit capacity and service networks",
+      "microResearchQuestion": "Access barriers, eligibility, travel and unmet needs",
+      "sourceLeads": [
+        "health",
+        "acs",
+        "transit"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "economy",
+      "macroResearchQuestion": "Trade, interest rates, industrial policy, labor markets",
+      "regionalInstitutionalResearchQuestion": "Regional employers, permits, jobs and wages",
+      "microResearchQuestion": "Household employment, commuting and business access",
+      "sourceLeads": [
+        "jobs",
+        "lmi",
+        "commute",
+        "geo-property",
+        "acs"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "housing",
+      "macroResearchQuestion": "Housing policy, credit and construction supply",
+      "regionalInstitutionalResearchQuestion": "Permits, affordable stock and district land use",
+      "microResearchQuestion": "Rent burden, vacancies, access and displacement",
+      "sourceLeads": [
+        "geo-property",
+        "geo-neighborhood",
+        "acs",
+        "sdo"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "healthcare",
+      "macroResearchQuestion": "Medicaid and public health funding",
+      "regionalInstitutionalResearchQuestion": "Providers and regional service capacity",
+      "microResearchQuestion": "Access and published aggregate health indicators",
+      "sourceLeads": [
+        "health",
+        "acs",
+        "transit"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "social",
+      "macroResearchQuestion": "Benefits and family policy",
+      "regionalInstitutionalResearchQuestion": "Local programs, nonprofits, shelters",
+      "microResearchQuestion": "Child and caregiver access, food and housing security",
+      "sourceLeads": [
+        "health",
+        "childcare",
+        "acs",
+        "transit"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "education",
+      "macroResearchQuestion": "Federal/state funding and standards",
+      "regionalInstitutionalResearchQuestion": "District and school resources and enrollment",
+      "microResearchQuestion": "Attendance, transport, childcare and learning access",
+      "sourceLeads": [
+        "school",
+        "childcare",
+        "acs",
+        "transit"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "safety",
+      "macroResearchQuestion": "Statutory obligations and justice funding",
+      "regionalInstitutionalResearchQuestion": "Agencies, dispatch and detention capacity",
+      "microResearchQuestion": "Aggregated response coverage and prevention access",
+      "sourceLeads": [
+        "budget",
+        "geo-county",
+        "health"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "law",
+      "macroResearchQuestion": "Statutes, regulations and judicial authority",
+      "regionalInstitutionalResearchQuestion": "Local ordinances and court/service process",
+      "microResearchQuestion": "Access to legal help and due process; no personal case profiling",
+      "sourceLeads": [
+        "dola",
+        "district",
+        "transit"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "infrastructure",
+      "macroResearchQuestion": "Federal/state investment and transport standards",
+      "regionalInstitutionalResearchQuestion": "Roads, utilities, regional routes and capital plans",
+      "microResearchQuestion": "Stops, sidewalks, crossings, accessibility and travel",
+      "sourceLeads": [
+        "road",
+        "transit",
+        "geo-pacog",
+        "geo-county"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "agriculture",
+      "macroResearchQuestion": "Commodity markets and agricultural policy",
+      "regionalInstitutionalResearchQuestion": "Water, growers, distribution and food networks",
+      "microResearchQuestion": "Food access and affordability, farm household effects in aggregate",
+      "sourceLeads": [
+        "geo-county",
+        "health",
+        "acs",
+        "jobs"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "environment",
+      "macroResearchQuestion": "Climate, air/water standards and hazards",
+      "regionalInstitutionalResearchQuestion": "Watershed, monitoring and land use",
+      "microResearchQuestion": "Heat, air, flood and access exposure at supported resolution",
+      "sourceLeads": [
+        "air",
+        "geo-county",
+        "health"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "state-federal",
+      "macroResearchQuestion": "Legislation, program changes, regulatory funding",
+      "regionalInstitutionalResearchQuestion": "Local implementation and authority",
+      "microResearchQuestion": "Service eligibility, costs and delays",
+      "sourceLeads": [
+        "dola",
+        "budget",
+        "health",
+        "acs"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "recreation",
+      "macroResearchQuestion": "Grant programs and accessibility standards",
+      "regionalInstitutionalResearchQuestion": "Parks, schools and programs",
+      "microResearchQuestion": "Travel, fee affordability and local access",
+      "sourceLeads": [
+        "geo-county",
+        "geo-neighborhood",
+        "transit",
+        "childcare"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "culture",
+      "macroResearchQuestion": "Arts funding, nonprofit and tax frameworks",
+      "regionalInstitutionalResearchQuestion": "Libraries, museums, churches and community organizations",
+      "microResearchQuestion": "Opening hours, access, fees, participation; no faith profiling",
+      "sourceLeads": [
+        "dola",
+        "geo-neighborhood",
+        "transit",
+        "acs"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "history",
+      "macroResearchQuestion": "National/state historical trends",
+      "regionalInstitutionalResearchQuestion": "Regional industrial, civic and cultural archives",
+      "microResearchQuestion": "Built environment and oral history with consent",
+      "sourceLeads": [
+        "geo-county",
+        "geo-neighborhood",
+        "sdo"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "places",
+      "macroResearchQuestion": "Regional population and migration",
+      "regionalInstitutionalResearchQuestion": "City/rural/district/neighborhood geography",
+      "microResearchQuestion": "Blocks, street assets and aggregate population",
+      "sourceLeads": [
+        "geo-county",
+        "geo-neighborhood",
+        "geo-property",
+        "acs",
+        "sdo"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "media",
+      "macroResearchQuestion": "Information distribution and platform economics",
+      "regionalInstitutionalResearchQuestion": "Local publishers and public record access",
+      "microResearchQuestion": "Information gaps, correction accessibility and literacy",
+      "sourceLeads": [
+        "dola",
+        "acs",
+        "geo-pacog"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "solutions",
+      "macroResearchQuestion": "Policy alternatives and legal/resource limits",
+      "regionalInstitutionalResearchQuestion": "Interagency choices and capacity",
+      "microResearchQuestion": "Resident impacts, unintended effects and feedback",
+      "sourceLeads": [
+        "budget",
+        "health",
+        "acs",
+        "transit"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "ai-rights",
+      "macroResearchQuestion": "AI rules, privacy and human control",
+      "regionalInstitutionalResearchQuestion": "Public technology contracts and appeal process",
+      "microResearchQuestion": "Consent, accessibility, correction and human alternatives",
+      "sourceLeads": [
+        "dola",
+        "acs"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    },
+    {
+      "subject": "kos",
+      "macroResearchQuestion": "Data standards and evidence interoperability",
+      "regionalInstitutionalResearchQuestion": "Local repositories and cross-jurisdiction records",
+      "microResearchQuestion": "Usability, answer verification and feedback",
+      "sourceLeads": [
+        "geo-pacog",
+        "dola",
+        "acs"
+      ],
+      "effectOrders": [
+        "direct",
+        "second-order",
+        "third-order",
+        "feedback"
+      ],
+      "directions": [
+        "down",
+        "up",
+        "horizontal",
+        "cost-displacement"
+      ],
+      "state": "research plan; actual data and causal claims not assessed"
+    }
+  ]
+}
