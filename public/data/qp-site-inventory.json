@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 145,
+    "htmlRoutes": 146,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -1853,6 +1853,18 @@
       "livingId": null,
       "canonicalId": null,
       "canonicalIssueIds": []
+    },
+    {
+      "route": "flyer-environment-calculator.html",
+      "title": "Flyer environmental calculator",
+      "group": "tools",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "flyer-environment-calculator.js",
+        "flyer-environment-calculator.css"
+      ]
     }
   ],
   "registers": {
