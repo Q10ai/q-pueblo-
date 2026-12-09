@@ -1,4 +1,5 @@
 import {projectCivicGovernance} from './project-civic-governance.mjs';
+import {sweepPublicReading} from './sweep-public-reading.mjs';
 import {projectPlainReading} from './project-plain-reading.mjs';
 import {projectShareablePdfs} from './project-shareable-pdfs.mjs';
 import {organizePublicSubjects} from './project-topic-organization.mjs';
@@ -581,6 +582,7 @@ write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo .qp-connect-lin
 organizePublicSubjects({read,write});
 console.log(JSON.stringify({civicGovernance:projectCivicGovernance({read,write})}));
 console.log(JSON.stringify({plainReading:projectPlainReading({read,write})}));
+sweepPublicReading({stageRoot:out,read,write});
 let livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
 const pdfReceipt=projectShareablePdfs({out,read,write});
