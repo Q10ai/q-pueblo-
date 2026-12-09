@@ -41,7 +41,7 @@ export function makeSorter(registry,featuresById=new Map()){
   if(!idOK(input.sourceRef)||!idOK(input.origin)||!idOK(input.edition)||typeof input.text!=='string'||!input.text.trim()||input.text.length>4000)throw Error('Invalid reviewed metadata input');
   const key=hash(JSON.stringify([input.origin,norm(input.text)]));
   if(duplicates.has(key))return {state:'DUPLICATE_ORIGIN_CONTENT',stored:false,existingId:duplicates.get(key),publicationAuthorized:false};
-  const id='shard:'+hash(JSON.stringify([input.sourceRef,input.edition,input.text]));
+  const id='shard:'+hash(JSON.stringify([input.origin,input.sourceRef,input.edition,input.text]));
   if(records.has(id))return {state:'DUPLICATE_IDENTITY',stored:false,existingId:id,publicationAuthorized:false};
   const subjects=(Array.isArray(input.subjects)?input.subjects:[]).filter(idOK).slice(0,25);
   const references=(Array.isArray(input.references)?input.references:[]).filter(idOK).slice(0,64);
