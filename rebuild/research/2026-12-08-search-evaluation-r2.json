@@ -1,0 +1,513 @@
+{
+  "schema": "qp.ai-testbed.search-evaluation.v1",
+  "asOf": "2026-12-08",
+  "scope": "Developer-selected regression tasks against pinned repository search core and 755-record fixture; not independent benchmark, factual verification, live browser test, or AI model performance.",
+  "corpus": {
+    "total": 755,
+    "library": 622,
+    "authored": 38,
+    "aspen": 94,
+    "rye": 1,
+    "optionalKnowledgeEditions": "not available in repository; optional browser fetch falls back"
+  },
+  "inputs": [
+    {
+      "path": "public/v2/library-index.v1.json",
+      "blob": "cbc868b1e1f4df69642f7535a5f71523764c3af6"
+    },
+    {
+      "path": "public/v2/research-papers.v1.json",
+      "blob": "2b60da18dd340e869a306dd2604f11d68d7dead6"
+    },
+    {
+      "path": "public/v2/research/aspen-acres-packets.v1.json",
+      "blob": "6ba315f4ba0f8907317b01578d8cb7311fac7f87"
+    },
+    {
+      "path": "public/v2/rye-mountain-park.v1.json",
+      "blob": "a3d23aee5859020e4ca7073d37d354d0fb4bfeed"
+    }
+  ],
+  "baselineBlob": "2ac3402db5acb2dd56a781a4d5a77c8c0078c5a3",
+  "candidateBlob": "2e19b83c01f5e2c598704d79b60826be908bed2a",
+  "criteria": "Expected exact record IDs in top K, or explicit empty/needs-query state. Candidate choices were developed on these tasks; no held-out validation.",
+  "cases": [
+    {
+      "id": "county-budget",
+      "q": "Pueblo County 2027 budget",
+      "accept": [
+        "paper:county-budget-recovery-2026",
+        "route:report-county-budget-2027.html",
+        "qp:change:county-budget-2027"
+      ],
+      "top": 3
+    },
+    {
+      "id": "falcon",
+      "q": "Project Falcon",
+      "accept": [
+        "route:project-falcon.html",
+        "paper:project-falcon-2026-11-24",
+        "historical:REG-007"
+      ],
+      "top": 3
+    },
+    {
+      "id": "sheriff",
+      "q": "sheriff staffing",
+      "accept": [
+        "route:year-end-02-sheriff-staffing.html",
+        "route:county-public-safety-school-resource-officers.html",
+        "route:nov18-sheriff-workforce.html"
+      ],
+      "top": 3
+    },
+    {
+      "id": "rail",
+      "q": "passenger rail tax",
+      "accept": [
+        "route:colorado-connector.html",
+        "historical:REG-045",
+        "connected:case-rail"
+      ],
+      "top": 3
+    },
+    {
+      "id": "childcare",
+      "q": "childcare assistance",
+      "accept": [
+        "paper:cccap-pueblo-2026-11-30"
+      ],
+      "top": 3
+    },
+    {
+      "id": "medicaid",
+      "q": "pediatric Medicaid",
+      "accept": [
+        "paper:pediatric-medicaid-continuity-2026-12-01"
+      ],
+      "top": 3
+    },
+    {
+      "id": "energy",
+      "q": "Black Hills electricity rates",
+      "accept": [
+        "paper:black-hills-energy-2026-12-04",
+        "qp:change:energy-rate-2027"
+      ],
+      "top": 3
+    },
+    {
+      "id": "heritage",
+      "q": "Pueblo living heritage",
+      "accept": [
+        "paper:pueblo-living-heritage-2026-12-03"
+      ],
+      "top": 3
+    },
+    {
+      "id": "food",
+      "q": "food assistance",
+      "accept": [
+        "route:report-food-assistance.html"
+      ],
+      "top": 3
+    },
+    {
+      "id": "permits",
+      "q": "Pueblo County property permits",
+      "accept": [
+        "route:report-permits-jurisdiction.html",
+        "historical:REG-074",
+        "historical:QRX-BUILD-001"
+      ],
+      "top": 3
+    },
+    {
+      "id": "fire",
+      "q": "Aspen Acres fire",
+      "accept": [
+        "paper:aspen-acres",
+        "paper:aspen-research-02",
+        "historical:REG-067"
+      ],
+      "top": 5
+    },
+    {
+      "id": "stopwords",
+      "q": "the and what is",
+      "needsQuery": true
+    },
+    {
+      "id": "no-match",
+      "q": "zzqvplm impossiblexyz",
+      "noHits": true
+    },
+    {
+      "id": "collection",
+      "q": "Project Falcon",
+      "collection": "historical",
+      "accept": [
+        "historical:REG-007"
+      ],
+      "top": 3
+    }
+  ],
+  "before": [
+    {
+      "id": "county-budget",
+      "pass": true,
+      "total": 204,
+      "top": [
+        "paper:county-budget-recovery-2026",
+        "historical:REG-069",
+        "historical:QRX-REG-069-01",
+        "qp:change:county-budget-2027",
+        "route:report-county-budget-2027.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "falcon",
+      "pass": true,
+      "total": 33,
+      "top": [
+        "route:project-falcon.html",
+        "paper:project-falcon-2026-11-24",
+        "historical:REG-007",
+        "connected:econ-005",
+        "connected:work-012"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "sheriff",
+      "pass": true,
+      "total": 35,
+      "top": [
+        "route:year-end-02-sheriff-staffing.html",
+        "route:county-public-safety-school-resource-officers.html",
+        "connected:work-003",
+        "route:year-end-05-sheriff-transition.html",
+        "route:nov18-sheriff-workforce.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "rail",
+      "pass": true,
+      "total": 8,
+      "top": [
+        "route:case-library.html",
+        "route:colorado-connector.html",
+        "route:site-inventory.html",
+        "route:museums-culture-research.html",
+        "route:museums-culture.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "childcare",
+      "pass": false,
+      "total": 7,
+      "top": [
+        "route:report-csac-2027.html",
+        "paper:advance-pueblo-2026-12-03",
+        "route:backup.html",
+        "paper:cccap-pueblo-2026-11-30",
+        "route:report-d60-preschool-2026.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "medicaid",
+      "pass": false,
+      "total": 0,
+      "top": [],
+      "needsQuery": false
+    },
+    {
+      "id": "energy",
+      "pass": true,
+      "total": 34,
+      "top": [
+        "paper:black-hills-energy-2026-12-04",
+        "qp:change:energy-rate-2027",
+        "historical:REG-064",
+        "historical:QRX-REG-064-01",
+        "historical:QRX-REG-064-03"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "heritage",
+      "pass": true,
+      "total": 69,
+      "top": [
+        "paper:pueblo-living-heritage-2026-12-03",
+        "paper:pueblo-economic-heritage-2026-11-30",
+        "route:regional-ai-compatible-packets.html",
+        "route:be-ready-pueblo.html",
+        "paper:cccap-pueblo-2026-11-30"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "food",
+      "pass": true,
+      "total": 34,
+      "top": [
+        "paper:food-water-security-2026",
+        "route:report-food-assistance.html",
+        "route:report-csac-2027.html",
+        "route:ai-learn.html",
+        "route:ask-guide.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "permits",
+      "pass": false,
+      "total": 169,
+      "top": [
+        "route:report-city-mill-levy-2026.html",
+        "paper:regional-drones-2026-12-01",
+        "paper:county-budget-recovery-2026",
+        "paper:county-fiscal-workforce-2026-12-04",
+        "paper:pueblo-public-asset-accountability-2026-11-30"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "fire",
+      "pass": true,
+      "total": 129,
+      "top": [
+        "paper:aspen-research-02",
+        "paper:aspen-environment-01",
+        "historical:REG-067",
+        "historical:QRX-REG-025-MTN-PARK",
+        "paper:aspen-acres"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "stopwords",
+      "pass": false,
+      "total": 580,
+      "top": [
+        "historical:QRX-REG-071-01",
+        "historical:QRX-REG-063-05",
+        "historical:QRX-REG-071-05",
+        "historical:REG-071",
+        "historical:QRX-REG-063-01"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "no-match",
+      "pass": true,
+      "total": 0,
+      "top": [],
+      "needsQuery": false
+    },
+    {
+      "id": "collection",
+      "pass": true,
+      "total": 2,
+      "top": [
+        "historical:REG-007",
+        "historical:QRX-REG-007-01"
+      ],
+      "needsQuery": false
+    }
+  ],
+  "after": [
+    {
+      "id": "county-budget",
+      "pass": true,
+      "total": 201,
+      "top": [
+        "paper:county-budget-recovery-2026",
+        "historical:REG-069",
+        "historical:QRX-REG-069-01",
+        "qp:change:county-budget-2027",
+        "route:report-county-budget-2027.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "falcon",
+      "pass": true,
+      "total": 33,
+      "top": [
+        "route:project-falcon.html",
+        "paper:project-falcon-2026-11-24",
+        "historical:REG-007",
+        "connected:econ-005",
+        "connected:work-012"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "sheriff",
+      "pass": true,
+      "total": 44,
+      "top": [
+        "route:year-end-02-sheriff-staffing.html",
+        "route:county-public-safety-school-resource-officers.html",
+        "connected:work-003",
+        "route:year-end-05-sheriff-transition.html",
+        "route:nov18-sheriff-workforce.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "rail",
+      "pass": true,
+      "total": 12,
+      "top": [
+        "historical:REG-045",
+        "route:colorado-connector.html",
+        "route:case-library.html",
+        "route:site-inventory.html",
+        "route:index.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "childcare",
+      "pass": true,
+      "total": 7,
+      "top": [
+        "paper:cccap-pueblo-2026-11-30",
+        "route:report-csac-2027.html",
+        "paper:advance-pueblo-2026-12-03",
+        "route:backup.html",
+        "route:report-d60-preschool-2026.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "medicaid",
+      "pass": true,
+      "total": 42,
+      "top": [
+        "paper:pediatric-medicaid-continuity-2026-12-01",
+        "subject:healthcare",
+        "route:resilience-wastewater-health.html",
+        "paper:regional-service-continuity-2026-12-01",
+        "paper:cccap-pueblo-2026-11-30"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "energy",
+      "pass": true,
+      "total": 31,
+      "top": [
+        "paper:black-hills-energy-2026-12-04",
+        "qp:change:energy-rate-2027",
+        "historical:REG-064",
+        "historical:QRX-REG-064-01",
+        "historical:QRX-REG-064-03"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "heritage",
+      "pass": true,
+      "total": 55,
+      "top": [
+        "paper:pueblo-living-heritage-2026-12-03",
+        "paper:pueblo-economic-heritage-2026-11-30",
+        "route:living-research.html",
+        "route:regional-ai-compatible-packets.html",
+        "paper:regional-drones-2026-12-01"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "food",
+      "pass": true,
+      "total": 33,
+      "top": [
+        "paper:food-water-security-2026",
+        "route:report-food-assistance.html",
+        "paper:municipal-jail-2026-11-24",
+        "paper:regional-service-continuity-2026-12-01",
+        "route:report-csac-2027.html"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "permits",
+      "pass": true,
+      "total": 87,
+      "top": [
+        "route:report-permits-jurisdiction.html",
+        "route:report-city-mill-levy-2026.html",
+        "paper:municipal-jail-2026-11-24",
+        "route:be-ready-pueblo.html",
+        "qp:change:regional-jobs-coordination-2027"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "fire",
+      "pass": true,
+      "total": 119,
+      "top": [
+        "paper:aspen-research-02",
+        "paper:aspen-environment-01",
+        "historical:REG-067",
+        "historical:QRX-REG-025-MTN-PARK",
+        "paper:aspen-acres"
+      ],
+      "needsQuery": false
+    },
+    {
+      "id": "stopwords",
+      "pass": true,
+      "total": 0,
+      "top": [],
+      "needsQuery": true
+    },
+    {
+      "id": "no-match",
+      "pass": true,
+      "total": 0,
+      "top": [],
+      "needsQuery": false
+    },
+    {
+      "id": "collection",
+      "pass": true,
+      "total": 2,
+      "top": [
+        "historical:REG-007",
+        "historical:QRX-REG-007-01"
+      ],
+      "needsQuery": false
+    }
+  ],
+  "comparative": {
+    "baselinePassed": 10,
+    "candidatePassed": 14,
+    "total": 14
+  },
+  "notMeasured": [
+    "real user completion",
+    "current factual accuracy",
+    "browser accessibility",
+    "model cost and energy",
+    "live source verification",
+    "independent review"
+  ],
+  "revision": 2,
+  "previousReceipt": {
+    "path": "rebuild/research/2026-12-08-search-evaluation.json",
+    "blob": "e1f6fbae38843bdc57dbf6cbeadb17dfc452c8b6"
+  },
+  "reconciliation": "Re-executed both engines against the regenerated corpus. Original receipt retained."
+}

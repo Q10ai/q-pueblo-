@@ -76,6 +76,26 @@
       "from": "public-trust-transition-2027",
       "to": "paper:public-records-access-2026-11-30",
       "reason": "Review records availability and institutional accountability."
+    },
+    {
+      "from": "county-budget-2027",
+      "to": "d70-school-resource-officers",
+      "reason": "Review county fiscal assumptions against separately documented school staffing agreements."
+    },
+    {
+      "from": "sheriff-staffing-2027",
+      "to": "d70-school-resource-officers",
+      "reason": "Reconcile coverage arrangements and funded staffing; no safety outcome inferred."
+    },
+    {
+      "from": "d70-school-resource-officers",
+      "to": "paper:county-fiscal-workforce-2026-12-04",
+      "reason": "Review staffing and service-dependency assumptions."
+    },
+    {
+      "from": "passenger-rail-tax-2027",
+      "to": "paper:regional-fiscal-2026-11-30",
+      "reason": "Review regional tax timing and fiscal scenarios once implementation is documented."
     }
   ]
 }

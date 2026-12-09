@@ -36,7 +36,7 @@ async function loadPapers(fetcher=fetch){
  return [...new Map(items.flat().map(p=>[p.id,p])).values()];
 }
 function updates(ledger,q,topic,docs=[]){
- const aliases={'city-budget-2027':/\bcity budget\b|\bcity of pueblo budget\b/,'county-budget-2027':/\bcounty\b.*\b(budget|fiscal|audit)\b/,'municipal-jail':/\bjail\b|\bdetention\b/,'regional-jobs-coordination-2027':/\bfalcon\b|\blittle leaf\b/,'energy-rate-2027':/\bblack hills\b|\belectric\b|\belectricity\b/,'public-trust-transition-2027':/\bpublic trust\b|\bcounty audit\b|\bfinancial oversight\b/,'sheriff-staffing-2027':/\bsheriff\b.*\b(staff|layoffs|workforce|budget)\b/,'housing-waitlists':/\bhousing\b.*\b(assistance|waiting|waitlist|apartments)\b/};
+ const aliases={'city-budget-2027':/\bcity budget\b|\bcity of pueblo budget\b/,'county-budget-2027':/\bcounty\b.*\b(budget|fiscal|audit)\b/,'municipal-jail':/\bjail\b|\bdetention\b/,'regional-jobs-coordination-2027':/\bfalcon\b|\blittle leaf\b/,'energy-rate-2027':/\bblack hills\b|\belectric\b|\belectricity\b/,'public-trust-transition-2027':/\bpublic trust\b|\bcounty audit\b|\bfinancial oversight\b/,'sheriff-staffing-2027':/\bsheriff\b.*\b(staff|layoffs|workforce|budget)\b/,'housing-waitlists':/\bhousing\b.*\b(assistance|waiting|waitlist|apartments)\b/,'d70-school-resource-officers':/\b(d70|district 70|school resource officer|sro)\b/,'passenger-rail-tax-2027':/\b(passenger rail|colorado connector|coco|frprd)\b/};
  const routes=new Set(docs.filter(d=>d?.url).map(p=>p.url.split('#')[0]));
  return (ledger?.updates||[]).filter(r=>Array.isArray(r.routes)&&(r.routes.some(u=>routes.has(u.split('#')[0])&&u.includes('/research/'))||aliases[r.id]?.test(norm(q+' '+topic)))).slice(0,4);
 }

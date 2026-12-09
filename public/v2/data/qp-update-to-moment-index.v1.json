@@ -1,10 +1,20 @@
 {
   "schema": "qp.kos.update-to-moment-index.v1",
-  "latest": "/v2/data/qp-update-to-moment-2026-11-24.json",
+  "latest": "/v2/data/qp-update-to-moment-2026-12-08.json",
   "editions": [
     {
       "edition": "2026-11-24",
       "path": "/v2/data/qp-update-to-moment-2026-11-24.json",
+      "state": "REVIEW_CANDIDATE"
+    },
+    {
+      "edition": "2026-11-28",
+      "path": "/v2/data/qp-update-to-moment-2026-11-28.json",
+      "state": "REVIEW_CANDIDATE"
+    },
+    {
+      "edition": "2026-12-08",
+      "path": "/v2/data/qp-update-to-moment-2026-12-08.json",
       "state": "REVIEW_CANDIDATE"
     }
   ],

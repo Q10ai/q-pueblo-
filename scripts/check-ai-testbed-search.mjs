@@ -1,0 +1,31 @@
+// Offline reproducibility check for the December 8 developer-selected retrieval fixture.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+const read=p=>readFileSync(p,'utf8');
+const json=p=>JSON.parse(read(p));
+const blob=p=>{const b=readFileSync(p);return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};
+const receipt=json('rebuild/research/2026-12-08-search-evaluation-r2.json');
+for(const x of receipt.inputs)assert.equal(blob(x.path),x.blob,'Fixture changed; version a new receipt: '+x.path);
+assert.equal(blob('public/v2/library-search-core.js'),receipt.candidateBlob,'Search candidate changed; version a new receipt.');
+const index=json('public/v2/library-index.v1.json');
+const main=json('public/v2/research-papers.v1.json');
+const aspen=json('public/v2/research/aspen-acres-packets.v1.json');
+const rye=json('public/v2/rye-mountain-park.v1.json');
+const papers=[...main.papers.filter(p=>/^paper:[a-z0-9-]+$/.test(p.id)&&(/^\/v2\/research\/[a-z0-9-]+\.html$/.test(p.url)||['/v2/economic-heritage.html','/v2/records-access.html'].includes(p.url))&&/^\/v2\/research\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string'),...aspen.papers.filter(p=>/^paper:aspen-[a-z0-9-]+$/.test(p.id)&&/^\/v2\/research\/aspen-acres\.html#packet-[a-z0-9-]+$/.test(p.url)&&/^\/v2\/research\/aspen-packets\/[a-z0-9-]+\.txt$/.test(p.download)&&typeof p.abstract==='string'&&typeof p.text==='string')];
+const supplement={id:'living:'+rye.id,title:rye.displayTitle,url:'/v2/rye-mountain-park.html',collections:['living','pages'],edition:rye.asOf,text:[rye.displayTitle,rye.scope?.forestType,rye.scope?.methods,rye.chronology?.map(e=>e.description),rye.evidence?.map(e=>e.claim),rye.openItems,rye.entities?.map(e=>e.name),rye.sources?.map(s=>s.title)].flat(2).filter(Boolean).join(' ')};
+const docs=[...index.documents,supplement,...papers.map(p=>({...p,text:p.keywords+' '+p.abstract+' '+p.text}))];
+assert.equal(docs.length,receipt.corpus.total);
+const api=createRequire(import.meta.url)('../public/v2/library-search-core.js');
+const records=api.prepare(docs);
+for(const c of receipt.cases){const r=api.search(records,c.q,c.collection||'',5),ids=r.hits.map(h=>h.doc.id);
+ const pass=c.needsQuery?!!r.needsQuery&&r.total===0:c.noHits?r.total===0:ids.slice(0,c.top).some(id=>c.accept.includes(id));
+ assert(pass,c.id+': '+ids.join(', '));
+ if(c.collection)assert(r.hits.every(h=>h.doc.collections.includes(c.collection)),c.id+' collection leakage');
+}
+const ui=read('public/v2/library.js');
+assert(ui.includes('const first=best.doc'));
+assert(ui.includes('not a newly verified answer'));
+assert(!ui.includes('QPAnswerDelivery?.rank(papers,query)'));
+console.log('PASS '+receipt.cases.length+' selected retrieval cases over '+docs.length+' dated records; not factual, browser, or independent validation.');

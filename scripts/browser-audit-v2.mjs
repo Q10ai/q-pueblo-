@@ -14,6 +14,9 @@ const routes=[
  {name:"legal",path:"/v2/legal.html",h1:"Lawsuits, accusations and public trust"}
  ,{name:"library",path:"/v2/library.html",h1:"Ask Q Pueblo"}
  ,{name:"reconciliation",path:"/v2/reconciliation.html",h1:"Explore Pueblo research records"}
+ ,{"name":"regional-access","path":"/v2/regional-access.html","h1":"Find what you need in Pueblo"}
+ ,{"name":"ai-learning-lab","path":"/v2/ai-learning-lab.html","h1":"Can AI help you understand Pueblo?"}
+ ,{"name":"research-recovery-2026-12-08","path":"/v2/research-recovery-2026-12-08.html","h1":"Explore Pueblo's research record"}
  ,{name:"aspen",path:"/v2/research/aspen-acres.html",h1:"Aspen Acres Fire — Recovery and Regional Impact",legacyH1:"Aspen Acres: Beyond the Fire"}
  ,{name:"empowerment",path:"/v2/research/civic-learning-empowerment-2026.html",h1:"From information to agency: Q Pueblo's civic learning and empowerment architecture"}
 ];
@@ -224,7 +227,8 @@ try{
        await page.getByRole('button',{name:'Find answers',exact:true}).click();
        await page.locator('#library-results .direct-answer').first().waitFor({state:'visible',timeout:12000});
        if(!(await page.locator('#library-results a').count()))issues.push('archive-search-no-results');
-       if(!await page.getByRole('heading',{name:'What Q Pueblo knows'}).count())issues.push('direct-answer-before-records-missing');
+       const lead=page.locator('#library-results > .direct-answer').first();
+       if(await lead.getByRole('heading',{name:'Closest dated research',exact:true}).count()!==1||!(await lead.innerText()).includes('not a newly verified answer')||!await lead.evaluate(e=>e.parentElement.firstElementChild===e))issues.push('direct-answer-before-records-missing');
        await input.fill('zzzzzzzzzzzzzzzzzz');
        await page.getByRole('button',{name:'Find answers',exact:true}).click();
        if(await page.locator('#library-results > :not(.qp-no-match-navigation), #library-results .direct-answer').count())issues.push('archive-search-fabricated-match');
