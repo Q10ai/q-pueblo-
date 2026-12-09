@@ -49,6 +49,9 @@ export function projectCivicGovernance({read,write}){
   const h=read(file);assert(/<\/h1>/i.test(h),'Missing heading: '+file);
   write(file,h.replace(/<\/h1>/i,'</h1><p class="hint"><a href="'+route+'">How Q Pueblo researches, uses AI and handles corrections</a></p>'));
  }
+ const prior='v2/research/project-falcon-2026-11-24.html',priorHtml=read(prior);
+ assert(/<\/h1>/i.test(priorHtml),'Missing earlier Falcon heading');
+ write(prior,priorHtml.replace(/<\/h1>/i,'</h1><p class="hint"><strong>Newer edition:</strong> <a href="/v2/research/project-falcon-2026-12-08.html">December 8 full pre-decision research</a>. This November 24 edition is retained for historical comparison.</p>'));
  const now=read('v2/now.html');
  const block='<section class="section" id="december-8-research-update" aria-labelledby="december-8-research-title"><h2 id="december-8-research-title">December 8 research: upcoming decisions and evidence gaps</h2><p><strong><a href="/v2/research/project-falcon-2026-12-08.html">Project Falcon — full pre-decision investigation</a></strong>. A reproduced hearing notice lists December 14; the current signed terms and underlying fiscal model are not established.</p><p><strong><a href="/v2/research/master-compendium-2026-12-08.html#dec-update">County budget, sheriff staffing, school safety and passenger rail</a></strong>. Dated preliminary figures, competing reported counts and outstanding records. The December 7 rail board decision remains unverified in this edition.</p><p>These are dated research updates, not final actions or a new live source check.</p></section>';
  assert(/<\/h1>/i.test(now),'Missing Now heading');
