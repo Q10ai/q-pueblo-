@@ -34,3 +34,15 @@ test('reading and repeated searches do not grow the registry or change evidence'
  for(let i=0;i<100;i++)assert.deepEqual(s.search({text:'housing shelter',limit:5}),first);
  assert.deepEqual(s.inventory(),before);
 });
+
+test('identical text with distinct origins retains distinct evidence identities',()=>{
+ const s=makeSorter({records:[]});
+ const input={...metadata,text:'synthetic provenance collision fixture'};
+ const a=s.ingest(input),b=s.ingest({...input,origin:'other-synthetic-origin'});
+ assert.equal(a.stored,true);assert.equal(b.stored,true);
+ assert.notEqual(a.id,b.id);assert.equal(s.inventory().records,2);
+ assert.equal(s.ingest(input).state,'DUPLICATE_ORIGIN_CONTENT');
+ assert.equal(a.publicationAuthorized,false);assert.equal(b.publicationAuthorized,false);
+ assert.equal(makeSorter({records:[]}).ingest(input).id,a.id);
+ assert(s.search({text:input.text}).candidates.every(c=>c.relation==='RETRIEVAL_CANDIDATE_NOT_CORROBORATION'));
+});
