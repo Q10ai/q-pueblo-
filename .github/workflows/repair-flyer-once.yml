@@ -1,0 +1,43 @@
+name: Reconcile flyer release generated files
+on:
+  push:
+    branches: ['repair/flyer-release-2026-12-09']
+    paths: ['.github/workflows/repair-flyer-once.yml']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    if: github.repository == 'Q10ai/q-pueblo-' && github.ref == 'refs/heads/repair/flyer-release-2026-12-09'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate existing report readers and search indexes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/render-static-reports.mjs
+          node scripts/build-v2-publication.mjs
+          node scripts/check-experience.mjs
+          node scripts/build-v2-publication.mjs --check
+          node scripts/check-site-inventory.mjs
+          node --check scripts/restore-public-tools.mjs
+          git diff --stat
+          python - <<'PY'
+          import subprocess,re
+          files=subprocess.check_output(['git','diff','--name-only'],text=True).splitlines()
+          allow=re.compile(r'^public/(?:report-[a-z0-9-]+\.html|reports-static\.html|v2/(?:library-index\.v1\.json|library\.html|reconciliation\.v1\.json|publication-build\.v1\.json))$')
+          if not files or any(not allow.fullmatch(f) for f in files):
+              raise SystemExit('Unexpected generated paths: '+str(files))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u -- public/
+          git commit -m 'Reconcile static reports and generated public indexes'
+          git push origin HEAD:refs/heads/repair/flyer-release-2026-12-09
