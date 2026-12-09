@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-const m=JSON.parse(readFileSync('rebuild/research/2026-12-08-filing-audit.json','utf8'));
+const m=JSON.parse(readFileSync('rebuild/research/2026-12-08-filing-audit-r2.json','utf8'));
 const inputs={};
 for(const input of m.inputs){const bytes=readFileSync(input.path);const blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');assert.equal(blob,input.blob,'Source changed; refresh filing audit: '+input.path);inputs[input.key]=JSON.parse(bytes);}
 const exact=(rows,keys,label)=>{assert.equal(rows.length,keys.length,label+' count');assert.equal(new Set(rows).size,rows.length,label+' duplicate');assert.deepEqual([...rows].sort(),[...keys].sort(),label+' identity set');};
