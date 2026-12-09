@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {validateEditionIndex,dependencyReviewCandidates} from '../../scripts/kos-utm-review-bridge.mjs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const load=p=>read('public'+p);
+const hash=p=>{const b=fs.readFileSync(p);return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};
+test('December 8 recovery receipt retains the exact ordered edition lineage and review-only dependencies',()=>{
+ const r=read('rebuild/research/2026-12-08-utm-targeted-review-receipt-r2.json');
+ for(const x of r.inputs)assert.equal(hash(x.path),x.blob,'Version receipt after source change: '+x.path);
+ const idx=read('public/v2/data/qp-update-to-moment-index.v1.json');
+ assert.equal(validateEditionIndex(idx,load),r.edition);
+ const ledger=load(r.edition),g=read('docs/research/qp-kos-review-dependencies.v1.json');
+ const papers=read('public/v2/research-papers.v1.json').papers;
+ const due=ledger.updates.filter(x=>x.reviewDue<=r.asOf).map(x=>({updateId:x.id,recheckDue:true,observations:[],certifiedFact:false,publicUpdate:false}));
+ assert.deepEqual(due,r.due);
+ assert.deepEqual(dependencyReviewCandidates({graph:g,queue:due,knownIds:[...ledger.updates.map(x=>x.id),...papers.map(x=>x.id)]}),r.dependencyCandidates);
+ assert.equal(r.automaticPublication,false);assert.equal(r.automaticClaimCertification,false);
+ const page=fs.readFileSync('public/v2/kos/kos.html','utf8');
+ for(const u of ledger.updates)assert(page.includes('id="'+u.anchor+'"'),u.id);
+ const records=ledger.updates.filter(x=>x.carriedFromEdition).map(x=>({id:x.id,sourceCheck:x.sourceCheck,reviewDue:x.reviewDue,carriedFromEdition:x.carriedFromEdition}));
+ assert.deepEqual(records,r.retainedDates);
+});
