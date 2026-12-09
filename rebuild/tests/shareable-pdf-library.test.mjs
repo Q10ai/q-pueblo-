@@ -8,5 +8,5 @@ test('PDF has a valid object table, pages, source links, edition and readable te
  const x=Number(s.match(/startxref\n(\d+)/)[1]);assert.equal(s.slice(x,x+4),'xref');
  const table=s.slice(x).split('\n');const n=Number(table[1].split(' ')[1]);for(let i=1;i<n;i++){const off=Number(table[2+i].slice(0,10));assert(s.slice(off).startsWith(i+' 0 obj\n'));}
  assert.deepEqual(renderPaperPdf(p),b);
- assert.throws(()=>renderPaperPdf({...p,sources:[{title:'unsafe',url:'javascript:alert(1)'}]}));
+ const blocked=renderPaperPdf({...p,sources:[{title:'unsafe',url:'javascript:alert(1)'}]}).toString('ascii');assert(blocked.includes('Destination withheld'));assert(!blocked.includes('javascript:alert'));
 });
