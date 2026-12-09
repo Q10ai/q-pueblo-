@@ -35,7 +35,7 @@ function wrap(value,limit=82){
  return lines;
 }
 function https(value){
- try{const u=new URL(value);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href;}catch{}
+ try{const u=typeof value==='string'&&/^\/(?!\/)/.test(value)?new URL(value,origin):new URL(value);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href;}catch{}
  throw Error('Invalid registered public source URL');
 }
 export function renderPaperPdf(p){
