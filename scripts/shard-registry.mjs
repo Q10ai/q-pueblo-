@@ -19,18 +19,20 @@ export function buildRegistry(queue){
  const map=new Map();for(const r of rows){if(map.has(r.id))throw Error('Duplicate registry identity '+r.id);map.set(r.id,r);}
  return {schema:'qp.shard-registry.projection.v0.1',sourceEdition:queue.asOf,records:[...map.values()].sort((a,b)=>a.id.localeCompare(b.id)),coverage:'Queue topic metadata only; collections overlap, not independent claims or unique investigations.',publicationAuthorized:false};
 }
-export function makeSorter(registry){
+export function indexFeatures(r){return {terms:tokens([r.title,r.context,...r.subjects].join(' ')),refs:[...new Set([r.id,r.sourceId,...r.refs])]};}
+export function makeSorter(registry,featuresById=new Map()){
  const records=new Map(),terms=new Map(),refs=new Map(),duplicates=new Map(),retired=new Set();
- function index(r){if(records.has(r.id))throw Error('Duplicate shard identity');
-  records.set(r.id,r);for(const t of tokens([r.title,r.context,...r.subjects].join(' '))){if(!terms.has(t))terms.set(t,new Set());terms.get(t).add(r.id);}
-  for(const ref of [r.id,r.sourceId,...r.refs]){if(!refs.has(ref))refs.set(ref,new Set());refs.get(ref).add(r.id);}
+ function index(r,prepared=indexFeatures(r)){if(records.has(r.id))throw Error('Duplicate shard identity');
+  records.set(r.id,r);for(const t of prepared.terms){if(!terms.has(t))terms.set(t,new Set());terms.get(t).add(r.id);}
+  for(const ref of prepared.refs){if(!refs.has(ref))refs.set(ref,new Set());refs.get(ref).add(r.id);}
  }
- for(const r of registry.records)index(r);
- function search({text='',references=[],limit=15}={}){
+ for(const r of registry.records)index(r,featuresById.get(r.id));
+ function search({text='',references=[],excludeIds=[],limit=15}={}){
   const words=tokens(text).slice(0,64),scores=new Map(),explicit=new Set();
   for(const ref of references.slice(0,64))for(const id of refs.get(ref)||[]){explicit.add(id);scores.set(id,100);}
   for(const word of words)for(const id of terms.get(word)||[])scores.set(id,(scores.get(id)||0)+1);
-  const matches=[...scores].filter(([id,n])=>!retired.has(id)&&(explicit.has(id)||n>=2)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const excluded=new Set(excludeIds);
+  const matches=[...scores].filter(([id,n])=>!excluded.has(id)&&!retired.has(id)&&(explicit.has(id)||n>=2)).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
   const cap=Math.max(1,Math.min(100,Number.isFinite(limit)?Math.floor(limit):15));
   return {candidateCount:matches.length,omittedCount:Math.max(0,matches.length-cap),candidates:matches.slice(0,cap).map(([id,score])=>({id,title:records.get(id).title,sourceId:records.get(id).sourceId,score,relation:'RETRIEVAL_CANDIDATE_NOT_CORROBORATION'})),publicationAuthorized:false};
  }
