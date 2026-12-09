@@ -107,6 +107,23 @@ export function restorePublicTools({sourceRoot,stageRoot,read,write}){
   write(file,page.replace('</main>',card+'</main>'));
  }
  write('v2/tools/flyer-restoration-receipt.v1.json',JSON.stringify({schema:'qp.flyer.local-tool.v1',route:'/'+flyer+'.html',sourceSha256:digest(flyerHtml),scriptSha256:digest(flyerJs),styleSha256:digest(flyerCss),boundary:'Browser-local operating-resource scenario, not full life-cycle assessment.'},null,2)+'\n');
+ // Q-wide public-safe resource tool: explicit files only, no operational integration.
+ const resourceRoot=path.join(sourceRoot,'..','rebuild','public-tools','task-resource-cost');
+ const resourceRoute='/v2/tools/resource-cost.html';
+ const resourceFiles={ 'index.html':'v2/tools/resource-cost.html','resource-cost.css':'v2/tools/resource-cost.css','task-resource-cost.js':'v2/tools/task-resource-cost.js','resource-cost-ui.js':'v2/tools/resource-cost-ui.js' };
+ const resourceHashes={};
+ for(const [from,to] of Object.entries(resourceFiles)){
+  const body=fs.readFileSync(path.join(resourceRoot,from),'utf8');
+  if(from.endsWith('.js'))assert(!/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval|Function)\s*(?:\(|\.)|\.cookie\b/.test(body),'Unexpected operational behavior in resource tool');
+  if(from.endsWith('.html'))assert(!/\bon[a-z]+\s*=|\b(?:action|formaction|method)\s*=|<(?:iframe|object|embed)\b/i.test(body),'Unexpected active resource markup');
+  resourceHashes[to]=digest(body);write(to,body);
+ }
+ for(const file of ['q-tools.html','v2/kos/ai.html','v2/kos/environment.html','flyer-environment-calculator.html']){
+  const page=read(file);
+  const card='<section class="qp-restored-product"><h2>Compare the total cost of any task</h2><p>Try your own numbers for time, electricity, water, carbon, AI tokens, compute and money. Compare equivalent accepted results.</p><p><a href="'+resourceRoute+'">Open the resource and intelligence cost calculator</a></p></section>';
+  assert(page.includes('</main>'));write(file,page.replace('</main>',card+'</main>'));
+ }
+ write('v2/tools/resource-cost-receipt.v1.json',JSON.stringify({schema:'qp.resource-cost.public-reference.v1',route:resourceRoute,files:resourceHashes,boundary:'Scenario-only, browser-local; no data collection or live AI. All values user-entered, not a complete life-cycle assessment.'},null,2)+'\n');
  const record={schema:'qp.restored-public-tools.v1',pages:receipt,calculatorForms:receipt.reduce((n,p)=>n+p.forms,0),boundary:'Original browser-local calculators only. No legacy runtime, live data or operational authority. No private files imported.'};
  write('v2/tools/restoration-receipt.v1.json',JSON.stringify(record,null,2)+'\n');
  console.log('Q_PUEBLO_RESTORED_TOOLS '+JSON.stringify({pages:receipt.length,calculatorForms:record.calculatorForms}));
