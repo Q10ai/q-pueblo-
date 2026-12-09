@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 const read=p=>readFileSync(p,'utf8');
 const json=p=>JSON.parse(read(p));
 const blob=p=>{const b=readFileSync(p);return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};
-const receipt=json('rebuild/research/2026-12-08-search-evaluation.json');
+const receipt=json('rebuild/research/2026-12-08-search-evaluation-r2.json');
 for(const x of receipt.inputs)assert.equal(blob(x.path),x.blob,'Fixture changed; version a new receipt: '+x.path);
 assert.equal(blob('public/v2/library-search-core.js'),receipt.candidateBlob,'Search candidate changed; version a new receipt.');
 const index=json('public/v2/library-index.v1.json');
