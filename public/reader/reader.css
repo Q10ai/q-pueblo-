@@ -5,7 +5,7 @@ body{margin:0;background:#fff;color:#16364a;font:1.125rem/1.65 system-ui,sans-se
 main,header,footer{max-width:76ch;margin:auto;padding:1rem clamp(.85rem,3vw,2rem)}
 h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}
 h1{font-size:2rem}h2{font-size:1.55rem;border-bottom:2px solid #176c70;padding-bottom:.35rem}h3{font-size:1.22rem}
-p,dd,a{overflow-wrap:anywhere}a{color:#095b67;text-decoration:underline;text-underline-offset:.15em}
+p,dt,dd,a,button,span{overflow-wrap:anywhere}a{color:#095b67;text-decoration:underline;text-underline-offset:.15em}
 a:focus-visible,button:focus-visible{outline:3px solid #b75c00;outline-offset:3px}
 button{font:inherit;min-height:44px;padding:.35em .65em;border:1px solid currentColor;border-radius:.35em;background:transparent;color:inherit}
 nav ul{padding-left:1.4em}nav li{margin:.35em 0}
