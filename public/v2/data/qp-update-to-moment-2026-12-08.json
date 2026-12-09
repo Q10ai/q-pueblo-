@@ -88,6 +88,60 @@
       "published": "2026-11-17",
       "access": "indexed official notice; attachments not reviewed"
     },
+    "C1": {
+      "publisher": "County October 2026 budget presentation, slides 6–9",
+      "url": "https://county.pueblo.org/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf",
+      "type": "dated review source",
+      "access": "Official presentation; retrieved and slides 6, 8, 9 visually inspected on 2026-11-28. Rounded preliminary figures."
+    },
+    "C2": {
+      "publisher": "County 2027 budget directory",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "type": "dated review source",
+      "access": "Directory retrieved; adopted section empty at check; final preliminary book listed but 19.85 MB exceeded retrieval limit."
+    },
+    "C3": {
+      "publisher": "City Ordinance 11075, sections 2 and 5",
+      "url": "https://www.pueblo.us/DocumentCenter/View/39357/Ordinance11075-Adopted-Budget",
+      "type": "dated review source",
+      "access": "Official FY2026 ordinance; retrieved and pages 3–4 visually inspected."
+    },
+    "C4": {
+      "publisher": "Pueblo Ledger November 14 budget comparison",
+      "url": "https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county/",
+      "type": "dated review source",
+      "access": "Secondary report; proposal and estimated amounts, not final adopted schedules."
+    },
+    "C5": {
+      "publisher": "KKTV November 23 council budget report",
+      "url": "https://www.kktv.com/video/2026/11/24/pueblo-budget/",
+      "type": "dated review source",
+      "access": "Secondary corroboration of passage, not ordinance amounts."
+    },
+    "C6": {
+      "publisher": "Colorado Record November 24 meeting summary, published November 27",
+      "url": "https://coloradorecord.org/pueblo/meetings/2026-11-24-city-council-regular-session-nov-24-2026-46d081be-235d-4caa-881a-1e833d677333",
+      "type": "dated review source",
+      "access": "AI-assisted secondary summary, explicitly may contain errors; not official roll call or contract."
+    },
+    "C7": {
+      "publisher": "KRDO November 23 municipal jail report",
+      "url": "https://krdo.com/news/2026/11/23/pueblo-city-council-postpones-vote-on-proposal-that-wouldve-allowed-for-jail-time-for-low-level-criminal-offenders/",
+      "type": "dated review source",
+      "access": "Indexed report rechecked; direct page returned 403."
+    },
+    "C8": {
+      "publisher": "La Cucaracha News November 20 proposed jail rate",
+      "url": "https://lacucarachanews.com/2026/11/20/quality-of-life-crimes-on-city-council-agenda/",
+      "type": "dated review source",
+      "access": "Indexed secondary report: up to 30 beds, $77.16 per inmate-day. Contract not obtained."
+    },
+    "C9": {
+      "publisher": "Good Day Pueblo November 26, attributed Chieftain coverage",
+      "url": "https://gooddaypueblo.com/local-news/editions/11-26-2026",
+      "type": "dated review source",
+      "access": "Secondary digest attributes approval, 212 proposed jobs and average annual wage above $58,000 to Chieftain. Not independent of that report."
+    },
     "countyDec08": {
       "publisher": "Pueblo County",
       "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
@@ -260,13 +314,15 @@
       "id": "city-budget-2027",
       "title": "City budget",
       "state": "REPORTED_ADOPTION",
-      "change": "KKTV reports that Council passed the 2027 budget on November 23. The earlier proposal-only research edition is a historical baseline.",
-      "unknown": "Final amended ordinance, individual votes and adopted amounts not obtained.",
+      "change": "KKTV corroborates passage; November 27 AI-assisted meeting summary reports amendments and reconsideration. Earlier 2026 ordinance confirms $128.202M appropriation; reported 2027 proposal $125M is a different stage.",
+      "unknown": "Final signed FY2027 ordinance, amended line items, actuals and exact roll call are not established.",
       "authority": "City Council / Finance",
-      "reviewDue": "2026-11-25",
+      "reviewDue": "2026-12-01",
       "sourceIds": [
-        "cityNews",
-        "cityRecords"
+        "C3",
+        "C4",
+        "C5",
+        "C6"
       ],
       "subjects": [
         "money",
@@ -275,25 +331,27 @@
       ],
       "routes": [
         "/v2/now.html#issue-city-budget-2027",
-        "/v2/council-watch-2026-11-23.html"
+        "/v2/council-watch-2026-11-23.html",
+        "/v2/research/regional-intelligence-completion-2026-11-28.html"
       ],
-      "leap": "Reconcile final appropriations, reserves, staffing and amendments with the proposal.",
-      "sourceCheck": "2026-11-24",
-      "carriedFromEdition": "2026-11-24",
-      "carryForward": "LAST_KNOWN_NOT_RECHECKED",
-      "anchor": "delta-city-budget-2027"
+      "leap": "Q Pueblo maintains the dated fiscal bridge and the unresolved adoption reconciliation.",
+      "sourceCheck": "2026-11-28",
+      "anchor": "delta-2026-11-28-city-budget-2027",
+      "carriedFromEdition": "2026-11-28",
+      "carryForward": "LAST_KNOWN_NOT_RECHECKED"
     },
     {
       "id": "municipal-jail",
       "title": "Municipal jail agreement",
-      "state": "REPORTED_POSTPONEMENT",
-      "change": "KRDO reports Council postponed the November 23 vote; the existing investigation records January 25, 2027 as the reported return date.",
-      "unknown": "Official motion, next agenda, executed agreement and reconciled rates not verified.",
-      "authority": "City Council / County / Sheriff / Municipal Court",
-      "reviewDue": "2026-11-25",
+      "state": "REPORTED_DEFERRAL",
+      "change": "Indexed KRDO report and meeting summary support postponement; earlier 30-bed and later 20-extra-bed descriptions have different scopes. Worked billing sensitivity is available.",
+      "unknown": "Signed agreement, capacity, occupancy and billing structure not obtained.",
+      "authority": "City Council / County / Sheriff",
+      "reviewDue": "2026-12-01",
       "sourceIds": [
-        "jail",
-        "cityRecords"
+        "C6",
+        "C7",
+        "C8"
       ],
       "subjects": [
         "safety",
@@ -301,26 +359,26 @@
         "now"
       ],
       "routes": [
-        "/v2/research/municipal-jail-2026-11-24.html"
+        "/v2/research/municipal-jail-2026-11-24.html",
+        "/v2/research/regional-intelligence-completion-2026-11-28.html"
       ],
-      "leap": "Compare lawful booking, capacity, transport, rates, staffing and alternatives.",
-      "sourceCheck": "2026-11-24",
-      "carriedFromEdition": "2026-11-24",
-      "carryForward": "LAST_KNOWN_NOT_RECHECKED",
-      "anchor": "delta-municipal-jail"
+      "leap": "Q Pueblo maintains the cost comparison and capacity evidence boundary.",
+      "sourceCheck": "2026-11-28",
+      "anchor": "delta-2026-11-28-municipal-jail",
+      "carriedFromEdition": "2026-11-28",
+      "carryForward": "LAST_KNOWN_NOT_RECHECKED"
     },
     {
       "id": "regional-jobs-coordination-2027",
       "title": "Falcon, Little Leaf and production",
-      "state": "AGENDA_ONLY",
-      "change": "November 23 agenda coverage includes a proposed $6,169,600 Little Leaf appropriation; the existing Falcon paper tracks the MOU's return to Council.",
-      "unknown": "Final votes, executed obligations, public disbursements and delivered employment not established.",
-      "authority": "City Council / economic development partners",
-      "reviewDue": "2026-11-25",
+      "state": "REPORTED_APPROVAL",
+      "change": "Secondary reporting describes approval of Little Leaf Farms agreements, 212 projected jobs and a reported $6.1696M incentive. No delivered employment established. Falcon remains a separate case.",
+      "unknown": "Signed instruments, milestone disbursements, actual jobs and Falcon final MOU remain unverified.",
+      "authority": "City Council / contracting parties",
+      "reviewDue": "2026-12-01",
       "sourceIds": [
-        "agenda",
-        "portfolio",
-        "cityRecords"
+        "C6",
+        "C9"
       ],
       "subjects": [
         "economy",
@@ -329,13 +387,14 @@
       ],
       "routes": [
         "/v2/research/project-falcon-2026-11-24.html",
-        "/v2/research/pueblo-production-falcon-2026.html"
+        "/v2/research/pueblo-production-falcon-2026.html",
+        "/v2/research/regional-intelligence-completion-2026-11-28.html"
       ],
-      "leap": "Track land control, enforceable terms, infrastructure, clawbacks and realized jobs.",
-      "sourceCheck": "2026-11-24",
-      "carriedFromEdition": "2026-11-24",
-      "carryForward": "LAST_KNOWN_NOT_RECHECKED",
-      "anchor": "delta-regional-jobs-coordination-2027"
+      "leap": "Q Pueblo maintains the incentive-stage comparison and delivery evidence gap.",
+      "sourceCheck": "2026-11-28",
+      "anchor": "delta-2026-11-28-regional-jobs-coordination-2027",
+      "carriedFromEdition": "2026-11-28",
+      "carryForward": "LAST_KNOWN_NOT_RECHECKED"
     },
     {
       "id": "energy-rate-2027",
@@ -359,7 +418,7 @@
       ],
       "leap": "Reconcile customer-class rates, testimony, regulatory order and actual bills.",
       "sourceCheck": "2026-11-24",
-      "carriedFromEdition": "2026-11-24",
+      "carriedFromEdition": "2026-11-28",
       "carryForward": "LAST_KNOWN_NOT_RECHECKED",
       "anchor": "delta-energy-rate-2027"
     },
@@ -386,7 +445,7 @@
       ],
       "leap": "Trace document release, audit authority, findings and corrective actions.",
       "sourceCheck": "2026-11-24",
-      "carriedFromEdition": "2026-11-24",
+      "carriedFromEdition": "2026-11-28",
       "carryForward": "LAST_KNOWN_NOT_RECHECKED",
       "anchor": "delta-public-trust-transition-2027"
     },
@@ -411,7 +470,7 @@
       ],
       "leap": "Recheck the original notice before opening and expire the upcoming label after the event.",
       "sourceCheck": "2026-11-24",
-      "carriedFromEdition": "2026-11-24",
+      "carriedFromEdition": "2026-11-28",
       "carryForward": "LAST_KNOWN_NOT_RECHECKED",
       "anchor": "delta-housing-waitlists"
     }
@@ -431,7 +490,7 @@
       "public-trust-transition-2027",
       "housing-waitlists"
     ],
-    "boundary": "Four targeted update records. Two official pages opened, news index excerpts inspected; not a comprehensive regional scan. Retained entries preserve original source and review dates. An unavailable document is not evidence of nonexistence."
+    "boundary": "Four targeted update records. Two official pages opened, news index excerpts inspected; not a comprehensive regional scan. Six retained records preserve the latest preceding evidence and original review dates from November 24 or November 28. An unavailable document is not evidence of nonexistence."
   },
   "policy": {
     "appendOnly": true,
@@ -443,5 +502,5 @@
     "automaticClaimCertification": false,
     "carryForwardPreservesOriginalReviewDue": true
   },
-  "previousEdition": "2026-11-24"
+  "previousEdition": "2026-11-28"
 }
