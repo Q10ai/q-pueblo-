@@ -1,3 +1,4 @@
+import {projectCivicGovernance} from './project-civic-governance.mjs';
 import {projectShareablePdfs} from './project-shareable-pdfs.mjs';
 import {organizePublicSubjects} from './project-topic-organization.mjs';
 import {projectPublicLinks} from './project-public-links.mjs';
@@ -88,6 +89,7 @@ for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources','qp-
 // Explicit public-only registry; no raw observations or private records.
 write('data/qp-public-technology-observatory-2026-12-05.json',fs.readFileSync('public/data/qp-public-technology-observatory-2026-12-05.json'));
 write('_headers',fs.readFileSync('public/_headers'));
+write('.well-known/security.txt',fs.readFileSync('public/.well-known/security.txt'));
 // Retain old PUBLIC reference URLs without old scripts, style, forms or data
 // fetches. These newly rendered noindex pages are historical, not current.
 const historical=[],archiveSkipped=[];
@@ -576,6 +578,7 @@ for(const route of ['index.html','v2/index.html']){
 
 write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo .qp-connect-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center;width:100%;min-height:64px;padding:.85rem 1rem;box-sizing:border-box;border:1px solid #d3ad70;border-radius:10px;background:#18253c;color:#fff4d9;text-decoration:none}#home #contact-pueblo .qp-connect-link span{font-size:.9rem;font-weight:400;color:#e1ecf4}#home #contact-pueblo .qp-connect-link:hover,#home #contact-pueblo .qp-connect-link:focus-visible{background:#2b3654;text-decoration:underline}\n');
 organizePublicSubjects({read,write});
+console.log(JSON.stringify({civicGovernance:projectCivicGovernance({read,write})}));
 let livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
 const pdfReceipt=projectShareablePdfs({out,read,write});
