@@ -2870,6 +2870,17 @@
           "role": "A1",
           "locator": "PDF pp. 2 and 4, comparison tables",
           "scope": "Supports only the stated observations; not a live service or outcome guarantee."
+        },
+        {
+          "id": "dec8-preliminary-book",
+          "title": "County preliminary 2027 budget book",
+          "url": "https://county.pueblo.org/sites/default/files/2026-10/Final%20Pueblo%20County%202027%20Preliminary%20Budget%20Book--2.pdf#page=22",
+          "kind": "Official public source",
+          "asOf": "October 2026 preliminary edition",
+          "checked": "2026-12-08",
+          "role": "A1",
+          "locator": "PDF page 22; recovered December evidence amendment",
+          "scope": "Preliminary General Fund figures; not adopted or actual; source freshness requires independent recheck."
         }
       ],
       "keyFacts": [
@@ -2908,17 +2919,49 @@
           "value": "$141.73M → $122.67M",
           "stage": "Rounded adopted vs proposed comparison",
           "source": "proposal"
+        },
+        {
+          "label": "Preliminary General Fund sources",
+          "value": "$122,666,601",
+          "stage": "Preliminary proposal, not adopted or actual",
+          "source": "dec8-preliminary-book"
+        },
+        {
+          "label": "Spending before reductions",
+          "value": "$131,213,309",
+          "stage": "Preliminary proposal, not adopted or actual",
+          "source": "dec8-preliminary-book"
+        },
+        {
+          "label": "Proposed reductions",
+          "value": "$9,811,472",
+          "stage": "Preliminary proposal, not adopted or actual",
+          "source": "dec8-preliminary-book"
+        },
+        {
+          "label": "Spending after reductions",
+          "value": "$121,401,837",
+          "stage": "Preliminary proposal, not adopted or actual",
+          "source": "dec8-preliminary-book"
+        },
+        {
+          "label": "Reported annual surplus",
+          "value": "$1,264,763",
+          "stage": "Preliminary proposal, not adopted or actual",
+          "source": "dec8-preliminary-book"
         }
       ],
       "whatKnown": [
         "The presentation notes that the decline in other funds is largely related to capital project funds.",
         "General Fund proposed sources decline from about $141.73M to $122.67M; grant sources and new debt proceeds account for much of the reported decline.",
-        "The budget directory lists proposal materials; no linked document was displayed under adopted 2027 budget at the check."
+        "The budget directory lists proposal materials; no linked document was displayed under adopted 2027 budget at the check.",
+        "December amendment recovers preliminary General Fund reductions of $9,811,472; at fixed revenue and other spending, about 87.11% of reductions are required to break even. This is conditional arithmetic, not a forecast."
       ],
       "unknowns": [
         "Final adoption, amendments, actual receipts and disbursements not established.",
         "Whether savings will be realized and what service changes will occur is not established.",
-        "The full detailed budget book and every later amendment were not reread in this review."
+        "The full detailed budget book and every later amendment were not reread in this review.",
+        "December 10 hearing outcome, signed school officer agreement and reconciled Sheriff staffing schedule remain unresolved."
       ],
       "counter": "A lower budget can result from completed capital projects or fewer one-time sources, rather than proportional reductions in current services.",
       "options": [
@@ -2953,7 +2996,7 @@
       "relations": [
         "County spending connects roads, public safety, human services, contracts and operating capacity."
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "aliases": [
         "county budget 2027",
         "pueblo county budget",
@@ -2970,9 +3013,9 @@
       ],
       "sourceChecked": "2026-11-14",
       "date": "2026-11-14",
-      "reviewDue": "2026-11-15",
+      "reviewDue": "2026-12-10",
       "stage": "DATED SOURCE-ATTRIBUTED EXPLANATORY ANALYSIS",
-      "review": "Bounded public-source review; actual outcomes not independently audited.",
+      "review": "December 8 recovered evidence amendment; no fresh independent source audit in this revision. Earlier November observations retained.",
       "publicationClass": "PUBLIC_EXPLANATORY_ANALYSIS",
       "independentAudit": false,
       "claims": [
@@ -3029,19 +3072,66 @@
             "proposal"
           ],
           "boundary": "Rounded adopted vs proposed comparison"
+        },
+        {
+          "id": "QP-county-budget-2027-DEC08-1",
+          "claim": "Preliminary General Fund sources: $122,666,601",
+          "classification": "SOURCE_ATTRIBUTED",
+          "sourceIds": [
+            "dec8-preliminary-book"
+          ],
+          "boundary": "Recovered preliminary budget figures; one-dollar arithmetic discrepancy; annual surplus is not total reserves."
+        },
+        {
+          "id": "QP-county-budget-2027-DEC08-2",
+          "claim": "Spending before reductions: $131,213,309",
+          "classification": "SOURCE_ATTRIBUTED",
+          "sourceIds": [
+            "dec8-preliminary-book"
+          ],
+          "boundary": "Recovered preliminary budget figures; one-dollar arithmetic discrepancy; annual surplus is not total reserves."
+        },
+        {
+          "id": "QP-county-budget-2027-DEC08-3",
+          "claim": "Proposed reductions: $9,811,472",
+          "classification": "SOURCE_ATTRIBUTED",
+          "sourceIds": [
+            "dec8-preliminary-book"
+          ],
+          "boundary": "Recovered preliminary budget figures; one-dollar arithmetic discrepancy; annual surplus is not total reserves."
+        },
+        {
+          "id": "QP-county-budget-2027-DEC08-4",
+          "claim": "Spending after reductions: $121,401,837",
+          "classification": "SOURCE_ATTRIBUTED",
+          "sourceIds": [
+            "dec8-preliminary-book"
+          ],
+          "boundary": "Recovered preliminary budget figures; one-dollar arithmetic discrepancy; annual surplus is not total reserves."
+        },
+        {
+          "id": "QP-county-budget-2027-DEC08-5",
+          "claim": "Reported annual surplus: $1,264,763",
+          "classification": "SOURCE_ATTRIBUTED",
+          "sourceIds": [
+            "dec8-preliminary-book"
+          ],
+          "boundary": "Recovered preliminary budget figures; one-dollar arithmetic discrepancy; annual surplus is not total reserves."
         }
       ],
       "recordsNeeded": [
         "Final adoption, amendments, actual receipts and disbursements not established.",
         "Whether savings will be realized and what service changes will occur is not established.",
-        "The full detailed budget book and every later amendment were not reread in this review."
+        "The full detailed budget book and every later amendment were not reread in this review.",
+        "Final adopted budget, reconciled personnel schedule and signed intergovernmental school officer agreement."
       ],
       "qification": {
         "assessment": "The proposal has substantially lower planned spending and lower General Fund sources. Compare service obligations and the final fund-by-fund plan before treating this as recovery or loss of services.",
         "reasoning": [
           "$38.55M / $255.83M = approximately 15.1%.",
           "The General Fund comparison is before recommended reductions; avoid mixing it with an after-reduction amount.",
-          "Rounded presentation figures can differ by small amounts from detailed book totals."
+          "Rounded presentation figures can differ by small amounts from detailed book totals.",
+          "Conditional break-even calculation: (131213309 - 122666601) / 9811472 = 87.1093%; no forecast of achieved reductions."
         ],
         "alternatives": [
           {
