@@ -81,6 +81,81 @@
         "rail",
         "tax"
       ]
+    },
+    {
+      "id": "d70-staffing-delta",
+      "class": "REPORTED_CLAIM",
+      "source": "https://krdo.com/news/2026/12/07/pueblo-school-district-70-loses-half-of-school-resource-officer-positions-amid-county-budget-cuts/",
+      "values": {
+        "previous": 6,
+        "revised": 3,
+        "reductionPercent": 50
+      },
+      "boundary": "Position count not safety outcome; signed agreement pending",
+      "affected": [
+        "education",
+        "child impacts",
+        "county budget"
+      ]
+    },
+    {
+      "id": "sheriff-obligations",
+      "class": "REPORTED_CLAIM",
+      "source": "https://krdo.com/news/2026/12/04/pueblo-sheriff-layoffs-police-hiring/",
+      "values": {
+        "medical": 6000000,
+        "food": 1300000,
+        "cameras": 1200000,
+        "total": 8500000
+      },
+      "boundary": "Sheriff statement; contract and statutory reconciliation pending",
+      "affected": [
+        "sheriff",
+        "jail",
+        "county budget"
+      ]
+    },
+    {
+      "id": "union-alternative",
+      "class": "REPORTED_CLAIM",
+      "source": "https://www.kktv.com/news/pueblo-county-police-union-offers-1-775m-in-concessions-to-save-22-deputy-jobs",
+      "values": {
+        "concessions": 1775000,
+        "remainingShortfall": 1480000
+      },
+      "boundary": "Proposal not accepted or realized savings",
+      "affected": [
+        "sheriff",
+        "county budget"
+      ]
+    },
+    {
+      "id": "rail-ballot-authority",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://content.leg.colorado.gov/sites/default/files/2026-bluebook-english-accessible_1.pdf#page=100",
+      "values": {
+        "taxPercent": 0.333,
+        "annualRevenueStated": 295000000,
+        "debtAuthorization": 580000000,
+        "repaymentCost": 785000000
+      },
+      "boundary": "Ballot text not actual collections or issued debt; implementation date unresolved",
+      "affected": [
+        "rail",
+        "tax",
+        "debt"
+      ]
+    },
+    {
+      "id": "rail-competing-interpretations",
+      "class": "DISPUTED",
+      "source": "https://www.cbsnews.com/colorado/news/tax-collection-colorado-connector-train-voters/?intcid=CNR-02-0623",
+      "finding": "District defends January date as legally permissible and July as budgeting assumption; watchdog disputes legality. Signed resolution and controlling law not retrieved.",
+      "affected": [
+        "rail",
+        "tax",
+        "authority"
+      ]
     }
   ],
   "nextGates": [
