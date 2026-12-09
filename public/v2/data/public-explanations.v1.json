@@ -1,0 +1,60 @@
+{
+  "schema": "qp.public-explanations.v1",
+  "boundary": "Plain-language editions of existing research, not a new source check. Exact topic and question scope matter.",
+  "papers": {
+    "paper:municipal-jail-2026-11-24": {
+      "edition": "2026-12-04",
+      "title": "Pueblo's proposed jail agreement",
+      "summary": [
+        "The City of Pueblo wants to use more space in the county jail for people accused of certain city offenses.",
+        "The debate is about public safety, the cost of jail space, and whether the jail has enough staff. It also raises questions about treatment and other ways to reduce repeat offenses.",
+        "The research available through December 4 does not establish a signed agreement or final price."
+      ],
+      "cost": {
+        "heading": "How much could it cost?",
+        "paragraphs": [
+          "About $821,000 to $914,000 a year if the city pays for all 30 beds every day. That is an estimate, not an approved bill.",
+          "Three different daily rates appear in the earlier reports. None is established as the final contract rate."
+        ],
+        "rows": [
+          {
+            "rate": 75,
+            "annual": 821250
+          },
+          {
+            "rate": 77.16,
+            "annual": 844902
+          },
+          {
+            "rate": 83.47,
+            "annual": 913996.5
+          }
+        ],
+        "assumption": "30 beds × 365 days × the reported daily rate. These estimates cover jail housing only.",
+        "unknown": "The final price depends on the signed agreement, whether the city pays for reserved beds or only beds people use, and any extra costs."
+      },
+      "status": {
+        "heading": "Has the agreement been approved?",
+        "paragraphs": [
+          "Reports say the November 23 decision was postponed until January 25, 2027. That is a reported date, not a confirmed final vote.",
+          "The research through December 4 does not establish a signed agreement."
+        ]
+      },
+      "booking": {
+        "heading": "Who might be affected?",
+        "paragraphs": [
+          "The proposal describes certain city offenses, including trespassing, theft or property damage over $300, battery and fighting-related disorderly conduct.",
+          "An accusation or arrest does not automatically mean jail time. The final agreement and applicable law determine who can be held."
+        ]
+      }
+    },
+    "paper:canonical-budget-2026": {
+      "edition": "2026-11-09",
+      "title": "Pueblo's 2026 city budget",
+      "summary": [
+        "The city approved $128,202,143 for its General Fund in 2026. The General Fund pays for many everyday city services.",
+        "A budget gives permission to spend money. It does not tell us how much has actually been spent."
+      ]
+    }
+  }
+}
