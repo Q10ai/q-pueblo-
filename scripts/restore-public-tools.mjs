@@ -98,9 +98,9 @@ export function restorePublicTools({sourceRoot,stageRoot,read,write}){
  const flyerCss=fs.readFileSync(path.join(sourceRoot,flyer+'.css'),'utf8');
  assert(!/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval|Function)\s*(?:\(|\.)|\.cookie\b|https?:\/\//.test(flyerJs),'Unexpected network or storage in flyer calculator');
  assert(!/\bon[a-z]+\s*=|\b(?:action|formaction|method)\s*=|<(?:iframe|object|embed)\b/i.test(flyerHtml),'Unexpected active flyer markup');
- write(flyer+'.html',flyerHtml);
- write(flyer+'.js',flyerJs);
- write(flyer+'.css',flyerCss);
+ write(flyer+'.html',flyerHtml.replace('href="'+flyer+'.css"','href="/v2/tools/'+flyer+'.css"').replace('src="'+flyer+'.js"','src="/v2/tools/'+flyer+'.js"'));
+ write('v2/tools/'+flyer+'.js',flyerJs);
+ write('v2/tools/'+flyer+'.css',flyerCss);
  for(const file of ['q-tools.html','v2/kos/ai.html','v2/kos/environment.html']){
   const page=read(file);
   const card='<section class="qp-restored-product"><h2>AI or traditional design?</h2><p>Compare electricity, estimated water and working time for the same flyer. Change the sliders and explore both outcomes.</p><p><a href="/'+flyer+'.html">Try the flyer environmental calculator</a></p></section>';
