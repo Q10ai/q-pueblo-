@@ -115,7 +115,13 @@ export function projectShareablePdfs({out,read,write}){
  write('v2/pdfs/manifest.json',JSON.stringify({schema:'qp.public-pdf-library.v1',scope:'Registered public authored paper text editions only',entries,skipped,versionBoundary:'Stable latest-edition URLs; use dated source text hash to identify an edition. Prior release retained by normal rollback; no permanent PDF history implied.'},null,2)+'\n');
  for(const route of ['index.html','v2/index.html','v2/library.html']){
   const h=read(route);if(!/<\/main>/i.test(h))throw Error('PDF library entrance missing main: '+route);
-  write(route,h.replace(/<\/main>/i,'<section class="wrap"><h2>Shareable research reports</h2><p><a href="'+index+'">Browse PDF reports</a> — read, print or share directly.</p></section></main>'));
+  const section='<section class="section wrap"><h2>Shareable research reports</h2><p><a href="'+index+'">Browse PDF reports</a> — read, print or share directly.</p></section>';
+  if(route==='v2/library.html')write(route,h.replace(/<\/main>/i,section+'</main>'));
+  else {
+   const contact=/<section\b[^>]*id="contact-pueblo"[^>]*>/;
+   if(!contact.test(h))throw Error('Preserve final homepage contact section: '+route);
+   write(route,h.replace(contact,m=>section+m));
+  }
  }
  return {generated:entries.length,skipped:skipped.length};
 }
