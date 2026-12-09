@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {rollup,compare,tokenCost,facilityEnergy} from "./task-resource-cost.js";
+const make=(n,id="local",evidence="scenario")=>({dimension:"electricity",value:n,allocationId:id,source:"example only",scope:"operating electricity for stage",evidence});
+const route=(records,gates={quality:true,truth:true,safety:true,authority:true})=>({functionalUnit:"accepted flyer",boundary:"operating task",acceptedOutputs:1,requiredOutputs:1,gates,stages:[{id:"design",records}]});
+const a=rollup(route([make(.12)])), b=rollup(route([make(.0158)]));
+assert.ok(Math.abs(compare(a,b).dimensions.electricity.delta+.1042)<1e-12);
+assert.equal(a.metrics.water_consumption.total,null);
+assert.equal(rollup(route([make(.12)],{quality:false,truth:true,safety:true,authority:true})).metrics.electricity.perAcceptedOutput,null);
+assert.ok(Math.abs(tokenCost({input_uncached:10000,input_cached:2000,output:3000},{input_uncached:2,input_cached:.2,output:8}).total-.0444)<1e-12);
+assert.equal(tokenCost({input_uncached:10000,input_cached:0,output:3000},{input_uncached:2,input_cached:null,output:null}).total,null);
+assert.ok(Math.abs(facilityEnergy(3,1.2)-3.6)<1e-12);
+assert.throws(()=>rollup(route([make(.12),make(.12)])),/Duplicate/);
+assert.throws(()=>compare(a,{...b,functionalUnit:"accepted video"}),/Non-equivalent/);
+const partial=rollup({...route([make(.12)]),stages:[{id:"design",records:[make(.12)]},{id:"review",records:[]}]});
+assert.equal(partial.metrics.electricity.knownSubtotal,.12);assert.equal(partial.metrics.electricity.total,null);
+console.log("PASS 9 reference cases");
