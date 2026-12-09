@@ -8,7 +8,7 @@ const policy=createRequire(import.meta.url)('../public/v2/public-link-policy.js'
 const origin='https://qpueblo.pages.dev';
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
 const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const substitutions={'−':'-','→':'->','↔':'<->','≈':'~','≤':'<=','≥':'>=','\u00a0':' ','\u202f':' ','\u200b':'','\u00ad':'','\r':''};
+const substitutions={'−':'-','←':'<-','↑':'[up]','→':'->','↓':'[down]','↔':'<->','↕':'[up/down]','↖':'[up-left]','↗':'[up-right]','↘':'[down-right]','↙':'[down-left]','≈':'~','≤':'<=','≥':'>=','\u00a0':' ','\u202f':' ','\u200b':'','\u00ad':'','\r':''};
 const windows={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
 function normalized(s){
  return Array.from(String(s??'').normalize('NFC'),c=>substitutions[c]??c).join('').replace(/\t/g,'    ');
@@ -49,7 +49,7 @@ export function renderPaperPdf(p){
  add(p.status,'label');
  if(p.editionMeaning)add(p.editionMeaning);
  add('Read online: '+pageURL,'body',pageURL);
- add('Text edition of existing Q Pueblo research. Original dates and caveats apply; this is not a new audit, live finding, or interactive simulation.');
+ add('Text edition of existing Q Pueblo research. Original dates and caveats apply; this is not a new audit, live finding, or interactive simulation. Direction arrows may be represented by equivalent text; the online edition preserves original symbols.');
  add('Source text SHA-256: '+digest(p.text),'body');
  add('');
  add(p.text);

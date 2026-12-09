@@ -10,3 +10,11 @@ test('PDF has a valid object table, pages, source links, edition and readable te
  assert.deepEqual(renderPaperPdf(p),b);
  const blocked=renderPaperPdf({...p,sources:[{title:'unsafe',url:'javascript:alert(1)'}]}).toString('ascii');assert(blocked.includes('Destination withheld'));assert(!blocked.includes('javascript:alert'));
 });
+
+test('historical directional symbols have explicit readable text equivalents',()=>{
+ const p={title:'Directional evidence',edition:'2026-12-09',status:'Historical reading',url:'/v2/research/test.html',text:'A ← B\nC ↑ D\nE ↓ F\nG ↗ H\nI ↘ J\nK ↖ L\nM ↙ N\nO ↕ P',sources:[]};
+ const s=renderPaperPdf(p).toString('ascii');
+ for(const v of ['A <- B','C [up] D','E [down] F','G [up-right] H','I [down-right] J','K [up-left] L','M [down-left] N','O [up/down] P'])assert(s.includes(v),v);
+ assert(s.includes('No independent source links were registered'));
+ assert.throws(()=>renderPaperPdf({...p,text:'Unmapped symbol 🧪'}),/Unsupported PDF character/);
+});
