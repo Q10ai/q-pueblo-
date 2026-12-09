@@ -2,6 +2,8 @@
 
 Independent, nonpartisan civic evidence, source-linked local research and decision support for the Pueblo region. This public website is separate from controlled Q10 systems.
 
+QPueblo is an applied AI civic research and learning testbed: use real regional questions, current and historical public evidence, and bounded experiments to evaluate information access, reasoning, governance literacy, learning and human-led transitions. The website is the public-facing knowledge and education layer, not an autonomous governance system. See the [applied AI civic testbed charter](rebuild/contracts/applied-ai-civic-testbed.v1.md) for test lanes, metrics, consent boundaries and review gates.
+
 ## Actual capabilities
 - Dated historical issue index and source directory; curated, human-reviewed explanatory briefs.
 - Qify a question: conservative lexical matching to a dated published brief, direct source links and a locally generated research-lead packet. A match is **not** fresh verification.
