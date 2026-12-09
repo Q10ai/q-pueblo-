@@ -164,5 +164,66 @@
     "staffing reconciliation",
     "rail signed board action"
   ],
-  "publicationBoundary": "No claims of final adoption, net savings or safety outcomes; existing production unchanged"
+  "publicationBoundary": "No claims of final adoption, net savings or safety outcomes; existing production unchanged",
+  "calculations": {
+    "classification": "CONDITIONAL_ARITHMETIC_NOT_FORECAST",
+    "county": {
+      "scenarios": [
+        {
+          "fractionOfProposedReductions": 0,
+          "expenditures": 131213309,
+          "balance": -8546708
+        },
+        {
+          "fractionOfProposedReductions": 0.25,
+          "expenditures": 128760441,
+          "balance": -6093840
+        },
+        {
+          "fractionOfProposedReductions": 0.5,
+          "expenditures": 126307573,
+          "balance": -3640972
+        },
+        {
+          "fractionOfProposedReductions": 0.75,
+          "expenditures": 123854705,
+          "balance": -1188104
+        },
+        {
+          "fractionOfProposedReductions": 1,
+          "expenditures": 121401837,
+          "balance": 1264764
+        }
+      ],
+      "breakEvenFraction": 0.8710933486840711,
+      "reportedArithmeticDifference": 1
+    },
+    "school": {
+      "previous": 6,
+      "revised": 3,
+      "change": -3,
+      "percent": -50
+    },
+    "rail": {
+      "assumedAnnualTaxBaseRevenue": 288000000,
+      "months": [
+        6,
+        12
+      ],
+      "illustrativeRevenue": [
+        144000000,
+        288000000
+      ],
+      "boundary": "Uniform monthly receipts assumption; no seasonality or actual collection data"
+    },
+    "sheriff": {
+      "reportedObligationsTotal": 8500000,
+      "boundary": "Reported categories not audited; no inference of avoidable spending"
+    }
+  },
+  "dependencies": {
+    "canonicalReport": "QP-20261114-COUNTY-BUDGET-2027",
+    "publicCompendium": "/v2/research/master-compendium-2026-12-08.html",
+    "state": "REVIEW_REQUIRED_BEFORE_CANONICAL_AMENDMENT"
+  }
 }
