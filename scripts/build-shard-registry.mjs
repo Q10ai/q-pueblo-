@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {buildRegistry,makeSorter} from './shard-registry.mjs';
+const out=process.argv[2];if(!out||!path.isAbsolute(out))throw Error('Use an absolute output path outside the public tree');
+const target=path.resolve(out),publicRoot=path.resolve('public');if(target===publicRoot||target.startsWith(publicRoot+path.sep))throw Error('No public output');
+const queue=JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'));
+const registry=buildRegistry(queue),s=makeSorter(registry);
+const queries=queue.intakeAmendments.flatMap(a=>a.records).map(r=>({id:r.intakeId,...s.search({text:r.title,references:r.candidateIssueIds||r.relatedRouteCandidates||[],limit:15})}));
+fs.mkdirSync(target,{recursive:true});
+fs.writeFileSync(path.join(target,'registry.json'),JSON.stringify(registry,null,2)+'\n');
+fs.writeFileSync(path.join(target,'receipt.json'),JSON.stringify({schema:'qp.shard-retrieval-receipt.v0.1',inventory:s.inventory(),queries,automaticPublication:false},null,2)+'\n');
+console.log(JSON.stringify({inventory:s.inventory(),queries:queries.map(x=>({id:x.id,candidates:x.candidateCount,omitted:x.omittedCount})),automaticPublication:false}));

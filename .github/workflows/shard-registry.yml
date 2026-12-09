@@ -1,0 +1,34 @@
+name: QPueblo shard registry shadow build
+on:
+  push:
+    paths:
+      - 'rebuild/research/2026-12-08-full-estate-completion-queue.json'
+      - 'scripts/shard-registry.mjs'
+      - 'scripts/build-shard-registry.mjs'
+      - 'rebuild/tests/shard-registry.test.mjs'
+      - '.github/workflows/shard-registry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qp-shard-registry-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test rebuild/tests/shard-registry.test.mjs
+      - run: node scripts/build-shard-registry.mjs "$RUNNER_TEMP/qp-shard-registry"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qp-shard-registry-shadow
+          path: ${{ runner.temp }}/qp-shard-registry/
+          retention-days: 30
+          if-no-files-found: error
