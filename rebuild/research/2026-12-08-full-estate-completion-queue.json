@@ -9994,5 +9994,54 @@
       "livingMatch": []
     }
   ],
-  "coverageBoundary": "Repository recovery only; no new external source verification, no unique story count, spreadsheet and chat recovery outstanding."
+  "coverageBoundary": "Repository recovery only; no new external source verification, no unique story count, spreadsheet and chat recovery outstanding.",
+  "intakeAmendments": [
+    {
+      "edition": "2026-12-09",
+      "scope": "Two visible project-topic leads; not full chat recovery or verified findings. Original December 8 snapshot counts unchanged. Public-safe topic metadata only.",
+      "records": [
+        {
+          "intakeId": "QP-IN-20261209-SHELTER-EXPANSION",
+          "observed": "2026-12-09",
+          "title": "Pueblo Shelter transitional housing expansion and Donna Aliff Pet Relief Shelter",
+          "status": "DISCOVERED_SOURCE_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "REG-068",
+            "QRX-REG-068-02",
+            "QRX-REG-068-03",
+            "QRX-REG-068-04",
+            "heal-007"
+          ],
+          "subjects": [
+            "housing",
+            "help",
+            "healthcare",
+            "social",
+            "money",
+            "governance"
+          ],
+          "sourceStatus": "Public announcement lead supplied to research; original announcement, construction and funding records not retrieved in this intake.",
+          "nextGate": "Find original city and operator notices, project funding and schedule; distinguish announced construction from delivered capacity and eligibility. Reconcile with existing shelter research; create dated public amendment and PDF after review."
+        },
+        {
+          "intakeId": "QP-IN-20261209-BESSEMER-HERITAGE",
+          "observed": "2026-12-09",
+          "title": "Bessemer neighborhood history, steel-town heritage and food traditions",
+          "status": "DISCOVERED_SOURCE_REVIEW_REQUIRED",
+          "relatedRouteCandidates": [
+            "bessemer-creativity-hub.html"
+          ],
+          "subjects": [
+            "history",
+            "culture",
+            "places",
+            "economy",
+            "recreation"
+          ],
+          "sourceStatus": "Public neighborhood-history lead; original article and primary historical records not retrieved in this intake.",
+          "nextGate": "Locate original feature, historical records and public business or cultural sources. Distinguish neighborhood history from the separate creativity-hub proposal; cross-link rather than merge unrelated claims. Prepare dated research and public reading edition after review."
+        }
+      ]
+    }
+  ]
 }
