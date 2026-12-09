@@ -91,6 +91,22 @@ export function restorePublicTools({sourceRoot,stageRoot,read,write}){
  write('v2/tools/coco-restoration-receipt.v1.json',JSON.stringify({schema:'qp.coco.local-tool-restoration.v1',route:cocoRoute,sourceSha256:digest(cocoSource),scriptSha256:digest(cocoScript),evidenceSha256:digest(cocoData),boundary:'Local scenario tool; not an official tax determination or an independently verified current collection schedule.'},null,2)+'\n');
 
  write('v2/tools/enable-local-forms.js',"'use strict';for(const form of document.querySelectorAll('.qp-restored-tool form')){form.addEventListener('submit',e=>e.preventDefault());form.removeAttribute('inert');}\n");
+ // December 9: explicitly allowlist the new self-contained public flyer scenario.
+ const flyer='flyer-environment-calculator';
+ const flyerHtml=fs.readFileSync(path.join(sourceRoot,flyer+'.html'),'utf8');
+ const flyerJs=fs.readFileSync(path.join(sourceRoot,flyer+'.js'),'utf8');
+ const flyerCss=fs.readFileSync(path.join(sourceRoot,flyer+'.css'),'utf8');
+ assert(!/\\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval|Function)\\s*(?:\\(|\\.)|\\.cookie\\b|https?:\\/\\//.test(flyerJs),'Unexpected network or storage in flyer calculator');
+ assert(!/\\bon[a-z]+\\s*=|\\b(?:action|formaction|method)\\s*=|<(?:iframe|object|embed)\\b/i.test(flyerHtml),'Unexpected active flyer markup');
+ write(flyer+'.html',flyerHtml);
+ write(flyer+'.js',flyerJs);
+ write(flyer+'.css',flyerCss);
+ for(const file of ['q-tools.html','v2/kos/ai.html','v2/kos/environment.html']){
+  const page=read(file);
+  const card='<section class="qp-restored-product"><h2>AI or traditional design?</h2><p>Compare electricity, estimated water and working time for the same flyer. Change the sliders and explore both outcomes.</p><p><a href="/'+flyer+'.html">Try the flyer environmental calculator</a></p></section>';
+  write(file,page.replace('</main>',card+'</main>'));
+ }
+ write('v2/tools/flyer-restoration-receipt.v1.json',JSON.stringify({schema:'qp.flyer.local-tool.v1',route:'/'+flyer+'.html',sourceSha256:digest(flyerHtml),scriptSha256:digest(flyerJs),styleSha256:digest(flyerCss),boundary:'Browser-local operating-resource scenario, not full life-cycle assessment.'},null,2)+'\\n');
  const record={schema:'qp.restored-public-tools.v1',pages:receipt,calculatorForms:receipt.reduce((n,p)=>n+p.forms,0),boundary:'Original browser-local calculators only. No legacy runtime, live data or operational authority. No private files imported.'};
  write('v2/tools/restoration-receipt.v1.json',JSON.stringify(record,null,2)+'\n');
  console.log('Q_PUEBLO_RESTORED_TOOLS '+JSON.stringify({pages:receipt.length,calculatorForms:record.calculatorForms}));
