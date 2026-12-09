@@ -126,6 +126,7 @@ const authored={
  'paper:dignity-after-death-2026-12-04':['law:3','law:8','safety:3','governance:2','governance:5','money:5','healthcare:5','help:3','kos:4'],
  'paper:county-fiscal-workforce-2026-12-04':['money:1','money:5','governance:2','safety:3','law:8'],
  'paper:project-falcon-2026-11-24':['economy:9','money:8','infrastructure:7'],
+ 'paper:project-falcon-2026-12-08':['economy:9','money:8','infrastructure:7'],
  'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5','governance:2','governance:10','healthcare:5','social:3','ai-rights:1'],
  'paper:pueblo-production-falcon-2026':['economy:2','economy:6','agriculture:4'],
  'paper:atlas-visual-intelligence-2026-11-24':['places:4','ai:4','kos:3'],
