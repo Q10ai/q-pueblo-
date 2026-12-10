@@ -38,7 +38,12 @@ try{
   const card=page.locator('#knowledge-canonical-budget-2026');
   assert.equal(await card.count(),1);
   assert((await card.innerText()).includes('$128,202,143'));
-  if(!await card.locator('details').evaluate(d=>d.open))await card.locator('details summary').click();
+  const depth=card.locator(':scope > details.qp-reading-depth');
+  assert.equal(await depth.count(),1,'Exactly one complete research disclosure');
+  const originalSummary=card.locator(':scope > details.qp-technical-answer');
+  assert.equal(await originalSummary.count(),1,'Original technical summary remains available');
+  assert.equal(await originalSummary.evaluate(d=>d.open),false,'Technical summary starts closed');
+  if(!await depth.evaluate(d=>d.open))await depth.locator(':scope > summary').click();
   assert((await card.locator('.qp-authored-body').innerText()).includes('$43,655,487'));
   const link=await card.locator('a[download]').getAttribute('href');
   const download=await fetch(base+link);
