@@ -44,6 +44,7 @@ export function plan(p,{replace=null,batch=null,change='',accepted={},limit=1000
  return selected.slice(0,limit).map(s=>{
  const prompt=[p.theme,'Single original square editorial illustration. Focal subject: '+s.composition,
  'Keep the focal object and framing distinct from every other scene. No text, logos, borders, collage or reused composition. Leave lower edge available for accessible HTML caption.',
+ ...(p.id==='qpueblo'?['Subject must be recognizable at tile size. Use Pueblo city or county references only for local scenes; no substitute county landmarks.']:[]),
  s.referenceVerified?'Use verified reference for named place.':'Concept illustration only, do not claim documentary accuracy.',replace&&change?'Requested change: '+change:''].filter(Boolean).join('\n');
  requireThat(prompt.length<=1000,'Prompt exceeds adapter limit: '+s.id);
  return {id:s.id,motif:s.motif,asset:s.asset,prompt,themeHash:hash(p.theme),sceneHash:hash(s.composition),jobHash:hash(JSON.stringify([p.id,s.id,prompt])),status:'planned'};
