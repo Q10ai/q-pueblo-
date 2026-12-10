@@ -66,3 +66,14 @@ test('all owner-marked screenshots map to exactly 25 distinct existing asset slo
  assert.equal(new Set(jobs.map(j=>j.asset)).size,25);
  assert.ok(jobs.every(j=>j.prompt.length<=1000));
 });
+
+test('routine and batch planning preserve registered artwork without legacy design hashes',()=>{
+ const active=JSON.parse(fs.readFileSync(new URL('../../data/q10-visual-active.json',import.meta.url)));
+ const jobs=plan(project,{accepted:active});
+ assert.equal(jobs.length,project.slots.length-Object.keys(active).length);
+ assert.ok(jobs.every(j=>!active[j.id]));
+ const batch=plan(project,{accepted:active,batch:'screenshot-2026-12-05-all'});
+ assert.ok(batch.every(j=>!active[j.id]));
+ assert.equal(plan(project,{accepted:active,batch:'screenshot-2026-12-05-all',force:true}).length,25);
+ assert.equal(plan(project,{accepted:active,replace:'County budget'}).length,1);
+});
