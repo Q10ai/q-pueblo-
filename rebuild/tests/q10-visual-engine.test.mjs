@@ -75,5 +75,11 @@ test('routine and batch planning preserve registered artwork without legacy desi
  const batch=plan(project,{accepted:active,batch:'screenshot-2026-12-05-all'});
  assert.ok(batch.every(j=>!active[j.id]));
  assert.equal(plan(project,{accepted:active,batch:'screenshot-2026-12-05-all',force:true}).length,25);
- assert.equal(plan(project,{accepted:active,replace:'County budget'}).length,1);
+ assert.equal(plan(project,{accepted:active,replace:'budget-county'}).length,1);
+});
+
+test('Pueblo visual prompts enforce subject association and local references',()=>{
+ const jobs=plan(project);
+ assert.ok(jobs.every(j=>j.prompt.includes('Subject must be recognizable at tile size')));
+ assert.ok(jobs.every(j=>j.prompt.includes('no substitute county landmarks')));
 });
