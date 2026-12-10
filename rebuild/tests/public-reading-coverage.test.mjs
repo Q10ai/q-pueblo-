@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+test('every Aspen packet and recovered gap topic has an authored public overview',()=>{const d=read('public/v2/data/public-explanations.v1.json').papers;const a=read('public/v2/research/aspen-acres-packets.v1.json').papers;const g=read('public/v2/research/gap-closure.v1.json');for(const p of a){assert(d[p.id]?.summary?.length>=2,p.id);assert.equal(d[p.id].edition,p.edition);}for(const r of g.records){const id='paper:living-gap-'+r.key.replace(':','-');assert(d[id]?.summary?.length>=2,id);assert.equal(d[id].edition,g.edition);}});

@@ -1,6 +1,6 @@
 {
   "schema": "qp.public-explanations.v1",
-  "boundary": "Public-language overview of dated existing research. It does not independently verify new facts or answer every question. Original research remains available.",
+  "boundary": "Plain-language overviews derived from dated public research, not new source checks or a guarantee of current services. Original evidence and limits remain available.",
   "papers": {
     "paper:municipal-jail-2026-11-24": {
       "edition": "2026-12-04",
@@ -531,6 +531,1007 @@
       "summary": [
         "The county's recovery dashboard reports 453 households in temporary lodging, 36 dumpsters and 81 state resource requests.",
         "Its September 8 records show $321,833.63 in direct county response and recovery costs. These are dated snapshots, not today's total or a final audit."
+      ]
+    },
+    "paper:living-gap-governance-8": {
+      "edition": "2026-11-25",
+      "title": "Disputed public decisions: how to distinguish evidence from allegations",
+      "summary": [
+        "Project Falcon went through a pause, a land-option decision and a later proposed agreement. These were separate actions.",
+        "The earlier research does not establish that a reported dispute caused the pause. A complaint or lawsuit is not a final court decision."
+      ]
+    },
+    "paper:living-gap-money-6": {
+      "edition": "2026-11-25",
+      "title": "Delivered results: appropriations are not outcomes",
+      "summary": [
+        "The October 26 Pueblo Boulevard agenda lists about $2.06 million in funding: a $1.66 million construction contract and $400,000 for unexpected costs.",
+        "Those proposed amounts add up. They do not establish approval, payment, completed work or safer travel."
+      ]
+    },
+    "paper:living-gap-money-9": {
+      "edition": "2026-11-25",
+      "title": "Migration economics: training, operating costs and exit",
+      "summary": [
+        "A sample model assumes eight organizations each repeat 20 hours of work per month at $50 an hour. That adds up to $96,000 a year.",
+        "Reusing 40% of the work would be worth $38,400 in time. After $25,000 in yearly operating costs, the modeled benefit is $13,400 a year. A $60,000 setup would take about 4.48 years to recover.",
+        "This is a fictional calculation, not measured local savings."
+      ]
+    },
+    "paper:living-gap-energy-1": {
+      "edition": "2026-11-25",
+      "title": "Electricity reliability: investment versus delivered service",
+      "summary": [
+        "The utility reported about $184 million in investment since its previous rate filing.",
+        "That claim does not establish approved rates or improved service. Outage records and the controlling rate decision still need review."
+      ]
+    },
+    "paper:living-gap-energy-2": {
+      "edition": "2026-11-25",
+      "title": "Gas heating and energy affordability",
+      "summary": [
+        "Gas and electricity bills are separate. Gas bills can include fixed charges, the amount used, fuel adjustments and taxes.",
+        "The earlier electric rate filing does not tell us the cost of gas. No current gas rate or average bill was verified."
+      ]
+    },
+    "paper:living-gap-help-3": {
+      "edition": "2026-11-25",
+      "title": "Kinship caregivers: local support and service navigation",
+      "summary": [
+        "Grandparents and other relatives raising children may need help finding services. Catholic Charities of Southern Colorado describes kinship navigation in Pueblo County, and Colorado has a Colorado Kinnected program.",
+        "The earlier research explores ways to connect families with support. It does not establish eligibility, current openings or the number of families served."
+      ]
+    },
+    "paper:living-gap-help-6": {
+      "edition": "2026-11-25",
+      "title": "Veterans and family services: separate benefits, care and counseling",
+      "summary": [
+        "Pueblo County's Veterans Service Office describes free help with VA benefits and claims for eligible veterans and dependents.",
+        "The Pueblo Vet Center is a separate counseling and outreach resource. Check eligibility and availability with the provider; benefits are not guaranteed."
+      ]
+    },
+    "paper:living-gap-economy-1": {
+      "edition": "2026-11-25",
+      "title": "Jobs, wages and benefits: proposed employment versus realized livelihoods",
+      "summary": [
+        "If two proposed projects deliver 200 jobs at $59,000 and 293 jobs at $80,000, their combined yearly wages would be $35.24 million before deductions.",
+        "That is a calculation using projected jobs and wages. It does not establish hiring, take-home pay, tax revenue or benefits."
+      ]
+    },
+    "paper:living-gap-economy-11": {
+      "edition": "2026-11-25",
+      "title": "Economic development disputes and transition exposure",
+      "summary": [
+        "Project Falcon was paused and later returned as a proposal. The earlier study does not establish that a dispute involving PEDCO caused the pause.",
+        "Recruitment interruptions can affect project timing and staffing. No verified financial loss or legal outcome from this dispute is established."
+      ]
+    },
+    "paper:living-gap-economy-12": {
+      "edition": "2026-11-25",
+      "title": "Who recruits, authorizes, funds and delivers development",
+      "summary": [
+        "Little Leaf and Falcon were at different proposal stages, Ecoasis was a reported concept, and Driven Plastics was an existing business.",
+        "Attracting a company, obtaining land, approving terms and actually opening a business are separate steps. Final agreements and the November 23 decisions were not confirmed in this edition."
+      ]
+    },
+    "paper:living-gap-healthcare-2": {
+      "edition": "2026-11-25",
+      "title": "Health coverage: enrollment is not completed care",
+      "summary": [
+        "Health First Colorado is Colorado's Medicaid program. Connect for Health Colorado provides access to marketplace insurance plans.",
+        "Having insurance does not guarantee an appointment or transportation. Local provider availability and personal eligibility remain unverified."
+      ]
+    },
+    "paper:living-gap-healthcare-4": {
+      "edition": "2026-11-25",
+      "title": "Behavioral health: referral and actual access",
+      "summary": [
+        "Pueblo's 2024 community health assessment identifies mental health and risky behaviors as priorities.",
+        "Funding a program does not prove that treatment is available. The public health directory helps people find resources but does not provide treatment. Current wait times remain unknown."
+      ]
+    },
+    "paper:living-gap-healthcare-6": {
+      "edition": "2026-11-25",
+      "title": "Healthcare capacity and costs: workforce, appointments and access",
+      "summary": [
+        "A community health assessment identifies needs, while wage data describe pay for different jobs.",
+        "Neither shows how many appointments are available or which insurance plans are accepted. Current local staffing, prices and shortage levels are not established."
+      ]
+    },
+    "paper:living-gap-social-1": {
+      "edition": "2026-11-25",
+      "title": "Grandparents raising grandchildren: the caregiver system",
+      "summary": [
+        "Grandparents and other relatives raising children may need breaks, peer support and help finding services.",
+        "Catholic Charities provides a kinship navigation pathway in Pueblo County. County human services provides information about formal kinship foster arrangements. The earlier counts of children and caregivers were not verified."
+      ]
+    },
+    "paper:living-gap-social-5": {
+      "edition": "2026-11-25",
+      "title": "Mental wellbeing and the social continuity of recovery",
+      "summary": [
+        "Recovering from a fire means more than rebuilding a home. Grief, isolation, disrupted routines and caregiver stress may continue.",
+        "Pueblo public health provides mental health resource information. The research does not establish how many people experienced these effects."
+      ]
+    },
+    "paper:living-gap-law-6": {
+      "edition": "2026-11-25",
+      "title": "Historical legal change: law, proposal and effective date",
+      "summary": [
+        "Colorado Senate Bill 26-107 was postponed indefinitely on March 5, 2026, according to the earlier research.",
+        "A proposed law is not an enacted law. This is a dated account, not a fresh check of today's legal requirements."
+      ]
+    },
+    "paper:living-gap-law-7": {
+      "edition": "2026-11-25",
+      "title": "Complaints, allegations and lawsuits: what a filing establishes",
+      "summary": [
+        "A lawsuit is a claim filed with a court, not proof that its allegations are true.",
+        "Court records and decisions help establish what happened. A commercial case listing is not the official court record. This research does not decide anyone's liability."
+      ]
+    },
+    "paper:living-gap-law-9": {
+      "edition": "2026-11-25",
+      "title": "Ethics and administrative review: authority and evidence",
+      "summary": [
+        "A complaint about a conflict of interest or restricted information does not establish an ethics violation.",
+        "Government action, private moderation and lawful withholding of records are different issues. The earlier research does not establish a violation."
+      ]
+    },
+    "paper:living-gap-law-10": {
+      "edition": "2026-11-25",
+      "title": "Judgments, settlements and appeals: don't confuse legal stages",
+      "summary": [
+        "A court judgment decides particular issues. A settlement may end a dispute without a ruling on who was right. An appeal is a separate review.",
+        "The earlier research leaves reported litigation unresolved until the controlling court records are available."
+      ]
+    },
+    "paper:living-gap-agriculture-5": {
+      "edition": "2026-11-25",
+      "title": "Agricultural labor: seasonal capacity, rights and wages",
+      "summary": [
+        "Colorado's agricultural labor rules changed through Senate Bill 21-087 and later rules.",
+        "The state labor department publishes worker rights and compliance information. This research does not establish a particular farm's compliance or today's wage requirement."
+      ]
+    },
+    "paper:living-gap-state-federal-2": {
+      "edition": "2026-11-25",
+      "title": "Federal policy: local implementation and federal money",
+      "summary": [
+        "Federal funding records can show money promised or paid. Those are different from what a local project actually spent.",
+        "FEMA public assistance and individual household assistance are also different programs. No complete local funding total or personal eligibility is established."
+      ]
+    },
+    "paper:living-gap-recreation-2": {
+      "edition": "2026-11-25",
+      "title": "Sports and leagues: accessible participation across Pueblo",
+      "summary": [
+        "Pueblo city and county recreation programs offer activities for different age groups. The YMCA describes seasonal youth sports scholarships.",
+        "Check current dates, fees, openings and scholarship availability directly with the providers."
+      ]
+    },
+    "paper:living-gap-recreation-4": {
+      "edition": "2026-11-25",
+      "title": "Clubs, mentoring and skill development",
+      "summary": [
+        "Pueblo County's CSU Extension offers 4-H youth programs and education on farming, gardening, families and natural resources.",
+        "Recreation programs offer additional opportunities to learn skills. Current openings and measured results have not been established."
+      ]
+    },
+    "paper:living-gap-places-5": {
+      "edition": "2026-11-25",
+      "title": "Population and demographics: city and county are different units",
+      "summary": [
+        "The April 2020 census counted 168,162 people in Pueblo County and 111,876 in the city of Pueblo.",
+        "The 2020–2024 estimates report median household income of $64,010 for the county and $56,664 for the city, in 2024 dollars. These are not exact 2026 population or income figures."
+      ]
+    },
+    "paper:living-gap-media-1": {
+      "edition": "2026-11-25",
+      "title": "Local journalism and evidence lineage",
+      "summary": [
+        "Local news, official documents, personal accounts and opinion provide different kinds of information.",
+        "Several articles quoting the same announcement are not several independent confirmations. This research does not rank outlets or assign political affiliations."
+      ]
+    },
+    "paper:living-gap-media-2": {
+      "edition": "2026-11-25",
+      "title": "Public notices: agenda, action and official record",
+      "summary": [
+        "A public meeting notice or agenda tells people what may be considered. It does not prove that a vote happened or money was spent.",
+        "The earlier research identifies official City, County and urban renewal document channels. Current compliance and deadlines are not certified."
+      ]
+    },
+    "paper:living-gap-media-6": {
+      "edition": "2026-11-25",
+      "title": "Communication continuity: what survives a network interruption",
+      "summary": [
+        "A website announcement may never reach a household that loses internet service.",
+        "The Aspen Acres research examines official alerts, backup contacts, accessible communication and offline records. No live network coverage or alert success rate is established."
+      ]
+    },
+    "paper:living-gap-ai-rights-5": {
+      "edition": "2026-11-25",
+      "title": "AI audits and appeals: evidence, human review and correction",
+      "summary": [
+        "A public AI tool should have a clear purpose, responsible people, documented tests and a way to appeal decisions or correct mistakes.",
+        "A list of tools alone does not show that they are accurate or lawful. No Pueblo institution is certified by this study."
+      ]
+    },
+    "paper:living-gap-ai-rights-6": {
+      "edition": "2026-11-25",
+      "title": "Shutdown and rollback: maintaining human-controlled service",
+      "summary": [
+        "Turning off a technology should not leave people without an essential service.",
+        "The earlier design recommends tested manual alternatives, readable backups and the ability to restore a known working version. It is a design principle, not a certification."
+      ]
+    },
+    "paper:living-gap-kos-6": {
+      "edition": "2026-11-25",
+      "title": "Corrections and review: the living record",
+      "summary": [
+        "An initial Aspen Acres report counted 337 destroyed homes. A July 17 revision reported 319, or 18 fewer homes.",
+        "Earlier calculations may need updating when the count changes. The final reconciled number remains unknown; a file fingerprint does not prove a claim is true."
+      ]
+    },
+    "paper:living-gap-kos-8": {
+      "edition": "2026-11-25",
+      "title": "Transparent cost stages and tradeoffs: useful intelligence",
+      "summary": [
+        "A government can authorize spending, sign a commitment, receive an invoice and make a payment at different times.",
+        "An earlier $170,950 consulting limit was not a verified audit fee. Unknown costs are not zero, and this research does not establish actual savings."
+      ]
+    },
+    "paper:aspen-research-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Master chronology",
+      "summary": [
+        "The fire began June 29, 2026. July 17 reporting revised the destroyed-home count from 337 to 319. The county reported 101,965 acres on August 10.",
+        "Federal Public Assistance was declared September 1. The October 19 county update reported denial of additional individual and mitigation assistance. Recovery continued in November; earlier aid descriptions are not current."
+      ]
+    },
+    "paper:aspen-research-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Fire autopsy",
+      "summary": [
+        "The August 15 study examined 46 aspects of the fire and recovery, including roads, utilities, health, insurance and rebuilding.",
+        "Fixing a road or building does not necessarily restore the services people need. The CO 165 crossing illustrates the effects on travel, work and recovery. The study does not establish the fire's cause or legal liability."
+      ]
+    },
+    "paper:aspen-research-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Damage and correction history",
+      "summary": [
+        "An initial July 10 count of 337 destroyed homes was revised to 319 on July 17. That is 18 fewer homes, or about 5.3%.",
+        "The August report attributed 241 homes to Pueblo County and 78 to Custer County. Other structure counts use different definitions. The final total is unknown; older calculations must retain their original numbers or be updated."
+      ]
+    },
+    "paper:aspen-research-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Decision replay",
+      "summary": [
+        "The state transportation department reported temporary access restored on July 2. An October 26 announcement scheduled permanent construction for November 2.",
+        "Temporary access and permanent replacement are different goals. Completion, final cost and current closures are not established."
+      ]
+    },
+    "paper:aspen-research-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Replicable disaster assessment",
+      "summary": [
+        "A disaster affects more than damaged property. It can interrupt services, work and access to care.",
+        "This research proposes a way to track damage, assistance, risks, responsible organizations and actual recovery. Restoring a damaged part does not prove everyone has recovered."
+      ]
+    },
+    "paper:aspen-money-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Financial record",
+      "summary": [
+        "The county's September 8 report lists $321,833.63 in identified direct costs. Earlier records also list $706,815.24 in state incident costs and a $500,000 grant request.",
+        "The August study lists $49.3 million in suppression costs at one point and a $68.7 million projection. These amounts cover different dates and categories; they cannot be added into a final disaster bill."
+      ]
+    },
+    "paper:aspen-money-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Funding navigation",
+      "summary": [
+        "Different disaster programs cover different needs. Firefighting assistance, public infrastructure assistance and household assistance are not interchangeable.",
+        "The September 1 declaration authorized Public Assistance. The October 19 county update reported denial of additional Individual Assistance and mitigation assistance. Applications, insurance claims and loans do not guarantee payments."
+      ]
+    },
+    "paper:aspen-money-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Reconstruction model",
+      "summary": [
+        "The August model estimates $115–215 million to reconstruct 319 homes, or roughly $360,500–674,000 per home if divided evenly.",
+        "Other structures were estimated separately at $25–75 million. These are planning scenarios, not property appraisals or insurance payments. Overlapping costs must not be added twice."
+      ]
+    },
+    "paper:aspen-money-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Unmet need",
+      "summary": [
+        "An earlier study modeled a possible $100–250 million or larger gap in recovery funding. It is not a verified amount owed.",
+        "For example, $20,000 in eligible expenses minus $12,000 in confirmed insurance and $3,000 in compatible grant aid leaves $5,000 uncovered. Pending aid is not cash received."
+      ]
+    },
+    "paper:aspen-money-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Regional economic ripple",
+      "summary": [
+        "When people move after a fire, their workplaces and shopping patterns may change. Damaged roads can raise travel and delivery costs.",
+        "Businesses may lose customers even if their buildings survive. These are possible effects, not measured local economic losses."
+      ]
+    },
+    "paper:aspen-money-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Donation economics",
+      "summary": [
+        "Donations may include money, supplies, facilities and volunteer time. A donated item cannot necessarily pay a household's rent.",
+        "For example, 100 kits valued at $35 represent $3,500 in goods, not cash paid. The current total donation balance is unknown."
+      ]
+    },
+    "paper:aspen-money-07": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Resilience investment",
+      "summary": [
+        "Rebuilding an asset and improving its ability to withstand future damage are different investments.",
+        "In a fictional model, a $6,600 yearly program would need to avoid $66,000 in losses during an event with a 10% annual chance to break even. Neither input was measured for Pueblo."
+      ]
+    },
+    "paper:aspen-cascade-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Secondary-system shocks",
+      "summary": [
+        "Fire can damage vegetation and soil, increasing runoff and erosion. Floods may then damage roads and water systems and delay rebuilding.",
+        "November county reporting describes post-fire flooding and watershed work. This is a possible chain of effects, not a storm prediction. Follow current official warnings."
+      ]
+    },
+    "paper:aspen-cascade-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — TripleDown ripple analysis",
+      "summary": [
+        "A displaced renter without a vehicle may face housing loss, transportation problems and difficulty reaching services at the same time.",
+        "The July research examined these overlapping burdens. Its scoring method was not validated and does not rank individual residents."
+      ]
+    },
+    "paper:aspen-cascade-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Event Horizon",
+      "summary": [
+        "Temporary housing can end before a household has a new place to live.",
+        "In a fictional example, lodging ends in 14 days and an alternative takes 10 days to arrange. That leaves only four days of extra time. This is a planning example, not an eligibility decision."
+      ]
+    },
+    "paper:aspen-cascade-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Six recovery spirals",
+      "summary": [
+        "Delayed recovery may create further delays through uninsured losses, rising costs, flooding, stress, economic decline or loss of trust.",
+        "These six possible cycles are not proof that every problem occurred. Reliable aid, infrastructure and information may help break the cycle."
+      ]
+    },
+    "paper:aspen-cascade-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Displacement to new life",
+      "summary": [
+        "Recovery includes stable housing, work, transport, school, healthcare and social connections.",
+        "The earlier count of 453 households in lodging shows how many received that service, not how many found permanent housing. Current individual outcomes remain unknown."
+      ]
+    },
+    "paper:aspen-cascade-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Long-term learning",
+      "summary": [
+        "Emergency response, rebuilding and long-term recovery need different measures.",
+        "Compare homes assessed with homes rebuilt, grants awarded with money paid, and announced projects with completed work. Keep the definitions consistent over time."
+      ]
+    },
+    "paper:aspen-households-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Household continuity",
+      "summary": [
+        "A household plan can include a contact card, backup communication, a meeting place, transport and care arrangements.",
+        "Printed information can help when mobile service fails. Keep personal contacts and important records private; no upload is needed."
+      ]
+    },
+    "paper:aspen-households-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — 72-hour readiness",
+      "summary": [
+        "The CDC baseline is one US gallon of water per person per day for at least three days. Four people need at least 12 gallons for three days, before extra needs.",
+        "Emergency supplies also include food, lighting, communication, first aid and hygiene items. Individual and animal needs may require more. This is educational guidance, not safety certification."
+      ]
+    },
+    "paper:aspen-households-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Evacuation readiness",
+      "summary": [
+        "Evacuation planning involves accessible alerts, safe transportation, care arrangements and animals, not just choosing a destination.",
+        "Some households need backup drivers or mobility assistance. Follow official instructions. Old maps and lifted restrictions do not establish a safe route or property."
+      ]
+    },
+    "paper:aspen-households-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Recovery planner",
+      "summary": [
+        "Keep private records of expenses, receipts, claims and payments.",
+        "An $800 lodging bill with a pending reimbursement is an expense, not money received. Document damage only when safe and authorized; QPueblo does not accept personal claims."
+      ]
+    },
+    "paper:aspen-households-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Financial continuity",
+      "summary": [
+        "Housing, transportation and essential bills may continue when income stops.",
+        "In a fictional month, $2,500 minus $1,200 rent, $450 food, $300 transport and $300 utilities leaves $250. Expected reimbursement is not cash received."
+      ]
+    },
+    "paper:aspen-households-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Offline information",
+      "summary": [
+        "An offline information pack keeps useful emergency contacts and important records accessible when an online service fails.",
+        "A backup must be readable by authorized people. Keep protected private copies and current printed contacts."
+      ]
+    },
+    "paper:aspen-people-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Children and schools",
+      "summary": [
+        "Displacement can disrupt children's housing, school attendance, caregivers and transportation together.",
+        "Planning includes school contacts, authorized reunification and learning access. A school used during the fire may not provide the same service today."
+      ]
+    },
+    "paper:aspen-people-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Older adults and caregivers",
+      "summary": [
+        "Older adults and caregivers may depend on regular care, transport, communication and powered equipment.",
+        "Housing changes can separate people from their support networks. Arrange backup care with qualified providers. Never disconnect essential equipment to test a plan."
+      ]
+    },
+    "paper:aspen-people-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Disability access",
+      "summary": [
+        "A service may exist but still be inaccessible to someone who cannot hear an alert, travel to an office or use a form.",
+        "Compare phone, in-person, print and online options with consent. Measure whether people can complete the process, without collecting diagnoses or publishing private details."
+      ]
+    },
+    "paper:aspen-people-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Renters and displaced households",
+      "summary": [
+        "A building damage report or an owner's insurance claim may leave out the renter's relocation, possessions and lost income.",
+        "Count households separately from buildings. Renters can keep private expense and lease records; providers determine actual eligibility."
+      ]
+    },
+    "paper:aspen-people-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Housing cliff",
+      "summary": [
+        "A temporary lodging placement may end before a household finds another safe place to live.",
+        "The 453 reported lodging households do not show how many faced this problem. Track temporary placements and confirmed longer-term housing separately."
+      ]
+    },
+    "paper:aspen-people-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — No Wrong Door",
+      "summary": [
+        "People may have to repeat the same paperwork and story to several agencies.",
+        "The research proposes consent-based referrals that share only necessary details. Each provider still determines eligibility. No live shared case system is operating."
+      ]
+    },
+    "paper:aspen-people-07": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Behavioral health",
+      "summary": [
+        "Losing a home, livelihood or community may affect wellbeing long after a fire. Caregivers and volunteers can also experience strain.",
+        "Accessible professional support and community connections may help. This research does not diagnose people or measure how common these effects are."
+      ]
+    },
+    "paper:aspen-animals-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Mixed-animal planning",
+      "summary": [
+        "Pets, livestock and ranch animals have different needs for shelter, transport, food, water and care.",
+        "A plan includes appropriate transport, an authorized destination, a caretaker and records. Confirm availability directly; older records do not show current shelter space."
+      ]
+    },
+    "paper:aspen-animals-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Trailer and shelter capacity",
+      "summary": [
+        "Animal transport requires more than trailers. Drivers, loading, routes and suitable destinations also matter.",
+        "Four trailers with only two qualified drivers cannot provide four simultaneous trips. This is a fictional planning example, not movement guidance."
+      ]
+    },
+    "paper:aspen-animals-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Ranch recovery",
+      "summary": [
+        "A ranch may lose pasture, fencing, feed, water and income even if its home survives.",
+        "Track those costs and rebuilding needs separately. Estimates are not approved claims; qualified providers determine animal health and infrastructure safety."
+      ]
+    },
+    "paper:aspen-animals-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Wildlife observations",
+      "summary": [
+        "Fire and runoff may change wildlife habitat and movement.",
+        "Historical observations do not establish population loss or its cause. Avoid disclosing sensitive locations; refer wildlife concerns to Colorado Parks and Wildlife."
+      ]
+    },
+    "paper:aspen-animals-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Animal recovery",
+      "summary": [
+        "Animal recovery records can change from missing to located, reunited or unresolved.",
+        "Duplicate posts can distort counts. Authorized organizations can match records without publishing owners' contact details. Actual reunion totals are unverified."
+      ]
+    },
+    "paper:aspen-environment-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Post-fire flood and debris",
+      "summary": [
+        "Burned land may absorb less water, causing faster runoff, erosion and debris during rain.",
+        "The county reported post-fire flash floods. This research does not establish a rainfall warning threshold. Follow official alerts and avoid flooded roads."
+      ]
+    },
+    "paper:aspen-environment-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Watershed recovery",
+      "summary": [
+        "Watershed assessment and erosion-control programs address different parts of post-fire recovery.",
+        "An application, approved project, construction and completed protection are separate stages. Final costs and accepted work remain unknown."
+      ]
+    },
+    "paper:aspen-environment-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Water safety",
+      "summary": [
+        "Germs and chemical contamination require different water-safety responses. Boiling can address some germs but does not remove chemical contamination.",
+        "The August study records historical advisories, not current instructions. Follow the current water provider or public-health guidance for your system."
+      ]
+    },
+    "paper:aspen-environment-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Roads and bridges",
+      "summary": [
+        "CDOT reported temporary restoration after a CO 165 bridge was lost, in under 11 hours on July 2. The August report described an approximately 100-mile detour.",
+        "Permanent replacement was scheduled to start November 2. Completion, current closures and final cost are not established."
+      ]
+    },
+    "paper:aspen-environment-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Power and communications",
+      "summary": [
+        "Electricity helps keep water pumps, communications, refrigeration and businesses working.",
+        "Restoring power to one part does not prove every dependent service works. Backup systems may also rely on the same fuel or access."
+      ]
+    },
+    "paper:aspen-environment-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Debris and hazardous materials",
+      "summary": [
+        "Burned structures can contain unsafe debris and hazardous materials. Earlier records describe debris work and reports of displaced propane tanks.",
+        "A request for cleanup, contract award and completed disposal are different steps. Do not enter or handle debris without authorization. Final cleanup status is unknown."
+      ]
+    },
+    "paper:aspen-environment-07": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Regional systems model",
+      "summary": [
+        "The fire affected a region linked by roads, watersheds and services, including Beulah, Rye, Colorado City and Pueblo.",
+        "Runoff can affect crossings and water systems; road interruptions can affect work and services. The educational map is not a live fire perimeter or evacuation guide."
+      ]
+    },
+    "paper:aspen-information-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Evidence literacy",
+      "summary": [
+        "The reported home count changed from 337 to 319. Dates and definitions explain why an earlier number should not be treated as final.",
+        "Official records, news, personal accounts and calculations support different kinds of claims. A model does not prove its scenario happened."
+      ]
+    },
+    "paper:aspen-information-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Community signals",
+      "summary": [
+        "Questions about homes, animals, roads and donations reveal what information people need.",
+        "Repeated concerns can justify investigation, but they are not proof of wrongdoing or a representative survey. Protect people's identities."
+      ]
+    },
+    "paper:aspen-information-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Rumor lifecycle",
+      "summary": [
+        "A rumor may appear credible when it is repeated without its source or date. AI can repeat the same mistake.",
+        "The initial 337-home report was revised to 319 on July 17. The final count is unknown. Correct the claim without assuming the earlier reporter acted dishonestly."
+      ]
+    },
+    "paper:aspen-information-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Source freshness",
+      "summary": [
+        "A fire's start date may stay useful for years, while evacuation restrictions can change quickly.",
+        "An October bridge announcement does not prove November construction finished. Record when information was published, checked and replaced."
+      ]
+    },
+    "paper:aspen-information-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Correction standard",
+      "summary": [
+        "When the destroyed-home count changed, earlier calculations based on it also needed review.",
+        "Keep the original claim, the correction date and the affected calculation. This shows how conclusions changed rather than hiding the earlier record."
+      ]
+    },
+    "paper:aspen-information-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — AI-assisted research",
+      "summary": [
+        "AI can connect costs and services, but it can also repeat old facts or confuse applications with awards.",
+        "A useful answer about disaster aid names the program and date and explains what is unknown. AI does not decide household eligibility."
+      ]
+    },
+    "paper:aspen-information-07": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — AI-off learning",
+      "summary": [
+        "People may lose access to online information during a digital failure. Independent reading, basic arithmetic and accessible backups remain useful.",
+        "For example, four people need 12 gallons of water over three days at the CDC baseline. Necessary assistive technology should never be removed for a test."
+      ]
+    },
+    "paper:aspen-ai-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — July recovery watch",
+      "summary": [
+        "The July 6 workbook organized questions about damage, animals, donations, roads, utilities and recovery.",
+        "It identified problems such as repeated rumors, missing renter records and confusion about aid. Research from June 29 to July 5 remains incomplete."
+      ]
+    },
+    "paper:aspen-ai-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — July operator architecture",
+      "summary": [
+        "The July 7 research kit organized information across 18 areas and separated checking facts from taking action.",
+        "The design still required updated sources, verified contacts, privacy, accessibility and independent review. It was not an operating emergency system."
+      ]
+    },
+    "paper:aspen-ai-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — July stories and memory",
+      "summary": [
+        "A July 14 inventory listed 15 possible story files, 20 records of claims and nine claim segments.",
+        "These are archive counts, not a count of participants. Personal stories require permission, accurate attribution and separate checks of factual claims."
+      ]
+    },
+    "paper:aspen-ai-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — August system autopsy",
+      "summary": [
+        "The August 15 study expanded to 46 sections on costs, housing, water, responsibility and recovery problems.",
+        "It examined how initial damage could lead to later difficulties. Its conflicting financial estimates are historical scenarios, not an audited loss total."
+      ]
+    },
+    "paper:aspen-ai-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — November regional crosswalk",
+      "summary": [
+        "November 10 research connected 11 regional cases, including debris, watersheds, housing, aid, staffing and flooding.",
+        "These connections help trace decisions across agencies. They do not establish violations, completed work or today's conditions."
+      ]
+    },
+    "paper:aspen-ai-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — November human continuity",
+      "summary": [
+        "The November 19 study examined digital disruptions, skills, affordability, accessibility and dependence on technology providers.",
+        "A backup is useful only if people can actually access it when needed. Twelve proposed tools remained controlled, not certified public systems."
+      ]
+    },
+    "paper:aspen-ai-07": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — QIFY / GLEAN / SUPRA",
+      "summary": [
+        "A bridge affects travel, access to services and recovery, not just construction spending.",
+        "The research connects evidence and everyday consequences. These methods do not replace official emergency guidance."
+      ]
+    },
+    "paper:aspen-ai-08": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — EE / FFF / T2Y / LL",
+      "summary": [
+        "A loss, grant request, invoice and payment are different financial records.",
+        "Keeping dated evidence and corrections helps people understand earlier conclusions without treating them as current."
+      ]
+    },
+    "paper:aspen-ai-09": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Event Horizon / DIMINISH / RECONCILE / Zero Autopsy",
+      "summary": [
+        "Approaching deadlines, later effects and conflicting evidence require different kinds of analysis.",
+        "Temporary lodging ending before stable housing is arranged is one example. The research does not predict individual risk or make automatic decisions."
+      ]
+    },
+    "paper:aspen-ai-10": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — LEAP / RX / TSLP / SYN / TTL",
+      "summary": [
+        "A proposed action needs evidence, permission, practical resources and a way to reverse it if necessary.",
+        "A printed contact list only helps if people can read it and its details are current. These learning tools do not operate services automatically."
+      ]
+    },
+    "paper:aspen-business-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Business continuity workbench",
+      "summary": [
+        "A business can be disrupted even if its building survives. Customer contact, staff, transport, supplies and accounting may all depend on different resources.",
+        "Identify the essential functions, the longest tolerable interruption and tested alternatives. One working backup does not prove all services will work."
+      ]
+    },
+    "paper:aspen-business-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Supply-chain resilience",
+      "summary": [
+        "Rebuilding may increase demand for workers, materials, transportation and special parts.",
+        "Two suppliers may rely on the same road or warehouse. Compare delivery time, costs and dependencies. No measured local shortage is established."
+      ]
+    },
+    "paper:aspen-business-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Contractor and fraud literacy",
+      "summary": [
+        "Recovery can bring pressure selling, unclear contracts and questionable billing.",
+        "Compare written work descriptions, required licenses, permits, references and payment stages. A high price alone is not fraud; this research makes no accusation against a named contractor."
+      ]
+    },
+    "paper:aspen-business-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Institutional continuity",
+      "summary": [
+        "A public institution needs staff, facilities, records and lawful authority to keep working.",
+        "A leadership change can preserve daily operations but lose track of unfinished commitments. Document dates, responsibilities and remaining work. This is a proposal, not an adopted system."
+      ]
+    },
+    "paper:aspen-business-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Technology dependency",
+      "summary": [
+        "Digital services can improve access but also create a point of failure.",
+        "Compare purchase, training, maintenance, outages and the ability to move records to another provider. Keep a tested accessible alternative before changing an essential service."
+      ]
+    },
+    "paper:aspen-stories-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Stories of Aspen Acres",
+      "summary": [
+        "Stories about loss, work, volunteers, agriculture, wildlife and families add context that damage statistics alone cannot provide.",
+        "The earlier story research preserves themes without publishing private accounts. Testimony establishes what someone reports, not every fact within it."
+      ]
+    },
+    "paper:aspen-stories-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Volunteer recognition",
+      "summary": [
+        "Volunteers may provide transport, supplies, care and labor that do not appear in government spending records.",
+        "Recognize contributions with permission. Hours alone do not prove safety or effectiveness, and individual records remain private."
+      ]
+    },
+    "paper:aspen-stories-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Community goodness",
+      "summary": [
+        "Neighbors can share supplies, time and information while families wait for formal aid decisions.",
+        "These contributions have value beyond cash. Volunteer activity alone does not establish how much loss was prevented or prove an official partnership."
+      ]
+    },
+    "paper:aspen-stories-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Oral-history practice",
+      "summary": [
+        "Recording, quoting, publishing and retaining an oral history each require appropriate permission.",
+        "Keep the speaker's context and distinguish what they witnessed from what they heard. Private information and protected posts should not be published automatically."
+      ]
+    },
+    "paper:aspen-stories-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Memory and accountability",
+      "summary": [
+        "Historical knowledge needs original records, dates, permissions and a way to make corrections.",
+        "The July archive includes unfinished material and restricted records. Missing early research should remain a stated gap rather than be filled with invented accounts."
+      ]
+    },
+    "paper:aspen-governance-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Authority and responsibility",
+      "summary": [
+        "Different organizations handle different parts of disaster response: emergency management, roads, utilities, assistance and voluntary aid.",
+        "Separate who decides, who carries out work, who pays and who checks results. A county expense report does not establish responsibility for every regional loss."
+      ]
+    },
+    "paper:aspen-governance-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Seven fragmentation patterns",
+      "summary": [
+        "Disaster records can be divided by location, date, funding, information, legal authority, expertise and responsibility.",
+        "Different agencies may hold valid pieces of the same story. Connect their records while respecting privacy and legal authority."
+      ]
+    },
+    "paper:aspen-governance-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Seven linked records",
+      "summary": [
+        "The proposed record system separates evidence, household needs, property, finance, infrastructure, hazards and accountability.",
+        "A public payment can be linked to a project without revealing a family's identity or private claim. No live shared survivor registry is operating."
+      ]
+    },
+    "paper:aspen-governance-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Priority and outcome tracking",
+      "summary": [
+        "A project announcement is not completed work, and an award is not a payment.",
+        "For example, bridge work was scheduled for November 2, but this research does not establish completion. Update the status only when new evidence supports it."
+      ]
+    },
+    "paper:aspen-governance-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Future generation test",
+      "summary": [
+        "Future residents inherit the benefits and costs of today's rebuilding decisions.",
+        "Compare long-term maintenance and actual performance, not just the first construction price. This is a way to evaluate decisions, not a prediction."
+      ]
+    },
+    "paper:aspen-governance-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — November regional cases",
+      "summary": [
+        "The November research linked eleven records about debris, watersheds, lodging, aid, staffing, flooding, propane hazards and declarations.",
+        "They identify dated records and questions. They do not establish wrongdoing, final costs or current hazards."
+      ]
+    },
+    "paper:aspen-products-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Household continuity kit",
+      "summary": [
+        "This household learning kit includes a contact card, backup communication, water planning, supplies and transportation.",
+        "Four people need at least 12 gallons for three days at the CDC baseline. The printable tools do not require submission; private details remain private."
+      ]
+    },
+    "paper:aspen-products-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Business continuity workbench",
+      "summary": [
+        "This business worksheet helps identify essential services, responsible people, acceptable interruptions and backup plans.",
+        "A backup phone may restore communication without restoring deliveries or accounting. The worksheet is educational, not a certification."
+      ]
+    },
+    "paper:aspen-products-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Civic resilience report",
+      "summary": [
+        "This public-service worksheet tracks who provides a service, who needs it, its costs and whether it has recovered.",
+        "The historical count of 453 households in lodging shows service reach, not permanent housing recovery. The two results should be measured separately."
+      ]
+    },
+    "paper:aspen-products-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Technology admission and retirement gate",
+      "summary": [
+        "Before replacing a technology, consider accessibility, total cost, record exports, recovery and who is responsible.",
+        "Replacing a phone line with an app could exclude people without internet access. Keep a tested alternative. The worksheet does not authorize changes."
+      ]
+    },
+    "paper:aspen-products-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Offline knowledge pack",
+      "summary": [
+        "An offline pack can include current emergency contacts, protected local records and printed information.",
+        "A shortcut to a website is not an offline backup. Keep sensitive records private and review dates periodically."
+      ]
+    },
+    "paper:aspen-products-06": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Human resilience curriculum",
+      "summary": [
+        "The learning exercises teach people to read dated records, calculate amounts and explain uncertainty.",
+        "The initial home count was 337 and the July 17 revision was 319; neither proves the final count. Four people need 12 gallons over three days at the CDC water baseline, before additional needs."
+      ]
+    },
+    "paper:aspen-products-07": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Skills continuity passport",
+      "summary": [
+        "A private learning record can document a task, demonstration, date and next review.",
+        "For example, find an official statement and explain whether it describes a proposal or completed work. Attendance alone does not demonstrate skill. This is not a credential or employee rating."
+      ]
+    },
+    "paper:aspen-products-08": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Vendor exit and portability kit",
+      "summary": [
+        "A technology exit plan needs permission to export records, a usable format and a tested restore.",
+        "If an export should contain 100 records, a restore must preserve their count and meaning. Only use authorized copies; the site does not access provider accounts."
+      ]
+    },
+    "paper:aspen-products-09": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Accessible service and affordability audit",
+      "summary": [
+        "A service is not accessible just because an online form exists. Some people need phone, in-person or printed alternatives.",
+        "Compare completion, delays, travel and costs with consent. Do not collect diagnoses or identifiable hardship."
+      ]
+    },
+    "paper:aspen-products-10": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Recovery reconciliation kit",
+      "summary": [
+        "After a disruption, records entered offline may need to be matched with restored records.",
+        "Two copies of one $800 lodging request are not $1,600 in distinct expenses. Preserve corrections and separate unrelated claims."
+      ]
+    },
+    "paper:aspen-products-11": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Community mutual-aid exercise",
+      "summary": [
+        "This fictional community exercise explores voluntary check-ins, safe referrals, transportation and supplies.",
+        "A willing neighbor does not establish safe access or authority. Participation is voluntary; no list of vulnerable residents is collected."
+      ]
+    },
+    "paper:aspen-products-12": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — AI transition and judgment lab",
+      "summary": [
+        "This exercise compares AI-assisted and independent answers against dated sources.",
+        "A public disaster assistance declaration does not guarantee individual household aid. Speed and confidence are not accuracy. Keep necessary assistive tools available."
+      ]
+    },
+    "paper:aspen-products-13": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Aspen operator toolset",
+      "summary": [
+        "The July operator research included a workbook, definitions, source checks and privacy and interface designs across 18 areas.",
+        "The public material explains the research and offers educational tools. It does not release the controlled system or establish official readiness."
+      ]
+    },
+    "paper:aspen-learning-01": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Student tabletop exercise",
+      "summary": [
+        "In a fictional exercise, a household receives an alert but lacks a vehicle and has powered care equipment and a pet.",
+        "Students examine official communication, safe transport, care continuity and animal arrangements. The exercise does not invent a route or assume transport exists."
+      ]
+    },
+    "paper:aspen-learning-02": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Environmental tabletop",
+      "summary": [
+        "In a fictional exercise, rain falls on burned land and may increase runoff, damaging crossings and affecting services.",
+        "Students connect possible effects on water, schools and businesses without predicting every storm will cause a flood. Official warnings take priority."
+      ]
+    },
+    "paper:aspen-learning-03": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Misinformation tabletop",
+      "summary": [
+        "A fictional exercise compares an initial report of 337 homes, a correction to 319 and an AI summary calling 337 final.",
+        "The answer is to preserve the dates and definitions and mark the final count unknown."
+      ]
+    },
+    "paper:aspen-learning-04": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Business and civic exercise",
+      "summary": [
+        "A fictional outage stops digital intake at a public office. Phone or in-person service helps only if it is accessible, staffed and authorized.",
+        "Restoring service requires matching duplicate requests and handling essential needs, not simply restarting the server."
+      ]
+    },
+    "paper:aspen-learning-05": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres — Learning beyond the event",
+      "summary": [
+        "Disaster learning can continue through dated records, printed resources and repeatable exercises.",
+        "A useful measure is whether people understand and can use the information, rather than attendance alone. No measured participation or benefit is claimed."
       ]
     }
   }
