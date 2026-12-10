@@ -1,4 +1,6 @@
 import {projectCivicGovernance} from './project-civic-governance.mjs';
+import {sweepPublicReading} from './sweep-public-reading.mjs';
+import {projectPlainReading} from './project-plain-reading.mjs';
 import {projectShareablePdfs} from './project-shareable-pdfs.mjs';
 import {organizePublicSubjects} from './project-topic-organization.mjs';
 import {projectPublicLinks} from './project-public-links.mjs';
@@ -579,6 +581,8 @@ for(const route of ['index.html','v2/index.html']){
 write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo .qp-connect-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center;width:100%;min-height:64px;padding:.85rem 1rem;box-sizing:border-box;border:1px solid #d3ad70;border-radius:10px;background:#18253c;color:#fff4d9;text-decoration:none}#home #contact-pueblo .qp-connect-link span{font-size:.9rem;font-weight:400;color:#e1ecf4}#home #contact-pueblo .qp-connect-link:hover,#home #contact-pueblo .qp-connect-link:focus-visible{background:#2b3654;text-decoration:underline}\n');
 organizePublicSubjects({read,write});
 console.log(JSON.stringify({civicGovernance:projectCivicGovernance({read,write})}));
+console.log(JSON.stringify({plainReading:projectPlainReading({read,write})}));
+sweepPublicReading({stageRoot:out,read,write});
 let livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
 const pdfReceipt=projectShareablePdfs({out,read,write});

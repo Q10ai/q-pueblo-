@@ -1,0 +1,537 @@
+{
+  "schema": "qp.public-explanations.v1",
+  "boundary": "Public-language overview of dated existing research. It does not independently verify new facts or answer every question. Original research remains available.",
+  "papers": {
+    "paper:municipal-jail-2026-11-24": {
+      "edition": "2026-12-04",
+      "title": "Pueblo's proposed jail agreement",
+      "summary": [
+        "The City of Pueblo wants to use more space in the county jail for people accused of certain city offenses.",
+        "The debate is about public safety, the cost of jail space, and whether the jail has enough staff. It also raises questions about treatment and other ways to reduce repeat offenses.",
+        "The research available through December 4 does not establish a signed agreement or final price."
+      ],
+      "cost": {
+        "heading": "How much could it cost?",
+        "paragraphs": [
+          "About $821,000 to $914,000 a year if the city pays for all 30 beds every day. That is an estimate, not an approved bill.",
+          "Three different daily rates appear in the earlier reports. None is established as the final contract rate."
+        ],
+        "rows": [
+          {
+            "rate": 75,
+            "annual": 821250
+          },
+          {
+            "rate": 77.16,
+            "annual": 844902
+          },
+          {
+            "rate": 83.47,
+            "annual": 913996.5
+          }
+        ],
+        "assumption": "30 beds × 365 days × the reported daily rate. These estimates cover jail housing only.",
+        "unknown": "The final price depends on the signed agreement, whether the city pays for reserved beds or only beds people use, and any extra costs."
+      },
+      "status": {
+        "heading": "Has the agreement been approved?",
+        "paragraphs": [
+          "Reports say the November 23 decision was postponed until January 25, 2027. That is a reported date, not a confirmed final vote.",
+          "The research through December 4 does not establish a signed agreement."
+        ]
+      },
+      "booking": {
+        "heading": "Who might be affected?",
+        "paragraphs": [
+          "The proposal describes certain city offenses, including trespassing, theft or property damage over $300, battery and fighting-related disorderly conduct.",
+          "An accusation or arrest does not automatically mean jail time. The final agreement and applicable law determine who can be held."
+        ]
+      }
+    },
+    "paper:canonical-budget-2026": {
+      "edition": "2026-11-09",
+      "title": "Pueblo's 2026 city budget",
+      "summary": [
+        "The city approved $128,202,143 for its General Fund in 2026. The General Fund pays for many everyday city services.",
+        "A budget gives permission to spend money. It does not tell us how much has actually been spent."
+      ]
+    },
+    "paper:county-budget-recovery-2026": {
+      "edition": "2026-11-24",
+      "title": "Pueblo County 2027 budget: can financial recovery preserve essential services?",
+      "summary": [
+        "Pueblo County's preliminary 2027 budget includes about $122.67 million in General Fund resources and $121.40 million in spending.",
+        "It assumes $9.81 million in cuts. If the county achieves only 80% of those cuts, the model shows a $702,000 shortfall.",
+        "These are estimates from the October proposal, not final spending or savings. The proposed opening balance also depends on $22 million in expected asset sales and financing."
+      ]
+    },
+    "paper:project-falcon-2026-11-24": {
+      "edition": "2026-11-24",
+      "title": "Project Falcon — The Autopsy & Second Life",
+      "summary": [
+        "Project Falcon is a proposed industrial development in Pueblo. Earlier reports describe 293 possible jobs, a median wage of $65,350 and an average wage of $80,000.",
+        "City Council was scheduled to consider the project again on November 23. This earlier research does not establish a final agreement, approved incentives or jobs actually created."
+      ]
+    },
+    "paper:pueblo-production-falcon-2026": {
+      "edition": "2026-11-24",
+      "title": "Pueblo production investment and Project Falcon: from recruitment to durable regional value",
+      "summary": [
+        "Four developments illustrate different stages of bringing industry to Pueblo: Little Leaf Farms, Project Falcon, Ecoasis and Driven Plastics.",
+        "A proposal is different from an operating business. Land, financing, utilities and actual hiring must each be considered separately.",
+        "The November 23 agenda lists a proposed $6.17 million Little Leaf appropriation and a proposed nonbinding Falcon agreement. An agenda is not proof that money was paid."
+      ]
+    },
+    "paper:atlas-visual-intelligence-2026-11-24": {
+      "edition": "2026-11-24",
+      "title": "From ants to the universe: an evidence-governed Atlas, digital twin and visual intelligence system",
+      "summary": [
+        "This research explores how maps can help people understand Pueblo's land, services and infrastructure.",
+        "The pilot includes eight example map layers and a fictional water model that runs in a browser.",
+        "It is an experimental learning tool, not an official map, engineering assessment or prediction."
+      ]
+    },
+    "paper:civic-learning-empowerment-2026": {
+      "edition": "2026-11-24",
+      "title": "From information to agency: Q Pueblo's civic learning and empowerment architecture",
+      "summary": [
+        "Public information is more useful when people can understand it and explore their choices.",
+        "This research uses county budgets, jail costs and proposed industrial investment to show how residents can distinguish a plan from a real outcome.",
+        "The learning tools are intended to support personal judgment, not make decisions for people."
+      ]
+    },
+    "paper:aspen-acres": {
+      "edition": "2026-11-25",
+      "title": "Aspen Acres: Beyond the Fire — Major Historical Event and Regional Resilience",
+      "summary": [
+        "This collection follows the Aspen Acres fire and the long process of recovery.",
+        "It contains 94 research packets on households, animals, businesses, infrastructure, public spending and lessons for future disasters.",
+        "Earlier estimates and unanswered questions remain in the record. These learning tools do not replace official emergency directions."
+      ]
+    },
+    "paper:food-water-security-2026": {
+      "edition": "2026-11-25",
+      "title": "Food, water and economic security: can Pueblo sustain its productive capacity?",
+      "summary": [
+        "In 2022, Pueblo County recorded 758 farms and 13,392 irrigated acres.",
+        "Farm product sales were about $52 million, with about $53.3 million in production expenses. Other income helped farms remain positive overall.",
+        "Separate studies model possible economic losses as irrigated land goes out of production. Those estimates are not observed future losses."
+      ]
+    },
+    "paper:pueblo-airport-hangar-2026-11-26": {
+      "edition": "2026-12-07",
+      "title": "Pueblo Memorial Airport: leases, litigation and the future of aviation",
+      "summary": [
+        "The airport research examines hangar leases, public spending and a dispute over the use of airport property.",
+        "The 2026 budget includes $1.70 million in General Fund support. The mayor estimated $312,449 in additional annual hangar rent, about 18% of that support.",
+        "A December 7 agenda lists the veto for discussion. The final legal outcome and actual litigation payments are not established."
+      ]
+    },
+    "paper:contracts-public-assets": {
+      "edition": "2026-11-26",
+      "title": "Contracts & Public Assets: who owns, who pays, what Pueblo receives",
+      "summary": [
+        "Public contracts affect what residents pay for and receive.",
+        "This guide connects research about public property, spending, responsibilities and agreements. It separates promises from payments and completed work.",
+        "It is not a complete inventory of government contracts or property."
+      ]
+    },
+    "paper:regional-information-infrastructure": {
+      "edition": "2026-11-26",
+      "title": "Regional information infrastructure in the AI era: Pueblo as a case study",
+      "summary": [
+        "Communities need reliable local information, not just more places to post it.",
+        "This study explores how local reporting, public records and AI could work together. AI can help find and organize information, but cannot replace missing evidence.",
+        "The proposed approach is research, not an established news service."
+      ]
+    },
+    "paper:library-ai-governed-intelligence": {
+      "edition": "2026-11-26",
+      "title": "Governed intelligence as regional infrastructure: AI literacy, evidence, human authority and practical advancement",
+      "summary": [
+        "Pueblo's library AI initiative offers a way to study how people learn to use AI.",
+        "This paper examines how libraries could support reliable information, practical skills and human decision-making.",
+        "The possible benefits still need testing. Access to an AI tool alone does not prove better results."
+      ]
+    },
+    "paper:regional-information-sovereignty": {
+      "edition": "2026-11-27",
+      "title": "Regional information sovereignty and resilience: measuring Pueblo's information supply chain",
+      "summary": [
+        "Could Pueblo residents still find reliable information if a news outlet or online platform stopped operating?",
+        "This study proposes ways to measure that ability and tests fictional disruptions.",
+        "Pueblo has not received a numerical score because the necessary local measurements are missing."
+      ]
+    },
+    "paper:rrr-answer-first-2026-11-28": {
+      "edition": "2026-11-28",
+      "title": "Rapid Response, Research & Rendering: answer-first civic knowledge infrastructure",
+      "summary": [
+        "QPueblo should provide useful answers before sending readers through more menus.",
+        "A November review found a navigation problem: the Ask Q entrance was not where readers expected it.",
+        "The study proposes shorter paths to existing research, with sources and details available when needed."
+      ]
+    },
+    "paper:pueblo-public-asset-accountability-2026-11-30": {
+      "edition": "2026-12-04",
+      "title": "The cost of public governance: Pueblo County, Pueblo West and Desert Hawk",
+      "summary": [
+        "This research examines how Pueblo County and Pueblo West manage public property and money, including Desert Hawk golf course.",
+        "District financial records show about $7.61 million in golf-course loans and a $457,000 land option at the end of 2025. County records report positive golf operating income in 2024.",
+        "These are different institutions and accounting periods. They do not by themselves show a current loss or wrongdoing."
+      ]
+    },
+    "paper:pueblo-economic-heritage-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "Pueblo economic heritage & public investment",
+      "summary": [
+        "This collection looks at how employers, public investment and local institutions have shaped Pueblo's economy.",
+        "It includes 20 institutional profiles and 42 historical employer announcements.",
+        "Announced jobs and spending commitments are not the same as jobs delivered or money paid."
+      ]
+    },
+    "paper:public-records-access-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "What we know, what is missing, and where to find it",
+      "summary": [
+        "Public records can help explain what governments decided, spent and delivered.",
+        "This guide describes where to find records, how access and fees work, and why some information may be unavailable.",
+        "It reflects the sources available at the stated research date, not a live search."
+      ]
+    },
+    "paper:ecoasis-2026-11-30": {
+      "edition": "2026-12-01",
+      "title": "Ecoasis AgTech Park: agriculture, data centers and Pueblo’s future",
+      "summary": [
+        "Ecoasis is a proposed 272-acre development in south Pueblo that would pair greenhouses with data centers and reuse heat.",
+        "The research examines water, electricity, jobs and possible safeguards. Claims about how the system would work are not verified measurements at the site.",
+        "The December 1 research separates proposed county rules from approval of this individual project."
+      ]
+    },
+    "paper:regional-resource-economy-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "Pueblo’s shared resources: data centers, development and regional income",
+      "summary": [
+        "New developments may share the same water, power, roads, workforce and housing.",
+        "This research connects Ecoasis, other data-center proposals, Little Leaf and Falcon to those shared resources.",
+        "The combined demand and available capacity are not yet established. Connecting the projects does not mean they are affiliated."
+      ]
+    },
+    "paper:cccap-pueblo-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "Colorado child care funding reduction: Pueblo family stability and workforce",
+      "summary": [
+        "Colorado's child care assistance program faces proposed funding cuts that could affect working families.",
+        "The November 19 briefing describes a requested $10.7 million net cut for 2027–28. A separate statewide allocation reduction of $18.3 million applies to 2026–27.",
+        "By October 1, 2026, 14,336 children statewide were on a waiting list or affected by a freeze. Current Pueblo numbers and final funding remain unknown."
+      ]
+    },
+    "paper:mycolorado-cybersecurity-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "myColorado cybersecurity incident: what Pueblo residents need to know",
+      "summary": [
+        "Colorado reported that someone accessed uploaded myColorado documents without permission, affecting about 100,000 users statewide.",
+        "The app was offline in the November 28 update, and notices were expected to begin November 30.",
+        "This dated research does not establish how many Pueblo residents were affected."
+      ]
+    },
+    "paper:pura-finance-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "PURA: urban renewal, public debt and the December 1 meeting",
+      "summary": [
+        "Pueblo Urban Renewal Authority's December 1 meeting packet reports $117.33 million in debt balances, including $82.35 million for EVRAZ.",
+        "The separate audited 2025 bond balance was $124.58 million. The two figures cover different reporting dates and categories.",
+        "Money set aside for specific projects is not necessarily available for other public services."
+      ]
+    },
+    "paper:pueblo-west-finance-october-2026": {
+      "edition": "2026-11-30",
+      "title": "Is Pueblo West spending within its budget?",
+      "summary": [
+        "A Pueblo West District preview reports about $44.55 million in revenue and $41.74 million in spending through October 31.",
+        "The reported difference is $2.81 million. The preview says 45.5% of the $91.7 million adopted budget had been spent.",
+        "These figures have not been audited for this research. The detailed packet and final board action remain unconfirmed."
+      ]
+    },
+    "paper:regional-fiscal-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "Pueblo at a financial crossroads: what we own, what we owe, how we got here, and how we recover as a region",
+      "summary": [
+        "Pueblo's governments face different financial pressures that can affect the same residents.",
+        "This research compares public property, debt, spending and possible recovery across separate institutions.",
+        "The numbers are historical or preliminary, not a combined regional budget or a new audit."
+      ]
+    },
+    "paper:technology-independence-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "Who controls Pueblo’s technology?",
+      "summary": [
+        "A technology purchase should be judged by its full cost and how well it serves people.",
+        "Can the organization still access its records, keep working during a failure and change providers if necessary?",
+        "A low starting price is not enough to answer those questions."
+      ]
+    },
+    "paper:sap-pueblo-2026-11-30": {
+      "edition": "2026-11-30",
+      "title": "SAP in Pueblo and Colorado: who uses it, and what happens when it changes?",
+      "summary": [
+        "SAP software is described at FUJIFILM's Pueblo facility and at the Colorado Department of Transportation.",
+        "Pueblo City and County have separately documented Tyler and Workday systems.",
+        "This research does not establish that a local organization has a RISE with SAP subscription or is unable to change providers."
+      ]
+    },
+    "paper:data-centers-2026-11-30": {
+      "edition": "2026-12-01",
+      "title": "Pueblo at the Crossroads: Data Centers, Industrial Transition and Public Value",
+      "summary": [
+        "Pueblo's industrial transition may create opportunities for data centers and other large electricity users.",
+        "The research examines jobs, electricity, water, costs and effects on existing services.",
+        "Development and rejection both require evidence. The proposed projects' actual benefits and resource needs are not fully established."
+      ]
+    },
+    "paper:regional-drones-2026-12-01": {
+      "edition": "2026-12-01",
+      "title": "Drones across Pueblo County: public value, costs, careers and rights",
+      "summary": [
+        "Drones can support emergency response, agriculture, education and other work.",
+        "The City adopted $348,687 for a 2026 drone-related project and listed about $2.37 million across its 2026–2030 capital plan.",
+        "Those amounts are planned spending, not confirmed payments or total operating costs. The research also examines safety and privacy."
+      ]
+    },
+    "paper:regional-service-continuity-2026-12-01": {
+      "edition": "2026-12-01",
+      "title": "Pueblo regional service continuity: from household needs to system resilience",
+      "summary": [
+        "A family may depend on several services at once, including food, housing, transportation, child care and healthcare.",
+        "A change in one service can make others harder to use. This research examines 18 resource categories and six documented examples.",
+        "Local service capacity and the combined effects on families remain uncertain."
+      ]
+    },
+    "paper:pediatric-medicaid-continuity-2026-12-01": {
+      "edition": "2026-12-01",
+      "title": "Children, disability services and Medicaid: what Pueblo families need to know",
+      "summary": [
+        "Proposed Colorado Medicaid changes may affect services children and people with disabilities depend on.",
+        "The November 18–December 17 public comment period concerns eight programs that provide services outside institutions. April 1, 2027 is a requested start date, not final approval.",
+        "The actual effect depends on the program and the person's approved services. Local enrollment and provider capacity are not established."
+      ]
+    },
+    "paper:regional-resilience-2026-12-01": {
+      "edition": "2026-12-01",
+      "title": "Regional resilience and regeneration: Pueblo's six connected programs",
+      "summary": [
+        "This learning collection looks at how Pueblo can maintain infrastructure, recover from wildfires and conserve water and energy.",
+        "It includes six connected programs and a fictional water example.",
+        "The example does not establish a current water shortage or predict a particular neighborhood's future."
+      ]
+    },
+    "paper:universal-ai-safety-2026-12-03": {
+      "edition": "2026-12-03",
+      "title": "AI safety for every person: living with intelligence without surrendering human agency",
+      "summary": [
+        "AI can affect people even when they do not choose to use it.",
+        "This study explores practical ways to recognize scams, protect privacy, keep human control and find alternatives to AI.",
+        "It is an educational proposal, not a safety certification or an operating protection service."
+      ]
+    },
+    "paper:pueblo-living-heritage-2026-12-03": {
+      "edition": "2026-12-03",
+      "title": "Pueblo living heritage and historical atlas",
+      "summary": [
+        "Historical maps, photographs and records help explain how Pueblo developed.",
+        "This research connects eleven historical subjects and five examples of comparing old records.",
+        "The browser learning tool does not establish property ownership or automatically verify family histories."
+      ]
+    },
+    "paper:advance-pueblo-2026-12-03": {
+      "edition": "2026-12-04",
+      "title": "Advance Pueblo: who develops Pueblo, who pays, and what residents receive",
+      "summary": [
+        "Pueblo changed how it coordinates economic development in 2025–2026.",
+        "This study examines the institutions, public money, ongoing projects and a contract dispute.",
+        "It does not establish the total cost of Advance Pueblo, how many jobs it independently created or the final legal outcome."
+      ]
+    },
+    "paper:county-fiscal-workforce-2026-12-04": {
+      "edition": "2026-12-04",
+      "title": "Pueblo County: debt, layoffs and public safety — how do we recover?",
+      "summary": [
+        "Pueblo County's budget pressures raise questions about debt, staffing and the services residents rely on.",
+        "This research compares earlier financial records with December 3–4 reporting on cuts and workforce changes.",
+        "Proposed cuts and bargaining offers are not money already saved. Final staffing and service effects are not established."
+      ]
+    },
+    "paper:black-hills-energy-2026-12-04": {
+      "edition": "2026-12-04",
+      "title": "Black Hills electricity rates and Pueblo’s energy future",
+      "summary": [
+        "A proposed Black Hills electricity rate change has raised concerns about household bills and Pueblo's energy future.",
+        "The December 4 research compares the rate filing, reported prices and earlier studies of utility ownership.",
+        "It does not establish an approved new rate, an illegal charge or a workable replacement utility."
+      ]
+    },
+    "paper:dignity-after-death-2026-12-04": {
+      "edition": "2026-12-04",
+      "title": "Dignity After Death: Colorado death-care accountability",
+      "summary": [
+        "Families depend on funeral homes, cemeteries and regulators to handle remains respectfully and lawfully.",
+        "This research brings together Colorado death-care cases, public rules, financial questions and family assistance.",
+        "Allegations, court decisions and documented findings are kept separate. This is not an independent audit or legal judgment."
+      ]
+    },
+    "paper:county-money-ledger-2026-12-05": {
+      "edition": "2026-12-05",
+      "title": "Where did Pueblo County's money go, and what are we still paying for?",
+      "summary": [
+        "Pueblo County's 2024 audited records list $264.4 million in outstanding certificates of participation, a type of long-term financing.",
+        "The schedule lists $197.589 million in future interest from 2025 through 2052. These are figures from December 31, 2024, not today's debt balance.",
+        "The preliminary 2027 budget also reports $9.811 million in General Fund cuts. These are proposed reductions, not completed savings."
+      ]
+    },
+    "paper:project-falcon-2026-12-08": {
+      "edition": "2026-12-08",
+      "title": "Project Falcon: What is the price of bringing jobs to Pueblo?",
+      "summary": [
+        "Project Falcon could bring manufacturing jobs to Pueblo, but the public cost and final company commitments remain uncertain.",
+        "The December 8 report compares reported incentives, land, public infrastructure and projected employment.",
+        "A reproduced notice lists December 14 for final consideration. The official agenda, signed agreement and eventual results are not established in this edition."
+      ]
+    },
+    "paper:canonical-half-cent-2026": {
+      "edition": "2026-11-09",
+      "title": "Half-Cent Economic Development Fund: commitments are not cash spent",
+      "summary": [
+        "The city's May 13, 2026 data show about $22.09 million committed to approved economic-development projects and $66.64 million not committed.",
+        "The report lists $88.73 million in total funds. These are dated accounting figures, not a current cash balance."
+      ]
+    },
+    "paper:canonical-csac-2027": {
+      "edition": "2026-11-09",
+      "title": "2027 nonprofit funding: requests versus proposed City support",
+      "summary": [
+        "Forty-six nonprofit organizations requested about $2.2 million in city funding for 2027.",
+        "The proposed city budget includes $490,000 for this program. The final amount and individual awards are not established by the proposal."
+      ]
+    },
+    "paper:canonical-county-priorities-2026": {
+      "edition": "2026-11-09",
+      "title": "Pueblo County commissioners priorities dashboard — August 2026",
+      "summary": [
+        "The county's August 8 dashboard lists 26 initiatives: one complete, 22 underway and three waiting.",
+        "These are the county's reported project statuses, not verified payments or independently measured results."
+      ]
+    },
+    "paper:canonical-city-mill-levy-2026": {
+      "edition": "2026-11-09",
+      "title": "City of Pueblo 2026 property tax mill levy — Ordinance 11074",
+      "summary": [
+        "Pueblo's city property tax rate for the 2026 budget year is 15.633 mills under Ordinance 11074.",
+        "One mill equals $1 per $1,000 of assessed property value. Your total bill also includes other applicable taxes."
+      ]
+    },
+    "paper:canonical-permits-jurisdiction": {
+      "edition": "2026-11-09",
+      "title": "Building permits: location determines the responsible authority",
+      "summary": [
+        "Where a property is located determines which office handles its building permits.",
+        "A Pueblo mailing address does not necessarily mean the property is inside city limits. The city, Town of Boone and unincorporated county have different responsibilities."
+      ]
+    },
+    "paper:canonical-wastewater-2026": {
+      "edition": "2026-11-09",
+      "title": "Arkansas River sewage discharge: repair, water testing and accountability are different questions",
+      "summary": [
+        "The city reported an August sewage discharge into the Arkansas River and described its response in a September 14 statement.",
+        "The state health department has a separate water-testing role. The statement does not establish today's river safety or an independently verified cause."
+      ]
+    },
+    "paper:canonical-housing-pipeline": {
+      "edition": "2026-11-09",
+      "title": "Pueblo housing: permitted, financed, built and occupied are different outcomes",
+      "summary": [
+        "The city reported 320 housing units permitted in 2025.",
+        "A permit is permission to build. It does not prove a home was completed, occupied or affordable. Other housing projects are at different stages."
+      ]
+    },
+    "paper:canonical-aspen-recovery": {
+      "edition": "2026-11-09",
+      "title": "Aspen Acres recovery: a disaster declaration is not the same as individual assistance",
+      "summary": [
+        "The county's October 19 recovery page describes federal disaster assistance for infrastructure and debris work, but individual assistance was denied in part.",
+        "Registering damage with the county is not the same as applying for individual FEMA aid. Later decisions and appeals need checking."
+      ]
+    },
+    "paper:canonical-lime-road-costs": {
+      "edition": "2026-11-09",
+      "title": "Lime Road and St Charles: what a commitment line can—and cannot—tell us",
+      "summary": [
+        "The April 2026 Half-Cent report lists about $7.99 million committed to St Charles public improvements.",
+        "That is not the total cost of all Lime Road work, actual payments or a cost that can be assigned entirely to Project Falcon."
+      ]
+    },
+    "paper:canonical-water-budget-evidence": {
+      "edition": "2026-11-09",
+      "title": "Pueblo Water: a budget, an audit and a household bill answer different questions",
+      "summary": [
+        "Pueblo Water lists a 2026 budget and an independently audited 2025 financial report.",
+        "The budget describes plans, and the audit examines past financial statements. Neither tells us by itself what your current water bill will be."
+      ]
+    },
+    "paper:canonical-records-request": {
+      "edition": "2026-11-09",
+      "title": "Getting the records that could resolve a disputed public-spending claim",
+      "summary": [
+        "A specific request for existing records is more useful than asking a government office to prove or disprove a broad accusation.",
+        "Colorado's public records rules describe access, exceptions and possible fees. The applicable law and office policy determine the process."
+      ]
+    },
+    "paper:canonical-pueblo-flood-history": {
+      "edition": "2026-11-09",
+      "title": "The 1921 Pueblo flood: connecting historical evidence to present resilience",
+      "summary": [
+        "CSU Pueblo preserves photographs, newspapers and other records about the 1921 flood, including later historical material.",
+        "Not all of the material can be freely reused. Historic damage does not tell us the current flood risk of a particular property."
+      ]
+    },
+    "paper:canonical-pueblo-boulevard-agenda": {
+      "edition": "2026-11-10",
+      "title": "Pueblo Boulevard: reconciling the funding listed on the October 26 agenda",
+      "summary": [
+        "The October 26 agenda lists about $2.06 million in proposed funding for road and signal work.",
+        "That equals the proposed $1.66 million contract plus $400,000 set aside for unexpected costs. The agenda does not prove approval, payment or final cost."
+      ]
+    },
+    "paper:canonical-county-budget-2027": {
+      "edition": "2026-11-14",
+      "title": "What does Pueblo County's 2027 budget proposal mean for services?",
+      "summary": [
+        "The county's posted presentation compares a $255.83 million 2026 budget with a $217.28 million 2027 proposal before recommended General Fund cuts.",
+        "That is a $38.55 million difference, about 15%. It is not a final budget or money already saved."
+      ]
+    },
+    "paper:canonical-food-assistance": {
+      "edition": "2026-11-15",
+      "title": "Where can Pueblo households get help with food?",
+      "summary": [
+        "Pueblo has food assistance through prepared meals, grocery programs, food pantries, school meals and senior meal services.",
+        "For urgent or changing needs, call 211 to find available options. Confirm schedules before traveling."
+      ]
+    },
+    "paper:canonical-d60-preschool-2026": {
+      "edition": "2026-11-14",
+      "title": "How can families apply for District 60 preschool in 2026–27?",
+      "summary": [
+        "Families of four-year-olds can apply through Colorado Universal Preschool and District 60 enrollment. Placement depends on available seats.",
+        "The 2026–27 guide says enrollment is direct through the district after April 1 when seats exist. Call Early Childhood at 719-253-6016. Three-year-old programs have different eligibility rules."
+      ]
+    },
+    "paper:canonical-aspen-recovery-costs": {
+      "edition": "2026-11-14",
+      "title": "What has Pueblo County reported about Aspen Acres recovery?",
+      "summary": [
+        "The county's recovery dashboard reports 453 households in temporary lodging, 36 dumpsters and 81 state resource requests.",
+        "Its September 8 records show $321,833.63 in direct county response and recovery costs. These are dated snapshots, not today's total or a final audit."
+      ]
+    }
+  }
+}

@@ -38,7 +38,12 @@ try{
   const card=page.locator('#knowledge-canonical-budget-2026');
   assert.equal(await card.count(),1);
   assert((await card.innerText()).includes('$128,202,143'));
-  if(!await card.locator('details').evaluate(d=>d.open))await card.locator('details summary').click();
+  const depth=card.locator(':scope > details.qp-reading-depth');
+  assert.equal(await depth.count(),1,'Exactly one complete research disclosure');
+  const originalSummary=card.locator(':scope > details.qp-technical-answer');
+  assert.equal(await originalSummary.count(),1,'Original technical summary remains available');
+  assert.equal(await originalSummary.evaluate(d=>d.open),false,'Technical summary starts closed');
+  if(!await depth.evaluate(d=>d.open))await depth.locator(':scope > summary').click();
   assert((await card.locator('.qp-authored-body').innerText()).includes('$43,655,487'));
   const link=await card.locator('a[download]').getAttribute('href');
   const download=await fetch(base+link);
@@ -206,6 +211,16 @@ try{
  assert((await page.locator('#qified-output').inputValue()).includes('319'),'Ask Q automatically supplies research');
  reports.push({rrrBeforePrompt:true,guidedDropdown:true,newsTiles:2,communityContactTiles:6,oneSubmitAnswer:true});
  // Verify the original resident complaint on the actual clean production package.
+ await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What are the costs of the municipal jail agreement?')+'&record='+encodeURIComponent('paper:municipal-jail-2026-11-24'),{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#ask-kos-results .qp-plain-answer'),{},{timeout:20000});
+ const plain=page.locator('#ask-kos-results .qp-plain-answer');
+ assert((await plain.innerText()).includes('$844,902.00'));assert((await plain.innerText()).includes('$913,996.50'));
+ assert.equal(await page.locator('#ask-kos-results .qp-technical-answer').evaluate(d=>d.open),false);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Plain jail answer mobile overflow');
+ await page.goto(base+'/v2/research/municipal-jail-2026-11-24.html',{waitUntil:'domcontentloaded'});
+ assert((await page.locator('#qp-plain-jail-story').innerText()).includes('$821,250.00'));
+ assert.equal(await page.locator('#leadership-evidence-20261204 > details').evaluate(d=>d.open),false);
+
  await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What are the latest dated regional developments?'),{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.querySelector('#ask-kos-results .qp-current-briefs')?.children.length>0);
  assert((await page.locator('#ask-kos-status').innerText()).includes('not a live search'));
