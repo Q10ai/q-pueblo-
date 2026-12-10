@@ -1,0 +1,46 @@
+name: QPueblo shard registry shadow build
+on:
+  push:
+    paths:
+      - 'rebuild/research/2026-12-08-full-estate-completion-queue.json'
+      - 'scripts/shard-registry.mjs'
+      - 'scripts/build-shard-registry.mjs'
+      - 'scripts/maintain-shard-registry.mjs'
+      - 'rebuild/tests/shard-maintenance.test.mjs'
+      - 'rebuild/tests/shard-registry.test.mjs'
+      - '.github/workflows/shard-registry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qp-shard-registry-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test rebuild/tests/shard-registry.test.mjs rebuild/tests/shard-maintenance.test.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/qp-shard-maintenance
+          key: qp-shard-features-v1-${{ github.ref_name }}-${{ hashFiles('scripts/shard-registry.mjs', 'scripts/maintain-shard-registry.mjs') }}-${{ hashFiles('rebuild/research/2026-12-08-full-estate-completion-queue.json') }}
+          restore-keys: |
+            qp-shard-features-v1-${{ github.ref_name }}-${{ hashFiles('scripts/shard-registry.mjs', 'scripts/maintain-shard-registry.mjs') }}-
+      - run: node scripts/build-shard-registry.mjs "$RUNNER_TEMP/qp-shard-registry" "$RUNNER_TEMP/qp-shard-maintenance"
+      - name: Replay unchanged source and verify feature reuse
+        run: node scripts/build-shard-registry.mjs "$RUNNER_TEMP/qp-shard-registry-warm" "$RUNNER_TEMP/qp-shard-maintenance"
+      - name: Assert warm-build feature reuse and unchanged registry bytes
+        run: node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=process.env.RUNNER_TEMP; const a=JSON.parse(fs.readFileSync(p+"/qp-shard-registry/receipt.json")); const b=JSON.parse(fs.readFileSync(p+"/qp-shard-registry-warm/receipt.json")); assert.equal(b.maintenance.rebuilt,0); assert.equal(b.maintenance.reused,b.inventory.records); assert.deepEqual(a.compression.registry,b.compression.registry); assert.deepEqual(a.queries,b.queries);'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qp-shard-registry-shadow
+          path: ${{ runner.temp }}/qp-shard-registry/
+          retention-days: 30
+          if-no-files-found: error
