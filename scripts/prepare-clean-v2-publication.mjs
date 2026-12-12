@@ -12,6 +12,7 @@ import {projectReadableDestinations} from './project-readable-destinations.mjs';
 import {projectEntityNavigation} from './project-entity-navigation.mjs';
 import {projectFreshness} from './project-freshness.mjs';
 import {projectPublicLanguage} from './project-public-language.mjs';
+import {applyEditorialHomepage} from './project-editorial-homepage.mjs';
 // Q Pueblo CLEAN v2-only static release builder and migration verifier.
 // Never deploys. Old release remains an independent rollback artifact.
 // Candidate contains NO legacy public HTML, directories or research database.
@@ -313,6 +314,7 @@ for(const f of fileHashes(path.join(out,'v2')).filter(x=>x.path.endsWith('.html'
 const homepageWatch=JSON.parse(read('v2/now-2027.json'));
 if(JSON.stringify(homepageWatch.items.map(x=>x.id))!==JSON.stringify(homepageWatch.featuredIssueIds))throw Error('Featured order mismatch');
 const projection=projectHomepage(read('v2/index.html'),JSON.parse(read('v2/entry-stories.v1.json')).entries,homepageWatch.items);
+projection.html=applyEditorialHomepage(projection.html,JSON.parse(fs.readFileSync('editorial/homepage.json','utf8')));
 write('v2/tile-keywords.v1.json',JSON.stringify(projection.keywords)+'\n');
 write('v2/index.html',projection.html);
 const original=projection.html;

@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'public/**'
+      - 'editorial/**'
+      - '.pages.yml'
       - 'scripts/**'
       - 'rebuild/**'
       - 'functions/**'
@@ -16,6 +18,8 @@ on:
   pull_request:
     paths:
       - 'public/**'
+      - 'editorial/**'
+      - '.pages.yml'
       - 'scripts/**'
       - 'rebuild/**'
       - 'functions/**'
