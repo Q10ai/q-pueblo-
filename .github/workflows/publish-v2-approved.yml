@@ -116,6 +116,41 @@ jobs:
           node scripts/check-public-exposure.mjs
           test -z "$(find public -type l -print)"
           node scripts/prepare-clean-v2-publication.mjs --approval "../control/$APPROVAL_RECORD" --out "$RUNNER_TEMP/qp-approved"
+      - name: Compare research fingerprints with actual prior public release
+        env:
+          ROLLBACK_SHA: ${{ steps.validate.outputs.rollback_sha }}
+          SOURCE_SHA: ${{ steps.validate.outputs.source_sha }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {compareSnapshots} from './source/scripts/project-research-continuity.mjs';
+          const root=process.env.RUNNER_TEMP;
+          const current=JSON.parse(fs.readFileSync(root+'/qp-approved/v2/research-continuity.v1.json','utf8'));
+          assert.equal(current.sourceCommit,process.env.SOURCE_SHA);
+          let previous=null,baseline='NOT_AVAILABLE';
+          try {
+            const u='https://qpueblo.pages.dev/v2/research-continuity.v1.json?baseline='+process.env.ROLLBACK_SHA;
+            const r=await fetch(u,{redirect:'error',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});
+            if(r.ok&&r.headers.get('content-type')?.includes('json')){
+              const p=await r.json();
+              if(p.schema==='qp.research-continuity.v1'&&p.sourceCommit===process.env.ROLLBACK_SHA&&Array.isArray(p.fingerprints)){previous=p;baseline='EXACT_PRIOR_REVISION';}
+              else baseline='PRIOR_RECEIPT_REVISION_OR_SCHEMA_MISMATCH';
+            } else baseline='PRIOR_RECEIPT_NOT_SERVED';
+          } catch {baseline='PRIOR_RECEIPT_UNAVAILABLE';}
+          const comparison=compareSnapshots(previous,current);
+          const receipt={schema:'qp.research-release-comparison.v1',previousCommit:process.env.ROLLBACK_SHA,currentCommit:process.env.SOURCE_SHA,baseline,comparison,interpretation:'A missing or repeated fingerprint is a review finding, not an instruction to delete, merge or block unrelated useful research.'};
+          fs.mkdirSync(root+'/qp-research-comparison',{recursive:true});
+          fs.writeFileSync(root+'/qp-research-comparison/receipt.json',JSON.stringify(receipt,null,2)+'\n');
+          console.log(JSON.stringify({baseline,state:comparison.state,added:comparison.added?.length,changed:comparison.changed?.length,removed:comparison.removed?.length,unchanged:comparison.unchanged?.length}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qpueblo-research-release-comparison
+          path: ${{ runner.temp }}/qp-research-comparison/
+          if-no-files-found: error
+          retention-days: 60
       - name: Stage the exact reviewed, disabled-by-default KOS public Function
         run: |
           cd source
