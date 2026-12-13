@@ -1,3 +1,4 @@
+import {projectResearchContinuity} from './project-research-continuity.mjs';
 import {projectCivicGovernance} from './project-civic-governance.mjs';
 import {sweepPublicReading} from './sweep-public-reading.mjs';
 import {projectPlainReading} from './project-plain-reading.mjs';
@@ -609,6 +610,7 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
  const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
  write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
 }
+projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=>x.path),sourceCommit:sha,queue:JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'))});
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
