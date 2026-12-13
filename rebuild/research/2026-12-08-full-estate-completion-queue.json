@@ -10042,6 +10042,345 @@
           "nextGate": "Locate original feature, historical records and public business or cultural sources. Distinguish neighborhood history from the separate creativity-hub proposal; cross-link rather than merge unrelated claims. Prepare dated research and public reading edition after review."
         }
       ]
+    },
+    {
+      "edition": "2026-12-12",
+      "scope": "Public-safe topic and subtopic crosswalk from the selected December reconciliation. Homes are existing reading destinations, not confirmation that all evidence is complete. No private correspondence or identities.",
+      "records": [
+        {
+          "intakeId": "QP-IN-20261212-BUDGET",
+          "observed": "2026-12-12",
+          "title": "County budget adoption and service continuity",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "fisc-001",
+            "safe-009"
+          ],
+          "subjects": [
+            "money",
+            "governance",
+            "safety"
+          ],
+          "homeRoutes": [
+            "/v2/research/county-budget-recovery-2026.html",
+            "/v2/research/county-fiscal-workforce-2026-12-04.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Adopted appropriation, recorded vote, actual implementation and service measures"
+        },
+        {
+          "intakeId": "QP-IN-20261212-FALCON",
+          "observed": "2026-12-12",
+          "title": "Falcon, PEDCO, Advance Pueblo and cumulative regional development",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "REG-004",
+            "REG-007",
+            "econ-005"
+          ],
+          "subjects": [
+            "economy",
+            "money",
+            "governance"
+          ],
+          "homeRoutes": [
+            "/v2/research/project-falcon-2026-12-08.html",
+            "/v2/research/advance-pueblo-2026-12-03.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Signed agreements, separate authority, wages, obligations and realized jobs"
+        },
+        {
+          "intakeId": "QP-IN-20261212-ECOASIS",
+          "observed": "2026-12-12",
+          "title": "Ecoasis, county rules and community concerns",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "edu-009"
+          ],
+          "subjects": [
+            "economy",
+            "water",
+            "energy",
+            "environment",
+            "education"
+          ],
+          "homeRoutes": [
+            "/v2/research/ecoasis-2026-11-30.html",
+            "/v2/research/data-centers-2026-11-30.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Original county rule disposition and project-specific design and impacts"
+        },
+        {
+          "intakeId": "QP-IN-20261212-MEDICAID",
+          "observed": "2026-12-12",
+          "title": "Medical Services Board, LTSS and Resource Exchange compliance",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "heal-008",
+            "edu-011"
+          ],
+          "subjects": [
+            "healthcare",
+            "help",
+            "social",
+            "money"
+          ],
+          "homeRoutes": [
+            "/v2/research/pediatric-medicaid-continuity-2026-12-01.html",
+            "/v2/research/regional-service-continuity-2026-12-01.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Official rule disposition, CAP trend records and delivered service outcomes"
+        },
+        {
+          "intakeId": "QP-IN-20261212-DILLON",
+          "observed": "2026-12-12",
+          "title": "Dillon North commercial development and transportation",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "REG-011",
+            "reg-011"
+          ],
+          "subjects": [
+            "infrastructure",
+            "economy",
+            "money"
+          ],
+          "homeRoutes": [
+            "/v2/regional-commerce.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Parcel-specific permits and adopted infrastructure funding"
+        },
+        {
+          "intakeId": "QP-IN-20261212-PUBLIC-WORKS",
+          "observed": "2026-12-12",
+          "title": "Public Works role assignments and administrative continuity",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "REG-074"
+          ],
+          "subjects": [
+            "governance",
+            "infrastructure"
+          ],
+          "homeRoutes": [
+            "/v2/research/advance-pueblo-2026-12-03.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Dated delegation, appointment and authority records"
+        },
+        {
+          "intakeId": "QP-IN-20261212-TRANSITION",
+          "observed": "2026-12-12",
+          "title": "State and local leadership transitions and institutional cooperation",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "safe-009",
+            "work-012"
+          ],
+          "subjects": [
+            "governance",
+            "state-federal",
+            "law"
+          ],
+          "homeRoutes": [
+            "/v2/research/advance-pueblo-2026-12-03.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Official appointments and actual decision authority"
+        },
+        {
+          "intakeId": "QP-IN-20261212-COOPERATION",
+          "observed": "2026-12-12",
+          "title": "Shared consequences and different institutional perspectives",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "REG-004",
+            "REG-007"
+          ],
+          "subjects": [
+            "governance",
+            "solutions",
+            "economy",
+            "kos"
+          ],
+          "homeRoutes": [
+            "/v2/research/regional-resource-economy-2026-11-30.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Document actual interactions without inferring private motives"
+        },
+        {
+          "intakeId": "QP-IN-20261212-AI-RESOURCE",
+          "observed": "2026-12-12",
+          "title": "AI environmental costs and resource comparisons",
+          "kind": "shard",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [],
+          "subjects": [
+            "ai",
+            "energy",
+            "water",
+            "environment"
+          ],
+          "homeRoutes": [
+            "/v2/research/regional-resource-economy-2026-11-30.html",
+            "/v2/research/universal-ai-safety-2026-12-03.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Measured task boundaries, local figures and reproducible assumptions"
+        },
+        {
+          "intakeId": "QP-IN-20261212-ECOASIS-WATER",
+          "observed": "2026-12-12",
+          "title": "Closed-loop cooling, startup fill and greenhouse irrigation",
+          "kind": "splinter",
+          "parentIntakeId": "QP-IN-20261212-ECOASIS",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "edu-009"
+          ],
+          "subjects": [
+            "water"
+          ],
+          "homeRoutes": [
+            "/v2/research/ecoasis-2026-11-30.html",
+            "/v2/research/data-centers-2026-11-30.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Separate measured water withdrawal, consumption, coolant fill and other uses"
+        },
+        {
+          "intakeId": "QP-IN-20261212-ECOASIS-NOISE",
+          "observed": "2026-12-12",
+          "title": "School and residential noise and emissions exposure",
+          "kind": "splinter",
+          "parentIntakeId": "QP-IN-20261212-ECOASIS",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "edu-009"
+          ],
+          "subjects": [
+            "environment"
+          ],
+          "homeRoutes": [
+            "/v2/research/ecoasis-2026-11-30.html",
+            "/v2/research/data-centers-2026-11-30.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Site-specific equipment, distances, baseline and modeled exposure"
+        },
+        {
+          "intakeId": "QP-IN-20261212-FALCON-JOBS",
+          "observed": "2026-12-12",
+          "title": "Job quality, benefits and employment commitments",
+          "kind": "splinter",
+          "parentIntakeId": "QP-IN-20261212-FALCON",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "REG-004",
+            "REG-007",
+            "econ-005"
+          ],
+          "subjects": [
+            "economy"
+          ],
+          "homeRoutes": [
+            "/v2/research/project-falcon-2026-12-08.html",
+            "/v2/research/advance-pueblo-2026-12-03.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Signed terms, job counts, wage distribution and delivered employment"
+        },
+        {
+          "intakeId": "QP-IN-20261212-BUDGET-SHERIFF",
+          "observed": "2026-12-12",
+          "title": "Sheriff workforce, training and service outcomes",
+          "kind": "splinter",
+          "parentIntakeId": "QP-IN-20261212-BUDGET",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "fisc-001",
+            "safe-009"
+          ],
+          "subjects": [
+            "safety"
+          ],
+          "homeRoutes": [
+            "/v2/research/county-budget-recovery-2026.html",
+            "/v2/research/county-fiscal-workforce-2026-12-04.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Training disposition and final staffing and service records"
+        },
+        {
+          "intakeId": "QP-IN-20261212-MEDICAID-CAP",
+          "observed": "2026-12-12",
+          "title": "Resource Exchange corrective-action compliance versus care delivered",
+          "kind": "splinter",
+          "parentIntakeId": "QP-IN-20261212-MEDICAID",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "heal-008",
+            "edu-011"
+          ],
+          "subjects": [
+            "healthcare"
+          ],
+          "homeRoutes": [
+            "/v2/research/pediatric-medicaid-continuity-2026-12-01.html",
+            "/v2/research/regional-service-continuity-2026-12-01.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Official CAP measures, denominators, dates and member-level privacy protections"
+        },
+        {
+          "intakeId": "QP-IN-20261212-COOPERATION-ROLES",
+          "observed": "2026-12-12",
+          "title": "Institutional roles, conflicting perspectives and nonresponse",
+          "kind": "splinter",
+          "parentIntakeId": "QP-IN-20261212-COOPERATION",
+          "status": "PUBLIC_TOPIC_METADATA_REVIEW_REQUIRED",
+          "candidateIssueIds": [
+            "REG-004",
+            "REG-007"
+          ],
+          "subjects": [
+            "governance"
+          ],
+          "homeRoutes": [
+            "/v2/research/regional-resource-economy-2026-11-30.html",
+            "/v2/research/regional-connections-2026-12-12.html"
+          ],
+          "sourceStatus": "Public-safe topic lead reconciled to December 12 reading; not fresh source verification or an independent claim.",
+          "nextGate": "Documented roles and claims, no motive inference"
+        }
+      ]
     }
   ]
 }
