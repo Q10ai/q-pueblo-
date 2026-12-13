@@ -22,7 +22,7 @@ if(cacheDir){
  try{if(fs.existsSync(f)){previous=unpack(fs.readFileSync(f));cacheState='CACHE_LOADED';}}catch{cacheState='CACHE_UNREADABLE_REBUILD';}
 }
 const m=maintainIndex(registry,previous),s=makeSorter(registry,m.featuresById);
-const queries=(queue.intakeAmendments||[]).flatMap(a=>a.records).map(r=>({id:r.intakeId,...s.search({text:r.title,references:[...(r.candidateIssueIds||[]),...(r.relatedRouteCandidates||[]),...(r.homeRoutes||[]),...(r.parentIntakeId?[r.parentIntakeId]:[])],excludeIds:['intake:'+r.intakeId],limit:15})}));
+const queries=(queue.intakeAmendments||[]).flatMap(a=>a.records).map(r=>({id:r.intakeId,...s.search({text:r.title,references:[...(r.candidateIssueIds||[]),...(r.relatedRouteCandidates||[]),...(r.homeRoutes||[]),...(queue.homeAssignments||[]).filter(x=>x.intakeId===r.intakeId).flatMap(x=>x.homeRoutes||[]),...(r.parentIntakeId?[r.parentIntakeId]:[])],excludeIds:['intake:'+r.intakeId],limit:15})}));
 const artifact=pack(registry),index=pack(m.cache);
 assert.deepEqual(unpack(artifact.compressed),registry);
 assert.deepEqual(unpack(index.compressed),m.cache);
