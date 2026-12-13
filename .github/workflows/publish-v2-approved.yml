@@ -122,6 +122,11 @@ jobs:
           SOURCE_SHA: ${{ steps.validate.outputs.source_sha }}
         run: |
           set -euo pipefail
+          if [[ ! -f source/scripts/project-research-continuity.mjs || ! -f "$RUNNER_TEMP/qp-approved/v2/research-continuity.v1.json" ]]; then
+            mkdir -p "$RUNNER_TEMP/qp-research-comparison"
+            printf '%s\n' '{"schema":"qp.research-release-comparison.v1","baseline":"LEGACY_SOURCE_WITHOUT_CONTINUITY_RECEIPT"}' > "$RUNNER_TEMP/qp-research-comparison/receipt.json"
+            exit 0
+          fi
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
@@ -140,10 +145,24 @@ jobs:
             } else baseline='PRIOR_RECEIPT_NOT_SERVED';
           } catch {baseline='PRIOR_RECEIPT_UNAVAILABLE';}
           const comparison=compareSnapshots(previous,current);
-          const receipt={schema:'qp.research-release-comparison.v1',previousCommit:process.env.ROLLBACK_SHA,currentCommit:process.env.SOURCE_SHA,baseline,comparison,interpretation:'A missing or repeated fingerprint is a review finding, not an instruction to delete, merge or block unrelated useful research.'};
+          // The older package manifest may predate research receipts; compare
+          // served file fingerprints separately, without counting release markers.
+          const pack=JSON.parse(fs.readFileSync(root+'/qp-approved/publication-package.json','utf8'));
+          const markers=new Set(['deployment-revision.json','release-manifest.json','clean-migration-readiness.json','v2/research-continuity.v1.json','publication-package.json']);
+          const fromPack=p=>({schema:'qp.research-continuity.v1',fingerprints:p.files.filter(f=>!markers.has(f.path)).map(f=>({id:f.path,sha256:f.sha256}))});
+          let previousPack=null;
+          try{
+            const u='https://qpueblo.pages.dev/publication-package.json?baseline='+process.env.ROLLBACK_SHA;
+            const r=await fetch(u,{redirect:'error',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});
+            if(r.ok&&r.headers.get('content-type')?.includes('json')){
+              const p=await r.json();if(p.commit===process.env.ROLLBACK_SHA&&p.target==='qpueblo'&&Array.isArray(p.files))previousPack=p;
+            }
+          }catch{}
+          const packageComparison=compareSnapshots(previousPack?fromPack(previousPack):null,fromPack(pack));
+          const receipt={schema:'qp.research-release-comparison.v1',previousCommit:process.env.ROLLBACK_SHA,currentCommit:process.env.SOURCE_SHA,baseline,comparison,packageComparison,interpretation:'A missing or repeated fingerprint is a review finding, not an instruction to delete, merge or block unrelated useful research.'};
           fs.mkdirSync(root+'/qp-research-comparison',{recursive:true});
           fs.writeFileSync(root+'/qp-research-comparison/receipt.json',JSON.stringify(receipt,null,2)+'\n');
-          console.log(JSON.stringify({baseline,state:comparison.state,added:comparison.added?.length,changed:comparison.changed?.length,removed:comparison.removed?.length,unchanged:comparison.unchanged?.length}));
+          console.log(JSON.stringify({baseline,state:comparison.state,added:comparison.added?.length,changed:comparison.changed?.length,removed:comparison.removed?.length,unchanged:comparison.unchanged?.length,packageState:packageComparison.state,packageAdded:packageComparison.added?.length,packageChanged:packageComparison.changed?.length,packageRemoved:packageComparison.removed?.length,packageUnchanged:packageComparison.unchanged?.length}));
           JS
       - uses: actions/upload-artifact@v4
         with:
