@@ -15,7 +15,7 @@ export function buildRegistry(queue){
  for(const r of queue.historical||[])add('historical',r.id,r.title,r.domain??'','historical-issue-register',[],r.parent?[r.parent]:[]);
  for(const r of queue.graph||[])add('graph',r.id,r.title,r.category??'','connected-issue-register');
  for(const r of queue.routes||[])add('route',r.route,r.title,r.group??'','preserved-route-register',[],r.canonicalIssueIds??[]);
- for(const a of queue.intakeAmendments||[])for(const r of a.records||[])add('intake',r.intakeId,r.title,r.sourceStatus??'',r.intakeId,r.subjects??[],[...(r.candidateIssueIds??[]),...(r.relatedRouteCandidates??[]),...(r.homeRoutes??[]),...(r.parentIntakeId?[r.parentIntakeId]:[])]);
+ for(const a of queue.intakeAmendments||[])for(const r of a.records||[])add('intake',r.intakeId,r.title,r.sourceStatus??'',r.intakeId,r.subjects??[],[...(r.candidateIssueIds??[]),...(r.relatedRouteCandidates??[]),...(r.homeRoutes??[]),...(queue.homeAssignments??[]).filter(x=>x.intakeId===r.intakeId).flatMap(x=>x.homeRoutes??[]),...(r.parentIntakeId?[r.parentIntakeId]:[])]);
  const map=new Map();for(const r of rows){if(map.has(r.id))throw Error('Duplicate registry identity '+r.id);map.set(r.id,r);}
  return {schema:'qp.shard-registry.projection.v0.1',sourceEdition:queue.asOf,records:[...map.values()].sort((a,b)=>a.id.localeCompare(b.id)),coverage:'Queue topic metadata only; collections overlap, not independent claims or unique investigations.',publicationAuthorized:false};
 }
