@@ -587,6 +587,28 @@ let livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path)
 projectPublicLinks({routes:livePaths,read,write});
 const pdfReceipt=projectShareablePdfs({out,read,write});
 console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
+// December 12 regional connections: add dated public navigation without changing archived source editions.
+{
+ const url='/v2/research/regional-connections-2026-12-12.html';
+ const id='regional-connections-20261212';
+ const card='<section class="section wrap" id="'+id+'"><p class="eyebrow">December 12, 2026 · Developing research</p><h2><a href="'+url+'">What connects Pueblo’s decisions?</a></h2><p>Budget vote, Falcon hearing, data center rules, healthcare, shelter expansion and neighborhood development: see the dates, evidence gaps and shared effects.</p></section>';
+ for(const route of ['index.html','v2/index.html']){
+  const html=read(route),re=/<section\\b[^>]*id="contact-pueblo"[^>]*>/;
+  if(!re.test(html)||html.includes(id))throw Error('December update homepage insertion '+route);
+  write(route,html.replace(re,m=>card+m));
+ }
+ for(const route of ['v2/now.html','v2/library.html','v2/research/ecoasis-2026-11-30.html','v2/research/project-falcon-2026-12-08.html','v2/research/county-budget-recovery-2026.html','v2/research/pediatric-medicaid-continuity-2026-12-01.html']){
+  const html=read(route);
+  if(!html.includes('</main>')||html.includes(id))throw Error('December update crosswalk '+route);
+  write(route,html.replace('</main>',card+'</main>'));
+ }
+ const library=JSON.parse(read('v2/library-index.v1.json'));
+ const entry={id:'route:regional-connections-2026-12-12',title:'What connects Pueblo’s decisions?',url,collections:['pages'],edition:'2026-12-12',editionMeaning:'Selected research and decision update; original sources retain their dates',status:'Developing research; reported decisions and evidence gaps distinguished',recordIds:[],text:'County budget adoption vote December 15; Falcon hearing December 14; Ecoasis and data center rules December 17; Pueblo Shelter groundbreaking December 16; Medicaid, Resource Exchange case management, Dillon Drive, Public Works leadership, state transition, Bessemer heritage, AI energy, institutional cooperation, shared water, schools, public costs and jobs. Dated research and original source links. No final outcomes asserted.'};
+ if(library.documents.some(x=>x.id===entry.id||x.url===url))throw Error('Repeated December update search identity');
+ library.documents.push(entry);
+ const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
+ write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
+}
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
