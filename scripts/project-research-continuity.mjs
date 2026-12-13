@@ -13,6 +13,7 @@ const link=(u,t)=>'<a href="'+esc(u)+'">'+esc(t)+'</a>';
 const base='https://qpueblo.pages.dev';
 export function reconcileHomes(queue,available,library){
  const docs=new Map(library.map(x=>[x.id,x])), records=[],ids=new Set();
+ const assignments=new Map((queue.homeAssignments||[]).map(r=>[r.intakeId,r.homeRoutes]));
  const exists=u=>typeof u==='string'&&u.startsWith('/')&&!u.startsWith('//')&&available.has(new URL(u,base).pathname.slice(1));
  const add=(id,kind,title,explicit=[],fallback=[],parent=null)=>{
   assert(!ids.has(id),'Duplicate continuity identity: '+id);ids.add(id);
@@ -25,7 +26,7 @@ export function reconcileHomes(queue,available,library){
  for(const r of queue.routes||[])add('route:'+r.route,'route',r.title,['/'+r.route]);
  for(const edition of queue.intakeAmendments||[])for(const r of edition.records||[]){
   const candidates=[...(r.relatedRouteCandidates||[]).map(u=>u.startsWith('/')?u:'/'+u),...(r.candidateIssueIds||[]).flatMap(id=>[docs.get('historical:'+id)?.url,docs.get('connected:'+id)?.url].filter(Boolean)),...(r.subjects||[]).map(s=>'/v2/kos/'+s+'.html')];
-  add('intake:'+r.intakeId,r.kind||'shard',r.title,r.homeRoutes||[],candidates,r.parentIntakeId?'intake:'+r.parentIntakeId:null);
+  add('intake:'+r.intakeId,r.kind||'shard',r.title,[...(r.homeRoutes||[]),...(assignments.get(r.intakeId)||[])],candidates,r.parentIntakeId?'intake:'+r.parentIntakeId:null);
  }
  for(const r of records)if(r.parent)assert(ids.has(r.parent),'Missing splinter parent: '+r.id);
  return records;
@@ -51,18 +52,18 @@ export function projectResearchContinuity({stageRoot,read,write,paths,sourceComm
  const pdf=load('v2/pdfs/manifest.json'),pdfs=new Map(pdf.entries.map(e=>[e.id,e]));
  const papersWithoutPdf=papers.filter(p=>!pdfs.has(p.id)).map(p=>p.id);
  const links=new Map();let nonPublicOrPermission=0;
- function source(raw,home){
+ function source(raw,home,title){
   if(typeof raw!=='string'||!/^https:\/\//i.test(raw))return;
   const u=decode(raw), result=policy.classify(u);
   if(result.status==='block'||result.reason==='permission-or-redirect-review'){nonPublicOrPermission++;return;}
   const url=new URL(u);if(url.hostname==='qpueblo.pages.dev')return;
-  if(!links.has(u))links.set(u,{url:u,host:url.hostname,homes:new Set()});
-  links.get(u).homes.add(home);
+  if(!links.has(u))links.set(u,{url:u,host:url.hostname,homes:new Set(),titles:new Set()});
+  links.get(u).homes.add(home);if(typeof title==='string'&&title.trim())links.get(u).titles.add(title.trim());
  }
  // Already public anchors only, plus references in registered public paper editions.
  for(const p of paths.filter(p=>p.endsWith('.html')))for(const m of read(p).matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])([^"']+)\1/gi))source(m[2],'/'+p);
- for(const p of papers)for(const s of p.sources||[])source(s.url,p.url);
- const list=[...links.values()].map(x=>({...x,homes:[...x.homes].sort()})).sort((a,b)=>a.host.localeCompare(b.host)||a.url.localeCompare(b.url));
+ for(const p of papers)for(const s of p.sources||[])source(s.url,p.url,s.title);
+ const list=[...links.values()].map(x=>({...x,homes:[...x.homes].sort(),titles:[...x.titles].sort()})).sort((a,b)=>a.host.localeCompare(b.host)||a.url.localeCompare(b.url));
  const hosts=new Map();for(const s of list){if(!hosts.has(s.host))hosts.set(s.host,[]);hosts.get(s.host).push(s);}
  const duplicates=duplicateGroups(papers), fingerprints=[
   ...papers.map(p=>({id:p.id,sha256:digest(JSON.stringify([p.edition,p.status,p.text,p.sources]))})),
@@ -74,12 +75,13 @@ export function projectResearchContinuity({stageRoot,read,write,paths,sourceComm
  const count=state=>records.filter(r=>r.state===state).length;
  const explicitMissing=records.filter(r=>r.kind==='shard'||r.kind==='splinter').flatMap(r=>r.missing.map(route=>({id:r.id,route})));
  assert.equal(explicitMissing.length,0,'Explicit shard reading home missing from staged release');
- const receipt={schema:'qp.research-continuity.v1',sourceCommit,boundary:'Public repository and staged site only. Homes are navigational; URLs are not freshly checked online. No private intake, factual certification or automatic publication.',counts:{queueRecords:records.length,readingHome:count('READING_HOME_PRESENT'),candidateHome:count('CANDIDATE_HOME_REVIEW'),dormant:count('DORMANT_NO_HOME'),papers:papers.length,pdfs:pdf.entries.length,papersWithoutPdf:papersWithoutPdf.length,sourceLinks:list.length,sourceHosts:hosts.size,nonPublicOrPermissionOccurrences:nonPublicOrPermission,entityCards:(read('v2/who-what.html').match(/data-entity-card\b/g)||[]).length,duplicateTextGroups:duplicates.length},fingerprints,duplicateGroups:duplicates,papersWithoutPdf,homeGaps:records.filter(r=>r.state!=='READING_HOME_PRESENT'||r.missing.length).map(({id,kind,state,missing})=>({id,kind,state,missing})),editionBoundary:'Original dates and source hashes retained; same text or topic does not merge identities. Earlier approved release remains rollback evidence.'};
+ const receipt={schema:'qp.research-continuity.v1',sourceCommit,boundary:'Public repository and staged site only. Homes are navigational; URLs are not freshly checked online. No private intake, factual certification or automatic publication.',counts:{queueRecords:records.length,readingHome:count('READING_HOME_PRESENT'),candidateHome:count('CANDIDATE_HOME_REVIEW'),dormant:count('DORMANT_NO_HOME'),papers:papers.length,pdfs:pdf.entries.length,papersWithoutPdf:papersWithoutPdf.length,sourceLinks:list.length,sourceHosts:hosts.size,nonPublicOrPermissionOccurrences:nonPublicOrPermission,entityCards:(read('v2/who-what.html').match(/data-entity-card\b/g)||[]).length,duplicateTextGroups:duplicates.length},fingerprints,duplicateGroups:duplicates,papersWithoutPdf,homeAssignments:records.map(({id,kind,parent,homes,candidates,state})=>({id,kind,parent,homes,candidates,state})),homeGaps:records.filter(r=>r.state!=='READING_HOME_PRESENT'||r.missing.length).map(({id,kind,state,missing})=>({id,kind,state,missing})),editionBoundary:'Original dates and source hashes retained; same text or topic does not merge identities. Earlier approved release remains rollback evidence.'};
  // The public source directory indexes only navigable public URLs. No restricted queue text.
- const rows=[...hosts].map(([host,items])=>'<details><summary>'+esc(host)+' ('+items.length+' links)</summary><ul>'+items.map(s=>'<li>'+link(s.url,new URL(s.url).pathname==='/'?host:new URL(s.url).pathname.slice(0,180))+'<p class="micro">Used in '+s.homes.length+' public reading locations'+(s.homes.find(h=>available.has(new URL(h,base).pathname.slice(1)))?' · '+link(s.homes.find(h=>available.has(new URL(h,base).pathname.slice(1))),'Open a related reading'):'')+'</p></li>').join('')+'</ul></details>').join('');
+ const rows=[...hosts].map(([host,items])=>'<details><summary>'+esc(host)+' ('+items.length+' links)</summary><ul>'+items.map(s=>'<li>'+link(s.url,s.titles[0]||(new URL(s.url).pathname==='/'?host:new URL(s.url).pathname.slice(0,180)))+'<p class="micro">Used in '+s.homes.length+' public reading locations'+(s.homes.find(h=>available.has(new URL(h,base).pathname.slice(1)))?' · '+link(s.homes.find(h=>available.has(new URL(h,base).pathname.slice(1))),'Open a related reading'):'')+'</p></li>').join('')+'</ul></details>').join('');
  const url='/v2/research-sources.html',title='Research sources and connections';
  const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | Q Pueblo</title><link rel="stylesheet" href="/v2/site.css"><script defer src="/v2/public-link-policy.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site"><div class="wrap nav-inner"><a class="brand" href="/">Q Pueblo</a><nav aria-label="Navigation">'+link('/','Home')+' · '+link('/v2/library.html','Research library')+' · '+link('/v2/who-what.html','Organizations')+'</nav></div></header><main id="main" class="wrap story-shell"><h1>'+title+'</h1><p>Find the original public links used in Q Pueblo research, grouped by website. A listed link is not an endorsement or proof that its information is current. External sites may change or require access.</p><p>'+list.length+' distinct source and resource URLs across '+hosts.size+' websites. '+receipt.counts.entityCards+' dated organization and stakeholder entries. '+papers.length+' registered research editions; '+pdf.entries.length+' PDF editions. These are overlapping collections, not a count of unique investigations.</p><p>'+link('/v2/who-what.html','Explore people, organizations and projects')+' · '+link('/v2/pdfs/index.html','Browse research PDFs')+' · '+link('/v2/records-access.html','Understand evidence gaps')+'</p><h2>Browse original public websites</h2>'+rows+'<p>Excluded navigation destinations are not added here. Original research and evidence dates are preserved; this directory does not perform live external link checks.</p></main></body></html>\n';
  write(url.slice(1),projectLinks(html).html);
+ write('v2/research-sources.v1.json',JSON.stringify({schema:'qp.public-research-sources.v1',boundary:'Public navigation URLs; original availability and authority not freshly verified.',sources:list},null,2)+'\n');
  const card='<section class="section wrap" id="research-source-directory"><h2>Sources, people and research</h2><p>'+link(url,'Browse the original public links')+' · '+link('/v2/who-what.html','People, organizations and projects')+' · '+link('/v2/pdfs/index.html','Research PDFs')+'</p></section>';
  for(const route of ['index.html','v2/index.html','v2/library.html','v2/who-what.html']){
   const h=read(route);assert(!h.includes('id="research-source-directory"'));
