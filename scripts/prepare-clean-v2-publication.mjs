@@ -593,7 +593,7 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
  const id='regional-connections-20261212';
  const card='<section class="section wrap" id="'+id+'"><p class="eyebrow">December 12, 2026 · Developing research</p><h2><a href="'+url+'">What connects Pueblo’s decisions?</a></h2><p>Budget vote, Falcon hearing, data center rules, healthcare, shelter expansion and neighborhood development: see the dates, evidence gaps and shared effects.</p></section>';
  for(const route of ['index.html','v2/index.html']){
-  const html=read(route),re=/<section\\b[^>]*id="contact-pueblo"[^>]*>/;
+  const html=read(route),re=/<section\b[^>]*id="contact-pueblo"[^>]*>/;
   if(!re.test(html)||html.includes(id))throw Error('December update homepage insertion '+route);
   write(route,html.replace(re,m=>card+m));
  }
