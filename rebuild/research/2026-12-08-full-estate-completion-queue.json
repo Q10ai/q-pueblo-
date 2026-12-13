@@ -10382,5 +10382,25 @@
         }
       ]
     }
+  ],
+  "homeAssignments": [
+    {
+      "intakeId": "QP-IN-20261209-SHELTER-EXPANSION",
+      "assignedAt": "2026-12-12",
+      "homeRoutes": [
+        "/v2/research/regional-connections-2026-12-12.html#topic-5",
+        "/v2/research/regional-service-continuity-2026-12-01.html"
+      ],
+      "boundary": "Dated public update and service research destinations; standalone shelter amendment remains open."
+    },
+    {
+      "intakeId": "QP-IN-20261209-BESSEMER-HERITAGE",
+      "assignedAt": "2026-12-12",
+      "homeRoutes": [
+        "/v2/research/regional-connections-2026-12-12.html#topic-9",
+        "/v2/research/pueblo-living-heritage-2026-12-03.html"
+      ],
+      "boundary": "Dated neighborhood-history lead; do not merge with the separate Creativity Hub project."
+    }
   ]
 }
