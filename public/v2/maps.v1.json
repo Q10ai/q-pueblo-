@@ -694,7 +694,7 @@
       {
         "id": "emergency",
         "name": "Hazard maps and current conditions",
-        "description": "Open official maps for floods, weather, fire and roads. Check timestamps and follow local authorities. Q Pueblo does not issue warnings or safe-route instructions. Call 911 for immediate danger in the United States.",
+        "description": "Open official maps for floods, weather, fire and roads. Check timestamps and follow local authorities. Q Pueblo does not issue warnings or safe-route instructions. For immediate danger in the United States, call 911.",
         "sources": [
           {
             "name": "Pueblo Emergency Status Board",
