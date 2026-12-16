@@ -12,3 +12,5 @@ One intake, one source-linked edition, one publication path. The public explorer
 ```
 ## Actual implementation boundary
 Intake script is a local operator tool, not an authenticated public submission endpoint or automatic external crawler. No new autonomous publication or production AI execution. GLEAN/KOS/QIFY semantic reconciliation, source polling and queue processing remain human/operator-driven until their interfaces and review gates are implemented and validated. Live site relevance requires real new source records, not just refreshed timestamps. The December 16 reconciliation register identifies recent work to recover.
+
+**Privacy:** the repository may be publicly accessible. Only non-sensitive, publication-safe metadata belongs in committed queues; private or identifying evidence must remain in separately authorized restricted storage. A local receipt is not consent to commit or publish its contents.
