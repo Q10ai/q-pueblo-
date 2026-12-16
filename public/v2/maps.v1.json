@@ -183,8 +183,8 @@
     "groups": [
       {
         "id": "micro",
-        "name": "Life at small scales",
-        "description": "Ants, insects, plants, soil organisms and ecological observations; records are sampled, not exhaustive.",
+        "name": "Tiny worlds: soil, insects, microbes and cells",
+        "description": "What lives in a drop of water, in the soil or inside a leaf? Explore recorded wildlife, soil maps, microscope images and the building blocks of life. Some sources cover Pueblo; others are worldwide learning collections.",
         "sources": [
           {
             "name": "AntWeb",
@@ -206,6 +206,54 @@
             "name": "Colorado wildlife GIS",
             "url": "https://cpw.state.co.us/maps-and-gis",
             "purpose": "Wildlife and habitat datasets",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "iNaturalist — find living things",
+            "url": "https://www.inaturalist.org/observations",
+            "purpose": "Find photos and recorded sightings of insects, fungi, wildflowers and other life. Search Pueblo; not every species has been recorded.",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "USDA soil maps",
+            "url": "https://websoilsurvey.nrcs.usda.gov/app/",
+            "purpose": "Choose an area around Pueblo and see what soil surveys say about the ground beneath it.",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Microbe sample map",
+            "url": "https://data.microbiomedata.org/",
+            "purpose": "Find environmental microbe studies and sample locations. A global research map, not a survey of every Pueblo backyard.",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Virtual Microscope — rocks and minerals",
+            "url": "https://www.virtualmicroscope.org/explore/map",
+            "purpose": "Find rock samples by place and explore what minerals look like under a microscope.",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Human Reference Atlas — inside the body",
+            "url": "https://apps.humanatlas.io/",
+            "purpose": "Explore organs, tissues and cells in three dimensions. General human anatomy, not local patient data.",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "Protein Data Bank — molecular shapes",
+            "url": "https://www.rcsb.org/docs/exploring-a-3d-structure/overview",
+            "purpose": "Discover how scientists view proteins in three dimensions. Models and measured structures are identified by the source.",
             "access": "external-link-only",
             "freshness": "check-provider",
             "redistribution": "not-assessed"
@@ -645,8 +693,8 @@
       },
       {
         "id": "emergency",
-        "name": "Official emergency information and preparedness",
-        "description": "For current instructions use local emergency authorities directly. This directory neither issues alerts nor confirms current conditions. Call 911 for immediate danger in the United States.",
+        "name": "Hazard maps and current conditions",
+        "description": "Open official maps for floods, weather, fire and roads. Check timestamps and follow local authorities. Q Pueblo does not issue warnings or safe-route instructions. Call 911 for immediate danger in the United States.",
         "sources": [
           {
             "name": "Pueblo Emergency Status Board",
@@ -700,6 +748,22 @@
             "name": "COtrip",
             "url": "https://www.cotrip.org/",
             "purpose": "Official transportation conditions",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NOAA river and flood information",
+            "url": "https://water.noaa.gov/",
+            "purpose": "See available river observations and forecasts; check the timestamp and local warnings.",
+            "access": "external-link-only",
+            "freshness": "check-provider",
+            "redistribution": "not-assessed"
+          },
+          {
+            "name": "NASA and US Forest Service fire map",
+            "url": "https://firms.modaps.eosdis.nasa.gov/usfs/map/index.html",
+            "purpose": "Explore satellite heat detections. These are not confirmed fire boundaries or evacuation routes.",
             "access": "external-link-only",
             "freshness": "check-provider",
             "redistribution": "not-assessed"
