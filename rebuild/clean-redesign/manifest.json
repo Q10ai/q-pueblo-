@@ -1,0 +1,100 @@
+{
+  "source": "6fde87abb46f694160eec9848d693a3e2fa6699c",
+  "liveSource": "dfd0037afe2dcdbb278c3d92def1638858fbaa8d",
+  "releaseRun": 49712944011,
+  "readbackArtifact": 16960132776,
+  "readbackDigest": "sha256:daaa1ee31aff4f760b220208975b695d62b87f2d7747830aed9d8fe493ea7663",
+  "recovery": "recovery/2026-12-16-before-pueblo-redesign",
+  "groups": [
+    [
+      "Money & decisions",
+      "Follow public spending, government and accountability.",
+      [
+        "money",
+        "governance",
+        "law",
+        "state-federal",
+        "media",
+        "solutions"
+      ]
+    ],
+    [
+      "People & everyday life",
+      "Find services, schools, healthcare and community resources.",
+      [
+        "help",
+        "healthcare",
+        "housing",
+        "social",
+        "education",
+        "safety"
+      ]
+    ],
+    [
+      "Jobs & development",
+      "Local industry, public projects, transport and agriculture.",
+      [
+        "economy",
+        "infrastructure",
+        "agriculture"
+      ]
+    ],
+    [
+      "Water, energy & land",
+      "The resources Pueblo depends on.",
+      [
+        "water",
+        "energy",
+        "environment"
+      ]
+    ],
+    [
+      "Places, history & culture",
+      "Explore our communities, arts, history and recreation.",
+      [
+        "places",
+        "history",
+        "culture",
+        "recreation"
+      ]
+    ],
+    [
+      "AI & the future",
+      "Learn about AI, rights and new technology.",
+      [
+        "ai",
+        "ai-rights",
+        "kos"
+      ]
+    ]
+  ],
+  "subjects": [
+    "governance",
+    "ai",
+    "money",
+    "water",
+    "energy",
+    "help",
+    "economy",
+    "housing",
+    "healthcare",
+    "social",
+    "education",
+    "safety",
+    "law",
+    "infrastructure",
+    "agriculture",
+    "environment",
+    "state-federal",
+    "recreation",
+    "culture",
+    "history",
+    "places",
+    "media",
+    "solutions",
+    "ai-rights",
+    "kos"
+  ],
+  "checks": 152,
+  "scope": "Static reference: canonical subject routes checked from pinned directory, existing Atlas anchors, heading and link patterns. No browser, full CI, content rewrite or deployment."
+}
