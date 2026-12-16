@@ -31,7 +31,7 @@ const paperRoutes=papers.papers.map(p=>{
 });
 assert.equal(new Set(paperRoutes).size,paperRoutes.length);
 const kRoutes=['kos/index.html','kos/sources.html','kos/ask.html',...k.entries.map(e=>'kos/'+e.slug+'.html')];
-assert.deepEqual(v2Routes,[...new Set(['index.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','maps.html','governance-lab.html','governance-research.html','fiscal-recovery-2026-11-28.html','ll-infrastructure-financing.html','rye-mountain-park.html','made-in-pueblo.html','community-resources.html','cultural-atlas.html','everyday-resources.html','regional-commerce.html','research/south-pueblo-traffic-2026.html','research/news-media-information-infrastructure.html','research/public-asset-intelligence-2026-12-04.html','research/authorization-integrity-2026-12-04.html','research/pueblo-prohibition-history-2026-12-04.html','research/bessemer-creativity-hub.html','research/master-compendium-2026-12-08.html','research/regional-connections-2026-12-12.html','semantic-learning/index.html','leap.html',...paperRoutes,...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
+assert.deepEqual(v2Routes,[...new Set(['index.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','maps.html','governance-lab.html','governance-research.html','fiscal-recovery-2026-11-28.html','ll-infrastructure-financing.html','rye-mountain-park.html','made-in-pueblo.html','community-resources.html','cultural-atlas.html','everyday-resources.html','regional-commerce.html','research/south-pueblo-traffic-2026.html','research/news-media-information-infrastructure.html','research/public-asset-intelligence-2026-12-04.html','research/authorization-integrity-2026-12-04.html','research/pueblo-prohibition-history-2026-12-04.html','research/bessemer-creativity-hub.html','research/master-compendium-2026-12-08.html','research/regional-connections-2026-12-12.html','research/county-fiscal-accountability-2026-12-15.html','semantic-learning/index.html','leap.html',...paperRoutes,...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
 assert.deepEqual(inv.rows.map(r=>r.route).sort(),actual,'Inventory must cover every HTML route exactly once');
 assert.equal(inv.counts.htmlRoutes,actual.length);
 const canonical=json(inv.registers.canonical).reports,living=json(inv.registers.living).rows,graph=json(inv.registers.connected),historical=json(inv.registers.historical),cross=json(inv.registers.identityCrosswalk),nav=json(inv.registers.priorities);
@@ -43,3 +43,16 @@ for(const g of inv.groups){if(nav.groups.some(n=>n.id===g.id)){assert.deepEqual(
 for(const p of ['index.html','living-research.html','priorities.html','governance-entities.html','learn-pueblo.html','twin.html'])assert(read(p).includes('href="site-inventory.html"'),p);
 assert(read('sitemap.xml').includes('/site-inventory</loc>'));
 console.log('PASS exact site route inventory, distinct register counts, topic associations and integrated directory links');
+
+const county=json('v2/data/county-fiscal-accountability-2026-12-15.json');
+assert.equal(county.status,'ADOPTED_DOCUMENT_LISTED_FINAL_RECONCILIATION_OPEN');
+assert.equal(county.departments.length,22);
+assert.equal(new Set(county.departments.map(d=>d.name)).size,22);
+for(const d of county.departments){assert.equal(d.changeFrom2026,d.hearing2027-d.budget2026);assert.equal(d.changePct,d.changeFrom2026/d.budget2026*100);}
+for(const k of ['actual2025','budget2026','starting2027','hearing2027'])assert.ok(Math.abs(county.departments.reduce((s,d)=>s+d[k],0)-county.reportedTotal[k])<=2,'County source table total difference '+k);
+assert.equal(county.workforce.reductionInForce+county.workforce.otherSeparations+county.workforce.reducedHours+county.workforce.retirements,county.workforce.affected);
+assert.equal(county.fiscal.jailScheduled+county.fiscal.otherScheduled,county.fiscal.scheduledThrough2056);
+assert.ok(county.openDecisions.every(d=>d.outcome===null));
+for(const ext of ['html','txt'])assert.ok(existsSync('public/v2/research/county-fiscal-accountability-2026-12-15.'+ext));
+assert.ok(existsSync('public/v2/data/county-fiscal-accountability-2026-12-15.csv'));
+console.log('PASS county fiscal accountability dated source and arithmetic checks; not factual certification');
