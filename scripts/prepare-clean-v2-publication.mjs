@@ -610,6 +610,22 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
  const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
  write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
 }
+// December 15 county budget evidence edition: connect existing research without rewriting history.
+{
+ const url="/v2/research/county-fiscal-accountability-2026-12-15.html", title="Pueblo County 2027: who bears the budget cuts, and how do we recover?";
+ const card='<section aria-label="County fiscal accountability"><h2>December 15 county budget update</h2><p>The official directory now lists the adopted budget; final appropriations still need reconciliation. Compare leadership costs, workforce impacts, debt and service continuity.</p><p><a href="'+url+'">Read the county accountability report and data</a></p></section>';
+ for(const route of ['v2/research/county-fiscal-workforce-2026-12-04.html','v2/research/county-money-ledger-2026-12-05.html','v2/research/county-budget-recovery-2026.html','v2/now.html','v2/kos/money.html','v2/kos/governance.html','v2/library.html','pueblo-2027-transition.html']){
+  if(!fs.existsSync(path.join(out,route)))throw Error('County fiscal crosswalk missing '+route);
+  const h=read(route);if(!h.includes('</main>')||h.includes('href="'+url+'"'))throw Error('County fiscal crosswalk invalid '+route);
+  write(route,h.replace('</main>',card+'</main>'));
+ }
+ const library=JSON.parse(read('v2/library-index.v1.json'));
+ const entry={id:'route:county-fiscal-accountability-2026-12-15',title,url,collections:['pages','living'],edition:'2026-12-15',editionMeaning:'Dated county budget hearing and adopted document listing',status:'Adopted document listed; final figures and vote reconciliation open',recordIds:[],text:read("v2/research/county-fiscal-accountability-2026-12-15.txt")};
+ if(library.documents.some(d=>d.id===entry.id||d.url===url))throw Error('Duplicate county accountability reading');
+ library.documents.push(entry);
+ for(const c of library.collections)if(['pages','living'].includes(c.id))c.count=library.documents.filter(d=>d.collections?.includes(c.id)).length;
+ write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
+}
 projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=>x.path),sourceCommit:sha,queue:JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'))});
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');

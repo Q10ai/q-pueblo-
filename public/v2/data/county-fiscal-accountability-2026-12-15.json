@@ -1,0 +1,405 @@
+{
+  "schema": "qp.county-fiscal-accountability.v1",
+  "id": "QP-FISCAL-COUNTY-2027-20261215",
+  "edition": "2026-12-15",
+  "jurisdiction": "Pueblo County, Colorado",
+  "status": "ADOPTED_DOCUMENT_LISTED_FINAL_RECONCILIATION_OPEN",
+  "scope": "Dated public evidence, not an audit, payroll ledger or verified roll call. December 10 hearing tables are not certified December 15 appropriations.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "County 2027 budget directory — adopted PDF listed",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "status": "directory inspected 2026-12-15"
+    },
+    {
+      "id": "S2",
+      "title": "County December 10 hearing presentation (45 PDF pages)",
+      "url": "https://county.pueblo.org/sites/default/files/2026-12/FINAL%20Pueblo%20County%202027%20Budget%20Hearing.pdf",
+      "status": "text inspected; pages 5, 18, 29, 32 and 36 visually checked"
+    },
+    {
+      "id": "S3",
+      "title": "Adopted budget PDF",
+      "url": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%202027%20Adopted%20Budget.pdf",
+      "status": "listed; document retrieval failed; not reconciled"
+    },
+    {
+      "id": "S4",
+      "title": "Colorado Constitution Article XIV section 15",
+      "url": "https://codes.findlaw.com/co/colorado-constitution-of-1876/co-const-art-xiv-sect-15/",
+      "status": "text inspected"
+    },
+    {
+      "id": "S5",
+      "title": "Colorado Legislative Council Staff salary schedules for 2026–27 terms",
+      "url": "https://content.leg.colorado.gov/publications/2026-and-2027-salaries-elected-county-officials",
+      "status": "listing and indexed salary table reviewed"
+    },
+    {
+      "id": "S6",
+      "title": "Colorado county officer salary statute §30-2-102 (2025 edition)",
+      "url": "https://law.justia.com/codes/colorado/title-30/compensation-fees/article-2/section-30-2-102/",
+      "status": "legal reference; check latest amendments"
+    },
+    {
+      "id": "S7",
+      "title": "KOAA December 15 budget approval report",
+      "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-commissioners-approve-2027-budget-after-months-of-debate-over-8-5m-shortfall",
+      "status": "headline in reader-supplied screenshot; article inaccessible; not a roll-call record"
+    },
+    {
+      "id": "S8",
+      "title": "KOAA December 10 postponement report",
+      "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-commissioners-delay-2027-budget-vote-as-layoffs-begin-amid-8-5-million-shortfall",
+      "status": "indexed report reviewed"
+    },
+    {
+      "id": "S9",
+      "title": "December 11 reporting on unresolved appropriations",
+      "url": "https://www.aol.com/articles/pueblo-county-cut-nearly-50-103120000.html",
+      "status": "indexed report reviewed; not final votes"
+    },
+    {
+      "id": "S10",
+      "title": "County historical salary publications",
+      "url": "https://county.pueblo.org/budget-and-finance-department/pueblo-county-salaries",
+      "status": "records lead; individual 2027 payroll not verified"
+    }
+  ],
+  "departmentSource": {
+    "source": "S2",
+    "pdfPage": 29,
+    "units": "USD",
+    "hearing2027": "column labeled FY27 Adopted Budget in the December 10 hearing deck; not final resolution readback"
+  },
+  "departments": [
+    {
+      "name": "Administrative Operations",
+      "actual2025": 5577547,
+      "budget2026": 5958527,
+      "starting2027": 5207789,
+      "hearing2027": 3580413,
+      "changeFrom2026": -2378114,
+      "changePct": -39.911105546723206
+    },
+    {
+      "name": "Assessor",
+      "actual2025": 2732307,
+      "budget2026": 2474433,
+      "starting2027": 2486182,
+      "hearing2027": 2165849,
+      "changeFrom2026": -308584,
+      "changePct": -12.470897373256824
+    },
+    {
+      "name": "Budget & Finance",
+      "actual2025": 1856385,
+      "budget2026": 1808091,
+      "starting2027": 1728617,
+      "hearing2027": 1556317,
+      "changeFrom2026": -251774,
+      "changePct": -13.92485223365417
+    },
+    {
+      "name": "Clerk",
+      "actual2025": 6010174,
+      "budget2026": 6203677,
+      "starting2027": 5878742,
+      "hearing2027": 5468549,
+      "changeFrom2026": -735128,
+      "changePct": -11.849875485135671
+    },
+    {
+      "name": "Correctional Services",
+      "actual2025": 4349943,
+      "budget2026": 4231265,
+      "starting2027": 4132398,
+      "hearing2027": 4123583,
+      "changeFrom2026": -107682,
+      "changePct": -2.544912691594594
+    },
+    {
+      "name": "County Attorney",
+      "actual2025": 2173918,
+      "budget2026": 1946369,
+      "starting2027": 1579509,
+      "hearing2027": 1395739,
+      "changeFrom2026": -550630,
+      "changePct": -28.290113539621725
+    },
+    {
+      "name": "County Commissioners",
+      "actual2025": 1256063,
+      "budget2026": 990546,
+      "starting2027": 1009500,
+      "hearing2027": 938502,
+      "changeFrom2026": -52044,
+      "changePct": -5.25407199665639
+    },
+    {
+      "name": "County Coroner",
+      "actual2025": 1698309,
+      "budget2026": 1779010,
+      "starting2027": 1829630,
+      "hearing2027": 1373536,
+      "changeFrom2026": -405474,
+      "changePct": -22.792114715487827
+    },
+    {
+      "name": "County Surveyor",
+      "actual2025": 9858,
+      "budget2026": 10647,
+      "starting2027": 10630,
+      "hearing2027": 9226,
+      "changeFrom2026": -1421,
+      "changePct": -13.346482577251809
+    },
+    {
+      "name": "CSU Extension",
+      "actual2025": 1161699,
+      "budget2026": 1350722,
+      "starting2027": 1169198,
+      "hearing2027": 1240410,
+      "changeFrom2026": -110312,
+      "changePct": -8.166891484702257
+    },
+    {
+      "name": "District Attorney",
+      "actual2025": 6767954,
+      "budget2026": 6678478,
+      "starting2027": 6416258,
+      "hearing2027": 5751222,
+      "changeFrom2026": -927256,
+      "changePct": -13.884241289707026
+    },
+    {
+      "name": "Facilities",
+      "actual2025": 6239441,
+      "budget2026": 5881249,
+      "starting2027": 6734551,
+      "hearing2027": 5904951,
+      "changeFrom2026": 23702,
+      "changePct": 0.4030096328177909
+    },
+    {
+      "name": "Fleet",
+      "actual2025": 3930824,
+      "budget2026": 1618425,
+      "starting2027": 1719350,
+      "hearing2027": 1659015,
+      "changeFrom2026": 40590,
+      "changePct": 2.507993882941749
+    },
+    {
+      "name": "Human Resources",
+      "actual2025": 1992666,
+      "budget2026": 1743258,
+      "starting2027": 2104557,
+      "hearing2027": 1698900,
+      "changeFrom2026": -44358,
+      "changePct": -2.5445459019835273
+    },
+    {
+      "name": "IT",
+      "actual2025": 6960996,
+      "budget2026": 5839491,
+      "starting2027": 6206050,
+      "hearing2027": 5649823,
+      "changeFrom2026": -189668,
+      "changePct": -3.248022815687189
+    },
+    {
+      "name": "Other Administration",
+      "actual2025": 55632937,
+      "budget2026": 20857700,
+      "starting2027": 25079618,
+      "hearing2027": 27209021,
+      "changeFrom2026": 6351321,
+      "changePct": 30.45072563130163
+    },
+    {
+      "name": "Parks",
+      "actual2025": 2390206,
+      "budget2026": 14049905,
+      "starting2027": 2294735,
+      "hearing2027": 1950786,
+      "changeFrom2026": -12099119,
+      "changePct": -86.11530825297396
+    },
+    {
+      "name": "Planning & Development",
+      "actual2025": 2778517,
+      "budget2026": 3684159,
+      "starting2027": 3914045,
+      "hearing2027": 3507570,
+      "changeFrom2026": -176589,
+      "changePct": -4.793197036284265
+    },
+    {
+      "name": "Public Relations",
+      "actual2025": 192188,
+      "budget2026": 34100,
+      "starting2027": 148240,
+      "hearing2027": 141828,
+      "changeFrom2026": 107728,
+      "changePct": 315.91788856304987
+    },
+    {
+      "name": "Sheriff",
+      "actual2025": 46083669,
+      "budget2026": 49793369,
+      "starting2027": 46331410,
+      "hearing2027": 41563677,
+      "changeFrom2026": -8229692,
+      "changePct": -16.527686648396898
+    },
+    {
+      "name": "Treasurer",
+      "actual2025": 2785871,
+      "budget2026": 1931286,
+      "starting2027": 2059326,
+      "hearing2027": 1756108,
+      "changeFrom2026": -175178,
+      "changePct": -9.070536419774182
+    },
+    {
+      "name": "Utilities",
+      "actual2025": 2712846,
+      "budget2026": 3172974,
+      "starting2027": 3172974,
+      "hearing2027": 3172974,
+      "changeFrom2026": 0,
+      "changePct": 0
+    }
+  ],
+  "reportedTotal": {
+    "actual2025": 165294316,
+    "budget2026": 142037680,
+    "starting2027": 131213309,
+    "hearing2027": 121817999
+  },
+  "fiscal": {
+    "source": "S2",
+    "initialGap": 8550000,
+    "operatingCuts": 9810000,
+    "total2026": 255810000,
+    "proposedTotal2027": 206990000,
+    "principal": 294600000,
+    "scheduledThrough2056": 510700000,
+    "jailScheduled": 302600000,
+    "otherScheduled": 208100000,
+    "hearingRevenue": 124323083,
+    "hearingExpenses": 121817999,
+    "endingBudgetaryBalance": 2779131,
+    "stabilizationReserveContribution": 1264763,
+    "availableFundBalance": 1514368,
+    "closingSlideSurplus": 1860000,
+    "closingSlideReserveTargetPct": 10,
+    "closingSlideReserveTargetYear": 2031
+  },
+  "personnel": {
+    "source": "S2",
+    "pdfPage": 32,
+    "commissionersOffice": {
+      "fte": 6,
+      "salaries": 691421,
+      "healthInsurance": 68688,
+      "fica": 52894,
+      "reportedTotal": 813002
+    },
+    "countywideFte": 1146,
+    "countywideReportedTotal": 90486651
+  },
+  "workforce": {
+    "source": "S2",
+    "asOf": "2026-12-09",
+    "affected": 108,
+    "reductionInForce": 73,
+    "otherSeparations": 14,
+    "reducedHours": 6,
+    "retirements": 15,
+    "sheriffAffected": 58,
+    "otherAffected": 50,
+    "sheriffFullTime": 37,
+    "sheriffPartTime": 21,
+    "headcount2026": 1311,
+    "projected2027": 1146
+  },
+  "openDecisions": [
+    {
+      "name": "Flock contract",
+      "reportedAmount": 69000,
+      "source": "S9",
+      "outcome": null
+    },
+    {
+      "name": "Coroner building lease",
+      "reportedAmount": 272000,
+      "source": "S9",
+      "outcome": null
+    },
+    {
+      "name": "Two deputy district attorney positions",
+      "reportedAmount": 223000,
+      "source": "S9",
+      "outcome": null
+    }
+  ],
+  "reviewQueue": [
+    {
+      "custodian": "Clerk/BOCC",
+      "record": "December 15 signed resolutions, vote by member, amendments and meeting recording",
+      "status": "OPEN_NOT_REQUESTED"
+    },
+    {
+      "custodian": "Finance",
+      "record": "Final line items, transfers, encumbrances, monthly actuals, 13-week cash forecast and debt payments",
+      "status": "OPEN_NOT_REQUESTED"
+    },
+    {
+      "custodian": "HR",
+      "record": "Authorized, funded, filled and vacant posts, aggregated separations and overtime, leadership payroll and benefits",
+      "status": "OPEN_NOT_REQUESTED"
+    },
+    {
+      "custodian": "County attorney/procurement",
+      "record": "Contracts, legal salary constraints, lease clauses, consultants and amendments",
+      "status": "OPEN_NOT_REQUESTED"
+    },
+    {
+      "custodian": "Sheriff, DA, coroner and service departments",
+      "record": "Aggregate workload, response times, court delays and service capacity",
+      "status": "OPEN_NOT_REQUESTED"
+    },
+    {
+      "custodian": "Trustee/EMMA",
+      "record": "Debt notices, offering documents, payment confirmation and covenants",
+      "status": "OPEN_NOT_REQUESTED"
+    }
+  ],
+  "tracking": {
+    "cadence": "Monthly proposed; no automation enabled",
+    "fields": [
+      "recordId",
+      "sourceId",
+      "period",
+      "fund",
+      "department",
+      "object",
+      "appropriation",
+      "actual",
+      "encumbrance",
+      "forecast",
+      "variance",
+      "fteAuthorized",
+      "fteFilled",
+      "serviceMeasure",
+      "status",
+      "reviewDate",
+      "supersedes"
+    ],
+    "missingValue": null,
+    "corrections": "Append dated changes and preserve previous editions; no silent overwrite. No numerical confidence without measured error data."
+  }
+}
