@@ -21,3 +21,5 @@ assert(bench.includes('not live AI research'), 'static-only disclosure missing')
 assert(headers.includes('Content-Security-Policy:'), 'CSP missing');
 assert(!guide.includes('PRIVATE Q10') && !guide.includes('q10agi@gmail.com'), 'unexpected private context in public guide');
 console.log('PUBLIC_BETA_RELEASE_CHECK=PASS; STATIC_ONLY=TRUE; PUBLICATION_STATUS=SOURCE_ONLY_UNTIL_LIVE_READBACK');
+
+await import('./check-knowledge-explorer.mjs');
