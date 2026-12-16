@@ -1,0 +1,17 @@
+/* Additive styles; retain the existing Q Pueblo v2 brand and theme. */
+.ke-main{max-width:960px;padding-block:2.5rem 4rem}
+.ke-main section{margin-block:2.5rem}
+.ke-lead{max-width:66ch;font-size:1.15rem}
+.ke-search{display:block;padding:1rem 1.2rem;border:2px solid var(--gold);border-radius:12px;background:var(--panel);font-weight:700}
+.ke-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;list-style:none;padding:0}
+.ke-grid li{margin:0;min-width:0}
+.ke-grid a{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none}
+.ke-grid a strong{font-size:1.1rem;color:var(--gold)}
+.ke-grid a span{color:var(--muted);font-size:.95rem}
+.ke-grid a:hover,.ke-grid a:focus-visible{border-color:var(--gold)}
+.ke-dossier{margin-block:1rem;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.ke-main details{border-top:1px solid var(--line);padding:.35rem 0}
+.ke-main summary{cursor:pointer;min-height:44px;padding:.5rem .25rem;font-weight:700;color:var(--teal)}
+.ke-main details p{margin:.3rem .25rem 1rem}
+@media(max-width:480px){.ke-grid{grid-template-columns:1fr}.ke-main{padding-block:1.5rem 3rem}.nav-inner{flex-wrap:wrap;gap:.25rem}.nav-links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
