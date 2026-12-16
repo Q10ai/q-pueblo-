@@ -59,12 +59,12 @@
  const presets={"all":["terrain","habitat","zones","parcels","flood","roads","water","services"],"streets":["roads","water","services"],"nature":["terrain","habitat","water"],"water":["terrain","flood","water","roads"],"land":["zones","parcels","roads","water"],"services":["roads","services","zones"],"compare":["roads","parcels","zones","water"]};
  const presetButtons=Array.from(root.querySelectorAll('[data-studio-preset]'));
  let activePreset='all';
- let mode='synthetic',page=0,loading=false;
+ let mode='synthetic',page=0,loading=false,nextLayer=1;
  const steps=['Region and baseline','Selected layers','TwinSIM scenario','Alternatives and limitations'];
  function inputs(){return {growth:Number($('studio-growth').value),reduction:Number($('studio-reduction').value),conservation:Number($('studio-conservation').value),layers:controls.filter(c=>c.checked).map(c=>({id:c.dataset.studioLayer,opacity:Number($('studio-opacity-'+c.dataset.studioLayer).value)/100})),effect:$('studio-effect').value,stage:Number($('studio-stage').value)};}
  function attr(tag,atts){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(atts))e.setAttribute(k,String(v));return e;}
  function renderGeo(){
-  actual.replaceChildren();if(!local.length)return;
+  actual.replaceChildren();if(mode!=='local'||!local.length)return;
   const p=project(local);if(!p)return;
   const toPath=a=>a.map((xy,i)=>(i?'L':'M')+p(xy).map(n=>n.toFixed(2)).join(' ')).join(' ');
   for(const l of local){
@@ -110,17 +110,59 @@
   $('studio-story').hidden=mode!=='synthetic';
   $('studio-synthetic-controls').hidden=mode!=='synthetic';
   $('studio-model').hidden=mode!=='synthetic';
-  if(mode==='local')renderGeo();
+  if(mode==='local')renderGeo();else actual.replaceChildren();
  }
+ // Local controls adapted from Atlas research PR 187. Keep identity and color tied to the
+ // layer, independent of where it sits in the draw order. Never use a private filename.
  function refreshLocal(){
-  const list=$('studio-local-list');list.replaceChildren();
-  local.forEach((l,i)=>{
-   const label=document.createElement('label'),checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=l.visible;
-   checkbox.addEventListener('change',()=>{l.visible=checkbox.checked;renderGeo();});
-   label.append(checkbox,document.createTextNode(' Local layer '+(i+1)+' ('+l.features.length+' features)'));
-   const opacity=document.createElement('input');opacity.type='range';opacity.min='0';opacity.max='100';opacity.value=String(l.opacity*100);opacity.setAttribute('aria-label','Opacity for local layer '+(i+1));
-   opacity.addEventListener('input',()=>{l.opacity=Number(opacity.value)/100;renderGeo();});
-   const item=document.createElement('li');item.append(label,opacity);list.append(item);
+  const list=$('studio-local-list');
+  list.replaceChildren();
+  local.forEach((layer,i)=>{
+   const row=document.createElement('li');
+   const label=document.createElement('label'),visibility=document.createElement('input');
+   visibility.type='checkbox';
+   visibility.checked=layer.visible;
+   const text=document.createTextNode('');
+   label.append(visibility,text);
+   visibility.addEventListener('change',()=>{layer.visible=visibility.checked;renderGeo();});
+   const nameLabel=document.createElement('label'),name=document.createElement('input');
+   name.type='text';
+   name.autocomplete='off';
+   name.maxLength=48;
+   name.value=layer.name;
+   nameLabel.append('Layer '+(i+1)+' name',name);
+   const rangeLabel=document.createElement('label'),opacity=document.createElement('input');
+   opacity.type='range';
+   opacity.min='0';opacity.max='100';
+   opacity.value=String(Math.round(layer.opacity*100));
+   rangeLabel.append('Opacity',opacity);
+   opacity.addEventListener('input',()=>{layer.opacity=Number(opacity.value)/100;renderGeo();});
+   row.append(label,nameLabel,rangeLabel);
+   function action(title,disabled,change){
+    const button=document.createElement('button');
+    button.type='button';button.textContent=title;button.disabled=disabled;
+    button.addEventListener('click',()=>{
+     if(loading)return;
+     change();
+     refreshLocal();render();
+     const index=local.includes(layer)?local.indexOf(layer):Math.min(i,local.length-1);
+     (list.children[index]?.querySelector('input[type=checkbox]')||$('studio-files')).focus();
+     $('studio-local-status').textContent=local.length?local.length+' local layers. The last draws on top.':'Local geometries cleared.';
+    });
+    row.append(button);
+   }
+   action('Move backward',i===0,()=>{[local[i-1],local[i]]=[local[i],local[i-1]];});
+   action('Move forward',i===local.length-1,()=>{[local[i+1],local[i]]=[local[i],local[i+1]];});
+   action('Remove',false,()=>{local.splice(i,1);});
+   function describe(){
+    const position='layer '+(i+1)+' · '+layer.name;
+    text.textContent=' Show '+position+' ('+layer.features.length+' features, '+layer.colorName+')';
+    opacity.setAttribute('aria-label','Opacity for '+position);
+    for(const button of row.querySelectorAll('button'))button.setAttribute('aria-label',button.textContent+' · '+position);
+   }
+   name.addEventListener('input',()=>{layer.name=name.value.trim()||layer.initial;describe();});
+   name.addEventListener('change',()=>{name.value=layer.name;});
+   describe();list.append(row);
   });
  }
  function download(text,type,name){
@@ -153,13 +195,18 @@
    const files=Array.from($('studio-files').files||[]);if(!files.length)return;
    if(files.length+local.length>4)throw Error('At most four local layers.');
    const incoming=[];for(const f of files){if(f.size>1000000)throw Error('Each file must be at most 1 MB.');incoming.push(geo(JSON.parse(await f.text())));}
-   const merged=[...local,...incoming.map((g,i)=>({...g,visible:true,opacity:0.8,color:palette[local.length+i]}))];
-   project(merged);local.splice(0,local.length,...merged);mode='local';$('studio-mode').value=mode;refreshLocal();render();
+   const free=palette.filter(color=>!local.some(l=>l.color===color));
+   const merged=[...local,...incoming.map((g,i)=>{
+    const color=free[i],initial='Map '+(nextLayer+i);
+    const colorName=['aqua','gold','purple','rose'][palette.indexOf(color)];
+    return {...g,initial,name:initial,visible:true,opacity:0.8,color,colorName};
+   })];
+   project(merged);nextLayer+=incoming.length;local.splice(0,local.length,...merged);mode='local';activePreset=null;$('studio-mode').value=mode;refreshLocal();render();
    $('studio-local-status').textContent=local.length+' local layers. Attributes discarded. Data stays in this browser tab.';
   }catch(e){$('studio-local-status').textContent='Import rejected: '+e.message.slice(0,160);}
   finally{loading=false;$('studio-files').value='';$('studio-files').disabled=false;}
  });
- $('studio-clear').addEventListener('click',()=>{if(loading)return;local.length=0;refreshLocal();render();$('studio-local-status').textContent='Local geometries cleared.';});
+ $('studio-clear').addEventListener('click',()=>{if(loading)return;local.length=0;nextLayer=1;actual.replaceChildren();refreshLocal();render();$('studio-local-status').textContent='Local geometries cleared.';});
  for(const el of root.querySelectorAll('[data-studio-update]'))el.addEventListener('input',()=>{if(el.matches('[data-studio-layer]')||el.id.startsWith('studio-opacity-')||el.id==='studio-effect'){activePreset=null;$('studio-preset-help').textContent='Custom layer settings. This is a fictional drawing.';}render();});
  $('studio-prev').addEventListener('click',()=>{page=Math.max(0,page-1);render();});
  $('studio-next').addEventListener('click',()=>{page=Math.min(steps.length-1,page+1);render();});

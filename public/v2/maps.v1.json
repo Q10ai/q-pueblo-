@@ -168,7 +168,7 @@
       "freshness": "provider-dependent"
     }
   ],
-  "method": "Links to existing published visual research and public data portals; no new measurements, live geolocation or verified city similarity.",
+  "method": "Public records, selected USGS site coordinates and links to published research. Record spans may contain gaps. No live readings or visitor tracking.",
   "cityReference": {
     "name": "City of Pueblo, Colorado",
     "latitude": 38.2688683,
@@ -179,7 +179,7 @@
   "atlas": {
     "schema": "qp.public.atlas-directory.v1",
     "scope": "Pueblo city, county and Southern Colorado, with national, Earth and astronomical context",
-    "access": "link-only; no provider integration or rights to republish inferred",
+    "access": "External providers open by link. The water map includes selected USGS location metadata and dates.",
     "groups": [
       {
         "id": "micro",
@@ -871,7 +871,7 @@
     "studio": {
       "schema": "qp.atlas.studio.v1",
       "url": "https://qpueblo.pages.dev/v2/maps.html#atlas-studio",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "rendering": "local SVG; no external tile or imagery requests",
       "modes": [
         {
@@ -914,7 +914,15 @@
           "maximumFeaturesPerFile": 250,
           "maximumCoordinatesPerFile": 10000,
           "sourcePropertiesDiscarded": true,
-          "exports": []
+          "exports": [],
+          "controls": [
+            "visibility",
+            "opacity",
+            "rename",
+            "reorder",
+            "remove",
+            "clear"
+          ]
         }
       ],
       "twinsim": {
@@ -1094,6 +1102,304 @@
         }
       ],
       "note": "External providers supply real geographic maps. Practice views use fictional SVG; no basemap integration."
+    },
+    "localRecords": {
+      "schema": "qp.atlas.local-records.v1",
+      "edition": "2026-12-15",
+      "records": [
+        {
+          "group": "Public money",
+          "name": "Pueblo County 2027 budget",
+          "url": "https://pueblocounty.gov/budget-and-finance-department/2027-budget",
+          "purpose": "Open the adopted budget, preliminary proposal and hearing materials. Check for amendments.",
+          "scope": "Pueblo County government",
+          "period": "2027 budget",
+          "keywords": "finance spending county budget cuts taxes salaries adopted preliminary general fund budget hearing"
+        },
+        {
+          "group": "Public money",
+          "name": "Who bears the county budget cuts?",
+          "url": "/v2/research/county-fiscal-accountability-2026-12-15.html",
+          "purpose": "Read the Q Pueblo analysis and follow the links to the records behind it.",
+          "scope": "Pueblo County government",
+          "period": "Dec 15, 2026 review of 2027",
+          "keywords": "county budget 2027 layoffs jobs money staffing general fund"
+        },
+        {
+          "group": "Public money",
+          "name": "Pueblo County spending and obligations",
+          "url": "/v2/research/county-money-ledger-2026-12-05.html",
+          "purpose": "Trace past commitments. An approved budget alone cannot show what was paid.",
+          "scope": "Pueblo County government",
+          "period": "Dec 5, 2026 review",
+          "keywords": "county budget money finance payments contracts capital projects debt ledger"
+        },
+        {
+          "group": "Public money",
+          "name": "City of Pueblo budget archive",
+          "url": "https://www.pueblo.us/Archive/38",
+          "purpose": "Choose a city budget year. County departments have a separate budget.",
+          "scope": "City of Pueblo government",
+          "period": "Multiple years",
+          "keywords": "city budget annual money taxes finance spending municipal"
+        },
+        {
+          "group": "Land and history",
+          "name": "Pueblo County property and planning maps",
+          "url": "https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services",
+          "purpose": "Look up parcels and planning information. Check recorded documents for title.",
+          "scope": "Pueblo County",
+          "period": "Check the map edition",
+          "keywords": "zoning parcels land property assessor ownership development title deeds"
+        },
+        {
+          "group": "Land and history",
+          "name": "Compare Pueblo maps through time",
+          "url": "/v2/research/pueblo-living-heritage-2026-12-03.html#heritage-workbench",
+          "purpose": "Pick two maps and compare their dates, scale and coverage before drawing conclusions.",
+          "scope": "Pueblo region",
+          "period": "Multiple map editions",
+          "keywords": "history 1886 1889 1921 flood sanborn historic maps heritage old downtown streets"
+        },
+        {
+          "group": "Land and history",
+          "name": "Pueblo’s 1921 flood history",
+          "url": "/v2/research/pueblo-living-heritage-2026-12-03.html#flood",
+          "purpose": "Read the local history alongside the original flood study and its maps.",
+          "scope": "Pueblo",
+          "period": "June 1921",
+          "keywords": "water river Arkansas fountain creek downtown flood history"
+        },
+        {
+          "group": "Land and history",
+          "name": "USGS study of the 1921 Arkansas River flood",
+          "url": "https://pubs.usgs.gov/publication/wsp487",
+          "purpose": "Water-Supply Paper 487 documents the June 3–5 flood. Today’s channels can differ.",
+          "scope": "Arkansas River basin",
+          "period": "June 1921",
+          "keywords": "historic maps water pueblo flood USGS 1921 history"
+        },
+        {
+          "group": "Projects and infrastructure",
+          "name": "Pueblo Memorial Airport",
+          "url": "/v2/research/pueblo-airport-hangar-2026-11-26.html",
+          "purpose": "Review leases, airport funds and who makes decisions.",
+          "scope": "Pueblo Memorial Airport",
+          "period": "2026 research",
+          "keywords": "airport aviation transportation air service hangars travel money transit flights"
+        },
+        {
+          "group": "Projects and infrastructure",
+          "name": "Project Falcon",
+          "url": "/v2/research/project-falcon-2026-12-08.html",
+          "purpose": "Compare proposed job incentives, land and infrastructure costs. Check later decisions separately.",
+          "scope": "Pueblo region",
+          "period": "Dec 8, 2026 study",
+          "keywords": "falcon incentives jobs economic development land industry water energy infrastructure"
+        },
+        {
+          "group": "Projects and infrastructure",
+          "name": "Pueblo data centers",
+          "url": "/v2/research/data-centers-2026-11-30.html",
+          "purpose": "Compare local proposals, public costs and questions about electricity and water.",
+          "scope": "Pueblo region",
+          "period": "2026 research",
+          "keywords": "data center datacenter AI infrastructure energy power zoning water electricity"
+        },
+        {
+          "group": "Projects and infrastructure",
+          "name": "Pueblo West and public assets",
+          "url": "/v2/research/pueblo-public-asset-accountability-2026-11-30.html",
+          "purpose": "Separate county and district responsibilities when tracing public costs.",
+          "scope": "Pueblo County and Pueblo West",
+          "period": "2026 research",
+          "keywords": "pueblo west desert hawk district government golf spending"
+        },
+        {
+          "group": "Community life",
+          "name": "Art and cultural places",
+          "url": "/v2/cultural-atlas.html",
+          "purpose": "Explore public art and heritage. Check event dates and access with each source.",
+          "scope": "Pueblo area",
+          "period": "Dated listings",
+          "keywords": "art murals museum sculpture historic culture walks cultural atlas"
+        },
+        {
+          "group": "Community life",
+          "name": "Libraries and gathering places",
+          "url": "/v2/everyday-resources.html#library",
+          "purpose": "Find public resources and check current hours, costs and accessibility before a visit.",
+          "scope": "Pueblo area",
+          "period": "Check provider dates",
+          "keywords": "libraries library third spaces community events free services resources learning"
+        },
+        {
+          "group": "Community life",
+          "name": "Getting around Pueblo",
+          "url": "/v2/kos/infrastructure.html#topic-rail-transit-and-airport",
+          "purpose": "Follow the transportation guide for regional context and use the operator for current schedules.",
+          "scope": "Pueblo region",
+          "period": "Check provider dates",
+          "keywords": "transit bus rail airport transportation travel routes"
+        },
+        {
+          "group": "Community life",
+          "name": "Regional commerce",
+          "url": "/v2/regional-commerce.html",
+          "purpose": "Find business groups, economic development records and regional comparisons.",
+          "scope": "Southern Colorado",
+          "period": "Multiple editions",
+          "keywords": "jobs shopping chambers businesses industry marketing economy regional partners"
+        },
+        {
+          "group": "Public money",
+          "name": "Decisions across Pueblo",
+          "url": "/v2/research/regional-connections-2026-12-12.html",
+          "purpose": "See how decisions about services, land and energy connect. Check later records for outcomes.",
+          "scope": "Pueblo region",
+          "period": "Dec 12, 2026 review",
+          "keywords": "budget falcon data centers public works neighborhood development land jobs decisions"
+        },
+        {
+          "group": "Land and history",
+          "name": "Dillon Drive and northside growth",
+          "url": "/v2/research/regional-connections-2026-12-12.html#topic-6",
+          "purpose": "Trace the neighborhood questions behind northside development.",
+          "scope": "Pueblo northside",
+          "period": "Dec 12, 2026 review",
+          "keywords": "north side roads neighborhoods growth planning land housing"
+        },
+        {
+          "group": "Projects and infrastructure",
+          "name": "Ecoasis AgTech Park",
+          "url": "/v2/research/ecoasis-2026-11-30.html",
+          "purpose": "Distinguish this proposal from the separate countywide rules for data centers.",
+          "scope": "Pueblo County",
+          "period": "2026 research",
+          "keywords": "water data centers agriculture zoning electricity ecoasis jobs waste heat"
+        },
+        {
+          "group": "Community life",
+          "name": "Medicaid and continuity of care",
+          "url": "/v2/research/regional-connections-2026-12-12.html#topic-4",
+          "purpose": "Find regional context on disability services. Verify current services with the responsible provider.",
+          "scope": "Pueblo region",
+          "period": "Dec 12, 2026 review",
+          "keywords": "medicaid community health disability services families health care"
+        }
+      ]
+    },
+    "waterSites": {
+      "schema": "qp.atlas.water-sites.v1",
+      "edition": "2026-12-15",
+      "publisher": "U.S. Geological Survey, Water Data for the Nation",
+      "datum": "WGS84",
+      "classification": "PUBLISHED_SITE_METADATA",
+      "periodMeaning": "Selected USGS category endpoints in the reviewed listings. A span does not guarantee data for any day or year in between. Only selected categories are shown.",
+      "limits": "Current catalog positions may differ from historical locations. No flow values, channel lines, flood boundaries or live conditions.",
+      "sites": [
+        {
+          "id": "07099400",
+          "river": "Arkansas River",
+          "label": "Above Pueblo",
+          "longitude": -104.71803303303,
+          "latitude": 38.2716694112811,
+          "accuracyArcsec": 5,
+          "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07099400/",
+          "series": [
+            {
+              "kind": "Daily data",
+              "start": "1965-10-01",
+              "end": "2026-12-03"
+            }
+          ]
+        },
+        {
+          "id": "07099500",
+          "river": "Arkansas River",
+          "label": "Near Pueblo",
+          "longitude": -104.657753475946,
+          "latitude": 38.2672249478251,
+          "accuracyArcsec": 5,
+          "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07099500/",
+          "series": [
+            {
+              "kind": "Peak measurements",
+              "start": "1895-07-31",
+              "end": "1975-07-10"
+            }
+          ]
+        },
+        {
+          "id": "381607104372500",
+          "river": "Arkansas River",
+          "label": "At 4th Street",
+          "longitude": -104.624141334329,
+          "latitude": 38.2686137704753,
+          "accuracyArcsec": 5,
+          "url": "https://waterdata.usgs.gov/monitoring-location/USGS-381607104372500/",
+          "series": [
+            {
+              "kind": "Samples",
+              "start": "1976-04-01",
+              "end": "1979-12-03"
+            }
+          ]
+        },
+        {
+          "id": "07099971",
+          "river": "Arkansas River",
+          "label": "Below Moffat Street",
+          "longitude": -104.60287777777778,
+          "latitude": 38.253275,
+          "accuracyArcsec": 5,
+          "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07099971/",
+          "series": [
+            {
+              "kind": "Continuous data",
+              "start": "2021-05-27",
+              "end": "2026-12-14"
+            }
+          ]
+        },
+        {
+          "id": "07106500",
+          "river": "Fountain Creek",
+          "label": "At Pueblo",
+          "longitude": -104.601084903374,
+          "latitude": 38.2877801274775,
+          "accuracyArcsec": 5,
+          "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07106500/",
+          "series": [
+            {
+              "kind": "Peak measurements",
+              "start": "1921-06-04",
+              "end": "2024-07-21"
+            },
+            {
+              "kind": "Daily data",
+              "start": "1922-01-01",
+              "end": "2026-12-09"
+            }
+          ]
+        },
+        {
+          "id": "07106510",
+          "river": "Fountain Creek",
+          "label": "At 8th Street",
+          "longitude": -104.60055555555554,
+          "latitude": 38.27444444444444,
+          "accuracyArcsec": 0.1,
+          "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07106510/",
+          "series": [
+            {
+              "kind": "Daily data",
+              "start": "2023-06-08",
+              "end": "2026-09-01"
+            }
+          ]
+        }
+      ]
     }
   }
 }
