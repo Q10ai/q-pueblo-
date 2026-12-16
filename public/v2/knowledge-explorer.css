@@ -15,3 +15,14 @@
 .ke-main details p{margin:.3rem .25rem 1rem}
 @media(max-width:480px){.ke-grid{grid-template-columns:1fr}.ke-main{padding-block:1.5rem 3rem}.nav-inner{flex-wrap:wrap;gap:.25rem}.nav-links{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.ke-front{padding-block:2rem}
+.ke-home-group{margin-block:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:.4rem .8rem}
+.ke-home-group>summary{font-weight:750;color:var(--gold);padding:.8rem;cursor:pointer;min-height:44px}
+.ke-home-content{padding-bottom:1rem}
+.ke-home-content>.wrap{width:100%}
+.ke-search-form{margin:1rem 0}
+.ke-search-form label{display:block;font-weight:700;margin-bottom:.3rem}
+.ke-search-form div{display:flex;flex-wrap:wrap;gap:.5rem}
+.ke-search-form input{flex:1 1 15rem;min-width:0;padding:.75rem;border:1px solid var(--line);border-radius:8px;background:var(--night);color:var(--ink);font:inherit}
+.ke-search-form button{padding:.7rem 1rem;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:var(--night);font:inherit;font-weight:700}
