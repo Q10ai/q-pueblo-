@@ -25,3 +25,20 @@ assert(explore.includes('id="ke-live-catalog"')&&explore.includes('/v2/knowledge
 for(const row of parse('data/qp-site-inventory.json').rows)assert(explore.includes('href="/'+row.route.replaceAll('&','&amp;')+'"'),'Missing catalog route: '+row.route);
 for(const row of parse('v2/subjects.v1.json').subjects)assert(explore.includes('/v2/read/subject-'+row.slug+'.html'),'Missing guide: '+row.slug);
 console.log('KNOWLEDGE_EXPLORER_CHECK=PASS; DISTINCT_INDEXED_LINKS='+result.length);
+
+const {validate,record}=await import('./qp-intake.mjs');
+const {tmpdir}=await import('node:os');
+const path=await import('node:path');
+const tmp=fs.mkdtempSync(path.join(tmpdir(),'qp-intake-'));
+try{
+ const sample={id:'QP-EXAMPLE-20261216',kind:'correction',receivedAt:'2026-12-16T17:25:00Z',title:'Example',summary:'Fictional test only',target:'/v2/library.html',sources:[],verification:'review-required',supersedes:'example-v1'};
+ assert.equal(validate(sample).state,'RECEIVED_NOT_PUBLISHED');
+ const one=record(sample,tmp);assert.equal(one.state,'RECEIVED_NOT_PUBLISHED');
+ assert.equal(record(sample,tmp).state,'ALREADY_RECEIVED');
+ assert.throws(()=>record({...sample,summary:'changed'},tmp));
+ assert.throws(()=>validate({...sample,supersedes:''}));
+ assert.throws(()=>validate({...sample,target:'/../private'}));
+ assert.throws(()=>validate({...sample,verification:'source-linked'}));
+ assert.equal(fs.readdirSync(tmp).length,1);
+}finally{fs.rmSync(tmp,{recursive:true,force:true});}
+console.log('INTAKE_CHECK=PASS; NO_PUBLIC_WRITES');
