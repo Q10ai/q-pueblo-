@@ -12,3 +12,99 @@ function reveal(){
 window.addEventListener("hashchange",reveal);
 reveal();
 })();
+
+
+// Q Knowledge Explorer: read-only, context-preserving disclosure of existing public report sections.
+// Inherited pattern: q10-core #1270. No fetch, generated answers, storage or third-party calls.
+(()=>{
+ const guide=document.querySelector('[data-ke-question-guide]');
+ if(!guide||!('HTMLDialogElement' in window)||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+ const links=[...guide.querySelectorAll('a[data-ke-question]')];
+ const article=guide.closest('main');
+ if(!article)return;
+ const create=(tag,text,cls)=>{
+  const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;
+ };
+ const dialog=create('dialog',null,'ke-sheet');
+ dialog.setAttribute('aria-labelledby','ke-sheet-title');
+ const header=create('div',null,'ke-sheet-header');
+ const close=create('button','Close','ke-sheet-close');close.type='button';
+ const title=create('h2','Explore this report');title.id='ke-sheet-title';
+ header.append(title,close);
+ const info=create('p','From this dated report, not a new AI answer.','ke-sheet-note');
+ const body=create('div',null,'ke-sheet-content');
+ const actions=create('div',null,'ke-sheet-actions');
+ const full=create('a','Read in the full report');full.className='ke-sheet-full';
+ const more=create('nav',null,'ke-sheet-related');more.setAttribute('aria-label','More questions from this report');
+ actions.append(full,more);
+ const scroll=create('div',null,'ke-sheet-scroll');scroll.append(info,body,actions);
+ dialog.append(header,scroll);document.body.append(dialog);
+ let opener=null;
+ const resolve=link=>{
+  const href=link.getAttribute('href')||'';
+  if(!/^#[a-zA-Z0-9_-]+$/.test(href))return null;
+  const node=document.getElementById(href.slice(1));
+  return node&&article.contains(node)&&!guide.contains(node)&&/^(H2|SECTION)$/.test(node.tagName)?node:null;
+ };
+ // Copy the exact existing section, stopping at the next peer heading. Original remains in place.
+ function fragment(target){
+  const result=document.createDocumentFragment();
+  const nodes=[target];
+  if(target.tagName==='H2'){
+   for(let n=target.nextElementSibling;n&&!/^H[12]$/.test(n.tagName);n=n.nextElementSibling)nodes.push(n);
+  }
+  for(const node of nodes){
+   const clone=node.cloneNode(true);
+   for(const item of [clone,...clone.querySelectorAll('*')]){
+    item.removeAttribute('id');item.removeAttribute('name');
+    for(const attr of [...item.attributes])if(attr.name.startsWith('on'))item.removeAttribute(attr.name);
+   }
+   clone.querySelectorAll('script,style,iframe,object,embed,form,button,input,select,textarea').forEach(el=>el.remove());
+   if(!/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|FORM|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(clone.tagName))result.append(clone);
+  }
+  for(const table of [...result.querySelectorAll('table')]){
+   const wrap=create('div',null,'ke-sheet-table');wrap.tabIndex=0;
+   wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Scrollable data table');
+   table.before(wrap);wrap.append(table);
+  }
+  return result;
+ }
+ function open(link){
+  const target=resolve(link);if(!target)return false;
+  const copied=fragment(target);
+  if(!copied.childNodes.length)return false;
+  const already=dialog.open;
+  if(!already)opener=link;
+  title.textContent=link.textContent.trim();
+  body.replaceChildren(copied);full.href=link.getAttribute('href');
+  more.replaceChildren(create('h3','Explore another question'));
+  for(const original of links){
+   if(original.getAttribute('href')===link.getAttribute('href'))continue;
+   const next=create('a',original.textContent.trim(),'ke-question-link');
+   next.href=original.getAttribute('href');next.setAttribute('data-ke-question','');more.append(next);
+  }
+  if(!already){try{dialog.showModal()}catch{return false}}
+  scroll.scrollTop=0;close.focus();return true;
+ }
+ function goto(href){
+  let id;try{id=decodeURIComponent(href.slice(1))}catch{return false}
+  const target=document.getElementById(id);
+  if(!target||!article.contains(target))return false;
+  opener=null;dialog.close();
+  // Preserve ordinary fragment navigation and browser history.
+  location.hash=href;
+  if(!target.hasAttribute('tabindex')){target.tabIndex=-1;target.addEventListener('blur',()=>target.removeAttribute('tabindex'),{once:true})}
+  target.focus({preventScroll:true});target.scrollIntoView({block:'start'});return true;
+ }
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(link.hasAttribute('data-ke-question')&&(guide.contains(link)||more.contains(link))){
+   if(open(link))event.preventDefault();return;
+  }
+  if(dialog.contains(link)&&link.getAttribute('href')?.startsWith('#')&&goto(link.getAttribute('href')))event.preventDefault();
+ });
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;body.replaceChildren()});
+ window.addEventListener('beforeprint',()=>{if(dialog.open)dialog.close()});
+})();

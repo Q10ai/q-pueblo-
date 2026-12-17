@@ -26,3 +26,32 @@
 .ke-search-form div{display:flex;flex-wrap:wrap;gap:.5rem}
 .ke-search-form input{flex:1 1 15rem;min-width:0;padding:.75rem;border:1px solid var(--line);border-radius:8px;background:var(--night);color:var(--ink);font:inherit}
 .ke-search-form button{padding:.7rem 1rem;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:var(--night);font:inherit;font-weight:700}
+
+
+/* Report exploration: Q Pueblo's own indigo-and-gold reading drawer. */
+.ke-question-guide{margin:1.75rem 0;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:.65rem;background:var(--panel)}
+.ke-question-guide h2{font-size:1.42rem}
+.ke-question-guide p{max-width:70ch}
+.ke-question-list{list-style:none;padding:0;margin:.75rem 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.ke-question-list li{margin:0;flex:1 1 15rem;min-width:0}
+.ke-question-link{display:flex;align-items:center;min-height:44px;padding:.65rem .85rem;border:1px solid var(--line);border-radius:.55rem;color:var(--teal);font-weight:650;text-decoration:none;overflow-wrap:anywhere}
+.ke-question-link:hover,.ke-question-link:focus-visible{border-color:var(--gold);color:var(--gold)}
+.ke-sheet{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:100dvh;width:min(100%,48rem);max-width:100%;padding:0;border:1px solid var(--line);border-radius:1rem 0 0 1rem;color:var(--ink);background:var(--night);overflow:hidden}
+.ke-sheet[open]{display:flex;flex-direction:column}
+.ke-sheet::backdrop{background:#100b20bd}
+.ke-sheet-header{flex:0 0 auto;padding:1rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.ke-sheet-header h2{font-size:clamp(1.15rem,3.6vw,1.65rem);margin:0;overflow-wrap:anywhere}
+.ke-sheet-close{flex:none;min-height:44px;padding:.6rem .8rem;background:var(--gold);color:var(--night);font:inherit;font-weight:700;border:0;border-radius:.5rem;cursor:pointer}
+.ke-sheet-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(1rem,3vw,2rem)}
+.ke-sheet-note{color:var(--muted);font-size:.9rem}
+.ke-sheet-content{overflow-wrap:anywhere;min-width:0}
+.ke-sheet-content img{max-width:100%;height:auto}
+.ke-sheet-content pre,.ke-sheet-table{max-width:100%;overflow:auto}
+.ke-sheet-table:focus-visible{outline:3px solid var(--focus)}
+.ke-sheet-content table{border-collapse:collapse;width:100%;min-width:30rem}
+.ke-sheet-content td,.ke-sheet-content th{padding:.45rem;border-bottom:1px solid var(--line);text-align:left}
+.ke-sheet-actions{margin-top:1.5rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.ke-sheet-full{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
+.ke-sheet-related{margin:1rem 0;display:grid;gap:.55rem}
+@media(max-width:640px){.ke-sheet{inset:auto 0 0;width:100%;height:88dvh;max-height:88dvh;border-radius:1.2rem 1.2rem 0 0}.ke-question-list{display:grid;grid-template-columns:1fr}}
+@media print{.ke-sheet,.ke-question-guide{display:none!important}}

@@ -42,3 +42,28 @@ try{
  assert.equal(fs.readdirSync(tmp).length,1);
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 console.log('INTAKE_CHECK=PASS; NO_PUBLIC_WRITES');
+
+
+// First report adapters: every question is a working native deep link, even without scripting.
+const reportQuestionPaths=["v2/research/project-falcon-2026-12-08.html","v2/fiscal-recovery-2026-11-28.html","v2/research/pueblo-airport-hangar-2026-11-26.html"];
+let questionCount=0;
+for(const path of reportQuestionPaths){
+ const report=read(path);
+ assert(report.includes('href="/v2/knowledge-explorer.css"'),path);
+ assert(report.includes('src="/v2/knowledge-explorer-nav.js"'),path);
+ const guide=report.match(/<section class="ke-question-guide" data-ke-question-guide[\s\S]*?<\/section>/)?.[0];
+ assert(guide,'Missing question guide: '+path);
+ const questions=[...guide.matchAll(/<a class="ke-question-link" data-ke-question href="#([a-zA-Z0-9_-]+)">([^<]+)<\/a>/g)];
+ assert(questions.length>=3,'Too few contextual questions: '+path);
+ for(const [,id,label] of questions){
+  assert(label.trim().length>0,id);
+  const matches=[...report.matchAll(new RegExp('<(?:h2|section)\\b[^>]*\\bid="'+id+'"','gi'))];
+  assert.equal(matches.length,1,'Missing or ambiguous target: '+path+'#'+id);
+  questionCount++;
+ }
+}
+const reportUI=read('v2/knowledge-explorer-nav.js');
+assert(reportUI.includes('showModal()')&&reportUI.includes("dialog.addEventListener('close'"));
+assert(!/\b(fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage)\b\s*\(/.test(reportUI),'Question drawer must not perform network or storage operations');
+assert(read('v2/site.js').includes('input.closest(".ke-home-group")'),'Direct search results must appear beside reorganized home search');
+console.log('REPORT_QUESTION_LINKS=PASS; REPORTS='+reportQuestionPaths.length+'; QUESTIONS='+questionCount+'; BROWSER_VALIDATION_SEPARATE');
