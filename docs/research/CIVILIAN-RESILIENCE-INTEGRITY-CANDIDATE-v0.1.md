@@ -1,0 +1,13 @@
+# Q Pueblo: civilian resilience, information integrity and heritage continuity v0.1
+2026-12-03. Public-safe controlled candidate supplement to existing AI integrity and anti-masking draft. Independent local data, release approval and jurisdiction. No live monitoring, infrastructure control, individual surveillance, emergency dispatch, private traces or military capability.
+## Resident questions
+What essential services are affected? Which official agency has responsibility? What is confirmed, unknown or outdated? What lawful public options and official assistance exist? How do corrections reach residents? Preserve original sources and distinguish forecast from actual service conditions.
+## Local domains
+Pueblo city/county water, electric service, transportation, public records, emergency service information, local cultural heritage, parks and economic continuity.
+Use public/authorized aggregated records only. Do not publish sensitive facility-level locations, system vulnerabilities or personal data. No accusation inferred from missing records. Respect consent, rights and restrictions on oral histories, archives and images.
+## Micro to macro and back
+Each dated observation retains jurisdiction, source, denominator, status, exception, revision and correction lineage. Aggregated summaries retain critical exceptions and missing coverage. Independently vet regional facts, publish approved corrections locally, do not inherit the other city's conclusions. Official emergency instructions and human decisions prevail over Q summaries.
+## Fictional example
+A service network has 990 of 1000 components functioning; ten unavailable components might support an essential service. A 99% average does not establish that all residents receive service. Report verified service impact and unknowns without sensitive technical details. No real local data or forecast.
+## Continuity and public release
+Preserve reviewed public-safe static records and portable manifests, verified backups and human correction paths. Offline editions show dates and warn against use as current emergency information. Do not auto-resume external effects. Resource budgets and safety/authority/evidence floors precede efficiency. Links: https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final ; https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026 ; https://www.icrc.org/en/article/faq-ai-and-cyber-operations-armed-conflict . Local source inventory, independent review, accessibility, exact-revision test and human approval remain required. Docs-only; no new runtime, routes, datasets, deployment or live claims.
