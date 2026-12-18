@@ -1,0 +1,95 @@
+{
+  "schema": "qp.multiscale.geography-contract.v1",
+  "asOf": "2026-12-08",
+  "purpose": "Keep measurement geography, legal jurisdiction and affected population separate.",
+  "requiredFields": [
+    "geoId",
+    "geoType",
+    "boundaryVintage",
+    "sourceId",
+    "measurementPeriod",
+    "units",
+    "denominator",
+    "estimate",
+    "marginOfError",
+    "suppressionStatus",
+    "coverageBoundary",
+    "reviewStatus"
+  ],
+  "joinRule": "Use explicit geographic IDs and versioned boundaries; weighted crosswalk requires documented method and uncertainty. No ZIP=ZCTA=neighborhood assumption.",
+  "healthBrief": {
+    "source": "https://county.pueblo.org/sites/default/files/2026-02/CHA%20Data%20Briefs%20-%20Neighborhoods%20%281%29.pdf",
+    "sourcePage": 1,
+    "period": "2024 CHA",
+    "review": "page 1 visually inspected December 8",
+    "geoType": "source-defined ZIP-code grouping; not GIS polygons",
+    "groups": [
+      {
+        "name": "Pueblo West",
+        "zips": [
+          "81007"
+        ]
+      },
+      {
+        "name": "Mountain Neighborhoods",
+        "zips": [
+          "81023",
+          "81019",
+          "81069"
+        ]
+      },
+      {
+        "name": "Southside",
+        "zips": [
+          "81004",
+          "81005"
+        ]
+      },
+      {
+        "name": "County",
+        "zips": [
+          "81006",
+          "81022",
+          "81025",
+          "81039"
+        ]
+      },
+      {
+        "name": "Eastside/Belmont",
+        "zips": [
+          "81001"
+        ]
+      },
+      {
+        "name": "Downtown/Northside",
+        "zips": [
+          "81003"
+        ]
+      }
+    ]
+  },
+  "sourceResolution": [
+    {
+      "type": "ACS",
+      "finest": "block group",
+      "source": "https://www.census.gov/help/topics/faq.where-can-i-find-block-group-level-estimates-for-the-acs.html"
+    },
+    {
+      "type": "City neighborhood polygons",
+      "finest": "published neighborhood",
+      "source": "https://www.arcgis.com/home/item.html?id=0bf7f77a6b144e25b64cf27933612e2f"
+    },
+    {
+      "type": "County GIS",
+      "finest": "layer-specific parcel/block/lot",
+      "source": "https://www.pueblocounty.gov/information-technology/gis-data-reports"
+    },
+    {
+      "type": "BLS LAUS",
+      "finest": "published series geography",
+      "source": "https://www.bls.gov/news.release/archives/metro_12022026.htm"
+    }
+  ],
+  "privacy": "Publish public infrastructure and safe aggregate measures; no private household identifiers, minors' profiles or inferred individual attributes. Small cells require disclosure review.",
+  "dataIngested": false
+}
