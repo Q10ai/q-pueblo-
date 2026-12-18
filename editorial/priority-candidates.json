@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Passenger rail: December 7 board decisions and tax timing",
+    "reason": "District meeting scheduled for December 7. Obtain final resolution and effective date before treating reported tax acceleration as approved.",
+    "decisionDate": "2026-12-07",
+    "source": "https://www.frprdistrict.com/board-meetings"
+  },
+  {
+    "title": "County budget: adoption and service impacts",
+    "issueId": "qp:change:county-budget-2027",
+    "reason": "December 10 adoption hearing reported; compare signed budget with preliminary appropriations and actual service changes.",
+    "decisionDate": "2026-12-10",
+    "source": "https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county/"
+  },
+  {
+    "title": "Sheriff staffing: reconcile different job counts",
+    "issueId": "qp:change:sheriff-staffing-2027",
+    "reason": "December 4 attributed sheriff statement and union report describe different scopes; obtain official workforce reconciliation, actual notices and adopted funding.",
+    "source": "https://krdo.com/news/2026/12/04/pueblo-sheriff-layoffs-police-hiring/"
+  },
+  {
+    "title": "City budget: move from proposal to reported adoption",
+    "issueId": "qp:change:city-budget-2027",
+    "reason": "KKTV reports November 23 passage. Verify signed amended ordinance, exact appropriations and vote before updating final figures.",
+    "source": "https://www.kktv.com/video/2026/11/24/pueblo-budget/"
+  },
+  {
+    "title": "Little Leaf Farms agreement and public investment",
+    "reason": "Council action reported; obtain signed agreement, performance conditions, lease, clawbacks and final funding authority.",
+    "source": "https://coloradorecord.org/pueblo/meetings/2026-11-24-council-passes-2027-budget-on-second-try-after-stunning-defeat-little-leaf-farms-46d081be-235d-4caa-881a-1e833d677333"
+  }
+]

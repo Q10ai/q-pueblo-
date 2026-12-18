@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {reviewSummary} from '../../scripts/update-review-queue.mjs';
+import fs from 'node:fs';
+import {reviewSummary,inventoryRows} from '../../scripts/update-review-queue.mjs';
 test('due-review lane preserves unknowns, exact identity and read-only boundary',()=>{
  const watch={items:[{id:'a',title:'Water',asOf:'2026-12-01',reviewDue:'2026-12-03'},{id:'b',title:'Budget',asOf:'2026-11-01',reviewDue:'2026-11-30'}]};
  const updates={edition:'2026-12-01',updates:[{id:'c',title:'New item',reviewDue:'2026-12-09'}]};
@@ -15,4 +16,26 @@ test('due-review lane preserves unknowns, exact identity and read-only boundary'
  assert.equal(out.automaticPublication,false);
  assert.equal(out.automaticClaimCertification,false);
  assert.throws(()=>reviewSummary({watch:{items:[...watch.items,watch.items[0]]},updates,contract,day:'2026-12-03'}),/Duplicate/);
+});
+
+test('daily queue covers every registered issue without conflating candidate matches',()=>{
+ const read=p=>JSON.parse(fs.readFileSync('public/'+p,'utf8'));
+ const inv=read('data/qp-site-inventory.json'),reg=inv.registers;
+ const inventory=Object.fromEntries([['historical','historical'],['connected','connected'],['crosswalk','identityCrosswalk'],['living','living'],['canonical','canonical']].map(([key,regKey])=>[key,read(reg[regKey])]));
+ const rows=inventoryRows(inventory),lanes=Object.groupBy(rows,r=>r.lane);
+ assert.equal(lanes.historical.length,inv.counts.historicalIssueRecords);
+ assert.equal(lanes.connected.length,inv.counts.connectedIssueRecords);
+ assert.equal(lanes.entity.length,inv.counts.entityLabels);
+ assert.equal(lanes.living.length,inv.counts.livingResearchRoutes);
+ assert.equal(lanes.report.length,inv.counts.canonicalReports);
+ assert.equal(lanes.candidate.length,inventory.historical.coverageCandidates.length);
+ assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
+ assert.equal(rows.filter(r=>r.lane==='historical'&&r.related.length).length,inventory.crosswalk.rows.filter(r=>r.historicalId&&r.graphId).length);
+ assert(rows.filter(r=>r.lane==='candidate').every(r=>r.asOf===null&&r.reviewDue===null));
+ const out=reviewSummary({watch:{items:[]},updates:{updates:[]},contract:{resourceGuides:[],queue:{continuityIssue:255}},day:'2026-12-07',inventory});
+ assert.equal(out.total,rows.length);assert.equal(out.records.length,rows.length);
+ assert.equal(out.automaticPublication,false);
+ assert(out.due.some(r=>r.lane==='historical'));
+ assert(out.due.some(r=>r.lane==='connected'));
+ assert(out.due.some(r=>r.state==='DATE_UNVERIFIED'));
 });

@@ -1,0 +1,82 @@
+# Q Studio v1. Draft branch only; saves are Git commits, never production approval.
+# This repository is PUBLIC. No personal, sensitive or unpublished confidential material.
+settings:
+  content:
+    merge: true
+content:
+  - name: website
+    label: Website sections
+    type: group
+    items:
+      - name: homepage
+        label: Homepage wording
+        type: file
+        path: editorial/homepage.json
+        operations: false
+        fields:
+          - name: regionalPriorities
+            label: What's happening now
+            type: object
+            fields:
+              - { name: heading, label: Section title, type: string, required: true }
+              - { name: description, label: Introductory wording, type: text, required: true }
+          - name: regionalResilience
+            label: Long-running regional issues
+            type: object
+            fields:
+              - { name: heading, label: Section title, type: string, required: true }
+              - { name: description, label: Introductory wording, type: text, required: true }
+          - name: contact
+            label: Contact and contribution
+            type: object
+            fields:
+              - { name: heading, label: Section title, type: string, required: true }
+              - { name: description, label: Introductory wording, type: text, required: true }
+  - name: corrections
+    label: Corrections and improvements
+    type: file
+    path: editorial/corrections.json
+    operations: false
+    list: true
+    fields:
+      - { name: title, label: Short title, type: string, required: true }
+      - { name: page, label: Public page URL or section, type: string, required: true }
+      - { name: current, label: Current wording or problem, type: text }
+      - { name: proposed, label: Requested correction, type: text, required: true }
+      - name: kind
+        label: Change type
+        type: select
+        required: true
+        options:
+          values: [typo, wording, layout, artwork, broken-link, factual-claim, accessibility, other]
+      - { name: source, label: Supporting public URL if applicable, type: string }
+  - name: signals
+    label: Incoming research and social signals
+    type: file
+    path: editorial/signals.json
+    operations: false
+    list: true
+    fields:
+      - { name: title, label: Topic, type: string, required: true }
+      - { name: observed, label: Date observed (YYYY-MM-DD), type: string }
+      - name: type
+        label: Input type
+        type: select
+        required: true
+        options:
+          values: [public-record, news, public-social-post, observation, question, theory, other]
+      - { name: source, label: Public source URL, type: string }
+      - { name: summary, label: Public-safe summary — no private details, type: text, required: true }
+      - { name: relatedIssue, label: Existing issue ID if known, type: string }
+  - name: featuredNominations
+    label: Featured priority nominations
+    type: file
+    path: editorial/priority-candidates.json
+    operations: false
+    list: true
+    fields:
+      - { name: title, label: Suggested story title, type: string, required: true }
+      - { name: issueId, label: Existing issue ID if known, type: string }
+      - { name: decisionDate, label: Decision date (YYYY-MM-DD if known), type: string }
+      - { name: reason, label: Why it matters now, type: text, required: true }
+      - { name: source, label: Public evidence URL, type: string }
