@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 146,
+    "htmlRoutes": 147,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -1238,6 +1238,18 @@
       "livingId": null,
       "canonicalId": null,
       "canonicalIssueIds": []
+    },
+    {
+      "route": "reader/index.html",
+      "title": "Universal reading options",
+      "group": "library",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "reader/reader.css",
+        "reader/reader.js"
+      ]
     },
     {
       "route": "regional-ai-compatible-packets.html",
