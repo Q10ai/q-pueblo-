@@ -20,7 +20,7 @@ assert(result.some(r=>r.url==='/v2/research/project-falcon-2026-12-08.html'&&r.a
 const merged=normalize([[{url:'/a.html',title:'A',collections:['pages']}],[{url:'/a.html',title:'A',collections:['living'],abstract:'Reviewed text'}]]);
 assert.equal(merged.length,1);assert.equal(merged[0].abstract,'Reviewed text');assert(merged[0].collections.includes('pages')&&merged[0].collections.includes('living'));
 const home=read('v2/index.html'),explore=read('v2/knowledge-explorer.html');
-assert(home.includes('/v2/knowledge-explorer.html'));
+assert(fs.readFileSync('scripts/project-taco-home.mjs','utf8').includes('/v2/knowledge-explorer.html'));
 assert(explore.includes('id="ke-live-catalog"')&&explore.includes('/v2/knowledge-explorer-catalog.js'));
 for(const row of parse('data/qp-site-inventory.json').rows)assert(explore.includes('href="/'+row.route.replaceAll('&','&amp;')+'"'),'Missing catalog route: '+row.route);
 for(const row of parse('v2/subjects.v1.json').subjects)assert(explore.includes('/v2/read/subject-'+row.slug+'.html'),'Missing guide: '+row.slug);

@@ -15,7 +15,7 @@ reveal();
 
 
 // Q Knowledge Explorer: read-only, context-preserving disclosure of existing public report sections.
-// Inherited pattern: q10-core #1270. No fetch, generated answers, storage or third-party calls.
+// Reuses the public reading pattern without generated answers, storage or third-party calls.
 (()=>{
  const guide=document.querySelector('[data-ke-question-guide]');
  if(!guide||!('HTMLDialogElement' in window)||typeof HTMLDialogElement.prototype.showModal!=='function')return;

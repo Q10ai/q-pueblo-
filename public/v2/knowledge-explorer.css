@@ -55,3 +55,9 @@
 .ke-sheet-related{margin:1rem 0;display:grid;gap:.55rem}
 @media(max-width:640px){.ke-sheet{inset:auto 0 0;width:100%;height:88dvh;max-height:88dvh;border-radius:1.2rem 1.2rem 0 0}.ke-question-list{display:grid;grid-template-columns:1fr}}
 @media print{.ke-sheet,.ke-question-guide{display:none!important}}
+
+/* Keep the existing Pueblo artwork intact while the first search fits a phone. */
+#home .qp-top-masthead img{height:clamp(8.25rem,24vw,15rem);min-height:0;object-fit:contain;display:block;margin-inline:auto}
+#home .qp-top-masthead picture{display:block}
+#home .ke-welcome-background summary{cursor:pointer;min-height:2.75rem;padding:.65rem 0;box-sizing:border-box}
+#home .ke-panel-stack>.ke-home-group{width:100%;max-width:100%;margin-inline:0;box-sizing:border-box}

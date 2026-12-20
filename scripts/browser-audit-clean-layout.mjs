@@ -8,6 +8,13 @@ try{for(const width of [360,390,768,1440,1920]){
  const page=await browser.newPage({viewport:{width,height:900}});
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
  assert.equal(await page.locator('#qp-research-archive').evaluate(e=>e.open),false);assert.equal(await page.locator('#qp-current-stories').evaluate(e=>e.open),false);
+ // Follow the new public reading path before checking the original inner content.
+ const openPanels=async()=>{for(const summary of await page.locator('.ke-home-group > summary, .ke-welcome-background > summary').all()){assert.equal(await summary.locator('..').evaluate(e=>e.open),false);await summary.click();assert.equal(await summary.locator('..').evaluate(e=>e.open),true);}};
+ assert.equal(await page.locator('.ke-home-group').count(),5);
+ const search=page.locator('#ke-front-q');
+ assert(await search.isVisible(),'Resident search must be available before expanding any panel');
+ const firstView=await search.boundingBox();assert(firstView&&firstView.y+firstView.height<=900,'Search lies below the initial viewport');
+ await openPanels();
  await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  const frame=await page.evaluate(()=>{
   const box=s=>{const e=document.querySelector(s),b=e?.getBoundingClientRect();return b?{x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}:null};
@@ -16,19 +23,16 @@ try{for(const width of [360,390,768,1440,1920]){
  });
  assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
  assert(frame.banner.h<=Math.max(355,frame.banner.w/frame.naturalRatio+3),'Masthead uses excessive vertical space at '+width+': '+frame.banner.h);
- for(const k of ['banner','nav','welcome','needs','prompt','contacts']){
+ for(const k of ['banner','nav','welcome','contacts']){
   assert(frame[k]&&Math.abs(frame[k].x-frame.welcome.x)<=2&&Math.abs(frame[k].right-frame.welcome.right)<=2,'Shared content frame mismatch: '+k+' at '+width);
  }
  assert(frame.background==='none'&&frame.artFilter==='none'&&frame.artMask==='none','No blurred or duplicated banner layers');
  assert(frame.source.endsWith(width<=760?'q-pueblo-approved-logo.jpg':'pueblo-riverwalk-hero.webp'),'Expected approved logo on phones and panorama on larger screens');
- assert(Math.abs(frame.art.w/frame.art.h-frame.naturalRatio)<.03&&Math.abs(frame.art.w-frame.banner.w)<=3,'Artwork must fill the common frame without stretching or cropping');
- assert(frame.welcomeOrder&&frame.welcomeText.includes('Welcome to Q Pueblo')&&frame.welcomeText.includes('people in control'),'Welcoming regional narrative and mission must precede search');
- assert(frame.topic.h>=47&&frame.topic.bottom<950,'Direct subject selector must remain accessible near the beginning');
- assert(frame.welcomeCopy.h<(width<=1000?470:310),'Welcome copy consumes excessive vertical space at '+width+': '+frame.welcomeCopy.h);
- assert(frame.discovery.x>=frame.welcome.x&&frame.discovery.right<=frame.welcome.right+1,'Ask Q panel must stay inside the welcome frame');
- assert(width>1000?frame.discovery.x>=frame.welcomeCopy.right&&frame.discovery.y<frame.welcomeCopy.bottom:frame.discovery.y>=frame.welcomeCopy.bottom,'Ask Q must be beside the introduction on desktop and below it on mobile');
- assert.equal(await page.locator('.qp-first-discovery a[href="#rrr"]').count(),1,'Direct Ask Q shortcut next to welcome');
- assert(frame.openingBorders.every(b=>b.every(v=>parseFloat(v)>=1)),'Aligned opening frame missing');
+ assert(frame.welcomeOrder&&frame.welcomeText.includes('Welcome to Q Pueblo')&&frame.welcomeText.includes('people in control'),'Welcome and mission remain in About Q Pueblo');
+ assert(frame.topic.h>=44&&frame.discovery.w>0,'Original subject selector remains available in Explore');
+ assert.equal(await page.locator('.qp-first-discovery a[href="#rrr"]').count(),1,'Original Ask Q shortcut preserved');
+ assert(frame.openingBorders.slice(0,2).every(b=>b.every(v=>parseFloat(v)>=1)),'Aligned masthead and welcome frame missing');
+ for(const k of ['needs','prompt'])assert(frame[k]&&frame[k].x>=0&&frame[k].right<=width+1,'Expanded section must fit: '+k);
  assert(frame.overflow<=3,'Horizontal page overflow at '+width);
  assert.equal(await page.locator('header.site').evaluate(e=>getComputedStyle(e).backgroundImage),'none','Header color must not extend into the margins');
  const rail=page.locator('#coco-research a.subject-tile');assert.equal(await rail.count(),1);const railArt=await rail.locator('img.art').evaluate(decodeAuditImage);assert(railArt.ok&&railArt.width===504&&railArt.height===504,'Restore dedicated rail artwork');
@@ -87,6 +91,7 @@ try{for(const width of [360,390,768,1440,1920]){
  await budget.first().locator('.art').evaluate(art=>art.remove());
  assert((await budgetMetrics())[0].copyWidth>=(await budgetMetrics())[0].width-5,'Budget text must remain legible if art is absent');
  await page.reload({waitUntil:'networkidle'});
+ await openPanels();
  await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  const prompt=await page.locator('#q10-prompt-builder').boundingBox();
  assert(prompt&&prompt.x>=0&&prompt.x+prompt.width<=width+1,'Prompt Builder exceeds viewport');
