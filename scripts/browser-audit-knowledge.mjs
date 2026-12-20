@@ -8,6 +8,16 @@ const {chromium}=require('playwright');
 const base='http://127.0.0.1:8766';
 const browser=await chromium.launch({headless:true});
 const reports=[];
+async function openHomepageReadingPaths(page) {
+ const panels=page.locator('.ke-home-group');
+ assert.equal(await panels.count(),5,'Five resident reading paths');
+ assert(await page.locator('#ke-front-q').isVisible(),'Search is visible before any panel opens');
+ for(const panel of await panels.all()){
+  assert.equal(await panel.evaluate(e=>e.open),false,'Reading path starts collapsed');
+  await panel.locator(':scope > summary').click();
+  assert.equal(await panel.evaluate(e=>e.open),true,'Reading path opens through its public summary');
+ }
+}
 try{
  const res=await fetch(base+'/v2/research/knowledge-projection-receipt.v1.json');
  assert(res.ok,'Projected research receipt must be available');
@@ -57,6 +67,7 @@ try{
   const vc=await browser.newContext({viewport:{width,height:900}});
   const vp=await vc.newPage();
   await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
+  await openHomepageReadingPaths(vp);
   await vp.locator('#qp-research-archive > summary').click();await vp.locator('#qp-current-stories > summary').click();
   assert.equal(await vp.locator('section.qp-research-feature .qp-feature-tile').count(),5,'Five existing canonical research entrances');
   assert.equal(await vp.locator('#public-technology-observatory a.qp-feature-tile[href="/v2/research/public-technology-observatory-2026-12-05.html"]').count(),1,'One public technology entrance');
@@ -71,7 +82,7 @@ try{
   }
   const financeSizes=await vp.locator('#budget-focus .qp-finance-feature,[aria-label="County financial recovery research"] .qp-feature-tile').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();return [b.width,b.height];}));
   assert.equal(financeSizes.length,4);
-  assert(financeSizes.every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'All four finance tiles share the same dimensions at '+width);
+  assert(financeSizes.every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'All four finance tiles share the same dimensions at '+width+' '+JSON.stringify(financeSizes));
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
@@ -98,7 +109,8 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
+ await openHomepageReadingPaths(page);
+  await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome must lead the homepage');
  assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
@@ -202,6 +214,8 @@ try{
  await page.goto(base+'/v2/research/pueblo-airport-hangar-2026-11-26.html',{waitUntil:'domcontentloaded'});
  assert((await page.locator('h1').innerText()).includes('Pueblo Memorial Airport'));
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await page.locator('header.site .nav-links a[href="#rrr"]').click();
+ assert(await page.locator('#rrr').isVisible(),'Old Ask Q shortcut opens its parent reading path');
  await page.locator('#rrr-suggestion').selectOption({label:'What happened at Aspen Acres and what can we learn from recovery?'});
  assert.equal(await page.locator('#rrr-query').inputValue(),'What happened at Aspen Acres and what can we learn from recovery?','Dropdown must populate the editable question');
  await page.locator('#rrr-query').fill('What happened at Aspen Acres?');
