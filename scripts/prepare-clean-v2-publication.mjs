@@ -630,6 +630,37 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
  for(const c of library.collections)if(['pages','living'].includes(c.id))c.count=library.documents.filter(d=>d.collections?.includes(c.id)).length;
  write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
 }
+// Connect current, source-qualified releases without restoring old executable pages.
+{
+ const records=[
+  ['development-explorer','Regional Development Explorer','/development-explorer.html','Dated research leads; project status requires verification'],
+  ['primary-jobs-2026','Primary jobs and public value','/primary-jobs-2026.html','Working report: local pay, benefits and costs'],
+  ['county-revitalization-2026-12-21','Beyond Comanche: Pueblo County’s transition','/research/county-revitalization-2026-12-21.html','Formation reported in secondary sources; signed resolution not verified'],
+  ['primary-jobs-calculator','Local jobs and spending calculator','/v2/research/primary-jobs-calculator.html','Hypothetical example, not a project forecast']
+ ];
+ const links='<section id="regional-development-dec21"><h2>Explore Pueblo’s economy and transition</h2><ul>'+records.map(([,title,url,status])=>'<li><a href="'+url+'">'+title+'</a> · '+status+'</li>').join('')+'</ul></section>';
+ for(const route of ['v2/now.html','v2/library.html','reports-static.html']){
+  const page=read(route);if(!page.includes('</main>'))throw Error('Regional links missing insertion point: '+route);
+  write(route,page.replace('</main>',links+'</main>'));
+ }
+ const jobs=read('primary-jobs-2026.html');
+ write('primary-jobs-2026.html',jobs.replace('</main>','<p><a href="/v2/research/primary-jobs-calculator.html">Open the local spending calculator</a></p></main>'));
+ const aiPath='v2/read/subject-ai.html';
+ const ai=read(aiPath), fragment=fs.readFileSync('rebuild/data/public-ai-reading.v1.html','utf8').trim();
+ if(!ai.includes('</main>'))throw Error('Missing AI reading insertion point');
+ write(aiPath,ai.replace('</main>',fragment+'</main>'));
+ const library=JSON.parse(read('v2/library-index.v1.json'));
+ const aiDoc=library.documents.find(d=>d.id==='subject:ai'&&d.url==='/'+aiPath);
+ if(!aiDoc)throw Error('Missing canonical AI library record');
+ aiDoc.text+=' Six local lessons: check original sources; compare artificial intelligence and institutional learning; protect personal information; distinguish proposed data-center rules from permits; keep people in charge; measure effort and energy honestly.';
+ for(const [id,title,url,status] of records){
+  if(!fs.existsSync(path.join(out,url.slice(1))))throw Error('Missing regional research destination: '+url);
+  if(library.documents.some(d=>d.url===url))continue;
+  library.documents.push({id:'route:'+id,title,url,collections:['pages'],edition:'2026-12-21',editionMeaning:'Indexed in the December 21 regional release',status,recordIds:[],text:title+' · '+status+' · economic development, jobs, labor, local public spending, Comanche transition'});
+ }
+ const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
+ write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
+}
 projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=>x.path),sourceCommit:sha,queue:JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'))});
 projectTacoHome({read,write});
 projectYearEndEvidence({read,write});
