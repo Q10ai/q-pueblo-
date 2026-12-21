@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 146,
+    "htmlRoutes": 149,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -1865,6 +1865,30 @@
         "flyer-environment-calculator.js",
         "flyer-environment-calculator.css"
       ]
+    },
+    {
+      "route": "development-explorer.html",
+      "title": "Development Explorer",
+      "group": "economy",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": []
+    },
+    {
+      "route": "primary-jobs-2026.html",
+      "title": "Primary jobs and public value",
+      "group": "economy",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": []
+    },
+    {
+      "route": "research/county-revitalization-2026-12-21.html",
+      "title": "Beyond Comanche: County revitalization research",
+      "group": "economy",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": []
     }
   ],
   "registers": {
@@ -1883,5 +1907,9 @@
     "entityDirectory": "governance-entities.html",
     "connections": "connections.html",
     "packets": "packets.html"
+  },
+  "routeAmendment": {
+    "date": "2026-12-21",
+    "scope": "Three existing public routes added to the legacy directory. The original inventory date, basis commit and research identities are retained."
   }
 }
