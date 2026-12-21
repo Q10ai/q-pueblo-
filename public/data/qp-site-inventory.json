@@ -4,7 +4,7 @@
   "basisCommit": "f4249437a2948ed9706bfb961a30a552f9f81695",
   "scope": "Static release-candidate route directory; topical links do not assert entity authority or claim evidence. Existing registers overlap and must not be summed. No new source verification or production publication.",
   "counts": {
-    "htmlRoutes": 149,
+    "htmlRoutes": 150,
     "canonicalReports": 18,
     "livingResearchRoutes": 53,
     "historicalIssueRecords": 174,
@@ -1892,6 +1892,17 @@
       "livingId": null,
       "canonicalId": null,
       "canonicalIssueIds": []
+    },
+    {
+      "route": "human-creativity-ai.html",
+      "title": "Human creativity, learning and AI",
+      "group": "twin",
+      "livingId": null,
+      "canonicalId": null,
+      "canonicalIssueIds": [],
+      "supportingFiles": [
+        "data/qp-ai-culture-2026-12-21.json"
+      ]
     }
   ],
   "registers": {
