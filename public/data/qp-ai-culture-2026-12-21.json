@@ -1,0 +1,147 @@
+{
+  "schema": "qp.community-research.v1",
+  "id": "QP-AI-CULTURE-001",
+  "version": "0.3.0",
+  "edition": "2026-12-21",
+  "status": "draft",
+  "source_scope": "Three batches of overlapping user-supplied social discussion screenshots and original post; incomplete, self-selected, not independently authenticated; paraphrased without identities or images.",
+  "topics": [
+    {
+      "topic": "Creative livelihoods",
+      "testimony": "A local creative provider reports that free design and ongoing revisions did not prevent clients returning to AI. Cost is not the only possible driver; convenience and autonomy are hypotheses, not proven motives.",
+      "response": "Explore the existing artist registry; ask businesses and artists separately about paid commissions, turnaround, quality and accessibility."
+    },
+    {
+      "topic": "Learning and skill",
+      "testimony": "A teacher describes students seeking device-generated ideas for simple tasks; an artist objects to generated work presented as personally made. These are qualitative observations.",
+      "response": "Preserve unaided practice, use hints before answers, disclose assistance, and accommodate disabilities."
+    },
+    {
+      "topic": "Human agency",
+      "testimony": "A parent and adult learner describe differing approaches to AI while respecting each other's choices. The original poster acknowledges some AI can help.",
+      "response": "Offer human-only, assisted and ordinary non-AI pathways without shaming people who choose differently."
+    },
+    {
+      "topic": "Environment",
+      "testimony": "Participants remember snow, wildlife and low water and raise concerns about data centers. Their memories are testimony, not causal attribution.",
+      "response": "Compare dated precipitation, snowpack, storage, permitted withdrawals, actual water use, power demand and noise measurements."
+    },
+    {
+      "topic": "Trust and safety",
+      "testimony": "Participants raise synthetic harassment, misinformation and misleading authorship.",
+      "response": "Do not publish harmful imagery, identify minors, or present synthetic scenes as documentary evidence. Offer correction and reporting pathways."
+    },
+    {
+      "topic": "Culture and accessibility",
+      "testimony": "Comments distinguish music, traditional art, hybrid creative workflows and access to design. Some value personal control and customization.",
+      "response": "Support paid local creative work, voluntary mutual aid, transparent labels and accessible tools."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Pueblo Arts Alliance artist registry",
+      "url": "https://puebloarts.org/members/",
+      "scope": "Existing directory; no affiliation implied.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S02",
+      "title": "District 60 generative AI guidance",
+      "url": "https://www.pueblod60.org/departments/computer-science/use-of-generative-ai",
+      "scope": "District guidance; check current classroom requirements.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S03",
+      "title": "District 70 human-centered AI guidance",
+      "url": "https://www.district70.org/district-information/district-departments/curriculum-and-instruction/district-70-human-centered-ai-guidance",
+      "scope": "District guidance; implementation not independently audited.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S04",
+      "title": "Bastani et al., 2025, high school mathematics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/",
+      "scope": "Unrestricted assistance can impair unaided performance; designed hints mitigate this in the studied context.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S05",
+      "title": "Doshi and Hauser, creative diversity study",
+      "url": "https://arxiv.org/abs/2312.00506",
+      "scope": "Story-writing study; not a measurement of Pueblo flyers.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S06",
+      "title": "Berkeley Lab, 2025 release on data-center electricity",
+      "url": "https://newscenter.lbl.gov/2025/01/15/berkeley-lab-report-evaluates-increase-in-electricity-demand-from-data-centers/",
+      "scope": "176 TWh US data centers in 2023; 2028 scenarios 325–580 TWh, not observed outcomes or AI-only use.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S07",
+      "title": "US Bureau of Reclamation reservoir storage series",
+      "url": "https://data.usbr.gov/catalog/2414/item/681",
+      "scope": "Local storage series; does not establish causal attribution.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S08",
+      "title": "US Copyright Office AI reports",
+      "url": "https://www.copyright.gov/ai/",
+      "scope": "Part 2 concerns copyrightability; not a universal determination of ownership or training legality.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S09",
+      "title": "UNICEF, 4 February 2026 deepfake abuse statement",
+      "url": "https://www.unicef.org/eca/press-releases/deepfake-abuse-abuse",
+      "scope": "Documented child-safety risk; no Pueblo prevalence estimate.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S10",
+      "title": "NIST AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "scope": "Voluntary risk-management reference; not certification.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S11",
+      "title": "UNESCO AI competency framework for students",
+      "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+      "scope": "Human-centered learning and critical judgment.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S12",
+      "title": "Colorado State Fair 2022 art controversy",
+      "url": "https://www.denvergazette.com/2022/09/02/controversy-at-colorado-state-fair-after-ai-generated-artwork-wins-prize-0ec63820-8db9-538a-b50b-6541a29a515e/",
+      "scope": "Local historical example of authorship and competition boundaries.",
+      "checked": "2026-12-21"
+    }
+  ],
+  "proposed_controls": [
+    "Protect meaningful human activity and unaided learning",
+    "Preserve voluntary choice and accessible alternatives",
+    "Verify applicable consent and licensing",
+    "Disclose material AI contribution and documentary provenance",
+    "Never publish fabricated evidence or abusive synthetic content",
+    "Minimize data, compute, and unnecessary imagery",
+    "Track resource budgets and uncertainty",
+    "Require human review of consequential claims and actions",
+    "Retain correction, appeal, suspension and rollback pathways",
+    "Protect paid creative labor and avoid compulsory unpaid work",
+    "Measure retained skill and cultural diversity, not output alone",
+    "Keep public research separate from operational control"
+  ],
+  "local_claims": {
+    "reservoir_ai_causation": "not established",
+    "livestock_injury": "not verified",
+    "aquifer_coverup": "unsupported",
+    "creative_job_loss": "unquantified"
+  },
+  "operational": false
+}

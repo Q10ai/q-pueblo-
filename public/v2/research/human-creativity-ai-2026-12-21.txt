@@ -1,0 +1,46 @@
+# When AI helps make something, what should people still do?
+
+Q Pueblo | Independent educational research | December 21, 2026
+
+Abstract
+AI can make it easier to start a story, design a flyer, or get unstuck on a math problem. What it does not automatically do is teach the skill, verify the facts, or preserve the different ways people work. Research on writing and math shows why a tool can make the immediate result look better while changing what people learn or how varied the results are. Pueblo’s school guidance, local artist directory and public water records give readers three different kinds of evidence, not proof of what every resident experiences.
+
+One flyer, two different gains
+Picture a small Pueblo business that needs a flyer by Friday. One owner may want to make the first draft alone and ask a tool to fix the spacing. Another may want to pay a local artist for a distinct look. Both may get a usable flyer. The difference is who makes the choices, what the person learns, and whose work the business pays for.
+
+An experiment by Anil Doshi and Oliver Hauser gave some short-story writers access to AI-generated ideas. The assisted stories received better ratings on several measures, yet they also tended to be more alike. That is evidence about a writing experiment, not a count of Pueblo jobs or a verdict on every design tool. It illustrates why the quality of one result and the diversity of many results are different things. [S05]
+
+Getting the answer is not the same as learning
+A student can turn in a correct algebra answer without knowing why it works. In a high-school math study, access to a general AI assistant helped during practice, but the researchers found weaker performance after that version of the tool was taken away. A version designed to guide rather than simply answer moderated the problem. That finding is about the study’s design and students, not proof that any one AI classroom rule fits everyone. [S04]
+
+The same distinction matters when AI helps with language, reading, or physical access. Support that removes a barrier is not the same as replacing the skill a lesson is meant to teach. Pueblo’s District 60 and District 70 each publish their own guidance; a school’s guidance is not a statewide law or evidence of how every classroom uses a tool. [S02, S03, S11]
+
+Who gets credit, and who gets paid?
+Making an image, having permission to use source material, and deciding what credit is fair are separate questions. An audience can understand an image differently when it is labeled as an illustration rather than presented as a photograph. The Colorado State Fair controversy in 2022 illustrates disagreement about competition boundaries; it does not settle copyright for every work. The U.S. Copyright Office’s AI materials describe a separate legal framework, including its inquiry into human authorship. [S08, S12]
+
+The Pueblo Arts Alliance directory is a real starting place for finding working artists; it is not evidence of the size or direction of the local market. Neither the writing study nor anecdotes establish whether generative AI caused a measurable change in the number of Pueblo commissions, prices, or paid hours. Local evidence would need to distinguish those measures from convenience, deadlines, business cycles, and changes in what buyers want. [S01, S05]
+
+A reservoir record is not a cause
+A national estimate of data-center electricity can explain why energy use deserves attention. It cannot say how much water one Pueblo facility used. A reservoir storage series shows what was measured at a location and time, but a change in storage alone does not identify the cause. Local evidence would involve the site's actual metered use, water source, permits, other withdrawals and dated weather conditions. Projections and permit limits are not the same as observed use. [S06, S07]
+
+Trust without turning a story into a survey
+AI-generated media can imitate real people, creating risks that include harm to children. Clear labels help with ordinary illustrations; they are not a reason to reproduce abusive or identifying material. Independent correction and human review matter most when a claim affects someone’s safety, reputation, schooling or livelihood. [S09, S10]
+
+This paper is an independent educational synthesis. The opening scene is illustrative, not a report about an identifiable Pueblo business. The writing and math results come from separate studies. The local links establish resources and public records, not a survey, a local cause-and-effect study, or a policy adopted by Q Pueblo. What remains unmeasured includes local wage and job changes, creative diversity across venues, and any facility-specific impacts.
+
+The takeaway
+Judge AI help by the thing that matters in that moment. A quicker flyer can matter when time is short. An unaided explanation matters when the goal is learning. A distinct voice and fair credit matter when the goal is creative work. One measure cannot stand in for all three.
+
+Sources and limits
+S01 — Pueblo Arts Alliance artist registry · Existing directory; no affiliation implied. · https://puebloarts.org/members/
+S02 — District 60 generative AI guidance · District guidance; check current classroom requirements. · https://www.pueblod60.org/departments/computer-science/use-of-generative-ai
+S03 — District 70 human-centered AI guidance · District guidance; implementation not independently audited. · https://www.district70.org/district-information/district-departments/curriculum-and-instruction/district-70-human-centered-ai-guidance
+S04 — Bastani et al., 2025, high school mathematics · Unrestricted assistance can impair unaided performance; designed hints mitigate this in the studied context. · https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/
+S05 — Doshi and Hauser, creative diversity study · Story-writing study; not a measurement of Pueblo flyers. · https://arxiv.org/abs/2312.00506
+S06 — Berkeley Lab, 2025 release on data-center electricity · 176 TWh US data centers in 2023; 2028 scenarios 325–580 TWh, not observed outcomes or AI-only use. · https://newscenter.lbl.gov/2025/01/15/berkeley-lab-report-evaluates-increase-in-electricity-demand-from-data-centers/
+S07 — US Bureau of Reclamation reservoir storage series · Local storage series; does not establish causal attribution. · https://data.usbr.gov/catalog/2414/item/681
+S08 — US Copyright Office AI reports · Part 2 concerns copyrightability; not a universal determination of ownership or training legality. · https://www.copyright.gov/ai/
+S09 — UNICEF, 4 February 2026 deepfake abuse statement · Documented child-safety risk; no Pueblo prevalence estimate. · https://www.unicef.org/eca/press-releases/deepfake-abuse-abuse
+S10 — NIST AI Risk Management Framework · Voluntary risk-management reference; not certification. · https://www.nist.gov/itl/ai-risk-management-framework
+S11 — UNESCO AI competency framework for students · Human-centered learning and critical judgment. · https://www.unesco.org/en/articles/ai-competency-framework-students
+S12 — Colorado State Fair 2022 art controversy · Local historical example of authorship and competition boundaries. · https://www.denvergazette.com/2022/09/02/controversy-at-colorado-state-fair-after-ai-generated-artwork-wins-prize-0ec63820-8db9-538a-b50b-6541a29a515e/

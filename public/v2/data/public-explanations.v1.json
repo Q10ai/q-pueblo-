@@ -2,6 +2,7 @@
   "schema": "qp.public-explanations.v1",
   "boundary": "Plain-language overviews derived from dated public research, not new source checks or a guarantee of current services. Original evidence and limits remain available.",
   "papers": {
+    "paper:human-creativity-ai-2026-12-21": {"summary": ["AI can make a flyer or a first draft faster. The real question is what happens to the skill, the facts and the person whose work goes into it.", "A writing study found improved ratings for some AI-assisted stories, but also more similar stories. A math study found that getting help in practice did not always mean learning more. Neither study measured Pueblo jobs or schools."]},
     "paper:municipal-jail-2026-11-24": {
       "edition": "2026-12-04",
       "title": "Pueblo's proposed jail agreement",
