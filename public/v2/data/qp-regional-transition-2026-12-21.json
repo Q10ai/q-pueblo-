@@ -1,0 +1,1280 @@
+{
+  "schema": "qp.regional-reconciliation-amendment.v1",
+  "edition": "2026-12-21",
+  "amends": "/v2/data/qp-regional-transition-2026-12-20.json",
+  "baseline": {
+    "date": "2026-09-25",
+    "state": "RECOVERED_REFERENCE_TWO_IDENTICAL_COPY_CHECKSUMS",
+    "retrieved": "2026-12-21"
+  },
+  "scope": "Bounded follow-up to the December 20 transition edition; verified source correction and separate leads, not a complete regional scan.",
+  "records": [
+    {
+      "id": "QP-20261221-SHERIFF-COMPENSATION",
+      "title": "Sheriff compensation: state salary schedule",
+      "subjects": [
+        "money",
+        "governance",
+        "safety",
+        "state-federal"
+      ],
+      "entity": "Colorado Legislative Council Staff / Pueblo County",
+      "eventDate": "2026-09-14",
+      "publicationDate": "2026-09-14",
+      "evidenceClass": "PRIMARY_STATUTORY_SALARY_SCHEDULE",
+      "prior": "Community report cited approximately $201,000 and an older $192,115 comparison; authority and applicable term were unresolved.",
+      "current": "The September 14 state memo lists Pueblo in category I-A: annual sheriff salary $201,926 for terms beginning in 2026–27; $192,155 for terms beginning in 2024–25; and $167,606 for terms beginning in 2023. The statewide indexing adjustment for the new schedule is 5.08%. Individual qualifications are not the basis of this county-office schedule. The 2023 comparison is not proof of actual pay for any particular official.",
+      "supersession": "Corrects the earlier comparison amount and separates new-term statutory salary from a discretionary local raise. The original document predates the September 25 baseline; its retrieval is a historical reconciliation, not a December enactment.",
+      "moneyAuthority": "State schedule pursuant to C.R.S. 30-2-102; new-term annual salary, not actual payroll, benefits, or finding of wrongdoing.",
+      "affected": "County elected officials, workers and residents.",
+      "confidence": "High for published schedule; actual local payroll and effective oath date unverified.",
+      "reviewDue": "2027-01-15",
+      "nextGate": "Obtain adopted salary line, oath/term date, and aggregate payroll; reconcile budgets without inferring causation between salary and layoffs.",
+      "sources": [
+        "https://content.leg.colorado.gov/sites/default/files/r26-872-salaries-for-elected-county-offices-for-terms-beginning-in-2026-and-2027-accessible%20%281%29.pdf#page=4",
+        "https://content.leg.colorado.gov/agencies/legislative-council-staff/salaries-legislators-statewide-elected-officials-and-county"
+      ],
+      "route": "/v2/now.html#qp-20261221-sheriff-compensation",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-21",
+      "amends": "QP-20261220-WORKFORCE"
+    },
+    {
+      "id": "QP-20261221-ENERGY-ADJUSTMENTS",
+      "title": "January 1 proposed electric bill adjustments",
+      "subjects": [
+        "energy",
+        "money",
+        "economy",
+        "help",
+        "state-federal"
+      ],
+      "entity": "Black Hills Colorado Electric / Colorado PUC",
+      "eventDate": "2026-12-01",
+      "publicationDate": "2026-12-01",
+      "evidenceClass": "PRIMARY_APPLICANT_FILING",
+      "prior": "January utility outlook did not separately identify quarterly and program adjustments.",
+      "current": "Advice Letter 921 (26AL-0478E) requests Jan. 1 ECA change from $0.04430 to $0.04518/kWh for secondary voltage; applicant models +$0.56/month at 600 kWh. Advice Letter 916, dated Sept. 30, proposes a separate demand-side management cost adjustment of +$0.28/month at 600 kWh. These are separate tariff components and distinct from the base-rate case; the provider reports different bill baselines.",
+      "supersession": "Separates the two January 1 proposals and the larger base-rate case; do not add modeled impacts as an actual bill or assume approvals.",
+      "moneyAuthority": "Requested tariff effective Jan. 1; applicant forecasts, not an order, realized revenue or household bill.",
+      "affected": "Residential and small-business customers; assistance providers.",
+      "confidence": "High for requests and applicant examples; final PUC orders and bills unresolved.",
+      "reviewDue": "2027-01-02",
+      "nextGate": "Obtain effective tariffs and docket orders for both filings; compare real bills at fixed usage, including credits, tax and other adjustments.",
+      "sources": [
+        "https://blackhillsenergy.com/sites/blackhillsenergy.com/files/ECA-Advice-Letter-No-921.pdf",
+        "https://www.blackhillsenergy.com/sites/blackhillsenergy.com/files/Advice-Letter-No-916-DSMCA.pdf",
+        "https://www.blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/colorado-rates-and-regulatory-information"
+      ],
+      "route": "/v2/now.html#qp-20261221-energy-adjustments",
+      "historyLane": "CURRENT_AND_HISTORICAL",
+      "reviewedAt": "2026-12-21",
+      "amends": "QP-20261220-RAIL-ENERGY"
+    },
+    {
+      "id": "QP-20261221-ENERGY-HEARING",
+      "title": "Black Hills base-rate hearing — January 2027",
+      "subjects": [
+        "energy",
+        "money",
+        "governance",
+        "state-federal"
+      ],
+      "entity": "Colorado Public Utilities Commission / City of Pueblo",
+      "eventDate": "2026-12-02",
+      "publicationDate": "2026-12-04",
+      "evidenceClass": "SECONDARY_REPORT + PUBLIC_AGENCY_STATEMENT",
+      "prior": "Prior audit contained an unclear January 2026 hearing date.",
+      "current": "Proceeding 26AL-0232E concerns a reported $26.7 million annual revenue request. City agency public notice identifies a virtual comment hearing Jan. 19, 2027, 5–7 p.m. The Dec. 2 Pueblo hearing was for public input, not a rate ruling. Reported 8.8%/14.7% scenarios depend on credits and usage assumptions.",
+      "supersession": "January 2027, not January 2026; separate proposed rate case from January 1 ECA/DSMCA adjustments. $26.7 million here is a rate request; do not conflate it with unverified urban renewal authority expenditure figures.",
+      "moneyAuthority": "Requested annual revenue increase; no regulator approval established in this review. Hearing announcement is not an outcome.",
+      "affected": "Ratepayers, businesses, schools and public services.",
+      "confidence": "High for reported case and agency notice; PUC schedule/order still needs direct verification.",
+      "reviewDue": "2027-01-05",
+      "nextGate": "Confirm official docket schedule and public comment instructions; obtain commission decision and approved tariffs.",
+      "sources": [
+        "https://nextdoor.com/agency-post/co/pueblo/city-of-pueblo/your-electric-bill-529605824/",
+        "https://www.kiowacountypress.net/content/utilities-commission-hear-public-comment-black-hills-electric-rate-increase-canon-city-and",
+        "https://county.pueblo.org/county-managers-office/black-hills-energy-proposed-rate-change"
+      ],
+      "route": "/v2/now.html#qp-20261221-energy-hearing",
+      "historyLane": "CURRENT_AND_HISTORICAL",
+      "reviewedAt": "2026-12-21",
+      "amends": "QP-20261220-RAIL-ENERGY"
+    },
+    {
+      "id": "QP-20261221-STATE-COMMITTEES",
+      "title": "Pueblo representation in 2027 Senate committees",
+      "subjects": [
+        "governance",
+        "water",
+        "agriculture",
+        "safety",
+        "law",
+        "state-federal"
+      ],
+      "entity": "Colorado Senate majority caucus / Pueblo representation",
+      "eventDate": "2026-12-10",
+      "publicationDate": "2026-12-10",
+      "evidenceClass": "PRIMARY_CAUCUS_ANNOUNCEMENT",
+      "prior": "Community shared a senator-elect statement on committee roles.",
+      "current": "The Senate majority caucus announcement names Pueblo's senator-elect Aaron Gutierrez as vice chair of Agriculture & Natural Resources and a member of Judiciary for the upcoming session.",
+      "supersession": "Corroborates the announcement; committee assignment does not itself establish a bill, vote, policy outcome or individual authority to change law.",
+      "moneyAuthority": "Committee assignment announced; no spending or legislative enactment inferred.",
+      "affected": "Water users, farmers, ranchers and justice-system stakeholders.",
+      "confidence": "High for announced assignments; formal session roster pending.",
+      "reviewDue": "2027-01-15",
+      "nextGate": "Confirm General Assembly roster, session organization, bill texts, amendments and votes.",
+      "sources": [
+        "https://www.senatedems.co/newsroom/senate-democrats-unveil-2027-committee-assignments"
+      ],
+      "route": "/v2/now.html#qp-20261221-state-committees",
+      "historyLane": "CURRENT",
+      "reviewedAt": "2026-12-21",
+      "amends": "QP-20261220-PUBLIC-RECORDS"
+    },
+    {
+      "id": "QP-20261221-SOLID-WASTE",
+      "title": "Cleanup, illegal dumping and the year-end funding cliff",
+      "subjects": [
+        "environment",
+        "housing",
+        "help",
+        "governance",
+        "money",
+        "places"
+      ],
+      "entity": "City Public Works / Municipal Court / Pueblo Department of Public Health and Environment",
+      "eventDate": "2026-12-05",
+      "publicationDate": "2026-11-23",
+      "evidenceClass": "PRIMARY_PROGRAM_RELEASE + SECONDARY_END_DATE + COMMUNITY_LEAD",
+      "prior": "Temporary neighborhood cleanup announced October 16; user supplied a December 10 dumping report after the program's reported end.",
+      "current": "The City confirmed a temporary ARPA-supported free disposal initiative beginning Oct. 20, with remaining funds to be spent by Dec. 31. Reporting says the last free drop-off was Dec. 5. The community dumping report is a lead, not verified location, volume or cause. County public health identifies distinct county and city complaint authorities.",
+      "supersession": "Program end and a later dumping report do not demonstrate that program termination caused dumping or its extent.",
+      "moneyAuthority": "City described use of remaining ARPA funds; final spending, collection volumes, recurrence and costs unverified.",
+      "affected": "Households with disposal barriers, workers, neighborhoods, arroyos and waterways.",
+      "confidence": "High for launch and public reporting routes; medium for final date (secondary); low for specific incident or trend.",
+      "reviewDue": "2027-01-05",
+      "nextGate": "Obtain program closeout, monthly dumping complaints and cleanup costs, comparable pre/post periods, and agency action on any hazardous-waste report.",
+      "sources": [
+        "https://www.pueblo.us/m/newsflash/home/detail/5021",
+        "https://www.aol.com/articles/free-pueblo-cleanup-program-ends-104648000.html",
+        "https://county.pueblo.org/public-health-department/trashillegal-dumping"
+      ],
+      "route": "/v2/now.html#qp-20261221-solid-waste",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-21",
+      "amends": "QP-20261220-WASTEWATER"
+    },
+    {
+      "id": "QP-20261221-RECORDS-LAW",
+      "title": "Body-camera records: applicable law and request verification",
+      "subjects": [
+        "law",
+        "safety",
+        "governance",
+        "media",
+        "state-federal"
+      ],
+      "entity": "Colorado General Assembly / Pueblo Police records",
+      "eventDate": "2026-06-04",
+      "publicationDate": "2026-06-04",
+      "evidenceClass": "PRIMARY_ENACTED_BILL + UNVERIFIED_CASE_LEAD",
+      "prior": "A social post disputed a $42 fee and 21-day timing. Original request and official response were not obtained.",
+      "current": "Colorado's enacted SB26-190 changes disclosure rules for fatal use-of-force incidents and family access, as described by the state legislature. The earlier legal reference requires current statutory text and request classification before applying any deadline or fee rule to a nonfatal complaint. No specific fee violation, delayed release or misconduct finding established.",
+      "supersession": "Reopens 2026 legal history; does not decide whether the supplied claim is covered or whether a fee is lawful.",
+      "moneyAuthority": "Statute enacted; alleged $42 remains an unverified requested fee, not a charge paid or adjudicated violation.",
+      "affected": "Residents seeking records, officers, privacy interests, public accountability.",
+      "confidence": "High for enacted bill status; case-specific conclusion withheld.",
+      "reviewDue": "2027-01-05",
+      "nextGate": "Retrieve signed act/current codification, written complaint and dated request/response, exemption/fee basis and any actual release; protect private parties.",
+      "sources": [
+        "https://leg.colorado.gov/bills/sb26-190",
+        "https://leg.colorado.gov/bills/sb20-217"
+      ],
+      "route": "/v2/now.html#qp-20261221-records-law",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-21",
+      "amends": "QP-20261220-PUBLIC-RECORDS"
+    }
+  ],
+  "coverage": [
+    {
+      "slug": "governance",
+      "subject": "Governance & Accountability",
+      "relatedIds": [
+        "QP-20261221-SHERIFF-COMPENSATION",
+        "QP-20261221-ENERGY-HEARING",
+        "QP-20261221-STATE-COMMITTEES",
+        "QP-20261221-SOLID-WASTE",
+        "QP-20261221-RECORDS-LAW"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "money",
+      "subject": "Public Money & Finance",
+      "relatedIds": [
+        "QP-20261221-SHERIFF-COMPENSATION",
+        "QP-20261221-ENERGY-ADJUSTMENTS",
+        "QP-20261221-ENERGY-HEARING",
+        "QP-20261221-SOLID-WASTE"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "water",
+      "subject": "Water & Water Rights",
+      "relatedIds": [
+        "QP-20261221-STATE-COMMITTEES"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "energy",
+      "subject": "Energy & Utility Bills",
+      "relatedIds": [
+        "QP-20261221-ENERGY-ADJUSTMENTS",
+        "QP-20261221-ENERGY-HEARING"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "help",
+      "subject": "Help, Services & Benefits",
+      "relatedIds": [
+        "QP-20261221-ENERGY-ADJUSTMENTS",
+        "QP-20261221-SOLID-WASTE"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "economy",
+      "subject": "Jobs, Business & Industry",
+      "relatedIds": [
+        "QP-20261221-ENERGY-ADJUSTMENTS"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "housing",
+      "subject": "Housing & Neighborhoods",
+      "relatedIds": [
+        "QP-20261221-SOLID-WASTE"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "safety",
+      "subject": "Law Enforcement & Public Safety",
+      "relatedIds": [
+        "QP-20261221-SHERIFF-COMPENSATION",
+        "QP-20261221-STATE-COMMITTEES",
+        "QP-20261221-RECORDS-LAW"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "law",
+      "subject": "Law, Courts & Rights",
+      "relatedIds": [
+        "QP-20261221-STATE-COMMITTEES",
+        "QP-20261221-RECORDS-LAW"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "agriculture",
+      "subject": "Agriculture & Food Systems",
+      "relatedIds": [
+        "QP-20261221-STATE-COMMITTEES"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "environment",
+      "subject": "Environment & Natural Systems",
+      "relatedIds": [
+        "QP-20261221-SOLID-WASTE"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "state-federal",
+      "subject": "State & Federal Changes",
+      "relatedIds": [
+        "QP-20261221-SHERIFF-COMPENSATION",
+        "QP-20261221-ENERGY-ADJUSTMENTS",
+        "QP-20261221-ENERGY-HEARING",
+        "QP-20261221-STATE-COMMITTEES",
+        "QP-20261221-RECORDS-LAW"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "places",
+      "subject": "Pueblo Places & Population",
+      "relatedIds": [
+        "QP-20261221-SOLID-WASTE"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "slug": "media",
+      "subject": "News & Public Information",
+      "relatedIds": [
+        "QP-20261221-RECORDS-LAW"
+      ],
+      "status": "PARTIAL"
+    }
+  ],
+  "deadlineWatch": [
+    {
+      "date": "2027-01-01",
+      "title": "Two proposed utility adjustment effective dates; confirm official orders and tariffs",
+      "state": "applicant filing only"
+    },
+    {
+      "date": "2027-01-19",
+      "title": "Virtual base-rate public comment hearing announced, 5–7 p.m.; reconfirm regulator docket",
+      "state": "City agency statement; regulator schedule not directly retrieved"
+    }
+  ],
+  "coverageLog": {
+    "retrieved": "State salary memorandum, provider tariff advice letters, caucus announcement, city program launch, county public-health disposal routes, state enacted bill summary, public agency hearing notice and secondary reporting.",
+    "unavailable": "County's adopted budget PDF and CivicClerk portal not accessible through web retrieval; regulator docket not directly retrieved; September 25 baseline subsequently recovered from the authorized archive; complete entity ledger and every amendment not yet retrieved. No private social feed or screenshot verification. No complete inventory claim.",
+    "pending": "PURA figures, adopted county appropriation lines, recorded December 15 votes, title/lease/debt chain, individual contract terms, nonprofit closure, comparative environmental trend, and remaining entity graph."
+  },
+  "inheritance": "Original December 20 files retained; claims are qualified and linked to predecessor record IDs; human authority final.",
+  "baselineRecovery": {
+    "state": "RECOVERED_REFERENCE_TWO_IDENTICAL_COPY_CHECKSUMS",
+    "documentTitle": "Q-Pueblo Canonical Current State — September 25, 2026",
+    "catalogTitle": "Q-Pueblo Full Catalog and Shadow — September 14, 2026",
+    "cutoff": "2026-09-25",
+    "recovered": "2026-12-21",
+    "provenance": "Two named archive copies returned identical provider checksums; content of one retrieved through authorized Drive. This confirms current copies match, not an independently proven uninterrupted chain from September 25. Originals unchanged; no private Drive locators or contents published.",
+    "historicalCatalogDomainCount": 31,
+    "publicSubjectGuideCount": 25,
+    "scope": "Public-safe summary of baseline-to-December comparisons and subject mapping; no claim of complete entity scan, independent verification of all historical assertions, or new evidence for unsearched lanes.",
+    "crosswalk": [
+      {
+        "lane": "County finance",
+        "sept": "Audit close, amended 2026 appropriations, detention and recovery costs; fund-level reconciliation open.",
+        "dec": "2027 adopted budget listed; hearing reductions and staff impacts identified; adopted line items and actuals unresolved.",
+        "ids": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261221-SHERIFF-COMPENSATION"
+        ],
+        "source": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+        "gate": "Signed budget schedules, debt instruments, cash and actual spending."
+      },
+      {
+        "lane": "Public safety / ALPR",
+        "sept": "Baseline distinguishes City Genetec Cloudrunner and RTCC from Flock records questions.",
+        "dec": "County Flock budget funding removal reported; does not establish City network removal. Body-camera fee claim not adjudicated.",
+        "ids": [
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261221-RECORDS-LAW"
+        ],
+        "source": "https://www.pueblo.us/m/newsflash/Home/Detail/4995",
+        "gate": "Separate city and county vendor contracts, data retention, status, staffing and oversight."
+      },
+      {
+        "lane": "Recovery / household support",
+        "sept": "Aspen Acres assistance paths, insurance, temporary housing, flood response and reimbursement open.",
+        "dec": "Recovery provider new application program identified; household awards and paid funds not established.",
+        "ids": [
+          "QP-20261220-ASPEN"
+        ],
+        "source": "https://pueblopermits.com/aspen-acres-fire-recovery-resources/",
+        "gate": "Program allocations, awards, disbursements, FEMA appeal, repair outcomes."
+      },
+      {
+        "lane": "Wastewater / Smelter",
+        "sept": "August release chronology, pending root cause and damage; EPA cleanup-level change was a proposal.",
+        "dec": "New enforcement coverage and contested claims recorded; no final Smelter decision confirmed.",
+        "ids": [
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261221-SOLID-WASTE"
+        ],
+        "source": "https://www.epa.gov/newsreleases/epa-proposes-lower-cleanup-level-pueblo-homes",
+        "gate": "Regulator order, sampling, remediation, claims and disposal trends."
+      },
+      {
+        "lane": "Land / airport / development",
+        "sept": "Airport restricted grant-match and litigation questions, Tortuga and Deep Root conditional pipeline.",
+        "dec": "Airport lease override reported; Falcon decision and county redevelopment authority evidence gates open. Distinct projects and fund sources.",
+        "ids": [
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION"
+        ],
+        "source": "https://www.pueblo.us/AgendaCenter",
+        "gate": "Lease signatures, docket, appropriations, permit files, paid amounts and project-specific outcomes."
+      },
+      {
+        "lane": "Energy / industrial transition",
+        "sept": "Comanche transition and replacement resources, land, interconnection and operating status separated.",
+        "dec": "Black Hills proposed January adjustments and separate base-rate hearing recorded; distinct from Xcel transition.",
+        "ids": [
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING"
+        ],
+        "source": "https://www.blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/colorado-rates-and-regulatory-information",
+        "gate": "PUC effective tariffs, replacement-resource milestones and household bills."
+      },
+      {
+        "lane": "Education / health / family",
+        "sept": "D70 legal governance and PCC enrollment, library AI literacy, community health improvement priorities.",
+        "dec": "School holidays, workforce/child services and Medicaid reform proposals tracked; not an outcomes update or final D70 case ruling.",
+        "ids": [
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-CSU"
+        ],
+        "source": "https://county.pueblo.org/public-health-department/community-health-improvement-plan",
+        "gate": "Certified court docket, enrollment, service continuity and HCPF implementation."
+      },
+      {
+        "lane": "Pueblo West / housing / animals",
+        "sept": "Interfund balance and settlement, Desert Hawk, housing financing/affordability and entity chain remained open.",
+        "dec": "Proposed rates, temporary skatepark status and housing/pet relief project tracked; no actual construction or financing closure inferred.",
+        "ids": [
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-HOUSING"
+        ],
+        "source": "https://www.pueblowestmetro.com/",
+        "gate": "Audited interfund funds, adopted tariffs, parks notice, permit and occupancy status."
+      },
+      {
+        "lane": "Macro population / labor / taxes / half-cent",
+        "sept": "September baseline distinguished dated demographics, labor, revenue and restricted half-cent commitments.",
+        "dec": "No comparable updated series retrieved in this bounded pass; do not reuse September figures as current. Do not merge city restricted capital with county or city general fund.",
+        "ids": [
+          "QP-20261220-JOBS",
+          "QP-20261220-COUNTY-BUDGET"
+        ],
+        "source": "https://www.bls.gov/eag/eag.co_pueblo_msa.htm",
+        "gate": "Current Census/BLS series, city monthly tax reports, restricted cash and executed commitment ledger; matched dates."
+      }
+    ],
+    "domains": [
+      {
+        "id": "QP-00",
+        "domain": "Control / provenance",
+        "subjectGuides": [
+          "governance",
+          "kos"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Source version, corrections and evidence lineage",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-SOLID-WASTE",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-01",
+        "domain": "People / households",
+        "subjectGuides": [
+          "places",
+          "help",
+          "money"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Updated population, poverty, household costs and access indicators",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-SMELTER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-02",
+        "domain": "Neighborhoods / communities",
+        "subjectGuides": [
+          "housing",
+          "places",
+          "environment"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Comparable neighborhood-level service and exposure data",
+        "linkedAmendments": [
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-03",
+        "domain": "Children / teens / families",
+        "subjectGuides": [
+          "education",
+          "social",
+          "help",
+          "recreation"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "School closures, child care and youth services; protect private histories",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-04",
+        "domain": "Culture / identity / heritage",
+        "subjectGuides": [
+          "culture",
+          "history"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Chronology, historical primary records and current access",
+        "linkedAmendments": [
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-SMELTER",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY"
+        ]
+      },
+      {
+        "id": "QP-05",
+        "domain": "Arts / music / creators / nightlife",
+        "subjectGuides": [
+          "culture",
+          "economy"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Venues, funding, attendance and creator income",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-ASPEN",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS"
+        ]
+      },
+      {
+        "id": "QP-06",
+        "domain": "Events / fairs / civic rhythms",
+        "subjectGuides": [
+          "culture",
+          "recreation",
+          "economy"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Public calendars, actual attendance and vendor outcomes",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-ASPEN",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS"
+        ]
+      },
+      {
+        "id": "QP-07",
+        "domain": "Citizen action / activism / participation",
+        "subjectGuides": [
+          "governance",
+          "media",
+          "law"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Documented decisions, not commenter identities or political profiling",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-SOLID-WASTE",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-08",
+        "domain": "Organizations / nonprofit / faith / mutual aid",
+        "subjectGuides": [
+          "help",
+          "social",
+          "culture"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Verified closure, referral and capacity changes",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-09",
+        "domain": "Health / behavioral health / care",
+        "subjectGuides": [
+          "healthcare",
+          "help"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Provider and HCPF service continuity, actual access",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-JOBS",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-10",
+        "domain": "Housing / homelessness / belonging",
+        "subjectGuides": [
+          "housing",
+          "social",
+          "help"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Permits, occupied units, shelter capacity, affordability and animal access",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-11",
+        "domain": "Work / labor / employers / unions",
+        "subjectGuides": [
+          "economy",
+          "money"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Actual staffing, retained employment and wage data",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-JOBS",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-12",
+        "domain": "Small business / entrepreneurship / informal economy",
+        "subjectGuides": [
+          "economy",
+          "places"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Licenses, leases, actual openings/closures and jobs",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-ASPEN",
+          "QP-20261220-SMELTER",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-13",
+        "domain": "Economic development / public investment",
+        "subjectGuides": [
+          "economy",
+          "money",
+          "governance"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Signed incentive and realized job/payment chain",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-JOBS",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-SOLID-WASTE",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-14",
+        "domain": "Education / workforce / lifelong learning",
+        "subjectGuides": [
+          "education",
+          "economy",
+          "culture"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Enrollment, credential and employment outcomes",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS"
+        ]
+      },
+      {
+        "id": "QP-15",
+        "domain": "Public safety / justice / civil liberties",
+        "subjectGuides": [
+          "safety",
+          "law",
+          "ai-rights"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Actual staffing, contracts, retention and case findings",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-HOUSING",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-CSU",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-16",
+        "domain": "Government / authority / elections",
+        "subjectGuides": [
+          "governance",
+          "state-federal",
+          "law"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Signed votes, certified election and term dates",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-SOLID-WASTE",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-17",
+        "domain": "Infrastructure / utilities / mobility",
+        "subjectGuides": [
+          "infrastructure",
+          "energy",
+          "water"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Effective rates, transport milestones and service availability",
+        "linkedAmendments": [
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-ASPEN",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-STATE-COMMITTEES"
+        ]
+      },
+      {
+        "id": "QP-18",
+        "domain": "Land / property / planning",
+        "subjectGuides": [
+          "housing",
+          "infrastructure",
+          "places"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Deeds, permits, zoning, restriction and title chains",
+        "linkedAmendments": [
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-19",
+        "domain": "Animals / wildlife / welfare",
+        "subjectGuides": [
+          "social",
+          "environment",
+          "recreation"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Animal shelter capacity, wildlife and veterinary risks",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-20",
+        "domain": "Water / environment / climate / resources",
+        "subjectGuides": [
+          "water",
+          "environment",
+          "energy"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Monitoring, permits, regulator orders and ecological outcomes",
+        "linkedAmendments": [
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-ASPEN",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-21",
+        "domain": "Agriculture / food systems",
+        "subjectGuides": [
+          "agriculture",
+          "water",
+          "help"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Water supply, food access and farm conditions",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-JOBS",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-22",
+        "domain": "Parks / recreation / sports",
+        "subjectGuides": [
+          "recreation",
+          "environment"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Reopening notices, hours and actual maintenance",
+        "linkedAmendments": [
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-ASPEN",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-CULTURE",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-23",
+        "domain": "Media / information / rumors / narratives",
+        "subjectGuides": [
+          "media",
+          "law"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Primary source corroboration and correction trail",
+        "linkedAmendments": [
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-24",
+        "domain": "Technology / AI / surveillance / digital life",
+        "subjectGuides": [
+          "ai",
+          "ai-rights",
+          "safety",
+          "kos"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Digital systems procurement, privacy and contracts",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-HOUSING",
+          "QP-20261220-CSU",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-25",
+        "domain": "Regional relationships / external dependencies",
+        "subjectGuides": [
+          "state-federal",
+          "infrastructure",
+          "economy"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Interagency agreements and external service dependencies",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-JOBS",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-26",
+        "domain": "Disaster / resilience / recovery",
+        "subjectGuides": [
+          "environment",
+          "help",
+          "housing"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Assistance applications, eligibility, paid funds and repair",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-WASTEWATER",
+          "QP-20261220-SMELTER",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-27",
+        "domain": "Needs / perceptions / quality of life",
+        "subjectGuides": [
+          "social",
+          "help",
+          "places"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Representative measures vs individual reports",
+        "linkedAmendments": [
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-ASPEN",
+          "QP-20261220-HOUSING",
+          "QP-20261220-SMELTER",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-SCHOOL-BREAK",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      },
+      {
+        "id": "QP-28",
+        "domain": "Movers / builders / connectors / contributors",
+        "subjectGuides": [
+          "economy",
+          "culture",
+          "governance"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Documented institutional contributions only; no profiles",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-DATA-CENTER",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-ASPEN",
+          "QP-20261220-EARLY-CHILD",
+          "QP-20261220-CSU",
+          "QP-20261220-JOBS",
+          "QP-20261220-CULTURE",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261220-COMMUNITY-CONTINUITY",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-STATE-COMMITTEES",
+          "QP-20261221-SOLID-WASTE",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-29",
+        "domain": "Candidate / issue signals",
+        "subjectGuides": [
+          "media",
+          "solutions",
+          "kos"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Candidate queue, primary gate and deduplication",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-PUBLIC-RECORDS",
+          "QP-20261221-RECORDS-LAW"
+        ]
+      },
+      {
+        "id": "QP-30",
+        "domain": "Outcomes / longitudinal memory / future",
+        "subjectGuides": [
+          "history",
+          "solutions",
+          "money"
+        ],
+        "status": "PARTIAL_OR_GAP",
+        "nextGate": "Realized outcome, temporal comparability and January review",
+        "linkedAmendments": [
+          "QP-20261220-COUNTY-BUDGET",
+          "QP-20261220-WORKFORCE",
+          "QP-20261220-JAIL-DEBT",
+          "QP-20261220-FLOCK-SRO",
+          "QP-20261220-AIRPORT",
+          "QP-20261220-FALCON",
+          "QP-20261220-REVITALIZATION",
+          "QP-20261220-MEDICAID",
+          "QP-20261220-SMELTER",
+          "QP-20261220-WEST-RATES",
+          "QP-20261220-CSU",
+          "QP-20261220-CULTURE",
+          "QP-20261220-RAIL-ENERGY",
+          "QP-20261221-SHERIFF-COMPENSATION",
+          "QP-20261221-ENERGY-ADJUSTMENTS",
+          "QP-20261221-ENERGY-HEARING",
+          "QP-20261221-SOLID-WASTE"
+        ]
+      }
+    ],
+    "unresolved": "Historical document groups agencies, departments, sectors and collective labels; it is not a deduplicated 70+ legal-entity registry. Full issue/subissue and dated amendment reconciliation still required."
+  }
+}
