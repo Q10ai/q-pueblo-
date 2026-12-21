@@ -9,10 +9,10 @@
   "baseline": {
     "date": "2026-09-25",
     "state": "NOT_RETRIEVED_PRESERVE_UNCHANGED",
-    "queue": "https://github.com/Q10ai/q-pueblo-/issues/315",
+    "queue": "Regional decision-watch queue #315, December 7 (internal provenance)",
     "amendments": [
-      "https://github.com/Q10ai/q-pueblo-/issues/315#issuecomment-7496701504",
-      "https://github.com/Q10ai/q-pueblo-/issues/315#issuecomment-7636516972"
+      "Queue #315 December 7 dated amendment, comment 7496701504",
+      "Queue #315 December 11 dated amendment, comment 7636516972"
     ]
   },
   "scope": "Dated editorial review candidate; coverage navigation across all 25 existing subject guides does not certify the full 70+ entity graph or every issue. No private intake, social commenter identities or unverified personal allegations included. Human authority final.",
@@ -100,7 +100,6 @@
       "reviewDue": "2026-12-27",
       "nextGate": "Original bond offering and trustee records, deed/lease and title chain, annual audited statements, cash and reserve reconciliation.",
       "sources": [
-        "https://github.com/Q10ai/q-pueblo-/issues/315#issuecomment-7496701504",
         "https://county.pueblo.org/sites/default/files/2026-10/2027%20Financial%20Update%20Final.pdf"
       ],
       "route": "/nov18-jail-lifecycle.html",
@@ -616,8 +615,7 @@
       "reviewDue": "2026-12-27",
       "nextGate": "FRPRD adopted budget and financing, CDOT/transit actions, PUC docket/order and Pueblo Water board record.",
       "sources": [
-        "https://www.frprdistrict.com/board-meetings",
-        "https://github.com/Q10ai/q-pueblo-/issues/315"
+        "https://www.frprdistrict.com/board-meetings"
       ],
       "route": "/v2/read/subject-infrastructure.html",
       "historyLane": "CURRENT_AND_HISTORY",
@@ -678,8 +676,7 @@
       "reviewDue": "2026-12-27",
       "nextGate": "Official council authorization, attendance/outcomes, provider closure and referral/continuity notices.",
       "sources": [
-        "https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-12-15-6b21e21fbca676c0662fe2e0",
-        "https://github.com/Q10ai/q-pueblo-/issues/315"
+        "https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-12-15-6b21e21fbca676c0662fe2e0"
       ],
       "route": "/v2/read/subject-help.html",
       "historyLane": "CURRENT_AND_HISTORY",
