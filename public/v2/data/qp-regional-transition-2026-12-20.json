@@ -1,0 +1,1056 @@
+{
+  "schema": "qp.regional-reconciliation-amendment.v1",
+  "edition": "2026-12-20",
+  "window": {
+    "start": "2026-12-07",
+    "evidenceCutoff": "2026-12-20",
+    "planningThrough": "2027-01-01"
+  },
+  "baseline": {
+    "date": "2026-09-25",
+    "state": "NOT_RETRIEVED_PRESERVE_UNCHANGED",
+    "queue": "https://github.com/Q10ai/q-pueblo-/issues/315",
+    "amendments": [
+      "https://github.com/Q10ai/q-pueblo-/issues/315#issuecomment-7496701504",
+      "https://github.com/Q10ai/q-pueblo-/issues/315#issuecomment-7636516972"
+    ]
+  },
+  "scope": "Dated editorial review candidate; coverage navigation across all 25 existing subject guides does not certify the full 70+ entity graph or every issue. No private intake, social commenter identities or unverified personal allegations included. Human authority final.",
+  "records": [
+    {
+      "id": "QP-20261220-COUNTY-BUDGET",
+      "title": "County budget and debt",
+      "subjects": [
+        "money",
+        "governance",
+        "solutions"
+      ],
+      "entity": "County BOCC / Finance",
+      "eventDate": "2026-12-15",
+      "publicationDate": "2026-12-20",
+      "evidenceClass": "PRIMARY_DIRECTORY + HEARING_PRESENTATION",
+      "prior": "Proposed budget; December 10 adoption was deferred.",
+      "current": "County's official directory now lists the adopted 2027 book; original PDF could not be opened in this check. December 10 presentation reports $9.81M operating reductions against $8.55M initial gap; its later General Fund projection is $2.50M budget surplus, including $1.265M stabilization reserve contribution and about $1.51M available balance. These are hearing projections, not actual 2027 cash.",
+      "supersession": "Adoption supersedes proposal status; line-item amounts still need adopted-book comparison.",
+      "moneyAuthority": "Budget adopted; hearing amounts projected, not cash spent.",
+      "affected": "County departments, taxpayers, service users.",
+      "confidence": "High for publication and hearing figures; final schedules unresolved.",
+      "reviewDue": "2026-12-22",
+      "nextGate": "Signed resolutions, adopted line-items and amended schedules; reconcile reserve definitions.",
+      "sources": [
+        "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+        "https://county.pueblo.org/sites/default/files/2026-12/FINAL%20Pueblo%20County%202027%20Budget%20Hearing.pdf"
+      ],
+      "route": "/v2/now.html#issue-county-budget-2027",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-WORKFORCE",
+      "title": "County workforce and sheriff staffing",
+      "subjects": [
+        "money",
+        "safety",
+        "education",
+        "social",
+        "help",
+        "economy"
+      ],
+      "entity": "County HR / Sheriff / D70",
+      "eventDate": "2026-12-09",
+      "publicationDate": "2026-12-10",
+      "evidenceClass": "PRIMARY_HEARING_PRESENTATION",
+      "prior": "Public accounts used different counts for vacancies, occupied positions and layoffs.",
+      "current": "County HR presentation reports 108 affected employees on Dec 9: 73 reduction-in-force, 14 voluntary/involuntary separations, six reduced hours and 15 retirees. Sheriff share 58, other departments 50. January headcount projected 1,146 versus 1,311 in January 2026 (165 fewer, not 165 proven layoffs).",
+      "supersession": "Corrects conflation of headcount change with individual layoffs; do not add overlapping categories.",
+      "moneyAuthority": "Projected staffing and reduction plan; actual pay and separation counts unresolved.",
+      "affected": "Workers, families, students, detention and patrol, county services.",
+      "confidence": "High for County-reported counts; outcomes unknown.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "HR aggregate separation and vacancy ledger, department staffing, bargaining and service continuity records.",
+      "sources": [
+        "https://county.pueblo.org/sites/default/files/2026-12/FINAL%20Pueblo%20County%202027%20Budget%20Hearing.pdf",
+        "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/"
+      ],
+      "route": "/county-public-safety-school-resource-officers.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-JAIL-DEBT",
+      "title": "Jail debt and financial history",
+      "subjects": [
+        "money",
+        "governance",
+        "law",
+        "history",
+        "solutions",
+        "safety"
+      ],
+      "entity": "County BOCC / Finance / trustees",
+      "eventDate": "2026-12-07",
+      "publicationDate": "2026-12-07",
+      "evidenceClass": "INHERITED_CANONICAL_REVIEW",
+      "prior": "Long-term debt and jail cost claims are unresolved.",
+      "current": "December 7 queue records capital outlay $10.9M (2021) versus $118.8M (2024), governmental-fund debt service $9M versus $19.8M, marijuana receipts $14.3M (2021) versus $5.4M (2025 unaudited). November 5 reported COP authorization up to $37M is not issuance or operating cash. No conclusion about personal financial interests or causation.",
+      "supersession": "Prior dates and scopes preserved; no new audit finding.",
+      "moneyAuthority": "Historical reported amounts, authorization vs issuance vs payment not reconciled.",
+      "affected": "Taxpayers, county public assets, service users, future budgets.",
+      "confidence": "Moderate; historical figures inherited from source-linked prior review.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Original bond offering and trustee records, deed/lease and title chain, annual audited statements, cash and reserve reconciliation.",
+      "sources": [
+        "https://github.com/Q10ai/q-pueblo-/issues/315#issuecomment-7496701504",
+        "https://county.pueblo.org/sites/default/files/2026-10/2027%20Financial%20Update%20Final.pdf"
+      ],
+      "route": "/nov18-jail-lifecycle.html",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-FLOCK-SRO",
+      "title": "Flock funding and school resource officers",
+      "subjects": [
+        "safety",
+        "education",
+        "ai-rights",
+        "money",
+        "law",
+        "governance"
+      ],
+      "entity": "BOCC / Sheriff's Office / D70",
+      "eventDate": "2026-12-15",
+      "publicationDate": "2026-12-16",
+      "evidenceClass": "ATTRIBUTED_STATEMENT_SECONDARY",
+      "prior": "$69,000 proposed camera appropriation and loss of SRO coverage under discussion.",
+      "current": "Reporting quotes sheriff-elect's statement that $69,000 was removed and approximately $23,000 added for one estimated $92,000 SRO position. D70 placement after transition is pending. This is a funding decision, not proof of contract cancellation terms, staffing deployment or city camera removal.",
+      "supersession": "Supersedes consideration of proposed appropriation; distinguish County from City surveillance.",
+      "moneyAuthority": "Reported appropriation amendment; no payment/deployment verified.",
+      "affected": "Students, school staff, families, county residents and privacy interests.",
+      "confidence": "High for attributed statement, moderate for action until signed record.",
+      "reviewDue": "2026-12-22",
+      "nextGate": "Final budget line, procurement cancellation or nonrenewal record, SRO agreement and actual deployment.",
+      "sources": [
+        "https://krdo.com/news/2026/12/16/pueblo-county-cuts-flock-contract-from-2027-budget-allocates-funds-for-one-school-resource-officer-instead/",
+        "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-denies-flock-camera-contract-over-data-privacy-concerns-budget-shortfall"
+      ],
+      "route": "/issues.html#REG-047",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-AIRPORT",
+      "title": "Airport hangar leases and hearing",
+      "subjects": [
+        "infrastructure",
+        "governance",
+        "money",
+        "law"
+      ],
+      "entity": "Pueblo City Council / Airport",
+      "eventDate": "2026-12-14",
+      "publicationDate": "2026-12-17",
+      "evidenceClass": "CORROBORATED_SECONDARY",
+      "prior": "Mayor vetoed previously approved lease templates; override pending.",
+      "current": "Council reportedly overrode the airport hangar veto 6–1 on Dec 14; the ordinance concerns 15 lease arrangements. A Dec 18 published notice lists a Dec 28 5:30 pm hearing on airport rates and charges replacing Ordinance 10811. Different proceeding from Falcon.",
+      "supersession": "Airport override is not Falcon override; enforceable leases and payments not established.",
+      "moneyAuthority": "Reported override, separate rates proposal pending.",
+      "affected": "Airport users, leaseholders, taxpayers, aviation services.",
+      "confidence": "High for reported vote; final signed terms pending.",
+      "reviewDue": "2026-12-28",
+      "nextGate": "Official roll call/ordinance, executed leases, May possession order, rates hearing disposition.",
+      "sources": [
+        "https://www.aol.com/articles/pueblo-city-council-overrides-mayors-113049000.html",
+        "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-249787"
+      ],
+      "route": "/v2/research/pueblo-airport-hangar-2026-11-26.html",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-FALCON",
+      "title": "Project Falcon — veto and lifecycle",
+      "subjects": [
+        "economy",
+        "money",
+        "water",
+        "energy",
+        "governance",
+        "agriculture",
+        "infrastructure",
+        "environment"
+      ],
+      "entity": "Pueblo City Council / Mayor / economic development",
+      "eventDate": "2026-12-14 to 2026-12-16",
+      "publicationDate": "2026-12-15 to 2026-12-16",
+      "evidenceClass": "SECONDARY_CORROBORATED",
+      "prior": "November MOU introduction; prior land authorization lead April 28, 2025.",
+      "current": "Council approval reported 6–1 on Dec 14 and subsequent mayoral veto reported. Existing Dec 18 investigation contains the fiscal crosswalk. A 240-day term in reported meeting material is conditional; no effective expiration date, override or executed investment established.",
+      "supersession": "Keep December 18 dossier; no duplicate project or inferred veto override.",
+      "moneyAuthority": "MOU approval then reported veto; proposed incentive, projected jobs and acquisition authorization are not payments or outcomes.",
+      "affected": "Employers, jobseekers, ratepayers, land/water infrastructure, city funds.",
+      "confidence": "Moderate-high for reported sequence, unknown for current legal effectiveness.",
+      "reviewDue": "2026-12-22",
+      "nextGate": "Signed veto, original MOU and exhibits, later Council vote, deed/closing and utility obligations.",
+      "sources": [
+        "https://www.koaa.com/news/local-news/in-your-community/pueblo/project-falcon-heads-to-final-reading-tonight-as-pueblo-mayor-raises-concerns-over-record-incentive-package",
+        "https://krdo.com/news/2026/12/14/will-this-falcon-fly-pueblo-city-council-to-make-final-vote-on-controversial-manufacturing-development-proposal/"
+      ],
+      "route": "/project-falcon.html#december-18",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-DATA-CENTER",
+      "title": "Data-center standards and county land use",
+      "subjects": [
+        "ai",
+        "economy",
+        "energy",
+        "water",
+        "environment",
+        "governance",
+        "infrastructure",
+        "agriculture"
+      ],
+      "entity": "County Planning / BOCC",
+      "eventDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "evidenceClass": "SECONDARY_AGENDA",
+      "prior": "TA-26-2 hearing continued from December 10.",
+      "current": "December 17 hearing listing for proposed data-center standards recovered; final action not shown. Colorado City treatment expansion also warrants records follow-up; not proof of construction. No approved data center, capacity, jobs or realized tax revenue established.",
+      "supersession": "Continuation supersedes December 10 schedule only; final disposition unknown.",
+      "moneyAuthority": "Proposed text amendment, no verified permit or appropriation.",
+      "affected": "Residential communities, water users, utility systems, landowners and employers.",
+      "confidence": "Moderate for agenda; unknown for outcome.",
+      "reviewDue": "2026-12-22",
+      "nextGate": "Official TA-26-2 ordinance, minutes and vote; separate permits, water and power studies.",
+      "sources": [
+        "https://civiciq.com/public-project/on-december-17-2026-the-pueblo-county-department-of-b6138cf4-81ee-548e-8f3a-faa2ea4f2ede",
+        "https://citizenportal.ai/source/12865593/board-of-county-commissioners-land-use-meeting"
+      ],
+      "route": "/v2/research/data-centers-2026-11-30.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-REVITALIZATION",
+      "title": "County Revitalization Authority",
+      "subjects": [
+        "governance",
+        "money",
+        "economy",
+        "places",
+        "state-federal"
+      ],
+      "entity": "Pueblo County BOCC",
+      "eventDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "evidenceClass": "SECONDARY_AGENDA",
+      "prior": "Candidate entity, not verified in existing registry.",
+      "current": "Agenda extraction identifies public hearing on establishment of a County Revitalization Authority. No powers, boundaries, appointments, debt or actual establishment verified. Distinguish from City/PURA.",
+      "supersession": "New candidate entity subject to deduplication and statutory review.",
+      "moneyAuthority": "Proposal only; financial authority unknown.",
+      "affected": "Property owners, taxing entities and redevelopment neighborhoods.",
+      "confidence": "Moderate-high for agenda listing; unknown for establishment.",
+      "reviewDue": "2026-12-22",
+      "nextGate": "Establishing resolution, authority statute, boundaries, board and financing powers.",
+      "sources": [
+        "https://agendatrace.com/reports/pueblo-county-co-2026-12-17-wat5",
+        "https://www.pueblocounty.gov/board-county-commissioners/board-meeting-agendas-and-minutes"
+      ],
+      "route": "/v2/read/subject-governance.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-MEDICAID",
+      "title": "Medicaid and caregiver continuity",
+      "subjects": [
+        "healthcare",
+        "help",
+        "social",
+        "education",
+        "state-federal",
+        "money"
+      ],
+      "entity": "Colorado Medicaid Commission / HCPF / TRE",
+      "eventDate": "2026-12-11",
+      "publicationDate": "2026-12-11",
+      "evidenceClass": "PRIMARY_REPORT",
+      "prior": "December 9 restructuring recommendation reported.",
+      "current": "Final Commission report dated Dec 11 is available. These recommendations are not enacted eligibility, benefit or case-management rules. Track distinct TRE corrective action milestones, LTSS, EVV and provider continuity; do not presume caregiver payment or coverage change.",
+      "supersession": "Final report supersedes draft for recommendation text, not a rule or enacted budget.",
+      "moneyAuthority": "Recommendation stage; no individual award, reduction or eligibility decision.",
+      "affected": "People with disabilities, older adults, children, caregivers and providers.",
+      "confidence": "High for report; local implementation unknown.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "HCPF implementation decisions, legislative text, rulemaking and TRE dated corrective action evidence.",
+      "sources": [
+        "https://content.leg.colorado.gov/sites/default/files/Report%20and%20Recommendation%20to%20the%20General%20Assembly%20and%20the%20Governor.pdf",
+        "https://www.tre.org/cap-updates/"
+      ],
+      "route": "/v2/read/subject-healthcare.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-ASPEN",
+      "title": "Aspen Acres recovery assistance",
+      "subjects": [
+        "help",
+        "housing",
+        "economy",
+        "environment",
+        "water",
+        "agriculture",
+        "social"
+      ],
+      "entity": "United Way of Southern Colorado / recovery partners",
+      "eventDate": "2026-12",
+      "publicationDate": "2026-12-20",
+      "evidenceClass": "PRIMARY_PROVIDER_PROGRAM",
+      "prior": "Recovery aid intake and long-term funding were distinct.",
+      "current": "United Way lists household assistance of $2,500 per eligible household, up to $1,000 cumulative utility aid for eligible property owners unable to occupy homes, and small-business grants reviewed after February 8, 2027 application close. No disaster case management required for these programs; each application and eligibility is separate. No grants paid verified.",
+      "supersession": "New program availability does not supersede broader disaster case management.",
+      "moneyAuthority": "Application stage, not award or disbursement.",
+      "affected": "Displaced renters and homeowners, businesses, utility customers and recovery partners.",
+      "confidence": "High for published program and business deadline; confirm household/utility deadline directly.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Review current application forms and deadlines, eligibility and aggregate award/payment reports.",
+      "sources": [
+        "https://www.unitedwaysoco.org/emergencyinfo",
+        "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance"
+      ],
+      "route": "/v2/research/aspen-acres.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-HOUSING",
+      "title": "Transitional housing and pets",
+      "subjects": [
+        "housing",
+        "help",
+        "healthcare",
+        "social",
+        "safety"
+      ],
+      "entity": "City / SafeSide Recovery",
+      "eventDate": "2026-12-16",
+      "publicationDate": "2026-12-17",
+      "evidenceClass": "SECONDARY_CORROBORATED",
+      "prior": "Emergency shelter and recovery program; transition gap.",
+      "current": "Groundbreaking reported for seven planned accessible transitional units and Donna Aliff Pet Relief Shelter. Planned units serve a transition from recovery program, not seven immediately available beds or confirmed open pet capacity.",
+      "supersession": "Construction milestone, not opening; actual eligibility and dates require provider confirmation.",
+      "moneyAuthority": "Project milestone; costs and actual spending unknown.",
+      "affected": "People needing housing/recovery, pets and service partners.",
+      "confidence": "Moderate-high for groundbreaking, unknown for opening.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Construction and operating agreements, inspection/occupancy, actual eligibility and pet capacity.",
+      "sources": [
+        "https://www.kktv.com/news/local-news/pueblo-breaks-ground-on-homeless-shelter-expansion",
+        "https://www.kktv.com/news/local-news/pueblo-shelter-breaking-ground-on-new-transitional-housing-units-and-pet-shelter"
+      ],
+      "route": "/report-housing-pipeline.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-WASTEWATER",
+      "title": "Arkansas River wastewater enforcement",
+      "subjects": [
+        "water",
+        "environment",
+        "law",
+        "healthcare",
+        "infrastructure"
+      ],
+      "entity": "City / CDPHE Water Quality Control Division",
+      "eventDate": "2026-11-30 and 2026-12-10",
+      "publicationDate": "2026-12-11 to 2026-12-15",
+      "evidenceClass": "SECONDARY_REPORTING",
+      "prior": "Prior spill and repair investigations separated from regulatory compliance.",
+      "current": "Reporting describes Nov 30 notice/order alleging seven violations after August sewage spill; City disputes some allegations. Potential statutory penalties are not imposed fines; cleanup and health outcomes are separate questions.",
+      "supersession": "Enforcement allegation and City response added to history; no final adjudication.",
+      "moneyAuthority": "Notice/order reported, no assessed or paid penalty verified.",
+      "affected": "Downstream users, aquatic systems, residents, wastewater ratepayers.",
+      "confidence": "Moderate-high for reported notice and response.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Obtain original notice/order, City response, enforcement disposition, sampling and corrective action.",
+      "sources": [
+        "https://www.aol.com/articles/pueblo-sewage-spill-could-bring-202258000.html",
+        "https://krdo.com/news/2026/12/15/city-of-pueblo-pushing-back-on-some-alleged-cdphe-violations-from-4-million-gallon-sewage-spill/"
+      ],
+      "route": "/report-wastewater-2026.html",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-SMELTER",
+      "title": "Colorado Smelter and environmental health",
+      "subjects": [
+        "environment",
+        "healthcare",
+        "water",
+        "places",
+        "history"
+      ],
+      "entity": "EPA / public health",
+      "eventDate": "2026-09-01",
+      "publicationDate": "2026-09-01",
+      "evidenceClass": "PRIMARY_HISTORICAL_SOURCE",
+      "prior": "EPA proposed tighter residential lead cleanup thresholds in September.",
+      "current": "EPA proposed soil lead threshold 240 ppm versus 350 ppm and indoor dust 110 ppm versus 275 ppm. December final rule/decision not recovered in this pass. Keep proposal separate from final remediation or individual exposure.",
+      "supersession": "No new material December outcome established.",
+      "moneyAuthority": "Proposal, not finalized cleanup or health outcome.",
+      "affected": "Residents of affected neighborhoods, children and remediation systems.",
+      "confidence": "High for September proposal; December state incomplete.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "EPA final decision/response to comments, sampling/remediation progress and health agency resources.",
+      "sources": [
+        "https://www.epa.gov/newsreleases/epa-proposes-lower-cleanup-level-pueblo-homes",
+        "https://pueblocounty.gov/public-health-department/colorado-smelter"
+      ],
+      "route": "/v2/read/subject-environment.html",
+      "historyLane": "T2Y_REOPEN",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-WEST-RATES",
+      "title": "Pueblo West rates and public access",
+      "subjects": [
+        "water",
+        "energy",
+        "infrastructure",
+        "recreation",
+        "money"
+      ],
+      "entity": "Pueblo West Metro Board / Parks and Recreation",
+      "eventDate": "2026-12-14",
+      "publicationDate": "2026-12-20",
+      "evidenceClass": "PRIMARY_PROPOSAL_DIRECTORY",
+      "prior": "Rates proposed and December 14 hearing listed.",
+      "current": "District rate page still labels 2027 rates proposed; adopted schedule not verified. December skatepark closure reported due to graffiti and possible change to hours; reopening unverified. Do not treat these as same decision or infer permanent closure.",
+      "supersession": "Rate and recreation lanes remain separate; prior hearing dates elapsed.",
+      "moneyAuthority": "Proposed rate change; reported access closure, costs unverified beyond reported supplies.",
+      "affected": "Households, youth, parks workers and utility customers.",
+      "confidence": "High for proposal label, moderate for closure at publication.",
+      "reviewDue": "2026-12-22",
+      "nextGate": "Signed rate resolution and effective date; park reopening notice and final schedule.",
+      "sources": [
+        "https://www.pueblowestmetro.us/1639/Water-Sewer-Rates",
+        "https://www.koaa.com/news/local-news/popular-skate-park-in-pueblo-west-closed-after-increase-in-graffiti-and-inappropriate-tagging"
+      ],
+      "route": "/v2/now.html#issue-pueblo-west-infrastructure-2027",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-EARLY-CHILD",
+      "title": "PCC, Early Childhood Council and family services",
+      "subjects": [
+        "education",
+        "social",
+        "help",
+        "economy",
+        "governance"
+      ],
+      "entity": "PCC / Pueblo Early Childhood Council / County",
+      "eventDate": "2026-12-17",
+      "publicationDate": "2026-12-17",
+      "evidenceClass": "SECONDARY_AGENDA",
+      "prior": "No signed new agreement in prior watch.",
+      "current": "December 17 agenda extraction identifies intergovernmental designation agreement involving PCC and Early Childhood Council. New candidate relationship only; funding obligations and execution unknown.",
+      "supersession": "Proposed agreement not service delivery.",
+      "moneyAuthority": "Agenda stage; funds/eligibility unknown.",
+      "affected": "Young children, caregivers, students and employers.",
+      "confidence": "Moderate for agenda.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Executed agreement, designation duties, funding, enrollment and implementation dates.",
+      "sources": [
+        "https://agendatrace.com/reports/pueblo-county-co-2026-12-17-wat5",
+        "https://www.pueblocounty.gov/board-county-commissioners/board-meeting-agendas-and-minutes"
+      ],
+      "route": "/v2/read/subject-education.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-CSU",
+      "title": "CSU Pueblo financial outlook",
+      "subjects": [
+        "education",
+        "economy",
+        "money",
+        "safety"
+      ],
+      "entity": "CSU System Board of Governors / CSU Pueblo",
+      "eventDate": "2026-12-03 to 2026-12-04",
+      "publicationDate": "2026-12-10",
+      "evidenceClass": "SECONDARY_CAMPUS_REPORTING",
+      "prior": "University budget and staffing planning.",
+      "current": "Campus reporting on Dec 10 describes projected FY2028 budget gap of $2.5–2.7M in Board discussion, not FY2027 actual cuts. Verify board materials and assumptions.",
+      "supersession": "New forward planning lead, not adopted cuts.",
+      "moneyAuthority": "Projected gap; no actual spending/staff reduction verified.",
+      "affected": "Students, university employees and programs.",
+      "confidence": "Moderate.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Board materials, fiscal plan and actual appropriations.",
+      "sources": [
+        "https://newscsupueblo.org/2026/12/10/csu-pueblo-outlines-budget-gap-safety-upgrades-and-workforce-plans-for-board/"
+      ],
+      "route": "/v2/read/subject-education.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-SCHOOL-BREAK",
+      "title": "Winter school schedules",
+      "subjects": [
+        "education",
+        "social",
+        "help",
+        "recreation"
+      ],
+      "entity": "D60 / D70",
+      "eventDate": "2026-12-21",
+      "publicationDate": "2026-12-20",
+      "evidenceClass": "PRIMARY_CALENDAR_REVIEW_INHERITED",
+      "prior": "Regular school schedule.",
+      "current": "December 20 regional watch reported both districts' winter break beginning Dec 21. Check official calendars before relying on individual school or meal-service schedules.",
+      "supersession": "Seasonal calendar, no observed service interruption established.",
+      "moneyAuthority": "Scheduled break; no new expenditures.",
+      "affected": "Students, families, caregivers, employers and food-assistance providers.",
+      "confidence": "High for calendar review; program-specific schedules unverified.",
+      "reviewDue": "2026-12-21",
+      "nextGate": "Confirm each school's schedule, holiday meal sites, childcare and return dates.",
+      "sources": [
+        "https://www.pueblod60.org/calendar",
+        "https://www.district70.org/"
+      ],
+      "route": "/v2/read/subject-education.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-JOBS",
+      "title": "Workforce training and private investment",
+      "subjects": [
+        "economy",
+        "education",
+        "healthcare",
+        "agriculture",
+        "places"
+      ],
+      "entity": "Community Anchor Academy / businesses / City",
+      "eventDate": "2026-12",
+      "publicationDate": "2026-12-16",
+      "evidenceClass": "SECONDARY_REPORTING",
+      "prior": "Employment program coverage and Little Leaf/Ecoasis negotiations existed.",
+      "current": "Reported opening of Community Anchor Academy's first Pueblo office with free employment and wellness resources; candidate new entity, outcomes and funding unverified. Existing Little Leaf lease/employment and Ecoasis applications still require signed agreement and permit checks. Commercial listings are discovery signals, not actual openings.",
+      "supersession": "New provider candidate; no job placements inferred.",
+      "moneyAuthority": "Reported office opening; incentive and permit implementation unresolved.",
+      "affected": "Jobseekers, displaced staff, employers and service providers.",
+      "confidence": "Moderate.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Provider program details and aggregate outcomes; executed leases, incentives, permits, wage and employment data.",
+      "sources": [
+        "https://krdo.com/news/2026/12/16/community-anchor-academy-expands-to-pueblo-bringing-free-job-training-and-wellness-programs/",
+        "https://www.aol.com/articles/little-leaf-farms-revealed-company-114520000.html"
+      ],
+      "route": "/v2/read/subject-economy.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-CULTURE",
+      "title": "Culture, libraries and public spaces",
+      "subjects": [
+        "culture",
+        "history",
+        "recreation",
+        "places",
+        "social"
+      ],
+      "entity": "Museums / arts institutions / libraries",
+      "eventDate": "2026-12-09 to 2026-12-15",
+      "publicationDate": "2026-12-15",
+      "evidenceClass": "SECONDARY_AND_ORGANIZER_NOTICE",
+      "prior": "Earlier culture and third-space research.",
+      "current": "Local reporting describes unveiling of a steel and marble Vitruvian Man sculpture by a Pueblo artist; Chamber listing announces Dec 9 Alebrije ribbon cutting. Library third-space access and staffing, museum funding, and historic Old Monarch/Fry-Ark interpretations require records beyond promotional statements.",
+      "supersession": "New arts milestone and event notice; no attribution of public funding without records.",
+      "moneyAuthority": "Reported unveiling; announced event; funding and visitor impacts unverified.",
+      "affected": "Residents, children, artists, libraries, museums and visitors.",
+      "confidence": "Moderate-high for reporting; no attendance audit.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Museum/arts center primary releases, funding, library hours/board decisions, archives.",
+      "sources": [
+        "https://krdo.com/news/2026/12/15/local-pueblo-artist-chosen-to-capture-the-brilliance-of-leonardo-da-vinci/",
+        "https://business.pueblolatinochamber.com/events/details/alebrije-sculpture-ribbon-cutting-1513"
+      ],
+      "route": "/museums-culture-research.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-RAIL-ENERGY",
+      "title": "Rail, roads and electricity",
+      "subjects": [
+        "infrastructure",
+        "energy",
+        "water",
+        "money",
+        "state-federal"
+      ],
+      "entity": "FRPRD / CDOT / PUC / Black Hills",
+      "eventDate": "2026-12-07 to 2026-12-20",
+      "publicationDate": "2026-12-07",
+      "evidenceClass": "INHERITED_QUEUE_OPEN",
+      "prior": "December rail and utility decisions scheduled; electric rate case pending.",
+      "current": "No final rail budget, tax effective date or PUC rate order was established in this pass. Prior public comment and proposal do not establish future bill impact. Transit, road works, airport and regional rail remain separate authority tracks.",
+      "supersession": "No verified December outcome for this lane.",
+      "moneyAuthority": "Proposals and implementation gates only.",
+      "affected": "Commuters, ratepayers, transportation users and businesses.",
+      "confidence": "Unknown final outcomes.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "FRPRD adopted budget and financing, CDOT/transit actions, PUC docket/order and Pueblo Water board record.",
+      "sources": [
+        "https://www.frprdistrict.com/board-meetings",
+        "https://github.com/Q10ai/q-pueblo-/issues/315"
+      ],
+      "route": "/v2/read/subject-infrastructure.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-PUBLIC-RECORDS",
+      "title": "Records, surveillance and public software",
+      "subjects": [
+        "law",
+        "governance",
+        "media",
+        "ai",
+        "ai-rights",
+        "kos"
+      ],
+      "entity": "City / County / public records offices",
+      "eventDate": "2026-12-07 to 2026-12-20",
+      "publicationDate": "2026-12-20",
+      "evidenceClass": "SOURCE_GAP",
+      "prior": "Public information and accountability research exists.",
+      "current": "Body-camera fees/deadlines, policing data, private allegations, software contracts, permits/property sales, election transition and legislative roles remain source-gated; no specific misconduct finding. Official meeting video directories are the next gate. Public social posts are leads, never unique-person counts or proof of underlying claims.",
+      "supersession": "No verified case-specific outcome or new private identifiers admitted.",
+      "moneyAuthority": "No spending, legal ruling or implementation confirmed.",
+      "affected": "Residents, record requesters, public employees and people recorded in footage.",
+      "confidence": "Coverage gap; no claim promoted.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Original request/response and applicable law, signed contracts/official rosters, procurement, minutes and datasets.",
+      "sources": [
+        "https://pueblo.granicus.com/ViewPublisher.php?view_id=4",
+        "https://www.pueblocounty.gov/board-county-commissioners/board-meeting-agendas-and-minutes"
+      ],
+      "route": "/public-information-transparency.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "id": "QP-20261220-COMMUNITY-CONTINUITY",
+      "title": "Nonprofits and holiday support",
+      "subjects": [
+        "help",
+        "social",
+        "housing",
+        "healthcare",
+        "education",
+        "culture"
+      ],
+      "entity": "Community service providers / City / County",
+      "eventDate": "2026-12-14 to 2027-01-01",
+      "publicationDate": "2026-12-20",
+      "evidenceClass": "INHERITED_UNVERIFIED_LEADS",
+      "prior": "Community safety-net packet raised closures, gifts and worker assistance.",
+      "current": "A December 14 $1,600 toy-giveaway support request was identified in meeting transcript; authorized and paid status unknown. Prior organizational closure announcement for January 1 and December 30 giveaway need direct organizer confirmation. No verified provider-wide loss of capacity.",
+      "supersession": "Request vs award; do not infer region-wide service collapse from one organization.",
+      "moneyAuthority": "Requested sponsorship; closure/giveaway lead; underlying actual assistance not verified.",
+      "affected": "Children, families, displaced workers, caregivers and charities.",
+      "confidence": "Low-moderate; check organizers before travel.",
+      "reviewDue": "2026-12-27",
+      "nextGate": "Official council authorization, attendance/outcomes, provider closure and referral/continuity notices.",
+      "sources": [
+        "https://www.openpublica.com/meetings/pueblo-colorado-city-council-2026-12-15-6b21e21fbca676c0662fe2e0",
+        "https://github.com/Q10ai/q-pueblo-/issues/315"
+      ],
+      "route": "/v2/read/subject-help.html",
+      "historyLane": "CURRENT_AND_HISTORY",
+      "reviewedAt": "2026-12-20"
+    }
+  ],
+  "coverage": [
+    {
+      "slug": "governance",
+      "title": "Governance & Accountability",
+      "relatedIds": [
+        "QP-20261220-COUNTY-BUDGET",
+        "QP-20261220-JAIL-DEBT",
+        "QP-20261220-FLOCK-SRO",
+        "QP-20261220-AIRPORT",
+        "QP-20261220-FALCON",
+        "QP-20261220-DATA-CENTER",
+        "QP-20261220-REVITALIZATION",
+        "QP-20261220-EARLY-CHILD",
+        "QP-20261220-PUBLIC-RECORDS"
+      ],
+      "status": "PARTIAL",
+      "gap": "Signed City/County resolutions, boards, elections and 2027 oaths; conflicts disclosure and verified rosters."
+    },
+    {
+      "slug": "ai",
+      "title": "AI & Pueblo's Future",
+      "relatedIds": [
+        "QP-20261220-DATA-CENTER",
+        "QP-20261220-PUBLIC-RECORDS"
+      ],
+      "status": "PARTIAL",
+      "gap": "Data-center utility loads and UDC action, public software contracts and data protections."
+    },
+    {
+      "slug": "money",
+      "title": "Public Money & Finance",
+      "relatedIds": [
+        "QP-20261220-COUNTY-BUDGET",
+        "QP-20261220-WORKFORCE",
+        "QP-20261220-JAIL-DEBT",
+        "QP-20261220-FLOCK-SRO",
+        "QP-20261220-AIRPORT",
+        "QP-20261220-FALCON",
+        "QP-20261220-REVITALIZATION",
+        "QP-20261220-MEDICAID",
+        "QP-20261220-WEST-RATES",
+        "QP-20261220-CSU",
+        "QP-20261220-RAIL-ENERGY"
+      ],
+      "status": "PARTIAL",
+      "gap": "Reconcile adopted budgets, audits, debt issuance, pensions, PURA and restricted funds; actuals not inferred."
+    },
+    {
+      "slug": "water",
+      "title": "Water & Water Rights",
+      "relatedIds": [
+        "QP-20261220-FALCON",
+        "QP-20261220-DATA-CENTER",
+        "QP-20261220-ASPEN",
+        "QP-20261220-WASTEWATER",
+        "QP-20261220-SMELTER",
+        "QP-20261220-WEST-RATES",
+        "QP-20261220-RAIL-ENERGY"
+      ],
+      "status": "PARTIAL",
+      "gap": "Pueblo Water board decisions, supply forecasts, Pueblo West rates, wastewater sampling and rights."
+    },
+    {
+      "slug": "energy",
+      "title": "Energy & Utility Bills",
+      "relatedIds": [
+        "QP-20261220-FALCON",
+        "QP-20261220-DATA-CENTER",
+        "QP-20261220-WEST-RATES",
+        "QP-20261220-RAIL-ENERGY"
+      ],
+      "status": "PARTIAL",
+      "gap": "PUC final order, Black Hills rate case, grid capacity and utility affordability; no verified new order."
+    },
+    {
+      "slug": "help",
+      "title": "Help, Services & Benefits",
+      "relatedIds": [
+        "QP-20261220-WORKFORCE",
+        "QP-20261220-MEDICAID",
+        "QP-20261220-ASPEN",
+        "QP-20261220-HOUSING",
+        "QP-20261220-EARLY-CHILD",
+        "QP-20261220-SCHOOL-BREAK",
+        "QP-20261220-COMMUNITY-CONTINUITY"
+      ],
+      "status": "PARTIAL",
+      "gap": "Holiday availability, provider capacity, child care, food, caregiver and animal-service referral continuity."
+    },
+    {
+      "slug": "economy",
+      "title": "Jobs, Business & Industry",
+      "relatedIds": [
+        "QP-20261220-WORKFORCE",
+        "QP-20261220-FALCON",
+        "QP-20261220-DATA-CENTER",
+        "QP-20261220-REVITALIZATION",
+        "QP-20261220-ASPEN",
+        "QP-20261220-EARLY-CHILD",
+        "QP-20261220-CSU",
+        "QP-20261220-JOBS"
+      ],
+      "status": "PARTIAL",
+      "gap": "Employment actuals, steel/major employers, executed incentive/lease contracts, permits and commercial transactions."
+    },
+    {
+      "slug": "housing",
+      "title": "Housing & Neighborhoods",
+      "relatedIds": [
+        "QP-20261220-ASPEN",
+        "QP-20261220-HOUSING",
+        "QP-20261220-COMMUNITY-CONTINUITY"
+      ],
+      "status": "PARTIAL",
+      "gap": "Property sales, permits, occupancy, shelter contracts and service capacity; no complete address-level survey."
+    },
+    {
+      "slug": "healthcare",
+      "title": "Healthcare & Public Health",
+      "relatedIds": [
+        "QP-20261220-MEDICAID",
+        "QP-20261220-HOUSING",
+        "QP-20261220-WASTEWATER",
+        "QP-20261220-SMELTER",
+        "QP-20261220-JOBS",
+        "QP-20261220-COMMUNITY-CONTINUITY"
+      ],
+      "status": "PARTIAL",
+      "gap": "PDPHE updates, HCPF/TRE deadlines, hospital and provider staffing, actual benefit access."
+    },
+    {
+      "slug": "social",
+      "title": "Families & Social Issues",
+      "relatedIds": [
+        "QP-20261220-WORKFORCE",
+        "QP-20261220-MEDICAID",
+        "QP-20261220-ASPEN",
+        "QP-20261220-HOUSING",
+        "QP-20261220-EARLY-CHILD",
+        "QP-20261220-SCHOOL-BREAK",
+        "QP-20261220-CULTURE",
+        "QP-20261220-COMMUNITY-CONTINUITY"
+      ],
+      "status": "PARTIAL",
+      "gap": "Child welfare, caregivers, food access, nonprofit transition and pets; privacy-preserving aggregates."
+    },
+    {
+      "slug": "education",
+      "title": "Education & Schools",
+      "relatedIds": [
+        "QP-20261220-WORKFORCE",
+        "QP-20261220-FLOCK-SRO",
+        "QP-20261220-MEDICAID",
+        "QP-20261220-EARLY-CHILD",
+        "QP-20261220-CSU",
+        "QP-20261220-SCHOOL-BREAK",
+        "QP-20261220-JOBS",
+        "QP-20261220-COMMUNITY-CONTINUITY"
+      ],
+      "status": "PARTIAL",
+      "gap": "D60/D70 final board actions, PCC agreement, CSU budget decisions, libraries and children's services."
+    },
+    {
+      "slug": "safety",
+      "title": "Law Enforcement & Public Safety",
+      "relatedIds": [
+        "QP-20261220-WORKFORCE",
+        "QP-20261220-JAIL-DEBT",
+        "QP-20261220-FLOCK-SRO",
+        "QP-20261220-HOUSING",
+        "QP-20261220-CSU"
+      ],
+      "status": "PARTIAL",
+      "gap": "Shift and vacancy counts, dispatch and response, sheriff transition, jail contract and surveillance policy."
+    },
+    {
+      "slug": "law",
+      "title": "Law, Courts & Rights",
+      "relatedIds": [
+        "QP-20261220-JAIL-DEBT",
+        "QP-20261220-FLOCK-SRO",
+        "QP-20261220-AIRPORT",
+        "QP-20261220-WASTEWATER",
+        "QP-20261220-PUBLIC-RECORDS"
+      ],
+      "status": "PARTIAL",
+      "gap": "Signed resolutions, court filings and dispositions, procurement compliance and records requests."
+    },
+    {
+      "slug": "infrastructure",
+      "title": "Infrastructure & Transportation",
+      "relatedIds": [
+        "QP-20261220-AIRPORT",
+        "QP-20261220-FALCON",
+        "QP-20261220-DATA-CENTER",
+        "QP-20261220-WASTEWATER",
+        "QP-20261220-WEST-RATES",
+        "QP-20261220-RAIL-ENERGY"
+      ],
+      "status": "PARTIAL",
+      "gap": "Road/transit, airport, rail and public asset agreements; actual project delivery."
+    },
+    {
+      "slug": "agriculture",
+      "title": "Agriculture & Food Systems",
+      "relatedIds": [
+        "QP-20261220-FALCON",
+        "QP-20261220-DATA-CENTER",
+        "QP-20261220-ASPEN",
+        "QP-20261220-JOBS"
+      ],
+      "status": "PARTIAL",
+      "gap": "Water and cropland impacts, Little Leaf/Ecoasis, livestock recovery and county land use."
+    },
+    {
+      "slug": "environment",
+      "title": "Environment & Natural Systems",
+      "relatedIds": [
+        "QP-20261220-FALCON",
+        "QP-20261220-DATA-CENTER",
+        "QP-20261220-ASPEN",
+        "QP-20261220-WASTEWATER",
+        "QP-20261220-SMELTER"
+      ],
+      "status": "PARTIAL",
+      "gap": "CDPHE/EPA permits, Smelter final decision, air/water monitoring, wildlife and flora/fauna; no complete ecological scan."
+    },
+    {
+      "slug": "state-federal",
+      "title": "State & Federal Changes",
+      "relatedIds": [
+        "QP-20261220-REVITALIZATION",
+        "QP-20261220-MEDICAID",
+        "QP-20261220-RAIL-ENERGY"
+      ],
+      "status": "PARTIAL",
+      "gap": "Legislative committee roles, Medicaid implementation, state/federal grants and election certification."
+    },
+    {
+      "slug": "recreation",
+      "title": "Youth Activities, Sports & Recreation",
+      "relatedIds": [
+        "QP-20261220-WEST-RATES",
+        "QP-20261220-SCHOOL-BREAK",
+        "QP-20261220-CULTURE"
+      ],
+      "status": "PARTIAL",
+      "gap": "Park reopening/hours, programming, staffing and accessibility."
+    },
+    {
+      "slug": "culture",
+      "title": "Culture, Museums & Churches",
+      "relatedIds": [
+        "QP-20261220-CULTURE",
+        "QP-20261220-COMMUNITY-CONTINUITY"
+      ],
+      "status": "PARTIAL",
+      "gap": "Library board data, museums, arts, churches, grants and cultural events; no complete calendar."
+    },
+    {
+      "slug": "history",
+      "title": "History & Legacy Learning",
+      "relatedIds": [
+        "QP-20261220-JAIL-DEBT",
+        "QP-20261220-SMELTER",
+        "QP-20261220-CULTURE"
+      ],
+      "status": "PARTIAL",
+      "gap": "September 25 immutable baseline not retrieved; preserve original editions and reopen financial/property authority trails."
+    },
+    {
+      "slug": "places",
+      "title": "Pueblo Places & Population",
+      "relatedIds": [
+        "QP-20261220-REVITALIZATION",
+        "QP-20261220-SMELTER",
+        "QP-20261220-JOBS",
+        "QP-20261220-CULTURE"
+      ],
+      "status": "PARTIAL",
+      "gap": "Parcel-level title chain, permitting, land values and neighborhood impacts; avoid identifying private households."
+    },
+    {
+      "slug": "media",
+      "title": "News & Public Information",
+      "relatedIds": [
+        "QP-20261220-PUBLIC-RECORDS"
+      ],
+      "status": "PARTIAL",
+      "gap": "Official video, agendas, minutes, public statements and reporting; Facebook search inaccessible, Reddit only discovery."
+    },
+    {
+      "slug": "solutions",
+      "title": "Conflicts, Options & Solutions",
+      "relatedIds": [
+        "QP-20261220-COUNTY-BUDGET",
+        "QP-20261220-JAIL-DEBT"
+      ],
+      "status": "PARTIAL",
+      "gap": "Compare safe alternatives with demonstrated costs and outcomes; no claim of tested civic policy effects."
+    },
+    {
+      "slug": "ai-rights",
+      "title": "AI Rights & Governance",
+      "relatedIds": [
+        "QP-20261220-FLOCK-SRO",
+        "QP-20261220-PUBLIC-RECORDS"
+      ],
+      "status": "PARTIAL",
+      "gap": "Camera retention, access and oversight; no automated public inference or private tracking."
+    },
+    {
+      "slug": "kos",
+      "title": "Ask Q & Connected KOS Research",
+      "relatedIds": [
+        "QP-20261220-PUBLIC-RECORDS"
+      ],
+      "status": "PARTIAL",
+      "gap": "Crosswalk related issues, sources, versions, update TTL and verification; no autonomous publication."
+    }
+  ],
+  "candidateEntities": [
+    "Pueblo County Revitalization Authority (proposed)",
+    "Community Anchor Academy (reported local office)",
+    "Pueblo Early Childhood Council (agreement relationship pending)",
+    "Donna Aliff Pet Relief Shelter (project, not independently established legal entity)"
+  ],
+  "deadlineWatch": [
+    {
+      "date": "2026-12-21",
+      "title": "D60/D70 winter break; check site-specific service schedule",
+      "state": "calendar lead"
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Airport rates hearing at 5:30 p.m.; reconfirm official agenda",
+      "state": "published notice"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Community giveaway reported; confirm organizer first",
+      "state": "unverified lead"
+    },
+    {
+      "date": "2027-01-01",
+      "title": "New budget year and reported nonprofit closure; verify actual effect, office transitions and service continuity (do not assume oath dates)",
+      "state": "planning checkpoint"
+    },
+    {
+      "date": "2027-02-08",
+      "title": "Aspen Acres small-business grant application close; verify all program-specific deadlines",
+      "state": "provider FAQ"
+    }
+  ],
+  "inheritance": {
+    "KOS": "Source/date/authority and stable routes",
+    "ICID": "Append-only edition; baseline untouched; retain original packet and evidence",
+    "T2Y": "Reopen debt, property, environment and authority history",
+    "LL": "Separate authorized, projected, actual, allegation, and verified outcome",
+    "NOLB": "Workers, children, caregivers, housing and animal service dependencies",
+    "EE": "Use existing site architecture, no model calls on expansion"
+  },
+  "coverageLog": {
+    "sources": "Official county budget directory and hearing deck, United Way provider FAQ, state report lead, official calendars/provider pages, secondary reporting/agenda extracts, historical queue",
+    "inaccessible": "Adopted budget PDF at direct URL inaccessible through web tool; Facebook blocked; no access to private/social accounts. Some sources inherited, not freshly reopened.",
+    "notCertified": "25 subjects mapped, not full entity or issue scan; actual Jan 1 events cannot be established in advance."
+  }
+}
