@@ -2,6 +2,12 @@
   "schema": "qp.public-explanations.v1",
   "boundary": "Plain-language overviews derived from dated public research, not new source checks or a guarantee of current services. Original evidence and limits remain available.",
   "papers": {
+    "paper:ai-balance-2026-12-21": {
+      "summary": [
+        "Being busy is not the same as making progress. AI can repeat an error or give a confident answer that still needs checking.",
+        "The paper explains a small mathematical example and published research. It does not measure AI performance in Pueblo or the effectiveness of local government."
+      ]
+    },
     "paper:human-creativity-ai-2026-12-21": {
       "summary": [
         "People still decide the goal, practice the skills they want to keep, verify facts against original evidence, and give appropriate credit and payment. AI may speed up some drafting, but speed alone is not learning or originality.",
