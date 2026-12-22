@@ -14,13 +14,25 @@ const lanes=[
 ['governance','Governance, authority and community input',/community input|governance accountability|public trust|shared services|consolidation|county governance|sheriff transition|governance and accountability/],
 ['assets','Public assets, facilities and lifecycle costs',/public assets|real estate|pbr|riverwalk|wells fargo|city annex|jail lifecycle|capital projects|airport|golf course|facility|facilities|museum|public land/],
 ['tax','Tax base, incentives and funding restrictions',/property tax|mill levy|tax base|half cent|tax increment|tax affordability|ballot measures/],
-['controls','Audits, contracts, procurement and compensation',/audit|accounting|financial control|compensation|procurement|vendor|contracts|payroll|financial review|county fiscal/]
+['controls','Audits, contracts, procurement and compensation',/audit|accounting|financial control|compensation|procurement|vendor|contracts|payroll|financial review|county fiscal/],
+['water','Water, wastewater and environmental compliance',/wastewater|water reclamation|sewer|clarifier|pretreatment|water quality|water supply|stormwater|water rights/],
+['infrastructure','Infrastructure, maintenance and capacity',/infrastructure|capital improvement|capital plan|maintenance|capacity|lime road|construction|roadway|utility|utilities|airport|parks/],
+['development','Development incentives, fees and project outcomes',/project falcon|development|incentive|fee waiver|half cent|primary jobs|manufactur|economic|housing/],
+['resources','Energy, resources and affordability',/energy|electric|black hills|comanche|water|ratepayer|utility|affordability|data center/],
+['safeguards','Safeguards, standards and accountability',/guardrail|safeguard|governance|accountability|audit|compliance|safety|privacy|accessibility|provenance|copyright|oversight|public trust/],
+['ai','AI, human creativity, education and rights',/artificial intelligence|\bai\b|creativity|artist|copyright|education|learning|data center|synthetic|human value/],
+['community','Community needs, services and inclusion',/community|disabilit|accessibility|housing|health|education|food|workforce|affordability|public input/],
+['resilience','Risk, resilience and emergency continuity',/emergency|disaster|resilience|risk|outage|fire|weather|flood|maintenance|backup|continuity/]
 ];
 const triggers=[
 [/\b(jail|detention|sheriff|police chief|municipal booking|incarceration|recidivism|crisis response)\b/,['fiscal','custody','health','housing','prevention','economy','governance']],
 [/\b(pbr|wells fargo|real estate|public assets?|public property|office buildings?|government buildings?|property tax|tax rolls?|surplus property|facility consolidation|public land|airport hangars?)\b/,['assets','tax','fiscal','controls','economy','governance']],
 [/\b(budget|deficit|layoffs?|salary|salaries|erp|workday|financial software|audit|compensation|procurement|debt)\b/,['fiscal','controls','assets','tax','governance','economy']],
-[/\b(homelessness|housing|mental health|behavioral health|diversion)\b/,['health','housing','prevention','custody','fiscal','governance']]
+[/\b(homelessness|housing|mental health|behavioral health|diversion)\b/,['health','housing','prevention','custody','fiscal','governance']],
+[/\b(wastewater|sewer|clarifier|pretreatment|project falcon|lime road|development fees?|fee waivers?|ratepayers?)\b/,["water","infrastructure","development","resources","fiscal","tax","controls","governance","safeguards"]],
+[/\b(guardrails?|safeguards?|standards?|provenance|privacy|copyright|artificial intelligence|ai art|ai safety|synthetic media|human creativity)\b/,["safeguards","ai","community","resources","governance","controls"]],
+[/\b(community needs?|accessibility|disability|public input|food insecurity)\b/,["community","health","housing","prevention","safeguards","governance"]],
+[/\b(power outages?|emergency|disaster|wildfire|flood|resilience|deferred maintenance)\b/,["resilience","infrastructure","resources","water","safeguards","fiscal","governance"]]
 ];
 function retrieve({question='',documents=[],indexEdition=null,topics=[],limit=8}={}){
  const q=norm(question).slice(0,4000),requested=new Set(Array.isArray(topics)?topics:[]);
