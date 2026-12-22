@@ -1,16 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {projectStoryPage} from '../../scripts/project-story-publication.mjs';
+import {renderPaperPdf} from '../../scripts/project-shareable-pdfs.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-test('Pueblo AI story carries its full dated paper, exact download and 12 references',()=>{
+test('Pueblo AI story carries its full dated paper, exact download and 14 references',()=>{
  const slug='human-creativity-ai-2026-12-21';
  const paper=JSON.parse(read('public/v2/research-papers.v1.json')).papers.find(p=>p.id==='paper:'+slug);
- assert.equal(paper.sources.length,12);
+ assert.equal(paper.sources.length,14);
  assert.equal(paper.text,read('public'+paper.download));
  const page=read('public'+paper.url);
  assert.ok(page.indexOf('Short answer:')<page.indexOf('Read the full research paper'));
  assert.match(page,/The story in brief/);
- assert.ok((page.match(/<li id="S\d\d">/g)||[]).length===12);
+ assert.equal((page.match(/Imagine a small Pueblo business/g)||[]).length,1);
+ assert.equal((page.match(/id="qp-complete-research"/g)||[]).length,1);
+ assert.match(page,/0\.871/);assert.match(page,/26\.6%/);assert.match(page,/17%/);assert.match(page,/127%/);
+ assert.match(page,/Current disposition not independently confirmed/);
+ assert.equal(projectStoryPage(page,paper.url.slice(1),paper).html,page);
+ assert.ok(renderPaperPdf(paper).length>1000);
+ assert.ok((page.match(/<li id="S\d\d">/g)||[]).length===14);
  for(const s of paper.sources)assert.ok(page.includes(s.url.replaceAll('&','&amp;')));
  assert.doesNotMatch(page,/Quick check:|your turn|work through this|screenshots|submitted discussion/i);
  const subject=read('rebuild/data/public-ai-reading.v1.html');

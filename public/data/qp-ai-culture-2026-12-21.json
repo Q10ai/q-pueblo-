@@ -1,7 +1,7 @@
 {
   "schema": "qp.community-research.v1",
   "id": "QP-AI-CULTURE-001",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "edition": "2026-12-21",
   "status": "draft",
   "source_scope": "Three batches of overlapping user-supplied social discussion screenshots and original post; incomplete, self-selected, not independently authenticated; paraphrased without identities or images.",
@@ -61,16 +61,16 @@
     },
     {
       "id": "S04",
-      "title": "Bastani et al., 2025, high school mathematics",
+      "title": "Bastani, H.; Bastani, O.; Sungu, A.; Ge, H.; Kabakci, Ö.; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. PNAS 122(26), e2422633122. DOI: 10.1073/pnas.2422633122",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/",
-      "scope": "Unrestricted assistance can impair unaided performance; designed hints mitigate this in the studied context.",
+      "scope": "Randomized field experiment at one high school in Türkiye, nearly 1,000 students. Practice and unassisted exams measure different outcomes.",
       "checked": "2026-12-21"
     },
     {
       "id": "S05",
-      "title": "Doshi and Hauser, creative diversity study",
-      "url": "https://arxiv.org/abs/2312.00506",
-      "scope": "Story-writing study; not a measurement of Pueblo flyers.",
+      "title": "Doshi, A. R.; Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. Science Advances 10(28), eadn5290. DOI: 10.1126/sciadv.adn5290",
+      "url": "https://www.science.org/doi/10.1126/sciadv.adn5290",
+      "scope": "293 online writers of eight-sentence fiction; 600 independent evaluators. Not a study of commercial design, Pueblo jobs or drafting speed.",
       "checked": "2026-12-21"
     },
     {
@@ -120,6 +120,20 @@
       "title": "Colorado State Fair 2022 art controversy",
       "url": "https://www.denvergazette.com/2022/09/02/controversy-at-colorado-state-fair-after-ai-generated-artwork-wins-prize-0ec63820-8db9-538a-b50b-6541a29a515e/",
       "scope": "Local historical example of authorship and competition boundaries.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S13",
+      "title": "U.S. Copyright Office Review Board, Théâtre D’opéra Spatial decision (September 5, 2023)",
+      "url": "https://www.copyright.gov/rulings-filings/review-board/docs/Theatre-Dopera-Spatial.pdf",
+      "scope": "Final administrative decision on the claim as submitted, not a court ruling.",
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "S14",
+      "title": "Allen v. Perlmutter, D. Colo., No. 1:24-cv-02665, complaint, document 1 (September 26, 2024)",
+      "url": "https://business.cch.com/ipld/AllenPerlmutterComp20240926.pdf",
+      "scope": "Court-filed complaint establishing the challenge; allegations are not judicial findings. Current disposition not independently confirmed.",
       "checked": "2026-12-21"
     }
   ],

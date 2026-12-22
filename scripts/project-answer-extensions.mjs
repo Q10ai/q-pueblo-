@@ -100,18 +100,24 @@ export function projectAnswerExtensions({stageRoot,read,write,graph,sourceRoot})
    const body=[title,'Research summary',findings,'Research edition: '+(exact?.edition||'2026-11-27 synthesis of earlier dated records'),'No new live research or independent verification.',...refs.map(r=>r.title+' — '+r.url),...entityRows.map(e=>e.entity.name+' | '+e.role+' | '+e.issue),...relatedPapers.map(p=>p.title+' — '+p.url),...res.map(r=>r.title+' — '+r.url)];
    write(productPath,body.join('\n\n')+'\n');
   }
+  // Keep canonical bibliographies intact. If a source is already linked in a reading with a source
+  // heading, only list additional URLs here; the complete machine-readable references stay indexed.
+  const evidenceHeading=/<h[2-4][^>]*>[^<]*(?:Sources|References|Bibliography)[^<]*<\/h[2-4]>/i.test(html);
+  const linkedURLs=new Set(localRefs.map(r=>r.url));
+  const extraRefs=evidenceHeading?refs.filter(r=>!linkedURLs.has(r.url)):refs;
   const more=(label,body)=>'<details class="qp-reader-more"><summary>'+esc(label)+'</summary>'+body+'</details>';
   const blocks=[
    '<section class="qp-knowledge-reading qp-story-depth" id="qp-answer-extensions"><h2>Sources, related stories and deeper research</h2>',
    (originals.length&&!findingsBlock&&!exact?'<h3>What we know</h3>'+originals.map(p=>'<p>'+esc(p.edition+' — '+p.abstract)+'</p>').join(''):''),
    (entityRows.length||issueRows.length?more('Who is involved?', '<p>These dated connections do not establish legal responsibility.</p>'+list(entityRows.map(e=>href(record('entity',e.id),e.entity.name)+' — '+esc(e.role||'role unconfirmed')+'; '+esc(e.issue)))+list(issueRows.map(i=>href(record('connected',i.id),i.title)+' — '+esc(i.state||'status not established')))):''),
-   more('Sources and evidence',refs.length?list(refs.map(r=>href(r.url,r.title))):'<p>Q Pueblo has not linked an original source for this page. The responsible record holder is not established here.</p>'),
+   (extraRefs.length?more(evidenceHeading?'Additional sources and evidence':'Sources and evidence',list(extraRefs.map(r=>href(r.url,r.title)))):refs.length?'':more('Sources and evidence','<p>Q Pueblo has not linked an original source for this page. The responsible record holder is not established here.</p>')),
    (relatedPapers.length?more('Related stories',list(relatedPapers.map(p=>href(p.url,p.title)))):'<p>'+href('/v2/library.html','Find more research')+'</p>'),
    (res.length?more('Helpful resources',list(res.map(r=>href(r.url,r.title)+' — '+esc(r.publisher)+'; catalog lead, not independent claim verification'))):''),
    more('Save or explore the research','<p>'+[canProduct?href('/'+productPath,'Download the available answer brief'):null,exact&&isLocal(exact.download)?href(exact.download,'Download complete authored research'):null,href(query+'#qified','Create a report or comparison')].filter(Boolean).join(' · ')+'</p>'),
    '<p>'+href('mailto:Q10pueblo@gmail.com?subject=Q%20Pueblo%20research%20request','Suggest a correction or request more information')+' — opens email.</p></section>'
   ];
-  html=html.replace('</main>',()=>blocks.join('')+'</main>');write(route,html);
+  // A complete authored reading already carries its own evidence and downloads. Keep the machine index without repeating the bibliography.
+  if(!html.includes('data-canonical-reading="true"'))html=html.replace('</main>',()=>blocks.join('')+'</main>');write(route,html);
   routes['/'+route]={title,findings,linkage:originals.length?'ORIGINAL_ROUTE_IDENTITY':subjectPapers.length?'REVIEWED_SUBJECT_NAVIGATION':f?'EDITORIAL_ROUTE_MAPPING':'PAGE_REFERENCES_ONLY',product:canProduct?'/'+productPath:null,refs:refs.map(r=>({title:r.title,url:r.url})),entities:entityRows.map(e=>({name:e.entity.name,role:e.role,issue:e.issue,url:record('entity',e.id)})),crosswalk:issueRows.map(i=>({title:i.title,url:record('connected',i.id),state:i.state})),related:relatedPapers.map(p=>({title:p.title,url:p.url,abstract:p.abstract})),resources:res.map(r=>({title:r.title,url:r.url,publisher:r.publisher}))};covered.push(route);
  }
  write('v2/research/answer-extensions.v1.json',JSON.stringify({schema:'qp.answer-extensions.v1',boundary:'Exact route mappings, earlier associations, references not newly checked. No live verification.',routes},null,2)+'\n');

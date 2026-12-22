@@ -9,6 +9,8 @@ const jailBaseline='<section class="qp-knowledge-reading qp-evidence-baseline" i
 export function storyAbstract(p){return '<section class="qp-story-abstract" aria-label="Research abstract"><h2>The story in brief</h2><p class="qp-story-summary">'+esc(p.abstract)+'</p><p><a href="#qp-complete-research">Read the full story</a></p><details class="qp-reading-depth"><summary>Research date and download</summary><p class="micro">Research edition: '+esc(p.edition)+' · '+esc(p.status)+'</p><p><a href="'+esc(p.download)+'" download>Download the authored paper</a></p></details></section>';}
 export function projectStoryPage(html,route,paper){
  if(!html.includes('</main>'))return {html,mode:'none'};
+ // Authored reader-first pages already supply their abstract and canonical full-reading anchor.
+ if(html.includes('data-canonical-reading="true"')&&html.includes('id="qp-complete-research"'))return {html,mode:'existing-canonical-reading'};
  const h=html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0];if(!h)return {html,mode:'none'};
  const form=html.match(/<form class="qp-followup-form"[^>]*>[\s\S]*?<\/form><details class="qp-question-help">[\s\S]*?<\/details>/)?.[0]||'';
  const guidance=form?'<details class="qp-reader-more qp-reading-question"><summary>Ask a follow-up question</summary>'+form.replace(/(<form[\s\S]*?<\/form>)(<details[\s\S]*?<\/details>)/,'$2$1')+'</details>':'';
@@ -23,7 +25,17 @@ export function projectStoryPage(html,route,paper){
  }else if(existing||paper||route==='municipal-jail-community-safety.html'||html.includes('id="qp-available-findings"')||html.includes('id="qp-city-budget-findings"')){
   if(form)html=html.replace(form,'');
   if(existing){html=html.replace(existing,()=>existing.replace('<section ','<section data-story-abstract="true" '));if(guidance)html=html.replace('</main>',()=>guidance+'</main>');mode='existing-abstract';}
-  else if(paper){html=html.replace(h,()=>h+storyAbstract(paper)+'<div id="qp-complete-research" class="qp-story-start"><h2>Full story</h2></div>');if(guidance)html=html.replace('</main>',()=>guidance+'</main>');mode='authored-abstract';}
+  else if(paper){
+   // When a plain source paragraph already contains precisely the registered abstract, promote it once.
+   // Only exact unlinked text is moved; preserve separate findings, inline citations, and IDs.
+   const abstractParagraph=[...html.matchAll(/<p(?: class="story-intro")?>([^<>]+)<\/p>/g)].find(m=>m[1]===esc(paper.abstract));
+   if(abstractParagraph&&!html.includes('id="qp-complete-research"')){
+    html=html.replace(abstractParagraph[0],'');
+    mode='authored-abstract-promoted';
+   }else mode='authored-abstract';
+   html=html.replace(h,()=>h+storyAbstract(paper)+(html.includes('id="qp-complete-research"')?'':'<div id="qp-complete-research" class="qp-story-start"><h2>Full story</h2></div>'));
+   if(guidance)html=html.replace('</main>',()=>guidance+'</main>');
+  }
   else if(route==='municipal-jail-community-safety.html'){
    html=html.replace(h,()=>h+'<section class="qp-story-abstract"><h2>Abstract</h2><p>The proposed municipal jail agreement connects public safety, court access, detention staffing, public spending and treatment. The November 19 paper is historical; the November 24 amendment reports postponement and competing rates. At 30 beds the reported $77.16 and $83.47 daily rates imply $844,902 and $913,996.50 annually at full use. Neither rate is an adopted contract here. The question is whether any option reduces repeat harm while protecting rights and controlling real regional costs.</p><p><a href="'+jailRoute+'">Read the complete updated investigation and cost model</a></p></section>'+jailBaseline+guidance);
    html=foldHistoricalNotes(html).replace('Earlier edition and research notes (historical)','Read the original 40-section paper and historical research notes').replace('0 of 10 selected.','Historical checklist state at the time of publication; no active checklist or submission.');mode='jail-abstract';
