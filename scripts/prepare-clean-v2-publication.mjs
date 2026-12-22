@@ -658,6 +658,13 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
   if(library.documents.some(d=>d.url===url))continue;
   library.documents.push({id:'route:'+id,title,url,collections:['pages'],edition:'2026-12-21',editionMeaning:'Indexed in the December 21 regional release',status,recordIds:[],text:title+' · '+status+' · economic development, jobs, labor, local public spending, Comanche transition'});
  }
+ const flow=JSON.parse(read('v2/research-papers.v1.json')).papers.find(x=>x.id==='paper:follow-dollar-2026-12-22');
+ if(!flow||!fs.existsSync(path.join(out,flow.url.slice(1))))throw Error('Missing registered economic circulation paper');
+ if(!library.documents.some(x=>x.url===flow.url))library.documents.push({id:flow.id,title:flow.title,url:flow.url,collections:['pages'],edition:flow.edition,editionMeaning:flow.editionMeaning,status:flow.status,recordIds:[],text:flow.text});
+ for(const route of ['v2/library.html','v2/read/subject-economy.html','v2/read/subject-money.html']){
+  const page=read(route);if(!page.includes('</main>'))throw Error('Missing economic reading insertion point '+route);
+  if(!page.includes('href="'+flow.url+'"'))write(route,page.replace('</main>','<p><a href="'+flow.url+'">Follow the Dollar: local economic circulation and household benefits</a></p></main>'));
+ }
  const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
  write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
 }
