@@ -146,6 +146,24 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'Research reader overflows viewport');
  const receipt=await page.request.get('http://127.0.0.1:8766/v2/readable-destinations-receipt.json').then(r=>r.json());
  assert(receipt.pagesScanned>=250&&receipt.readingLinks>=4&&receipt.downloads>0,'Site-wide source-link audit incomplete');
+ // Exercise both the existing jobs example and finite dollar-flow scenario.
+ await page.goto('http://127.0.0.1:8766/v2/research/primary-jobs-calculator.html#follow-dollar',{waitUntil:'networkidle'});
+ assert(await page.locator('#flow fieldset').isEnabled(),'Local circulation controls are not enabled');
+ await page.locator('#flow [name=amount]').fill('1000000');
+ await page.locator('#flow [name=rate]').fill('80');
+ await page.locator('#flow [name=rounds]').fill('5');
+ await page.getByRole('button',{name:'Calculate circulation'}).click();
+ assert.match(await page.locator('#flow-result').innerText(),/3,361,600\.00/);
+ assert.equal(await page.locator('#flow-rounds li').count(),5);
+ await page.getByRole('button',{name:'Reset circulation'}).click();
+ await page.waitForFunction(()=>document.getElementById('flow-result').textContent.includes('$230.56'));
+ await page.locator('#econ button[type=submit]').click();
+ assert.match(await page.locator('#result').innerText(),/16,200,000/);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Economic calculator overflows viewport');
+ await page.goto('http://127.0.0.1:8766/v2/research/follow-dollar-2026-12-22.html',{waitUntil:'networkidle'});
+ assert.equal(await page.locator('h1').count(),1);
+ assert((await page.locator('a[href="/v2/pdfs/follow-dollar-2026-12-22.pdf"]').count())>=1,'New research PDF link missing');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Economic research overflows viewport');
  await page.close();
 }}finally{await browser.close();}
 console.log('PASS actual clean production layout at phone, tablet and desktop widths');
