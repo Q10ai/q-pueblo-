@@ -1,6 +1,6 @@
 {
   "schema": "qp.archive-reconciliation.v1",
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-24",
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,

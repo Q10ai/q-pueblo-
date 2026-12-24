@@ -42,7 +42,7 @@
       "status": "Signed veto; December 28 final-presentation item S1 pending",
       "reviewed": "2026-12-24",
       "summary": "City Ordinance 11335 records signed disapproval on December 16, 2026.",
-      "detail": "Ordinance 11335 and the MOU are listed again for December 28. No override, executed agreement, appropriation or payment verified. Airport lease and annexation actions are separate.",
+      "detail": "Ordinance 11335 and the MOU are listed again for December 28. No override, executed agreement, appropriation or payment verified. Airport lease and annexation actions are separate. Charter section 3-21 requires five council votes to override a mayoral veto at the next regular meeting.",
       "source": "https://puebloco.portal.civicclerk.com/event/1680/files/report/20474#page=5",
       "sourceLabel": "City Ordinance 11335, signed disapproval",
       "related": "https://puebloco.portal.civicclerk.com/event/1692/overview"
@@ -251,6 +251,32 @@
       "source": "https://pueblocounty.gov/clerk-and-recorder-department/2027-hours-operation-training-closure-notice",
       "sourceLabel": "County Clerk 2027 hours and training dates",
       "related": "https://pueblocounty.gov/clerk-and-recorder/clerk-and-recorder-home"
+    },
+    {
+      "id": "city-budget",
+      "title": "City Council approved its 2027 budget 5–2",
+      "status": "Council motion passed November 23; final signed schedules still to verify",
+      "reviewed": "2026-12-24",
+      "summary": "The November 23 official council meeting lists Ordinance 11317, item R4, and an approved motion with five yes votes and two no votes.",
+      "detail": "The record establishes Council action, not the original proposal, current spending or delivery of services. The signed final schedules and reserve use were not fully retrieved in this review. Avoid applying the earlier proposed budget figures as adopted.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1691/overview",
+      "sourceLabel": "Official November 23 R4 motions and votes",
+      "related": "https://puebloco.portal.civicclerk.com/event/1691/files/report/20336",
+      "amounts": {
+        "yes": 5,
+        "no": 2
+      }
+    },
+    {
+      "id": "medicaid-grace",
+      "title": "Colorado Medicaid work reporting and coverage grace period",
+      "status": "State guidance checked December 24; January 1 reporting, January–June grace period",
+      "reviewed": "2026-12-24",
+      "summary": "New work reporting starts January 1 for some adults ages 19–64. The state FAQ says coverage is not denied or terminated solely for unmet work requirements through June 2027.",
+      "detail": "Other eligibility rules still apply; respond to all letters and renewals on time. Exemptions vary. The state may update its guidance, and individual eligibility is not determined here.",
+      "source": "https://www.healthfirstcolorado.gov/frequently-asked-questions/work-requirements/work-requirements-frequently-asked-questions/",
+      "sourceLabel": "Health First Colorado work requirements FAQ",
+      "related": "https://www.healthfirstcolorado.gov/federal-changes-to-colorado-medicaid/"
     }
   ]
 }

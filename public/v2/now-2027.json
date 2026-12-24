@@ -1,6 +1,6 @@
 {
   "schema": "qp.v2.2027-now.v1",
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-24",
   "status": "MANUALLY_CURATED_SOURCE_BOUND",
   "scope": "Regional Pueblo macro-to-micro impact watch. Not an autonomous incident feed or an official alert service.",
   "ordering": "Editorial Top 10 for current regional relevance, not measured popularity. Consider potential human/service impact, decision urgency, breadth of affected Pueblo communities and availability of dated source records. Placement is editorial and subject to human review; it is not a quantified score.",
@@ -22,7 +22,8 @@
     "ENACTED_UPCOMING",
     "PROPOSED_UNDER_REVIEW",
     "REGULATORY_PROPOSAL",
-    "ANNOUNCED_DISPUTED_PROCESS"
+    "ANNOUNCED_DISPUTED_PROCESS",
+    "ADOPTED_BUDGET"
   ],
   "promotionRule": "A topic may be featured only when its title and status reflect dated original evidence. Local outcomes require original local data; no guessing by geography.",
   "refreshPolicy": "All reviewed dates are metadata, not a promise of automatic checking. Records must be rechecked against the original before being relabeled current, enacted or resolved. Preserve previous editions and source versions.",
@@ -304,11 +305,11 @@
       "category": "Jobs, employers and regional planning",
       "jurisdiction": "Pueblo city, county, Pueblo West and state agencies",
       "state": "DOCUMENTED_TRANSITION_AND_DISPUTE",
-      "stateLabel": "Development proposals · public-value review",
-      "asOf": "2026-11-30",
+      "stateLabel": "Development proposals · county standards motion passed",
+      "asOf": "2026-12-24",
       "effectiveAt": "2027",
       "decisionAt": null,
-      "reviewDue": "2026-12-10",
+      "reviewDue": "2026-12-28",
       "subjects": [
         "economy",
         "governance",
@@ -324,10 +325,20 @@
         "ai"
       ],
       "title": "Pueblo at the Crossroads: budgets, land and the data-center opportunity",
-      "lead": "Pueblo faces budget pressures, an energy transition and competing uses of land, water and infrastructure while developers consider new industrial investments. Data centers, greenhouse heat reuse and regional recruitment bring these questions together. No project approval, public revenue or job outcome is assumed.",
+      "lead": "County officials voted 3–0 on TA-26-2 standards December 17. Project Falcon is listed for City Council December 28 following the mayor’s veto. Neither is proof a project has opened.",
       "whoDecides": "Private employers ultimately decide whether and where to invest. City Council, County Commissioners and District boards decide matters within their legal authority; City, County and state economic-development offices and independent partner organizations recruit, advise or coordinate without automatically controlling public incentives.",
       "timeline": "The City ended its PEDCO services contract at the end of 2025; PEDCO filed a lawsuit in March 2026. County officials described a proposed investment campaign in October 2026, and a City economic-development partner procurement was advertised in November. Later contracts, lawsuit outcomes and 2027 job results must be checked. A new City Economic Development Partner procurement, RFP 26-054, was released November 18, 2026 with proposals due December 23, 2026; its award status must be checked separately.",
       "sources": [
+        {
+          "publisher": "Pueblo County",
+          "title": "December 17 official vote record, TA-26-2",
+          "url": "https://pueblococo.portal.civicclerk.com/event/10731/overview"
+        },
+        {
+          "publisher": "City of Pueblo",
+          "title": "December 28 official council agenda, item S1",
+          "url": "https://puebloco.portal.civicclerk.com/event/1692/overview"
+        },
         {
           "publisher": "City of Pueblo — official procurement portal",
           "title": "Economic Development Partner RFP 26-054, published November 18, 2026",
@@ -385,7 +396,7 @@
         }
       ],
       "story": [
-        "Pueblo's budget pressures, Comanche transition, available industrial land and the emerging data-center proposals are interconnected planning questions. They are not evidence that fiscal pressure caused any proposal or that any development is approved. Ecoasis is a reported greenhouse and data-center concept; TA-26-2 is a separate county land-use standards case. Compare verified alternatives, costs and outcomes.",
+        "The County portal records a 3–0 approval motion on TA-26-2, distinct from a site-specific permit. Project Falcon returns to City Council December 28 after the December 16 veto; no override, executed agreement or payment is established.",
         "Residents looking for better wages, reliable jobs and more employers need more than announcements about possible companies. A business must find a suitable site, confirm land-use permission, water and power capacity, transport, skilled workers, financing and workable costs. Different local institutions control different pieces. No single recruiter can promise an employer that every condition will be ready.",
         "Pueblo's coordination structure changed. The City ended its long-standing economic-development services contract with the Pueblo Economic Development Corporation, or PEDCO, effective at the end of 2025. PEDCO filed suit in March 2026, alleging a contract violation; City leaders stated concerns about reporting and use of funds, while PEDCO defended its compliance. The original legal documents, later motions and final outcome must be checked before deciding whether either side proved its claims. Meanwhile, the City promotes Advance Pueblo and PEDCO continues independent recruitment efforts.",
         "On November 18, 2026, the City publicly posted RFP 26-054 for an economic-development partner to assist with business attraction, workforce development, targeted marketing and business retention. The notice lists a December 23, 2026 proposal deadline. It is an advertised procurement opportunity, not an awarded contract or evidence that a new partner has started work. The RFP adds a concrete transition to follow: scope, bidding, evaluation, award if any, handoffs, contract cost and performance obligations.",
@@ -601,17 +612,18 @@
         ]
       },
       "publicAnswer": {
-        "answer": "Pueblo's public budgets, industrial land, energy transition and development possibilities converge in the data-center debate. Ecoasis is a reported proposal, not an operating facility. County data-center land-use standards are under review. Existing City, County and PEDCO recruitment responsibilities remain separate.",
+        "answer": "County officials voted 3–0 on TA-26-2 standards December 17. Project Falcon is listed for City Council December 28 following the mayor’s veto. Neither is proof a project has opened.",
         "facts": [
           "The City's previous PEDCO agreement ended at the end of 2025; the parties dispute the legal consequences.",
           "City RFP 26-054 was advertised November 18, 2026, with proposals due December 23.",
           "New jobs depend on viable sites, utilities, financing, training, and actual hiring.",
           "Ecoasis is reported as a greenhouse and data-center proposal; its actual power, water, financing and jobs are not established.",
-          "TA-26-2 concerns county development standards, not a project approval."
+          "TA-26-2 motion passed 3–0; signed text remains to be verified.",
+          "Falcon ordinance 11335 and MOU are on the December 28 agenda; outcome pending."
         ],
         "impact": "The opportunity is durable jobs and net public revenue; the risk is long-term water, power, land and infrastructure commitments that may not deliver the expected return. Compare development and no-build alternatives before committing public resources.",
         "unknown": "The procurement award, legal outcome, and actual new job totals are not established here. Project-level utility commitments, public costs and binding benefits remain unverified.",
-        "edition": "2026-11-30",
+        "edition": "2026-12-24",
         "sourceBasis": "DATED_SOURCE_SYNTHESIS_REVIEW_CANDIDATE"
       },
       "researchRoute": "/v2/research/data-centers-2026-11-30.html"
@@ -622,12 +634,12 @@
       "priority": 4,
       "category": "Public safety and workforce",
       "jurisdiction": "Pueblo County",
-      "state": "REPORTED_PROPOSED_CUTS",
-      "stateLabel": "Layoffs reported · budget adoption pending",
-      "asOf": "2026-12-04",
+      "state": "ADOPTED_BUDGET",
+      "stateLabel": "Adopted appropriations · staffing outcomes unresolved",
+      "asOf": "2026-12-24",
       "effectiveAt": "2027",
-      "decisionAt": "2026-12-10",
-      "reviewDue": "2026-12-10",
+      "decisionAt": "2026-12-15",
+      "reviewDue": "2026-12-31",
       "subjects": [
         "safety",
         "money",
@@ -635,11 +647,21 @@
         "economy",
         "law"
       ],
-      "title": "County debt, layoffs and public safety",
-      "lead": "County commissioners confirmed layoffs; the sheriff union reports 22 targeted posts and a $1.775M concession offer plus a $1.48M framework. The preliminary county budget, credit downgrade and detention capacity need joint scrutiny.",
+      "title": "County debt, adopted sheriff budget and staffing",
+      "lead": "The adopted Sheriff’s Office budget is about $41.59 million, approximately $8.21 million below the prior comparison. Actual layoffs, vacancies and public safety outcomes require separate evidence.",
       "whoDecides": "County commissioners control adopted appropriations; the independently elected sheriff manages staffing and operations within applicable legal and labor requirements. The incoming sheriff's transition may affect decisions.",
-      "timeline": "A November 18, 2026 news report reproduces Sheriff Lucero's warning and describes county requests for budget reductions. Decisions for 2027 remain under consideration. December 3–4: union reports targeted positions and offers alternatives; commissioners confirm cuts. December 10: scheduled budget adoption hearing.",
+      "timeline": "December 3–4: union and county reports described layoffs and alternatives. December 15: County adopted the 2027 budget. Adopted allocation, actual layoffs, vacancies and service data are separate.",
       "sources": [
+        {
+          "publisher": "Pueblo County",
+          "title": "Adopted 2027 budget, General Fund schedule p. 28",
+          "url": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%202027%20Adopted%20Budget.pdf#page=28"
+        },
+        {
+          "publisher": "Pueblo County",
+          "title": "Official adopted and preliminary budget directory",
+          "url": "https://pueblocounty.gov/budget-and-finance-department/2027-budget"
+        },
         {
           "publisher": "KRDO13",
           "title": "November 18 reporting with sheriff's message and official/union responses",
@@ -677,7 +699,7 @@
         }
       ],
       "story": [
-        "Pueblo County is preparing a difficult 2027 budget. On November 18, KRDO reported that Sheriff Dave Lucero had warned Sheriff's Office employees about possible layoffs. His message said decisions about numbers and types of positions were still being evaluated. Labor representatives challenged the proposed reductions, while county commissioners explained why they believed cost controls were necessary.",
+        "The County adopted its 2027 budget. Its Sheriff’s Office allocation is approximately $41.59 million, down about $8.21 million against the prior comparison. Budgeted spending is distinct from a final personnel list or operational results.",
         "The question is not just how much a proposed budget line changes. Sheriff's Office services include patrol, investigations and detention responsibilities, and positions may require specialized training. A reduction in spending does not automatically prove a reduction in public safety; demonstrating effects would require the adopted budget, the staffing plan, actual service data and lawful employment decisions.",
         "The Sheriff's Office also faces a leadership transition. KOS should follow the incoming administration's decisions, exact adopted appropriations, the distinction between vacant positions and employees being laid off, labor/contract rights and any measured changes to staffing or service delivery. Possible payroll concerns or future response impacts are not confirmed outcomes.",
         "December 4: commissioners confirmed layoffs; union reports 22 targeted active posts and proposes alternatives. The preliminary sheriff target is $4.89M; the countywide target is $9.81M. The Bond Buyer reported a November 24 downgrade to BBB, negative outlook, after delayed disclosure of short-lived debt payment defaults. Neither a downgrade nor a deficit proves insolvency.",
@@ -711,12 +733,12 @@
         ],
         [
           "Household",
-          "Employee livelihoods and public service accessibility may be affected if reductions occur, but decisions remain pending.",
-          "PROPOSAL"
+          "The impact of budgeted reductions on employees and services requires actual implementation records.",
+          "TO_MONITOR"
         ]
       ],
       "follow": [
-        "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
+        "Compare adopted Sheriff and Detention appropriations with actual expenditure and staffing.",
         "Track documented staffing actions, union responses, due process and leadership transition.",
         "Measure actual service and safety effects with comparable data rather than projected claims.",
         "Obtain debt disclosures and payment records; reconcile the union offer against the full target.",
@@ -762,7 +784,7 @@
           }
         ],
         "nextVerification": [
-          "Verify adopted Sheriff and Detention appropriations against the County's final budget.",
+          "Compare adopted Sheriff and Detention appropriations with actual expenditure and staffing.",
           "Track documented staffing actions, union responses, due process and leadership transition.",
           "Measure actual service and safety effects with comparable data rather than projected claims."
         ],
@@ -771,15 +793,15 @@
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
       "publicAnswer": {
-        "answer": "County commissioners confirmed layoffs; the sheriff union reports 22 targeted posts and a $1.775M concession offer plus a $1.48M framework. The preliminary county budget, credit downgrade and detention capacity need joint scrutiny.",
+        "answer": "The adopted Sheriff’s Office budget is about $41.59 million, approximately $8.21 million below the prior comparison. Actual layoffs, vacancies and public safety outcomes require separate evidence.",
         "facts": [
-          "Commissioners confirmed layoffs December 4.",
-          "The union reports 22 targeted posts; concessions are not realized savings.",
-          "The preliminary countywide reduction target is $9.81M."
+          "The adopted Sheriff’s Office allocation is approximately $41.59 million.",
+          "Previous union concession offers are not realized savings.",
+          "Actual staffing changes need separate documentation."
         ],
         "impact": "Staffing changes could affect patrol, detention, investigations, and employees, depending on the final plan.",
-        "unknown": "Final countywide counts, adopted appropriations, signed labor agreement, current debt balance and service impacts remain open.",
-        "edition": "2026-12-04",
+        "unknown": "Final personnel actions and actual response/detention outcomes are not established by appropriations.",
+        "edition": "2026-12-24",
         "sourceBasis": "DATED_ORIGINAL_BUDGET_AND_ATTRIBUTED_REPORTING"
       },
       "researchRoute": "/v2/research/county-fiscal-workforce-2026-12-04.html"
@@ -790,12 +812,12 @@
       "priority": 3,
       "category": "Government & money",
       "jurisdiction": "Pueblo County",
-      "state": "PROPOSED_UNDER_REVIEW",
-      "stateLabel": "Preliminary · under review",
-      "asOf": "2026-11-21",
+      "state": "ADOPTED_BUDGET",
+      "stateLabel": "Adopted · December 15; actual spending pending",
+      "asOf": "2026-12-24",
       "effectiveAt": "2027",
-      "decisionAt": null,
-      "reviewDue": "2026-11-30",
+      "decisionAt": "2026-12-15",
+      "reviewDue": "2026-12-31",
       "subjects": [
         "money",
         "governance",
@@ -804,11 +826,21 @@
         "safety",
         "infrastructure"
       ],
-      "title": "Pueblo County's 2027 budget: what will actually be funded?",
-      "lead": "The County has published its preliminary proposed budget and presentations. The next essential comparison is proposal versus adopted allocations and actual expenditures.",
+      "title": "Pueblo County’s adopted 2027 budget: what is funded?",
+      "lead": "The adopted General Fund budgets $124,323,083 in revenue and $122,073,993 in spending, a planned surplus of $2,249,090. The official budget directory now lists the adopted book.",
       "whoDecides": "The Pueblo County Board of County Commissioners decides the county budget through its statutory process; departments and funded entities implement approved allocations.",
-      "timeline": "2027 fiscal planning is underway. The County's official page currently separates preliminary budget materials from its adopted-budget and amendment sections.",
+      "timeline": "The October preliminary book and December hearing presentations are historical comparisons. Commissioners adopted the 2027 budget December 15; spending and service outcomes must be tracked separately.",
       "sources": [
+        {
+          "publisher": "Pueblo County",
+          "title": "Adopted 2027 budget, General Fund schedule p. 28",
+          "url": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%202027%20Adopted%20Budget.pdf#page=28"
+        },
+        {
+          "publisher": "Pueblo County",
+          "title": "Official adopted and preliminary budget directory",
+          "url": "https://pueblocounty.gov/budget-and-finance-department/2027-budget"
+        },
         {
           "publisher": "Pueblo County",
           "title": "Official 2027 budget, presentations and calendar",
@@ -821,9 +853,9 @@
         }
       ],
       "story": [
-        "Pueblo County's 2027 budget determines how county government plans to fund departments, employees, services and capital responsibilities. The County has published a preliminary budget, a meeting calendar and financial-outlook materials. A preliminary budget communicates proposed priorities; it is not proof that every line item has been finally adopted, contracted or spent.",
+        "The County’s official 2027 budget directory lists the adopted book separately from the preliminary proposal. The General Fund schedule budgets $124,323,083 in revenue and $122,073,993 in expenditures, leaving a projected $2,249,090 operating surplus. These are planned figures, not cash on hand.",
         "The important research question is not only which totals went up or down. KOS must connect the County's proposed figures with the responsible departments, legal obligations, grants and payments, staffing assumptions, and the services people actually receive. A reduction proposed for one office may have a different effect from the same nominal reduction in another service.",
-        "Residents need to know when commissioners decide, which appropriations are final, how changes compare with previous years and which consequences are directly supported by official records. Neighborhood and household impacts should not be asserted until affected services, locations or populations can be identified from evidence.",
+        "Residents can compare adopted appropriations with later amendments, actual spending and service outcomes. Neighborhood effects must be supported by specific evidence.",
         "December 4 community perspectives amendment: residents raise taxes, debt, capital projects, pay, safety, revenue diversification and access to evidence. Supplied screenshots are a partial qualitative source, not a poll. Read the linked investigation for evidence and open questions."
       ],
       "impact": [
@@ -859,7 +891,7 @@
         ]
       ],
       "follow": [
-        "Track preliminary versus adopted budgets and later amendments.",
+        "Track adopted appropriations, amendments and actual expenditures.",
         "Crosswalk each material change to department, program, fund, contract and payment stage.",
         "Monitor countywide services, employee impacts and capital maintenance without inventing neighborhood effects.",
         "Trace community questions to original records and compare competing explanations without presuming misconduct."
@@ -905,7 +937,7 @@
           }
         ],
         "nextVerification": [
-          "Track preliminary versus adopted budgets and later amendments.",
+          "Track adopted appropriations, amendments and actual expenditures.",
           "Crosswalk each material change to department, program, fund, contract and payment stage.",
           "Monitor countywide services, employee impacts and capital maintenance without inventing neighborhood effects."
         ],
@@ -914,14 +946,14 @@
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
       "publicAnswer": {
-        "answer": "Pueblo County published a preliminary 2027 budget, not proof that every amount has been finally adopted or spent. The planned changes could affect county departments and services, but the exact effects depend on the final budget and later decisions.",
+        "answer": "The adopted General Fund budgets $124,323,083 in revenue and $122,073,993 in spending, a planned surplus of $2,249,090. The official budget directory now lists the adopted book.",
         "facts": [
-          "The County published preliminary budget materials and a public review schedule.",
-          "A proposal, approved appropriation, contract, and actual payment are different stages."
+          "The adopted book is posted in the county budget directory.",
+          "The General Fund figures are a projection; adoption is not actual expenditure."
         ],
-        "impact": "The final choices may influence county staffing, public services, and upkeep of facilities.",
-        "unknown": "Final approved figures and specific neighborhood or household effects are not established in the preliminary edition.",
-        "edition": "2026-11-21",
+        "impact": "Budgeted reductions and allocations can affect staffing, infrastructure and access.",
+        "unknown": "Actual expenditures, position-level changes and service impacts remain unresolved.",
+        "edition": "2026-12-24",
         "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       },
       "researchRoute": "/v2/research/county-money-ledger-2026-12-05.html"
@@ -932,12 +964,12 @@
       "priority": 7,
       "category": "Government & money",
       "jurisdiction": "City of Pueblo",
-      "state": "PROPOSED_UNDER_REVIEW",
-      "stateLabel": "Proposed · under review",
-      "asOf": "2026-11-21",
+      "state": "ADOPTED_BUDGET",
+      "stateLabel": "Council approved · 5–2 on November 23",
+      "asOf": "2026-12-24",
       "effectiveAt": "2027",
-      "decisionAt": null,
-      "reviewDue": "2026-11-30",
+      "decisionAt": "2026-11-23",
+      "reviewDue": "2026-12-31",
       "subjects": [
         "money",
         "governance",
@@ -945,21 +977,31 @@
         "housing",
         "social"
       ],
-      "title": "Pueblo City's 2027 budget: services, staffing and projects",
-      "lead": "The City provides a proposed 2027 budget through its Finance Department. Residents need a clear account of what is planned, approved and eventually delivered.",
+      "title": "Pueblo City’s adopted 2027 budget: services, staffing and projects",
+      "lead": "City Council's official R4 motion record shows budget approval 5–2. Listed Ordinance 11317 adopts the FY2027 budget. The final signed fund schedules and actual spending still require reconciliation.",
       "whoDecides": "City Council is responsible for adopting appropriations under the applicable municipal process; City departments administer approved programs.",
-      "timeline": "2027 budget development and review; use official City Council and Finance records to establish adoption and amendments.",
+      "timeline": "The November 23 meeting lists Ordinance 11317 with an approval motion passed 5–2 and a separate failed approval motion. Council action is not the original proposal or proof funds have been spent.",
       "sources": [
         {
           "publisher": "City of Pueblo",
-          "title": "Finance Department and 2027 proposed budget link",
+          "title": "November 23 council meeting R4 official motions/votes",
+          "url": "https://puebloco.portal.civicclerk.com/event/1691/overview"
+        },
+        {
+          "publisher": "City of Pueblo",
+          "title": "Ordinance 11317, FY2027 appropriation and budget",
+          "url": "https://puebloco.portal.civicclerk.com/event/1691/files/report/20336"
+        },
+        {
+          "publisher": "City of Pueblo",
+          "title": "Finance Department and historical proposed budget link",
           "url": "https://www.pueblo.us/92/Finance"
         }
       ],
       "story": [
-        "The City of Pueblo's 2027 proposed budget describes how municipal resources may be allocated across services, departments and projects. The City's Finance Department links to the proposal and financial records. Proposals should be compared with final council action and subsequent spending, not treated as completed outcomes.",
+        "The official November 23 R4 motion records budget approval 5–2. Ordinance 11317 is listed on the same meeting record; the Finance Department proposal is historical context, not the adopted schedule.",
         "Residents often experience the budget through specific services—roads, utilities, parks, public facilities and community programs—rather than through the total amount. KOS should connect relevant budget decisions to who manages the work, which neighborhoods are served, contractual commitments and maintenance over time.",
-        "At the review date, the official Finance page identifies the proposal but does not by itself establish that every proposed item has been adopted or delivered. We will not infer neighborhood-level reductions or rate changes without matching evidence."
+        "The Council vote is established; full signed final schedules, actual spending and service impacts remain unverified."
       ],
       "impact": [
         [
@@ -994,7 +1036,7 @@
         ]
       ],
       "follow": [
-        "Track official Council action on the proposed budget.",
+        "Obtain signed Ordinance 11317 and reconcile the final fund schedules.",
         "Separate appropriations, contracts, paid invoices and completed work.",
         "Compare city and county decisions where they share services or financing."
       ],
@@ -1039,7 +1081,7 @@
           }
         ],
         "nextVerification": [
-          "Track official Council action on the proposed budget.",
+          "Obtain signed Ordinance 11317 and reconcile the final fund schedules.",
           "Separate appropriations, contracts, paid invoices and completed work.",
           "Compare city and county decisions where they share services or financing."
         ],
@@ -1048,14 +1090,14 @@
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
       "publicAnswer": {
-        "answer": "Pueblo City published a proposed 2027 budget outlining planned spending. The proposal alone does not establish which items City Council adopted or which projects were completed.",
+        "answer": "City Council's official R4 motion record shows budget approval 5–2. Listed Ordinance 11317 adopts the FY2027 budget. The final signed fund schedules and actual spending still require reconciliation.",
         "facts": [
-          "The City Finance Department published 2027 proposed-budget material.",
-          "Roads, parks, buildings, and community services depend on actual approved and delivered work."
+          "The official R4 approved motion records five yes, two no and no abstentions.",
+          "The listed budget ordinance is 11317."
         ],
         "impact": "A budget affects residents when it changes services, projects, staffing, or future costs.",
-        "unknown": "The final allocations and actual spending cannot be determined from this proposal alone.",
-        "edition": "2026-11-21",
+        "unknown": "Full signed final allocations, reserve-use figures and actual spending await verification.",
+        "edition": "2026-12-24",
         "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },
@@ -1067,10 +1109,10 @@
       "jurisdiction": "Colorado PUC / Southern Colorado",
       "state": "REGULATORY_PROPOSAL",
       "stateLabel": "Rate proposal · decision pending",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-24",
       "effectiveAt": null,
       "decisionAt": "2027-Q2-expected",
-      "reviewDue": "2026-12-11",
+      "reviewDue": "2026-12-31",
       "subjects": [
         "energy",
         "money",
@@ -1079,10 +1121,20 @@
         "economy"
       ],
       "title": "Black Hills electric rates: December hearing held, next hearing January 19",
-      "lead": "Residents opposed the pending Black Hills electric rate request at the December 2 hearing. Regulators have not established a final new tariff in the records reviewed. A temporary credit reduces the illustrative 14.7% residential increase to 8.8%.",
+      "lead": "Black Hills requests $26.7 million in additional annual revenue. January 19, 2027, 5–7 p.m. Mountain is the scheduled virtual public comment hearing; no rate will be decided at that hearing.",
       "whoDecides": "The Colorado Public Utilities Commission decides whether to approve proposed rates. Black Hills Energy is the applicant; customers and other parties may comment.",
-      "timeline": "June 12 filing; October 26 Council opposition; December 2 Pueblo hearing drew opposition; January 19, 2027 virtual public comment reported, subject to confirmation. Applicant requests March 2027; PUC targets spring 2027. Final order and effective date remain unverified.",
+      "timeline": "June 12 filing; December 2 Pueblo hearing; January 19 virtual public comment. The PUC expects a final decision in the second quarter of 2027; no final tariff or bill verified.",
       "sources": [
+        {
+          "publisher": "Colorado PUC",
+          "title": "November 2026 regulatory newsletter and comment proceedings",
+          "url": "https://content.govdelivery.com/accounts/CODORA/bulletins/4324ebf"
+        },
+        {
+          "publisher": "Kiowa County Press",
+          "title": "Public hearing notice reproduction, January 19 time",
+          "url": "https://kiowacountypress.net/content/utilities-commission-hear-public-comment-black-hills-electric-rate-increase-canon-city-and"
+        },
         {
           "publisher": "City of Pueblo / Colorado PUC notice",
           "title": "Public comment and rate-case schedule",
@@ -1130,7 +1182,7 @@
         }
       ],
       "story": [
-        "Black Hills Energy has asked Colorado regulators to approve additional electric revenue for its Southern Colorado service area. The company says it is seeking to recover investments in electric infrastructure and operating costs. The Colorado Public Utilities Commission must review the request; a filing is not an approved customer bill.",
+        "Black Hills seeks $26.7 million more per year. The Colorado PUC must decide the request; the requested increase is not an approved customer bill.",
         "Black Hills describes a proposed average residential increase of $10.90 per month, or 8.8 percent, with a temporary customer-refund proposal affecting the bill calculation. Actual outcomes depend on the PUC decision, the tariff structure and a household's usage. The City posted a PUC notice inviting residents to comment in Pueblo on December 2.",
         "Two published timelines need to be kept distinct: the utility requested a March 2027 effective date, while the City's notice says the PUC expects a final decision during the second quarter of 2027. KOS should follow the official docket and final tariff before saying which rate or effective date is established.",
         "The December 2 hearing drew public opposition, including supplied testimony calling for examination of lower existing rates. Attendance estimate and petition are unverified; comments are not representative survey results. The 2025 utility-level EIA derivative reports 18.71 cents/kWh residential average versus 15.69 cents statewide; compare matched tariffs, not just averages.",
@@ -1238,16 +1290,16 @@
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
       "publicAnswer": {
-        "answer": "The pending rate request is $26.7M annual base revenue. The illustrative residential increase is 14.7% before the temporary credit and 8.8% after; no final tariff established in the reviewed record.",
+        "answer": "Black Hills requests $26.7 million in additional annual revenue. January 19, 2027, 5–7 p.m. Mountain is the scheduled virtual public comment hearing; no rate will be decided at that hearing.",
         "facts": [
           "December 2 hearing drew public opposition.",
           "The credit is proposed for two years, not permanent rate relief.",
-          "The 2025 city-only studies identified major financing obstacles under different assumptions.",
-          "The corporate merger closed November 13, 2026."
+          "January 19 virtual session is for public comments, not a decision.",
+          "The 2025 city-only feasibility studies use different assumptions."
         ],
         "impact": "Actual bills depend on approved rates, class and usage. Compare household energy burden, industrial costs and reliability.",
         "unknown": "Final order, cost prudence, transcript, petition, audited local impacts and updated alternative feasibility remain open.",
-        "edition": "2026-12-04",
+        "edition": "2026-12-24",
         "sourceBasis": "DATED_SOURCE_SYNTHESIS_REVIEW_CANDIDATE"
       },
       "researchRoute": "/v2/research/black-hills-energy-2026-12-04.html"
@@ -1259,11 +1311,11 @@
       "category": "Health & benefits",
       "jurisdiction": "Federal → Colorado",
       "state": "ENACTED_UPCOMING",
-      "stateLabel": "Enacted · upcoming",
-      "asOf": "2026-11-21",
+      "stateLabel": "January 1 reporting · January–June coverage grace period",
+      "asOf": "2026-12-24",
       "effectiveAt": "2027-01-01",
       "decisionAt": null,
-      "reviewDue": "2026-12-01",
+      "reviewDue": "2027-01-01",
       "subjects": [
         "healthcare",
         "help",
@@ -1272,10 +1324,15 @@
         "governance"
       ],
       "title": "Medicaid changes begin affecting some adults in 2027",
-      "lead": "New federal requirements affect some Colorado Medicaid applicants and members ages 19–64. Exemptions matter, and not everyone is required to meet the new conditions.",
+      "lead": "Some adults have new reporting and renewal requirements beginning January 1. Health First Colorado says coverage will not be denied or ended solely for unmet work requirements through June 2027. Respond to all notices on time.",
       "whoDecides": "Federal lawmakers set the requirements; Colorado's Health First Colorado administers eligibility, notices, renewals and exemptions.",
-      "timeline": "January 1, 2027 is the published starting date. Individual renewal dates and notices determine when particular members must respond.",
+      "timeline": "January 1: federal work reporting begins for certain adults. January–June: current state FAQ describes a hold-harmless period for work-requirement noncompliance only; other eligibility rules remain.",
       "sources": [
+        {
+          "publisher": "Health First Colorado",
+          "title": "Current work requirements FAQ: six-month hold-harmless period",
+          "url": "https://www.healthfirstcolorado.gov/frequently-asked-questions/work-requirements/work-requirements-frequently-asked-questions/"
+        },
         {
           "publisher": "Health First Colorado",
           "title": "Federal changes to Colorado Medicaid",
@@ -1293,7 +1350,7 @@
         }
       ],
       "story": [
-        "Federal legislation changes eligibility procedures for certain adults receiving or applying for Health First Colorado, the state's Medicaid program. Colorado's published guidance says some adults ages 19 through 64 must meet an approved work, education, volunteering or similar requirement starting January 1, 2027. It also describes more frequent renewals for people to whom the rule applies.",
+        "New federal work reporting starts January 1 for some adults. State guidance says coverage will not be denied or terminated solely for failure to meet work requirements from January through June 2027; other eligibility grounds and renewal deadlines still apply. Do not ignore notices.",
         "This does not mean all Medicaid recipients are subject to the same rule. The State lists important exemptions, including qualifying caregiving situations and certain disabilities or medical circumstances. A person should use official guidance and their own state notice rather than assume a general headline describes their eligibility.",
         "For Pueblo, the change may affect how residents prepare for renewals and how county assistance staff, medical providers and service organizations explain the new procedures. The size of those local effects is not established by the statewide guidance. KOS must follow actual notices, local implementation information and measured outcomes before making claims about Pueblo coverage losses."
       ],
@@ -1325,12 +1382,12 @@
         ],
         [
           "Household",
-          "An affected adult may need to respond to a notice, meet a condition or document an exemption; requirements are individual.",
+          "Respond to notices and document requirements or exemptions; the grace period is not a blanket eligibility guarantee.",
           "CONFIRMED_RULE"
         ]
       ],
       "follow": [
-        "Watch official member notices and effective-date guidance.",
+        "Check state guidance and respond to all Medicaid notices by their deadlines.",
         "Check exemptions, renewal timing and documentation through Health First Colorado.",
         "Measure Pueblo impacts using published, privacy-protecting aggregate data—not assumptions."
       ],
@@ -1373,7 +1430,7 @@
           }
         ],
         "nextVerification": [
-          "Watch official member notices and effective-date guidance.",
+          "Check state guidance and respond to all Medicaid notices by their deadlines.",
           "Check exemptions, renewal timing and documentation through Health First Colorado.",
           "Measure Pueblo impacts using published, privacy-protecting aggregate data—not assumptions."
         ],
@@ -1382,14 +1439,15 @@
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
       "publicAnswer": {
-        "answer": "Some Colorado Medicaid adults ages 19–64 face new work, education, volunteering, or related eligibility rules starting January 1, 2027. Exemptions exist, so these requirements do not apply the same way to everyone.",
+        "answer": "Some adults have new reporting and renewal requirements beginning January 1. Health First Colorado says coverage will not be denied or ended solely for unmet work requirements through June 2027. Respond to all notices on time.",
         "facts": [
-          "State guidance describes new requirements for certain adults and more frequent renewals.",
-          "Some people qualify for exemptions, including specified caregiving or medical circumstances."
+          "The January–June grace period covers work requirements only.",
+          "Members and applicants should respond to letters and deadlines.",
+          "Some people qualify for exemptions; see official guidance."
         ],
         "impact": "Affected Pueblo residents may need to respond to eligibility and renewal notices.",
-        "unknown": "An individual's eligibility and the number of affected Pueblo residents cannot be determined from general state guidance.",
-        "edition": "2026-11-21",
+        "unknown": "Individual eligibility, future federal guidance and Pueblo outcomes are not determined.",
+        "edition": "2026-12-24",
         "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
       }
     },

@@ -275,7 +275,7 @@ if(fs.existsSync(path.join(out,'updates.html'))){
  write('updates.html',read('updates.html').replace('</main>',block+'</main>'));
 }
 if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
- const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked again on December 7, 2026: preliminary budget materials were listed, and no adopted document was located. A <a href="https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195">published hearing notice</a> identifies December 10 as the anticipated adoption hearing. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
+ const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked again on December 7, 2026: preliminary budget materials were listed, and no adopted document was located. The County’s adopted budget is now listed, and the December 15 adoption supersedes this historical review. See the adopted figures and source in the December 24 year-end record. A <a href="https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195">published hearing notice</a> identifies December 10 as the anticipated adoption hearing. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
  write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 if(fs.existsSync(path.join(out,'topics.html'))){
@@ -672,6 +672,37 @@ projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=
 projectTacoHome({read,write});
 projectYearEndEvidence({read,write});
 projectResidentTrust({read,write});
+// Canonical metadata for the three reader-facing destinations confirmed live.
+// Keep the existing .html routes and anchors; Cloudflare already redirects them
+// to extensionless URLs. No wildcard redirect or invented organization markup.
+for(const [route,slug,title,description] of [
+ ['v2/now.html','v2/now','What’s Happening Now | Q Pueblo','Dated Pueblo government decisions, public hearings, budget records and source-linked updates.'],
+ ['v2/connect.html','v2/connect','Connect, ask and contribute | Q Pueblo','Public corrections, questions, accessibility feedback and local research leads. No automatic submission.'],
+ ['v2/public-trust.html','v2/public-trust','Public trust, disclosures and corrections | Q Pueblo','Understand evidence, corrections, privacy and unresolved ownership and funding disclosures.']
+]){
+ let page=read(route);
+ const canonical='https://qpueblo.pages.dev/'+slug;
+ const escMeta=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+ const metadata=(re,tag)=>{if(re.test(page))page=page.replace(re,tag);else page=page.replace('</head>',tag+'</head>');};
+ metadata(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i,'<link rel="canonical" href="'+canonical+'">');
+ metadata(/<meta\b[^>]*\bname=["']description["'][^>]*>/i,'<meta name="description" content="'+escMeta(description)+'">');
+ for(const [property,value] of [['og:type','website'],['og:title',title],['og:description',description],['og:url',canonical],['og:image','https://qpueblo.pages.dev/assets/pueblo-riverwalk-hero.webp']]){
+  metadata(new RegExp('<meta\\b[^>]*\\bproperty=["\']'+property+'["\'][^>]*>','i'),'<meta property="'+property+'" content="'+escMeta(value)+'">');
+ }
+ metadata(/<meta\b[^>]*\bname=["']twitter:card["'][^>]*>/i,'<meta name="twitter:card" content="summary_large_image">');
+ write(route,page);
+}
+// Give Spanish readers the current guide without rewriting the archived original.
+{
+ const route='es.html', original=read(route);
+ if(original.includes('<main')&&!original.includes('current-spanish-guide'))write(route,original.replace(/<main\b[^>]*>/,m=>m+'<p id="current-spanish-guide" lang="es"><a href="/v2/es.html">Información actual, fechas importantes y ayuda en español</a></p>'));
+ for(const route of ['index.html','v2/index.html']){
+  let html=read(route);
+  const tag='<link rel="alternate" hreflang="es" href="https://qpueblo.pages.dev/v2/es">';
+  if(/<link\b[^>]*hreflang=["']es["'][^>]*>/.test(html))html=html.replace(/<link\b[^>]*hreflang=["']es["'][^>]*>/,tag);else html=html.replace('</head>',tag+'</head>');
+  write(route,html);
+ }
+}
 projectSubjectArt({read,write});
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
