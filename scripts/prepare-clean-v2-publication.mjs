@@ -692,6 +692,17 @@ for(const [route,slug,title,description] of [
  metadata(/<meta\b[^>]*\bname=["']twitter:card["'][^>]*>/i,'<meta name="twitter:card" content="summary_large_image">');
  write(route,page);
 }
+// Give Spanish readers the current guide without rewriting the archived original.
+{
+ const route='es.html', original=read(route);
+ if(original.includes('<main')&&!original.includes('current-spanish-guide'))write(route,original.replace(/<main\b[^>]*>/,m=>m+'<p id="current-spanish-guide" lang="es"><a href="/v2/es.html">Información actual, fechas importantes y ayuda en español</a></p>'));
+ for(const route of ['index.html','v2/index.html']){
+  let html=read(route);
+  const tag='<link rel="alternate" hreflang="es" href="https://qpueblo.pages.dev/v2/es">';
+  if(/<link\b[^>]*hreflang=["']es["'][^>]*>/.test(html))html=html.replace(/<link\b[^>]*hreflang=["']es["'][^>]*>/,tag);else html=html.replace('</head>',tag+'</head>');
+  write(route,html);
+ }
+}
 projectSubjectArt({read,write});
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');

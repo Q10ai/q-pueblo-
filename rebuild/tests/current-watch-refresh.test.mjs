@@ -19,5 +19,5 @@ test('Current budget, hearing and benefit states are not stale proposals',()=>{
 test('Resident front-page priorities and Spanish summary explicitly distinguish outcomes from appointments',()=>{
  const home=readFileSync(new URL('../../scripts/project-taco-home.mjs',import.meta.url),'utf8');
  assert.match(home,/id="this-week"/);assert.match(home,/front\+urgent/);assert.match(home,/public-trust\.html/);
- const es=readFileSync(new URL('../../public/es.html',import.meta.url),'utf8');assert.match(es,/aprobación de 5 votos a 2/);assert.match(es,/enero a junio/);assert.match(es,/respond[a-z]* a todas las cartas/i);
+ const es=readFileSync(new URL('../../public/v2/es.html',import.meta.url),'utf8');assert.match(es,/aprobación de 5 votos a 2/);assert.match(es,/enero a junio/);assert.match(es,/respond[a-z]* a todas las cartas/i);
 });
