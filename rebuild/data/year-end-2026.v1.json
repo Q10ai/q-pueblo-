@@ -61,10 +61,10 @@
     {
       "id": "data-centers",
       "title": "County data-center standards are not a permit",
-      "status": "Final wording and vote not verified",
-      "reviewed": "2026-12-19",
-      "summary": "TA-26-2 concerns countywide land-use standards, not approval of an individual site.",
-      "detail": "Use the official hearing record to verify final text, action and conditions before treating any proposal as adopted.",
+      "status": "Motion to approve passed 3–0 on December 17; signed text pending review",
+      "reviewed": "2026-12-24",
+      "summary": "Pueblo County’s official meeting portal shows the TA-26-2 data-center standards motion passed, 3 yes, 0 no, 0 abstentions.",
+      "detail": "Item 5a concerns county land-use standards. The roll call is confirmed, but final signed wording, effective date and any separate site permit still require verification. This is not approval of Ecoasis or any other individual data-center site.",
       "source": "https://pueblococo.portal.civicclerk.com/event/10731/overview",
       "sourceLabel": "County hearing record"
     },
@@ -95,6 +95,59 @@
       "source": "https://puebloco.portal.civicclerk.com/event/1692/overview",
       "sourceLabel": "Official December 28 agenda",
       "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html"
+    },
+    {
+      "id": "county-revitalization",
+      "title": "County revitalization authority and early childhood agreement votes",
+      "status": "Recorded motions passed 3–0 on December 17",
+      "reviewed": "2026-12-24",
+      "summary": "The County official portal records approvals for creating the County Revitalization Authority (item 4a) and restating the Early Childhood Council designation agreement (item 3a). Each shows 3 yes votes, no opposition or abstentions.",
+      "detail": "The recorded votes do not establish signed agreements, tax-increment commitments, new appropriations or completed implementation. The county revitalization authority is separate from the City’s PURA.",
+      "source": "https://pueblococo.portal.civicclerk.com/event/10731/overview",
+      "sourceLabel": "County December 17 motions/votes",
+      "related": "https://pueblococo.portal.civicclerk.com/event/10731/files/report/8832"
+    },
+    {
+      "id": "library-account-security",
+      "title": "Library account passwords require a reset",
+      "status": "Official library security advisory; investigation ongoing",
+      "reviewed": "2026-12-24",
+      "summary": "Pueblo City-County Library District reports a network security event involving a service provider, and requires resetting online library account passwords.",
+      "detail": "The district says it has not identified evidence of compromised library systems or patron data at the time of its notice. Services remain available; reset through the official library site and contact staff for help. Holiday closure is December 24–25.",
+      "source": "https://www.pueblolibrary.org/media/171914#page=1",
+      "sourceLabel": "Library patron security notice",
+      "related": "https://www.pueblolibrary.org/"
+    },
+    {
+      "id": "public-health-budget",
+      "title": "Health department budget hearing and holiday hours",
+      "status": "Hearing notice confirmed; adopted budget not yet verified",
+      "reviewed": "2026-12-24",
+      "summary": "The Pueblo Board of Health listed a December 22 hearing for its proposed 2027 budget. The notice stated expected adoption but is not a vote record.",
+      "detail": "The department lists closure on December 24–25 and reopening December 28 at 8 a.m. Verify actual budget adoption against minutes or signed records. Use the official department site for current service availability.",
+      "source": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment",
+      "sourceLabel": "Official department notices",
+      "related": "https://county.pueblo.org/public-health-department/board-health"
+    },
+    {
+      "id": "aspen-recovery",
+      "title": "Aspen Acres recovery: separate requests, services and costs",
+      "status": "Official county historical recovery figures, not current cumulative totals",
+      "reviewed": "2026-12-24",
+      "summary": "The County recovery page reports 81 state resource requests, temporary lodging for 453 households and $321,833.63 in identified local response/recovery costs in the September 8 financial snapshot.",
+      "detail": "The site also reports $706,815.24 in state-dashboard incident deployment and travel costs. The reporting scopes can overlap. Do not add them to county costs without reconciliation or treat requests as awards. Current needs and assistance are separate from these historical counts.",
+      "source": "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance",
+      "sourceLabel": "County recovery data and assistance links"
+    },
+    {
+      "id": "county-audited-debt",
+      "title": "County financial report distinguishes capital reimbursement and operations",
+      "status": "2025 financial report with subsequent-event disclosure",
+      "reviewed": "2026-12-24",
+      "summary": "The County’s 2025 Annual Comprehensive Financial Report describes December 2026 certificates-of-participation financing as reimbursing eligible past capital costs to restore liquidity, rather than financing recurring operations.",
+      "detail": "That is the County’s management description of the financing purpose, not proof of every December transaction or a claim the debt is costless. Follow the actual subsequent-event notes, closing documents, repayment schedules and fund transfers. The report also distinguishes reserve targets from actual balances.",
+      "source": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=35",
+      "sourceLabel": "County FY2025 ACFR, printed p. 12"
     }
   ]
 }
