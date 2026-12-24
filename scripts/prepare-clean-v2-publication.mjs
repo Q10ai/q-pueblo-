@@ -672,6 +672,26 @@ projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=
 projectTacoHome({read,write});
 projectYearEndEvidence({read,write});
 projectResidentTrust({read,write});
+// Canonical metadata for the three reader-facing destinations confirmed live.
+// Keep the existing .html routes and anchors; Cloudflare already redirects them
+// to extensionless URLs. No wildcard redirect or invented organization markup.
+for(const [route,slug,title,description] of [
+ ['v2/now.html','v2/now','What’s Happening Now | Q Pueblo','Dated Pueblo government decisions, public hearings, budget records and source-linked updates.'],
+ ['v2/connect.html','v2/connect','Connect, ask and contribute | Q Pueblo','Public corrections, questions, accessibility feedback and local research leads. No automatic submission.'],
+ ['v2/public-trust.html','v2/public-trust','Public trust, disclosures and corrections | Q Pueblo','Understand evidence, corrections, privacy and unresolved ownership and funding disclosures.']
+]){
+ let page=read(route);
+ const canonical='https://qpueblo.pages.dev/'+slug;
+ const escMeta=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+ const metadata=(re,tag)=>{if(re.test(page))page=page.replace(re,tag);else page=page.replace('</head>',tag+'</head>');};
+ metadata(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i,'<link rel="canonical" href="'+canonical+'">');
+ metadata(/<meta\b[^>]*\bname=["']description["'][^>]*>/i,'<meta name="description" content="'+escMeta(description)+'">');
+ for(const [property,value] of [['og:type','website'],['og:title',title],['og:description',description],['og:url',canonical],['og:image','https://qpueblo.pages.dev/assets/pueblo-riverwalk-hero.webp']]){
+  metadata(new RegExp('<meta\\b[^>]*\\bproperty=["\']'+property+'["\'][^>]*>','i'),'<meta property="'+property+'" content="'+escMeta(value)+'">');
+ }
+ metadata(/<meta\b[^>]*\bname=["']twitter:card["'][^>]*>/i,'<meta name="twitter:card" content="summary_large_image">');
+ write(route,page);
+}
 projectSubjectArt({read,write});
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
