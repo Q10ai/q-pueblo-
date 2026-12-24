@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 627,
+  "searchEntries": 628,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "2143da022e29580574a77dd5ccf23fb429965609260419cb735ca744ecdeb86a"
+      "sha256": "1e851e91d5804c059e9951dbba529c527483d3b894d4e0a601ab42c850cebf22"
     },
     {
       "file": "v2/library.html",
-      "sha256": "0c8d597becd54fd132ff63105dd3e9db82ae24f48098f3834bd8bfe3c8a2ff93"
+      "sha256": "7b92160072700b7b588a1b19b28a804ed8f2dc72efe17be2a4e4198e88eb6a40"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -177,6 +177,10 @@
     {
       "file": "v2/public-trust.html",
       "sha256": "225b51cde21d6c7601590d21ffc04caf080aaf6ed196ef61d55114646e76bdc2"
+    },
+    {
+      "file": "v2/es.html",
+      "sha256": "b255a13563631af490b5c3fe8e26023025fc6a7ef1ff40e58bc04788dce3cfc4"
     },
     {
       "file": "v2/research/public-technology-observatory-2026-12-05.html",
