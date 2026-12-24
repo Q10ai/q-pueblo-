@@ -182,6 +182,75 @@
       "source": "https://pueblocounty.gov/public-health-department/first-death-due-rsv-2026-pueblo-county",
       "sourceLabel": "County public health notice",
       "related": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment"
+    },
+    {
+      "id": "cccap-waitlist-november",
+      "title": "Pueblo childcare aid had a 206-family waiting list on November 1",
+      "status": "November 1 state snapshot; current count not yet established",
+      "reviewed": "2026-12-24",
+      "summary": "Colorado's December budget hearing materials report 206 Pueblo County families and 309 children on the Colorado Child Care Assistance Program waiting list as of November 1, 2026. The table identifies a waitlist beginning June 1, not a freeze.",
+      "detail": "These are a dated count of listed families and children, not all unmet childcare need, a December count, or an individual eligibility decision. The county publishes application and provider guidance. Childcare access affects work and family stability; local waiting time, funded capacity and year-end counts still need verification.",
+      "source": "https://content.leg.colorado.gov/sites/default/files/FY2027-28_earhrg.pdf#page=28",
+      "sourceLabel": "Colorado Early Childhood hearing Appendix A, p. 4-A",
+      "related": "https://www.pueblocounty.gov/human-services-department/colorado-child-care-assistance-program",
+      "amounts": {
+        "families": 206,
+        "children": 309
+      }
+    },
+    {
+      "id": "state-benefits-cohorts",
+      "title": "Colorado public-benefits redesign recommendations passed 10–7",
+      "status": "Workgroup recommendation December 4; statewide implementation not complete",
+      "reviewed": "2026-12-24",
+      "summary": "A December 15 state hearing response records a 10–7 vote on the recommended transition plan; seven county representatives opposed it. HB 26-1429 calls for no more than 12 county cohorts beginning July 1, 2028.",
+      "detail": "The January 1, 2027 report is a milestone, not a change in Pueblo household eligibility. The hearing cites an estimated $30.3 million direct administrative savings for the preferred model; savings are projections, not actual reductions or local staff impacts. The final report, minority position, Pueblo cohort assignment and service-continuity arrangements remain to be verified.",
+      "source": "https://content.leg.colorado.gov/sites/default/files/FY2027-28_humhrg.pdf#page=144",
+      "sourceLabel": "December 15 DHS hearing response, questions 86–87",
+      "related": "https://leg.colorado.gov/bills/hb26-1429",
+      "amounts": {
+        "votesFor": 10,
+        "votesAgainst": 7,
+        "maxCohorts": 12,
+        "estimatedDirectAdministrativeSavings": 30300000
+      }
+    },
+    {
+      "id": "medicaid-appeals-staffing",
+      "title": "State budget committee approved an alternative Medicaid appeals staffing recommendation",
+      "status": "Committee motion passed December 17, 5–1; implementation unverified",
+      "reviewed": "2026-12-24",
+      "summary": "The official Joint Budget Committee vote reports approval of an alternative interim staffing recommendation for long-term home health appeal backlogs and Medicaid benefits appeals.",
+      "detail": "The underlying staff materials describe a backlog and proposed changes to hearing capacity. The vote does not establish the alternative's exact appropriation, hiring, reduced delays or a Pueblo case outcome. People with a benefits decision should use the official appeals instructions on their own notice and seek timely assistance rather than wait for the staffing change.",
+      "source": "https://leg.colorado.gov/committee_meeting_hearing_items/31677/votes",
+      "sourceLabel": "Colorado JBC December 17 recorded vote",
+      "related": "https://www.healthfirstcolorado.gov/benefits-services/appeals/",
+      "amounts": {
+        "votesFor": 5,
+        "votesAgainst": 1
+      }
+    },
+    {
+      "id": "clerk-2027-fees",
+      "title": "County Clerk and Recorder announces January 1 fee changes",
+      "status": "Official December 23 notice; effective January 1, 2027",
+      "reviewed": "2026-12-24",
+      "summary": "The county lists $7 per hour or $30 per day for recording public-access subscriptions, $15 per notary stamp, $40 for motor vehicle VIN inspections, and changes to other recording, election and vehicle fees.",
+      "detail": "The notice is not the full fee schedule; subscription fees are not equivalent to a charge for every public record request. A separate optional $5 wildlife collision prevention fee is listed as something residents may decline. Consult the official notice for the applicable service, and distinguish state charges, county fees and optional charges.",
+      "source": "https://pueblocounty.gov/clerk-and-recorder-department/2027-clerk-and-recorder-notice-fee-changes",
+      "sourceLabel": "County Clerk December 23 fee notice",
+      "related": "https://www.pueblocounty.gov/clerk-and-recorder-department/fee-schedule"
+    },
+    {
+      "id": "clerk-2027-hours",
+      "title": "County Clerk’s recording counter and monthly training hours change in 2027",
+      "status": "Official December 23 hours notice",
+      "reviewed": "2026-12-24",
+      "summary": "The recording counter's regular weekday hours are 8 a.m.–4:30 p.m., with a 1–2 p.m. lunch closure. All Clerk and Recorder locations close at 1 p.m. on the third Wednesday of each month for training; January 20 is the first listed date.",
+      "detail": "The motor vehicle drive-through has its own weekday and Saturday schedule. County holidays and temporary closures still apply; check the posted notice before traveling.",
+      "source": "https://pueblocounty.gov/clerk-and-recorder-department/2027-hours-operation-training-closure-notice",
+      "sourceLabel": "County Clerk 2027 hours and training dates",
+      "related": "https://pueblocounty.gov/clerk-and-recorder/clerk-and-recorder-home"
     }
   ]
 }
