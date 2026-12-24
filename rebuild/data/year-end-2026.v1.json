@@ -135,9 +135,10 @@
       "status": "Official county historical recovery figures, not current cumulative totals",
       "reviewed": "2026-12-24",
       "summary": "The County recovery page reports 81 state resource requests, temporary lodging for 453 households and $321,833.63 in identified local response/recovery costs in the September 8 financial snapshot.",
-      "detail": "The site also reports $706,815.24 in state-dashboard incident deployment and travel costs. The reporting scopes can overlap. Do not add them to county costs without reconciliation or treat requests as awards. Current needs and assistance are separate from these historical counts.",
+      "detail": "The site also reports $706,815.24 in state-dashboard incident deployment and travel costs. The reporting scopes can overlap. Do not add them to county costs without reconciliation or treat requests as awards. Current needs and assistance are separate from these historical counts. United Way’s separate rapid relief application window ends February 8, 2027, at 11:59 p.m.; prior AART intake does not substitute for applying to these opportunities. Household and utility applications and small-business grants have distinct review rules. Check the provider page for eligibility and current availability.",
       "source": "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance",
-      "sourceLabel": "County recovery data and assistance links"
+      "sourceLabel": "County recovery data and assistance links",
+      "related": "https://www.unitedwaysoco.org/emergencyinfo"
     },
     {
       "id": "county-audited-debt",
@@ -148,6 +149,39 @@
       "detail": "That is the County’s management description of the financing purpose, not proof of every December transaction or a claim the debt is costless. Follow the actual subsequent-event notes, closing documents, repayment schedules and fund transfers. The report also distinguishes reserve targets from actual balances.",
       "source": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=35",
       "sourceLabel": "County FY2025 ACFR, printed p. 12"
+    },
+    {
+      "id": "us50-resurfacing",
+      "title": "CDOT reports US 50 resurfacing completed west of Pueblo",
+      "status": "CDOT completion announcement December 15",
+      "reviewed": "2026-12-24",
+      "summary": "The state transportation agency reports resurfacing, bridge and guardrail work complete on approximately 13 miles between the Fremont-Pueblo county line and Purcell Boulevard in Pueblo West.",
+      "detail": "The CDOT project page lists a $12.3 million construction cost. It is a project figure, not a verified final invoice or an estimate for the separate I-25/US 50B interchange.",
+      "source": "https://www.codot.gov/news/2026/december2026news/resurfacing-project-complete-on-us50-west-of-pueblo",
+      "sourceLabel": "CDOT December 15 completion release",
+      "related": "https://www.codot.gov/projects/archives/us50resurfacingpueblo"
+    },
+    {
+      "id": "psps-watch",
+      "title": "Black Hills wildfire-related shutoff watch was canceled December 21",
+      "status": "Historical utility notice, not a current outage map",
+      "reviewed": "2026-12-24",
+      "summary": "The utility reported canceling its Cañon City, Florence and Penrose preventive shutoff watch at 4 p.m. Mountain time on December 21.",
+      "detail": "The earlier watch identified about 680 potentially affected customers in those areas, not 680 actual outages or a Pueblo household count. This correction replaces the reported December 22 cancellation date; use the utility’s current outage map for present conditions.",
+      "source": "https://www.blackhillsenergy.com/safety/wildfire-safety-and-prevention/emergency-public-safety-power-shutoff/emergency-public-safety",
+      "sourceLabel": "Black Hills event update",
+      "related": "https://blackhillsenergy.com/outages"
+    },
+    {
+      "id": "rsv-public-health",
+      "title": "County respiratory health notice is not a dated December event",
+      "status": "Historical institutional notice; exact event date not supplied",
+      "reviewed": "2026-12-24",
+      "summary": "Pueblo public health reported its first pediatric RSV death of 2026. The notice does not identify the date of that death; do not treat a changed directory date as a new December case.",
+      "detail": "For current prevention, eligibility and clinical guidance, consult the health department or a healthcare professional. No personal information or new case count is inferred.",
+      "source": "https://pueblocounty.gov/public-health-department/first-death-due-rsv-2026-pueblo-county",
+      "sourceLabel": "County public health notice",
+      "related": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment"
     }
   ]
 }
