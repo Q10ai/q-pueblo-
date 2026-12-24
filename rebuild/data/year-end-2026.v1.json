@@ -1,12 +1,100 @@
 {
-  "edition": "2026-12-20",
+  "edition": "2026-12-24",
   "records": [
-    {"id":"county-budget","title":"Pueblo County adopted its 2027 budget","status":"Adopted budget","reviewed":"2026-12-16","summary":"The adopted General Fund budgets $124,323,083 in revenue and $122,073,993 in spending, a projected surplus of $2,249,090.","detail":"These are budget figures, not actual cash or spending. The October proposal and December hearing draft below are historical comparisons, not the adopted totals.","source":"https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%202027%20Adopted%20Budget.pdf#page=28","sourceLabel":"Adopted county budget, p. 28","amounts":{"revenue":124323083,"spending":122073993,"projectedSurplus":2249090}},
-    {"id":"street-fee","title":"City street repair fee stays off for 12 billing months","status":"Enacted","reviewed":"2026-12-16","summary":"Pueblo extended the suspension of the monthly street repair fee starting with January 2027 utility billing.","detail":"The fee was already suspended during 2026. This keeps one charge off the bill; it does not guarantee that the whole bill goes down.","source":"https://puebloco.portal.civicclerk.com/event/1680/files/report/20464","sourceLabel":"City Ordinance 11329"},
-    {"id":"sales-tax","title":"Two separate sales-tax changes take effect January 1","status":"Listed by Colorado Department of Revenue","reviewed":"2026-12-16","summary":"The City of Pueblo component is 3.867%. The separate Front Range Passenger Rail district tax is 0.333% in covered jurisdictions.","detail":"Neither is a combined sales-tax rate. The rail district does not cover all of Pueblo County. Check the applicable address and exemptions.","source":"https://tax.colorado.gov/sales-tax-rate-changes","sourceLabel":"Colorado sales-tax rate changes"},
-    {"id":"falcon","title":"Mayor signed the Project Falcon veto","status":"Veto documented; no override verified in this review","reviewed":"2026-12-18","summary":"City Ordinance 11335 records signed disapproval on December 16, 2026.","detail":"The earlier council action concerned a memorandum of understanding. A veto is not evidence of a funding payment or cancellation of the entire project. Airport hangars and Airport West Annexation R1 are separate decisions.","source":"https://puebloco.portal.civicclerk.com/event/1680/files/report/20474#page=5","sourceLabel":"City Ordinance 11335, signed disapproval"},
-    {"id":"airport","title":"Airport airline bids are not a new service award","status":"Proposal comparison","reviewed":"2026-12-19","summary":"The City published six Essential Air Service proposals. The existing federal order names Denver Air Connection through March 31, 2027.","detail":"The proposals are not bookable schedules; this review did not verify a new award.","source":"https://downloads.regulations.gov/DOT-OST-1999-6589-0206/attachment_1.pdf","sourceLabel":"Existing federal service order","related":"https://www.pueblo.us/m/newsflash/Home/Detail/5051"},
-    {"id":"data-centers","title":"County data-center standards are not a permit","status":"Final wording and vote not verified","reviewed":"2026-12-19","summary":"TA-26-2 concerns countywide land-use standards, not approval of an individual site.","detail":"Use the official hearing record to verify final text, action and conditions before treating any proposal as adopted.","source":"https://pueblococo.portal.civicclerk.com/event/10731/overview","sourceLabel":"County hearing record"},
-    {"id":"pura","title":"PURA expenses and the downtown district balance are different measures","status":"FY2025 audited figures","reviewed":"2026-12-20","summary":"PURA recorded $26,713,450 in authority-wide FY2025 expenses. The $824,226 was the Expanded Downtown District’s restricted project fund balance at December 31, 2025.","detail":"The first figure is accrual-basis expenses, including Convention Center activities. The second is one district’s restricted fund balance, not PURA-wide cash or a measure of solvency. These figures are separate from the Black Hills rate request.","source":"https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf#page=17","sourceLabel":"Audited statement of activities, printed p. 5","related":"https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf#page=58","amounts":{"governmentalExpenses":19905000,"conventionCenterExpenses":6808450,"authorityExpenses":26713450,"restrictedDistrictBalance":824226}}
+    {
+      "id": "county-budget",
+      "title": "Pueblo County adopted its 2027 budget",
+      "status": "Adopted budget",
+      "reviewed": "2026-12-16",
+      "summary": "The adopted General Fund budgets $124,323,083 in revenue and $122,073,993 in spending, a projected surplus of $2,249,090.",
+      "detail": "These are budget figures, not actual cash or spending. The October proposal and December hearing draft below are historical comparisons, not the adopted totals.",
+      "source": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%202027%20Adopted%20Budget.pdf#page=28",
+      "sourceLabel": "Adopted county budget, p. 28",
+      "amounts": {
+        "revenue": 124323083,
+        "spending": 122073993,
+        "projectedSurplus": 2249090
+      }
+    },
+    {
+      "id": "street-fee",
+      "title": "City street repair fee stays off for 12 billing months",
+      "status": "Enacted",
+      "reviewed": "2026-12-16",
+      "summary": "Pueblo extended the suspension of the monthly street repair fee starting with January 2027 utility billing.",
+      "detail": "The fee was already suspended during 2026. This keeps one charge off the bill; it does not guarantee that the whole bill goes down.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1680/files/report/20464",
+      "sourceLabel": "City Ordinance 11329"
+    },
+    {
+      "id": "sales-tax",
+      "title": "Two separate sales-tax changes take effect January 1",
+      "status": "Listed by Colorado Department of Revenue",
+      "reviewed": "2026-12-16",
+      "summary": "The City of Pueblo component is 3.867%. The separate Front Range Passenger Rail district tax is 0.333% in covered jurisdictions.",
+      "detail": "Neither is a combined sales-tax rate. The rail district does not cover all of Pueblo County. Check the applicable address and exemptions.",
+      "source": "https://tax.colorado.gov/sales-tax-rate-changes",
+      "sourceLabel": "Colorado sales-tax rate changes"
+    },
+    {
+      "id": "falcon",
+      "title": "Mayor signed the Project Falcon veto",
+      "status": "Signed veto; December 28 final-presentation item S1 pending",
+      "reviewed": "2026-12-24",
+      "summary": "City Ordinance 11335 records signed disapproval on December 16, 2026.",
+      "detail": "Ordinance 11335 and the MOU are listed again for December 28. No override, executed agreement, appropriation or payment verified. Airport lease and annexation actions are separate.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1680/files/report/20474#page=5",
+      "sourceLabel": "City Ordinance 11335, signed disapproval",
+      "related": "https://puebloco.portal.civicclerk.com/event/1692/overview"
+    },
+    {
+      "id": "airport",
+      "title": "Airport airline bids are not a new service award",
+      "status": "Proposal comparison",
+      "reviewed": "2026-12-19",
+      "summary": "The City published six Essential Air Service proposals. The existing federal order names Denver Air Connection through March 31, 2027.",
+      "detail": "The proposals are not bookable schedules; this review did not verify a new award.",
+      "source": "https://downloads.regulations.gov/DOT-OST-1999-6589-0206/attachment_1.pdf",
+      "sourceLabel": "Existing federal service order",
+      "related": "https://www.pueblo.us/m/newsflash/Home/Detail/5051"
+    },
+    {
+      "id": "data-centers",
+      "title": "County data-center standards are not a permit",
+      "status": "Final wording and vote not verified",
+      "reviewed": "2026-12-19",
+      "summary": "TA-26-2 concerns countywide land-use standards, not approval of an individual site.",
+      "detail": "Use the official hearing record to verify final text, action and conditions before treating any proposal as adopted.",
+      "source": "https://pueblococo.portal.civicclerk.com/event/10731/overview",
+      "sourceLabel": "County hearing record"
+    },
+    {
+      "id": "pura",
+      "title": "PURA expenses and the downtown district balance are different measures",
+      "status": "FY2025 audited figures",
+      "reviewed": "2026-12-20",
+      "summary": "PURA recorded $26,713,450 in authority-wide FY2025 expenses. The $824,226 was the Expanded Downtown District’s restricted project fund balance at December 31, 2025.",
+      "detail": "The first figure is accrual-basis expenses, including Convention Center activities. The second is one district’s restricted fund balance, not PURA-wide cash or a measure of solvency. These figures are separate from the Black Hills rate request.",
+      "source": "https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf#page=17",
+      "sourceLabel": "Audited statement of activities, printed p. 5",
+      "related": "https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf#page=58",
+      "amounts": {
+        "governmentalExpenses": 19905000,
+        "conventionCenterExpenses": 6808450,
+        "authorityExpenses": 26713450,
+        "restrictedDistrictBalance": 824226
+      }
+    },
+    {
+      "id": "dec28-council",
+      "title": "December 28 council agenda is now available",
+      "status": "36 decision items listed; votes pending",
+      "reviewed": "2026-12-24",
+      "summary": "The official agenda lists Falcon, RISE, two speed-camera permits, road construction, airport rules, youth programming and other decisions. The meeting has not occurred.",
+      "detail": "The complete pre-meeting research includes all 36 numbered items and links to original agenda documents. A proposal, first reading or final presentation does not establish a completed project, signed contract or payment.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/overview",
+      "sourceLabel": "Official December 28 agenda",
+      "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html"
+    }
   ]
 }

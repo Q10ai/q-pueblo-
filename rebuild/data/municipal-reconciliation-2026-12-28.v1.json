@@ -1,0 +1,341 @@
+{
+  "schema": "qp.municipal-reconciliation.v0.2",
+  "asOf": "2026-12-24",
+  "jurisdiction": "City of Pueblo, Colorado",
+  "agenda_url": "https://puebloco.portal.civicclerk.com/event/1692/overview",
+  "count": 36,
+  "records": [
+    {
+      "item": "M1",
+      "topic": "Election records",
+      "proposal": "Accept the November 3, 2026 special municipal election canvass.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20409",
+      "boundary": "Verify certified totals; the resolution is acceptance of the record, not a new election."
+    },
+    {
+      "item": "M2",
+      "topic": "Elmwood golf course",
+      "proposal": "Cart-path concrete project 26-067: proposed $60,827 contract and $8,500 contingency.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20277",
+      "boundary": "Contingency is separate; maximum described envelope $69,327 if used. Not payment.",
+      "proposed_amount_usd": 60827
+    },
+    {
+      "item": "M3",
+      "topic": "Deputy mayor",
+      "proposal": "Proposed confirmation of Andrew Hayes as deputy mayor.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20492",
+      "boundary": "Read charter authority, delegated duties, succession and compensation separately."
+    },
+    {
+      "item": "M4",
+      "topic": "Streetscape committee",
+      "proposal": "Proposed appointment to the Streetscape Advisory Committee for a term ending November 1, 2027.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20398",
+      "boundary": "Confirm final vote and appointment."
+    },
+    {
+      "item": "M5",
+      "topic": "Riverwalk foundation board",
+      "proposal": "Proposed appointment to a term ending December 31, 2029.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20400",
+      "boundary": "Separate foundation board role from city spending authority."
+    },
+    {
+      "item": "M6",
+      "topic": "Human Relations Commission",
+      "proposal": "Proposed appointments/reappointments for terms ending December 31, 2029.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20399",
+      "boundary": "Confirm membership and term after the vote."
+    },
+    {
+      "item": "M7",
+      "topic": "Homeless Commission",
+      "proposal": "Proposed appointment to a community business leader seat, term ending September 30, 2028.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20401",
+      "boundary": "Appointment is not a housing or service award."
+    },
+    {
+      "item": "M8",
+      "topic": "Youth representation",
+      "proposal": "Proposed youth appointment to the Human Relations Commission, through December 31, 2027.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20446",
+      "boundary": "Preserve youth privacy; review the official decision if adopted."
+    },
+    {
+      "item": "M9",
+      "topic": "YMCA event permit",
+      "proposal": "Proposed revocable road-use permit for the 2027 Hot Chocolate 5K event.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20403",
+      "boundary": "Verify traffic management and final permit conditions."
+    },
+    {
+      "item": "M10",
+      "topic": "Automated speed enforcement",
+      "proposal": "One proposed camera permit, Constitution Road at MacAlester Road, Obvio, Inc.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20411",
+      "boundary": "Separate permit from contract, installation, citation, privacy and measured safety outcomes."
+    },
+    {
+      "item": "M11",
+      "topic": "Automated speed enforcement",
+      "proposal": "A second proposed camera permit, Bonforte Boulevard and Liberty Lane, Obvio, Inc.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20413",
+      "boundary": "Do not treat two permit requests as the total citywide network."
+    },
+    {
+      "item": "M12",
+      "topic": "Airport appeals",
+      "proposal": "Proposed amendment to the airport advisory committee’s role in appeals under airport minimum standards.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20439",
+      "boundary": "Separate committee recommendation, appeal rights and city decision."
+    },
+    {
+      "item": "M13",
+      "topic": "RISE Pueblo",
+      "proposal": "Proposed authority to apply for HUD Section 108 loan guarantee assistance up to $4,406,000 for phase one.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20441",
+      "boundary": "Application authority is not an award, executed debt, disbursement or completed property rehabilitation.",
+      "proposed_amount_usd": 4406000
+    },
+    {
+      "item": "N1",
+      "topic": "EV charging grant",
+      "proposal": "First reading: proposed extension of Charge Ahead Colorado grant availability to October 31, 2027.",
+      "agenda_stage": "first-reading",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20268",
+      "boundary": "An extension is not additional funding unless the agreement says so."
+    },
+    {
+      "item": "N2",
+      "topic": "Fire preparedness",
+      "proposal": "First reading: proposed agreement with Colorado’s Division of Fire Prevention and Control on fire/wildfire coordination and response.",
+      "agenda_stage": "first-reading",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20443",
+      "boundary": "Separate coordination agreement from staffing and emergency response capacity."
+    },
+    {
+      "item": "N3",
+      "topic": "EV charging and parking",
+      "proposal": "First reading: proposed zoning and parking amendments for electric vehicle charging.",
+      "agenda_stage": "first-reading",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20463",
+      "boundary": "Background paper listed; verify final ordinance and effects on parking/access."
+    },
+    {
+      "item": "N4",
+      "topic": "Boathouse Place",
+      "proposal": "First reading: proposal to rename North Mechanic Street to Boathouse Place.",
+      "agenda_stage": "first-reading",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20473",
+      "boundary": "Address updates, mapping and emergency dispatch need coordination if adopted."
+    },
+    {
+      "item": "N5",
+      "topic": "Traffic rules",
+      "proposal": "First reading: proposed adoption of Colorado Model Traffic Code 2024 revision 1.0 changes.",
+      "agenda_stage": "first-reading",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20483",
+      "boundary": "Background paper listed; verify exact effective text before advising motorists."
+    },
+    {
+      "item": "N6",
+      "topic": "Fifth-day youth programming",
+      "proposal": "First reading: proposed 2027 Boys & Girls Clubs of Pueblo operating agreement for $50,000.",
+      "agenda_stage": "first-reading",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20487",
+      "boundary": "Not an executed award or payment; evaluate service access and reporting.",
+      "proposed_amount_usd": 50000
+    },
+    {
+      "item": "N7",
+      "topic": "Roofing litigation settlement",
+      "proposal": "First reading: proposed settlement and mutual release in case 2026CV030823.",
+      "agenda_stage": "first-reading",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20491",
+      "boundary": "Settlement proposal is not adjudication of allegations or an executed release."
+    },
+    {
+      "item": "Q1",
+      "topic": "Sun Mountain Boulevard",
+      "proposal": "Proposed project 26-009 road construction award of $4,671,007.30 to Tony J Beltramo & Sons, Inc., with $700,000 contingency.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20178",
+      "boundary": "Total envelope $5,371,007.30 if contingency used; distinguish funding source, award, work and payment.",
+      "proposed_amount_usd": 4671007.3
+    },
+    {
+      "item": "Q2",
+      "topic": "Veterans service event",
+      "proposal": "Proposed $1,500 council contingency sponsorship of Mt Carmel Veterans Service Center for a January 15, 2027 fundraiser.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20479",
+      "boundary": "Proposed expenditure from 2026 General Fund contingencies; no disbursement verified.",
+      "proposed_amount_usd": 1500
+    },
+    {
+      "item": "Q3",
+      "topic": "East Side Child Care Center",
+      "proposal": "Proposed $300 council contingency sponsorship of the December 17, 2026 Christmas party, after the event.",
+      "agenda_stage": "resolution",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20484",
+      "boundary": "Check eligibility and payment chronology; no misconduct inferred.",
+      "proposed_amount_usd": 300
+    },
+    {
+      "item": "R1",
+      "topic": "3200 8th Avenue rezoning",
+      "proposal": "Proposed rezoning of 24.812 acres from R-1 single-family residential to R-6 multiple-residential and commercial.",
+      "agenda_stage": "quasi-judicial hearing",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20421",
+      "boundary": "A zoning decision does not itself approve a subdivision, building permit or specific development."
+    },
+    {
+      "item": "S1",
+      "topic": "Project Falcon",
+      "proposal": "Ordinance 11335 and the MOU return to council as final-presentation business. The December 16 mayoral disapproval is documented in the prior record.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20476",
+      "boundary": "No override or executed MOU verified as of December 24. Check exact motion and voting threshold against the governing record."
+    },
+    {
+      "item": "S2",
+      "topic": "Pueblo Depot sublease",
+      "proposal": "Proposed first sublease amendment concerning common-area maintenance charges.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20415",
+      "boundary": "Review charges, allocated cost, term and signed agreement."
+    },
+    {
+      "item": "S3",
+      "topic": "Airport hangar lease",
+      "proposal": "Proposed new ground lease for 313 Skyway Street, replacing the prior lease approved by Resolution 10647.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20417",
+      "boundary": "Individual lease separate from airport-wide rules and Project Falcon."
+    },
+    {
+      "item": "S4",
+      "topic": "Steel City Industrial Park deed",
+      "proposal": "Proposed acceptance of a general warranty deed for Parcel A from Southgate Properties, LLC.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20418",
+      "boundary": "Deed authorization is not recorded conveyance; verify title, conditions, valuation and recording."
+    },
+    {
+      "item": "S5",
+      "topic": "Airport operations",
+      "proposal": "Proposed airport management and operating rules, including penalties.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20423",
+      "boundary": "Review operative text, notice, appeal process and final adoption."
+    },
+    {
+      "item": "S6",
+      "topic": "Damaged aircraft",
+      "proposal": "Proposed municipal code change addressing damaged or disabled aircraft and penalties.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20425",
+      "boundary": "Verify exact text and effective date."
+    },
+    {
+      "item": "S7",
+      "topic": "Airport charges",
+      "proposal": "Proposed new schedule of rates, charges and penalties replacing Ordinance 10811.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20427",
+      "boundary": "Compare old and proposed rates and actual implementation dates."
+    },
+    {
+      "item": "S8",
+      "topic": "Airport minimum standards",
+      "proposal": "Proposed standards for commercial aviation activity and repeal of earlier standards.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20429",
+      "boundary": "Review eligibility, appeals, FAA obligations and final version separately."
+    },
+    {
+      "item": "S9",
+      "topic": "Airport badge and key fees",
+      "proposal": "Proposed municipal code amendment on airport access fees.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20431",
+      "boundary": "Distinguish fees from enforcement and other airport charges."
+    },
+    {
+      "item": "S10",
+      "topic": "HVAC vehicle equipment",
+      "proposal": "Proposed $10,000 budget transfer to a capital improvement project for HVAC van equipment.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20433",
+      "boundary": "A transfer moves budget authority; it is not new money or actual spending.",
+      "proposed_amount_usd": 10000
+    },
+    {
+      "item": "S11",
+      "topic": "Southern Colorado Building Department",
+      "proposal": "Proposed first amendment to the shared building department agreement involving Pueblo, Boone, La Junta and Rockvale.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20435",
+      "boundary": "Track duties, revenue, service coverage and each jurisdiction’s authorization."
+    },
+    {
+      "item": "S12",
+      "topic": "Big R lease",
+      "proposal": "Proposed first amendment to the April 27, 2026 city lease with Big R Holdings.",
+      "agenda_stage": "final-presentation",
+      "decision_status": "scheduled; not voted as of 2026-12-24",
+      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20437",
+      "boundary": "Compare amendment, original lease, obligations and signed text; do not conflate with Falcon."
+    }
+  ],
+  "state_boundary": "Pre-meeting; no future vote or disbursement inferred. Original document links observed in official agenda; all underlying attachments not independently read."
+}

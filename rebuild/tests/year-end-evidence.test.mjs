@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {edition,validateEvidence,projectYearEndEvidence} from '../../scripts/project-year-end-evidence.mjs';
 test('year-end provenance rejects duplicates, future dates, unsafe links and financial drift',()=>{
  validateEvidence(edition);
- for(const change of [r=>r.records.push(r.records[0]),r=>r.records[0].reviewed='2027-01-01',r=>r.records[0].reviewed='2026-02-30',r=>r.records[0].source='javascript:alert(1)',r=>r.records[0].amounts.projectedSurplus++,r=>r.records.at(-1).summary='PURA recorded $824,226 in cash.']){
+ for(const change of [r=>r.records.push(r.records[0]),r=>r.records[0].reviewed='2027-01-01',r=>r.records[0].reviewed='2026-02-30',r=>r.records[0].source='javascript:alert(1)',r=>r.records[0].amounts.projectedSurplus++,r=>r.records.find(x=>x.id==='pura').summary='PURA recorded $824,226 in cash.']){
   const copy=structuredClone(edition);change(copy);assert.throws(()=>validateEvidence(copy));
  }
 });
