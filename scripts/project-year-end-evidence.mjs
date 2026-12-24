@@ -34,6 +34,14 @@ export function projectYearEndEvidence({read,write}){
  place('pueblo-boulevard-pura-repayment.html',block('PURA financial context',card(rec('pura'),true)+'<p><a href="/follow-money.html#year-end-evidence">Back to public money</a></p>'));
  place('v2/research/county-budget-recovery-2026.html',block('Read the adopted budget first',card(rec('county-budget'),true)));
  place('v2/kos/money.html',block('Current budget and audit figures',[rec('county-budget'),rec('pura')].map(r=>card(r)).join('')));
+ // Dated amendments do not replace the original paper or its archived downloads.
+ const amendments=[
+  ['v2/research/cccap-pueblo-2026-11-30.html',['cccap-waitlist-november','state-benefits-cohorts']],
+  ['v2/research/regional-service-continuity-2026-12-01.html',['cccap-waitlist-november','state-benefits-cohorts','medicaid-appeals-staffing']],
+  ['v2/research/pediatric-medicaid-continuity-2026-12-01.html',['state-benefits-cohorts','medicaid-appeals-staffing']],
+  ['v2/records-access.html',['clerk-2027-fees','clerk-2027-hours']]
+ ];
+ for(const [route,ids] of amendments) place(route,block('December 24 research update','<p>New source evidence follows. The original dated paper and downloads are preserved below.</p>'+ids.map(id=>card(rec(id),true)).join('')+'<p><a href="/v2/now.html#year-end-evidence">All year-end updates</a></p>'));
  const file='v2/library-index.v1.json', library=JSON.parse(read(file));
  for(const r of edition.records){
   const url=(r.id==='pura'?'/follow-money.html':'/v2/now.html')+'#ye-'+r.id;
