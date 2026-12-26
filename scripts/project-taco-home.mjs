@@ -36,7 +36,12 @@ export function projectTacoHome({read,write}){
   html=html.replace(intro,(_,lead,copy,end)=>lead.replace('Get to Know Pueblo','Welcome to Q Pueblo')+'<p class="ke-welcome-lead">Understand local decisions, find practical help, and explore the public records behind Pueblo’s stories.</p><details class="ke-welcome-background"><summary>About Q Pueblo</summary>'+copy.replace('Welcome to Q Pueblo. ','')+'</details>'+end);
   const where=/<section\b[^>]*\bid="falcon-20261218"[^>]*>/;
   assert.match(html,where);html=html.replace(where,m=>slot+m);
-  // Keep the urgent phone routes first, then the existing research search, before the large welcome illustration and archive panels.\n  const help=html.match(/<nav\\b[^>]*id="help-first"[^>]*>[\\s\\S]*?<\\/nav>/);\n  assert(help,'Emergency-first navigation is required');\n  const search="<section class=\"wrap ke-front ke-front-search\" aria-label=\"Search local research\"><form class=\"ke-search-form\" action=\"/v2/library.html\" method=\"get\" role=\"search\"><label for=\"ke-front-q\">Search published Q Pueblo research</label><div><input id=\"ke-front-q\" name=\"q\" type=\"search\" maxlength=\"180\" placeholder=\"Ask about a local issue, service or decision\"><button type=\"submit\">Find research</button></div></form></section>";\n  html=html.replace(help[0],help[0]+search);\n  const before=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  // Keep the urgent calls first and the existing research search above the welcome illustration.
+  const help=html.match(/<nav\b[^>]*id="help-first"[^>]*>[\s\S]*?<\/nav>/);
+  assert(help,'Emergency-first navigation is required');
+  const search="<section class=\"wrap ke-front ke-front-search\" aria-label=\"Search local research\"><form class=\"ke-search-form\" action=\"/v2/library.html\" method=\"get\" role=\"search\"><label for=\"ke-front-q\">Search published Q Pueblo research</label><div><input id=\"ke-front-q\" name=\"q\" type=\"search\" maxlength=\"180\" placeholder=\"Ask about a local issue, service or decision\"><button type=\"submit\">Find research</button></div></form></section>";
+  html=html.replace(help[0],()=>help[0]+search);
+  const before=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   const output=[];
   for(const [label,art,keys] of groups){
    let panel=keys.includes('explore')?jump:'';
