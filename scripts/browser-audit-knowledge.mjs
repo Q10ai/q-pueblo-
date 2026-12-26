@@ -406,5 +406,26 @@ try{
  assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Compact Ask overflow '+width);
  await cc.close();reports.push({width,compressedAsk:true,currentOverview:true});
  }
+ // Resident-first routes are static and must remain useful even without script.
+ for(const width of [320,390,768,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false}), hp=await ctx.newPage();
+  await hp.goto(base+'/',{waitUntil:'domcontentloaded'});
+  assert(await hp.locator('#help-first a[href="tel:911"]').isVisible(),'Emergency call on home');
+  await hp.goto(base+'/v2/community-resources.html',{waitUntil:'domcontentloaded'});
+  for(const phone of ['911','988','211'])assert(await hp.locator('#urgent-help a[href="tel:'+phone+'"]').isVisible(),'Help without script: '+phone);
+  assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Help page overflow '+width);
+  await hp.locator('#needs a[href="#housing"]').first().click();
+  assert(await hp.locator('#housing').isVisible(),'Shelter path works offline');
+  assert(await hp.locator('#es-help').isVisible(),'Spanish quick guide is static');
+  await ctx.close();reports.push({width,helpFirst:true,offlineDirectory:true});
+ }
+ const hc=await browser.newContext({viewport:{width:390,height:850}}),hp=await hc.newPage();
+ await hp.goto(base+'/v2/community-resources.html',{waitUntil:'domcontentloaded'});
+ await hp.locator('#resource-search').fill('naloxone');
+ assert(await hp.locator('#addiction').isVisible(),'Search returns recovery category');
+ await hp.locator('#needs a[href="#food"]').first().click();
+ assert.equal(await hp.locator('#resource-search').inputValue(),'','Category navigation clears incompatible filter');
+ assert(await hp.locator('#food').isVisible());
+ await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}

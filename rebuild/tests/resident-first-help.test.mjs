@@ -1,0 +1,35 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {projectHomepage} from '../../scripts/project-homepage.mjs';
+const read=p=>fs.readFileSync('public/'+p,'utf8');const json=p=>JSON.parse(read(p));
+const root='v2/',html=read(root+'community-resources.html'),legacy=json(root+'data/community-resources-2026-12-01.json'),current=json(root+'data/community-resources-2026-12-26.json');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+test('All 72 historical identities and 18 service categories preserved with seven added referrals',()=>{
+ assert.equal(legacy.records.length,72);assert.equal(current.records.length,79);assert.equal(current.categories.length,18);assert.equal(new Set(current.records.map(r=>r.id)).size,79);
+ for(const r of legacy.records)assert(current.records.some(n=>n.id===r.id&&n.url===r.url));
+ for(const r of current.records){assert.equal(r.availability,'not_verified');assert.equal(r.directConfirmation,false);assert.equal(r.capacity,null);assert.equal(r.hours,null);assert(html.includes(r.url.replaceAll('&','&amp;')));assert(r.cost&&r.medicaid&&r.uninsured&&r.walkIns);}
+});
+test('Immediate contacts and 21 need links before service search and research',()=>{
+ for(const tel of ['911','988','211','7199248413','8007997233','8002221222'])assert(html.includes('href="tel:'+tel+'"'));
+ assert(html.indexOf('id="urgent-help"')<html.indexOf('id="needs"'));assert(html.indexOf('id="needs"')<html.indexOf('id="resource-search"'));
+ assert(html.indexOf('id="research-and-money"')>html.indexOf('id="disaster"'));assert(html.indexOf('id="service-continuity"')>html.indexOf('id="disaster"'));
+ for(const route of current.needsNavigation)assert(html.includes('href="#'+route.category+'">'+route.label.replaceAll('&','&amp;')+'</a>'));
+ assert.equal(current.needsNavigation.length,21);
+});
+test('All local directory fragment links exist; twenty topics inherit actual research, not twenty paper claims',()=>{
+ assert.equal(ids.length,new Set(ids).size);
+ for(const m of html.matchAll(/href="#([^"]+)"/g))assert(ids.includes(m[1]),m[1]);
+ const paper=read(root+'research/regional-service-continuity-2026-12-01.html');
+ for(const m of html.matchAll(/href="\/v2\/research\/regional-service-continuity-2026-12-01.html#([^"]+)"/g))assert(paper.includes('id="'+m[1]+'"'),m[1]);
+ assert.equal(ids.filter(i=>/^qp-r\d\d$/.test(i)).length,20);
+ assert(html.includes('do not establish 20 independently completed papers'));
+ assert(html.includes('lang="es"'));assert(html.includes('No account or personal questionnaire'));
+});
+test('Homepage projection preserves help-first and original 26 topic identities',()=>{
+ const projected=projectHomepage(read(root+'index.html'),json(root+'entry-stories.v1.json').entries,json(root+'now-2027.json').items);
+ assert(projected.html.indexOf('id="help-first"')<projected.html.indexOf('class="hero"'));assert.equal(Object.keys(projected.keywords.entries).length,26);
+ assert(projected.html.includes('/v2/community-resources.html#needs'));assert(projected.html.includes('/v2/community-help.css'));
+});
+test('No client networking or persistence in help search; CSS provides low-width and print rules',()=>{
+ assert(!/fetch\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/.test(read(root+'community-resource-search.js')));
+ assert(read(root+'community-help.css').includes('@media print'));assert(read(root+'community-help.css').includes('min-height:44px'));
+});
