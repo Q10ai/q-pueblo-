@@ -104,7 +104,7 @@
     },
     {
       "file": "v2/read/subject-media.html",
-      "sha256": "806d03e32d08039dfdf3133199775a08201cc15b108d95d7ace64232d0f14341"
+      "sha256": "ccb289649806200165e02ca816b9c548ae5406083f8b10fdd0ba95f95593689f"
     },
     {
       "file": "v2/read/subject-solutions.html",
@@ -124,7 +124,7 @@
     },
     {
       "file": "v2/library.html",
-      "sha256": "7b92160072700b7b588a1b19b28a804ed8f2dc72efe17be2a4e4198e88eb6a40"
+      "sha256": "8e99e0ae5a0777b31da16169646969440d503fa4a2f13f4478047d49d99e2fb9"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -148,7 +148,11 @@
     },
     {
       "file": "v2/civic-signals.html",
-      "sha256": "f87751b0848074c99d1e3b5b8c8dfff0daccfe2f15435b60d1dcada5434079bc"
+      "sha256": "1a5015991ee7cd9445089d687e6d55d5888eac44b3a98b6b0ae684fcbc5b1c0d"
+    },
+    {
+      "file": "v2/media-library.html",
+      "sha256": "361605ae82c2a0aaafb42ec1afe22d327529e4fcd39659edb7d40c508847bc8e"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
