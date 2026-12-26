@@ -136,7 +136,7 @@
     },
     {
       "file": "v2/index.html",
-      "sha256": "008c638413054b00923da5e41ced1954006d49a10c4e1ca24f2d9d23fabf9e30"
+      "sha256": "afe5f880fec5d99f32a2cd9669b7e9c4c0b12214b07b2671693465b112f9e9af"
     },
     {
       "file": "v2/now.html",
@@ -153,6 +153,10 @@
     {
       "file": "v2/media-library.html",
       "sha256": "361605ae82c2a0aaafb42ec1afe22d327529e4fcd39659edb7d40c508847bc8e"
+    },
+    {
+      "file": "v2/community-resources.html",
+      "sha256": "707691553eefc3259ed13a86267cee7ed055ca6608e9c8bedad9bea61ad389eb"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",

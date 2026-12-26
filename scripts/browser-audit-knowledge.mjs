@@ -111,7 +111,8 @@ try{
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
  await openHomepageReadingPaths(page);
   await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
- assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome must lead the homepage');
+ assert(await page.locator('#help-first').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.ke-front-search')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Emergency contacts precede general research search');
+ assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome remains the first content section after immediate help and research search');
  assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
@@ -406,5 +407,26 @@ try{
  assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Compact Ask overflow '+width);
  await cc.close();reports.push({width,compressedAsk:true,currentOverview:true});
  }
+ // Resident-first routes are static and must remain useful even without script.
+ for(const width of [320,390,768,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false}), hp=await ctx.newPage();
+  await hp.goto(base+'/',{waitUntil:'domcontentloaded'});
+  assert(await hp.locator('#help-first a[href="tel:911"]').isVisible(),'Emergency call on home');
+  await hp.goto(base+'/v2/community-resources.html',{waitUntil:'domcontentloaded'});
+  for(const phone of ['911','988','211'])assert(await hp.locator('#urgent-help a[href="tel:'+phone+'"]').isVisible(),'Help without script: '+phone);
+  assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Help page overflow '+width);
+  await hp.locator('#needs a[href="#housing"]').first().click();
+  assert(await hp.locator('#housing').isVisible(),'Shelter path works offline');
+  assert(await hp.locator('#es-help').isVisible(),'Spanish quick guide is static');
+  await ctx.close();reports.push({width,helpFirst:true,offlineDirectory:true});
+ }
+ const hc=await browser.newContext({viewport:{width:390,height:850}}),hp=await hc.newPage();
+ await hp.goto(base+'/v2/community-resources.html',{waitUntil:'domcontentloaded'});
+ await hp.locator('#resource-search').fill('naloxone');
+ assert(await hp.locator('#addiction').isVisible(),'Search returns recovery category');
+ await hp.locator('#needs a[href="#food"]').first().click();
+ assert.equal(await hp.locator('#resource-search').inputValue(),'','Category navigation clears incompatible filter');
+ assert(await hp.locator('#food').isVisible());
+ await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}

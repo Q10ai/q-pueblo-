@@ -1,0 +1,18 @@
+/* Resident-first help: text and native links; no network or storage. */
+#help-first{margin:0 auto;padding:.65rem 1rem;border-block:1px solid #b1a279;background:#fdf8e9;color:#172b40;box-sizing:border-box;max-width:1320px}
+#help-first p{margin:.3rem 0;line-height:1.5}
+#help-first a,#urgent-help a,#needs a{color:#143f76;text-decoration:underline;text-underline-offset:.16em}
+#help-first a:focus-visible,#urgent-help a:focus-visible,#needs a:focus-visible,.resource-facts summary:focus-visible{outline:3px solid #0f62a5;outline-offset:3px}
+#urgent-help{background:#fff5e6;color:#182b3e;border:1px solid #b29e79;border-radius:.65rem;padding:1rem}
+#urgent-help ul{padding-inline-start:1.2rem}
+#urgent-help li{margin:.4rem 0}
+.qp-help-choices{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem}
+.qp-help-choices a{display:flex;align-items:center;min-height:44px;padding:.5rem .7rem;background:#f7f8fb;border:1px solid #a8b5c8;border-radius:.45rem;box-sizing:border-box;font-weight:650;overflow-wrap:anywhere}
+.resource-group>ul>li{margin-block:.7rem;padding:.5rem 0;border-bottom:1px solid #9999}
+.resource-facts{margin:.4rem 0;font-size:.91rem}
+.resource-facts summary{cursor:pointer;min-height:44px;display:list-item;padding:.5rem 0;box-sizing:border-box}
+.resource-facts dl{display:grid;grid-template-columns:minmax(7rem,1fr) 2fr;gap:.3rem .7rem;margin:.4rem 0}
+.resource-facts dt{font-weight:600}
+.resource-facts dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:450px){.resource-facts dl{display:block}.resource-facts dd{margin:0 0 .4rem}.qp-help-choices{grid-template-columns:1fr 1fr}.qp-help-choices a{font-size:.9rem}}
+@media print{header.site,.skip,#resource-search,#resource-status,label[for=resource-search],script{display:none!important}#help-first,#urgent-help,.qp-help-choices a{background:white;color:black;border-color:#555}#urgent-help a,#needs a,#help-first a{color:black}#urgent-help,#needs{break-inside:avoid}.resource-group>ul>li{break-inside:avoid}}
