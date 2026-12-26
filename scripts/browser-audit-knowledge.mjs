@@ -111,7 +111,8 @@ try{
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
  await openHomepageReadingPaths(page);
   await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
- assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome must lead the homepage');
+ assert(await page.locator('#help-first').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.ke-front-search')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Emergency contacts precede general research search');
+ assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome remains the first content section after immediate help and research search');
  assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
