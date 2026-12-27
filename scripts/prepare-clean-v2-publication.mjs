@@ -275,7 +275,7 @@ if(fs.existsSync(path.join(out,'updates.html'))){
  write('updates.html',read('updates.html').replace('</main>',block+'</main>'));
 }
 if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
- const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked again on December 7, 2026: preliminary budget materials were listed, and no adopted document was located. A <a href="https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195">published hearing notice</a> identifies December 10 as the anticipated adoption hearing. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
+ const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked again on December 7, 2026: preliminary budget materials were listed, and no adopted document was located. The County’s adopted budget is now listed, and the December 15 adoption supersedes this historical review. See the adopted figures and source in the December 24 year-end record. A <a href="https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195">published hearing notice</a> identifies December 10 as the anticipated adoption hearing. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
  write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 if(fs.existsSync(path.join(out,'topics.html'))){
@@ -458,7 +458,7 @@ projectSemanticTopicQuality({read,write});
   ['v2/research/public-asset-intelligence-2026-12-04.html','Public buildings, property taxes and lifecycle costs','2026-12-04','Dated research candidate; costs and tax incidence not fully reconciled'],
   ['v2/community-life.html','Things to do, eat, see and create in Pueblo','2026-12-03','Dated organizer-linked directory; not a live calendar'],
   ['v2/everyday-resources.html','Enjoy, learn, find help and connect in Pueblo','2026-12-03','Initial living resource guide; check provider terms, hours and availability'],
-  ['v2/community-resources.html','Find local help in Pueblo County','2026-12-01','Dated community assistance directory; eligibility and availability must be confirmed']
+  ['v2/community-resources.html','Find local help in Pueblo County','2026-12-26','Dated help directory; selected public sources refreshed; eligibility and availability must be confirmed']
  ];
  for(const [input,title,edition,status] of guides){
   const html=read(input),id='route:'+input,url='/'+input;
@@ -658,16 +658,63 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
   if(library.documents.some(d=>d.url===url))continue;
   library.documents.push({id:'route:'+id,title,url,collections:['pages'],edition:'2026-12-21',editionMeaning:'Indexed in the December 21 regional release',status,recordIds:[],text:title+' · '+status+' · economic development, jobs, labor, local public spending, Comanche transition'});
  }
+ const flow=JSON.parse(read('v2/research-papers.v1.json')).papers.find(x=>x.id==='paper:follow-dollar-2026-12-22');
+ if(!flow||!fs.existsSync(path.join(out,flow.url.slice(1))))throw Error('Missing registered economic circulation paper');
+ if(!library.documents.some(x=>x.url===flow.url))library.documents.push({id:flow.id,title:flow.title,url:flow.url,collections:['pages'],edition:flow.edition,editionMeaning:flow.editionMeaning,status:flow.status,recordIds:[],text:flow.text});
+ for(const route of ['v2/library.html','v2/read/subject-economy.html','v2/read/subject-money.html']){
+  const page=read(route);if(!page.includes('</main>'))throw Error('Missing economic reading insertion point '+route);
+  if(!page.includes('href="'+flow.url+'"'))write(route,page.replace('</main>','<p><a href="'+flow.url+'">Follow the Dollar: local economic circulation and household benefits</a></p></main>'));
+ }
  const balance=JSON.parse(read('v2/research-papers.v1.json')).papers.find(x=>x.id==='paper:ai-balance-2026-12-21');
  if(!balance||!fs.existsSync(path.join(out,balance.url.slice(1))))throw Error('Missing registered temporal balance paper');
  if(!library.documents.some(x=>x.url===balance.url))library.documents.push({id:balance.id,title:balance.title,url:balance.url,collections:['pages'],edition:balance.edition,editionMeaning:balance.editionMeaning,status:balance.status,recordIds:[],text:balance.text});
  const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
  write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
 }
+// December 27 primary-source amendment: keep existing historical research editions intact.
+{
+ const link='/v2/research/council-dec28-2026.html';
+ const card='<section id="dec27-agenda-primary-source" aria-label="December 27 primary-source update"><h2>December 27 evidence update: read the official Council packet</h2><p>The complete 524-page December 28 agenda was obtained and selected item pages checked. S1 contains the nonbinding Falcon MOU; the $28.2344 million known-component scenario includes conditional debt support, while infrastructure estimates and unpriced land remain separate. RISE is an application-only proposal and the two camera measures are individual permits. No December 28 vote, execution or payment is established.</p><p><a href="'+link+'">Read the corrected pre-meeting paper and exact official source</a></p></section>';
+ for(const route of ['project-falcon.html','v2/research/project-falcon-2026-12-08.html','v2/research/follow-dollar-2026-12-22.html','v2/kos/money.html','v2/kos/governance.html','v2/library.html']){
+  const page=read(route);if(!page.includes('</main>')||page.includes('id="dec27-agenda-primary-source"'))throw Error('December agenda source crosswalk '+route);
+  write(route,page.replace('</main>',card+'</main>'));
+ }
+}
 projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=>x.path),sourceCommit:sha,queue:JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'))});
 projectTacoHome({read,write});
 projectYearEndEvidence({read,write});
 projectResidentTrust({read,write});
+// Canonical metadata for the three reader-facing destinations confirmed live.
+// Keep the existing .html routes and anchors; Cloudflare already redirects them
+// to extensionless URLs. No wildcard redirect or invented organization markup.
+for(const [route,slug,title,description] of [
+ ['v2/now.html','v2/now','What’s Happening Now | Q Pueblo','Dated Pueblo government decisions, public hearings, budget records and source-linked updates.'],
+ ['v2/connect.html','v2/connect','Connect, ask and contribute | Q Pueblo','Public corrections, questions, accessibility feedback and local research leads. No automatic submission.'],
+ ['v2/public-trust.html','v2/public-trust','Public trust, disclosures and corrections | Q Pueblo','Understand evidence, corrections, privacy and unresolved ownership and funding disclosures.']
+]){
+ let page=read(route);
+ const canonical='https://qpueblo.pages.dev/'+slug;
+ const escMeta=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+ const metadata=(re,tag)=>{if(re.test(page))page=page.replace(re,tag);else page=page.replace('</head>',tag+'</head>');};
+ metadata(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i,'<link rel="canonical" href="'+canonical+'">');
+ metadata(/<meta\b[^>]*\bname=["']description["'][^>]*>/i,'<meta name="description" content="'+escMeta(description)+'">');
+ for(const [property,value] of [['og:type','website'],['og:title',title],['og:description',description],['og:url',canonical],['og:image','https://qpueblo.pages.dev/assets/pueblo-riverwalk-hero.webp']]){
+  metadata(new RegExp('<meta\\b[^>]*\\bproperty=["\']'+property+'["\'][^>]*>','i'),'<meta property="'+property+'" content="'+escMeta(value)+'">');
+ }
+ metadata(/<meta\b[^>]*\bname=["']twitter:card["'][^>]*>/i,'<meta name="twitter:card" content="summary_large_image">');
+ write(route,page);
+}
+// Give Spanish readers the current guide without rewriting the archived original.
+{
+ const route='es.html', original=read(route);
+ if(original.includes('<main')&&!original.includes('current-spanish-guide'))write(route,original.replace(/<main\b[^>]*>/,m=>m+'<p id="current-spanish-guide" lang="es"><a href="/v2/es.html">Información actual, fechas importantes y ayuda en español</a></p>'));
+ for(const route of ['index.html','v2/index.html']){
+  let html=read(route);
+  const tag='<link rel="alternate" hreflang="es" href="https://qpueblo.pages.dev/v2/es">';
+  if(/<link\b[^>]*hreflang=["']es["'][^>]*>/.test(html))html=html.replace(/<link\b[^>]*hreflang=["']es["'][^>]*>/,tag);else html=html.replace('</head>',tag+'</head>');
+  write(route,html);
+ }
+}
 projectSubjectArt({read,write});
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');

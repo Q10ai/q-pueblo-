@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const root=new URL('../../public/',import.meta.url);
+const read=p=>fs.readFileSync(new URL(p,root),'utf8');
+const routes=['v2/research/family-stability-kinship-care-2026-12-27.html','v2/research/childhood-adversity-prevention-2026-12-27.html'];
+const [a,b]=routes.map(read);
+test('official help and independent research boundary',()=>{for(const p of [a,b]){assert.match(p,/911/);assert.match(p,/December 27, 2026/);assert.match(p,/<details><summary>Research abstract/);}assert.match(a,/719-601-6008/);assert.match(a,/719-583-6901/);assert.match(a,/719-253-7929/);assert.match(a,/not promises of eligibility/);});
+test('legislation timing and fictional household',()=>{assert.match(a,/HB26-1260/);assert.match(a,/2028/);assert.match(a,/fictional household/);assert.equal(3000-2500-650,-150);});
+test('survey boundary and prevention',()=>{assert.match(b,/510 responses/);assert.match(b,/Not population ACE prevalence/);assert.match(b,/CDC/);assert.match(b,/Current local childhood adversity prevalence/);});
+test('original inheritance and official source links',()=>{for(const p of [a,b])assert.match(p,/regional-service-continuity-2026-12-01\.html/);assert.match(a,/pueblocounty\.gov/);assert.match(b,/cdc\.gov\/aces/);});
+test('privacy and no individualized legal determinations',()=>{assert.match(a,/private circumstances/);assert.match(a,/individualized legal determination/);assert.match(b,/privacy/i);});
+test('public index, route links and sitemap/manifest maintain prior coverage',()=>{let h=read('v2/community-resources.html'),s=read('sitemap.xml'),i=JSON.parse(read('v2/library-index.v1.json')),m=JSON.parse(read('v2/publication-build.v1.json'));assert.ok(i.documents.length>=641);assert.equal(new Set(i.documents.map(d=>d.id)).size,i.documents.length);assert.equal([...h.matchAll(/id="qp-r\d\d"/g)].length,20);for(const p of routes){assert.equal(i.documents.filter(d=>d.id==='route:'+p).length,1);assert(h.includes('href="/'+p+'"'));assert.equal(s.split(p).length,2);assert.equal(m.generatedFiles.find(d=>d.file===p).sha256,crypto.createHash('sha256').update(read(p)).digest('hex'));}});

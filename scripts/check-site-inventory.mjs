@@ -31,7 +31,7 @@ const paperRoutes=papers.papers.map(p=>{
 });
 assert.equal(new Set(paperRoutes).size,paperRoutes.length);
 const kRoutes=['kos/index.html','kos/sources.html','kos/ask.html',...k.entries.map(e=>'kos/'+e.slug+'.html')];
-assert.deepEqual(v2Routes,[...new Set(['index.html','knowledge-explorer.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','maps.html','governance-lab.html','governance-research.html','fiscal-recovery-2026-11-28.html','ll-infrastructure-financing.html','rye-mountain-park.html','made-in-pueblo.html','community-resources.html','cultural-atlas.html','everyday-resources.html','regional-commerce.html','research/south-pueblo-traffic-2026.html','research/primary-jobs-calculator.html','research/news-media-information-infrastructure.html','research/public-asset-intelligence-2026-12-04.html','research/authorization-integrity-2026-12-04.html','research/pueblo-prohibition-history-2026-12-04.html','research/bessemer-creativity-hub.html','research/master-compendium-2026-12-08.html','research/regional-connections-2026-12-12.html','research/county-fiscal-accountability-2026-12-15.html','semantic-learning/index.html','leap.html',...paperRoutes,...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
+assert.deepEqual(v2Routes,[...new Set(['index.html','knowledge-explorer.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','maps.html','media-library.html','governance-lab.html','governance-research.html','fiscal-recovery-2026-11-28.html','ll-infrastructure-financing.html','rye-mountain-park.html','made-in-pueblo.html','community-resources.html','cultural-atlas.html','everyday-resources.html','regional-commerce.html','research/south-pueblo-traffic-2026.html','research/primary-jobs-calculator.html','research/news-media-information-infrastructure.html','research/public-asset-intelligence-2026-12-04.html','research/authorization-integrity-2026-12-04.html','research/pueblo-prohibition-history-2026-12-04.html','research/bessemer-creativity-hub.html','research/master-compendium-2026-12-08.html','research/regional-connections-2026-12-12.html','research/county-fiscal-accountability-2026-12-15.html','semantic-learning/index.html','leap.html',...paperRoutes,...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
 assert.deepEqual(inv.rows.map(r=>r.route).sort(),actual,'Inventory must cover every HTML route exactly once');
 assert.equal(inv.counts.htmlRoutes,actual.length);
 const canonical=json(inv.registers.canonical).reports,living=json(inv.registers.living).rows,graph=json(inv.registers.connected),historical=json(inv.registers.historical),cross=json(inv.registers.identityCrosswalk),nav=json(inv.registers.priorities);
@@ -56,3 +56,13 @@ assert.ok(county.openDecisions.every(d=>d.outcome===null));
 for(const ext of ['html','txt'])assert.ok(existsSync('public/v2/research/county-fiscal-accountability-2026-12-15.'+ext));
 assert.ok(existsSync('public/v2/data/county-fiscal-accountability-2026-12-15.csv'));
 console.log('PASS county fiscal accountability dated source and arithmetic checks; not factual certification');
+
+const mediaLibrary=read('v2/media-library.html');
+const newMediaSources=['https://pueblococo.portal.civicclerk.com/','https://www.steelworks.us/archives/oral-history/','https://www.rmpbs.org/shows/colorado-experience/episodes/colorado-experience-pueblo-border-wars','https://www.colorado.edu/amrc/pueblo','https://pueblocc.edu/video-tours'];
+for(const url of newMediaSources)assert.equal(mediaLibrary.split('href="'+url+'"').length,2,'single verified source destination '+url);
+assert.match(mediaLibrary,/not every meeting has video/i);
+assert.match(mediaLibrary,/not reviewed every recording/i);
+assert.match(mediaLibrary,/do not grant permission to copy or republish recordings/i);
+assert.match(mediaLibrary,/No live collection, transcript search or personal-profile tracking is enabled/i);
+assert.doesNotMatch(mediaLibrary,/<(?:script|iframe|video|audio)\b/i);
+console.log('PASS media discovery destinations and scoped source, consent and no-copy boundaries');

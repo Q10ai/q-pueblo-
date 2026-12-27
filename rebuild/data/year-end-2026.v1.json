@@ -1,12 +1,282 @@
 {
-  "edition": "2026-12-20",
+  "edition": "2026-12-27",
   "records": [
-    {"id":"county-budget","title":"Pueblo County adopted its 2027 budget","status":"Adopted budget","reviewed":"2026-12-16","summary":"The adopted General Fund budgets $124,323,083 in revenue and $122,073,993 in spending, a projected surplus of $2,249,090.","detail":"These are budget figures, not actual cash or spending. The October proposal and December hearing draft below are historical comparisons, not the adopted totals.","source":"https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%202027%20Adopted%20Budget.pdf#page=28","sourceLabel":"Adopted county budget, p. 28","amounts":{"revenue":124323083,"spending":122073993,"projectedSurplus":2249090}},
-    {"id":"street-fee","title":"City street repair fee stays off for 12 billing months","status":"Enacted","reviewed":"2026-12-16","summary":"Pueblo extended the suspension of the monthly street repair fee starting with January 2027 utility billing.","detail":"The fee was already suspended during 2026. This keeps one charge off the bill; it does not guarantee that the whole bill goes down.","source":"https://puebloco.portal.civicclerk.com/event/1680/files/report/20464","sourceLabel":"City Ordinance 11329"},
-    {"id":"sales-tax","title":"Two separate sales-tax changes take effect January 1","status":"Listed by Colorado Department of Revenue","reviewed":"2026-12-16","summary":"The City of Pueblo component is 3.867%. The separate Front Range Passenger Rail district tax is 0.333% in covered jurisdictions.","detail":"Neither is a combined sales-tax rate. The rail district does not cover all of Pueblo County. Check the applicable address and exemptions.","source":"https://tax.colorado.gov/sales-tax-rate-changes","sourceLabel":"Colorado sales-tax rate changes"},
-    {"id":"falcon","title":"Mayor signed the Project Falcon veto","status":"Veto documented; no override verified in this review","reviewed":"2026-12-18","summary":"City Ordinance 11335 records signed disapproval on December 16, 2026.","detail":"The earlier council action concerned a memorandum of understanding. A veto is not evidence of a funding payment or cancellation of the entire project. Airport hangars and Airport West Annexation R1 are separate decisions.","source":"https://puebloco.portal.civicclerk.com/event/1680/files/report/20474#page=5","sourceLabel":"City Ordinance 11335, signed disapproval"},
-    {"id":"airport","title":"Airport airline bids are not a new service award","status":"Proposal comparison","reviewed":"2026-12-19","summary":"The City published six Essential Air Service proposals. The existing federal order names Denver Air Connection through March 31, 2027.","detail":"The proposals are not bookable schedules; this review did not verify a new award.","source":"https://downloads.regulations.gov/DOT-OST-1999-6589-0206/attachment_1.pdf","sourceLabel":"Existing federal service order","related":"https://www.pueblo.us/m/newsflash/Home/Detail/5051"},
-    {"id":"data-centers","title":"County data-center standards are not a permit","status":"Final wording and vote not verified","reviewed":"2026-12-19","summary":"TA-26-2 concerns countywide land-use standards, not approval of an individual site.","detail":"Use the official hearing record to verify final text, action and conditions before treating any proposal as adopted.","source":"https://pueblococo.portal.civicclerk.com/event/10731/overview","sourceLabel":"County hearing record"},
-    {"id":"pura","title":"PURA expenses and the downtown district balance are different measures","status":"FY2025 audited figures","reviewed":"2026-12-20","summary":"PURA recorded $26,713,450 in authority-wide FY2025 expenses. The $824,226 was the Expanded Downtown District’s restricted project fund balance at December 31, 2025.","detail":"The first figure is accrual-basis expenses, including Convention Center activities. The second is one district’s restricted fund balance, not PURA-wide cash or a measure of solvency. These figures are separate from the Black Hills rate request.","source":"https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf#page=17","sourceLabel":"Audited statement of activities, printed p. 5","related":"https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf#page=58","amounts":{"governmentalExpenses":19905000,"conventionCenterExpenses":6808450,"authorityExpenses":26713450,"restrictedDistrictBalance":824226}}
+    {
+      "id": "county-budget",
+      "title": "Pueblo County adopted its 2027 budget",
+      "status": "Adopted budget",
+      "reviewed": "2026-12-16",
+      "summary": "The adopted General Fund budgets $124,323,083 in revenue and $122,073,993 in spending, a projected surplus of $2,249,090.",
+      "detail": "These are budget figures, not actual cash or spending. The October proposal and December hearing draft below are historical comparisons, not the adopted totals.",
+      "source": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%202027%20Adopted%20Budget.pdf#page=28",
+      "sourceLabel": "Adopted county budget, p. 28",
+      "amounts": {
+        "revenue": 124323083,
+        "spending": 122073993,
+        "projectedSurplus": 2249090
+      }
+    },
+    {
+      "id": "street-fee",
+      "title": "City street repair fee stays off for 12 billing months",
+      "status": "Enacted",
+      "reviewed": "2026-12-16",
+      "summary": "Pueblo extended the suspension of the monthly street repair fee starting with January 2027 utility billing.",
+      "detail": "The fee was already suspended during 2026. This keeps one charge off the bill; it does not guarantee that the whole bill goes down.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1680/files/report/20464",
+      "sourceLabel": "City Ordinance 11329"
+    },
+    {
+      "id": "sales-tax",
+      "title": "Two separate sales-tax changes take effect January 1",
+      "status": "Listed by Colorado Department of Revenue",
+      "reviewed": "2026-12-16",
+      "summary": "The City of Pueblo component is 3.867%. The separate Front Range Passenger Rail district tax is 0.333% in covered jurisdictions.",
+      "detail": "Neither is a combined sales-tax rate. The rail district does not cover all of Pueblo County. Check the applicable address and exemptions.",
+      "source": "https://tax.colorado.gov/sales-tax-rate-changes",
+      "sourceLabel": "Colorado sales-tax rate changes"
+    },
+    {
+      "id": "falcon",
+      "title": "Mayor signed the Project Falcon veto",
+      "status": "Signed veto; December 28 final-presentation item S1 pending",
+      "reviewed": "2026-12-27",
+      "summary": "City Ordinance 11335 records signed disapproval on December 16, 2026.",
+      "detail": "Full official agenda packet pp. 3–4 and 361–368 confirms S1 and attached MOU; terms nonbinding pending separate definitive agreements. No override, executed agreement, appropriation or payment verified. Charter section 3-21 requires five council votes to override at the next regular meeting. The airport actions are separate.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1680/files/report/20474#page=5",
+      "sourceLabel": "City Ordinance 11335, signed disapproval",
+      "related": "https://puebloco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId%3D7497%2CplainText%3Dfalse%29#page=361"
+    },
+    {
+      "id": "airport",
+      "title": "Airport airline bids are not a new service award",
+      "status": "Proposal comparison",
+      "reviewed": "2026-12-19",
+      "summary": "The City published six Essential Air Service proposals. The existing federal order names Denver Air Connection through March 31, 2027.",
+      "detail": "The proposals are not bookable schedules; this review did not verify a new award.",
+      "source": "https://downloads.regulations.gov/DOT-OST-1999-6589-0206/attachment_1.pdf",
+      "sourceLabel": "Existing federal service order",
+      "related": "https://www.pueblo.us/m/newsflash/Home/Detail/5051"
+    },
+    {
+      "id": "data-centers",
+      "title": "County data-center standards are not a permit",
+      "status": "Motion to approve passed 3–0 on December 17; signed text pending review",
+      "reviewed": "2026-12-24",
+      "summary": "Pueblo County’s official meeting portal shows the TA-26-2 data-center standards motion passed, 3 yes, 0 no, 0 abstentions.",
+      "detail": "Item 5a concerns county land-use standards. The roll call is confirmed, but final signed wording, effective date and any separate site permit still require verification. This is not approval of Ecoasis or any other individual data-center site.",
+      "source": "https://pueblococo.portal.civicclerk.com/event/10731/overview",
+      "sourceLabel": "County hearing record"
+    },
+    {
+      "id": "pura",
+      "title": "PURA expenses and the downtown district balance are different measures",
+      "status": "FY2025 audited figures",
+      "reviewed": "2026-12-20",
+      "summary": "PURA recorded $26,713,450 in authority-wide FY2025 expenses. The $824,226 was the Expanded Downtown District’s restricted project fund balance at December 31, 2025.",
+      "detail": "The first figure is accrual-basis expenses, including Convention Center activities. The second is one district’s restricted fund balance, not PURA-wide cash or a measure of solvency. These figures are separate from the Black Hills rate request.",
+      "source": "https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf#page=17",
+      "sourceLabel": "Audited statement of activities, printed p. 5",
+      "related": "https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf#page=58",
+      "amounts": {
+        "governmentalExpenses": 19905000,
+        "conventionCenterExpenses": 6808450,
+        "authorityExpenses": 26713450,
+        "restrictedDistrictBalance": 824226
+      }
+    },
+    {
+      "id": "dec28-council",
+      "title": "December 28 Council: official 524-page packet reviewed",
+      "status": "36 decision items listed; meeting and votes pending",
+      "reviewed": "2026-12-27",
+      "summary": "Official meeting December 28, 5:30 p.m. MST at City Hall Council Chambers; Falcon S1, RISE application up to $4,406,000, two Obvio camera permits, construction, youth and airport decisions are on the agenda. The meeting has not occurred.",
+      "detail": "Selected source pages in the 524-page packet clarify RISE application-only authority with no new debt, pledge or appropriation; M10/M11 are individual permit requests under the earlier September contract; S1 proposed MOU is nonbinding pending definitive agreements. A proposal, first reading or final presentation does not establish a signed contract, payment or outcome.",
+      "source": "https://puebloco.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId%3D7497%2CplainText%3Dfalse%29",
+      "sourceLabel": "Official 524-page December 28 packet",
+      "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html"
+    },
+    {
+      "id": "county-revitalization",
+      "title": "County revitalization authority and early childhood agreement votes",
+      "status": "Recorded motions passed 3–0 on December 17",
+      "reviewed": "2026-12-24",
+      "summary": "The County official portal records approvals for creating the County Revitalization Authority (item 4a) and restating the Early Childhood Council designation agreement (item 3a). Each shows 3 yes votes, no opposition or abstentions.",
+      "detail": "The recorded votes do not establish signed agreements, tax-increment commitments, new appropriations or completed implementation. The county revitalization authority is separate from the City’s PURA.",
+      "source": "https://pueblococo.portal.civicclerk.com/event/10731/overview",
+      "sourceLabel": "County December 17 motions/votes",
+      "related": "https://pueblococo.portal.civicclerk.com/event/10731/files/report/8832"
+    },
+    {
+      "id": "library-account-security",
+      "title": "Library account passwords require a reset",
+      "status": "Official library security advisory; investigation ongoing",
+      "reviewed": "2026-12-24",
+      "summary": "Pueblo City-County Library District reports a network security event involving a service provider, and requires resetting online library account passwords.",
+      "detail": "The district says it has not identified evidence of compromised library systems or patron data at the time of its notice. Services remain available; reset through the official library site and contact staff for help. Holiday closure is December 24–25.",
+      "source": "https://www.pueblolibrary.org/media/171914#page=1",
+      "sourceLabel": "Library patron security notice",
+      "related": "https://www.pueblolibrary.org/"
+    },
+    {
+      "id": "public-health-budget",
+      "title": "Health department budget hearing and holiday hours",
+      "status": "Hearing notice confirmed; adopted budget not yet verified",
+      "reviewed": "2026-12-24",
+      "summary": "The Pueblo Board of Health listed a December 22 hearing for its proposed 2027 budget. The notice stated expected adoption but is not a vote record.",
+      "detail": "The department lists closure on December 24–25 and reopening December 28 at 8 a.m. Verify actual budget adoption against minutes or signed records. Use the official department site for current service availability.",
+      "source": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment",
+      "sourceLabel": "Official department notices",
+      "related": "https://county.pueblo.org/public-health-department/board-health"
+    },
+    {
+      "id": "aspen-recovery",
+      "title": "Aspen Acres recovery: separate requests, services and costs",
+      "status": "Official county historical recovery figures, not current cumulative totals",
+      "reviewed": "2026-12-24",
+      "summary": "The County recovery page reports 81 state resource requests, temporary lodging for 453 households and $321,833.63 in identified local response/recovery costs in the September 8 financial snapshot.",
+      "detail": "The site also reports $706,815.24 in state-dashboard incident deployment and travel costs. The reporting scopes can overlap. Do not add them to county costs without reconciliation or treat requests as awards. Current needs and assistance are separate from these historical counts. United Way’s separate rapid relief application window ends February 8, 2027, at 11:59 p.m.; prior AART intake does not substitute for applying to these opportunities. Household and utility applications and small-business grants have distinct review rules. Check the provider page for eligibility and current availability.",
+      "source": "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance",
+      "sourceLabel": "County recovery data and assistance links",
+      "related": "https://www.unitedwaysoco.org/emergencyinfo"
+    },
+    {
+      "id": "county-audited-debt",
+      "title": "County financial report distinguishes capital reimbursement and operations",
+      "status": "2025 financial report with subsequent-event disclosure",
+      "reviewed": "2026-12-24",
+      "summary": "The County’s 2025 Annual Comprehensive Financial Report describes December 2026 certificates-of-participation financing as reimbursing eligible past capital costs to restore liquidity, rather than financing recurring operations.",
+      "detail": "That is the County’s management description of the financing purpose, not proof of every December transaction or a claim the debt is costless. Follow the actual subsequent-event notes, closing documents, repayment schedules and fund transfers. The report also distinguishes reserve targets from actual balances.",
+      "source": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=35",
+      "sourceLabel": "County FY2025 ACFR, printed p. 12"
+    },
+    {
+      "id": "us50-resurfacing",
+      "title": "CDOT reports US 50 resurfacing completed west of Pueblo",
+      "status": "CDOT completion announcement December 15",
+      "reviewed": "2026-12-24",
+      "summary": "The state transportation agency reports resurfacing, bridge and guardrail work complete on approximately 13 miles between the Fremont-Pueblo county line and Purcell Boulevard in Pueblo West.",
+      "detail": "The CDOT project page lists a $12.3 million construction cost. It is a project figure, not a verified final invoice or an estimate for the separate I-25/US 50B interchange.",
+      "source": "https://www.codot.gov/news/2026/december2026news/resurfacing-project-complete-on-us50-west-of-pueblo",
+      "sourceLabel": "CDOT December 15 completion release",
+      "related": "https://www.codot.gov/projects/archives/us50resurfacingpueblo"
+    },
+    {
+      "id": "psps-watch",
+      "title": "Black Hills wildfire-related shutoff watch was canceled December 21",
+      "status": "Historical utility notice, not a current outage map",
+      "reviewed": "2026-12-24",
+      "summary": "The utility reported canceling its Cañon City, Florence and Penrose preventive shutoff watch at 4 p.m. Mountain time on December 21.",
+      "detail": "The earlier watch identified about 680 potentially affected customers in those areas, not 680 actual outages or a Pueblo household count. This correction replaces the reported December 22 cancellation date; use the utility’s current outage map for present conditions.",
+      "source": "https://www.blackhillsenergy.com/safety/wildfire-safety-and-prevention/emergency-public-safety-power-shutoff/emergency-public-safety",
+      "sourceLabel": "Black Hills event update",
+      "related": "https://blackhillsenergy.com/outages"
+    },
+    {
+      "id": "rsv-public-health",
+      "title": "County respiratory health notice is not a dated December event",
+      "status": "Historical institutional notice; exact event date not supplied",
+      "reviewed": "2026-12-24",
+      "summary": "Pueblo public health reported its first pediatric RSV death of 2026. The notice does not identify the date of that death; do not treat a changed directory date as a new December case.",
+      "detail": "For current prevention, eligibility and clinical guidance, consult the health department or a healthcare professional. No personal information or new case count is inferred.",
+      "source": "https://pueblocounty.gov/public-health-department/first-death-due-rsv-2026-pueblo-county",
+      "sourceLabel": "County public health notice",
+      "related": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment"
+    },
+    {
+      "id": "cccap-waitlist-november",
+      "title": "Pueblo childcare aid had a 206-family waiting list on November 1",
+      "status": "November 1 state snapshot; current count not yet established",
+      "reviewed": "2026-12-24",
+      "summary": "Colorado's December budget hearing materials report 206 Pueblo County families and 309 children on the Colorado Child Care Assistance Program waiting list as of November 1, 2026. The table identifies a waitlist beginning June 1, not a freeze.",
+      "detail": "These are a dated count of listed families and children, not all unmet childcare need, a December count, or an individual eligibility decision. The county publishes application and provider guidance. Childcare access affects work and family stability; local waiting time, funded capacity and year-end counts still need verification.",
+      "source": "https://content.leg.colorado.gov/sites/default/files/FY2027-28_earhrg.pdf#page=28",
+      "sourceLabel": "Colorado Early Childhood hearing Appendix A, p. 4-A",
+      "related": "https://www.pueblocounty.gov/human-services-department/colorado-child-care-assistance-program",
+      "amounts": {
+        "families": 206,
+        "children": 309
+      }
+    },
+    {
+      "id": "state-benefits-cohorts",
+      "title": "Colorado public-benefits redesign recommendations passed 10–7",
+      "status": "Workgroup recommendation December 4; statewide implementation not complete",
+      "reviewed": "2026-12-24",
+      "summary": "A December 15 state hearing response records a 10–7 vote on the recommended transition plan; seven county representatives opposed it. HB 26-1429 calls for no more than 12 county cohorts beginning July 1, 2028.",
+      "detail": "The January 1, 2027 report is a milestone, not a change in Pueblo household eligibility. The hearing cites an estimated $30.3 million direct administrative savings for the preferred model; savings are projections, not actual reductions or local staff impacts. The final report, minority position, Pueblo cohort assignment and service-continuity arrangements remain to be verified.",
+      "source": "https://content.leg.colorado.gov/sites/default/files/FY2027-28_humhrg.pdf#page=144",
+      "sourceLabel": "December 15 DHS hearing response, questions 86–87",
+      "related": "https://leg.colorado.gov/bills/hb26-1429",
+      "amounts": {
+        "votesFor": 10,
+        "votesAgainst": 7,
+        "maxCohorts": 12,
+        "estimatedDirectAdministrativeSavings": 30300000
+      }
+    },
+    {
+      "id": "medicaid-appeals-staffing",
+      "title": "State budget committee approved an alternative Medicaid appeals staffing recommendation",
+      "status": "Committee motion passed December 17, 5–1; implementation unverified",
+      "reviewed": "2026-12-24",
+      "summary": "The official Joint Budget Committee vote reports approval of an alternative interim staffing recommendation for long-term home health appeal backlogs and Medicaid benefits appeals.",
+      "detail": "The underlying staff materials describe a backlog and proposed changes to hearing capacity. The vote does not establish the alternative's exact appropriation, hiring, reduced delays or a Pueblo case outcome. People with a benefits decision should use the official appeals instructions on their own notice and seek timely assistance rather than wait for the staffing change.",
+      "source": "https://leg.colorado.gov/committee_meeting_hearing_items/31677/votes",
+      "sourceLabel": "Colorado JBC December 17 recorded vote",
+      "related": "https://www.healthfirstcolorado.gov/benefits-services/appeals/",
+      "amounts": {
+        "votesFor": 5,
+        "votesAgainst": 1
+      }
+    },
+    {
+      "id": "clerk-2027-fees",
+      "title": "County Clerk and Recorder announces January 1 fee changes",
+      "status": "Official December 23 notice; effective January 1, 2027",
+      "reviewed": "2026-12-24",
+      "summary": "The county lists $7 per hour or $30 per day for recording public-access subscriptions, $15 per notary stamp, $40 for motor vehicle VIN inspections, and changes to other recording, election and vehicle fees.",
+      "detail": "The notice is not the full fee schedule; subscription fees are not equivalent to a charge for every public record request. A separate optional $5 wildlife collision prevention fee is listed as something residents may decline. Consult the official notice for the applicable service, and distinguish state charges, county fees and optional charges.",
+      "source": "https://pueblocounty.gov/clerk-and-recorder-department/2027-clerk-and-recorder-notice-fee-changes",
+      "sourceLabel": "County Clerk December 23 fee notice",
+      "related": "https://www.pueblocounty.gov/clerk-and-recorder-department/fee-schedule"
+    },
+    {
+      "id": "clerk-2027-hours",
+      "title": "County Clerk’s recording counter and monthly training hours change in 2027",
+      "status": "Official December 23 hours notice",
+      "reviewed": "2026-12-24",
+      "summary": "The recording counter's regular weekday hours are 8 a.m.–4:30 p.m., with a 1–2 p.m. lunch closure. All Clerk and Recorder locations close at 1 p.m. on the third Wednesday of each month for training; January 20 is the first listed date.",
+      "detail": "The motor vehicle drive-through has its own weekday and Saturday schedule. County holidays and temporary closures still apply; check the posted notice before traveling.",
+      "source": "https://pueblocounty.gov/clerk-and-recorder-department/2027-hours-operation-training-closure-notice",
+      "sourceLabel": "County Clerk 2027 hours and training dates",
+      "related": "https://pueblocounty.gov/clerk-and-recorder/clerk-and-recorder-home"
+    },
+    {
+      "id": "city-budget",
+      "title": "City Council approved its 2027 budget 5–2",
+      "status": "Council motion passed November 23; final signed schedules still to verify",
+      "reviewed": "2026-12-24",
+      "summary": "The November 23 official council meeting lists Ordinance 11317, item R4, and an approved motion with five yes votes and two no votes.",
+      "detail": "The record establishes Council action, not the original proposal, current spending or delivery of services. The signed final schedules and reserve use were not fully retrieved in this review. Avoid applying the earlier proposed budget figures as adopted.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1691/overview",
+      "sourceLabel": "Official November 23 R4 motions and votes",
+      "related": "https://puebloco.portal.civicclerk.com/event/1691/files/report/20336",
+      "amounts": {
+        "yes": 5,
+        "no": 2
+      }
+    },
+    {
+      "id": "medicaid-grace",
+      "title": "Colorado Medicaid work reporting and coverage grace period",
+      "status": "State guidance checked December 24; January 1 reporting, January–June grace period",
+      "reviewed": "2026-12-24",
+      "summary": "New work reporting starts January 1 for some adults ages 19–64. The state FAQ says coverage is not denied or terminated solely for unmet work requirements through June 2027.",
+      "detail": "Other eligibility rules still apply; respond to all letters and renewals on time. Exemptions vary. The state may update its guidance, and individual eligibility is not determined here.",
+      "source": "https://www.healthfirstcolorado.gov/frequently-asked-questions/work-requirements/work-requirements-frequently-asked-questions/",
+      "sourceLabel": "Health First Colorado work requirements FAQ",
+      "related": "https://www.healthfirstcolorado.gov/federal-changes-to-colorado-medicaid/"
+    }
   ]
 }
