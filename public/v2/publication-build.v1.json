@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 639,
+  "searchEntries": 641,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "ccd7cb804455c38aea42d128546fa2cba7cc4512bf473a9ffd834e0b710b0bcf"
+      "sha256": "1bae22d1ea1909ddac95861083a8c91bbe40c47f07e6b2209ca1f9aa4ca295dc"
     },
     {
       "file": "v2/library.html",
-      "sha256": "a2aba6f0516657ddb01b7c4c34e1a1bd78f6a33a22c709f1e75eb00d5a746cdd"
+      "sha256": "797ede6ee7d689aaebe9687fc8596e17a9421c2f86d2e6c88f57920940d94244"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -156,7 +156,7 @@
     },
     {
       "file": "v2/community-resources.html",
-      "sha256": "785fe026d8016b68653acccb7c340c4790207742332dcb887a91469cf35778db"
+      "sha256": "c9f27f3bdfb0852cfa1a16756a787803bafc2bca48f8e45b64964a3ef8a76573"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
@@ -237,6 +237,14 @@
     {
       "file": "v2/research/mental-health-infrastructure-2026-12-27.html",
       "sha256": "4539c4e91ea22e74de52fc08c24eb044d8b873ba3bde728e1390e0f5a9e640e4"
+    },
+    {
+      "file": "v2/research/family-stability-kinship-care-2026-12-27.html",
+      "sha256": "b618bbfb047f41553bb7f51c6e232f8c0ed6f2d50cb57c5937f498b5ca8e29ae"
+    },
+    {
+      "file": "v2/research/childhood-adversity-prevention-2026-12-27.html",
+      "sha256": "dc2a8faa588c61b30ab90bfab92c5b4a1e05e91ed7f06e506cd6b388f43f7203"
     }
   ]
 }
