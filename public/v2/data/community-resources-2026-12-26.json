@@ -504,7 +504,7 @@
         "addiction",
         "community"
       ],
-      "description": "Overnight shelter and recovery-oriented services. Call about tonight’s intake, available space and current rules before traveling.",
+      "description": "Overnight shelter and recovery-oriented services. The provider says pets cannot stay indoors and staff can refer people to pet resources. Call about tonight’s intake, current rules and any pet referral before traveling.",
       "url": "https://www.thepuebloshelter.org/",
       "phone": "719-924-8413",
       "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
@@ -519,7 +519,7 @@
       "uninsured": "unknown",
       "walkIns": "unknown",
       "transportation": "unknown",
-      "childrenAndPets": "Ask about current family, pet and service-animal arrangements; no space promised",
+      "childrenAndPets": "Pet referrals are not guaranteed placement. Ask separately about service-animal arrangements and family needs. The proposed kennel is not verified open.",
       "accessibility": "unknown",
       "requirements": "Confirm with provider",
       "alternatives": "211 Colorado; ask for another provider",
@@ -1229,11 +1229,11 @@
         "legal",
         "children"
       ],
-      "description": "Domestic violence, family abuse, sexual assault and trafficking support. Use official contact; confidential shelter location is not listed.",
+      "description": "Support for people affected by domestic violence, abuse, sexual assault or trafficking. Call the local 24-hour hotline; ask an advocate about safe pet arrangements. Confidential shelter location is not listed.",
       "url": "https://mariposacenterforsafety.org/",
-      "phone": null,
+      "phone": "719-545-8195",
       "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
-      "sourceReviewed": "2026-12-01",
+      "sourceReviewed": "2026-12-26",
       "availability": "not_verified",
       "eligibility": "confirm with provider",
       "hours": null,
@@ -1244,11 +1244,12 @@
       "uninsured": "unknown",
       "walkIns": "unknown",
       "transportation": "unknown",
-      "childrenAndPets": "unknown",
+      "childrenAndPets": "Ask an advocate about safe pet options; pet boarding or placement is not confirmed.",
       "accessibility": "unknown",
       "requirements": "Confirm with provider",
       "alternatives": "211 Colorado; ask for another provider",
-      "directConfirmation": false
+      "directConfirmation": false,
+      "verificationSource": "https://mariposacenterforsafety.org/contact-us/"
     },
     {
       "id": "victim",
@@ -1314,11 +1315,11 @@
       "categories": [
         "animals"
       ],
-      "description": "Pet food distribution calendar including Pueblo sites; confirm eligibility and dates.",
+      "description": "Provider-posted pet food distribution calendar including Pueblo. Check the current calendar before traveling; holiday exceptions supersede regular schedules. Bring official mail showing your address if the posted event requires it; contact the provider about alternatives.",
       "url": "https://coloradopetpantry.org/how-to-get-pet-food/pet-food-banks/",
       "phone": null,
       "geography": "Pueblo County or regional referral serving Pueblo; confirm service boundaries",
-      "sourceReviewed": "2026-12-01",
+      "sourceReviewed": "2026-12-26",
       "availability": "not_verified",
       "eligibility": "confirm with provider",
       "hours": null,
@@ -1333,7 +1334,8 @@
       "accessibility": "unknown",
       "requirements": "Confirm with provider",
       "alternatives": "211 Colorado; ask for another provider",
-      "directConfirmation": false
+      "directConfirmation": false,
+      "verificationSource": "https://coloradopetpantry.org/events/"
     },
     {
       "id": "transport",
@@ -2871,5 +2873,51 @@
     ],
     "privacy": "No private addresses, identity or crisis-search tracking; no household histories or intake form.",
     "inheritance": "Share methods and public source identifiers across Q implementations; Pueblo provider details remain locally scoped."
+  },
+  "petAccessReview": {
+    "asOf": "2026-12-26",
+    "scope": "Website-reviewed, no provider contact, intake capacity, fee, placement or service-animal eligibility confirmed.",
+    "sources": [
+      {
+        "title": "The Pueblo Shelter overnight intake",
+        "url": "https://www.thepuebloshelter.org/"
+      },
+      {
+        "title": "Mariposa local 24-hour hotline",
+        "url": "https://mariposacenterforsafety.org/contact-us/"
+      },
+      {
+        "title": "Safe Havens for Pets referral directory",
+        "url": "https://www.safehavensforpets.org/"
+      },
+      {
+        "title": "ResPet Colorado crisis referral",
+        "url": "https://www.respetcolorado.org/are-you-in-crisis"
+      },
+      {
+        "title": "Colorado Pet Pantry holiday exceptions",
+        "url": "https://coloradopetpantry.org/holiday-schedule-2026/"
+      },
+      {
+        "title": "Colorado Pet Pantry current calendar",
+        "url": "https://coloradopetpantry.org/events/"
+      },
+      {
+        "title": "January 28, 2027 Pueblo provider event listing",
+        "url": "https://coloradopetpantry.org/events/2027-01-28/"
+      }
+    ],
+    "historicalScheduleCorrection": "December 2026 Pueblo distribution was moved to December 22; no December 31 event is presented as current.",
+    "datedEvent": {
+      "date": "2027-01-28",
+      "startLocal": "11:00",
+      "endLocal": "13:00",
+      "timezone": "America/Denver",
+      "venue": "Lynn Gardens Baptist Church, 3804 W Pueblo Blvd, Pueblo",
+      "source": "https://coloradopetpantry.org/events/2027-01-28/",
+      "status": "provider_posted_not_confirmed",
+      "expiresAfter": "2027-01-28T13:00:00-07:00",
+      "displayPolicy": "Historical dated source only; current calendar is always authoritative; no persistent upcoming-event claim."
+    }
   }
 }

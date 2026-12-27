@@ -45,3 +45,26 @@ test('Community conditions are reached from urgent help and media without presen
  assert(s.includes('not proof that a business is operating'));
  assert(!/<form\b|<script\b|<iframe\b/.test(s));
 });
+
+test('Pet care barriers are addressed from housing, safety and recovery; provider bounds remain explicit',()=>{
+ const p=current.records.find(r=>r.id==='pueblo-shelter'),m=current.records.find(r=>r.id==='mariposa'),food=current.records.find(r=>r.id==='pet-pantry');
+ assert.equal(m.phone,'719-545-8195');assert.equal(m.address,null);assert.equal(m.availability,'not_verified');assert.equal(m.directConfirmation,false);
+ assert.equal(m.verificationSource,'https://mariposacenterforsafety.org/contact-us/');
+ assert(p.description.includes('pets cannot stay indoors'));assert(p.childrenAndPets.includes('not guaranteed placement'));assert(p.childrenAndPets.includes('service-animal'));assert(p.childrenAndPets.includes('not verified open'));
+ for(const id of ['housing','safety','addiction']) {
+  const fragment=html.slice(html.indexOf('id="'+id+'"'),html.indexOf('</section>',html.indexOf('id="'+id+'"')));
+  assert(fragment.includes('href="#pet-continuity"'),id);
+ }
+ const pet=html.slice(html.indexOf('id="pet-continuity"'),html.indexOf('</div>',html.indexOf('id="pet-continuity"')));
+ assert(pet.includes('href="tel:7195458195"'));assert(pet.includes('href="tel:7199248413"'));
+ assert(pet.includes('https://www.safehavensforpets.org/'));assert(pet.includes('https://www.respetcolorado.org/are-you-in-crisis'));
+ assert(pet.includes('not confirmed placements'));assert(pet.includes('reports a waiting list'));assert(pet.includes('not verified open'));
+ assert(!/<form\b|<script\b|<iframe\b/.test(pet));
+ assert.equal(food.verificationSource,'https://coloradopetpantry.org/events/');
+ const event=current.petAccessReview.datedEvent;
+ assert.equal(event.date,'2027-01-28');assert.equal(event.status,'provider_posted_not_confirmed');
+ assert.equal(event.expiresAfter,'2027-01-28T13:00:00-07:00');
+ assert(pet.includes('dated record, not an assurance of availability or a recurring schedule'));
+ assert(pet.includes('current calendar is authoritative'));assert(!pet.includes('December 31'));
+ assert(!/next (?:event|distribution)|upcoming event/.test(pet));
+});
