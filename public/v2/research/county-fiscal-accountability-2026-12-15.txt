@@ -1,0 +1,80 @@
+Pueblo County 2027: who bears the budget cuts, and how do we recover?
+Edition 2026-12-15 | ADOPTED_DOCUMENT_LISTED_FINAL_RECONCILIATION_OPEN
+
+What residents should know
+The county budget directory now lists an adopted 2027 budget. A December 15 KOAA headline supplied by a reader reports approval. The final PDF, signed resolutions and roll call were not retrieved; the three disputed appropriations remain open for verification. The December 10 hearing deck is the newest inspected financial baseline, not an independently audited ledger. [S1–S3, S7–S9]
+
+Colorado law sets elected county officer compensation and bars midterm increases or decreases. A county budget vote cannot simply change a commissioner’s statutory salary. Any voluntary return of pay requires legal and accounting review. The state’s schedule for terms starting in 2026–27 identifies $158,669 for Category I-A commissioners including Pueblo; do not apply this to continuing terms without checking their term start and applicable schedule. Individual payroll and benefits remain to be reconciled. [S4–S6, S10]
+
+Leadership and the distribution of sacrifice
+The hearing table lists the commissioners’ office at $938,502 compared with $990,546 for FY26, down $52,044 (5.25%). It lists six FTE, $691,421 in salaries, $68,688 health insurance and $52,894 FICA; reported total $813,002, with a $1 component-rounding difference. These are budget figures, not amounts paid. An earlier preliminary research pass reported eight positions and $876,820 in listed personnel cost; preserve that earlier estimate as unverified and superseded for current comparison. Six FTE do not establish which employees separated. [S2 PDF pp29,32]
+
+The sheriff hearing figure is $41,563,677 versus $49,793,369 in FY26 (−16.53%). Other Administration rises to $27,209,021 from $20,857,700 (+30.45%); the category is not executive pay and must be decomposed into financing, transfers, contracts and other object codes. The reduction plan was personnel-based, not an identical 15% cut in every total departmental budget. Compare comparable scope and service obligations before judging fairness. The question is not proof of wrongdoing.
+
+Fiscal timeline and debt
+The December 10 deck describes an initial $8.55M shortfall and $9.81M operating reductions. Its all-fund proposal falls from $255.81M to $206.99M; much of the change reflects capital projects. This is not $48.82M in recurring savings. [S2 pp5–6,25]
+
+County-reported remaining loan principal is $294.6M; scheduled principal plus interest through 2056 is $510.7M, of which $302.6M concerns jail loans and $208.1M other financing. The December 2026 $35.8M borrowing has a projected $75.7M total payment stream; do not add that stream to the reported debt total without proving exclusion. [S2 pp18–20]
+
+The county attributes pressure to the 2021 financing decision after rejected 2015, 2017 and 2019 jail tax proposals, the $126.4M 2022 borrowing, declining marijuana revenue ($14.3M in 2021, $5.4M in 2025), $17.2M general-fund contribution to jail construction in 2025, $6M growth in selected costs in 2023–25, and $12.1M expected savings not achieved in 2026. These are county explanations; original votes, contracts, audits and trustee records remain necessary. [S2 pp8–16]
+
+Reconciliation: do not combine unlike numbers
+The detailed hearing reserve table gives $124,323,083 revenue and $121,817,999 expenses, difference $2,505,084; adds $274,047 projected opening balance to reach $2,779,131; allocates $1,264,763 to stabilization, leaving $1,514,368. The closing slide separately states a $1.86M expected operating surplus. Preserve both, do not average them or choose a final figure until the adopted fund schedules explain the scope and timing. [S2 pp30–31,45]
+
+December 10 reduction-plan amounts are a separate stage from FY26-to-FY27 budget variance. County commissioners’ assigned reduction $63,593 and submitted $63,482 are not the same as the $52,044 year-over-year difference or $70,998 reduction from the hearing starting figure. The initial gap, total cuts and fund-balance stock are distinct.
+
+Human consequences
+County HR reports 108 affected people as of December 9: 73 reduction-in-force, 14 other separations, 6 reduced hours and 15 retirees. Sheriff's Office accounts for 58 affected, including 37 full-time and 21 part-time, not 58 confirmed layoffs. January 2027 headcount projection 1,146 versus January 2026 1,311; distinguish headcount from authorized FTE, filled posts and service coverage. [S2 pp32,34–38]
+
+Track reemployment, vacancy duration, overtime, safe staffing, court backlog, processing delays, public access and actual recurring net savings. A city hire is not a replacement county position. Publish aggregates, not private employee case records.
+
+Decision register
+December 10 postponed adoption until December 15. Three reported open costs were $69,000 Flock cameras, $272,000 coroner lease and $223,000 for two deputy district attorneys, totaling $564,000. Status of each: unknown pending signed decision, amount, funding source, term and implementation. The lease may have non-appropriation conditions; the cameras require privacy and procurement review; the prosecutor posts require workload and court-capacity analysis. Do not assume all three were approved or rejected. [S8–S9]
+
+RX: recovery options and 2027 transition
+First 30 days: reconcile adopted budget and actual cash, identify statutory obligations and critical service floors; assign debt payment owners and backup staff. Days 31–90: audit administrative object codes, contracts, overtime and vacancy assumptions; test shared services, procurement and voluntary redeployment. Quarterly: compare actual results with budget, examine service and workforce harms, disclose corrective actions. County's proposed 2031 reserve target is 10% of operating spending; track against documented definitions. [S2 pp40–45]
+
+Use recurring net savings = recurring spending reduction + recurring revenue gain − implementation and offset costs. Separate one-time proceeds and restricted funds. Use cash forecast and safety/legal gates before reductions; debt refinancing requires a discounted lifecycle comparison, fees and risk analysis. No savings credited before evidence of realization.
+
+Illustrative sensitivity on the detailed hearing baseline, not a forecast: $2,505,084 less 1% of $124,323,083 = approximately $1,261,853; less 20% of $9.81M = $543,084; both shocks together = approximately −$700,147. Final budget and timing may change these outcomes.
+
+Public records and accountability
+Request December 15 agenda, minutes, free video/audio link, signed budget and appropriation resolutions; final line items, payroll/benefit schedules, executive contracts, travel, consultants, reimbursements, procurement and amendments; monthly expenditure/encumbrance and fund-balance records, debt trustee notices, workforce and service metrics. Ask for existing electronic records, public portions with redactions, rolling production and a fee estimate before paid work. Requests drafted, not sent.
+
+Monthly scorecard: budget-to-actual by fund and department, restricted/unrestricted cash, payment timeliness, aggregate workforce, overtime, service levels, leadership versus frontline recurring costs, procurement compliance and progress on the financial control policy. Missing data remains unknown, not zero. Preserve source edition, scope, date, locator, calculation, corrections and evidence status. No autonomous monitoring, publication, or independent audit claimed.
+
+Department table (USD; hearing deck p29; final reconciliation pending)
+Administrative Operations | 5577547 | 5958527 | 5207789 | 3580413 | -2378114 | -39.91
+Assessor | 2732307 | 2474433 | 2486182 | 2165849 | -308584 | -12.47
+Budget & Finance | 1856385 | 1808091 | 1728617 | 1556317 | -251774 | -13.92
+Clerk | 6010174 | 6203677 | 5878742 | 5468549 | -735128 | -11.85
+Correctional Services | 4349943 | 4231265 | 4132398 | 4123583 | -107682 | -2.54
+County Attorney | 2173918 | 1946369 | 1579509 | 1395739 | -550630 | -28.29
+County Commissioners | 1256063 | 990546 | 1009500 | 938502 | -52044 | -5.25
+County Coroner | 1698309 | 1779010 | 1829630 | 1373536 | -405474 | -22.79
+County Surveyor | 9858 | 10647 | 10630 | 9226 | -1421 | -13.35
+CSU Extension | 1161699 | 1350722 | 1169198 | 1240410 | -110312 | -8.17
+District Attorney | 6767954 | 6678478 | 6416258 | 5751222 | -927256 | -13.88
+Facilities | 6239441 | 5881249 | 6734551 | 5904951 | 23702 | 0.40
+Fleet | 3930824 | 1618425 | 1719350 | 1659015 | 40590 | 2.51
+Human Resources | 1992666 | 1743258 | 2104557 | 1698900 | -44358 | -2.54
+IT | 6960996 | 5839491 | 6206050 | 5649823 | -189668 | -3.25
+Other Administration | 55632937 | 20857700 | 25079618 | 27209021 | 6351321 | 30.45
+Parks | 2390206 | 14049905 | 2294735 | 1950786 | -12099119 | -86.12
+Planning & Development | 2778517 | 3684159 | 3914045 | 3507570 | -176589 | -4.79
+Public Relations | 192188 | 34100 | 148240 | 141828 | 107728 | 315.92
+Sheriff | 46083669 | 49793369 | 46331410 | 41563677 | -8229692 | -16.53
+Treasurer | 2785871 | 1931286 | 2059326 | 1756108 | -175178 | -9.07
+Utilities | 2712846 | 3172974 | 3172974 | 3172974 | 0 | 0.00
+
+Sources
+S1 County 2027 budget directory — adopted PDF listed — https://county.pueblo.org/budget-and-finance-department/2027-budget — directory inspected 2026-12-15
+S2 County December 10 hearing presentation (45 PDF pages) — https://county.pueblo.org/sites/default/files/2026-12/FINAL%20Pueblo%20County%202027%20Budget%20Hearing.pdf — text inspected; pages 5, 18, 29, 32 and 36 visually checked
+S3 Adopted budget PDF — https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%202027%20Adopted%20Budget.pdf — listed; document retrieval failed; not reconciled
+S4 Colorado Constitution Article XIV section 15 — https://codes.findlaw.com/co/colorado-constitution-of-1876/co-const-art-xiv-sect-15/ — text inspected
+S5 Colorado Legislative Council Staff salary schedules for 2026–27 terms — https://content.leg.colorado.gov/publications/2026-and-2027-salaries-elected-county-officials — listing and indexed salary table reviewed
+S6 Colorado county officer salary statute §30-2-102 (2025 edition) — https://law.justia.com/codes/colorado/title-30/compensation-fees/article-2/section-30-2-102/ — legal reference; check latest amendments
+S7 KOAA December 15 budget approval report — https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-commissioners-approve-2027-budget-after-months-of-debate-over-8-5m-shortfall — headline in reader-supplied screenshot; article inaccessible; not a roll-call record
+S8 KOAA December 10 postponement report — https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-commissioners-delay-2027-budget-vote-as-layoffs-begin-amid-8-5-million-shortfall — indexed report reviewed
+S9 December 11 reporting on unresolved appropriations — https://www.aol.com/articles/pueblo-county-cut-nearly-50-103120000.html — indexed report reviewed; not final votes
+S10 County historical salary publications — https://county.pueblo.org/budget-and-finance-department/pueblo-county-salaries — records lead; individual 2027 payroll not verified

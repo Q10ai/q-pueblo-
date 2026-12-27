@@ -54,3 +54,6 @@ A requester may voluntarily seek tailored depth, regulated/private records proce
 Deterministic production output, metadata contracts and synthetic regression tests can be implemented without a live provider. Full source retrieval, independent corroboration, genuine real-world examples for every subject, usable secure private inquiries, advanced forensic models, original-paper composition and human approval workflows remain separate validation/deployment gates.
 
 The old static website remains available; the clean rebuild is on a separate, nonproduction branch.
+
+## Public-evidence safeguards amendment (2026-12-21)
+Apply the [public-evidence guardrails protocol](../../docs/research/2026-12-21-public-evidence-guardrails.md) and candidate register when producing full reports, RX and possibilities. Search prior evidence first; capture attributable needs, safeguard candidates, qualification gaps, competing options, risks, transferability and downstream corrections. Public-source-only civic research; no outreach, requests or policy execution. No new product or deployment authority is conferred.

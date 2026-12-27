@@ -1,3 +1,12 @@
+import {projectSubjectArt} from './project-subject-art.mjs';
+import {projectResidentTrust} from './project-resident-trust.mjs';
+import {projectYearEndEvidence} from './project-year-end-evidence.mjs';
+import {projectTacoHome} from './project-taco-home.mjs';
+import {projectResearchContinuity} from './project-research-continuity.mjs';
+import {projectCivicGovernance} from './project-civic-governance.mjs';
+import {sweepPublicReading} from './sweep-public-reading.mjs';
+import {projectPlainReading} from './project-plain-reading.mjs';
+import {projectShareablePdfs} from './project-shareable-pdfs.mjs';
 import {organizePublicSubjects} from './project-topic-organization.mjs';
 import {projectPublicLinks} from './project-public-links.mjs';
 import {projectQ10Visuals} from './project-q10-visual.mjs';
@@ -87,6 +96,7 @@ for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources','qp-
 // Explicit public-only registry; no raw observations or private records.
 write('data/qp-public-technology-observatory-2026-12-05.json',fs.readFileSync('public/data/qp-public-technology-observatory-2026-12-05.json'));
 write('_headers',fs.readFileSync('public/_headers'));
+write('.well-known/security.txt',fs.readFileSync('public/.well-known/security.txt'));
 // Retain old PUBLIC reference URLs without old scripts, style, forms or data
 // fetches. These newly rendered noindex pages are historical, not current.
 const historical=[],archiveSkipped=[];
@@ -265,7 +275,7 @@ if(fs.existsSync(path.join(out,'updates.html'))){
  write('updates.html',read('updates.html').replace('</main>',block+'</main>'));
 }
 if(fs.existsSync(path.join(out,'report-county-budget-2027.html'))){
- const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked again on December 7, 2026: preliminary budget materials were listed, and no adopted document was located. A <a href="https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195">published hearing notice</a> identifies December 10 as the anticipated adoption hearing. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
+ const block='<section><h2>Review status and newer coverage</h2><p>The original report’s November 15, 2026 recheck deadline has passed. Its figures have not been fully reverified for this release. The November 21 regional watch includes a newer dated budget summary. The official county budget directory was checked again on December 7, 2026: preliminary budget materials were listed, and no adopted document was located. The County’s adopted budget is now listed, and the December 15 adoption supersedes this historical review. See the adopted figures and source in the December 24 year-end record. A <a href="https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-233195">published hearing notice</a> identifies December 10 as the anticipated adoption hearing. This directory check does not verify every figure in the earlier report or establish that no adoption has occurred.</p><p><a href="/v2/now.html#issue-county-budget-2027">Read newer budget coverage</a> · <a href="/v2/research/county-budget-recovery-2026.html">Read the full fiscal recovery research paper and LEAP model</a> · <a href="https://county.pueblo.org/budget-and-finance-department/2027-budget">Official county budget directory</a></p></section>';
  write('report-county-budget-2027.html',read('report-county-budget-2027.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 if(fs.existsSync(path.join(out,'topics.html'))){
@@ -448,7 +458,7 @@ projectSemanticTopicQuality({read,write});
   ['v2/research/public-asset-intelligence-2026-12-04.html','Public buildings, property taxes and lifecycle costs','2026-12-04','Dated research candidate; costs and tax incidence not fully reconciled'],
   ['v2/community-life.html','Things to do, eat, see and create in Pueblo','2026-12-03','Dated organizer-linked directory; not a live calendar'],
   ['v2/everyday-resources.html','Enjoy, learn, find help and connect in Pueblo','2026-12-03','Initial living resource guide; check provider terms, hours and availability'],
-  ['v2/community-resources.html','Find local help in Pueblo County','2026-12-01','Dated community assistance directory; eligibility and availability must be confirmed']
+  ['v2/community-resources.html','Find local help in Pueblo County','2026-12-26','Dated help directory; selected public sources refreshed; eligibility and availability must be confirmed']
  ];
  for(const [input,title,edition,status] of guides){
   const html=read(input),id='route:'+input,url='/'+input;
@@ -575,8 +585,135 @@ for(const route of ['index.html','v2/index.html']){
 
 write('v2/site.css',read('v2/site.css')+'\n#home #contact-pueblo .qp-connect-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;text-align:center;width:100%;min-height:64px;padding:.85rem 1rem;box-sizing:border-box;border:1px solid #d3ad70;border-radius:10px;background:#18253c;color:#fff4d9;text-decoration:none}#home #contact-pueblo .qp-connect-link span{font-size:.9rem;font-weight:400;color:#e1ecf4}#home #contact-pueblo .qp-connect-link:hover,#home #contact-pueblo .qp-connect-link:focus-visible{background:#2b3654;text-decoration:underline}\n');
 organizePublicSubjects({read,write});
-const livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
+console.log(JSON.stringify({civicGovernance:projectCivicGovernance({read,write})}));
+console.log(JSON.stringify({plainReading:projectPlainReading({read,write})}));
+sweepPublicReading({stageRoot:out,read,write});
+let livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 projectPublicLinks({routes:livePaths,read,write});
+const pdfReceipt=projectShareablePdfs({out,read,write});
+console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
+// December 12 regional connections: add dated public navigation without changing archived source editions.
+{
+ const url='/v2/research/regional-connections-2026-12-12.html';
+ const id='regional-connections-20261212';
+ const card='<section class="section wrap" id="'+id+'"><p class="eyebrow">December 12, 2026 · Developing research</p><h2><a href="'+url+'">What connects Pueblo’s decisions?</a></h2><p>Budget vote, Falcon hearing, data center rules, healthcare, shelter expansion and neighborhood development: see the dates, evidence gaps and shared effects.</p></section>';
+ for(const route of ['index.html','v2/index.html']){
+  const html=read(route),re=/<section\b[^>]*id="contact-pueblo"[^>]*>/;
+  if(!re.test(html)||html.includes(id))throw Error('December update homepage insertion '+route);
+  write(route,html.replace(re,m=>card+m));
+ }
+ for(const route of ['v2/now.html','v2/library.html','v2/research/ecoasis-2026-11-30.html','v2/research/project-falcon-2026-12-08.html','v2/research/county-budget-recovery-2026.html','v2/research/pediatric-medicaid-continuity-2026-12-01.html']){
+  const html=read(route);
+  if(!html.includes('</main>')||html.includes(id))throw Error('December update crosswalk '+route);
+  write(route,html.replace('</main>',card+'</main>'));
+ }
+ const library=JSON.parse(read('v2/library-index.v1.json'));
+ const entry={id:'route:regional-connections-2026-12-12',title:'What connects Pueblo’s decisions?',url,collections:['pages'],edition:'2026-12-12',editionMeaning:'Selected research and decision update; original sources retain their dates',status:'Developing research; reported decisions and evidence gaps distinguished',recordIds:[],text:'County budget adoption vote December 15; Falcon hearing December 14; Ecoasis and data center rules December 17; Pueblo Shelter groundbreaking December 16; Medicaid, Resource Exchange case management, Dillon Drive, Public Works leadership, state transition, Bessemer heritage, AI energy, institutional cooperation, shared water, schools, public costs and jobs. Dated research and original source links. No final outcomes asserted.'};
+ if(library.documents.some(x=>x.id===entry.id||x.url===url))throw Error('Repeated December update search identity');
+ library.documents.push(entry);
+ const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
+ write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
+}
+// December 15 county budget evidence edition: connect existing research without rewriting history.
+{
+ const url="/v2/research/county-fiscal-accountability-2026-12-15.html", title="Pueblo County 2027: who bears the budget cuts, and how do we recover?";
+ const card='<section aria-label="County fiscal accountability"><h2>December 15 county budget update</h2><p>The official directory now lists the adopted budget; final appropriations still need reconciliation. Compare leadership costs, workforce impacts, debt and service continuity.</p><p><a href="'+url+'">Read the county accountability report and data</a></p></section>';
+ for(const route of ['v2/research/county-fiscal-workforce-2026-12-04.html','v2/research/county-money-ledger-2026-12-05.html','v2/research/county-budget-recovery-2026.html','v2/now.html','v2/kos/money.html','v2/kos/governance.html','v2/library.html','pueblo-2027-transition.html']){
+  if(!fs.existsSync(path.join(out,route)))throw Error('County fiscal crosswalk missing '+route);
+  const h=read(route);if(!h.includes('</main>')||h.includes('href="'+url+'"'))throw Error('County fiscal crosswalk invalid '+route);
+  write(route,h.replace('</main>',card+'</main>'));
+ }
+ const library=JSON.parse(read('v2/library-index.v1.json'));
+ const entry={id:'route:county-fiscal-accountability-2026-12-15',title,url,collections:['pages','living'],edition:'2026-12-15',editionMeaning:'Dated county budget hearing and adopted document listing',status:'Adopted document listed; final figures and vote reconciliation open',recordIds:[],text:read("v2/research/county-fiscal-accountability-2026-12-15.txt")};
+ if(library.documents.some(d=>d.id===entry.id||d.url===url))throw Error('Duplicate county accountability reading');
+ library.documents.push(entry);
+ for(const c of library.collections)if(['pages','living'].includes(c.id))c.count=library.documents.filter(d=>d.collections?.includes(c.id)).length;
+ write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
+}
+// Connect current, source-qualified releases without restoring old executable pages.
+{
+ const records=[
+  ['development-explorer','Regional Development Explorer','/development-explorer.html','Dated research leads; project status requires verification'],
+  ['primary-jobs-2026','Primary jobs and public value','/primary-jobs-2026.html','Working report: local pay, benefits and costs'],
+  ['county-revitalization-2026-12-21','Beyond Comanche: Pueblo County’s transition','/research/county-revitalization-2026-12-21.html','Formation reported in secondary sources; signed resolution not verified'],
+  ['primary-jobs-calculator','Local jobs and spending calculator','/v2/research/primary-jobs-calculator.html','Hypothetical example, not a project forecast']
+ ];
+ const links='<section id="regional-development-dec21"><h2>Explore Pueblo’s economy and transition</h2><ul>'+records.map(([,title,url,status])=>'<li><a href="'+url+'">'+title+'</a> · '+status+'</li>').join('')+'</ul></section>';
+ for(const route of ['v2/now.html','v2/library.html','reports-static.html']){
+  const page=read(route);if(!page.includes('</main>'))throw Error('Regional links missing insertion point: '+route);
+  write(route,page.replace('</main>',links+'</main>'));
+ }
+ const jobs=read('primary-jobs-2026.html');
+ write('primary-jobs-2026.html',jobs.replace('</main>','<p><a href="/v2/research/primary-jobs-calculator.html">Open the local spending calculator</a></p></main>'));
+ const aiPath='v2/read/subject-ai.html';
+ const ai=read(aiPath), fragment=fs.readFileSync('rebuild/data/public-ai-reading.v1.html','utf8').trim();
+ if(!ai.includes('</main>'))throw Error('Missing AI reading insertion point');
+ write(aiPath,ai.replace('</main>',fragment+'</main>'));
+ const library=JSON.parse(read('v2/library-index.v1.json'));
+ const aiDoc=library.documents.find(d=>d.id==='subject:ai'&&d.url==='/'+aiPath);
+ if(!aiDoc)throw Error('Missing canonical AI library record');
+ aiDoc.text+=' Six local lessons: check original sources; compare artificial intelligence and institutional learning; protect personal information; distinguish proposed data-center rules from permits; keep people in charge; measure effort and energy honestly.';
+ for(const [id,title,url,status] of records){
+  if(!fs.existsSync(path.join(out,url.slice(1))))throw Error('Missing regional research destination: '+url);
+  if(library.documents.some(d=>d.url===url))continue;
+  library.documents.push({id:'route:'+id,title,url,collections:['pages'],edition:'2026-12-21',editionMeaning:'Indexed in the December 21 regional release',status,recordIds:[],text:title+' · '+status+' · economic development, jobs, labor, local public spending, Comanche transition'});
+ }
+ const flow=JSON.parse(read('v2/research-papers.v1.json')).papers.find(x=>x.id==='paper:follow-dollar-2026-12-22');
+ if(!flow||!fs.existsSync(path.join(out,flow.url.slice(1))))throw Error('Missing registered economic circulation paper');
+ if(!library.documents.some(x=>x.url===flow.url))library.documents.push({id:flow.id,title:flow.title,url:flow.url,collections:['pages'],edition:flow.edition,editionMeaning:flow.editionMeaning,status:flow.status,recordIds:[],text:flow.text});
+ for(const route of ['v2/library.html','v2/read/subject-economy.html','v2/read/subject-money.html']){
+  const page=read(route);if(!page.includes('</main>'))throw Error('Missing economic reading insertion point '+route);
+  if(!page.includes('href="'+flow.url+'"'))write(route,page.replace('</main>','<p><a href="'+flow.url+'">Follow the Dollar: local economic circulation and household benefits</a></p></main>'));
+ }
+ const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
+ write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
+}
+// December 27 primary-source amendment: keep existing historical research editions intact.
+{
+ const link='/v2/research/council-dec28-2026.html';
+ const card='<section id="dec27-agenda-primary-source" aria-label="December 27 primary-source update"><h2>December 27 evidence update: read the official Council packet</h2><p>The complete 524-page December 28 agenda was obtained and selected item pages checked. S1 contains the nonbinding Falcon MOU; the $28.2344 million known-component scenario includes conditional debt support, while infrastructure estimates and unpriced land remain separate. RISE is an application-only proposal and the two camera measures are individual permits. No December 28 vote, execution or payment is established.</p><p><a href="'+link+'">Read the corrected pre-meeting paper and exact official source</a></p></section>';
+ for(const route of ['project-falcon.html','v2/research/project-falcon-2026-12-08.html','v2/research/follow-dollar-2026-12-22.html','v2/kos/money.html','v2/kos/governance.html','v2/library.html']){
+  const page=read(route);if(!page.includes('</main>')||page.includes('id="dec27-agenda-primary-source"'))throw Error('December agenda source crosswalk '+route);
+  write(route,page.replace('</main>',card+'</main>'));
+ }
+}
+projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=>x.path),sourceCommit:sha,queue:JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'))});
+projectTacoHome({read,write});
+projectYearEndEvidence({read,write});
+projectResidentTrust({read,write});
+// Canonical metadata for the three reader-facing destinations confirmed live.
+// Keep the existing .html routes and anchors; Cloudflare already redirects them
+// to extensionless URLs. No wildcard redirect or invented organization markup.
+for(const [route,slug,title,description] of [
+ ['v2/now.html','v2/now','What’s Happening Now | Q Pueblo','Dated Pueblo government decisions, public hearings, budget records and source-linked updates.'],
+ ['v2/connect.html','v2/connect','Connect, ask and contribute | Q Pueblo','Public corrections, questions, accessibility feedback and local research leads. No automatic submission.'],
+ ['v2/public-trust.html','v2/public-trust','Public trust, disclosures and corrections | Q Pueblo','Understand evidence, corrections, privacy and unresolved ownership and funding disclosures.']
+]){
+ let page=read(route);
+ const canonical='https://qpueblo.pages.dev/'+slug;
+ const escMeta=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+ const metadata=(re,tag)=>{if(re.test(page))page=page.replace(re,tag);else page=page.replace('</head>',tag+'</head>');};
+ metadata(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i,'<link rel="canonical" href="'+canonical+'">');
+ metadata(/<meta\b[^>]*\bname=["']description["'][^>]*>/i,'<meta name="description" content="'+escMeta(description)+'">');
+ for(const [property,value] of [['og:type','website'],['og:title',title],['og:description',description],['og:url',canonical],['og:image','https://qpueblo.pages.dev/assets/pueblo-riverwalk-hero.webp']]){
+  metadata(new RegExp('<meta\\b[^>]*\\bproperty=["\']'+property+'["\'][^>]*>','i'),'<meta property="'+property+'" content="'+escMeta(value)+'">');
+ }
+ metadata(/<meta\b[^>]*\bname=["']twitter:card["'][^>]*>/i,'<meta name="twitter:card" content="summary_large_image">');
+ write(route,page);
+}
+// Give Spanish readers the current guide without rewriting the archived original.
+{
+ const route='es.html', original=read(route);
+ if(original.includes('<main')&&!original.includes('current-spanish-guide'))write(route,original.replace(/<main\b[^>]*>/,m=>m+'<p id="current-spanish-guide" lang="es"><a href="/v2/es.html">Información actual, fechas importantes y ayuda en español</a></p>'));
+ for(const route of ['index.html','v2/index.html']){
+  let html=read(route);
+  const tag='<link rel="alternate" hreflang="es" href="https://qpueblo.pages.dev/v2/es">';
+  if(/<link\b[^>]*hreflang=["']es["'][^>]*>/.test(html))html=html.replace(/<link\b[^>]*hreflang=["']es["'][^>]*>/,tag);else html=html.replace('</head>',tag+'</head>');
+  write(route,html);
+ }
+}
+projectSubjectArt({read,write});
+livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
 const available=new Set(fileHashes(out).map(x=>'/'+x.path));

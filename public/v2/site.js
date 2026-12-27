@@ -4,7 +4,7 @@
  const input=document.getElementById("subject-search");
  if(!input)return;
  const message=document.getElementById("subject-search-message");
- const directResults=document.createElement("div");directResults.id="subject-search-results";if(message&&document.getElementById("resident-needs"))message.after(directResults);
+ const directResults=document.createElement("div");directResults.id="subject-search-results";if(message&&(document.getElementById("resident-needs")||input.closest(".ke-home-group")))message.after(directResults);
  const cards=[...document.querySelectorAll("[data-entry-card]")];
  const clean=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  const filler=new Set(["a","an","are","be","can","could","do","does","for","from","how","i","in","is","it","my","of","on","our","the","their","there","to","we","what","when","where","which","who","why","will","with","you"]);

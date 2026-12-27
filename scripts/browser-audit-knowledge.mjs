@@ -8,6 +8,16 @@ const {chromium}=require('playwright');
 const base='http://127.0.0.1:8766';
 const browser=await chromium.launch({headless:true});
 const reports=[];
+async function openHomepageReadingPaths(page) {
+ const panels=page.locator('.ke-home-group');
+ assert.equal(await panels.count(),5,'Five resident reading paths');
+ assert(await page.locator('#ke-front-q').isVisible(),'Search is visible before any panel opens');
+ for(const panel of await panels.all()){
+  assert.equal(await panel.evaluate(e=>e.open),false,'Reading path starts collapsed');
+  await panel.locator(':scope > summary').click();
+  assert.equal(await panel.evaluate(e=>e.open),true,'Reading path opens through its public summary');
+ }
+}
 try{
  const res=await fetch(base+'/v2/research/knowledge-projection-receipt.v1.json');
  assert(res.ok,'Projected research receipt must be available');
@@ -38,7 +48,12 @@ try{
   const card=page.locator('#knowledge-canonical-budget-2026');
   assert.equal(await card.count(),1);
   assert((await card.innerText()).includes('$128,202,143'));
-  if(!await card.locator('details').evaluate(d=>d.open))await card.locator('details summary').click();
+  const depth=card.locator(':scope > details.qp-reading-depth');
+  assert.equal(await depth.count(),1,'Exactly one complete research disclosure');
+  const originalSummary=card.locator(':scope > details.qp-technical-answer');
+  assert.equal(await originalSummary.count(),1,'Original technical summary remains available');
+  assert.equal(await originalSummary.evaluate(d=>d.open),false,'Technical summary starts closed');
+  if(!await depth.evaluate(d=>d.open))await depth.locator(':scope > summary').click();
   assert((await card.locator('.qp-authored-body').innerText()).includes('$43,655,487'));
   const link=await card.locator('a[download]').getAttribute('href');
   const download=await fetch(base+link);
@@ -52,6 +67,7 @@ try{
   const vc=await browser.newContext({viewport:{width,height:900}});
   const vp=await vc.newPage();
   await vp.goto(base+'/',{waitUntil:'domcontentloaded'});
+  await openHomepageReadingPaths(vp);
   await vp.locator('#qp-research-archive > summary').click();await vp.locator('#qp-current-stories > summary').click();
   assert.equal(await vp.locator('section.qp-research-feature .qp-feature-tile').count(),5,'Five existing canonical research entrances');
   assert.equal(await vp.locator('#public-technology-observatory a.qp-feature-tile[href="/v2/research/public-technology-observatory-2026-12-05.html"]').count(),1,'One public technology entrance');
@@ -66,7 +82,7 @@ try{
   }
   const financeSizes=await vp.locator('#budget-focus .qp-finance-feature,[aria-label="County financial recovery research"] .qp-feature-tile').evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect();return [b.width,b.height];}));
   assert.equal(financeSizes.length,4);
-  assert(financeSizes.every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'All four finance tiles share the same dimensions at '+width);
+  assert(financeSizes.every(([w,h])=>Math.abs(w-financeSizes[0][0])<2&&Math.abs(h-financeSizes[0][1])<2),'All four finance tiles share the same dimensions at '+width+' '+JSON.stringify(financeSizes));
   assert.equal(await vp.locator('[data-entry-card]').count(),26);
   assert.equal(await vp.locator('.qp-tile-suggestions').count(),8);
   const disclosure=vp.locator('#airport-veto-briefing-20261130 .qp-tile-suggestions');
@@ -93,8 +109,10 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
- await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
- assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome must lead the homepage');
+ await openHomepageReadingPaths(page);
+  await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
+ assert(await page.locator('#help-first').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.ke-front-search')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Emergency contacts precede general research search');
+ assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome remains the first content section after immediate help and research search');
  assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
@@ -197,6 +215,8 @@ try{
  await page.goto(base+'/v2/research/pueblo-airport-hangar-2026-11-26.html',{waitUntil:'domcontentloaded'});
  assert((await page.locator('h1').innerText()).includes('Pueblo Memorial Airport'));
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ await page.locator('header.site .nav-links a[href="#rrr"]').click();
+ assert(await page.locator('#rrr').isVisible(),'Old Ask Q shortcut opens its parent reading path');
  await page.locator('#rrr-suggestion').selectOption({label:'What happened at Aspen Acres and what can we learn from recovery?'});
  assert.equal(await page.locator('#rrr-query').inputValue(),'What happened at Aspen Acres and what can we learn from recovery?','Dropdown must populate the editable question');
  await page.locator('#rrr-query').fill('What happened at Aspen Acres?');
@@ -206,6 +226,16 @@ try{
  assert((await page.locator('#qified-output').inputValue()).includes('319'),'Ask Q automatically supplies research');
  reports.push({rrrBeforePrompt:true,guidedDropdown:true,newsTiles:2,communityContactTiles:6,oneSubmitAnswer:true});
  // Verify the original resident complaint on the actual clean production package.
+ await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What are the costs of the municipal jail agreement?')+'&record='+encodeURIComponent('paper:municipal-jail-2026-11-24'),{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#ask-kos-results .qp-plain-answer'),{},{timeout:20000});
+ const plain=page.locator('#ask-kos-results .qp-plain-answer');
+ assert((await plain.innerText()).includes('$844,902.00'));assert((await plain.innerText()).includes('$913,996.50'));
+ assert.equal(await page.locator('#ask-kos-results .qp-technical-answer').evaluate(d=>d.open),false);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Plain jail answer mobile overflow');
+ await page.goto(base+'/v2/research/municipal-jail-2026-11-24.html',{waitUntil:'domcontentloaded'});
+ assert((await page.locator('#qp-plain-jail-story').innerText()).includes('$821,250.00'));
+ assert.equal(await page.locator('#leadership-evidence-20261204 > details').evaluate(d=>d.open),false);
+
  await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent('What are the latest dated regional developments?'),{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.querySelector('#ask-kos-results .qp-current-briefs')?.children.length>0);
  assert((await page.locator('#ask-kos-status').innerText()).includes('not a live search'));
@@ -377,5 +407,26 @@ try{
  assert(await cp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Compact Ask overflow '+width);
  await cc.close();reports.push({width,compressedAsk:true,currentOverview:true});
  }
+ // Resident-first routes are static and must remain useful even without script.
+ for(const width of [320,390,768,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false}), hp=await ctx.newPage();
+  await hp.goto(base+'/',{waitUntil:'domcontentloaded'});
+  assert(await hp.locator('#help-first a[href="tel:911"]').isVisible(),'Emergency call on home');
+  await hp.goto(base+'/v2/community-resources.html',{waitUntil:'domcontentloaded'});
+  for(const phone of ['911','988','211'])assert(await hp.locator('#urgent-help a[href="tel:'+phone+'"]').isVisible(),'Help without script: '+phone);
+  assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Help page overflow '+width);
+  await hp.locator('#needs a[href="#housing"]').first().click();
+  assert(await hp.locator('#housing').isVisible(),'Shelter path works offline');
+  assert(await hp.locator('#es-help').isVisible(),'Spanish quick guide is static');
+  await ctx.close();reports.push({width,helpFirst:true,offlineDirectory:true});
+ }
+ const hc=await browser.newContext({viewport:{width:390,height:850}}),hp=await hc.newPage();
+ await hp.goto(base+'/v2/community-resources.html',{waitUntil:'domcontentloaded'});
+ await hp.locator('#resource-search').fill('naloxone');
+ assert(await hp.locator('#addiction').isVisible(),'Search returns recovery category');
+ await hp.locator('#needs a[href="#food"]').first().click();
+ assert.equal(await hp.locator('#resource-search').inputValue(),'','Category navigation clears incompatible filter');
+ assert(await hp.locator('#food').isVisible());
+ await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}

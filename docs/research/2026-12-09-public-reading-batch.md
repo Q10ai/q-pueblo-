@@ -1,0 +1,3 @@
+# Public reading correction batch — 2026-12-09
+
+Adds 31 public topic explanations and 94 Aspen Acres packet explanations to the existing 57. Each is based on the corresponding registered answer or abstract, not a fresh source investigation. Original evidence, sources, numerical assumptions and technical versions remain available. An overview is not an exact answer to all questions. No new emergency or government service is activated. Remaining older living, supplemental and chapter editions need editorial review. Readability metrics are triage only; mobile tests and release checks remain mandatory.

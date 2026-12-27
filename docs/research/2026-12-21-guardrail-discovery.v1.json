@@ -1,0 +1,166 @@
+{
+  "schema": "qp.guardrail-discovery.v1",
+  "edition": "2026-12-21",
+  "status": "CANDIDATE_REGISTER",
+  "autoPublish": false,
+  "autoInstall": false,
+  "sourceScope": "PUBLIC_ONLY",
+  "records": [
+    {
+      "id": "gfoa-capital-plan",
+      "title": "Multi-year capital planning",
+      "url": "https://www.gfoa.org/materials/multi-year-capital-planning",
+      "publisher": "GFOA",
+      "applicability": "VOLUNTARY_REFERENCE",
+      "domains": [
+        "infrastructure",
+        "water",
+        "fiscal",
+        "development"
+      ],
+      "mechanism": "Separate long-term capital needs, financing and operating costs",
+      "limits": "Not a determination of Pueblo law, project attribution, or available cash",
+      "origin": "PUBLISHED_REFERENCE",
+      "implementation": "NOT_ASSESSED",
+      "verification": "DISCOVERY_LEAD",
+      "rights": "LINK_ONLY",
+      "qualification": {
+        "version": "PENDING",
+        "sourceLocator": "PENDING",
+        "failureModes": "PENDING",
+        "cost": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "affectedInterests": "PENDING",
+        "dependencies": "PENDING",
+        "license": "REVIEW_BEFORE_REUSE",
+        "humanReview": "PENDING"
+      }
+    },
+    {
+      "id": "gfoa-assets",
+      "title": "Capital asset management",
+      "url": "https://www.gfoa.org/materials/capital-asset-management",
+      "publisher": "GFOA",
+      "applicability": "VOLUNTARY_REFERENCE",
+      "domains": [
+        "infrastructure",
+        "water",
+        "resilience",
+        "fiscal"
+      ],
+      "mechanism": "Track asset condition, maintenance and replacement needs",
+      "limits": "Local assets, condition and funding must be verified",
+      "origin": "PUBLISHED_REFERENCE",
+      "implementation": "NOT_ASSESSED",
+      "verification": "DISCOVERY_LEAD",
+      "rights": "LINK_ONLY",
+      "qualification": {
+        "version": "PENDING",
+        "sourceLocator": "PENDING",
+        "failureModes": "PENDING",
+        "cost": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "affectedInterests": "PENDING",
+        "dependencies": "PENDING",
+        "license": "REVIEW_BEFORE_REUSE",
+        "humanReview": "PENDING"
+      }
+    },
+    {
+      "id": "gao-green-book",
+      "title": "Standards for Internal Control in the Federal Government",
+      "url": "https://www.gao.gov/greenbook",
+      "publisher": "GAO",
+      "applicability": "REFERENCE_FOR_LOCAL_REVIEW",
+      "domains": [
+        "controls",
+        "fiscal",
+        "governance",
+        "safeguards"
+      ],
+      "mechanism": "Document risk, internal control and oversight",
+      "limits": "Federal scope; no automatic applicability to municipal government",
+      "origin": "PUBLISHED_REFERENCE",
+      "implementation": "NOT_ASSESSED",
+      "verification": "DISCOVERY_LEAD",
+      "rights": "LINK_ONLY",
+      "qualification": {
+        "version": "PENDING",
+        "sourceLocator": "PENDING",
+        "failureModes": "PENDING",
+        "cost": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "affectedInterests": "PENDING",
+        "dependencies": "PENDING",
+        "license": "REVIEW_BEFORE_REUSE",
+        "humanReview": "PENDING"
+      }
+    },
+    {
+      "id": "nist-ai-rmf",
+      "title": "AI RMF playbook",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook",
+      "publisher": "NIST",
+      "applicability": "VOLUNTARY_REFERENCE",
+      "domains": [
+        "ai",
+        "safeguards",
+        "governance",
+        "community"
+      ],
+      "mechanism": "Map, measure and manage AI risks with governance",
+      "limits": "Not certification; check current edition and draft status before applying",
+      "origin": "PUBLISHED_REFERENCE",
+      "implementation": "NOT_ASSESSED",
+      "verification": "DISCOVERY_LEAD",
+      "rights": "LINK_ONLY",
+      "qualification": {
+        "version": "PENDING",
+        "sourceLocator": "PENDING",
+        "failureModes": "PENDING",
+        "cost": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "affectedInterests": "PENDING",
+        "dependencies": "PENDING",
+        "license": "REVIEW_BEFORE_REUSE",
+        "humanReview": "PENDING"
+      }
+    },
+    {
+      "id": "qp-ai-study",
+      "title": "Local AI and human creativity research",
+      "url": "https://github.com/Q10ai/q-pueblo-/blob/main/public/v2/research/human-creativity-ai-2026-12-21.txt",
+      "publisher": "Q Pueblo",
+      "applicability": "RETRIEVAL_LEAD",
+      "domains": [
+        "ai",
+        "community",
+        "safeguards",
+        "resources"
+      ],
+      "mechanism": "Trace source-linked examples of human learning, rights and provenance",
+      "limits": "Derived research; not independent corroboration, nor evidence of local prevalence",
+      "origin": "Q_DEVELOPED",
+      "implementation": "NOT_ASSESSED",
+      "verification": "DISCOVERY_LEAD",
+      "rights": "LINK_ONLY",
+      "qualification": {
+        "version": "PENDING",
+        "sourceLocator": "PENDING",
+        "failureModes": "PENDING",
+        "cost": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "affectedInterests": "PENDING",
+        "dependencies": "PENDING",
+        "license": "REVIEW_BEFORE_REUSE",
+        "humanReview": "PENDING"
+      }
+    }
+  ],
+  "coverage": [
+    "Not an exhaustive search",
+    "No independent implementation or legal applicability validation",
+    "No source contents mirrored",
+    "Community-requested safeguards require attributable public records; none inferred here"
+  ]
+}

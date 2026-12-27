@@ -1,0 +1,66 @@
+/* Q Pueblo Atlas. Keep record sources readable with scripting turned off. */
+.atlas-records [hidden],.atlas-records .atlas-off,.atlas-records .atlas-items:empty,.atlas-records #atlas-announcement:empty{display:none!important}
+.atlas-records{color:#f5f0ff;min-width:0}
+.atlas-records h2{margin:.2rem 0 .65rem;line-height:1.18}
+.atlas-records h3{font-size:1.1rem;color:#ffdf9f;margin:.9rem 0 .3rem}
+.atlas-records a{color:#b1f4ee;text-underline-offset:.18em;font-weight:700}
+.atlas-records :focus-visible,.qp-atlas-jumps a:focus-visible,#studio-local-list :focus-visible{outline:3px solid #ffdc8d;outline-offset:3px}
+.atlas-records .atlas-controls{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.55rem 0}
+.atlas-records .atlas-controls label{display:inline-flex;align-items:center;gap:.4rem;color:#f7f4ff;min-height:44px;margin:0 .6rem 0 0;cursor:pointer}
+.atlas-records input[type=checkbox]{accent-color:#95eee4;width:1.2rem;height:1.2rem;margin:0}
+.atlas-records input:not([type=checkbox]),.atlas-records select,#studio-local-list input[type=text]{font:inherit;color:#122139;background:#f8f9ff;border:2px solid #97cbc9;padding:.5rem .7rem;min-height:44px;border-radius:8px;max-width:100%;min-width:0}
+.atlas-records input::placeholder{color:#525a72;opacity:1}
+.atlas-records #atlas-search{width:100%;flex:1 1 12rem}
+.atlas-records #water-year{width:6.3rem}
+.atlas-records button,#studio-local-list button{background:#233958;border:1px solid #89bec9;border-radius:8px;min-height:44px;padding:.4rem .76rem;cursor:pointer;font:650 .94rem/1.35 system-ui,sans-serif;color:#f1fafc}
+.atlas-records button:hover:enabled,#studio-local-list button:hover:enabled{background:#315675}
+.atlas-records button[aria-pressed=true],.atlas-records button[aria-pressed=true]:hover{background:#ffdc98;color:#171936;border-color:#ffdc98}
+.atlas-records button:disabled,#studio-local-list button:disabled{cursor:default;opacity:.62}
+.atlas-records details{border:0;border-top:1px solid #7484a7;border-radius:0;background:none;padding:.1rem 0;margin:.55rem 0 0}
+.atlas-records summary{padding:.55rem 0;line-height:1.45;min-height:44px;cursor:pointer;font-weight:720;color:#ffdf9f}
+.atlas-records .atlas-items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:.65rem;margin:.6rem 0}
+.atlas-records .atlas-items li{display:flex;align-items:start;justify-content:space-between;gap:.75rem;margin:0;border-radius:10px;background:#162940;border:1px solid #596d91;padding:.8rem;min-width:0}
+.atlas-records .atlas-items button{flex:none}
+.atlas-records small,.atlas-records .atlas-small,.atlas-records [role=status]{display:block;font-size:.91rem;line-height:1.5;margin:.45rem 0;color:#d3e0f4}
+.atlas-records .atlas-items p,.atlas-topics p,.atlas-records #water-sources p{margin:.3rem 0;font-size:.94rem;line-height:1.5}
+.atlas-topics,.atlas-records #water-sources ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem 1.3rem}
+.atlas-topics ul,.atlas-records #water-sources ol{padding-left:1.5rem}
+#water-sources li:target{outline:2px solid #ffdc8d;outline-offset:3px}
+#water-sources [data-start],#water-reading a{display:block}
+.atlas-records .water-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(17rem,1fr);gap:1rem;margin:.8rem 0;align-items:start}
+.atlas-records .water-layout:has(.water-detail[hidden]){grid-template-columns:minmax(0,1fr)}
+.atlas-records .water-detail{padding:.85rem 1rem;background:#12263e;border:1px solid #647b96;border-radius:12px;min-width:0}
+.atlas-records .water-detail label{margin:0 0 .3rem}
+.atlas-records .water-detail select{width:100%;text-overflow:ellipsis}
+#water-reading{margin-top:.7rem}
+#water-reading strong{color:#ffe0a4}
+#water-reading p,#water-reading a{margin:.2rem 0;line-height:1.55}
+#water-reading a{padding:.25rem 0}
+.atlas-ark{color:#84e1d9}.atlas-fc{color:#ffd68d}
+.atlas-plot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #648aa5}
+.atlas-plot a{cursor:pointer;text-decoration:none}
+.atlas-plot a[aria-current] .atlas-halo{stroke:#f6f1ff;stroke-width:3;stroke-dasharray:6 4}
+.atlas-plot a:focus-visible .atlas-halo,.atlas-plot a:hover .atlas-halo{stroke:#fff;stroke-width:4;stroke-dasharray:none}
+#studio-local-list{padding:0;list-style:none;display:grid;gap:.6rem}
+#studio-local-list li{margin:0;padding:.8rem;border:1px solid #7093a2;border-radius:10px;background:#173244;min-width:0}
+#studio-local-list button{margin:.4rem .35rem .15rem 0}
+#studio-local-list input[type=text]{margin-inline-start:.45rem}
+#studio-local-list input[type=range]{max-width:25rem}
+@media(max-width:820px){
+ .atlas-records .water-layout,.atlas-topics,.atlas-records #water-sources ol{grid-template-columns:minmax(0,1fr)}
+ .atlas-records .water-map .atlas-small{margin-bottom:0}
+ .atlas-plot [data-marker] text{font-size:31px}
+}
+@media(max-width:530px){
+ .atlas-records .atlas-items li{flex-direction:column;gap:.35rem}
+ .atlas-records .atlas-controls{gap:.4rem}
+ .atlas-records button{padding-inline:.58rem}
+ #studio-local-list input[type=text]{display:block;margin:.3rem 0}
+ .atlas-plot [data-marker] circle:not(.atlas-halo){r:26px}
+}
+@media print{
+ .atlas-records button,.atlas-records .atlas-input,.atlas-records .atlas-examples{display:none}
+ .atlas-records,.atlas-records li,.atlas-records .water-detail{color:#151520!important;background:white!important}
+ .atlas-records p,.atlas-records small,.atlas-records strong,.atlas-records a,.atlas-records summary,.atlas-records label{color:#162b43!important}
+ .atlas-records svg{print-color-adjust:exact}
+}
