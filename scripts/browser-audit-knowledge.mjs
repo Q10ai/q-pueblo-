@@ -113,7 +113,7 @@ try{
  assert.equal(await page.locator('.qp-front-flyouts [data-qp-front-flyout]').count(),3);
  assert.equal(await page.locator('.qp-help-grid>li').count(),8);
  assert.equal(await page.locator('.qp-featured-decisions>li').count(),10);
- assert.equal(await page.locator('.qp-explore-grid>li').count(),6);
+ assert.equal(await page.locator('.qp-explore-grid>li').count(),10);assert.equal(await page.locator('.qp-family-door').count(),10);await page.locator('#qp-home-help>summary').click();assert(await page.locator('#qp-home-help a[href="/v2/community-resources.html#food"]').isVisible());await page.locator('#qp-home-help>summary').click();
  await page.locator('#qp-front-prompt').click();
  assert(await page.locator('.qp-front-dialog[open] #q10-prompt-builder').isVisible());
  assert.equal(await page.locator('#q10-prompt-builder').count(),1);
