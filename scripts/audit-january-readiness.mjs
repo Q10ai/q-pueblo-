@@ -63,7 +63,7 @@ if(fs.existsSync(registry)){
  assert(Array.isArray(subjects)&&subjects.length,'Missing public subjects');
  const seen=new Set();
  for(const subject of subjects){
-  const id=subject.id;
+  const id=subject.slug;
   assert(typeof id==='string'&&/^[a-z0-9-]+$/.test(id)&&!seen.has(id),'Invalid or duplicate subject ID');seen.add(id);
   const route='v2/read/subject-'+id+'.html',target=path.join(root,route),present=fs.existsSync(target);
   const body=present?fs.readFileSync(target,'utf8'):'';
