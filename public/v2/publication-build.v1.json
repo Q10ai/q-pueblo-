@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 641,
+  "searchEntries": 643,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "1bae22d1ea1909ddac95861083a8c91bbe40c47f07e6b2209ca1f9aa4ca295dc"
+      "sha256": "99b95a5d0762623290d8da9dca4a0b74187ee02b091cf0c00a5afbd0744d02d0"
     },
     {
       "file": "v2/library.html",
-      "sha256": "797ede6ee7d689aaebe9687fc8596e17a9421c2f86d2e6c88f57920940d94244"
+      "sha256": "c8de5af3b08f581cea299b6a4d2fd7dd745525384d6d94f1ac434b3bdf29c3ff"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -156,7 +156,7 @@
     },
     {
       "file": "v2/community-resources.html",
-      "sha256": "c9f27f3bdfb0852cfa1a16756a787803bafc2bca48f8e45b64964a3ef8a76573"
+      "sha256": "6e192f8a1ea04d57960f98a4d6023969caef23b9b31cf9ed67a4c14809096fa7"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
@@ -245,6 +245,14 @@
     {
       "file": "v2/research/childhood-adversity-prevention-2026-12-27.html",
       "sha256": "dc2a8faa588c61b30ab90bfab92c5b4a1e05e91ed7f06e506cd6b388f43f7203"
+    },
+    {
+      "file": "v2/research/transportation-barriers-2026-12-27.html",
+      "sha256": "423f95361b439efab5ab8982c89e8237f64c833d7cd341bc78d12abbec26a96e"
+    },
+    {
+      "file": "v2/research/healthcare-disability-access-2026-12-27.html",
+      "sha256": "3f54aa670cb93453270bdc9d7e486658a4bcb629b4e09d1703a1505081fd1723"
     }
   ]
 }
