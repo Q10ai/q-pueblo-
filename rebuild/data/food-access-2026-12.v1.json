@@ -1,0 +1,9 @@
+{
+  "checked": "2026-12-20",
+  "reviewBy": "2027-01-04",
+  "entries": [
+    {"id":"care-share","name":"Find a nearby food pickup","status":"locator","source":"https://careandshare.org/findfood/","detail":"Use Care and Share’s locator, or call 211 for referrals. Check the provider before traveling."},
+    {"id":"soup-kitchen","name":"Free hot meals at Pueblo Community Soup Kitchen","status":"regular-hours","source":"https://www.pcsk.org/","detail":"422 W. 7th Street. The provider posts Monday–Saturday, 8 a.m.–noon. Holiday hours and same-day availability were not confirmed."},
+    {"id":"center-toward-self-reliance","name":"Center Toward Self Reliance: not taking new pantry applications","status":"not-accepting","source":"https://cfdpueblo.org/service/food-pantry/","detail":"The provider says it is not accepting new applications. If you already have an appointment, follow the provider’s instructions; otherwise use the locator above."}
+  ]
+}

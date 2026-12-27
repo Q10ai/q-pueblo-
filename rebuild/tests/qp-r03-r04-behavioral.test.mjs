@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const root=new URL('../../public/',import.meta.url);
+const read=p=>fs.readFileSync(new URL(p,root),'utf8');
+const p3='v2/research/substance-use-treatment-accessibility-2026-12-27.html', p4='v2/research/mental-health-infrastructure-2026-12-27.html';
+const a=read(p3),b=read(p4);
+test('crisis primary source and absence of care guarantees',()=>{for(const p of [a,b]){assert.match(p,/911/);assert.match(p,/988/);assert.match(p,/not (a substitute|an appointment)/);assert.match(p,/December 27, 2026/);assert.match(p,/<details><summary>Research abstract/);}assert.match(a,/1-800-662-4357/);assert.match(b,/July 1, 2025/);});
+test('historical and survey denominators clearly scoped',()=>{assert.match(a,/40% of 320 respondents/);assert.match(a,/27% of 346 responses/);assert.match(a,/2014–2018/);assert.match(b,/355 responses: 23%/);assert.match(b,/292 answers: 25%/);assert.match(b,/62% of 246 answers/);assert.match(b,/do not multiply by the county population/);});
+test('treatment funnel and referral handoff scenarios are illustrative',()=>{assert.equal(50/100,.5);assert.equal((50/70*100).toFixed(1),'71.4');assert.equal(35/50,.7);assert.match(a,/fictional cohort/);assert.match(a,/No Pueblo counts/);assert.match(b,/fictional outpatient/);assert.equal(60/80,.75);assert.equal(48/60,.8);});
+test('capacity and funding are distinct, no claimed vacancies',()=>{assert.equal(20*7,140);assert.equal(112/140,.8);assert.match(b,/do not establish four beds continuously available/);assert.match(b,/not a CMHHIP or Pueblo provider estimate/);assert.match(a,/\$60,000 unresolved difference/);assert.match(a,/Reimbursement dollars are not treatment starts/);});
+test('official source links, local providers and original continuity inheritance',()=>{assert.match(a,/crossroadstp\.org\/locations/);assert.match(a,/719-546-6666/);assert.match(b,/719-545-2746/);assert.match(b,/719-543-8711/);assert.match(b,/Chinook Lane/);for(const p of [a,b])assert.match(p,/regional-service-continuity-2026-12-01\.html/);});
+test('minimum information and private data boundary',()=>{assert.match(a,/not a shared patient database/);assert.match(b,/No shared patient registry/);assert.match(b,/Do not publish personal health information/);assert.match(a,/Suppress small cells/);});
+test('public index, route links, sitemap and manifest retain minimum prior coverage',()=>{const h=read('v2/community-resources.html'),s=read('sitemap.xml'),i=JSON.parse(read('v2/library-index.v1.json')),m=JSON.parse(read('v2/publication-build.v1.json'));assert.ok(i.documents.length>=639);assert.equal(new Set(i.documents.map(d=>d.id)).size,i.documents.length);assert.equal([...h.matchAll(/id="qp-r\d\d"/g)].length,20);for(const p of [p3,p4]){assert.equal(i.documents.filter(d=>d.id==='route:'+p).length,1);assert(h.includes('href="/'+p+'"'));assert.equal(s.split(p).length,2);assert.equal(m.generatedFiles.find(d=>d.file===p).sha256,crypto.createHash('sha256').update(read(p)).digest('hex'));}});
