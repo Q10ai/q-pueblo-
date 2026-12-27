@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 628,
+  "searchEntries": 629,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "1e851e91d5804c059e9951dbba529c527483d3b894d4e0a601ab42c850cebf22"
+      "sha256": "db507f5ec93a7bd28acd6e815730c6a86dbe5f66ae053cdffad8f3a0660602dd"
     },
     {
       "file": "v2/library.html",
-      "sha256": "8e99e0ae5a0777b31da16169646969440d503fa4a2f13f4478047d49d99e2fb9"
+      "sha256": "316bf24f22a77fbc9e2af8de69ae27fbf9b87a170cee0fb7d7bb2b621058c66a"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -156,7 +156,7 @@
     },
     {
       "file": "v2/community-resources.html",
-      "sha256": "235a7924417657a1723cf706092c638286cad3577552ea565204988efc8a479e"
+      "sha256": "10ee1dc59a80d74f03cd64c9151ce6255a2a7bcb40d6fa55a69a609567964224"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
@@ -193,6 +193,10 @@
     {
       "file": "v2/research/public-technology-observatory-2026-12-05.html",
       "sha256": "1001e41e468cf5ca5c508593f76cf8aed86a62a083aecbaa8ff3e740fea67052"
+    },
+    {
+      "file": "v2/research/opioid-settlement-accountability-2026-12-26.html",
+      "sha256": "37d883719ddcbf654e1290fd637a7057537c324a9c2a467e9f4ffb376e874a23"
     }
   ]
 }
