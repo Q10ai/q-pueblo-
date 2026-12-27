@@ -665,6 +665,9 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
   const page=read(route);if(!page.includes('</main>'))throw Error('Missing economic reading insertion point '+route);
   if(!page.includes('href="'+flow.url+'"'))write(route,page.replace('</main>','<p><a href="'+flow.url+'">Follow the Dollar: local economic circulation and household benefits</a></p></main>'));
  }
+ const balance=JSON.parse(read('v2/research-papers.v1.json')).papers.find(x=>x.id==='paper:ai-balance-2026-12-21');
+ if(!balance||!fs.existsSync(path.join(out,balance.url.slice(1))))throw Error('Missing registered temporal balance paper');
+ if(!library.documents.some(x=>x.url===balance.url))library.documents.push({id:balance.id,title:balance.title,url:balance.url,collections:['pages'],edition:balance.edition,editionMeaning:balance.editionMeaning,status:balance.status,recordIds:[],text:balance.text});
  const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
  write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
 }
