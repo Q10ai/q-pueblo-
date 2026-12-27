@@ -1,0 +1,88 @@
+{
+  "schema": "qp.internal-reconstruction-integration.v1",
+  "asOf": "2026-12-08",
+  "visibility": "INTERNAL_WORKING_RECORD_NOT_PUBLIC_SITE",
+  "scope": {
+    "start": "2026-11-03",
+    "through": "2026-12-08",
+    "extendThrough": "2026-12-31"
+  },
+  "input": "rebuild/research/2026-12-08-post-election-daily-ledger.json",
+  "rules": [
+    "Preserve historical versions and source dates",
+    "Do not infer no events from missing coverage",
+    "Distinguish elected, certified, sworn-in and acting roles",
+    "Separate proposed, approved, obligated, paid and measured outcomes",
+    "No automatic publication or canonical identity merges",
+    "Public-source-only research; no private-person profiling"
+  ],
+  "targets": [
+    {
+      "path": "public/data/qp-current-reports.json",
+      "update": "claims, findings, supersession and review dates",
+      "state": "PENDING_RECONCILIATION"
+    },
+    {
+      "path": "public/data/qp-issue-identity-crosswalk-2026-11-19.json",
+      "update": "candidate identity links; human review before merges",
+      "state": "PENDING_RECONCILIATION"
+    },
+    {
+      "path": "public/data/qp-three-hop-2026-11-13.json",
+      "update": "entity and issue relationship deltas",
+      "state": "PENDING_RECONCILIATION"
+    },
+    {
+      "path": "public/data/q-pueblo-issue-index-2026-11-09.json",
+      "update": "historical issue continuity",
+      "state": "PENDING_RECONCILIATION"
+    },
+    {
+      "path": "public/data/qp-resource-registry.js",
+      "update": "resource availability and freshness",
+      "state": "PENDING_RECONCILIATION"
+    },
+    {
+      "path": "public/v2/now-2027.json",
+      "update": "verified decision and effective-date changes",
+      "state": "PENDING_RECONCILIATION"
+    },
+    {
+      "path": "rebuild/research/2026-12-08-evidence-register.json",
+      "update": "claim provenance and contradictions",
+      "state": "PENDING_RECONCILIATION"
+    },
+    {
+      "path": "rebuild/research/2026-12-07-master-compendium-recovery.md",
+      "update": "dated appendix amendments",
+      "state": "PENDING_RECONCILIATION"
+    }
+  ],
+  "additionalRegisters": [
+    "office-holder terms and transitions",
+    "financial flows",
+    "legal authority",
+    "needs and solutions",
+    "simulation inputs and validation",
+    "correction history",
+    "January 2027 baseline"
+  ],
+  "workflow": [
+    "recover daily records",
+    "verify original sources",
+    "resolve event and publication dates",
+    "map entities and issues",
+    "compare previous and new states",
+    "review contradictions",
+    "stage register amendments",
+    "human editorial review",
+    "publish only verified public projections"
+  ],
+  "coverage": {
+    "days": 36,
+    "partialDays": 12,
+    "unresearchedDays": 24,
+    "seedEvents": 14
+  },
+  "publication": "No standalone public timeline or new tile authorized by this record"
+}

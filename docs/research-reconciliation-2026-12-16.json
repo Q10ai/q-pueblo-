@@ -1,0 +1,117 @@
+{
+  "schema": "qp.research-reconciliation.v1",
+  "asOf": "2026-12-16",
+  "scope": "Internal editorial work queue, not a factual publication or a complete chat export. No unverified allegation is a finding.",
+  "publication": "Do not copy this register to public output without review.",
+  "items": [
+    {
+      "id": "QP-LEAD-20261215-FALCON",
+      "title": "Project Falcon: December council actions and subsequent veto status",
+      "home": "/v2/research/project-falcon-2026-12-08.html",
+      "requiredEvidence": [
+        "City council agenda, minutes and recording",
+        "Executed or proposed MOU and amendments",
+        "Veto record and override procedure",
+        "Incentive and infrastructure schedules"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    },
+    {
+      "id": "QP-LEAD-20261215-AIRPORT",
+      "title": "Airport agreements: subsequent council actions",
+      "home": "/v2/research/pueblo-airport-hangar-2026-11-26.html",
+      "requiredEvidence": [
+        "Council minutes and recording",
+        "Signed agreements",
+        "Veto and subsequent resolution",
+        "Fiscal assumptions"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    },
+    {
+      "id": "QP-LEAD-20261215-COUNTY",
+      "title": "County 2027 budget, spending controls and sheriff service continuity",
+      "home": "/v2/research/county-fiscal-workforce-2026-12-04.html",
+      "requiredEvidence": [
+        "Adopted budget and public hearing records",
+        "Proposed or adopted spending policy",
+        "Staffing and service continuity records"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    },
+    {
+      "id": "QP-LEAD-20261215-STATE",
+      "title": "State leadership transition and Pueblo town hall priorities",
+      "home": "/v2/read/subject-state-federal.html",
+      "requiredEvidence": [
+        "Dated town hall reporting",
+        "Official transition announcements",
+        "Policy commitments versus proposals"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    },
+    {
+      "id": "QP-LEAD-20261214-SHELTER",
+      "title": "Shelter contracting, nonprofit oversight and service delivery",
+      "home": "/v2/read/subject-housing.html",
+      "requiredEvidence": [
+        "Contracts, procurement and amendments",
+        "Public tax filings and grants",
+        "Agency response and verified expenditures"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    },
+    {
+      "id": "QP-LEAD-20261213-STEEL",
+      "title": "Steel industry restructuring and workforce transitions",
+      "home": "/v2/read/subject-economy.html",
+      "requiredEvidence": [
+        "Company and union statements",
+        "Product-line and staffing records"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    },
+    {
+      "id": "QP-LEAD-20261211-TRE",
+      "title": "Disability services and corrective action monitoring",
+      "home": "/v2/research/pediatric-medicaid-continuity-2026-12-01.html",
+      "requiredEvidence": [
+        "HCPF corrective action materials",
+        "Provider dated updates",
+        "Service-delivery measures"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    },
+    {
+      "id": "QP-LEAD-20261214-AI",
+      "title": "Community AI preparedness, safety and learning",
+      "home": "/v2/research/universal-ai-safety-2026-12-03.html",
+      "requiredEvidence": [
+        "Existing research editions",
+        "Community perspectives",
+        "Proposed interventions and evaluation design"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    },
+    {
+      "id": "QP-LEAD-20261216-INTEGRATION",
+      "title": "Cross-site research fragments and reusable Q10 modules",
+      "home": "/v2/knowledge-explorer.html",
+      "requiredEvidence": [
+        "Authorized project exports",
+        "Repository inventories",
+        "Version and identity crosswalks"
+      ],
+      "state": "RECONCILIATION_REQUIRED",
+      "reviewed": false
+    }
+  ]
+}

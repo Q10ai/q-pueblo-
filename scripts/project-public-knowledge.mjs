@@ -96,6 +96,9 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:council-dec28-2026':['governance:1','governance:3','governance:4','governance:5','governance:11','money:1','money:4','money:5','money:8','economy:9','housing:4','infrastructure:1','infrastructure:2','safety:6','social:3'],
+ 'paper:follow-dollar-2026-12-22':['economy:7','economy:9','economy:10','economy:11','economy:12','money:4','money:5','money:8'],
+ 'paper:human-creativity-ai-2026-12-21':['ai:1','ai:2','ai:9'],
  'paper:county-money-ledger-2026-12-05':['money:1','money:5','money:7','governance:2','governance:5','governance:12'],
  'paper:advance-pueblo-2026-12-03':['economy:7','economy:9','economy:10','economy:11','economy:12','money:4','money:5','money:8','governance:5','governance:8','governance:11','law:5','law:7'],
  'paper:pueblo-living-heritage-2026-12-03':['history:1','history:2','history:3','history:4','history:5','history:6','culture:1','culture:4','culture:5','places:1','places:4','agriculture:2','agriculture:3','economy:2','education:6','kos:2','kos:4','ai-rights:1'],
@@ -126,6 +129,7 @@ const authored={
  'paper:dignity-after-death-2026-12-04':['law:3','law:8','safety:3','governance:2','governance:5','money:5','healthcare:5','help:3','kos:4'],
  'paper:county-fiscal-workforce-2026-12-04':['money:1','money:5','governance:2','safety:3','law:8'],
  'paper:project-falcon-2026-11-24':['economy:9','money:8','infrastructure:7'],
+ 'paper:project-falcon-2026-12-08':['economy:9','money:8','infrastructure:7'],
  'paper:municipal-jail-2026-11-24':['safety:3','law:8','money:5','governance:2','governance:10','healthcare:5','social:3','ai-rights:1'],
  'paper:pueblo-production-falcon-2026':['economy:2','economy:6','agriculture:4'],
  'paper:atlas-visual-intelligence-2026-11-24':['places:4','ai:4','kos:3'],

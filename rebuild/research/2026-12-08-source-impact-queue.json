@@ -1,0 +1,3586 @@
+{
+  "schema": "qp.source-impact-queue.v1",
+  "asOf": "2026-12-08",
+  "inputs": [
+    {
+      "path": "rebuild/research/2026-12-08-unified-source-crosswalk.json",
+      "sha": "96a29477f987f02ad1d5728bce722273288ff03e"
+    },
+    {
+      "path": "rebuild/research/2026-12-08-output-dependency-crosswalk.json",
+      "sha": "ca149e23cd2358b73a4cfab4631220c82cbb74e2"
+    },
+    {
+      "path": "public/data/qp-current-reports.json",
+      "sha": "0fa13533c78d5e965ed4db6a050313c014af07ce"
+    }
+  ],
+  "rows": [
+    {
+      "sourceId": "qp-source-recovery-0001",
+      "url": "https://www.pueblo.us/DocumentCenter/View/39357/Ordinance11075-Adopted-Budget",
+      "dependencies": [
+        {
+          "reportId": "QP-FIN-2026-001",
+          "sourceId": "budget-ordinance",
+          "claimIds": [
+            "QP-FIN-2026-001-C01",
+            "QP-FIN-2026-001-C02",
+            "QP-FIN-2026-001-C03",
+            "QP-FIN-2026-001-C04"
+          ],
+          "routes": [
+            "report-budget-2026.html"
+          ],
+          "reviewDue": "2026-11-16"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0002",
+      "url": "https://www.pueblo.us/92/Finance",
+      "dependencies": [
+        {
+          "reportId": "QP-FIN-2026-001",
+          "sourceId": "finance-page",
+          "claimIds": [],
+          "routes": [
+            "report-budget-2026.html"
+          ],
+          "reviewDue": "2026-11-16"
+        },
+        {
+          "reportId": "QP-MONEY-2026-002",
+          "sourceId": "city-finance",
+          "claimIds": [],
+          "routes": [
+            "report-half-cent-2026.html"
+          ],
+          "reviewDue": "2026-12-09"
+        },
+        {
+          "reportId": "QP-SOC-2027-003",
+          "sourceId": "finance-2027",
+          "claimIds": [],
+          "routes": [
+            "report-csac-2027.html"
+          ],
+          "reviewDue": "2026-11-16"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json",
+        "public/v2/now-2027.json",
+        "public/twin.html",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0003",
+      "url": "https://www.pueblo.us/DocumentCenter/View/31157/State-of-the-City-2026",
+      "dependencies": [
+        {
+          "reportId": "QP-FIN-2026-001",
+          "sourceId": "state-2026",
+          "claimIds": [],
+          "routes": [
+            "report-budget-2026.html"
+          ],
+          "reviewDue": "2026-11-16"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0004",
+      "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5528",
+      "dependencies": [
+        {
+          "reportId": "QP-MONEY-2026-002",
+          "sourceId": "half-cent-april",
+          "claimIds": [
+            "QP-MONEY-2026-002-C01",
+            "QP-MONEY-2026-002-C02",
+            "QP-MONEY-2026-002-C03",
+            "QP-MONEY-2026-002-C04"
+          ],
+          "routes": [
+            "report-half-cent-2026.html"
+          ],
+          "reviewDue": "2026-12-09"
+        },
+        {
+          "reportId": "QP-QIFY-2026-008",
+          "sourceId": "ed-april",
+          "claimIds": [
+            "QP-QIFY-2026-008-C01",
+            "QP-QIFY-2026-008-C02",
+            "QP-QIFY-2026-008-C03"
+          ],
+          "routes": [
+            "report-lime-road-costs.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0005",
+      "url": "https://www.pueblo.us/m/newsflash/home/detail/4996",
+      "dependencies": [
+        {
+          "reportId": "QP-SOC-2027-003",
+          "sourceId": "csac-release",
+          "claimIds": [
+            "QP-SOC-2027-003-C01",
+            "QP-SOC-2027-003-C02",
+            "QP-SOC-2027-003-C04"
+          ],
+          "routes": [
+            "report-csac-2027.html"
+          ],
+          "reviewDue": "2026-11-16"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json",
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0006",
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5027",
+      "dependencies": [
+        {
+          "reportId": "QP-SOC-2027-003",
+          "sourceId": "city-csac",
+          "claimIds": [
+            "QP-SOC-2027-003-C03"
+          ],
+          "routes": [
+            "report-csac-2027.html"
+          ],
+          "reviewDue": "2026-11-16"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json",
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0007",
+      "url": "https://www.pueblocounty.gov/what-we-are-working",
+      "dependencies": [
+        {
+          "reportId": "QP-COUNTY-2026-004",
+          "sourceId": "county-dashboard",
+          "claimIds": [
+            "QP-COUNTY-2026-004-C01",
+            "QP-COUNTY-2026-004-C02",
+            "QP-COUNTY-2026-004-C03",
+            "QP-COUNTY-2026-004-C04"
+          ],
+          "routes": [
+            "report-county-priorities-2026.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json",
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0008",
+      "url": "https://www.pueblo.us/DocumentCenter/View/39356/Ordinance11074-Mill-Levy",
+      "dependencies": [
+        {
+          "reportId": "QP-CITY-TAX-2026-005",
+          "sourceId": "ordinance11074",
+          "claimIds": [
+            "QP-CITY-TAX-2026-005-C01",
+            "QP-CITY-TAX-2026-005-C02",
+            "QP-CITY-TAX-2026-005-C03",
+            "QP-CITY-TAX-2026-005-C04"
+          ],
+          "routes": [
+            "report-city-mill-levy-2026.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0009",
+      "url": "https://pueblopermits.com",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-004",
+          "sourceId": "county-permits",
+          "claimIds": [
+            "QP-QIFY-2026-004-C02",
+            "QP-QIFY-2026-004-C03"
+          ],
+          "routes": [
+            "report-permits-jurisdiction.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0010",
+      "url": "https://socobd.com",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-004",
+          "sourceId": "socobd",
+          "claimIds": [
+            "QP-QIFY-2026-004-C01"
+          ],
+          "routes": [
+            "report-permits-jurisdiction.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0011",
+      "url": "https://www.pueblo.us/m/newsflash/home/detail/5002",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-005",
+          "sourceId": "city-spill",
+          "claimIds": [
+            "QP-QIFY-2026-005-C01",
+            "QP-QIFY-2026-005-C02",
+            "QP-QIFY-2026-005-C03"
+          ],
+          "routes": [
+            "report-wastewater-2026.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0012",
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5024",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-006",
+          "sourceId": "city-housing",
+          "claimIds": [
+            "QP-QIFY-2026-006-C01",
+            "QP-QIFY-2026-006-C02",
+            "QP-QIFY-2026-006-C03"
+          ],
+          "routes": [
+            "report-housing-pipeline.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0013",
+      "url": "https://www.pueblo.us/2949/Housing-and-Homelessness-Guide",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-006",
+          "sourceId": "housing-help",
+          "claimIds": [],
+          "routes": [
+            "report-housing-pipeline.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json",
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0014",
+      "url": "https://pueblopermits.com/aspen-acres-fire-recovery-resources",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-007",
+          "sourceId": "county-recovery",
+          "claimIds": [
+            "QP-QIFY-2026-007-C01",
+            "QP-QIFY-2026-007-C02"
+          ],
+          "routes": [
+            "report-aspen-recovery.html"
+          ],
+          "reviewDue": "2026-11-16"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0015",
+      "url": "https://public-inspection.federalregister.gov/2026-22371.pdf",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-007",
+          "sourceId": "federal-amendment",
+          "claimIds": [
+            "QP-QIFY-2026-007-C03"
+          ],
+          "routes": [
+            "report-aspen-recovery.html"
+          ],
+          "reviewDue": "2026-11-16"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0016",
+      "url": "https://pueblowater.org/our-board/financials",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-009",
+          "sourceId": "water-finance",
+          "claimIds": [
+            "QP-QIFY-2026-009-C01",
+            "QP-QIFY-2026-009-C03"
+          ],
+          "routes": [
+            "report-water-budget-evidence.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0017",
+      "url": "https://pueblowater.org/wp-content/uploads/2026/03/2025-ACFR-2025-Linked.pdf",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-009",
+          "sourceId": "water-acfr",
+          "claimIds": [
+            "QP-QIFY-2026-009-C02"
+          ],
+          "routes": [
+            "report-water-budget-evidence.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0018",
+      "url": "https://content.leg.colorado.gov/sites/default/files/colorado-open-records-act-cora-colorado-law-summary-accessible.pdf",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-010",
+          "sourceId": "cora-summary",
+          "claimIds": [
+            "QP-QIFY-2026-010-C01",
+            "QP-QIFY-2026-010-C02",
+            "QP-QIFY-2026-010-C03"
+          ],
+          "routes": [
+            "report-records-request.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0019",
+      "url": "https://csupueblo.libraryhost.com/index.php?id=4&p=collections/controlcard&q=Pueblo+flood",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-011",
+          "sourceId": "csu-flood",
+          "claimIds": [
+            "QP-QIFY-2026-011-C01",
+            "QP-QIFY-2026-011-C02",
+            "QP-QIFY-2026-011-C03"
+          ],
+          "routes": [
+            "report-pueblo-flood-history.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0020",
+      "url": "https://pueblo.granicus.com/DocumentViewer.php?file=pueblo_4d7361378191251092f2c6b1ac3fbd40.pdf&view=1",
+      "dependencies": [
+        {
+          "reportId": "QP-QIFY-2026-012",
+          "sourceId": "council-oct26",
+          "claimIds": [
+            "QP-QIFY-2026-012-C01",
+            "QP-QIFY-2026-012-C02",
+            "QP-QIFY-2026-012-C03",
+            "QP-QIFY-2026-012-C04",
+            "QP-QIFY-2026-012-C05"
+          ],
+          "routes": [
+            "report-pueblo-boulevard-agenda.html"
+          ],
+          "reviewDue": "2026-12-09"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0021",
+      "url": "https://pueblocounty.gov/budget-and-finance-department/2027-budget",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-COUNTY-BUDGET-2027",
+          "sourceId": "county27",
+          "claimIds": [],
+          "routes": [
+            "report-county-budget-2027.html"
+          ],
+          "reviewDue": "2026-11-15"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0022",
+      "url": "https://pueblocounty.gov/sites/default/files/2026-10/2027%20Proposed%20Budget%20SB.pdf",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-COUNTY-BUDGET-2027",
+          "sourceId": "proposal",
+          "claimIds": [
+            "QP-county-budget-2027-C01",
+            "QP-county-budget-2027-C02",
+            "QP-county-budget-2027-C03",
+            "QP-county-budget-2027-C04",
+            "QP-county-budget-2027-C05",
+            "QP-county-budget-2027-C06"
+          ],
+          "routes": [
+            "report-county-budget-2027.html"
+          ],
+          "reviewDue": "2026-11-15"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0023",
+      "url": "https://pueblocounty.gov/human-services-department/emergency-food-assistance-program-tefap",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "tefap",
+          "claimIds": [
+            "QP-food-assistance-C01",
+            "QP-food-assistance-C02"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0024",
+      "url": "https://www.pueblocounty.gov/human-services-department/everyday-eats",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "eats",
+          "claimIds": [
+            "QP-food-assistance-C03"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0025",
+      "url": "https://www.pueblocounty.gov/human-services-department/supplemental-nutrition-assistance-program",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "snap",
+          "claimIds": [
+            "QP-food-assistance-C04"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0026",
+      "url": "https://www.pcsk.org",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "pcsk",
+          "claimIds": [
+            "QP-food-assistance-pcsk"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0027",
+      "url": "https://cooperativecare.org",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "coop",
+          "claimIds": [
+            "QP-food-assistance-coop"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        },
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "now",
+          "claimIds": [
+            "QP-food-assistance-now"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0028",
+      "url": "https://sunnysidemarket.org",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "bgcc",
+          "claimIds": [
+            "QP-food-assistance-bgcc"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0029",
+      "url": "https://careandshare.org/FindFood",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "care",
+          "claimIds": [
+            "QP-food-assistance-care"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0030",
+      "url": "https://pueblofoodproject.org/foodpantries",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "pfp",
+          "claimIds": [
+            "QP-food-assistance-pfp"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        },
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "twooneone",
+          "claimIds": [
+            "QP-food-assistance-twooneone"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0031",
+      "url": "https://pueblofoodmap.com/venues",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "pmap",
+          "claimIds": [
+            "QP-food-assistance-pmap"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0032",
+      "url": "https://srda.org/84/Nutrition-Services",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "srda",
+          "claimIds": [
+            "QP-food-assistance-srda"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0033",
+      "url": "https://www.pueblod60.org/departments/nutrition-services",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "d60",
+          "claimIds": [
+            "QP-food-assistance-d60"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0034",
+      "url": "https://www.pueblod60.org/parent-and-family-resources/helpful-resources-for-families/community-resources",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "agape",
+          "claimIds": [
+            "QP-food-assistance-agape"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0035",
+      "url": "https://county.pueblo.org/public-health-department/food-assistance",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-FOOD-ASSISTANCE",
+          "sourceId": "countyfood",
+          "claimIds": [
+            "QP-food-assistance-countyfood"
+          ],
+          "routes": [
+            "report-food-assistance.html"
+          ],
+          "reviewDue": "2026-11-22"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0036",
+      "url": "https://www.pueblod60.org/departments/early-childhood-education/preschool-apply",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-D60-PRESCHOOL-2026",
+          "sourceId": "d60-apply",
+          "claimIds": [
+            "QP-d60-preschool-2026-C05"
+          ],
+          "routes": [
+            "report-d60-preschool-2026.html"
+          ],
+          "reviewDue": "2026-11-21"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0037",
+      "url": "https://www.pueblod60.org/departments/early-childhood-education/preschool-apply/4-year-olds",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-D60-PRESCHOOL-2026",
+          "sourceId": "d60-four",
+          "claimIds": [
+            "QP-d60-preschool-2026-C01",
+            "QP-d60-preschool-2026-C02",
+            "QP-d60-preschool-2026-C03",
+            "QP-d60-preschool-2026-C04"
+          ],
+          "routes": [
+            "report-d60-preschool-2026.html"
+          ],
+          "reviewDue": "2026-11-21"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0038",
+      "url": "https://www.pueblocounty.gov/aspen-acres-fire-recovery-assistance",
+      "dependencies": [
+        {
+          "reportId": "QP-20261114-ASPEN-RECOVERY-COSTS",
+          "sourceId": "recovery",
+          "claimIds": [
+            "QP-aspen-recovery-costs-C01",
+            "QP-aspen-recovery-costs-C02",
+            "QP-aspen-recovery-costs-C03",
+            "QP-aspen-recovery-costs-C04",
+            "QP-aspen-recovery-costs-C05"
+          ],
+          "routes": [
+            "report-aspen-recovery-costs.html"
+          ],
+          "reviewDue": "2026-11-21"
+        }
+      ],
+      "assetPaths": [
+        "public/data/qp-current-reports.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "OVERDUE_REPORT_DEPENDENCY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0039",
+      "url": "https://q10asi.com/projects/q-pueblo/public-index.json",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0040",
+      "url": "https://county.pueblo.org/sites/default/files/2025-10/Pueblo%20County%20Proposed%20Budget%202026.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0041",
+      "url": "https://www.pueblo.us/2966/Non---Department-Funding-Request-Packet",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0042",
+      "url": "https://www.pueblo.us/177/Annual-Budget",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0043",
+      "url": "https://stories.opengov.com/puebloco/7d0b495f-c728-49ff-b722-a6cd6073449f/published/w0mNtqlez?currentPageId=688beee1452e61571d12b411",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0044",
+      "url": "https://www.sos.state.co.us/pubs/elections/calendars/2026ElectionCalendar.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0045",
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/4866",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0046",
+      "url": "https://pueblowestmetro.us/1748/Understanding-the-Strategic-Plan",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0047",
+      "url": "https://www.pueblo.us/DocumentView.aspx?DID=18437",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0048",
+      "url": "https://www.pueblowestmetro.us/392/Strategic-Plan-2025-29",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0049",
+      "url": "https://www.koaa.com/news/pueblo-school-district-repeals-transgender-student-privacy-policy-replaces-with-more-inclusive-policy",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0050",
+      "url": "https://www.cpr.org/2026/03/12/pueblo-70-school-board-faces-open-meetings-violation-allegations",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0051",
+      "url": "https://www.kktv.com/2026/03/20/pueblo-economic-development-corporation-sues-city-pueblo-over-funding-dispute",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json",
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0052",
+      "url": "https://county.pueblo.org/clerk-and-recorder-department/candidate-running-office",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0053",
+      "url": "https://cbi.colorado.gov/news-article/cbi-investigation-into-davis-mortuary-continues-4-out-of-24-bodies-identified-so-far",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0054",
+      "url": "https://krdo.com/news/2026/03/19/mayor-addresses-pedco-relationship-as-nonprofit-sues-city",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0055",
+      "url": "https://county.pueblo.org/budget-and-finance-department/county-budget",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0056",
+      "url": "https://ballotpedia.org/Aaron_Gutierrez",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0057",
+      "url": "https://pueblowestmetro.us/1749/1-Water-Rights",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0058",
+      "url": "https://cbi.colorado.gov/news-article/investigators-confirm-identification-of-six-remains-in-davis-mortuary-case-charges",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0059",
+      "url": "https://www.coloradopolitics.com/2026/01/30/colorado-republicans-plan-to-return-to-pueblo-for-2026-state-gop-assembly-trail-mix",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0060",
+      "url": "https://www.coloradodems.org/caucus",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0061",
+      "url": "https://ballotpedia.org/Kathryn_Green",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0062",
+      "url": "https://ballotpedia.org/Matthew_Martinez",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0063",
+      "url": "https://county.pueblo.org/sites/default/files/2024-11/2024%20Pueblo%20County%20General%20Election%20Official%20Results_0.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0064",
+      "url": "https://boodlebox.ai",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0065",
+      "url": "https://www.pueblo.us/83/City-Council",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0066",
+      "url": "https://coloradoconnector.com/plan",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0067",
+      "url": "https://www.cde.state.co.us",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0068",
+      "url": "https://cdphe.colorado.gov",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0069",
+      "url": "https://www.orionsteel.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0070",
+      "url": "https://www.frprdistrict.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0071",
+      "url": "https://intrepidfiber.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0072",
+      "url": "https://www.pacog.net",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0073",
+      "url": "https://www.pueblolibrary.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0074",
+      "url": "https://puebloura.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0075",
+      "url": "https://www.pueblozoo.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0076",
+      "url": "https://q10asi.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0077",
+      "url": "https://fiber.t-mobile.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0078",
+      "url": "https://www.epa.gov",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-three-hop-2026-11-13.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0079",
+      "url": "https://www.pueblocounty.gov/clerk-and-recorder-department/election-department-press-release-office-clerk-recorder",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0080",
+      "url": "https://pueblocounty.gov/budget-and-finance-department/county-budget",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0081",
+      "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateDetail.aspx?SeqID=66378",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0082",
+      "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateDetail.aspx?SeqID=53261",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0083",
+      "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateDetail.aspx?SeqID=52472",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0084",
+      "url": "https://tracer.sos.colorado.gov/PublicSite/SearchPages/CandidateDetail.aspx?SeqID=52348&Type=CA",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0085",
+      "url": "https://www.pueblocounty.gov/sites/default/files/2026-01/2026%20Tax%20Groups.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0086",
+      "url": "https://dola.colorado.gov/dlg_lgis_ui_pu",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0087",
+      "url": "https://puebloura.org/wp-content/uploads/2026/07/2025-financial-statements-pueblo-urban-renewal-authority-final.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0088",
+      "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5348",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0089",
+      "url": "https://www.pueblo.us/AgendaCenter/ViewFile/Item/17888?fileID=51371",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0090",
+      "url": "https://www.pueblo.us/Archive/101",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0091",
+      "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/4832",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0092",
+      "url": "https://www.pueblocounty.gov/sites/default/files/2025-11/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202024.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0093",
+      "url": "https://www.pueblocounty.gov/sites/default/files/2026-05/2026%20Adopted%20Budget.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0094",
+      "url": "https://www.pueblowestmetro.us/548/Budget-and-Annual-Financial-Reports",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0095",
+      "url": "https://www.secwcd.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0096",
+      "url": "https://www.usbr.gov/gp/ecao/pueblo/pueblo.html",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0097",
+      "url": "https://www.pacog.net/pacogmembers",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0098",
+      "url": "https://www.usbr.gov/gp/ecao/avc/index.html",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0099",
+      "url": "https://www.secwcd.org/content/arkansas-valley-conduit",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0100",
+      "url": "https://www.pueblocounty.gov/public-health-department/board-health",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0101",
+      "url": "https://www.pueblocounty.gov/budget-and-finance-department/opengov",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json",
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0102",
+      "url": "https://puebloplex.com/about-us",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0103",
+      "url": "https://www.district70.org/district-information/district-departments/business-services/financial-transparency",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0104",
+      "url": "https://www.hud.gov/hud-partners/community-budget-26",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0105",
+      "url": "https://www.transit.dot.gov/funding/apportionments/current-apportionments",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0106",
+      "url": "https://home.treasury.gov/policy-issues/coronavirus/assistance-for-state-local-and-tribal-governments/state-and-local-fiscal-recovery-funds/reporting-and-compliance",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0107",
+      "url": "https://pueblocounty.gov/purchasing-department/bids-and-proposals",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0108",
+      "url": "https://www.pueblocounty.gov/sites/default/files/2026-08/2026%20PRELIMINARYT%20CERTIFICATION%20OF%20VALUES.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0109",
+      "url": "https://www.pueblocounty.gov/planning-and-development-department/land-use-administration",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0110",
+      "url": "https://api.usaspending.gov/docs/endpoints",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0111",
+      "url": "https://www.gao.gov/products/gao-25-107721",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0112",
+      "url": "https://sao.wa.gov/resource-library/Financial-Intelligence-Tool-%28FIT%29",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0113",
+      "url": "https://www.nyc.gov/site/operations/reports/mmr.page",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0114",
+      "url": "https://content.boston.gov/departments/analytics-team/cityscore",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0115",
+      "url": "https://www.pueblo.us/DocumentCenter/View/39802/2025---2029-Con-Plan-Update---FINAL",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0116",
+      "url": "https://www.hud.gov/hud-partners/community-section108",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0117",
+      "url": "https://pueblowestmetro.us/1838/Pueblo-West-Road-Funding-Transparency",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json",
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0118",
+      "url": "https://www.pueblocounty.gov/pueblo-west-roads",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0119",
+      "url": "https://www.pueblowestmetro.us/1639/Water-Sewer-Rates",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0120",
+      "url": "https://www.pueblowestmetro.us/1641/Water-Tap-Policy",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0121",
+      "url": "https://county.pueblo.org/strengthening-runyons-future",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0122",
+      "url": "https://www.pueblocounty.gov/clerk-and-recorder-department/elections",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0123",
+      "url": "https://pueblowestmetro.us/1861/Fire-Protection-Sales-Tax-6B",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0124",
+      "url": "https://pueblowestmetro.us/1862/Excess-Revenue-TABOR-Retention-6C",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0125",
+      "url": "https://www.blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0126",
+      "url": "https://hcpf.colorado.gov",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0127",
+      "url": "https://www.pueblo.us/m/newsflash/home/detail/5008",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0128",
+      "url": "https://www.justice.gov/opa/pr/making-america-safe-again-doj-award-300-million-model-cities-dedicated-restoring-law-and",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0129",
+      "url": "https://pueblocounty.gov/aspen-acres-fire-recovery-assistance",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0130",
+      "url": "https://www.nrcs.usda.gov/programs-initiatives/ewp-emergency-watershed-protection",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0131",
+      "url": "https://pueblocounty.gov/cao",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0132",
+      "url": "https://www.pueblocounty.gov/coroner/coroner-home",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0133",
+      "url": "https://www.pueblocounty.gov/clerk-and-recorder-department/candidate-running-office",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0134",
+      "url": "https://www.pueblo.us/Calendar.aspx?EID=15847&calType=0&day=5&month=10&year=2026",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0135",
+      "url": "https://www.pueblo.us/Calendar.aspx?EID=15850&calType=0&day=5&month=10&year=2026",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0136",
+      "url": "https://www.pueblo.us/1849/Marijuana-Licensing",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0137",
+      "url": "https://www.pueblo.us/calendar.aspx?CID=48&month=9&view=list&year=2026",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0138",
+      "url": "https://www.pueblo.us/DocumentCenter/View/28561/Pueblo-Traffic-Code-?bidId=",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/q-pueblo-issue-index-2026-11-09.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0139",
+      "url": "https://www.pueblocounty.gov/board-county-commissioners-office/what-we-are-working",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0140",
+      "url": "https://pueblocounty.gov/clerk-and-recorder-department/election-results-november-2026",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0141",
+      "url": "https://www.coloradojudicial.gov/access-guide-public-records?language=en",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0142",
+      "url": "https://www.uscourts.gov/court-records/find-a-case-pacer",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0143",
+      "url": "https://tracer.sos.colorado.gov/PublicSite/Search.aspx",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "public/twin.html",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0144",
+      "url": "https://procurement.opengov.com/portal/embed/pueblo/project-list?departmentId=all&limit=300&status=open",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0145",
+      "url": "https://www.pueblo.us/3078/Advance-Pueblo",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0146",
+      "url": "https://county.pueblo.org/board-county-commissioners-office/what-we-are-working",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0147",
+      "url": "https://www.pedco.org/how-pedco-grows-pueblos-economy",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0148",
+      "url": "https://www.pueblo.us/3080/Sites-and-Buildings",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0149",
+      "url": "https://choosecolorado.com/doing-business/regions",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0150",
+      "url": "https://www.pueblowestmetro.us/374/Partners-Business-Resources",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0151",
+      "url": "https://www.pueblo.us/3082/Incentives-and-Cost-Advantage",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0152",
+      "url": "https://krdo.com/news/2026/11/16/greenhouse-development-could-bring-jobs-south-of-pueblo-people-still-unsure-because-of-included-data-center",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0153",
+      "url": "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-237438",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0154",
+      "url": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0155",
+      "url": "https://county.pueblo.org/budget-and-finance-department/2027-budget",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0156",
+      "url": "https://county.pueblo.org/board-county-commissioners/board-county-commissioners",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0157",
+      "url": "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0158",
+      "url": "https://www.kktv.com/news/pueblo-county-police-union-offers-1-775m-in-concessions-to-save-22-deputy-jobs",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0159",
+      "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-county-faces-nearly-10-million-budget-shortfall-commissioners-announce-layoffs-and-spending-cuts",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0160",
+      "url": "https://www.bondbuyer.com/news/s-p-downgrades-colorado-county-in-wake-of-late-default-notice",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0161",
+      "url": "https://www.pueblo.us/m/newsflash/Home/Detail/5034",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0162",
+      "url": "https://blackhillsenergy.com/billing-and-payments/rates-and-regulatory-information/2026-colorado-electric-regulatory-rate-review",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0163",
+      "url": "https://content.govdelivery.com/accounts/CODORA/bulletins/423911b",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0164",
+      "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/colorado-regulators-hear-public-pushback-on-black-hills-energys-proposed-8-8-rate-hike",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0165",
+      "url": "https://www.pueblo.us/DocumentCenter/View/38195/City-of-Pueblo-CO---Initial-Feasibility-Report",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0166",
+      "url": "https://www.brattle.com/wp-content/uploads/2025/03/Preliminary-Feasibility-Study.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0167",
+      "url": "https://www.sec.gov/Archives/edgar/data/1130464/000110465926127601/tm2629827d1_8k.htm",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0168",
+      "url": "https://www.eia.gov/electricity/Annual/secrev-map.php",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0169",
+      "url": "https://energy.statnorth.us/utilities/black-hills-colorado-electric-llc-56146",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0170",
+      "url": "https://www.healthfirstcolorado.gov/federal-changes-to-colorado-medicaid",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0171",
+      "url": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/who-has-to-meet-work-requirements",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0172",
+      "url": "https://www.healthfirstcolorado.gov/changes-are-coming-to-health-first-colorado-colorados-medicaid-program/work-requirements/how-to-meet-work-requirements",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0173",
+      "url": "https://www.pueblowestmetro.us/Blog.aspx?IID=14",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0174",
+      "url": "https://www.pueblowestmetro.us",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0175",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "dependencies": [],
+      "assetPaths": [
+        "public/v2/now-2027.json",
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0176",
+      "url": "https://pueblo.granicus.com/ViewPublisher.php?view_id=4",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0177",
+      "url": "https://county.pueblo.org/clerk-and-recorder-department/clerk-board",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0178",
+      "url": "https://www.youtube.com/channel/UC0PbGIkez20fnU7uGqFOrkg",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0179",
+      "url": "https://podcasts.apple.com/us/podcast/the-mayors-mixtape/id1798750195",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0180",
+      "url": "https://voicesofpueblo.podbean.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0181",
+      "url": "https://www.pueblo.us/1622/Transparency-Portal",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0182",
+      "url": "https://www.pueblo.us/1828/Social-Media",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0183",
+      "url": "https://pueblocounty.gov/public-health-department/office-communications",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0184",
+      "url": "https://www.pueblolibrary.org/pccldvideos",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0185",
+      "url": "https://cdm16620.contentdm.oclc.org/digital",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0186",
+      "url": "https://pcclddigitalcollection.contentdm.oclc.org/digital/collection/p16620coll14",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0187",
+      "url": "https://pcclddigitalcollection.contentdm.oclc.org/digital/collection/p16620coll15",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0188",
+      "url": "https://pueblohistory.org/library",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0189",
+      "url": "https://www.csupueblo.edu/archives-and-special-collections/digital-collections.html",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0190",
+      "url": "https://www.csupueblo.edu/library/services/digital-repository.html",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0191",
+      "url": "https://www.pueblolibrary.org/databases2_0",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0192",
+      "url": "https://pueblolibrary.omeka.net/s/trinidad-carnegie-public-library/page/welcome",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0193",
+      "url": "https://county.pueblo.org/information-technology/geographic-information-gis",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0194",
+      "url": "https://www.pueblo.us/1812/Additional-Resources",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0195",
+      "url": "https://demography.dola.colorado.gov",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0196",
+      "url": "https://pueblocounty.gov/public-health-department/pueblo-department-public-health-and-environment-data",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0197",
+      "url": "https://www.hikeandlearn.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0198",
+      "url": "https://puebloledger.com/data",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0199",
+      "url": "https://learninglab.si.edu",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0200",
+      "url": "https://www.loc.gov/programs/teachers/classroom-materials",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0201",
+      "url": "https://dp.la/primary-source-sets",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0202",
+      "url": "https://www.open.edu/openlearn/free-courses",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0203",
+      "url": "https://www.usgs.gov/water-science-school",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0204",
+      "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/adult-financial-education/tools-and-resources",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0205",
+      "url": "https://www.bls.gov/k12/students/careers/career-exploration.htm",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0206",
+      "url": "https://www.district70.org/district-information/directory-of-staff",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0207",
+      "url": "https://ed.cde.state.co.us/erboces-family-info",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0208",
+      "url": "https://ed.cde.state.co.us/newsbureau/newsrelease/sbe-remands-pueblo-application",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0209",
+      "url": "https://leg.colorado.gov/bills/sb26-023",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0210",
+      "url": "https://www.pueblo.us/ArchiveCenter/ViewFile/Item/5094",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0211",
+      "url": "https://www.cjr.org/special_report/for-pueblo.php",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0212",
+      "url": "https://coloradomediaproject.com/the-future-of-printing-findings-and-solutions-from-a-collaborative-working-group",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0213",
+      "url": "https://colabnews.co/projects/inside-the-news-press-club-shuts-down-in-southern-colorado-citing-a-decline-in-participation",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0214",
+      "url": "https://colabnews.co/state-of-news-colorado-2026",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0215",
+      "url": "https://ideas.repec.org/a/eee/jfinec/v135y2020i2p445-467.html",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0216",
+      "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0217",
+      "url": "https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0218",
+      "url": "https://sunshinemeetings.org/updates",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0219",
+      "url": "https://councildataproject.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0220",
+      "url": "https://arapahoecounty.myopencolorado.org/about",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0221",
+      "url": "https://www.townpost.io/about",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0222",
+      "url": "https://civicsunlight.ai",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0223",
+      "url": "https://moabsunnews.com/policies",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0224",
+      "url": "https://krdo.com/news/2026/09/02/pueblo-library-district-partners-with-ai-platform-boodlebox",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0225",
+      "url": "https://www.pueblolibrary.org/databases_cards",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0226",
+      "url": "https://pueblocounty.gov/board-county-commissioners/board-county-commissioners",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0227",
+      "url": "https://citizenportal.ai/feed/4964/pueblo?type=meetings",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0228",
+      "url": "https://www.documenters.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0229",
+      "url": "https://www.gov.uk/government/publications/local-news-provision-and-local-public-service-performance/local-news-provision-and-local-public-service-performance",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0230",
+      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/finland",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0231",
+      "url": "https://thecityrecord.org/developers",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0232",
+      "url": "https://localnewsinitiative.northwestern.edu/projects/state-of-local-news/2025",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0233",
+      "url": "https://coloradomediaproject.org/local-news-is-a-public-good",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0234",
+      "url": "https://www.chieftain.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0235",
+      "url": "https://pueblostarjournal.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0236",
+      "url": "https://lacucarachanews.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0237",
+      "url": "https://pueblonewsnetwork.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0238",
+      "url": "https://gooddaypueblo.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0239",
+      "url": "https://www.cpr.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0240",
+      "url": "https://www.koaa.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0241",
+      "url": "https://krdo.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0242",
+      "url": "https://www.fox21news.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0243",
+      "url": "https://pueblohistory.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0244",
+      "url": "https://chieftain.newsbank.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/data/qp-resource-registry.js",
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0245",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0246",
+      "url": "https://oit.colorado.gov/ai",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0247",
+      "url": "https://www.pueblocounty.gov/planning-and-development-department/property-information-maps-online-services",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0248",
+      "url": "https://regrid.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0249",
+      "url": "https://www.nearmap.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0250",
+      "url": "https://www.esri.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0251",
+      "url": "https://www.bentley.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0252",
+      "url": "https://www.streetlightdata.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0253",
+      "url": "https://documentation.replicahq.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0254",
+      "url": "https://data.census.gov",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0255",
+      "url": "https://www.bls.gov/eag/eag.co_pueblo_msa.htm",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0256",
+      "url": "https://www.huduser.gov/portal/home.html",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0257",
+      "url": "https://www.costar.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0258",
+      "url": "https://lightcast.io",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0259",
+      "url": "https://www.placer.ai",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0260",
+      "url": "https://www.blackrock.com/aladdin",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0261",
+      "url": "https://opengov.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0262",
+      "url": "https://waterdata.usgs.gov/monitoring-location/country/US/state/08/county/101",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0263",
+      "url": "https://croplandcros.scinet.usda.gov",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0264",
+      "url": "https://toolkit.climate.gov/tool/resilience-analysis-and-planning-tool-rapt",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0265",
+      "url": "https://www.cdc.gov/places/tools/data-portal.html",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0266",
+      "url": "https://www.verisk.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0267",
+      "url": "https://urbanfootprint.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0268",
+      "url": "https://www.palantir.com/docs/foundry/ontology/overview",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0269",
+      "url": "https://www.tylertech.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0270",
+      "url": "https://granicus.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0271",
+      "url": "https://polco.us",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0272",
+      "url": "https://zencity.io",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0273",
+      "url": "https://publicinput.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0274",
+      "url": "https://www.dataminr.com",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0275",
+      "url": "https://datacommons.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0276",
+      "url": "https://results4america.org",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0277",
+      "url": "https://bloombergcities.jhu.edu/program/city-data-alliance/about",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0278",
+      "url": "https://www.nvidia.com/en-us/omniverse",
+      "dependencies": [],
+      "assetPaths": [
+        "public/twin.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0279",
+      "url": "https://qpueblo.pages.dev/reports-static",
+      "dependencies": [],
+      "assetPaths": [
+        "public/reports-static.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0280",
+      "url": "https://qpueblo.pages.dev/assets/pueblo-riverwalk-hero.webp",
+      "dependencies": [],
+      "assetPaths": [
+        "public/reports-static.html"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0281",
+      "url": "https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Unofficial%20Results%20-%209%20pm.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0282",
+      "url": "https://coloradorecord.org/pueblo/meetings",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0283",
+      "url": "https://puebloledger.com/meetings",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0284",
+      "url": "https://county.pueblo.org/sites/default/files/2026-11/BOCC%20Weekly%20Schedule%2011-9-26.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0285",
+      "url": "https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0286",
+      "url": "https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Official%20Results%20-%20Canvass_0.pdf",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0287",
+      "url": "https://coloradorecord.org/pueblo/meetings/2026-11-24-city-council-regular-session-nov-24-2026-46d081be-235d-4caa-881a-1e833d677333",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0288",
+      "url": "https://mytownview.com/colorado/pueblo/meetings/co-1606-board-of-county-commissioners-2026-11-24",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0289",
+      "url": "https://coloradorecord.org/pueblo/meetings/2026-11-24-council-passes-2027-budget-on-second-try-after-stunning-defeat-little-leaf-farms-46d081be-235d-4caa-881a-1e833d677333",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    },
+    {
+      "sourceId": "qp-source-recovery-0290",
+      "url": "https://puebloledger.com/roundup/2026-11-27",
+      "dependencies": [],
+      "assetPaths": [
+        "rebuild/research/2026-12-08-consolidated-control-receipt.json"
+      ],
+      "status": "AWAITING_LIVE_VERIFICATION",
+      "priority": "DISCOVERY"
+    }
+  ],
+  "policy": "Exact normalized URL joins only. Changed sources trigger review, not automatic factual amendments or publication."
+}

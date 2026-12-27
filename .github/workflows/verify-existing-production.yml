@@ -1,0 +1,66 @@
+name: QPueblo read-only production integrity recovery
+on:
+  push:
+    branches:
+      - 'research/december-8-falcon-and-current-research-2026-12-09'
+    paths:
+      - '.github/workflows/verify-existing-production.yml'
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Existing deployed source revision (40 hex characters)
+        required: true
+        type: string
+      run_id:
+        description: Prior approved production workflow run with retained static artifact
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: qpueblo-production-readonly
+  cancel-in-progress: false
+jobs:
+  readback:
+    if: github.repository == 'Q10ai/q-pueblo-'
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    env:
+      SOURCE_SHA: ${{ inputs.source_sha || '44f18413c916a1d9a8015d3da2f5a882b20e097d' }}
+      PRIOR_RUN: ${{ inputs.run_id || '48393607326' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require existing live revision and approved workflow provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ && "$PRIOR_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRIOR_RUN" > "$RUNNER_TEMP/prior-run.json"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const j=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/prior-run.json")); assert.equal(j.path,".github/workflows/publish-v2-approved.yml"); assert.equal(j.head_branch,"main"); assert.equal(j.repository.full_name,process.env.GITHUB_REPOSITORY); const r=await fetch("https://qpueblo.pages.dev/deployment-revision.json?verify="+process.env.SOURCE_SHA,{headers:{"Cache-Control":"no-cache"}}); assert(r.ok); const p=await r.json(); assert.equal(p.target,"qpueblo"); assert.equal(p.commit,process.env.SOURCE_SHA);'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qpueblo-approved-v2-static
+          path: ${{ runner.temp }}/qp-approved-readonly
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PRIOR_RUN }}
+      - name: Verify retained package and every live file without deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/qp-approved-readonly/publication-package.json")); assert.equal(p.commit,process.env.SOURCE_SHA); assert.equal(p.target,"qpueblo"); assert.equal(p.publicationApproved,true); assert.equal(p.cleanRebuild,true);'
+          node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/qp-approved-readonly" --sha "$SOURCE_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qpueblo-readonly-production-readback
+          path: release-audit/publication-readback.json
+          if-no-files-found: warn
+          retention-days: 60

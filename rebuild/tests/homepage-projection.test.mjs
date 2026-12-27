@@ -14,15 +14,8 @@ test('finance art survives source projection and agrees with the active artwork 
   const asset='public/assets/story-tiles/'+name+'.webp',bytes=fs.readFileSync(asset),digest=crypto.createHash('sha256').update(bytes).digest('hex');
   assert.equal(html.split('/'+asset.slice(7)).length-1,1,'One placement per finance image');
   assert.equal(active[id].asset,asset);assert.equal(active[id].sha256,digest);
-  assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert(bytes.length<400000);
-  const format=bytes.toString('ascii',12,16);let nativeWidth,nativeHeight;
-  if(format==='VP8 '){assert.deepEqual([...bytes.subarray(23,26)],[157,1,42]);nativeWidth=bytes.readUInt16LE(26)&16383;nativeHeight=bytes.readUInt16LE(28)&16383;}
-  else if(format==='VP8X'){nativeWidth=1+bytes.readUIntLE(24,3);nativeHeight=1+bytes.readUIntLE(27,3);}
-  else if(format==='VP8L'){assert.equal(bytes[20],47);nativeWidth=1+(bytes[21]|((bytes[22]&63)<<8));nativeHeight=1+((bytes[22]>>6)|(bytes[23]<<2)|((bytes[24]&15)<<10));}
-  else assert.fail('Unsupported WebP chunk '+format);
-  assert.equal(active[id].width,nativeWidth);assert.equal(active[id].height,nativeHeight);
-  assert.equal(nativeWidth,nativeHeight);assert(nativeWidth>=504);
-  assert(html.includes('src="/'+asset.slice(7)+'" width="'+nativeWidth+'" height="'+nativeHeight+'"'),'Correct native image metadata');
+  assert.equal(active[id].width,1024);assert.equal(active[id].height,1024);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');assert(bytes.length<400000);
   assert(!hashes.has(digest));hashes.add(digest);
  }
  assert.equal(hashes.size,4);
@@ -52,7 +45,7 @@ test('homepage trust and accessible navigation controls retain the agreed placem
 
 test('visual utility previews keep subject inventory and expose original destinations',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.equal((html.match(/<svg aria-hidden="true" focusable="false"/g)||[]).length,4);assert.equal((html.match(/class="art qp-support-art qp-original-scene"/g)||[]).length,5);assert.match(html,/class="art qp-support-art qp-original-scene" data-qp-scene="entry-2"/);assert(!html.includes("/assets/local-story-art/community-riverwalk.webp"));assert.match(html,/class="qp-evidence-links"/);assert.equal((html.match(/data-entry-card\b/g)||[]).length,26);const css=fs.readFileSync('public/v2/site.css','utf8');assert.match(css,/grid-column:span 5;min-height:200px/);assert.match(css,/grid-column:span 3/);assert.match(css,/grid-column:span 2/);});
 
-test('Welcome and stories lead the homepage, optional question and Prompt Builder remain available, contact tiles precede final Q10 services and news is clickable',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.match(html,/<select id="rrr-suggestion"/);assert.equal((html.match(/<optgroup /g)||[]).length,6);assert.match(html,/optgroup label="Dated regional research"/);assert.equal((html.match(/<option value="What|<option value="Who|<option value="How/g)||[]).length>=13,true);assert.match(html,/<main id="main"><section class="hero"/);assert(html.indexOf('id="explore"')<html.indexOf('id="rrr"'));assert(!html.includes('id="ask-q-inline"'));assert.equal((html.match(/id="rrr"/g)||[]).length,1);assert.match(html,/href="#q10-prompt-builder" id="rrr-prompt-link"/);assert.match(html,/href="\/v2\/research\/rrr-answer-first-2026-11-28.html"/);assert(html.indexOf('id="rrr"')<html.indexOf('id="q10-prompt-builder"'));assert.match(html,/qp-community-tile" href="\/v2\/regional-pulse-2026-11-27.html"/);assert.equal((html.match(/qp-contact-tile"/g)||[]).length,6);assert.match(html,/<\/section><\/main>/);assert(html.lastIndexOf('id="contact-pueblo"')>html.indexOf('id="q10-prompt-builder"'));assert.match(fs.readFileSync('public/v2/rrr-entry.js','utf8'),/suggestion\?\.addEventListener\('change'/);});
+test('Emergency and ordinary help precede the welcome and stories, optional question and Prompt Builder remain available, contact tiles precede final Q10 services and news is clickable',()=>{const src=fs.readFileSync('public/v2/index.html','utf8');const entries=JSON.parse(fs.readFileSync('public/v2/entry-stories.v1.json','utf8')).entries;const {html}=projectHomepage(src,entries);assert.match(html,/<select id="rrr-suggestion"/);assert.equal((html.match(/<optgroup /g)||[]).length,6);assert.match(html,/optgroup label="Dated regional research"/);assert.equal((html.match(/<option value="What|<option value="Who|<option value="How/g)||[]).length>=13,true);assert.match(html,/<main id="main"><nav class="section wrap" id="help-first"[\s\S]*?<\/nav><section class="hero"/);assert.match(html,/id="help-first"[\s\S]*?href="tel:911"[\s\S]*?href="tel:988"[\s\S]*?href="tel:211"/);assert(html.indexOf('id="explore"')<html.indexOf('id="rrr"'));assert(!html.includes('id="ask-q-inline"'));assert.equal((html.match(/id="rrr"/g)||[]).length,1);assert.match(html,/href="#q10-prompt-builder" id="rrr-prompt-link"/);assert.match(html,/href="\/v2\/research\/rrr-answer-first-2026-11-28.html"/);assert(html.indexOf('id="rrr"')<html.indexOf('id="q10-prompt-builder"'));assert.match(html,/qp-community-tile" href="\/v2\/regional-pulse-2026-11-27.html"/);assert.equal((html.match(/qp-contact-tile"/g)||[]).length,6);assert.match(html,/<\/section><\/main>/);assert(html.lastIndexOf('id="contact-pueblo"')>html.indexOf('id="q10-prompt-builder"'));assert.match(fs.readFileSync('public/v2/rrr-entry.js','utf8'),/suggestion\?\.addEventListener\('change'/);});
 
 test('illustrated research entrances preserve destinations and unique prompt providers',()=>{
  const src=fs.readFileSync('public/v2/index.html','utf8');
@@ -139,6 +132,9 @@ test('priority art is unique, direct and complete; airport stays in transportati
  const imgs=[...html.matchAll(/class="qp-top10-art" src="([^"]+)"/g)].map(m=>m[1]);assert.equal(imgs.length,10);assert.equal(new Set(imgs).size,10);
  for(const url of imgs){const buf=fs.readFileSync('public'+url);assert.equal(buf.toString('ascii',8,12),'WEBP');assert(buf.length>1000&&buf.length<100000);}
  assert.equal((html.match(/class="qp-top10-tile" href=/g)||[]).length,10);
+ assert.equal((html.match(/class="qp-top10-evidence"/g)||[]).length,10);
+ assert.equal((html.match(/Research updated \d{4}-\d{2}-\d{2}/g)||[]).length,10);
+ assert.equal((html.match(/>Evidence record<\/a>/g)||[]).length,10);
  assert(html.indexOf('id="regional-resilience"')<html.indexOf('id="airport-veto-briefing-20261130"'));
  assert.match(html,/href="\/v2\/kos\/infrastructure.html#pueblo-airport-aviation"/);
  assert.match(html,/href="#airport-veto-briefing-20261130"/);

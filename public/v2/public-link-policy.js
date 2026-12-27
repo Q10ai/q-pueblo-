@@ -29,6 +29,7 @@
   if(h==='localhost'||!h.includes('.')||/^(?:0\.|127\.|10\.|192\.168\.|169\.254\.|172\.(?:1[6-9]|2\d|3[01])\.|100\.(?:6[4-9]|[789]\d|1[01]\d|12[0-7])\.|198\.(?:18|19)\.|\[)/.test(h)||/\.(?:local|internal|test|invalid)$/.test(h))return result('block','nonpublic-host');
   if([...u.searchParams.keys()].some(k=>/^(?:token|access_token|key|api_key|secret|password|sig|signature|auth|x-amz-signature|x-goog-signature)$/i.test(k)))return result('block','credential-parameter');
   if(h==='qpueblo.pages.dev')return result('allow','local-public-route');
+  if(s==='https://q10asi.com/learn/'||s==='https://q10asi.com/trust/')return result('allow','verified-public-education-crosslink');
   if(h==='q10asi.com'||h.endsWith('.q10asi.com'))return result('block','unverified-cross-project-destination');
   if(externalAdmin.has(h)||h.endsWith('.vercel.app')||h.endsWith('.trycloudflare.com')||(h.endsWith('.pages.dev')&&h!=='qpueblo.pages.dev'))return result('block','administrative-or-unreviewed-deployment');
   if(h==='github.com'||h==='www.github.com'||h==='raw.githubusercontent.com'){

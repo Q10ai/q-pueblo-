@@ -94,6 +94,7 @@ jobs:
           node scripts/check-workbench.mjs
           node scripts/check-q-tools.mjs
           node scripts/check-qify.mjs
+          node scripts/check-q-research-guardrails.mjs
           node scripts/check-evidence-desk.mjs
           node scripts/check-packet-reports.mjs
           node scripts/check-launch.mjs

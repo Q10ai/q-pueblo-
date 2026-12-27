@@ -1,0 +1,617 @@
+{
+  "schema": "qp.daily-reconstruction.v1",
+  "scope": "Pueblo region",
+  "asOf": "2026-12-08",
+  "coverageBoundary": "Partial source review, calendar entries are not confirmed actions; missing dates do not imply inactivity",
+  "days": [
+    {
+      "date": "2026-11-03",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-03-1",
+          "domain": "Election",
+          "description": "Pueblo County general election; preliminary results distinct from canvass",
+          "evidenceClass": "primary",
+          "sourceUrl": "https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Unofficial%20Results%20-%209%20pm.pdf",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-05",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-06",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-07",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-08",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-09",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-09-1",
+          "domain": "Economic development",
+          "description": "Council discussion of Little Leaf, PURA lease and Heritage Museum",
+          "evidenceClass": "secondary",
+          "sourceUrl": "https://coloradorecord.org/pueblo/meetings",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-11-09",
+          "domain": "Governance",
+          "description": "City airport advisory, county licensing, City Council; Runyon board listed separately in county schedule",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-10-1",
+          "domain": "Governance",
+          "description": "County meeting and work session scheduled; outcomes not established",
+          "evidenceClass": "primary_schedule",
+          "sourceUrl": "https://county.pueblo.org/sites/default/files/2026-11/BOCC%20Weekly%20Schedule%2011-9-26.pdf",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-calendar-2026-11-11",
+          "domain": "Governance",
+          "description": "County courthouse closure for Veterans Day",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://county.pueblo.org/sites/default/files/2026-11/BOCC%20Weekly%20Schedule%2011-9-26.pdf",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-calendar-2026-11-12",
+          "domain": "Governance",
+          "description": "County land use and work session",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-calendar-2026-11-13",
+          "domain": "Governance",
+          "description": "City airport advisory and licensing; county schedule lists no meetings",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-amend-2026-11-14-0",
+          "domain": "Finance",
+          "description": "Published comparison of proposed city and county FY2027 budgets; not adopted figures",
+          "sourceUrl": "https://puebloledger.com/government-watch/pueblo-2027-budgets-city-county/",
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Primary record reconciliation"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-16",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-16-1",
+          "domain": "Public safety",
+          "description": "Sheriff staff warning reported November 18",
+          "evidenceClass": "secondary",
+          "sourceUrl": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-11-16",
+          "domain": "Governance",
+          "description": "City work session and Bandera, SouthPointe and North Gateway district boards",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-17-1",
+          "domain": "Public safety",
+          "description": "Union appearance before commissioners reported November 18",
+          "evidenceClass": "secondary",
+          "sourceUrl": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-11-17",
+          "domain": "Governance",
+          "description": "County regular and work sessions, library selection committee, airport advisory",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-18-1",
+          "domain": "Public safety",
+          "description": "Publication of report on potential layoffs and 15% reduction request",
+          "evidenceClass": "secondary",
+          "sourceUrl": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-11-18",
+          "domain": "Governance",
+          "description": "County planning and licensing hearing",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-calendar-2026-11-19",
+          "domain": "Governance",
+          "description": "County work session, PACOG, airport advisory and other listed events",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-21",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-22",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-23",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-23-1",
+          "domain": "City finance",
+          "description": "Council meeting listed November 23; transcript dated November 24; reconcile official date",
+          "evidenceClass": "secondary",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-11-23",
+          "domain": "Governance",
+          "description": "City Council regular meeting listed",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-24-1",
+          "domain": "Election",
+          "description": "Official canvass: 69917 voters cast, 60.17%; sheriff Medina 33474, Mora 33129",
+          "evidenceClass": "primary",
+          "sourceUrl": "https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Official%20Results%20-%20Canvass_0.pdf",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-event-2026-11-24-2",
+          "domain": "City finance",
+          "description": "Budget reconsideration and Little Leaf agreement reported; signed instruments pending",
+          "evidenceClass": "secondary",
+          "sourceUrl": "https://coloradorecord.org/pueblo/meetings/2026-11-24-city-council-regular-session-nov-24-2026-46d081be-235d-4caa-881a-1e833d677333",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-event-2026-11-24-3",
+          "domain": "County finance",
+          "description": "Budget comments and jail agreement postponement reported",
+          "evidenceClass": "secondary",
+          "sourceUrl": "https://mytownview.com/colorado/pueblo/meetings/co-1606-board-of-county-commissioners-2026-11-24",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-11-24",
+          "domain": "Governance",
+          "description": "County regular and work sessions",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        },
+        {
+          "id": "qp-amend-2026-11-24-4",
+          "domain": "City finance",
+          "description": "Secondary transcript reports budget reconsideration passed 5–2; initial rejection and subsequent passage distinct; mill levy 15.633; Little Leaf agreement $6,169,600; verify signed instruments and meeting date discrepancy",
+          "sourceUrl": "https://coloradorecord.org/pueblo/meetings/2026-11-24-council-passes-2027-budget-on-second-try-after-stunning-defeat-little-leaf-farms-46d081be-235d-4caa-881a-1e833d677333",
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Primary record reconciliation"
+        },
+        {
+          "id": "qp-amend-2026-11-24-5",
+          "domain": "County finance",
+          "description": "Secondary meeting account reports no budget vote, jail agreement deferred and Aspen Acres emergency continuation",
+          "sourceUrl": "https://mytownview.com/colorado/pueblo/meetings/co-1606-board-of-county-commissioners-2026-11-24",
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Primary record reconciliation"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-26",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-27",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-11-27-1",
+          "domain": "Licensing",
+          "description": "Liquor and marijuana authority meeting listed; outcomes pending",
+          "evidenceClass": "secondary_calendar",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-11-27",
+          "domain": "Governance",
+          "description": "City licensing authority listings; possible duplicate",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        },
+        {
+          "id": "qp-amend-2026-11-27-2",
+          "domain": "Development",
+          "description": "Weekly roundup reports 117 permits for Nov 21–27; period aggregate, not daily count",
+          "sourceUrl": "https://puebloledger.com/roundup/2026-11-27/",
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Primary record reconciliation"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-29",
+      "coverage": "NOT_YET_RESEARCHED",
+      "entries": []
+    },
+    {
+      "date": "2026-11-30",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-calendar-2026-11-30",
+          "domain": "Governance",
+          "description": "City airport advisory and Council work session",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-calendar-2026-12-01",
+          "domain": "Governance",
+          "description": "County regular and work sessions",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-calendar-2026-12-02",
+          "domain": "Governance",
+          "description": "City airport advisory",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-12-03-1",
+          "domain": "Public safety",
+          "description": "Union reports 22 active full-time positions eliminated; reconcile workforce definitions",
+          "evidenceClass": "secondary",
+          "sourceUrl": "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-12-03",
+          "domain": "Governance",
+          "description": "County regular and work sessions",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-calendar-2026-12-04",
+          "domain": "Governance",
+          "description": "City airport advisory",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        },
+        {
+          "id": "qp-fresh-2026-12-04-1",
+          "domain": "Energy",
+          "description": "Secondary report of proposed 8.8% Black Hills rate increase and public opposition; final PUC order pending",
+          "sourceUrl": "https://gooddaypueblo.com/local-news/editions/12-04-2026",
+          "affected": [
+            "energy",
+            "household costs"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-fresh-2026-12-05-0",
+          "domain": "Public safety",
+          "description": "Secondary account of sheriff Dec 4 statement: 58 occupied and 58 previously eliminated vacant positions; reconcile with union 22 active patrol/detention positions",
+          "sourceUrl": "https://gooddaypueblo.com/co/pueblo/news/2026-12-05/county-budget-cuts",
+          "affected": [
+            "workforce",
+            "county budget"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-fresh-2026-12-06-0",
+          "domain": "Public safety",
+          "description": "Secondary report of union temporary $1.775m concessions and proposed $41.44m sheriff budget; neither realized savings nor final adopted budget established",
+          "sourceUrl": "https://gooddaypueblo.com/local-news/editions/12-06-2026",
+          "affected": [
+            "county budget",
+            "workforce"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-12-07-1",
+          "domain": "Governance",
+          "description": "Airport advisory and City Council work session listed; outcomes pending",
+          "evidenceClass": "secondary_calendar",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-12-07",
+          "domain": "Governance",
+          "description": "City airport advisory and Council work session",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        },
+        {
+          "id": "qp-fresh-2026-12-07-2",
+          "domain": "Education",
+          "description": "D70 statement reported revised SRO agreement maintains officers at three high schools; district funds salaries and additional coverage stipends; signed agreement and costs pending",
+          "sourceUrl": "https://krdo.com/news/2026/12/07/pueblo-school-district-70-loses-half-of-school-resource-officer-positions-amid-county-budget-cuts/",
+          "affected": [
+            "county budget",
+            "sheriff",
+            "education",
+            "child impacts"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        },
+        {
+          "id": "qp-fresh-2026-12-07-3",
+          "domain": "Transportation",
+          "description": "CBS reports dispute over Jan versus July rail tax collection; signed board decision not established",
+          "sourceUrl": "https://www.cbsnews.com/colorado/news/tax-collection-colorado-connector-train-voters/",
+          "affected": [
+            "rail",
+            "tax",
+            "authority"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "coverage": "PARTIAL",
+      "entries": [
+        {
+          "id": "qp-event-2026-12-08-1",
+          "domain": "Governance",
+          "description": "County meeting and work session listed; outcomes pending",
+          "evidenceClass": "secondary_calendar",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "verification": "partial",
+          "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes"
+        },
+        {
+          "id": "qp-calendar-2026-12-08",
+          "domain": "Governance",
+          "description": "County regular and work sessions and City airport advisory listed",
+          "evidenceClass": "SCHEDULE_ONLY",
+          "sourceUrl": "https://puebloledger.com/meetings/",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve original agenda, minutes and signed actions; schedule does not prove occurrence"
+        },
+        {
+          "id": "qp-fresh-2026-12-08-2",
+          "domain": "Finance",
+          "description": "Secondary analysis identifies preliminary jail interest account 474021 printed page 64, approximately $5.9m; primary reconciliation pending",
+          "sourceUrl": "https://puebloledger.com/government-watch/pueblo-county-jail-budget-interest-2027/",
+          "affected": [
+            "debt",
+            "jail",
+            "county budget"
+          ],
+          "evidenceClass": "SECONDARY_REPORTED",
+          "checked": "2026-12-08",
+          "nextGate": "Retrieve controlling primary record; reconcile scope and dates before canonical amendment"
+        }
+      ]
+    }
+  ]
+}

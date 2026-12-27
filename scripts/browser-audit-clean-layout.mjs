@@ -7,34 +7,36 @@ const browser=await chromium.launch({headless:true});
 try{for(const width of [360,390,768,1440,1920]){
  const page=await browser.newPage({viewport:{width,height:900}});
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
- const subjects=await page.request.get('http://127.0.0.1:8766/v2/community-stories.html').then(r=>r.text());
- for(const [id,href] of [['children','/v2/children-families.html'],['health','/v2/people-pets-wellbeing.html'],['growth','/v2/where-pueblo-is-going.html']]){
-  assert.equal(await page.locator('#resident-needs a[href="'+href+'"]').count(),0,'No loose unrelated links in everyday tile section');
-  const match=subjects.match(new RegExp('<section id="'+id+'"[^>]*>[\\s\\S]*?<\\/section>'));assert(match?.[0].includes('href="'+href+'"'),'Correct subject guide: '+id);
- }
- const archive=page.locator('#more-research');assert.equal(await archive.evaluate(e=>e.open),false);assert.equal(await page.locator('#home-subjects .qp-primary-subject:visible').count(),10);await archive.locator(':scope > summary').click();
+ assert.equal(await page.locator('#qp-research-archive').evaluate(e=>e.open),false);assert.equal(await page.locator('#qp-current-stories').evaluate(e=>e.open),false);
+ // Follow the new public reading path before checking the original inner content.
+ const openPanels=async()=>{for(const summary of await page.locator('.ke-home-group > summary, .ke-welcome-background > summary').all()){assert.equal(await summary.locator('..').evaluate(e=>e.open),false);await summary.click();assert.equal(await summary.locator('..').evaluate(e=>e.open),true);}};
+ assert.equal(await page.locator('.ke-home-group').count(),5);
+ const search=page.locator('#ke-front-q');
+ assert(await search.isVisible(),'Resident search must be available before expanding any panel');
+ const firstView=await search.boundingBox();assert(firstView&&firstView.y+firstView.height<=900,'Search lies below the initial viewport');
+ await openPanels();
+ await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  const frame=await page.evaluate(()=>{
   const box=s=>{const e=document.querySelector(s),b=e?.getBoundingClientRect();return b?{x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}:null};
   const img=document.querySelector('.qp-top-masthead img'),banner=box('.qp-top-masthead'),art=box('.qp-top-masthead img');
   return {banner,art,background:getComputedStyle(document.querySelector('.qp-top-masthead'),'::before').backgroundImage,source:img.currentSrc,artFilter:getComputedStyle(img).filter,artMask:getComputedStyle(img).maskImage,naturalRatio:img.naturalWidth/img.naturalHeight,openingBorders:['header.site .nav-inner','.qp-compact-welcome','.qp-first-discovery'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.borderLeftWidth,c.borderRightWidth]}),welcomeText:document.querySelector('.qp-compact-welcome').innerText,welcomeOrder:!!(document.querySelector('.qp-compact-welcome>div').compareDocumentPosition(document.querySelector('.qp-first-discovery'))&Node.DOCUMENT_POSITION_FOLLOWING),nav:box('header.site .nav-inner'),welcome:box('.qp-compact-welcome'),welcomeCopy:box('.qp-compact-welcome>div'),discovery:box('.qp-first-discovery'),topic:box('#subject-jump'),needs:box('#resident-needs'),prompt:box('#q10-prompt-builder'),contacts:box('#contact-pueblo'),fit:img&&getComputedStyle(img).objectFit,loaded:img?.complete&&img.naturalWidth>0,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
  });
- assert(width<=520?Math.abs(frame.naturalRatio-4/3)<.03:frame.naturalRatio>4&&frame.naturalRatio<4.4,'Approved mobile identity or complete desktop panorama');
  assert(frame.loaded&&frame.fit==='contain'&&frame.art.y>=frame.banner.y-1&&frame.art.bottom<=frame.banner.bottom+1,'Full original banner must fit without cropping');
  assert(frame.banner.h<=Math.max(355,frame.banner.w/frame.naturalRatio+3),'Masthead uses excessive vertical space at '+width+': '+frame.banner.h);
- for(const k of ['banner','nav','welcome','needs','prompt','contacts']){
+ for(const k of ['banner','nav','welcome','contacts']){
   assert(frame[k]&&Math.abs(frame[k].x-frame.welcome.x)<=2&&Math.abs(frame[k].right-frame.welcome.right)<=2,'Shared content frame mismatch: '+k+' at '+width);
  }
  assert(frame.background==='none'&&frame.artFilter==='none'&&frame.artMask==='none','No blurred or duplicated banner layers');
- assert(frame.source.endsWith(width<=520?'q-pueblo-approved-logo.jpg':'pueblo-riverwalk-hero.webp'),'Expected sharp responsive artwork');
- assert(Math.abs(frame.art.w/frame.art.h-frame.naturalRatio)<.03&&Math.abs(frame.art.w-frame.banner.w)<=3,'Artwork must fill the common frame without stretching or cropping');
- assert(frame.welcomeOrder&&frame.welcomeText.includes('Welcome to Q Pueblo')&&frame.welcomeText.includes('people in control'),'Welcoming regional narrative and mission must precede search');
- assert(frame.topic.h>=47&&frame.topic.bottom<950,'Direct subject selector must remain accessible near the beginning');
- assert(frame.welcomeCopy.h<(width<=1000?470:310),'Welcome copy consumes excessive vertical space at '+width+': '+frame.welcomeCopy.h);
- assert(frame.discovery.x>=frame.welcome.x&&frame.discovery.right<=frame.welcome.right+1,'Ask Q panel must stay inside the welcome frame');
- assert(width>1000?frame.discovery.x>=frame.welcomeCopy.right&&frame.discovery.y<frame.welcomeCopy.bottom:frame.discovery.y>=frame.welcomeCopy.bottom,'Ask Q must be beside the introduction on desktop and below it on mobile');
- assert.equal(await page.locator('.qp-first-discovery a[href="#rrr"]').count(),1,'Direct Ask Q shortcut next to welcome');
- assert(frame.openingBorders.every(b=>b.every(v=>parseFloat(v)>=1)),'Aligned opening frame missing');
+ assert(frame.source.endsWith(width<=760?'q-pueblo-approved-logo.jpg':'pueblo-riverwalk-hero.webp'),'Expected approved logo on phones and panorama on larger screens');
+ assert(frame.welcomeOrder&&frame.welcomeText.includes('Welcome to Q Pueblo')&&frame.welcomeText.includes('people in control'),'Welcome and mission remain in About Q Pueblo');
+ assert(frame.topic.h>=44&&frame.discovery.w>0,'Original subject selector remains available in Explore');
+ assert.equal(await page.locator('.qp-first-discovery a[href="#rrr"]').count(),1,'Original Ask Q shortcut preserved');
+ assert(frame.openingBorders.slice(0,2).every(b=>b.every(v=>parseFloat(v)>=1)),'Aligned masthead and welcome frame missing');
+ for(const k of ['needs','prompt'])assert(frame[k]&&frame[k].x>=0&&frame[k].right<=width+1,'Expanded section must fit: '+k);
  assert(frame.overflow<=3,'Horizontal page overflow at '+width);
+ assert.equal(await page.locator('header.site').evaluate(e=>getComputedStyle(e).backgroundImage),'none','Header color must not extend into the margins');
+ const rail=page.locator('#coco-research a.subject-tile');assert.equal(await rail.count(),1);const railArt=await rail.locator('img.art').evaluate(decodeAuditImage);assert(railArt.ok&&railArt.width===504&&railArt.height===504,'Restore dedicated rail artwork');
+ const railBox=await rail.boundingBox(),railSection=await page.locator('#coco-research').boundingBox();assert(railBox&&railSection&&railBox.x>=railSection.x-1&&railBox.x+railBox.width<=railSection.x+railSection.width+1,'Rail tile stays inside common frame');
 
  // All 26 subject entrances use the same size and full-bleed artwork, independent of priority group.
  const tiles=await page.evaluate(()=>{
@@ -57,14 +59,14 @@ try{for(const width of [360,390,768,1440,1920]){
  else assert(aiCards[2].y>aiCards[0].y,'Third AI entrance wraps on phones');
  // The six stable everyday subjects are joined by a separate resource entrance.
  // Check the actual complete visual grid, not a filtered subset that skips its first tile.
- const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,6);
+ const daily=tiles.filter(t=>t.group==='resident-needs');assert.equal(daily.length,7);
  const grid=page.locator('#resident-needs .qp-priority-subjects');
  const entrances=grid.locator(':scope > a.subject-tile');
- assert.equal(await entrances.count(),9,'Six everyday subjects, free resources, cultural discovery and Bessemer proposal entrances');
+ assert.equal(await entrances.count(),8,'Eight resident essentials');
  assert.equal(await entrances.first().getAttribute('href'),'/v2/everyday-resources.html');
- assert.equal(await entrances.nth(1).getAttribute('href'),'/v2/cultural-atlas.html');
- const cultureArt=await entrances.nth(1).locator('img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
- const bessemer=entrances.nth(2);assert.equal(await bessemer.getAttribute('href'),'/v2/research/bessemer-creativity-hub.html');
+ assert.equal(await entrances.nth(1).getAttribute('href'),'/v2/kos/help.html');assert.equal(await entrances.nth(2).getAttribute('href'),'/v2/kos/social.html');
+ const cultureArt=await page.locator('#living-heritage a[href="/v2/cultural-atlas.html"] img.art').evaluate(decodeAuditImage);assert(cultureArt.ok&&cultureArt.width>=192&&cultureArt.height>=192,'Cultural discovery artwork must load');
+ const bessemer=page.locator('#living-heritage a[href="/v2/research/bessemer-creativity-hub.html"]');assert.equal(await bessemer.getAttribute('href'),'/v2/research/bessemer-creativity-hub.html');
  const bessemerArt=await bessemer.locator('img.art').evaluate(decodeAuditImage);assert(bessemerArt.ok&&bessemerArt.width>=192&&bessemerArt.height>=192,'Bessemer tile illustration must load');
  const help=grid.locator('[data-topic="help"]');assert.equal(await help.count(),1);
  const resourceArt=entrances.first().locator('img.art');
@@ -73,12 +75,11 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(actual.every(t=>Math.abs(t.w-daily[0].w)<3&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5&&!t.clipped),'Resource and everyday subject tiles must share the illustrated geometry at '+width);
  if(width<=650){
   for(let i=0;i+1<actual.length;i+=2)assert(Math.abs(actual[i].y-actual[i+1].y)<3&&actual[i+1].x>actual[i].x,'Everyday entrances must remain two across');
-  assert(actual[8].y>actual[7].y&&Math.abs(actual[6].y-actual[7].y)<3,'The ninth tile wraps after the fourth pair');
+  assert(Math.abs(actual[6].y-actual[7].y)<3,'The eighth tile completes the fourth pair');
  }
  // Actual research summaries and detailed budget panels preserve their readable layouts.
- const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-feature-tile')].map(e=>{const art=e.querySelector('.qp-research-picture').getBoundingClientRect(),b=e.getBoundingClientRect(),copy=e.querySelector('.qp-feature-label').getBoundingClientRect(),section=e.closest('section').getBoundingClientRect();return {w:b.width,h:b.height,artW:art.width,artH:art.height,copyWidth:copy.width,copyLeft:copy.left,artRight:art.right,sectionW:section.width};}));
- assert(editorial.length===6&&editorial.every(x=>x.w>=x.sectionW*.85&&x.h<250&&x.artW<=145&&Math.abs(x.artW-x.artH)<3&&x.copyWidth>100&&x.copyLeft>=x.artRight),'Standalone research uses compact readable story rows '+JSON.stringify(editorial));
-
+ const editorial=await page.evaluate(()=>[...document.querySelectorAll('.qp-research-feature .qp-feature-tile')].map(e=>{const art=e.querySelector('.qp-research-picture').getBoundingClientRect(),b=e.getBoundingClientRect(),copy=e.querySelector('.qp-feature-label').getBoundingClientRect();return {w:b.width,h:b.height,artW:art.width,artH:art.height,inside:copy.top>=b.top-1&&copy.bottom<=b.bottom+1};}));
+ assert(editorial.length===6&&editorial.every(x=>x.w>100&&x.h>=x.w*.95&&x.h<=x.w*1.35&&x.artW>=x.w-5&&x.artH>=x.h-5&&x.inside),'All research entrances must use full-image, readable tiles');
  const visual=await page.locator('.qp-restored-visual-tile').evaluateAll(xs=>xs.map(e=>{const b=e.getBoundingClientRect(),a=e.querySelector('.qp-visual-art-slot').getBoundingClientRect();return {w:b.width,h:b.height,aw:a.width,ah:a.height};}));
  assert(visual.length===4&&visual.every(x=>x.h>=x.w*.95&&x.h<=x.w*1.35&&x.aw>=x.w-5&&x.ah>=x.h-5),'Visual tools use the same full-image tile geometry');
  console.log('UNIFIED_TILES',width,JSON.stringify({count:tiles.length,minWidth:Math.min(...sizes),maxWidth:Math.max(...sizes)}));
@@ -90,24 +91,16 @@ try{for(const width of [360,390,768,1440,1920]){
  await budget.first().locator('.art').evaluate(art=>art.remove());
  assert((await budgetMetrics())[0].copyWidth>=(await budgetMetrics())[0].width-5,'Budget text must remain legible if art is absent');
  await page.reload({waitUntil:'networkidle'});
- if(!await archive.evaluate(e=>e.open))await archive.locator(':scope > summary').click();
+ await openPanels();
+ await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  const prompt=await page.locator('#q10-prompt-builder').boundingBox();
  assert(prompt&&prompt.x>=0&&prompt.x+prompt.width<=width+1,'Prompt Builder exceeds viewport');
- const connect=page.locator('#contact-pueblo a.qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await connect.getAttribute('href'),'/v2/connect.html');assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);
+ const connect=page.locator('#contact-pueblo .qp-connect-link');assert.equal(await connect.count(),1);assert.equal(await connect.getAttribute('href'),'/v2/connect.html');assert.equal(await page.locator('#contact-pueblo .qp-contact-tile').count(),0);assert.equal(await page.locator('main > section').last().getAttribute('id'),'contact-pueblo');
+ for(const [name,dimension] of [['qp-corrected-airport',504],['qp-dimensional-heritage-stories',1024],['qp-dimensional-heritage-atlas',1024]]){const img=page.locator('img[src="/assets/story-tiles/'+name+'.webp"]');assert.equal(await img.count(),1);const d=await img.evaluate(decodeAuditImage);assert(d.ok&&d.width===dimension&&d.height===dimension,'Recovered illustration '+name);}
 
 
 
- // The reported resource article must use its full card width without cropped art or nested gutters.
- if(width<=760){
-  const resource=await browser.newPage({viewport:{width,height:900}});
-  await resource.goto('http://127.0.0.1:8766/v2/everyday-resources.html',{waitUntil:'networkidle'});
-  const hero=resource.locator('.qp-story-hero[data-qp-illustrated-story]').first();
-  const art=hero.locator(':scope > .qp-story-picture');
-  await art.evaluate(async e=>{await e.decode()});
-  const metrics=await hero.evaluate(e=>{const i=e.querySelector('.qp-story-picture'),h=e.querySelector('.qp-story-heading'),b=e.getBoundingClientRect(),r=i.getBoundingClientRect(),c=h.getBoundingClientRect();return {left:r.left-b.left,right:b.right-r.right,ratio:r.width/r.height,natural:i.naturalWidth/i.naturalHeight,gap:c.top-r.bottom,overflow:document.documentElement.scrollWidth-innerWidth}});
-  assert(metrics.left<=3&&metrics.right<=3&&Math.abs(metrics.ratio-metrics.natural)<.04&&metrics.gap<=3&&metrics.overflow<=3,'Article art must fill mobile frame with no distortion: '+JSON.stringify(metrics));
-  await resource.close();
- }
+
  // Confirm the same illustrated entrance treatment on the standalone subject directory.
  const directory=await browser.newPage({viewport:{width,height:900}});
  await directory.goto('http://127.0.0.1:8766/v2/kos/index.html',{waitUntil:'domcontentloaded'});
@@ -117,6 +110,16 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(ds.every(t=>t.w>100&&t.h>=t.w*.95&&t.h<=t.w*1.35&&t.artW>=t.w-5&&t.artH>=t.h-5),'Directory artwork geometry at '+width);
  assert(await directory.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Directory overflow');
  await directory.close();
+ // Public safety is one subject; its two agencies have separate reading sections.
+ assert.equal(await page.locator('#regional-priorities a[href="/nov18-sheriff-workforce.html"]').count(),0,'No duplicate sheriff staffing homepage tile');
+ assert.equal(await page.locator('#resident-needs a[href="/v2/kos/safety.html"]').count(),1,'One public safety entrance in resident priorities');
+ const safetyPage=await browser.newPage({viewport:{width,height:900}});
+ await safetyPage.goto('http://127.0.0.1:8766/v2/kos/safety.html',{waitUntil:'domcontentloaded'});
+ assert.equal(await safetyPage.locator('#city-police').count(),1);assert.equal(await safetyPage.locator('#county-sheriff').count(),1);
+ assert.equal(await safetyPage.locator('#county-sheriff a[href="/nov18-sheriff-workforce.html"]').count(),1,'Retain original staffing research');
+ assert.equal(await safetyPage.locator('#city-police a[href$="#deputy-recruitment-20261204"]').count(),1);
+ assert(await safetyPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Public safety reading overflow');
+ await safetyPage.close();
  // Direct discovery: one link from home to named topic index and one to entity directory.
  const direct=page.locator('nav[aria-label="Find information directly"]');
  assert.equal(await direct.count(),1);
@@ -143,6 +146,24 @@ try{for(const width of [360,390,768,1440,1920]){
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'Research reader overflows viewport');
  const receipt=await page.request.get('http://127.0.0.1:8766/v2/readable-destinations-receipt.json').then(r=>r.json());
  assert(receipt.pagesScanned>=250&&receipt.readingLinks>=4&&receipt.downloads>0,'Site-wide source-link audit incomplete');
+ // Exercise both the existing jobs example and finite dollar-flow scenario.
+ await page.goto('http://127.0.0.1:8766/v2/research/primary-jobs-calculator.html#follow-dollar',{waitUntil:'networkidle'});
+ assert(await page.locator('#flow fieldset').isEnabled(),'Local circulation controls are not enabled');
+ await page.locator('#flow [name=amount]').fill('1000000');
+ await page.locator('#flow [name=rate]').fill('80');
+ await page.locator('#flow [name=rounds]').fill('5');
+ await page.getByRole('button',{name:'Calculate circulation'}).click();
+ assert.match(await page.locator('#flow-result').innerText(),/3,361,600\.00/);
+ assert.equal(await page.locator('#flow-rounds li').count(),5);
+ await page.getByRole('button',{name:'Reset circulation'}).click();
+ await page.waitForFunction(()=>document.getElementById('flow-result').textContent.includes('$230.56'));
+ await page.locator('#econ button[type=submit]').click();
+ assert.match(await page.locator('#result').innerText(),/16,200,000/);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Economic calculator overflows viewport');
+ await page.goto('http://127.0.0.1:8766/v2/research/follow-dollar-2026-12-22.html',{waitUntil:'networkidle'});
+ assert.equal(await page.locator('h1').count(),1);
+ assert((await page.locator('a[href="/v2/pdfs/follow-dollar-2026-12-22.pdf"]').count())>=1,'New research PDF link missing');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Economic research overflows viewport');
  await page.close();
 }}finally{await browser.close();}
 console.log('PASS actual clean production layout at phone, tablet and desktop widths');

@@ -1,4 +1,3 @@
-import {readFileSync} from 'node:fs';
 // Release projection only; preserves the source catalog and historical research.
 const HOME='https://qpueblo.pages.dev/';
 const decode=s=>String(s||'').replace(/&(amp|quot|apos|lt|gt|#39|#\d+|#x[0-9a-f]+);/gi,(m,k)=>{
@@ -15,15 +14,12 @@ export const financeTileArt={
  'budget-public-voices':'qp-dimensional-budget-public-voices',
  'county-recovery':'qp-dimensional-county-recovery'
 };
-const financeArtworkRegistry=JSON.parse(readFileSync(new URL('../data/q10-visual-active.json',import.meta.url),'utf8'));
 function replaceFinanceArtwork(html){
  const scenes={'budget-county':'report-0','budget-city':'report-7','budget-public-voices':'report-9','county-recovery':'report-1'};
  for(const [id,asset] of Object.entries(financeTileArt)){
-  const record=financeArtworkRegistry[id];
-  if(!record||record.asset!=='public/assets/story-tiles/'+asset+'.webp'||!Number.isInteger(record.width)||record.width!==record.height||record.width<504)throw Error('Invalid finance artwork registry: '+id);
   const pattern=new RegExp('<span class="([^"]*qp-research-picture[^\"]*)" data-qp-scene="'+scenes[id]+'" aria-hidden="true"></span>','g');
   let count=0;
-  html=html.replace(pattern,(_,classes)=>{count++;return '<img class="'+classes.replace(' qp-original-scene','').replace(' qp-community-civic-scene','')+' qp-dedicated-art" src="/assets/story-tiles/'+asset+'.webp" width="'+record.width+'" height="'+record.height+'" alt="" loading="lazy" decoding="async" title="Conceptual Pueblo illustration; not a documentary photograph.">';});
+  html=html.replace(pattern,(_,classes)=>{count++;return '<img class="'+classes.replace(' qp-original-scene','').replace(' qp-community-civic-scene','')+' qp-dedicated-art" src="/assets/story-tiles/'+asset+'.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async" title="Conceptual Pueblo illustration; not a documentary photograph.">';});
   if(count!==1)throw Error('Expected exactly one dedicated finance artwork slot: '+id);
  }
  return html;
@@ -167,7 +163,10 @@ export function organizeHomepage(html,watchItems){
   const research=item.researchRoute;
   if(research&&!/^\/v2\/research\/[a-z0-9-]+\.html$/.test(research))throw Error('Invalid featured research route');
   const tile=top10TileArt[item.slug];if(!tile)throw Error('Missing dedicated priority art: '+item.slug);
-  return '<li class="qp-top10-card" data-watch-id="'+esc(item.id)+'"'+(item.slug==='regional-jobs-coordination-2027'?' aria-label="Pueblo at the Crossroads"':'')+'><a class="qp-top10-tile" href="'+esc(research||route)+'" data-record-href="'+esc(route)+'" aria-label="'+esc('Priority '+(i+1)+': '+item.title)+'"><img class="qp-top10-art" src="/assets/story-tiles/'+esc(tile.asset)+'.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="qp-top10-copy"><span class="qp-top10-rank">'+String(i+1).padStart(2,'0')+' · '+esc(item.asOf)+'</span><strong>'+esc(tile.title)+'</strong><span class="qp-top10-question">'+esc(tile.question)+'</span></span></a></li>';
+  const sources=Array.isArray(item.sources)?item.sources:[];
+  const listedSource=sources.find(s=>{try{return new URL(s.url).protocol==='https:';}catch{return false;}});
+  const evidence='<div class="qp-top10-evidence"><span>'+sources.length+' listed source'+(sources.length===1?'':'s')+'</span> · <a href="'+esc(route)+'">Evidence record</a>'+(listedSource?' · <a href="'+esc(listedSource.url)+'" aria-label="'+esc('Listed source for '+tile.title+': '+listedSource.publisher)+'">Source</a>':'')+'</div>';
+  return '<li class="qp-top10-card" data-watch-id="'+esc(item.id)+'"'+(item.slug==='regional-jobs-coordination-2027'?' aria-label="Pueblo at the Crossroads"':'')+'><a class="qp-top10-tile" href="'+esc(research||route)+'" data-record-href="'+esc(route)+'" aria-label="'+esc('Priority '+(i+1)+': '+item.title)+'"><img class="qp-top10-art" src="/assets/story-tiles/'+esc(tile.asset)+'.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="qp-top10-copy"><span class="qp-top10-rank">'+String(i+1).padStart(2,'0')+' · Research updated '+esc(item.asOf)+'</span><strong>'+esc(tile.title)+'</strong><span class="qp-top10-question">'+esc(tile.question)+'</span></span></a>'+evidence+'</li>';
  }).join('');
 
  const take=(needle,optional=false)=>{
@@ -214,7 +213,7 @@ export function organizeHomepage(html,watchItems){
  const quick='<nav class="qp-home-linkband qp-home-quick wrap" aria-label="Everyday needs"><a href="/v2/kos/safety.html">🛡️ Safety</a><a href="/v2/kos/infrastructure.html">🚧 Roads &amp; transport</a><a href="/v2/kos/energy.html">💡 Utility bills</a><a href="/v2/kos/help.html">🤝 Find help</a><a href="/v2/library.html">🔎 Research</a></nav>';
  const ongoing='<section class="section wrap" id="regional-resilience" aria-labelledby="ongoing-title"><h2 id="ongoing-title">Long-running regional issues</h2><p>Follow the changing conditions and long-term consequences beyond any one news cycle.</p><div class="qp-home-linkband" aria-label="Continuing regional issues">'+[['water','Water supply &amp; rights'],['energy','Energy &amp; affordability'],['environment','Land, air &amp; ecosystems'],['housing','Housing &amp; neighborhoods'],['infrastructure','Infrastructure &amp; transportation'],['agriculture','Food &amp; agriculture'],['economy','Jobs &amp; industry'],['healthcare','Health &amp; service continuity']].map(([slug,label])=>'<a href="/v2/kos/'+slug+'.html">'+label+'</a>').join('')+'</div>'+aspen+'</section>';
  before('<section class="section wrap" id="explore">',quick+finance.replace('</section>',financeLinks+'</section>')+county+contracts+major+ongoing+airport);
- before('<section class="section wrap" id="full-library">',heritage);
+ before('<section class="section wrap" id="full-library">',heritage+'<section class="section wrap" id="public-trust-entry"><h2>Research, sources and accountability</h2><p>26 current topic entrances; 174 historical research records in the November 8 catalog. The earlier 150-record selection is not a current topic count.</p><p><a href="/sources.html">Historical source library</a> · <a href="/legacy-home.html">Preserved historical homepage</a> · <a href="/v2/public-trust.html">Public disclosures and corrections</a></p></section>');
  // A permanent investigation belongs to its subject, not a chronological lead.
  // Keep the original source and family-help links available in the research library.
  if(death){
@@ -297,7 +296,7 @@ export function projectHomepage(input,entries,watchItems=[]){
   .replace('Q Pueblo uses its published research to explain the evidence. You can ask about any local topic, not just the ten featured issues.','Ask Q currently retrieves and assembles dated published research in your browser, rather than generating a new live AI answer. Qified products and personalized research requests are available from the answer page.')
   .replace('<article class="qp-q10-service-card"','<article id="q10-contact" class="qp-q10-service-card"')
   .replace('Q10ASI tool · Free · Works with any AI website','From Q10ASI, the tools provider · Free browser tool')
-  .replace('<h2 id="qp-prompt-title">Prompt Builder — ask better questions</h2>','<h2 id="qp-prompt-title">Prompt Builder — ask better questions</h2><p>Q10ASI provides these tools and offers optional custom services. Reading Q Pueblo civic research requires no purchase or service request. Formal operator, funding and conflicts disclosures remain incomplete; <a href="/about.html">read the available project disclosures</a>.</p>')
+  .replace('<h2 id="qp-prompt-title">Prompt Builder — ask better questions</h2>','<h2 id="qp-prompt-title">Prompt Builder — ask better questions</h2><p>Q10ASI provides these tools and offers optional custom services. Reading Q Pueblo civic research requires no purchase or service request. Q Pueblo is an AI-assisted research aid, not a government authority or a substitute for professional judgment. Formal operator, funding and conflicts disclosures remain incomplete; <a href="/v2/public-trust.html">read disclosures, corrections and research limitations</a>.</p>')
   .replace(/<a href="mailto:[^"]+">Email Q10 about custom builds<\/a>/,'<a href="#q10-contact">Contact Q10 about custom builds</a>')
   .replace('<div class="guide-choices" id="guide-areas"><p>Loading the available areas…</p></div>','<div class="guide-choices" id="guide-areas"><p>Loading the available areas…</p><noscript><p><a href="/v2/kos/index.html">Browse all subject guides</a> without the interactive menu.</p></noscript></div>')
   .replace('</section>\n<section class="section wrap qp-rumor-section"','<noscript><p>Browse the static directories: <a href="/v2/library.html">research library</a> · <a href="/issues.html">historical issues</a> · <a href="/connections.html">connected issues</a> · <a href="/governance-entities.html">organizations</a> · <a href="/v2/kos/index.html">all subject guides</a>.</p></noscript></section>\n<section class="section wrap qp-rumor-section"');
@@ -320,6 +319,7 @@ export function projectHomepage(input,entries,watchItems=[]){
  const group=(label,qs)=>qs.length?'<optgroup label="'+esc(label)+'">'+qs.map(q=>'<option value="'+esc(q.slice(0,180))+'">'+esc(q)+'</option>').join('')+'</optgroup>':'';
  const dynamicRRR=compactRRR.replace('</optgroup></select>','</optgroup>'+group('All topic starting points',questions)+group('Dated regional research',currentQuestions)+'</select>');
  html=html.replace(promptAnchor,()=>dynamicRRR+promptAnchor);
+ html=html.replace(promptAnchor,()=>'<section class="section wrap" id="resource-cost-feature" aria-labelledby="resource-cost-title"><p class="eyebrow">Featured Q Tool</p><h2 id="resource-cost-title">What does the work really cost?</h2><p>Compare manual, conventional digital and AI-assisted ways of completing the same task. Explore human time, energy, water, carbon, tokens and other costs with your own numbers.</p><p><a href="/v2/tools/resource-cost.html">Try the free resource cost calculator</a> · <a href="/flyer-environment-calculator.html">Start with the flyer example</a></p></section>'+promptAnchor);
  html=html.replace(/<form id="ask-q-inline"[^>]*>[\s\S]*?<\/form>/,'');
  html=html.replace('Ask about anything in the Pueblo region','Find a story').replace('Can’t find your question in the tiles? Ask Q Pueblo directly or search the full subject list. You do not have to learn our research terminology.','Filter the illustrated subjects or browse the complete library.');
  html=html.replace('Use Ask Q for an answer, or explore the subjects below.','Start with a story that interests you. You can always ask a question or explore the original records.');

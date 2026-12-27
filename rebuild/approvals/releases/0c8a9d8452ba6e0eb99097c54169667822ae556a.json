@@ -1,0 +1,8 @@
+{
+  "schema": "qp.owner-directed-release.v1",
+  "commit": "0c8a9d8452ba6e0eb99097c54169667822ae556a",
+  "decision": "PUBLISH",
+  "publisher": "Q10ai",
+  "approvedAt": "2026-12-07T12:24:07Z",
+  "target": "qpueblo"
+}

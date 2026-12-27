@@ -1,0 +1,563 @@
+{
+  "schema": "qp.community-resource-intake.v1",
+  "edition": "2026-12-07",
+  "reviewBy": "2026-12-14",
+  "status": "dated reference; no live availability",
+  "resources": [
+    {
+      "id": "soup",
+      "name": "Pueblo Community Soup Kitchen",
+      "address": "422 W 7th St, Pueblo, CO",
+      "category": "Prepared meals",
+      "schedule": "Mon–Sat; breakfast 8:30–9:30 am; lunch 10:30 am–noon. Website header and footer disagree on general opening hours; call.",
+      "phone": "719-545-6540",
+      "status": "provider",
+      "source": "https://www.pcsk.org/",
+      "notes": "No questions asked per provider. Old Spruce St flyer address conflicts.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "coop",
+      "name": "Pueblo Cooperative Care Center",
+      "address": "326 W 8th St, Pueblo, CO",
+      "category": "Food, clothing, hygiene, senior support",
+      "schedule": "Mon–Thu 9 am–1 pm; closed holidays; confirm food intake cutoff.",
+      "phone": "719-543-7484",
+      "status": "provider",
+      "source": "https://cooperativecare.org/",
+      "notes": "Pueblo County residents; ask about documents. Homebound 60+ nutrition program, bus tokens and prescription vouchers subject to eligibility.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "pcc",
+      "name": "PCC community mobile pantry",
+      "address": "PCC Student Center off Harrison St, Pueblo, CO",
+      "category": "Mobile food pantry",
+      "schedule": "First Tuesday 11 am until supplies run out.",
+      "phone": "719-549-3080",
+      "status": "provider",
+      "source": "https://pueblocc.edu/Panther-Student-Pantry",
+      "notes": "Open to students and community; not the county TEFAP site. Separate student-only pantry.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "ecopw",
+      "name": "Ecumenical Church of Pueblo West",
+      "address": "434 S Conquistador Ave, Pueblo West, CO",
+      "category": "Food, pet food",
+      "schedule": "Tue 5–7 pm; Thu 11 am–1 pm; separate third-Friday produce event; confirm time.",
+      "phone": "719-547-3088",
+      "status": "provider",
+      "source": "https://www.ecopw.org/food-for-body-and-soul-ministry",
+      "notes": "One pantry visit per household per month; first visit ID and proof of address; drive-through; pet food if available.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "grace",
+      "name": "By Grace Community Center / Sunny Side Market",
+      "address": "1230 E 8th St, Pueblo, CO",
+      "category": "Food pantry",
+      "schedule": "Appointment; contact provider.",
+      "phone": "719-470-1004",
+      "status": "provider",
+      "source": "https://bygracecc.com/",
+      "notes": "Operator and phone confirmed; do not rely on old walk-in hours.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "rmser",
+      "name": "RMSER Empowerment Center",
+      "address": "330 Lake Ave, Pueblo, CO",
+      "category": "Food, family supplies",
+      "schedule": "Wed/Fri 4–6 pm per directory.",
+      "phone": "800-748-2074",
+      "status": "directory",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Flyer says door 3 and monthly diapers/wipes for parents or guardians; confirm supply, phone and entrance.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "salvation",
+      "name": "Salvation Army Pueblo",
+      "address": "401 S Prairie Ave, Pueblo, CO",
+      "category": "Food pantry, meals",
+      "schedule": "Directory lists Tue–Thu 10 am–noon; flyer lists additional hours. Confirm before visiting.",
+      "phone": "719-543-3656",
+      "status": "conflict",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Meal schedules and rental aid not verified.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "vfw",
+      "name": "Minnequa VFW Post 3641",
+      "address": "724 E 4th St, Pueblo, CO",
+      "category": "Food pantry",
+      "schedule": "Directory lists Mon 4–6 pm; flyer also lists morning distribution.",
+      "phone": null,
+      "status": "conflict",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Confirm hours and access.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "county",
+      "name": "Pueblo County TEFAP / USDA food distribution",
+      "address": "2631 E 4th St, Pueblo, CO",
+      "category": "Commodities",
+      "schedule": "Directory lists weekdays 7:30 am–3:15 pm; flyer differs. Confirm pickup and intake.",
+      "phone": "719-583-6199",
+      "status": "conflict",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Flyer says county residents only; confirm current eligibility and documentation.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "pueblo-united",
+      "name": "Pueblo United",
+      "address": "615 E 5th St, Pueblo, CO",
+      "category": "Food pantry",
+      "schedule": "Hours not confirmed.",
+      "phone": "719-696-8586",
+      "status": "directory",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Call first.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "carmel",
+      "name": "Mt. Carmel Veterans Service Center",
+      "address": "1925 E Orman Ave, Pueblo, CO",
+      "category": "Veteran resources",
+      "schedule": "Flyer: first Wednesday 10–11 am; directory has no hours.",
+      "phone": "719-309-4719",
+      "status": "directory",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Confirm eligibility and event.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "praise",
+      "name": "Praise Assembly of God",
+      "address": "2000 Troy Ave, Pueblo, CO",
+      "category": "Mobile food pantry",
+      "schedule": "Flyer: fourth Wednesday 10:30 am; directory has no hours.",
+      "phone": null,
+      "status": "directory",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Confirm schedule.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "lynn",
+      "name": "Lynn Gardens Baptist Church",
+      "address": "3804 W Pueblo Blvd, Pueblo, CO",
+      "category": "Food pantry",
+      "schedule": "Directory: Thu 11 am–12:45 pm; flyer excludes third Thursday.",
+      "phone": null,
+      "status": "conflict",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Confirm recurrence.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "friendly",
+      "name": "Friendly Harbor Community Center",
+      "address": "2713 N Grand Ave, Pueblo, CO",
+      "category": "Food pantry",
+      "schedule": "Directory: last Wednesday 1–3 pm; flyer says last Friday 1–3 pm.",
+      "phone": null,
+      "status": "conflict",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Confirm day.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "avenue",
+      "name": "The Avenue Church",
+      "address": "3030 Thatcher Ave, Pueblo, CO",
+      "category": "Food distribution",
+      "schedule": "Flyer: third Saturday 9–11 am.",
+      "phone": null,
+      "status": "flyer",
+      "source": "https://www.unitedwaysoco.org/community-resource-hub",
+      "notes": "No independent current schedule confirmed.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "ucc",
+      "name": "First Congregational United Church of Christ",
+      "address": "228 W Evans Ave, Pueblo, CO",
+      "category": "Food distribution",
+      "schedule": "Directory: Sunday 9 am–noon.",
+      "phone": null,
+      "status": "directory",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Confirm holiday exceptions.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "deliverer",
+      "name": "He Deliverer Church and Outreach",
+      "address": "1207 E 7th St, Pueblo, CO",
+      "category": "Mobile food pantry",
+      "schedule": "Flyer: second Thursday 10:30 am.",
+      "phone": null,
+      "status": "flyer",
+      "source": "https://www.unitedwaysoco.org/community-resource-hub",
+      "notes": "Confirm program still operates.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "valley",
+      "name": "Valley Community Church",
+      "address": "4253 Mercantile St, Colorado City, CO",
+      "category": "Mobile food pantry",
+      "schedule": "Flyer: third Tuesday 1 pm.",
+      "phone": null,
+      "status": "flyer",
+      "source": "https://www.unitedwaysoco.org/community-resource-hub",
+      "notes": "Confirm program still operates.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "srda",
+      "name": "Senior Resource Development Agency",
+      "address": "230 N Union Ave, Pueblo, CO",
+      "category": "Senior support",
+      "schedule": "Call for programs.",
+      "phone": "719-545-8900",
+      "status": "directory",
+      "source": "https://pueblofoodmap.com/venues",
+      "notes": "Referral; do not assume walk-in pantry.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    },
+    {
+      "id": "care-share",
+      "name": "Care and Share Food Bank",
+      "address": "100 Greenhorn Dr, Pueblo, CO",
+      "category": "Food bank and referrals",
+      "schedule": "Use food locator; warehouse is not a public pantry.",
+      "phone": "719-296-6995",
+      "status": "provider",
+      "source": "https://careandshare.org/about/contact/",
+      "notes": "Network distribution; not direct pickup.",
+      "checked": "2026-12-07",
+      "reviewBy": "2026-12-14",
+      "provenance": "Submitted community flyers; online source as linked. No provider calls or site inspections."
+    }
+  ],
+  "blessingBoxes": [
+    {
+      "id": "flyer-box-1",
+      "address": "540 Alma Avenue",
+      "area": "Pueblo",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-2",
+      "address": "1411 Santa Rosa Street",
+      "area": "Pueblo",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-3",
+      "address": "1587 36th Lane",
+      "area": "Pueblo",
+      "status": "match_zip_conflict",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street matches; ZIP differs; use current map."
+    },
+    {
+      "id": "flyer-box-4",
+      "address": "270 West John Powell",
+      "area": "Pueblo West",
+      "status": "unresolved",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Not matched on the checked map; do not assume closure or current availability."
+    },
+    {
+      "id": "flyer-box-5",
+      "address": "275 East John Powell",
+      "area": "Pueblo West",
+      "status": "direction_conflict",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Map instead lists 275 W John Powell; do not route until confirmed."
+    },
+    {
+      "id": "flyer-box-6",
+      "address": "421 East Spaulding Avenue",
+      "area": "Pueblo West",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-7",
+      "address": "621 East Paseo Dorado Drive",
+      "area": "Pueblo West",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-8",
+      "address": "2724 Cheyenne Avenue",
+      "area": "Pueblo",
+      "status": "match_zip_conflict",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street matches; ZIP differs; use current map."
+    },
+    {
+      "id": "flyer-box-9",
+      "address": "3223 Shalimar Terrace",
+      "area": "Pueblo",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-10",
+      "address": "4007 Valley Drive",
+      "area": "Pueblo",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-11",
+      "address": "1308 E Ash St",
+      "area": "Pueblo",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-12",
+      "address": "302 U.S. 50 Business",
+      "area": "Avondale",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-13",
+      "address": "1004 W 15th St",
+      "area": "Pueblo",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-14",
+      "address": "2713 North Grand Avenue",
+      "area": "Pueblo",
+      "status": "unresolved",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Not matched on the checked map; do not assume closure or current availability."
+    },
+    {
+      "id": "flyer-box-15",
+      "address": "740 W 15th St",
+      "area": "Pueblo",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-16",
+      "address": "216 West Routt Avenue",
+      "area": "Pueblo",
+      "status": "match",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Street address corroborated by directory; presence and stock unverified."
+    },
+    {
+      "id": "flyer-box-17",
+      "address": "219 W Northern Ave",
+      "area": "Pueblo",
+      "status": "unresolved",
+      "source": "https://pueblofoodmap.com/blessing-boxes",
+      "checked": "2026-12-07",
+      "notes": "Not matched on the checked map; do not assume closure or current availability."
+    }
+  ],
+  "externalBlessingBoxDirectory": {
+    "url": "https://pueblofoodmap.com/blessing-boxes",
+    "listedCount": 27,
+    "checked": "2026-12-07"
+  },
+  "referralLinks": [
+    {
+      "name": "Food locator and current schedules",
+      "url": "https://pueblofoodproject.org/foodpantries/",
+      "category": "Food calendar"
+    },
+    {
+      "name": "Pueblo Food Map",
+      "url": "https://pueblofoodmap.com/",
+      "category": "Food and gardens"
+    },
+    {
+      "name": "Plentiful",
+      "url": "https://directory.plentiful.org/colorado/pueblo",
+      "category": "Pantries and appointments"
+    },
+    {
+      "name": "United Way community resource hub",
+      "url": "https://www.unitedwaysoco.org/community-resource-hub",
+      "category": "Multi-service referrals"
+    },
+    {
+      "name": "211 Colorado",
+      "url": "https://www.211colorado.org/",
+      "category": "Food, housing, transportation and other referrals"
+    },
+    {
+      "name": "SNAP",
+      "url": "https://cdhs.colorado.gov/snap",
+      "category": "Food benefits"
+    },
+    {
+      "name": "WIC",
+      "url": "https://cdphe.colorado.gov/wic",
+      "category": "Pregnancy, infants and young children"
+    },
+    {
+      "name": "LEAP",
+      "url": "https://cdhs.colorado.gov/leap",
+      "category": "Heating assistance"
+    },
+    {
+      "name": "TANF",
+      "url": "https://cdhs.colorado.gov/tanf",
+      "category": "Family cash assistance"
+    },
+    {
+      "name": "District 60 family resources",
+      "url": "https://www.pueblod60.org/parent-and-family-resources/helpful-resources-for-families/community-resources",
+      "category": "Child and family support"
+    },
+    {
+      "name": "Center Toward Self Reliance",
+      "url": "https://cfdpueblo.org/service/food-pantry/",
+      "category": "Disability services and food"
+    },
+    {
+      "name": "988 Lifeline",
+      "url": "https://988lifeline.org/",
+      "category": "Call or text 988 for crisis support"
+    }
+  ],
+  "funding": {
+    "applicationCount": 46,
+    "totalRequestedUSD": 2203865,
+    "proposedCityUSD": 490000,
+    "county2026ReimbursementReportedUSD": 465500,
+    "asOf": "2026-11-03",
+    "source": "https://www.pueblo.us/m/newsflash/Home/Detail/5027",
+    "applicationsSource": "https://www.pueblo.us/m/newsflash/Home/Detail/4996",
+    "examples": [
+      {
+        "name": "Care and Share Food Bank",
+        "requested2027USD": 75000,
+        "status": "application only; from existing Q-Pueblo report; original city list linked, not re-read in full this session",
+        "source": "https://www.pueblo.us/m/newsflash/Home/Detail/4996"
+      },
+      {
+        "name": "Pueblo Cooperative Care Center",
+        "requested2027USD": 60000,
+        "status": "application only; from existing Q-Pueblo report; original city list linked, not re-read in full this session",
+        "source": "https://www.pueblo.us/m/newsflash/Home/Detail/4996"
+      },
+      {
+        "name": "Friendly Harbor Community Center",
+        "requested2027USD": 25000,
+        "status": "application only; from existing Q-Pueblo report; original city list linked, not re-read in full this session",
+        "source": "https://www.pueblo.us/m/newsflash/Home/Detail/4996"
+      },
+      {
+        "name": "Posada",
+        "requested2027USD": 175000,
+        "status": "application only; from existing Q-Pueblo report; original city list linked, not re-read in full this session",
+        "source": "https://www.pueblo.us/m/newsflash/Home/Detail/4996"
+      },
+      {
+        "name": "Catholic Charities of Southern Colorado",
+        "requested2027USD": 100000,
+        "status": "application only; from existing Q-Pueblo report; original city list linked, not re-read in full this session",
+        "source": "https://www.pueblo.us/m/newsflash/Home/Detail/4996"
+      },
+      {
+        "name": "SRDA",
+        "requested2027USD": 80000,
+        "status": "application only; from existing Q-Pueblo report; original city list linked, not re-read in full this session",
+        "source": "https://www.pueblo.us/m/newsflash/Home/Detail/4996"
+      }
+    ],
+    "warning": "Requests are not grants. Later budget decisions and actual disbursements not verified. Absence from examples is not absence of funding."
+  },
+  "sourceNotes": [
+    "Seven user-submitted screenshots of community guides, including United Way and N.I.C.K. Resource Guide; original flyer dates not established.",
+    "Public directory links are not endorsements. No personal applicant or client data retained.",
+    "Status provider = provider published details reviewed, not live confirmation; directory = address/program found in third-party source; conflict = material discrepancy; flyer = only submitted material."
+  ]
+}

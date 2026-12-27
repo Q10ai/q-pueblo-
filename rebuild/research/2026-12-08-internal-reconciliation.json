@@ -1,0 +1,2789 @@
+{
+  "schema": "qp.internal-reconciliation.v1",
+  "asOf": "2026-12-08",
+  "boundary": "Repository snapshot reconciliation only; no new external verification, no identity merges, no public changes",
+  "inputs": [
+    {
+      "path": "public/data/qp-current-reports.json",
+      "sha": "0fa13533c78d5e965ed4db6a050313c014af07ce"
+    },
+    {
+      "path": "public/data/qp-three-hop-2026-11-13.json",
+      "sha": "14b1ae79431a8df39500533883a2a94ef5eadf60"
+    },
+    {
+      "path": "public/data/q-pueblo-issue-index-2026-11-09.json",
+      "sha": "7706b60818b25bdc11fd66d0403bc59945303060"
+    },
+    {
+      "path": "public/data/qp-issue-identity-crosswalk-2026-11-19.json",
+      "sha": "370fb4103d80f1884d27d0152cb2d50eca369f92"
+    },
+    {
+      "path": "public/v2/now-2027.json",
+      "sha": "42bb6adc1950a4997474e29896c922bf068746f4"
+    },
+    {
+      "path": "rebuild/research/2026-12-08-post-election-daily-ledger.json",
+      "sha": "aa65330b432d5028cba820ee6e4c56c5ba2b94f0"
+    },
+    {
+      "path": "rebuild/research/2026-12-08-evidence-register.json",
+      "sha": "2c48ec47cb3aa950fa37584aa82c187dabad6091"
+    }
+  ],
+  "counts": {
+    "reports": 18,
+    "graphIssues": 211,
+    "historicalIssues": 174,
+    "entityLabels": 56,
+    "crosswalk": 347,
+    "watchItems": 10,
+    "days": 36,
+    "events": 14
+  },
+  "identityStates": {
+    "id-title-match-candidate": 28,
+    "id-match-scope-review": 10,
+    "historical-only": 136,
+    "graph-only": 173
+  },
+  "reportLinks": [
+    {
+      "id": "QP-FIN-2026-001",
+      "title": "Pueblo’s 2026 adopted budget: what the ordinance actually authorizes",
+      "issueIds": [],
+      "unresolved": [],
+      "reviewDue": "2026-11-16",
+      "overdue": true,
+      "money": [
+        {
+          "stage": "Proposed",
+          "detail": "Mayor’s proposal; can be amended before adoption.",
+          "status": "Do not substitute for adopted."
+        },
+        {
+          "stage": "Authorized",
+          "detail": "FY2026 General Fund appropriation: $128,202,143.",
+          "status": "Supported by Ordinance 11075."
+        },
+        {
+          "stage": "Obligated",
+          "detail": "Contracts and purchase orders create separate commitments.",
+          "status": "Not reconciled here."
+        },
+        {
+          "stage": "Paid",
+          "detail": "Payments require actual transaction or audited expenditure evidence.",
+          "status": "Not reconciled here."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "Services, employment and community results require independent measures.",
+          "status": "No causal outcome claimed."
+        }
+      ],
+      "authority": "City Council adopts budget ordinances; the Mayor submits an executive proposal; the Finance Department keeps official financial records. Specific charter authority and any amendments must be checked against source instruments.",
+      "needs": [
+        "Latest FY2026 monthly actuals and budget amendments",
+        "FY2026 year-end financial statements when available",
+        "Final FY2027 budget ordinance and department service measures"
+      ],
+      "sourceIds": [
+        "budget-ordinance",
+        "finance-page",
+        "state-2026"
+      ]
+    },
+    {
+      "id": "QP-MONEY-2026-002",
+      "title": "Half-Cent Economic Development Fund: commitments are not cash spent",
+      "issueIds": [
+        "REG-001",
+        "REG-004"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Appropriation/fund availability",
+          "detail": "Total reported fund amount of $88,727,214.",
+          "status": "Dated report figure, not FY2026 citywide budget."
+        },
+        {
+          "stage": "Commitment",
+          "detail": "$22,085,740 classified as Council-approved commitments.",
+          "status": "Fund report as of May 13, 2026."
+        },
+        {
+          "stage": "Uncommitted",
+          "detail": "$66,641,474 classified as uncommitted.",
+          "status": "Separate from commitments; do not add twice."
+        },
+        {
+          "stage": "Payment",
+          "detail": "Requires disbursement ledgers or invoices.",
+          "status": "Not established from commitments table."
+        },
+        {
+          "stage": "Result",
+          "detail": "Jobs, infrastructure delivery and tax effects require separate outcome records.",
+          "status": "Not established."
+        }
+      ],
+      "authority": "City Council approved commitments are reported by the City of Pueblo; responsible spending departments and beneficiaries require case-specific executed instruments.",
+      "needs": [
+        "Latest monthly fund recap",
+        "Project agreements, amendments and payment detail",
+        "Employment and capital-investment performance records"
+      ],
+      "sourceIds": [
+        "half-cent-april",
+        "city-finance"
+      ]
+    },
+    {
+      "id": "QP-SOC-2027-003",
+      "title": "2027 nonprofit funding: requests versus proposed City support",
+      "issueIds": [
+        "REG-049"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-11-16",
+      "overdue": true,
+      "money": [
+        {
+          "stage": "Requested",
+          "detail": "Approximately $2.2 million submitted by 46 organizations.",
+          "status": "Applications; not approved grants."
+        },
+        {
+          "stage": "Proposed",
+          "detail": "City says $490,000 in proposed 2027 CSAC budget.",
+          "status": "Subject to Council consideration."
+        },
+        {
+          "stage": "Recommended",
+          "detail": "CSAC recommendations require deliberation.",
+          "status": "Not reconciled to completed vote."
+        },
+        {
+          "stage": "Awarded",
+          "detail": "City/County approvals and award letters needed.",
+          "status": "Not established."
+        },
+        {
+          "stage": "Paid",
+          "detail": "Actual grant disbursements require transaction records.",
+          "status": "Not established."
+        }
+      ],
+      "authority": "Community Services Advisory Commission evaluates nonprofit applications; City and County decision-making bodies have their own funding authority.",
+      "needs": [
+        "County work-session records and response",
+        "Executed intergovernmental agreements and reimbursement ledger",
+        "Final 2027 appropriation and grant awards"
+      ],
+      "sourceIds": [
+        "csac-release",
+        "city-csac",
+        "finance-2027"
+      ]
+    },
+    {
+      "id": "QP-COUNTY-2026-004",
+      "title": "Pueblo County commissioners priorities dashboard — August 2026",
+      "issueIds": [],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Priority status",
+          "detail": "26 published initiatives (1 Complete, 22 Underway, 3 Waiting).",
+          "status": "Self-reported as of August 8, 2026."
+        },
+        {
+          "stage": "Appropriated",
+          "detail": "No comprehensive initiative-by-initiative appropriations in dashboard summary.",
+          "status": "Not established by this page."
+        },
+        {
+          "stage": "Contracted",
+          "detail": "Debris removal procurement marked waiting; no award established in snapshot.",
+          "status": "Check Board resolutions and purchasing records."
+        },
+        {
+          "stage": "Paid and delivered",
+          "detail": "Dashboard status is not a payment ledger or verified outcome.",
+          "status": "Independent receipts and milestones required."
+        }
+      ],
+      "authority": "The Pueblo County Board of County Commissioners sets the published priorities and reviews them with its Chief Administrative Officer, according to the County dashboard. Individual contractors and grant custodians require separate records.",
+      "needs": [
+        "Later Board minutes and initiative status records",
+        "Project appropriations, contracts and payments",
+        "Accepted deliverables and measured service outcomes"
+      ],
+      "sourceIds": [
+        "county-dashboard"
+      ]
+    },
+    {
+      "id": "QP-CITY-TAX-2026-005",
+      "title": "City of Pueblo 2026 property tax mill levy — Ordinance 11074",
+      "issueIds": [],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Rate adopted",
+          "detail": "15.633 City mills",
+          "status": "Primary ordinance, not all jurisdictions."
+        },
+        {
+          "stage": "Expected revenues",
+          "detail": "Background paper estimates $21,280,697; ordinance recital instead identifies fiscal year 2024.",
+          "status": "Disputed year across pages of the same source document. Not verified 2026 collected cash."
+        },
+        {
+          "stage": "Tax bill",
+          "detail": "Depends on parcel and every applicable taxing entity.",
+          "status": "Not computable without official parcel values."
+        },
+        {
+          "stage": "Paid",
+          "detail": "No collection figures in ordinance.",
+          "status": "Treasury accounting required."
+        }
+      ],
+      "authority": "City Council authorized the municipal levy; the County Assessor supplies the taxable valuation basis. Other governments set additional rates.",
+      "needs": [
+        "Clerk/Finance clarification of 2024/2026 revenue labels",
+        "Parcel assessment and applicable taxing districts",
+        "Actual collection and adjustment records"
+      ],
+      "sourceIds": [
+        "ordinance11074"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-004",
+      "title": "Building permits: location determines the responsible authority",
+      "issueIds": [
+        "REG-074"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Estimate",
+          "detail": "Project-specific permit and plan-review fees",
+          "status": "No fee estimate calculated here."
+        },
+        {
+          "stage": "Authorization",
+          "detail": "Permit and related approvals",
+          "status": "A submitted application is not an issued permit."
+        },
+        {
+          "stage": "Delivery",
+          "detail": "Completed inspections and final acceptance",
+          "status": "A payment is not construction approval."
+        }
+      ],
+      "authority": "County Building Division for unincorporated areas; SoCoBD for the City and Boone, subject to parcel confirmation.",
+      "needs": [
+        "Parcel jurisdiction determination",
+        "Any transfer policy and project-specific inspection record"
+      ],
+      "sourceIds": [
+        "county-permits",
+        "socobd"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-005",
+      "title": "Arkansas River sewage discharge: repair, water testing and accountability are different questions",
+      "issueIds": [
+        "REG-050"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Authorized repair",
+          "detail": "Relevant project authority and emergency work orders",
+          "status": "Not reconciled."
+        },
+        {
+          "stage": "Payment",
+          "detail": "Invoices and actual outflows",
+          "status": "No repair-cost total established."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "System performance and current water-use evidence",
+          "status": "No safety conclusion inferred from a completed repair."
+        }
+      ],
+      "authority": "City Wastewater for its infrastructure account; CDPHE and other competent agencies for testing, regulatory records and current advisories.",
+      "needs": [
+        "Regulator incident and enforcement record",
+        "Laboratory sampling dates, locations and applicable standards",
+        "Engineering cause and repair acceptance"
+      ],
+      "sourceIds": [
+        "city-spill"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-006",
+      "title": "Pueblo housing: permitted, financed, built and occupied are different outcomes",
+      "issueIds": [
+        "REG-046",
+        "REG-068"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Eligibility",
+          "detail": "Ability to compete for funding",
+          "status": "Not an award to every local project."
+        },
+        {
+          "stage": "Financing",
+          "detail": "Bonds, loans, grants, waivers and private equity",
+          "status": "Different instruments must not be added as equivalent cash grants."
+        },
+        {
+          "stage": "Delivery",
+          "detail": "Completed and occupied units",
+          "status": "Needs completion and occupancy evidence."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "Stable and affordable housing access",
+          "status": "Requires income, rent, eligibility and service measures."
+        }
+      ],
+      "authority": "City Housing and Citizen Services; relevant permitting authority; developers, funding agencies and property operators under their own agreements.",
+      "needs": [
+        "Completion and occupancy records",
+        "Executed affordability covenant and financing agreements",
+        "Comparable rent, income and access measures"
+      ],
+      "sourceIds": [
+        "city-housing",
+        "housing-help"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-007",
+      "title": "Aspen Acres recovery: a disaster declaration is not the same as individual assistance",
+      "issueIds": [
+        "REG-025"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-11-16",
+      "overdue": true,
+      "money": [
+        {
+          "stage": "Authorized program",
+          "detail": "Declaration and program-specific designation",
+          "status": "Not every assistance category follows automatically."
+        },
+        {
+          "stage": "Application or registration",
+          "detail": "Different administrative purposes",
+          "status": "A damage report is not proof of an aid application."
+        },
+        {
+          "stage": "Award and payment",
+          "detail": "Provider-specific decision and disbursement",
+          "status": "No household award is determined here."
+        },
+        {
+          "stage": "Recovery",
+          "detail": "Safe housing, utilities and durable restoration",
+          "status": "Not established by dollars announced or a permit alone."
+        }
+      ],
+      "authority": "FEMA and state authorities for authorized federal programs; County agencies for local rebuilding processes; each aid provider for its own eligibility and application.",
+      "needs": [
+        "Latest FEMA/state program designation or appeal decision",
+        "Current provider deadlines and application confirmation",
+        "Separated public, insurance and charitable disbursement totals"
+      ],
+      "sourceIds": [
+        "county-recovery",
+        "federal-amendment"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-008",
+      "title": "Lime Road and St Charles: what a commitment line can—and cannot—tell us",
+      "issueIds": [
+        "REG-007",
+        "REG-008"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Commitment",
+          "detail": "$7,990,246 listed for ED2503",
+          "status": "Dated fund report only."
+        },
+        {
+          "stage": "Contract",
+          "detail": "Executed scope and amendments",
+          "status": "Not reconciled here."
+        },
+        {
+          "stage": "Paid",
+          "detail": "Invoices and transaction entries",
+          "status": "Not established by the commitment."
+        },
+        {
+          "stage": "Allocation",
+          "detail": "Shares by agreement or defensible benefit method",
+          "status": "No company-specific share calculated."
+        },
+        {
+          "stage": "Lifecycle",
+          "detail": "Maintenance, replacement and operating obligations",
+          "status": "Not included in a verified total."
+        }
+      ],
+      "authority": "Relevant City and County authorities, fund custodians, asset owners and contracted delivery parties, to be resolved by road segment and agreement.",
+      "needs": [
+        "Segment-level asset ownership and design scope",
+        "Executed funding and maintenance agreements",
+        "Project-code transaction and acceptance records"
+      ],
+      "sourceIds": [
+        "ed-april"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-009",
+      "title": "Pueblo Water: a budget, an audit and a household bill answer different questions",
+      "issueIds": [],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Budget",
+          "detail": "Planned revenue, capital and operating activity",
+          "status": "Not proof of actual cash movement."
+        },
+        {
+          "stage": "Audited statements",
+          "detail": "Historical financial reporting under the stated opinion",
+          "status": "Not a forecast or universal internal-control assurance."
+        },
+        {
+          "stage": "Bill",
+          "detail": "Applicable fixed and usage charges",
+          "status": "Requires the specific tariff, customer class and consumption."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "Reliable and affordable service",
+          "status": "Needs operating and household-impact measures."
+        }
+      ],
+      "authority": "Pueblo Water’s Board and authorized management for their respective decisions; auditors for the stated financial-statement opinion; other service providers retain their own jurisdictions.",
+      "needs": [
+        "Current tariff and Board rate decisions",
+        "2026 budget and actual financial crosswalk",
+        "Asset-condition, service-performance and capital-acceptance records"
+      ],
+      "sourceIds": [
+        "water-finance",
+        "water-acfr"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-010",
+      "title": "Getting the records that could resolve a disputed public-spending claim",
+      "issueIds": [
+        "REG-036"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Requested records",
+          "detail": "Authorizations, agreements, invoices and payments",
+          "status": "Each answers a different stage question."
+        },
+        {
+          "stage": "Retrieval cost",
+          "detail": "Possible custodian charges",
+          "status": "Ask for an estimate; no payment authorization is implied."
+        },
+        {
+          "stage": "Finding",
+          "detail": "Analysis after records are obtained",
+          "status": "Silence or a partial return is not proof of wrongdoing."
+        }
+      ],
+      "authority": "The custodian holding the relevant record; the requester approves scope and any cost; legal disputes require the appropriate formal process.",
+      "needs": [
+        "Actual request acknowledgement and response",
+        "Current custodian fee and access policy",
+        "The specific authorizing, contracting, payment and delivery documents"
+      ],
+      "sourceIds": [
+        "cora-summary"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-011",
+      "title": "The 1921 Pueblo flood: connecting historical evidence to present resilience",
+      "issueIds": [],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Historical estimate",
+          "detail": "Damage figures in historical sources",
+          "status": "Not converted to present dollars or treated as an audited total here."
+        },
+        {
+          "stage": "Modern investment",
+          "detail": "Current mitigation and maintenance",
+          "status": "Requires its own authority, design and budget records."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "Present resilience",
+          "status": "Cannot be inferred from an archival photograph."
+        }
+      ],
+      "authority": "CSU Pueblo University Archives and Special Collections for the collection; relevant present-day authorities for modern flood and infrastructure determinations.",
+      "needs": [
+        "Item-level catalogue and reproduction permission",
+        "Contemporary corroborating records",
+        "Modern flood and infrastructure evidence for any current claim"
+      ],
+      "sourceIds": [
+        "csu-flood"
+      ]
+    },
+    {
+      "id": "QP-QIFY-2026-012",
+      "title": "Pueblo Boulevard: reconciling the funding listed on the October 26 agenda",
+      "issueIds": [],
+      "unresolved": [],
+      "reviewDue": "2026-12-09",
+      "overdue": false,
+      "money": [
+        {
+          "stage": "Listed sources",
+          "detail": "Four agenda amounts sum to $2,058,277.00",
+          "status": "Arithmetic of proposals, not cash received."
+        },
+        {
+          "stage": "Listed contract",
+          "detail": "$1,658,277.00",
+          "status": "Agenda item; execution and payments not established."
+        },
+        {
+          "stage": "Contingency",
+          "detail": "$400,000.00",
+          "status": "Allowance, not an incurred expense."
+        },
+        {
+          "stage": "Reimbursement",
+          "detail": "Separate City–PURA instrument in N13",
+          "status": "Amount, eligibility and repayment terms not established by this agenda."
+        }
+      ],
+      "authority": "City Council for the listed ordinance process; City Purchasing for the listed contract execution role; City Finance for account reconciliation; PURA for its separate agreement and Board authority.",
+      "needs": [
+        "Final ordinance and recorded vote",
+        "Executed N12 contract and N13 reimbursement agreement",
+        "Payment, contingency and construction acceptance records"
+      ],
+      "sourceIds": [
+        "council-oct26"
+      ]
+    },
+    {
+      "id": "QP-20261114-COUNTY-BUDGET-2027",
+      "title": "What does Pueblo County's 2027 budget proposal mean for services?",
+      "issueIds": [
+        "REG-069",
+        "fisc-001"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-11-15",
+      "overdue": true,
+      "money": [
+        {
+          "stage": "2026 comparison",
+          "detail": "$255.83M total budget",
+          "status": "Not actuals"
+        },
+        {
+          "stage": "2027 proposed",
+          "detail": "$217.28M before recommended General Fund reductions",
+          "status": "Not adopted"
+        },
+        {
+          "stage": "Paid",
+          "detail": "Actual expenditure not established",
+          "status": "Needs financial records"
+        }
+      ],
+      "authority": "Board of County Commissioners decides County budget; Budget and Finance maintains the posted documents.",
+      "needs": [
+        "Final adoption, amendments, actual receipts and disbursements not established.",
+        "Whether savings will be realized and what service changes will occur is not established.",
+        "The full detailed budget book and every later amendment were not reread in this review."
+      ],
+      "sourceIds": [
+        "county27",
+        "proposal"
+      ]
+    },
+    {
+      "id": "QP-20261114-FOOD-ASSISTANCE",
+      "title": "Where can Pueblo households get help with food?",
+      "issueIds": [
+        "heal-010"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-11-22",
+      "overdue": true,
+      "money": [
+        {
+          "stage": "Eligibility",
+          "detail": "TEFAP and Everyday Eats food is described as no cost to eligible households.",
+          "status": "Published program guidance"
+        },
+        {
+          "stage": "Benefit",
+          "detail": "SNAP is a separate EBT program.",
+          "status": "Individual allotment not determined"
+        }
+      ],
+      "authority": "Local food providers, school nutrition programs, senior services, Pueblo County and regional referral networks each have distinct responsibilities.",
+      "needs": [
+        "Individual eligibility, live stock, today’s actual hours, transport accommodations, current wait times and provider-specific capacity require direct confirmation.",
+        "Current complete funding, payments, locally measured outcomes and unduplicated household counts were not reconciled.",
+        "The directory is not exhaustive; rural, D70, college, faith and informal providers require continued expansion and verification."
+      ],
+      "sourceIds": [
+        "tefap",
+        "eats",
+        "snap",
+        "pcsk",
+        "coop",
+        "bgcc",
+        "care",
+        "pfp",
+        "pmap",
+        "twooneone",
+        "srda",
+        "now",
+        "d60",
+        "agape",
+        "countyfood"
+      ]
+    },
+    {
+      "id": "QP-20261114-D60-PRESCHOOL-2026",
+      "title": "How can families apply for District 60 preschool in 2026–27?",
+      "issueIds": [
+        "edu-006"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-11-21",
+      "overdue": true,
+      "money": [
+        {
+          "stage": "Program",
+          "detail": "Four-year-old families can apply for up to 15 state-funded weekly hours; qualifying factors may support more.",
+          "status": "Published guidance; no personal determination"
+        },
+        {
+          "stage": "Household cost",
+          "detail": "Additional childcare, transport and work costs vary.",
+          "status": "Not quantified"
+        }
+      ],
+      "authority": "Colorado Universal Preschool processes the state application; District 60 Early Childhood handles district enrollment and direct placement.",
+      "needs": [
+        "Current seat availability, exact hours at a particular site and personal eligibility are not verified.",
+        "The cause of the afternoon schedule discrepancy and actual delivered instruction hours are unknown.",
+        "2027–28 enrollment rules have not been reviewed."
+      ],
+      "sourceIds": [
+        "d60-apply",
+        "d60-four"
+      ]
+    },
+    {
+      "id": "QP-20261114-ASPEN-RECOVERY-COSTS",
+      "title": "What has Pueblo County reported about Aspen Acres recovery?",
+      "issueIds": [
+        "REG-025"
+      ],
+      "unresolved": [],
+      "reviewDue": "2026-11-21",
+      "overdue": true,
+      "money": [
+        {
+          "stage": "Identified costs",
+          "detail": "$321,833.63 direct County cost in September 8 financial detail.",
+          "status": "Published, not audited current total"
+        },
+        {
+          "stage": "Requested grant",
+          "detail": "$500,000 pending MOU/invoicing",
+          "status": "Not received"
+        },
+        {
+          "stage": "Reconciliation",
+          "detail": "Deductibles, fuel and other expenses still being reconciled in the source.",
+          "status": "Final totals unknown"
+        }
+      ],
+      "authority": "Pueblo County and its partners report assistance; state resources and grant funding have separate accounting and authorities.",
+      "needs": [
+        "November current cost, grant receipt, actual households still displaced and final reimbursements not established.",
+        "No current fire containment, evacuation, road or hazard information verified by this report.",
+        "The overlap and precise accounting scope of every cost category is not reconciled."
+      ],
+      "sourceIds": [
+        "recovery"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "qp-event-2026-11-03-1",
+      "domain": "Election",
+      "description": "Pueblo County general election; preliminary results distinct from canvass",
+      "evidenceClass": "primary",
+      "sourceUrl": "https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Unofficial%20Results%20-%209%20pm.pdf",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-03",
+      "candidateIssues": [
+        {
+          "id": "infr-010",
+          "title": "ADA transition plan compliance"
+        },
+        {
+          "id": "safe-009",
+          "title": "Sheriff leadership transition risk"
+        },
+        {
+          "id": "econ-003",
+          "title": "Half-cent economic development governance transition"
+        },
+        {
+          "id": "elec-003",
+          "title": "Primary election date"
+        },
+        {
+          "id": "elec-004",
+          "title": "General election date"
+        },
+        {
+          "id": "elec-010",
+          "title": "Election-result baseline and turnout tracking"
+        },
+        {
+          "id": "reg-004",
+          "title": "PEDCO transition and replacement-provider continuity"
+        },
+        {
+          "id": "reg-022",
+          "title": "Comanche / Ray Nixon / workforce and tax-base transition"
+        },
+        {
+          "id": "reg-033",
+          "title": "Half-cent election history and source reconciliation"
+        },
+        {
+          "id": "REG-004",
+          "title": "PEDCO transition and replacement-provider continuity"
+        },
+        {
+          "id": "REG-022",
+          "title": "Comanche / Ray Nixon / workforce and tax-base transition"
+        },
+        {
+          "id": "REG-033",
+          "title": "Half-cent extension election-history correction and 2031 funding horizon"
+        },
+        {
+          "id": "REG-057",
+          "title": "Pueblo behavioral-health continuum, CMHHIP role, crisis capacity, civil/forensic pathways and care-transition integrity"
+        },
+        {
+          "id": "REG-068",
+          "title": "Pueblo homelessness, shelter, transitional housing, PIT methodology and service-continuum outcomes"
+        },
+        {
+          "id": "REG-070",
+          "title": "Pueblo County Coroner independence, funding, office capacity, election transition and political-claim integrity"
+        },
+        {
+          "id": "REG-072",
+          "title": "Rocky Mountain Steel Mills / Orion ownership, long-rail mill, railroad customers, USW contract and industrial-transition outcomes"
+        },
+        {
+          "id": "QRX-REG-062-02",
+          "title": "Runyon governance: Staff employer, supervision, benefits and transition"
+        },
+        {
+          "id": "QRX-REG-064-03",
+          "title": "Black Hills utility proceedings: Electric resource plan, battery/solar and rider transition"
+        },
+        {
+          "id": "QRX-REG-070-03",
+          "title": "Pueblo County Coroner governance: Election/candidate and office-transition claim integrity"
+        },
+        {
+          "id": "QRX-REG-043-MISSION-02",
+          "title": "Mission Foods: worker displacement, bumping rights, reemployment and income transition"
+        },
+        {
+          "id": "QRX-REG-043-MISSION-03",
+          "title": "Mission Foods: plant property, reuse and industrial-site transition"
+        },
+        {
+          "id": "QRX-REG-073-03",
+          "title": "Marijuana: tax/revenue, market concentration and business-transition effects"
+        },
+        {
+          "id": "QRX-REG-047-SPEED-02",
+          "title": "Automated speed enforcement: signage, public notice, warning period and citation transition"
+        },
+        {
+          "id": "REG-074",
+          "title": "Pueblo building/permitting jurisdiction split, transition cost, staffing and performance"
+        }
+      ],
+      "candidateReports": [],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-09-1",
+      "domain": "Economic development",
+      "description": "Council discussion of Little Leaf, PURA lease and Heritage Museum",
+      "evidenceClass": "secondary",
+      "sourceUrl": "https://coloradorecord.org/pueblo/meetings",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-09",
+      "candidateIssues": [
+        {
+          "id": "econ-003",
+          "title": "Half-cent economic development governance transition"
+        },
+        {
+          "id": "econ-004",
+          "title": "Economic development operator replacement design"
+        },
+        {
+          "id": "econ-013",
+          "title": "Festival/tourism event economic capture"
+        },
+        {
+          "id": "econ-015",
+          "title": "Incentive governance and milestone-based payouts"
+        },
+        {
+          "id": "gov-003",
+          "title": "PURA / open meetings allegations visibility"
+        },
+        {
+          "id": "reg-001",
+          "title": "Half-Cent Jobs Fund principal, interest, and voter-purpose controls"
+        },
+        {
+          "id": "reg-006",
+          "title": "Economic-development RFQ/RFP process and cancellation"
+        },
+        {
+          "id": "REG-001",
+          "title": "Half-Cent Jobs Fund principal, interest, and voter-purpose controls"
+        },
+        {
+          "id": "REG-006",
+          "title": "Economic-development RFQ/RFP process and cancellation"
+        },
+        {
+          "id": "REG-007",
+          "title": "Project Falcon confidentiality, jobs, incentives, and public-value packet"
+        },
+        {
+          "id": "REG-012",
+          "title": "Mayor appointment to PURA: narrow legality versus governance controls"
+        },
+        {
+          "id": "REG-041",
+          "title": "Economic-development institutional fragmentation, authority, and attribution matrix"
+        },
+        {
+          "id": "REG-043",
+          "title": "Pueblo workforce decline, economic capacity, and countywide job-growth funding architecture"
+        },
+        {
+          "id": "QRX-RTA-001",
+          "title": "City/PURA RTA principal and intergovernmental balance reconciliation"
+        },
+        {
+          "id": "QRX-RTA-002",
+          "title": "PURA interest-payment/accrual reconciliation"
+        },
+        {
+          "id": "QRX-RTA-003",
+          "title": "2019 $112,800 City/PURA note accounting"
+        },
+        {
+          "id": "QRX-PLEX-001",
+          "title": "PuebloPlex federal-property transfer/remediation/infrastructure/jobs lifecycle"
+        },
+        {
+          "id": "QRX-REG-062-04",
+          "title": "Runyon governance: Utilization, tournament economics and community outcomes"
+        },
+        {
+          "id": "QRX-REG-071-04",
+          "title": "2026 candidate/public claim integrity: Healthcare/economic-development/service-impact campaign claims"
+        },
+        {
+          "id": "QRX-REG-072-04",
+          "title": "Steel: ownership, incentives, utilities, workforce and local fiscal/outcome ledger"
+        },
+        {
+          "id": "QRX-REG-041-TORTUGA-02",
+          "title": "Project Tortuga: eventual jobs, wages, incentives, infrastructure and public-value packet"
+        }
+      ],
+      "candidateReports": [
+        "QP-MONEY-2026-002"
+      ],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-10-1",
+      "domain": "Governance",
+      "description": "County meeting and work session scheduled; outcomes not established",
+      "evidenceClass": "primary_schedule",
+      "sourceUrl": "https://county.pueblo.org/sites/default/files/2026-11/BOCC%20Weekly%20Schedule%2011-9-26.pdf",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-10",
+      "candidateIssues": [
+        {
+          "id": "econ-003",
+          "title": "Half-cent economic development governance transition"
+        },
+        {
+          "id": "econ-015",
+          "title": "Incentive governance and milestone-based payouts"
+        },
+        {
+          "id": "hous-004",
+          "title": "Free land / development RFI governance"
+        },
+        {
+          "id": "edu-014",
+          "title": "School board governance conflict risk"
+        },
+        {
+          "id": "gov-013",
+          "title": "Governance council charter absence"
+        },
+        {
+          "id": "spec-003",
+          "title": "Urban renewal governance transparency"
+        },
+        {
+          "id": "spec-009",
+          "title": "Continuum of Care governance visibility"
+        },
+        {
+          "id": "spec-010",
+          "title": "PuebloPlex governance and infrastructure interface"
+        },
+        {
+          "id": "reg-014",
+          "title": "City Council direction, execution, meeting conduct, and public legibility"
+        },
+        {
+          "id": "reg-015",
+          "title": "County governance signals: land use, disclosure/recusal, HR, holidays"
+        },
+        {
+          "id": "reg-019",
+          "title": "Child-welfare governance — restricted review"
+        },
+        {
+          "id": "reg-029",
+          "title": "Q governance explainer, CTA infographic, and commercial assets"
+        },
+        {
+          "id": "case-school-governance",
+          "title": "School authorization and governance: roles and public records"
+        },
+        {
+          "id": "REG-009",
+          "title": "Leonardo da Vinci Museum / ED2602 public-finance, governance, related-party, tourism, and post-denial project exposure"
+        },
+        {
+          "id": "REG-012",
+          "title": "Mayor appointment to PURA: narrow legality versus governance controls"
+        },
+        {
+          "id": "REG-014",
+          "title": "City Council direction, execution, meeting conduct, and public legibility"
+        },
+        {
+          "id": "REG-015",
+          "title": "County governance signals: land use, disclosure/recusal, HR, holidays"
+        },
+        {
+          "id": "REG-029",
+          "title": "Q governance explainer, CTA infographic, and commercial assets"
+        },
+        {
+          "id": "REG-047",
+          "title": "Pueblo ALPR/RTCC inventory, vendor, privacy, sharing and outcome governance"
+        },
+        {
+          "id": "REG-052",
+          "title": "Pueblo County D70 board governance, Open Meetings Law court order, appeal/litigation cost and policy-record integrity"
+        },
+        {
+          "id": "REG-053",
+          "title": "Pueblo D60 proclamation, heritage-recognition and ceremonial-governance record"
+        },
+        {
+          "id": "REG-058",
+          "title": "Pueblo Memorial Airport governance, lease authority, federal litigation residue, legal spend and Council appropriation controls"
+        },
+        {
+          "id": "REG-062",
+          "title": "Runyon Sports Complex governance, County relationship, staffing, lease/operating model and subsidy/outcome ledger"
+        },
+        {
+          "id": "REG-066",
+          "title": "DOJ Model Cities Initiative: Pueblo $100M application, partner governance, allowable uses, federal conditions and award risk"
+        },
+        {
+          "id": "REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "QRX-PDPHE-001",
+          "title": "PDPHE joint-governance subsidy and outcome ledger"
+        },
+        {
+          "id": "QRX-REG-058-01",
+          "title": "Airport: Lease/termination/supersession authority chain"
+        },
+        {
+          "id": "QRX-REG-058-02",
+          "title": "Airport: Outside-counsel engagement, invoice and appropriation lineage"
+        },
+        {
+          "id": "QRX-REG-058-03",
+          "title": "Airport: Airport Properties federal docket state and attorney-fee residue"
+        },
+        {
+          "id": "QRX-REG-058-04",
+          "title": "Airport: FAA grant/property/minimum-standards obligations"
+        },
+        {
+          "id": "QRX-REG-062-01",
+          "title": "Runyon governance: New County-Runyon operating/lease agreement and control rights"
+        },
+        {
+          "id": "QRX-REG-062-02",
+          "title": "Runyon governance: Staff employer, supervision, benefits and transition"
+        },
+        {
+          "id": "QRX-REG-062-03",
+          "title": "Runyon governance: County subsidy, revenues, capital obligations and liabilities"
+        },
+        {
+          "id": "QRX-REG-062-04",
+          "title": "Runyon governance: Utilization, tournament economics and community outcomes"
+        },
+        {
+          "id": "QRX-REG-066-02",
+          "title": "DOJ Model Cities Initiative: Partner allocation, governance, procurement and subaward map"
+        },
+        {
+          "id": "QRX-REG-070-01",
+          "title": "Pueblo County Coroner governance: Statutory independence, qualifications and authority"
+        },
+        {
+          "id": "QRX-REG-070-02",
+          "title": "Pueblo County Coroner governance: Budget, staffing, pathology/investigation contracts and capacity"
+        },
+        {
+          "id": "QRX-REG-070-03",
+          "title": "Pueblo County Coroner governance: Election/candidate and office-transition claim integrity"
+        },
+        {
+          "id": "QRX-REG-070-04",
+          "title": "Pueblo County Coroner governance: Service quality, family/public-health/justice handoffs"
+        },
+        {
+          "id": "QRX-REG-072-02",
+          "title": "Steel: $1.2B long-rail mill commissioning, production, capacity and reliability outcomes"
+        }
+      ],
+      "candidateReports": [
+        "QP-COUNTY-2026-004"
+      ],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-16-1",
+      "domain": "Public safety",
+      "description": "Sheriff staff warning reported November 18",
+      "evidenceClass": "secondary",
+      "sourceUrl": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-16",
+      "candidateIssues": [
+        {
+          "id": "work-003",
+          "title": "Police staffing shortage"
+        },
+        {
+          "id": "safe-001",
+          "title": "Police response time variability"
+        },
+        {
+          "id": "safe-002",
+          "title": "Mental health call burden on police"
+        },
+        {
+          "id": "safe-005",
+          "title": "Jail/detention capacity pressure"
+        },
+        {
+          "id": "safe-006",
+          "title": "Jail lifecycle cost visibility"
+        },
+        {
+          "id": "safe-009",
+          "title": "Sheriff leadership transition risk"
+        },
+        {
+          "id": "reg-020",
+          "title": "Pueblo Police statistics update and interpretation"
+        },
+        {
+          "id": "REG-020",
+          "title": "Pueblo Police statistics update and interpretation"
+        },
+        {
+          "id": "QRX-REG-069-04",
+          "title": "Pueblo County fiscal/organizational state: Jail, wildfire recovery, grants and other pressure drivers"
+        }
+      ],
+      "candidateReports": [],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-17-1",
+      "domain": "Public safety",
+      "description": "Union appearance before commissioners reported November 18",
+      "evidenceClass": "secondary",
+      "sourceUrl": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-17",
+      "candidateIssues": [
+        {
+          "id": "work-003",
+          "title": "Police staffing shortage"
+        },
+        {
+          "id": "safe-001",
+          "title": "Police response time variability"
+        },
+        {
+          "id": "safe-002",
+          "title": "Mental health call burden on police"
+        },
+        {
+          "id": "safe-005",
+          "title": "Jail/detention capacity pressure"
+        },
+        {
+          "id": "safe-006",
+          "title": "Jail lifecycle cost visibility"
+        },
+        {
+          "id": "safe-009",
+          "title": "Sheriff leadership transition risk"
+        },
+        {
+          "id": "reg-020",
+          "title": "Pueblo Police statistics update and interpretation"
+        },
+        {
+          "id": "REG-020",
+          "title": "Pueblo Police statistics update and interpretation"
+        },
+        {
+          "id": "QRX-REG-069-04",
+          "title": "Pueblo County fiscal/organizational state: Jail, wildfire recovery, grants and other pressure drivers"
+        }
+      ],
+      "candidateReports": [],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-18-1",
+      "domain": "Public safety",
+      "description": "Publication of report on potential layoffs and 15% reduction request",
+      "evidenceClass": "secondary",
+      "sourceUrl": "https://krdo.com/news/2026/11/18/pueblo-sheriff-warns-layoffs/",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-18",
+      "candidateIssues": [
+        {
+          "id": "work-003",
+          "title": "Police staffing shortage"
+        },
+        {
+          "id": "safe-001",
+          "title": "Police response time variability"
+        },
+        {
+          "id": "safe-002",
+          "title": "Mental health call burden on police"
+        },
+        {
+          "id": "safe-005",
+          "title": "Jail/detention capacity pressure"
+        },
+        {
+          "id": "safe-006",
+          "title": "Jail lifecycle cost visibility"
+        },
+        {
+          "id": "safe-009",
+          "title": "Sheriff leadership transition risk"
+        },
+        {
+          "id": "reg-020",
+          "title": "Pueblo Police statistics update and interpretation"
+        },
+        {
+          "id": "REG-020",
+          "title": "Pueblo Police statistics update and interpretation"
+        },
+        {
+          "id": "QRX-REG-069-04",
+          "title": "Pueblo County fiscal/organizational state: Jail, wildfire recovery, grants and other pressure drivers"
+        }
+      ],
+      "candidateReports": [],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-23-1",
+      "domain": "City finance",
+      "description": "Council meeting listed November 23; transcript dated November 24; reconcile official date",
+      "evidenceClass": "secondary",
+      "sourceUrl": "https://puebloledger.com/meetings/",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-23",
+      "candidateIssues": [
+        {
+          "id": "fisc-001",
+          "title": "County structural budget pressure"
+        },
+        {
+          "id": "fisc-002",
+          "title": "City 2026 budget shortfall pressure"
+        },
+        {
+          "id": "gov-007",
+          "title": "Campaign-finance transparency monitoring"
+        },
+        {
+          "id": "fund-006",
+          "title": "State budget deficit spillover"
+        },
+        {
+          "id": "reg-005",
+          "title": "Advance Pueblo authority, legal form, budget, and role"
+        },
+        {
+          "id": "case-library-finance",
+          "title": "Library finance: audited records, services and facility use"
+        },
+        {
+          "id": "REG-005",
+          "title": "Advance Pueblo authority, legal form, budget, and role"
+        },
+        {
+          "id": "REG-009",
+          "title": "Leonardo da Vinci Museum / ED2602 public-finance, governance, related-party, tourism, and post-denial project exposure"
+        },
+        {
+          "id": "REG-046",
+          "title": "Bluffs URA / superseded Riverly proposal / current Prop 123 housing and public-finance lineage"
+        },
+        {
+          "id": "REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "QRX-CCMD-001",
+          "title": "Colorado City Metro complete finance/debt/service map"
+        },
+        {
+          "id": "QRX-BUILD-001",
+          "title": "2026 Regional Building split — authority, finance and permitting performance"
+        },
+        {
+          "id": "QRX-REG-066-01",
+          "title": "DOJ Model Cities Initiative: Phase-two application, authority, certifications and requested budget"
+        },
+        {
+          "id": "QRX-REG-069-01",
+          "title": "Pueblo County fiscal/organizational state: 2026 adopted budget to amendments, actuals and 2027 baseline"
+        },
+        {
+          "id": "QRX-REG-070-02",
+          "title": "Pueblo County Coroner governance: Budget, staffing, pathology/investigation contracts and capacity"
+        },
+        {
+          "id": "QRX-REG-071-02",
+          "title": "2026 candidate/public claim integrity: Budget/tax/public-finance campaign claims"
+        },
+        {
+          "id": "QRX-REG-071-05",
+          "title": "2026 Pueblo campaign finance: candidate/committee filing, penalty, waiver and complaint state"
+        }
+      ],
+      "candidateReports": [
+        "QP-FIN-2026-001",
+        "QP-QIFY-2026-006",
+        "QP-QIFY-2026-009",
+        "QP-20261114-COUNTY-BUDGET-2027"
+      ],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-24-1",
+      "domain": "Election",
+      "description": "Official canvass: 69917 voters cast, 60.17%; sheriff Medina 33474, Mora 33129",
+      "evidenceClass": "primary",
+      "sourceUrl": "https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Official%20Results%20-%20Canvass_0.pdf",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-24",
+      "candidateIssues": [
+        {
+          "id": "infr-010",
+          "title": "ADA transition plan compliance"
+        },
+        {
+          "id": "safe-009",
+          "title": "Sheriff leadership transition risk"
+        },
+        {
+          "id": "econ-003",
+          "title": "Half-cent economic development governance transition"
+        },
+        {
+          "id": "elec-003",
+          "title": "Primary election date"
+        },
+        {
+          "id": "elec-004",
+          "title": "General election date"
+        },
+        {
+          "id": "elec-010",
+          "title": "Election-result baseline and turnout tracking"
+        },
+        {
+          "id": "reg-004",
+          "title": "PEDCO transition and replacement-provider continuity"
+        },
+        {
+          "id": "reg-022",
+          "title": "Comanche / Ray Nixon / workforce and tax-base transition"
+        },
+        {
+          "id": "reg-033",
+          "title": "Half-cent election history and source reconciliation"
+        },
+        {
+          "id": "REG-004",
+          "title": "PEDCO transition and replacement-provider continuity"
+        },
+        {
+          "id": "REG-022",
+          "title": "Comanche / Ray Nixon / workforce and tax-base transition"
+        },
+        {
+          "id": "REG-033",
+          "title": "Half-cent extension election-history correction and 2031 funding horizon"
+        },
+        {
+          "id": "REG-057",
+          "title": "Pueblo behavioral-health continuum, CMHHIP role, crisis capacity, civil/forensic pathways and care-transition integrity"
+        },
+        {
+          "id": "REG-068",
+          "title": "Pueblo homelessness, shelter, transitional housing, PIT methodology and service-continuum outcomes"
+        },
+        {
+          "id": "REG-070",
+          "title": "Pueblo County Coroner independence, funding, office capacity, election transition and political-claim integrity"
+        },
+        {
+          "id": "REG-072",
+          "title": "Rocky Mountain Steel Mills / Orion ownership, long-rail mill, railroad customers, USW contract and industrial-transition outcomes"
+        },
+        {
+          "id": "QRX-REG-062-02",
+          "title": "Runyon governance: Staff employer, supervision, benefits and transition"
+        },
+        {
+          "id": "QRX-REG-064-03",
+          "title": "Black Hills utility proceedings: Electric resource plan, battery/solar and rider transition"
+        },
+        {
+          "id": "QRX-REG-070-03",
+          "title": "Pueblo County Coroner governance: Election/candidate and office-transition claim integrity"
+        },
+        {
+          "id": "QRX-REG-043-MISSION-02",
+          "title": "Mission Foods: worker displacement, bumping rights, reemployment and income transition"
+        },
+        {
+          "id": "QRX-REG-043-MISSION-03",
+          "title": "Mission Foods: plant property, reuse and industrial-site transition"
+        },
+        {
+          "id": "QRX-REG-073-03",
+          "title": "Marijuana: tax/revenue, market concentration and business-transition effects"
+        },
+        {
+          "id": "QRX-REG-047-SPEED-02",
+          "title": "Automated speed enforcement: signage, public notice, warning period and citation transition"
+        },
+        {
+          "id": "REG-074",
+          "title": "Pueblo building/permitting jurisdiction split, transition cost, staffing and performance"
+        }
+      ],
+      "candidateReports": [],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-24-2",
+      "domain": "City finance",
+      "description": "Budget reconsideration and Little Leaf agreement reported; signed instruments pending",
+      "evidenceClass": "secondary",
+      "sourceUrl": "https://coloradorecord.org/pueblo/meetings/2026-11-24-city-council-regular-session-nov-24-2026-46d081be-235d-4caa-881a-1e833d677333",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-24",
+      "candidateIssues": [
+        {
+          "id": "fisc-001",
+          "title": "County structural budget pressure"
+        },
+        {
+          "id": "fisc-002",
+          "title": "City 2026 budget shortfall pressure"
+        },
+        {
+          "id": "gov-007",
+          "title": "Campaign-finance transparency monitoring"
+        },
+        {
+          "id": "fund-006",
+          "title": "State budget deficit spillover"
+        },
+        {
+          "id": "reg-005",
+          "title": "Advance Pueblo authority, legal form, budget, and role"
+        },
+        {
+          "id": "case-library-finance",
+          "title": "Library finance: audited records, services and facility use"
+        },
+        {
+          "id": "REG-005",
+          "title": "Advance Pueblo authority, legal form, budget, and role"
+        },
+        {
+          "id": "REG-009",
+          "title": "Leonardo da Vinci Museum / ED2602 public-finance, governance, related-party, tourism, and post-denial project exposure"
+        },
+        {
+          "id": "REG-046",
+          "title": "Bluffs URA / superseded Riverly proposal / current Prop 123 housing and public-finance lineage"
+        },
+        {
+          "id": "REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "QRX-CCMD-001",
+          "title": "Colorado City Metro complete finance/debt/service map"
+        },
+        {
+          "id": "QRX-BUILD-001",
+          "title": "2026 Regional Building split — authority, finance and permitting performance"
+        },
+        {
+          "id": "QRX-REG-066-01",
+          "title": "DOJ Model Cities Initiative: Phase-two application, authority, certifications and requested budget"
+        },
+        {
+          "id": "QRX-REG-069-01",
+          "title": "Pueblo County fiscal/organizational state: 2026 adopted budget to amendments, actuals and 2027 baseline"
+        },
+        {
+          "id": "QRX-REG-070-02",
+          "title": "Pueblo County Coroner governance: Budget, staffing, pathology/investigation contracts and capacity"
+        },
+        {
+          "id": "QRX-REG-071-02",
+          "title": "2026 candidate/public claim integrity: Budget/tax/public-finance campaign claims"
+        },
+        {
+          "id": "QRX-REG-071-05",
+          "title": "2026 Pueblo campaign finance: candidate/committee filing, penalty, waiver and complaint state"
+        }
+      ],
+      "candidateReports": [
+        "QP-FIN-2026-001",
+        "QP-QIFY-2026-006",
+        "QP-QIFY-2026-009",
+        "QP-20261114-COUNTY-BUDGET-2027"
+      ],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-24-3",
+      "domain": "County finance",
+      "description": "Budget comments and jail agreement postponement reported",
+      "evidenceClass": "secondary",
+      "sourceUrl": "https://mytownview.com/colorado/pueblo/meetings/co-1606-board-of-county-commissioners-2026-11-24",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-24",
+      "candidateIssues": [
+        {
+          "id": "fisc-001",
+          "title": "County structural budget pressure"
+        },
+        {
+          "id": "fisc-002",
+          "title": "City 2026 budget shortfall pressure"
+        },
+        {
+          "id": "work-002",
+          "title": "County hiring freeze pressure"
+        },
+        {
+          "id": "safe-005",
+          "title": "Jail/detention capacity pressure"
+        },
+        {
+          "id": "safe-006",
+          "title": "Jail lifecycle cost visibility"
+        },
+        {
+          "id": "elec-005",
+          "title": "Pueblo swing-county status"
+        },
+        {
+          "id": "fund-006",
+          "title": "State budget deficit spillover"
+        },
+        {
+          "id": "reg-005",
+          "title": "Advance Pueblo authority, legal form, budget, and role"
+        },
+        {
+          "id": "reg-015",
+          "title": "County governance signals: land use, disclosure/recusal, HR, holidays"
+        },
+        {
+          "id": "REG-005",
+          "title": "Advance Pueblo authority, legal form, budget, and role"
+        },
+        {
+          "id": "REG-015",
+          "title": "County governance signals: land use, disclosure/recusal, HR, holidays"
+        },
+        {
+          "id": "REG-043",
+          "title": "Pueblo workforce decline, economic capacity, and countywide job-growth funding architecture"
+        },
+        {
+          "id": "REG-052",
+          "title": "Pueblo County D70 board governance, Open Meetings Law court order, appeal/litigation cost and policy-record integrity"
+        },
+        {
+          "id": "REG-062",
+          "title": "Runyon Sports Complex governance, County relationship, staffing, lease/operating model and subsidy/outcome ledger"
+        },
+        {
+          "id": "REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "REG-070",
+          "title": "Pueblo County Coroner independence, funding, office capacity, election transition and political-claim integrity"
+        },
+        {
+          "id": "REG-071",
+          "title": "2026 Pueblo candidate, officeholder and campaign claim verification across county/state/local races"
+        },
+        {
+          "id": "QRX-COUNTY-1A-001",
+          "title": "County 1A capital program + COP debt lifecycle"
+        },
+        {
+          "id": "QRX-REG-059-03",
+          "title": "Lyn-Darr civil-rights case: County/PCSO defense, insurance and counsel exposure"
+        },
+        {
+          "id": "QRX-REG-062-01",
+          "title": "Runyon governance: New County-Runyon operating/lease agreement and control rights"
+        },
+        {
+          "id": "QRX-REG-062-03",
+          "title": "Runyon governance: County subsidy, revenues, capital obligations and liabilities"
+        },
+        {
+          "id": "QRX-REG-066-01",
+          "title": "DOJ Model Cities Initiative: Phase-two application, authority, certifications and requested budget"
+        },
+        {
+          "id": "QRX-REG-069-01",
+          "title": "Pueblo County fiscal/organizational state: 2026 adopted budget to amendments, actuals and 2027 baseline"
+        },
+        {
+          "id": "QRX-REG-069-02",
+          "title": "Pueblo County fiscal/organizational state: Hiring, vacancies, HR consolidation and service capacity"
+        },
+        {
+          "id": "QRX-REG-069-03",
+          "title": "Pueblo County fiscal/organizational state: CAO delegated authority versus independently elected offices"
+        },
+        {
+          "id": "QRX-REG-069-04",
+          "title": "Pueblo County fiscal/organizational state: Jail, wildfire recovery, grants and other pressure drivers"
+        },
+        {
+          "id": "QRX-REG-070-01",
+          "title": "Pueblo County Coroner governance: Statutory independence, qualifications and authority"
+        },
+        {
+          "id": "QRX-REG-070-02",
+          "title": "Pueblo County Coroner governance: Budget, staffing, pathology/investigation contracts and capacity"
+        },
+        {
+          "id": "QRX-REG-070-03",
+          "title": "Pueblo County Coroner governance: Election/candidate and office-transition claim integrity"
+        },
+        {
+          "id": "QRX-REG-070-04",
+          "title": "Pueblo County Coroner governance: Service quality, family/public-health/justice handoffs"
+        },
+        {
+          "id": "QRX-REG-071-02",
+          "title": "2026 candidate/public claim integrity: Budget/tax/public-finance campaign claims"
+        }
+      ],
+      "candidateReports": [
+        "QP-FIN-2026-001",
+        "QP-COUNTY-2026-004",
+        "QP-QIFY-2026-009",
+        "QP-20261114-COUNTY-BUDGET-2027",
+        "QP-20261114-ASPEN-RECOVERY-COSTS"
+      ],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-11-27-1",
+      "domain": "Licensing",
+      "description": "Liquor and marijuana authority meeting listed; outcomes pending",
+      "evidenceClass": "secondary_calendar",
+      "sourceUrl": "https://puebloledger.com/meetings/",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-11-27",
+      "candidateIssues": [
+        {
+          "id": "REG-073",
+          "title": "City of Pueblo marijuana licensing and reported 2026 retail-license moratorium: ordinance, existing-license rights and market/tax impacts"
+        },
+        {
+          "id": "QRX-REG-073-01",
+          "title": "Marijuana: exact 2026 retail-license moratorium ordinance, vote, scope and sunset"
+        },
+        {
+          "id": "QRX-REG-073-02",
+          "title": "Marijuana: current license universe, applications, renewals, transfers and existing-rights treatment"
+        },
+        {
+          "id": "QRX-REG-073-03",
+          "title": "Marijuana: tax/revenue, market concentration and business-transition effects"
+        },
+        {
+          "id": "QRX-REG-073-04",
+          "title": "Marijuana: enforcement, complaints, sanctions and public-health/safety outcomes"
+        }
+      ],
+      "candidateReports": [],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-12-03-1",
+      "domain": "Public safety",
+      "description": "Union reports 22 active full-time positions eliminated; reconcile workforce definitions",
+      "evidenceClass": "secondary",
+      "sourceUrl": "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-12-03",
+      "candidateIssues": [
+        {
+          "id": "work-003",
+          "title": "Police staffing shortage"
+        },
+        {
+          "id": "safe-001",
+          "title": "Police response time variability"
+        },
+        {
+          "id": "safe-002",
+          "title": "Mental health call burden on police"
+        },
+        {
+          "id": "safe-005",
+          "title": "Jail/detention capacity pressure"
+        },
+        {
+          "id": "safe-006",
+          "title": "Jail lifecycle cost visibility"
+        },
+        {
+          "id": "safe-009",
+          "title": "Sheriff leadership transition risk"
+        },
+        {
+          "id": "reg-020",
+          "title": "Pueblo Police statistics update and interpretation"
+        },
+        {
+          "id": "REG-020",
+          "title": "Pueblo Police statistics update and interpretation"
+        },
+        {
+          "id": "QRX-REG-069-04",
+          "title": "Pueblo County fiscal/organizational state: Jail, wildfire recovery, grants and other pressure drivers"
+        }
+      ],
+      "candidateReports": [],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-12-07-1",
+      "domain": "Governance",
+      "description": "Airport advisory and City Council work session listed; outcomes pending",
+      "evidenceClass": "secondary_calendar",
+      "sourceUrl": "https://puebloledger.com/meetings/",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-12-07",
+      "candidateIssues": [
+        {
+          "id": "econ-003",
+          "title": "Half-cent economic development governance transition"
+        },
+        {
+          "id": "econ-015",
+          "title": "Incentive governance and milestone-based payouts"
+        },
+        {
+          "id": "hous-004",
+          "title": "Free land / development RFI governance"
+        },
+        {
+          "id": "edu-014",
+          "title": "School board governance conflict risk"
+        },
+        {
+          "id": "gov-013",
+          "title": "Governance council charter absence"
+        },
+        {
+          "id": "spec-003",
+          "title": "Urban renewal governance transparency"
+        },
+        {
+          "id": "spec-009",
+          "title": "Continuum of Care governance visibility"
+        },
+        {
+          "id": "spec-010",
+          "title": "PuebloPlex governance and infrastructure interface"
+        },
+        {
+          "id": "reg-014",
+          "title": "City Council direction, execution, meeting conduct, and public legibility"
+        },
+        {
+          "id": "reg-015",
+          "title": "County governance signals: land use, disclosure/recusal, HR, holidays"
+        },
+        {
+          "id": "reg-019",
+          "title": "Child-welfare governance — restricted review"
+        },
+        {
+          "id": "reg-029",
+          "title": "Q governance explainer, CTA infographic, and commercial assets"
+        },
+        {
+          "id": "case-school-governance",
+          "title": "School authorization and governance: roles and public records"
+        },
+        {
+          "id": "REG-009",
+          "title": "Leonardo da Vinci Museum / ED2602 public-finance, governance, related-party, tourism, and post-denial project exposure"
+        },
+        {
+          "id": "REG-012",
+          "title": "Mayor appointment to PURA: narrow legality versus governance controls"
+        },
+        {
+          "id": "REG-014",
+          "title": "City Council direction, execution, meeting conduct, and public legibility"
+        },
+        {
+          "id": "REG-015",
+          "title": "County governance signals: land use, disclosure/recusal, HR, holidays"
+        },
+        {
+          "id": "REG-029",
+          "title": "Q governance explainer, CTA infographic, and commercial assets"
+        },
+        {
+          "id": "REG-047",
+          "title": "Pueblo ALPR/RTCC inventory, vendor, privacy, sharing and outcome governance"
+        },
+        {
+          "id": "REG-052",
+          "title": "Pueblo County D70 board governance, Open Meetings Law court order, appeal/litigation cost and policy-record integrity"
+        },
+        {
+          "id": "REG-053",
+          "title": "Pueblo D60 proclamation, heritage-recognition and ceremonial-governance record"
+        },
+        {
+          "id": "REG-058",
+          "title": "Pueblo Memorial Airport governance, lease authority, federal litigation residue, legal spend and Council appropriation controls"
+        },
+        {
+          "id": "REG-062",
+          "title": "Runyon Sports Complex governance, County relationship, staffing, lease/operating model and subsidy/outcome ledger"
+        },
+        {
+          "id": "REG-066",
+          "title": "DOJ Model Cities Initiative: Pueblo $100M application, partner governance, allowable uses, federal conditions and award risk"
+        },
+        {
+          "id": "REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "QRX-PDPHE-001",
+          "title": "PDPHE joint-governance subsidy and outcome ledger"
+        },
+        {
+          "id": "QRX-REG-058-01",
+          "title": "Airport: Lease/termination/supersession authority chain"
+        },
+        {
+          "id": "QRX-REG-058-02",
+          "title": "Airport: Outside-counsel engagement, invoice and appropriation lineage"
+        },
+        {
+          "id": "QRX-REG-058-03",
+          "title": "Airport: Airport Properties federal docket state and attorney-fee residue"
+        },
+        {
+          "id": "QRX-REG-058-04",
+          "title": "Airport: FAA grant/property/minimum-standards obligations"
+        },
+        {
+          "id": "QRX-REG-062-01",
+          "title": "Runyon governance: New County-Runyon operating/lease agreement and control rights"
+        },
+        {
+          "id": "QRX-REG-062-02",
+          "title": "Runyon governance: Staff employer, supervision, benefits and transition"
+        },
+        {
+          "id": "QRX-REG-062-03",
+          "title": "Runyon governance: County subsidy, revenues, capital obligations and liabilities"
+        },
+        {
+          "id": "QRX-REG-062-04",
+          "title": "Runyon governance: Utilization, tournament economics and community outcomes"
+        },
+        {
+          "id": "QRX-REG-066-02",
+          "title": "DOJ Model Cities Initiative: Partner allocation, governance, procurement and subaward map"
+        },
+        {
+          "id": "QRX-REG-070-01",
+          "title": "Pueblo County Coroner governance: Statutory independence, qualifications and authority"
+        },
+        {
+          "id": "QRX-REG-070-02",
+          "title": "Pueblo County Coroner governance: Budget, staffing, pathology/investigation contracts and capacity"
+        },
+        {
+          "id": "QRX-REG-070-03",
+          "title": "Pueblo County Coroner governance: Election/candidate and office-transition claim integrity"
+        },
+        {
+          "id": "QRX-REG-070-04",
+          "title": "Pueblo County Coroner governance: Service quality, family/public-health/justice handoffs"
+        },
+        {
+          "id": "QRX-REG-072-02",
+          "title": "Steel: $1.2B long-rail mill commissioning, production, capacity and reliability outcomes"
+        }
+      ],
+      "candidateReports": [
+        "QP-COUNTY-2026-004"
+      ],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    },
+    {
+      "id": "qp-event-2026-12-08-1",
+      "domain": "Governance",
+      "description": "County meeting and work session listed; outcomes pending",
+      "evidenceClass": "secondary_calendar",
+      "sourceUrl": "https://puebloledger.com/meetings/",
+      "verification": "partial",
+      "nextGate": "retrieve controlling records and reconcile dates, authority, money and outcomes",
+      "date": "2026-12-08",
+      "candidateIssues": [
+        {
+          "id": "econ-003",
+          "title": "Half-cent economic development governance transition"
+        },
+        {
+          "id": "econ-015",
+          "title": "Incentive governance and milestone-based payouts"
+        },
+        {
+          "id": "hous-004",
+          "title": "Free land / development RFI governance"
+        },
+        {
+          "id": "edu-014",
+          "title": "School board governance conflict risk"
+        },
+        {
+          "id": "gov-013",
+          "title": "Governance council charter absence"
+        },
+        {
+          "id": "spec-003",
+          "title": "Urban renewal governance transparency"
+        },
+        {
+          "id": "spec-009",
+          "title": "Continuum of Care governance visibility"
+        },
+        {
+          "id": "spec-010",
+          "title": "PuebloPlex governance and infrastructure interface"
+        },
+        {
+          "id": "reg-014",
+          "title": "City Council direction, execution, meeting conduct, and public legibility"
+        },
+        {
+          "id": "reg-015",
+          "title": "County governance signals: land use, disclosure/recusal, HR, holidays"
+        },
+        {
+          "id": "reg-019",
+          "title": "Child-welfare governance — restricted review"
+        },
+        {
+          "id": "reg-029",
+          "title": "Q governance explainer, CTA infographic, and commercial assets"
+        },
+        {
+          "id": "case-school-governance",
+          "title": "School authorization and governance: roles and public records"
+        },
+        {
+          "id": "REG-009",
+          "title": "Leonardo da Vinci Museum / ED2602 public-finance, governance, related-party, tourism, and post-denial project exposure"
+        },
+        {
+          "id": "REG-012",
+          "title": "Mayor appointment to PURA: narrow legality versus governance controls"
+        },
+        {
+          "id": "REG-014",
+          "title": "City Council direction, execution, meeting conduct, and public legibility"
+        },
+        {
+          "id": "REG-015",
+          "title": "County governance signals: land use, disclosure/recusal, HR, holidays"
+        },
+        {
+          "id": "REG-029",
+          "title": "Q governance explainer, CTA infographic, and commercial assets"
+        },
+        {
+          "id": "REG-047",
+          "title": "Pueblo ALPR/RTCC inventory, vendor, privacy, sharing and outcome governance"
+        },
+        {
+          "id": "REG-052",
+          "title": "Pueblo County D70 board governance, Open Meetings Law court order, appeal/litigation cost and policy-record integrity"
+        },
+        {
+          "id": "REG-053",
+          "title": "Pueblo D60 proclamation, heritage-recognition and ceremonial-governance record"
+        },
+        {
+          "id": "REG-058",
+          "title": "Pueblo Memorial Airport governance, lease authority, federal litigation residue, legal spend and Council appropriation controls"
+        },
+        {
+          "id": "REG-062",
+          "title": "Runyon Sports Complex governance, County relationship, staffing, lease/operating model and subsidy/outcome ledger"
+        },
+        {
+          "id": "REG-066",
+          "title": "DOJ Model Cities Initiative: Pueblo $100M application, partner governance, allowable uses, federal conditions and award risk"
+        },
+        {
+          "id": "REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "QRX-PDPHE-001",
+          "title": "PDPHE joint-governance subsidy and outcome ledger"
+        },
+        {
+          "id": "QRX-REG-058-01",
+          "title": "Airport: Lease/termination/supersession authority chain"
+        },
+        {
+          "id": "QRX-REG-058-02",
+          "title": "Airport: Outside-counsel engagement, invoice and appropriation lineage"
+        },
+        {
+          "id": "QRX-REG-058-03",
+          "title": "Airport: Airport Properties federal docket state and attorney-fee residue"
+        },
+        {
+          "id": "QRX-REG-058-04",
+          "title": "Airport: FAA grant/property/minimum-standards obligations"
+        },
+        {
+          "id": "QRX-REG-062-01",
+          "title": "Runyon governance: New County-Runyon operating/lease agreement and control rights"
+        },
+        {
+          "id": "QRX-REG-062-02",
+          "title": "Runyon governance: Staff employer, supervision, benefits and transition"
+        },
+        {
+          "id": "QRX-REG-062-03",
+          "title": "Runyon governance: County subsidy, revenues, capital obligations and liabilities"
+        },
+        {
+          "id": "QRX-REG-062-04",
+          "title": "Runyon governance: Utilization, tournament economics and community outcomes"
+        },
+        {
+          "id": "QRX-REG-066-02",
+          "title": "DOJ Model Cities Initiative: Partner allocation, governance, procurement and subaward map"
+        },
+        {
+          "id": "QRX-REG-070-01",
+          "title": "Pueblo County Coroner governance: Statutory independence, qualifications and authority"
+        },
+        {
+          "id": "QRX-REG-070-02",
+          "title": "Pueblo County Coroner governance: Budget, staffing, pathology/investigation contracts and capacity"
+        },
+        {
+          "id": "QRX-REG-070-03",
+          "title": "Pueblo County Coroner governance: Election/candidate and office-transition claim integrity"
+        },
+        {
+          "id": "QRX-REG-070-04",
+          "title": "Pueblo County Coroner governance: Service quality, family/public-health/justice handoffs"
+        },
+        {
+          "id": "QRX-REG-072-02",
+          "title": "Steel: $1.2B long-rail mill commissioning, production, capacity and reliability outcomes"
+        }
+      ],
+      "candidateReports": [
+        "QP-COUNTY-2026-004"
+      ],
+      "linkState": "TOPIC_CANDIDATE_NOT_CANONICAL"
+    }
+  ],
+  "watch": [
+    {
+      "id": "qp:change:public-trust-transition-2027",
+      "title": "Can residents trust Pueblo's government decisions and spending?",
+      "reviewDue": "2026-12-01",
+      "state": "DOCUMENTED_DISPUTES_AND_OPEN_REVIEW",
+      "overdue": true
+    },
+    {
+      "id": "qp:change:regional-jobs-coordination-2027",
+      "title": "Pueblo at the Crossroads: budgets, land and the data-center opportunity",
+      "reviewDue": "2026-12-10",
+      "state": "DOCUMENTED_TRANSITION_AND_DISPUTE",
+      "overdue": false
+    },
+    {
+      "id": "qp:change:sheriff-staffing-2027",
+      "title": "County debt, layoffs and public safety",
+      "reviewDue": "2026-12-10",
+      "state": "REPORTED_PROPOSED_CUTS",
+      "overdue": false
+    },
+    {
+      "id": "qp:change:county-budget-2027",
+      "title": "Pueblo County's 2027 budget: what will actually be funded?",
+      "reviewDue": "2026-11-30",
+      "state": "PROPOSED_UNDER_REVIEW",
+      "overdue": true
+    },
+    {
+      "id": "qp:change:city-budget-2027",
+      "title": "Pueblo City's 2027 budget: services, staffing and projects",
+      "reviewDue": "2026-11-30",
+      "state": "PROPOSED_UNDER_REVIEW",
+      "overdue": true
+    },
+    {
+      "id": "qp:change:energy-rate-2027",
+      "title": "Black Hills electric rates: December hearing held, next hearing January 19",
+      "reviewDue": "2026-12-11",
+      "state": "REGULATORY_PROPOSAL",
+      "overdue": false
+    },
+    {
+      "id": "qp:change:medicaid-2027",
+      "title": "Medicaid changes begin affecting some adults in 2027",
+      "reviewDue": "2026-12-01",
+      "state": "ENACTED_UPCOMING",
+      "overdue": true
+    },
+    {
+      "id": "qp:change:csac-2027",
+      "title": "Which Pueblo nonprofits will receive support in 2027?",
+      "reviewDue": "2026-12-08",
+      "state": "ANNOUNCED_DISPUTED_PROCESS",
+      "overdue": false
+    },
+    {
+      "id": "qp:change:pueblo-west-infrastructure-2027",
+      "title": "Pueblo West's 2027 water, wastewater and road decisions",
+      "reviewDue": "2026-12-15",
+      "state": "MULTIPLE_PROJECT_STATES",
+      "overdue": false
+    },
+    {
+      "id": "qp:change:ai-records-transition-2027",
+      "title": "The hidden cost of public information: can Pueblo move into the AI era without losing truth or access?",
+      "reviewDue": "2026-12-15",
+      "state": "STRUCTURAL_TRANSITION_RISKS_AND_SOURCE_BOUND_RESEARCH",
+      "overdue": false
+    }
+  ],
+  "financialAndAuthorityRegister": [
+    {
+      "reportId": "QP-FIN-2026-001",
+      "money": [
+        {
+          "stage": "Proposed",
+          "detail": "Mayor’s proposal; can be amended before adoption.",
+          "status": "Do not substitute for adopted."
+        },
+        {
+          "stage": "Authorized",
+          "detail": "FY2026 General Fund appropriation: $128,202,143.",
+          "status": "Supported by Ordinance 11075."
+        },
+        {
+          "stage": "Obligated",
+          "detail": "Contracts and purchase orders create separate commitments.",
+          "status": "Not reconciled here."
+        },
+        {
+          "stage": "Paid",
+          "detail": "Payments require actual transaction or audited expenditure evidence.",
+          "status": "Not reconciled here."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "Services, employment and community results require independent measures.",
+          "status": "No causal outcome claimed."
+        }
+      ],
+      "authority": "City Council adopts budget ordinances; the Mayor submits an executive proposal; the Finance Department keeps official financial records. Specific charter authority and any amendments must be checked against source instruments.",
+      "recordsNeeded": [
+        "Latest FY2026 monthly actuals and budget amendments",
+        "FY2026 year-end financial statements when available",
+        "Final FY2027 budget ordinance and department service measures"
+      ]
+    },
+    {
+      "reportId": "QP-MONEY-2026-002",
+      "money": [
+        {
+          "stage": "Appropriation/fund availability",
+          "detail": "Total reported fund amount of $88,727,214.",
+          "status": "Dated report figure, not FY2026 citywide budget."
+        },
+        {
+          "stage": "Commitment",
+          "detail": "$22,085,740 classified as Council-approved commitments.",
+          "status": "Fund report as of May 13, 2026."
+        },
+        {
+          "stage": "Uncommitted",
+          "detail": "$66,641,474 classified as uncommitted.",
+          "status": "Separate from commitments; do not add twice."
+        },
+        {
+          "stage": "Payment",
+          "detail": "Requires disbursement ledgers or invoices.",
+          "status": "Not established from commitments table."
+        },
+        {
+          "stage": "Result",
+          "detail": "Jobs, infrastructure delivery and tax effects require separate outcome records.",
+          "status": "Not established."
+        }
+      ],
+      "authority": "City Council approved commitments are reported by the City of Pueblo; responsible spending departments and beneficiaries require case-specific executed instruments.",
+      "recordsNeeded": [
+        "Latest monthly fund recap",
+        "Project agreements, amendments and payment detail",
+        "Employment and capital-investment performance records"
+      ]
+    },
+    {
+      "reportId": "QP-SOC-2027-003",
+      "money": [
+        {
+          "stage": "Requested",
+          "detail": "Approximately $2.2 million submitted by 46 organizations.",
+          "status": "Applications; not approved grants."
+        },
+        {
+          "stage": "Proposed",
+          "detail": "City says $490,000 in proposed 2027 CSAC budget.",
+          "status": "Subject to Council consideration."
+        },
+        {
+          "stage": "Recommended",
+          "detail": "CSAC recommendations require deliberation.",
+          "status": "Not reconciled to completed vote."
+        },
+        {
+          "stage": "Awarded",
+          "detail": "City/County approvals and award letters needed.",
+          "status": "Not established."
+        },
+        {
+          "stage": "Paid",
+          "detail": "Actual grant disbursements require transaction records.",
+          "status": "Not established."
+        }
+      ],
+      "authority": "Community Services Advisory Commission evaluates nonprofit applications; City and County decision-making bodies have their own funding authority.",
+      "recordsNeeded": [
+        "County work-session records and response",
+        "Executed intergovernmental agreements and reimbursement ledger",
+        "Final 2027 appropriation and grant awards"
+      ]
+    },
+    {
+      "reportId": "QP-COUNTY-2026-004",
+      "money": [
+        {
+          "stage": "Priority status",
+          "detail": "26 published initiatives (1 Complete, 22 Underway, 3 Waiting).",
+          "status": "Self-reported as of August 8, 2026."
+        },
+        {
+          "stage": "Appropriated",
+          "detail": "No comprehensive initiative-by-initiative appropriations in dashboard summary.",
+          "status": "Not established by this page."
+        },
+        {
+          "stage": "Contracted",
+          "detail": "Debris removal procurement marked waiting; no award established in snapshot.",
+          "status": "Check Board resolutions and purchasing records."
+        },
+        {
+          "stage": "Paid and delivered",
+          "detail": "Dashboard status is not a payment ledger or verified outcome.",
+          "status": "Independent receipts and milestones required."
+        }
+      ],
+      "authority": "The Pueblo County Board of County Commissioners sets the published priorities and reviews them with its Chief Administrative Officer, according to the County dashboard. Individual contractors and grant custodians require separate records.",
+      "recordsNeeded": [
+        "Later Board minutes and initiative status records",
+        "Project appropriations, contracts and payments",
+        "Accepted deliverables and measured service outcomes"
+      ]
+    },
+    {
+      "reportId": "QP-CITY-TAX-2026-005",
+      "money": [
+        {
+          "stage": "Rate adopted",
+          "detail": "15.633 City mills",
+          "status": "Primary ordinance, not all jurisdictions."
+        },
+        {
+          "stage": "Expected revenues",
+          "detail": "Background paper estimates $21,280,697; ordinance recital instead identifies fiscal year 2024.",
+          "status": "Disputed year across pages of the same source document. Not verified 2026 collected cash."
+        },
+        {
+          "stage": "Tax bill",
+          "detail": "Depends on parcel and every applicable taxing entity.",
+          "status": "Not computable without official parcel values."
+        },
+        {
+          "stage": "Paid",
+          "detail": "No collection figures in ordinance.",
+          "status": "Treasury accounting required."
+        }
+      ],
+      "authority": "City Council authorized the municipal levy; the County Assessor supplies the taxable valuation basis. Other governments set additional rates.",
+      "recordsNeeded": [
+        "Clerk/Finance clarification of 2024/2026 revenue labels",
+        "Parcel assessment and applicable taxing districts",
+        "Actual collection and adjustment records"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-004",
+      "money": [
+        {
+          "stage": "Estimate",
+          "detail": "Project-specific permit and plan-review fees",
+          "status": "No fee estimate calculated here."
+        },
+        {
+          "stage": "Authorization",
+          "detail": "Permit and related approvals",
+          "status": "A submitted application is not an issued permit."
+        },
+        {
+          "stage": "Delivery",
+          "detail": "Completed inspections and final acceptance",
+          "status": "A payment is not construction approval."
+        }
+      ],
+      "authority": "County Building Division for unincorporated areas; SoCoBD for the City and Boone, subject to parcel confirmation.",
+      "recordsNeeded": [
+        "Parcel jurisdiction determination",
+        "Any transfer policy and project-specific inspection record"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-005",
+      "money": [
+        {
+          "stage": "Authorized repair",
+          "detail": "Relevant project authority and emergency work orders",
+          "status": "Not reconciled."
+        },
+        {
+          "stage": "Payment",
+          "detail": "Invoices and actual outflows",
+          "status": "No repair-cost total established."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "System performance and current water-use evidence",
+          "status": "No safety conclusion inferred from a completed repair."
+        }
+      ],
+      "authority": "City Wastewater for its infrastructure account; CDPHE and other competent agencies for testing, regulatory records and current advisories.",
+      "recordsNeeded": [
+        "Regulator incident and enforcement record",
+        "Laboratory sampling dates, locations and applicable standards",
+        "Engineering cause and repair acceptance"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-006",
+      "money": [
+        {
+          "stage": "Eligibility",
+          "detail": "Ability to compete for funding",
+          "status": "Not an award to every local project."
+        },
+        {
+          "stage": "Financing",
+          "detail": "Bonds, loans, grants, waivers and private equity",
+          "status": "Different instruments must not be added as equivalent cash grants."
+        },
+        {
+          "stage": "Delivery",
+          "detail": "Completed and occupied units",
+          "status": "Needs completion and occupancy evidence."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "Stable and affordable housing access",
+          "status": "Requires income, rent, eligibility and service measures."
+        }
+      ],
+      "authority": "City Housing and Citizen Services; relevant permitting authority; developers, funding agencies and property operators under their own agreements.",
+      "recordsNeeded": [
+        "Completion and occupancy records",
+        "Executed affordability covenant and financing agreements",
+        "Comparable rent, income and access measures"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-007",
+      "money": [
+        {
+          "stage": "Authorized program",
+          "detail": "Declaration and program-specific designation",
+          "status": "Not every assistance category follows automatically."
+        },
+        {
+          "stage": "Application or registration",
+          "detail": "Different administrative purposes",
+          "status": "A damage report is not proof of an aid application."
+        },
+        {
+          "stage": "Award and payment",
+          "detail": "Provider-specific decision and disbursement",
+          "status": "No household award is determined here."
+        },
+        {
+          "stage": "Recovery",
+          "detail": "Safe housing, utilities and durable restoration",
+          "status": "Not established by dollars announced or a permit alone."
+        }
+      ],
+      "authority": "FEMA and state authorities for authorized federal programs; County agencies for local rebuilding processes; each aid provider for its own eligibility and application.",
+      "recordsNeeded": [
+        "Latest FEMA/state program designation or appeal decision",
+        "Current provider deadlines and application confirmation",
+        "Separated public, insurance and charitable disbursement totals"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-008",
+      "money": [
+        {
+          "stage": "Commitment",
+          "detail": "$7,990,246 listed for ED2503",
+          "status": "Dated fund report only."
+        },
+        {
+          "stage": "Contract",
+          "detail": "Executed scope and amendments",
+          "status": "Not reconciled here."
+        },
+        {
+          "stage": "Paid",
+          "detail": "Invoices and transaction entries",
+          "status": "Not established by the commitment."
+        },
+        {
+          "stage": "Allocation",
+          "detail": "Shares by agreement or defensible benefit method",
+          "status": "No company-specific share calculated."
+        },
+        {
+          "stage": "Lifecycle",
+          "detail": "Maintenance, replacement and operating obligations",
+          "status": "Not included in a verified total."
+        }
+      ],
+      "authority": "Relevant City and County authorities, fund custodians, asset owners and contracted delivery parties, to be resolved by road segment and agreement.",
+      "recordsNeeded": [
+        "Segment-level asset ownership and design scope",
+        "Executed funding and maintenance agreements",
+        "Project-code transaction and acceptance records"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-009",
+      "money": [
+        {
+          "stage": "Budget",
+          "detail": "Planned revenue, capital and operating activity",
+          "status": "Not proof of actual cash movement."
+        },
+        {
+          "stage": "Audited statements",
+          "detail": "Historical financial reporting under the stated opinion",
+          "status": "Not a forecast or universal internal-control assurance."
+        },
+        {
+          "stage": "Bill",
+          "detail": "Applicable fixed and usage charges",
+          "status": "Requires the specific tariff, customer class and consumption."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "Reliable and affordable service",
+          "status": "Needs operating and household-impact measures."
+        }
+      ],
+      "authority": "Pueblo Water’s Board and authorized management for their respective decisions; auditors for the stated financial-statement opinion; other service providers retain their own jurisdictions.",
+      "recordsNeeded": [
+        "Current tariff and Board rate decisions",
+        "2026 budget and actual financial crosswalk",
+        "Asset-condition, service-performance and capital-acceptance records"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-010",
+      "money": [
+        {
+          "stage": "Requested records",
+          "detail": "Authorizations, agreements, invoices and payments",
+          "status": "Each answers a different stage question."
+        },
+        {
+          "stage": "Retrieval cost",
+          "detail": "Possible custodian charges",
+          "status": "Ask for an estimate; no payment authorization is implied."
+        },
+        {
+          "stage": "Finding",
+          "detail": "Analysis after records are obtained",
+          "status": "Silence or a partial return is not proof of wrongdoing."
+        }
+      ],
+      "authority": "The custodian holding the relevant record; the requester approves scope and any cost; legal disputes require the appropriate formal process.",
+      "recordsNeeded": [
+        "Actual request acknowledgement and response",
+        "Current custodian fee and access policy",
+        "The specific authorizing, contracting, payment and delivery documents"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-011",
+      "money": [
+        {
+          "stage": "Historical estimate",
+          "detail": "Damage figures in historical sources",
+          "status": "Not converted to present dollars or treated as an audited total here."
+        },
+        {
+          "stage": "Modern investment",
+          "detail": "Current mitigation and maintenance",
+          "status": "Requires its own authority, design and budget records."
+        },
+        {
+          "stage": "Outcome",
+          "detail": "Present resilience",
+          "status": "Cannot be inferred from an archival photograph."
+        }
+      ],
+      "authority": "CSU Pueblo University Archives and Special Collections for the collection; relevant present-day authorities for modern flood and infrastructure determinations.",
+      "recordsNeeded": [
+        "Item-level catalogue and reproduction permission",
+        "Contemporary corroborating records",
+        "Modern flood and infrastructure evidence for any current claim"
+      ]
+    },
+    {
+      "reportId": "QP-QIFY-2026-012",
+      "money": [
+        {
+          "stage": "Listed sources",
+          "detail": "Four agenda amounts sum to $2,058,277.00",
+          "status": "Arithmetic of proposals, not cash received."
+        },
+        {
+          "stage": "Listed contract",
+          "detail": "$1,658,277.00",
+          "status": "Agenda item; execution and payments not established."
+        },
+        {
+          "stage": "Contingency",
+          "detail": "$400,000.00",
+          "status": "Allowance, not an incurred expense."
+        },
+        {
+          "stage": "Reimbursement",
+          "detail": "Separate City–PURA instrument in N13",
+          "status": "Amount, eligibility and repayment terms not established by this agenda."
+        }
+      ],
+      "authority": "City Council for the listed ordinance process; City Purchasing for the listed contract execution role; City Finance for account reconciliation; PURA for its separate agreement and Board authority.",
+      "recordsNeeded": [
+        "Final ordinance and recorded vote",
+        "Executed N12 contract and N13 reimbursement agreement",
+        "Payment, contingency and construction acceptance records"
+      ]
+    },
+    {
+      "reportId": "QP-20261114-COUNTY-BUDGET-2027",
+      "money": [
+        {
+          "stage": "2026 comparison",
+          "detail": "$255.83M total budget",
+          "status": "Not actuals"
+        },
+        {
+          "stage": "2027 proposed",
+          "detail": "$217.28M before recommended General Fund reductions",
+          "status": "Not adopted"
+        },
+        {
+          "stage": "Paid",
+          "detail": "Actual expenditure not established",
+          "status": "Needs financial records"
+        }
+      ],
+      "authority": "Board of County Commissioners decides County budget; Budget and Finance maintains the posted documents.",
+      "recordsNeeded": [
+        "Final adoption, amendments, actual receipts and disbursements not established.",
+        "Whether savings will be realized and what service changes will occur is not established.",
+        "The full detailed budget book and every later amendment were not reread in this review."
+      ]
+    },
+    {
+      "reportId": "QP-20261114-FOOD-ASSISTANCE",
+      "money": [
+        {
+          "stage": "Eligibility",
+          "detail": "TEFAP and Everyday Eats food is described as no cost to eligible households.",
+          "status": "Published program guidance"
+        },
+        {
+          "stage": "Benefit",
+          "detail": "SNAP is a separate EBT program.",
+          "status": "Individual allotment not determined"
+        }
+      ],
+      "authority": "Local food providers, school nutrition programs, senior services, Pueblo County and regional referral networks each have distinct responsibilities.",
+      "recordsNeeded": [
+        "Individual eligibility, live stock, today’s actual hours, transport accommodations, current wait times and provider-specific capacity require direct confirmation.",
+        "Current complete funding, payments, locally measured outcomes and unduplicated household counts were not reconciled.",
+        "The directory is not exhaustive; rural, D70, college, faith and informal providers require continued expansion and verification."
+      ]
+    },
+    {
+      "reportId": "QP-20261114-D60-PRESCHOOL-2026",
+      "money": [
+        {
+          "stage": "Program",
+          "detail": "Four-year-old families can apply for up to 15 state-funded weekly hours; qualifying factors may support more.",
+          "status": "Published guidance; no personal determination"
+        },
+        {
+          "stage": "Household cost",
+          "detail": "Additional childcare, transport and work costs vary.",
+          "status": "Not quantified"
+        }
+      ],
+      "authority": "Colorado Universal Preschool processes the state application; District 60 Early Childhood handles district enrollment and direct placement.",
+      "recordsNeeded": [
+        "Current seat availability, exact hours at a particular site and personal eligibility are not verified.",
+        "The cause of the afternoon schedule discrepancy and actual delivered instruction hours are unknown.",
+        "2027–28 enrollment rules have not been reviewed."
+      ]
+    },
+    {
+      "reportId": "QP-20261114-ASPEN-RECOVERY-COSTS",
+      "money": [
+        {
+          "stage": "Identified costs",
+          "detail": "$321,833.63 direct County cost in September 8 financial detail.",
+          "status": "Published, not audited current total"
+        },
+        {
+          "stage": "Requested grant",
+          "detail": "$500,000 pending MOU/invoicing",
+          "status": "Not received"
+        },
+        {
+          "stage": "Reconciliation",
+          "detail": "Deductibles, fuel and other expenses still being reconciled in the source.",
+          "status": "Final totals unknown"
+        }
+      ],
+      "authority": "Pueblo County and its partners report assistance; state resources and grant funding have separate accounting and authorities.",
+      "recordsNeeded": [
+        "November current cost, grant receipt, actual households still displaced and final reimbursements not established.",
+        "No current fire containment, evacuation, road or hazard information verified by this report.",
+        "The overlap and precise accounting scope of every cost category is not reconciled."
+      ]
+    }
+  ],
+  "openGates": [
+    "Fresh source verification",
+    "24 unresearched dates",
+    "Officeholder effective dates",
+    "Resource availability",
+    "Simulation execution evidence",
+    "FFF authoritative specification",
+    "January baseline"
+  ]
+}

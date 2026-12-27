@@ -1,0 +1,311 @@
+{
+  "schema": "qp.reviewed-evidence-amendment.v1",
+  "asOf": "2026-12-08",
+  "status": "READY_FOR_EDITORIAL_REVIEW_NOT_PUBLISHED",
+  "claims": [
+    {
+      "id": "county-fy27-preliminary",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://county.pueblo.org/sites/default/files/2026-10/Final%20Pueblo%20County%202027%20Preliminary%20Budget%20Book--2.pdf#page=22",
+      "values": {
+        "revenueAndOther": 122666601,
+        "baseExpenditures": 131213309,
+        "reportedShortfall": 8546709,
+        "reductions": 9811472,
+        "proposedExpenditures": 121401837,
+        "reportedSurplus": 1264763
+      },
+      "boundary": "Preliminary not adopted; one-dollar discrepancy; annual surplus not ending reserves",
+      "affected": [
+        "county budget",
+        "sheriff",
+        "financial models"
+      ]
+    },
+    {
+      "id": "county-budget-basis",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://county.pueblo.org/sites/default/files/2026-10/Final%20Pueblo%20County%202027%20Preliminary%20Budget%20Book--2.pdf#page=13",
+      "finding": "2025 recorded results unaudited; 2027 detailed accounts before reductions; pending is not zero; transfers not new revenue",
+      "affected": [
+        "financial research"
+      ]
+    },
+    {
+      "id": "sheriff-union",
+      "class": "REPORTED_CLAIM",
+      "source": "https://krdo.com/news/2026/12/03/pueblo-county-budget-public-comment/",
+      "finding": "Union reports 22 active patrol and detention positions eliminated and proposes $1.775m temporary concessions; Sheriff reports $4.9m reduction target and earlier 58 vacancies eliminated",
+      "affected": [
+        "sheriff",
+        "county budget",
+        "workforce"
+      ]
+    },
+    {
+      "id": "sheriff-scope",
+      "class": "REPORTED_CLAIM",
+      "source": "https://gooddaypueblo.com/co/pueblo/news/2026-12-05/county-budget-cuts",
+      "finding": "Sheriff reported 58 occupied and 58 previously vacant positions; do not add union count",
+      "affected": [
+        "sheriff"
+      ]
+    },
+    {
+      "id": "d70-sro",
+      "class": "REPORTED_CLAIM",
+      "source": "https://krdo.com/news/2026/12/07/pueblo-school-district-70-loses-half-of-school-resource-officer-positions-amid-county-budget-cuts/",
+      "finding": "District statement says three high schools retain officers; district funds salaries and additional coverage stipends",
+      "affected": [
+        "education",
+        "child impacts",
+        "county budget"
+      ]
+    },
+    {
+      "id": "jail-interest",
+      "class": "REPORTED_CLAIM",
+      "source": "https://puebloledger.com/government-watch/pueblo-county-jail-budget-interest-2027/",
+      "finding": "$5,909,025 preliminary 2027 interest on 2022A financing, account 474021; not total jail cost",
+      "affected": [
+        "debt",
+        "jail"
+      ]
+    },
+    {
+      "id": "rail-meeting",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://www.frprdistrict.com/board-meetings",
+      "finding": "December 7 board meeting notice recovered; final action not established",
+      "affected": [
+        "rail",
+        "tax"
+      ]
+    },
+    {
+      "id": "d70-staffing-delta",
+      "class": "REPORTED_CLAIM",
+      "source": "https://krdo.com/news/2026/12/07/pueblo-school-district-70-loses-half-of-school-resource-officer-positions-amid-county-budget-cuts/",
+      "values": {
+        "previous": 6,
+        "revised": 3,
+        "reductionPercent": 50
+      },
+      "boundary": "Position count not safety outcome; signed agreement pending",
+      "affected": [
+        "education",
+        "child impacts",
+        "county budget"
+      ]
+    },
+    {
+      "id": "sheriff-obligations",
+      "class": "REPORTED_CLAIM",
+      "source": "https://krdo.com/news/2026/12/04/pueblo-sheriff-layoffs-police-hiring/",
+      "values": {
+        "medical": 6000000,
+        "food": 1300000,
+        "cameras": 1200000,
+        "total": 8500000
+      },
+      "boundary": "Sheriff statement; contract and statutory reconciliation pending",
+      "affected": [
+        "sheriff",
+        "jail",
+        "county budget"
+      ]
+    },
+    {
+      "id": "union-alternative",
+      "class": "REPORTED_CLAIM",
+      "source": "https://www.kktv.com/news/pueblo-county-police-union-offers-1-775m-in-concessions-to-save-22-deputy-jobs",
+      "values": {
+        "concessions": 1775000,
+        "remainingShortfall": 1480000
+      },
+      "boundary": "Proposal not accepted or realized savings",
+      "affected": [
+        "sheriff",
+        "county budget"
+      ]
+    },
+    {
+      "id": "rail-ballot-authority",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://content.leg.colorado.gov/sites/default/files/2026-bluebook-english-accessible_1.pdf#page=100",
+      "values": {
+        "taxPercent": 0.333,
+        "annualRevenueStated": 295000000,
+        "debtAuthorization": 580000000,
+        "repaymentCost": 785000000
+      },
+      "boundary": "Ballot text not actual collections or issued debt; implementation date unresolved",
+      "affected": [
+        "rail",
+        "tax",
+        "debt"
+      ]
+    },
+    {
+      "id": "rail-competing-interpretations",
+      "class": "DISPUTED",
+      "source": "https://www.cbsnews.com/colorado/news/tax-collection-colorado-connector-train-voters/?intcid=CNR-02-0623",
+      "finding": "District defends January date as legally permissible and July as budgeting assumption; watchdog disputes legality. Signed resolution and controlling law not retrieved.",
+      "affected": [
+        "rail",
+        "tax",
+        "authority"
+      ]
+    },
+    {
+      "id": "ltss-november-policy-package",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://content.leg.colorado.gov/sites/default/files/Final%20LTSS%20November%20Commission%20Fact%20Sheet.pdf#page=8",
+      "values": {
+        "policies": [
+          [
+            "homemaker",
+            14400000
+          ],
+          [
+            "family-caregiver",
+            53500000
+          ],
+          [
+            "personal-care",
+            9300000
+          ],
+          [
+            "accompaniment",
+            11700000
+          ],
+          [
+            "protective-oversight",
+            15600000
+          ],
+          [
+            "meals",
+            2000000
+          ],
+          [
+            "evv",
+            12000000
+          ]
+        ],
+        "total": 118500000
+      },
+      "boundary": "Projected statewide annual General Fund savings, most FY2028-29, EVV FY2029-30; sum not reconciled for interactions; EVV combines claims edits and exemption removal",
+      "affected": [
+        "healthcare",
+        "caregivers",
+        "children",
+        "state budget"
+      ],
+      "checked": "2026-12-08"
+    },
+    {
+      "id": "evv-memo-supersession",
+      "class": "FACT_FROM_PRIMARY_SOURCE",
+      "source": "https://hcpf.colorado.gov/sites/hcpf/files/HCPF%20OM%2025-068%20Temporary%20Pause%20of%20the%20Provider%20Portal%20EVV%20Exemption%20Process%20for%20Live-in%20Caregivers.pdf#page=1",
+      "finding": "OM 25-068 supersedes OM 25-008; pauses portal exemption process, not exemption elimination",
+      "effective": "2025-11-05",
+      "checked": "2026-12-08",
+      "affected": [
+        "healthcare",
+        "caregivers"
+      ]
+    },
+    {
+      "id": "falcon-dec14-hearing",
+      "class": "REPORTED_CLAIM",
+      "source": "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-245398",
+      "finding": "Reproduced City Clerk notice schedules final MOU consideration December 14 at 17:30; official agenda and signed action pending",
+      "decisionAt": "2026-12-14",
+      "checked": "2026-12-08",
+      "affected": [
+        "economic development",
+        "land",
+        "incentives"
+      ]
+    },
+    {
+      "id": "falcon-land-option",
+      "class": "REPORTED_CLAIM",
+      "source": "https://coloradorecord.org/pueblo/development/project-falcon-option-to-purchase",
+      "finding": "Reported October 26 unanimous option approval for approximately 297 acres; option not completed purchase or binding incentive package",
+      "checked": "2026-12-08",
+      "affected": [
+        "economic development",
+        "land"
+      ]
+    }
+  ],
+  "nextGates": [
+    "December 10 county hearing and adopted budget",
+    "signed D70 agreement",
+    "staffing reconciliation",
+    "rail signed board action"
+  ],
+  "publicationBoundary": "No claims of final adoption, net savings or safety outcomes; existing production unchanged",
+  "calculations": {
+    "classification": "CONDITIONAL_ARITHMETIC_NOT_FORECAST",
+    "county": {
+      "scenarios": [
+        {
+          "fractionOfProposedReductions": 0,
+          "expenditures": 131213309,
+          "balance": -8546708
+        },
+        {
+          "fractionOfProposedReductions": 0.25,
+          "expenditures": 128760441,
+          "balance": -6093840
+        },
+        {
+          "fractionOfProposedReductions": 0.5,
+          "expenditures": 126307573,
+          "balance": -3640972
+        },
+        {
+          "fractionOfProposedReductions": 0.75,
+          "expenditures": 123854705,
+          "balance": -1188104
+        },
+        {
+          "fractionOfProposedReductions": 1,
+          "expenditures": 121401837,
+          "balance": 1264764
+        }
+      ],
+      "breakEvenFraction": 0.8710933486840711,
+      "reportedArithmeticDifference": 1
+    },
+    "school": {
+      "previous": 6,
+      "revised": 3,
+      "change": -3,
+      "percent": -50
+    },
+    "rail": {
+      "assumedAnnualTaxBaseRevenue": 288000000,
+      "months": [
+        6,
+        12
+      ],
+      "illustrativeRevenue": [
+        144000000,
+        288000000
+      ],
+      "boundary": "Uniform monthly receipts assumption; no seasonality or actual collection data"
+    },
+    "sheriff": {
+      "reportedObligationsTotal": 8500000,
+      "boundary": "Reported categories not audited; no inference of avoidable spending"
+    }
+  },
+  "dependencies": {
+    "canonicalReport": "QP-20261114-COUNTY-BUDGET-2027",
+    "publicCompendium": "/v2/research/master-compendium-2026-12-08.html",
+    "state": "REVIEW_REQUIRED_BEFORE_CANONICAL_AMENDMENT"
+  }
+}

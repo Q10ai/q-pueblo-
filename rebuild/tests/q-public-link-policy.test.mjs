@@ -13,3 +13,8 @@ test('QLINK removes blocked anchors, preserves visible evidence and safe local n
  const p=projectLinks('<a href="https://github.com/example">Historical label</a><a href="/v2/library.html">Read</a><a href="https://example.org/">Source</a>');
  assert.equal(p.totals.withheld,1);assert.match(p.html,/aria-disabled="true"[^>]*>Historical label/);assert(!p.html.includes('href="https://github.com/example"'));assert.match(p.html,/href="\/v2\/library.html"/);assert.match(p.html,/referrerpolicy="no-referrer"/);assert.equal(projectLinks(p.html).totals.withheld,0);
 });
+
+test('Big Q education crosslinks allow only the two verified literal public URLs',()=>{
+ for(const p of ['learn/','trust/'])assert.equal(classify('https://q10asi.com/'+p).status,'allow');
+ for(const u of ['https://q10asi.com/learn/?q=example','https://q10asi.com/learn/#x','https://q10asi.com:8443/learn/','https://preview.q10asi.com/learn/','https://q10asi.com/api/status'])assert.equal(classify(u).status,'block',u);
+});
