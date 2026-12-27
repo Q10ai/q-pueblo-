@@ -52,14 +52,24 @@ export function renderPaperPdf(p){
  add('Text edition of existing Q Pueblo research. Original dates and caveats apply; this is not a new audit, live finding, or interactive simulation. Direction arrows may be represented by equivalent text; the online edition preserves original symbols.');
  add('Source text SHA-256: '+digest(p.text),'body');
  add('');
- add(p.text);
- add('');
- add('Registered original sources','title');
- if(!p.sources?.length)add('No independent source links were registered for this preserved edition; do not treat it as verified evidence.');
- for(const [i,s] of (p.sources||[]).entries()){
-  add((i+1)+'. '+s.title,'label');
-  if(policy.classify(s.url).status==='block'){add('Destination withheld under public link policy. Consult the original reading.');continue;}
-  const url=https(s.url);add(url,'body',url);
+ const hasCanonicalBibliography=p.id==='paper:human-creativity-ai-2026-12-21'&&p.sources.every(s=>p.text.includes(s.id+' — ')&&p.text.includes(s.url));
+ if(hasCanonicalBibliography){
+  for(const line of p.text.split('\n')){
+   const source=p.sources.find(s=>line.startsWith(s.id+' — ')&&line.endsWith(s.url));
+   if(source&&policy.classify(source.url).status!=='block'){
+    add(line.slice(0,-source.url.length).trim());add(source.url,'body',https(source.url));
+   }else add(line);
+  }
+ }else{
+  add(p.text);
+  add('');
+  add('Registered original sources','title');
+  if(!p.sources?.length)add('No independent source links were registered for this preserved edition; do not treat it as verified evidence.');
+  for(const [i,s] of (p.sources||[]).entries()){
+   add((i+1)+'. '+s.title,'label');
+   if(policy.classify(s.url).status==='block'){add('Destination withheld under public link policy. Consult the original reading.');continue;}
+   const url=https(s.url);add(url,'body',url);
+  }
  }
  add('');
  add('Online corrections and updated editions: '+pageURL,'body',pageURL);

@@ -42,10 +42,10 @@ export function plan(p,{replace=null,batch=null,change='',accepted={},limit=1000
  const retained=s=>{const r=accepted[s.id];return r&&r.asset===s.asset&&(/^[a-f0-9]{64}$/.test(r.sha256||'')||(r.themeHash===hash(p.theme)&&r.sceneHash===hash(s.composition)));};
  const selected=batch?batchIds.map(id=>{const slot=p.slots.find(s=>s.id===id);requireThat(slot,'Unknown batch slot: '+id);return slot;}).filter(s=>force||!retained(s)):replace?[resolveSlot(p,replace)]:p.slots.filter(s=>force||!retained(s));
  return selected.slice(0,limit).map(s=>{
- const prompt=[p.theme,'Single original square editorial illustration. Focal subject: '+s.composition,
- 'Keep the focal object and framing distinct from every other scene. No text, logos, borders, collage or reused composition. Leave lower edge available for accessible HTML caption.',
- ...(p.id==='qpueblo'?['Subject must be recognizable at tile size. Use Pueblo city or county references only for local scenes; no substitute county landmarks.']:[]),
- s.referenceVerified?'Use verified reference for named place.':'Concept illustration only, do not claim documentary accuracy.',replace&&change?'Requested change: '+change:''].filter(Boolean).join('\n');
+ const prompt=[p.theme,'Square editorial illustration. Subject: '+s.composition,
+ 'Distinct object and framing. No text, logos, borders, collage or reused scene. Leave lower edge for HTML caption.',
+ ...(p.id==='qpueblo'?['Subject must be recognizable at tile size. Local scenes: Pueblo city/county references; no substitute county landmarks.']:[]),
+ s.referenceVerified?'Use verified reference for named place.':'Concept art, not documentary.',replace&&change?'Requested change: '+change:''].filter(Boolean).join('\n');
  requireThat(prompt.length<=1000,'Prompt exceeds adapter limit: '+s.id);
  return {id:s.id,motif:s.motif,asset:s.asset,prompt,themeHash:hash(p.theme),sceneHash:hash(s.composition),jobHash:hash(JSON.stringify([p.id,s.id,prompt])),status:'planned'};
  });
