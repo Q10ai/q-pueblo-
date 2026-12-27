@@ -237,6 +237,11 @@
       "id": "S16",
       "title": "PuebloPlex marketing lead",
       "url": "https://puebloplex.com/faq/"
+    },
+    {
+      "id": "S20",
+      "title": "Official Pueblo County December 17 motion record: items 5a, 4a and 3a",
+      "url": "https://pueblococo.portal.civicclerk.com/event/10731/overview"
     }
   ],
   "release_blockers": [
@@ -244,5 +249,52 @@
     "historical leads require refresh",
     "existing gate package bytes not available in core intake",
     "no full build or deployment test"
+  ],
+  "amendments": [
+    {
+      "id": "TA-26-2-2026-12-17",
+      "event_date": "2026-12-17",
+      "checked_date": "2026-12-27",
+      "source": "S20",
+      "record_type": "official_motion_vote",
+      "votes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+      },
+      "motion_status": "passed",
+      "project_approval": null,
+      "signed_text": null,
+      "effective_date": null,
+      "limitations": "Rulemaking vote, not individual Ecoasis permit or project outcome; signed/amended text not verified."
+    },
+    {
+      "id": "CRA-2026-12-17",
+      "event_date": "2026-12-17",
+      "checked_date": "2026-12-27",
+      "source": "S20",
+      "record_type": "official_motion_vote",
+      "votes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+      },
+      "motion_status": "passed",
+      "signed_text": null
+    },
+    {
+      "id": "PECC-2026-12-17",
+      "event_date": "2026-12-17",
+      "checked_date": "2026-12-27",
+      "source": "S20",
+      "record_type": "official_motion_vote",
+      "votes": {
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+      },
+      "motion_status": "passed",
+      "signed_text": null
+    }
   ]
 }
