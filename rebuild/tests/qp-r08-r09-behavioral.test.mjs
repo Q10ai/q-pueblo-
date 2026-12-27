@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const root=new URL('../../public/',import.meta.url);
+const read=p=>fs.readFileSync(new URL(p,root),'utf8');
+const routes=['v2/research/transportation-barriers-2026-12-27.html','v2/research/healthcare-disability-access-2026-12-27.html'];
+const [a,b]=routes.map(read);
+test('dated medical ride boundary and official help',()=>{assert.match(a,/through December 31, 2026/);assert.match(a,/on or after January 1, 2027/);assert.match(a,/855-489-4999/);assert.match(a,/two business days/);assert.match(a,/911/);assert.match(a,/existing local transportation arrangements/);});
+test('original fare conflict retained and service distinction',()=>{assert.match(a,/\$2\.50/);assert.match(a,/\$2\.20/);assert.match(a,/Historical conflict/);assert.match(a,/719-553-2727/);assert.match(a,/broker coordinating rides is distinct/);});
+test('illustrative flow denominator and no local estimates',()=>{assert.equal(70/80,.875);assert.equal((60/70*100).toFixed(1),'85.7');assert.match(a,/No figures in this scenario describe Pueblo/);assert.match(b,/constructed example/);assert.match(b,/not be described as the remaining 50 having been denied/);});
+test('case management chronology and corrective action not closure',()=>{assert.match(b,/March 1, 2024/);assert.match(b,/July 29, 2026/);assert.match(b,/not an independent confirmation/);assert.match(b,/Do not infer misconduct/);});
+test('official help and privacy boundary',()=>{assert.match(b,/719-543-8711/);assert.match(b,/719-546-1271/);assert.match(b,/719-601-9991/);assert.match(b,/Do not send personal medical records/);assert.match(a,/Do not send your Medicaid ID/);for(const p of [a,b])assert.match(p,/regional-service-continuity-2026-12-01\.html/);});
+test('index, canonical source links and rendered public pages',()=>{let h=read('v2/community-resources.html'),s=read('sitemap.xml'),i=JSON.parse(read('v2/library-index.v1.json')),m=JSON.parse(read('v2/publication-build.v1.json'));assert.ok(i.documents.length>=643);assert.equal(new Set(i.documents.map(d=>d.id)).size,i.documents.length);assert.equal([...h.matchAll(/id="qp-r\d\d"/g)].length,20);for(const p of routes){assert.equal(i.documents.filter(d=>d.id==='route:'+p).length,1);assert(h.includes('href="/'+p+'"'));assert.equal(s.split(p).length,2);assert.equal(m.generatedFiles.find(d=>d.file===p).sha256,crypto.createHash('sha256').update(read(p)).digest('hex'));assert.match(read(p),/<details><summary>Research abstract/);}});
