@@ -10,6 +10,13 @@ function reveal(){
  if(changed)requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));
 }
 window.addEventListener("hashchange",reveal);
+// Open these two T.A.C.O. destinations even when the same fragment is selected twice.
+document.addEventListener("click",event=>{
+ const link=event.target.closest?.('a[href="#this-week"],a[href="#qp-home-help"]');
+ if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const target=document.getElementById(link.getAttribute("href").slice(1));
+ if(target?.tagName==="DETAILS")target.open=true;
+});
 reveal();
 })();
 
