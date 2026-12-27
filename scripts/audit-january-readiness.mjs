@@ -55,16 +55,24 @@ for(const abs of walk(root)){
   if(/^(?:drive|docs)\.google\.com$|(?:^|\.)sharepoint\.com$|^(?:forms\.gle|bit\.ly|tinyurl\.com|t\.co)$/.test(host))record(route,'sharing-or-redirect-permission-review','P0');
  }
 }
-const guide=path.join(root,'v2/community-stories.html'),coverage=[];
-const expected={help:['community-resources'],children:['children-families'],health:['people-pets-wellbeing'],living:['housing'],economy:['economy'],money:['money'],growth:['where-pueblo-is-going'],safety:['safety'],culture:['history'],ai:['ai']};
-if(fs.existsSync(guide)){
- const html=fs.readFileSync(guide,'utf8');
- for(const [id,terms] of Object.entries(expected)){
-  const escaped=id.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&'),body=html.match(new RegExp('<section id="'+escaped+'"[^>]*>[\\s\\S]*?<\\/section>'))?.[0]||'';
-  const hrefs=[...body.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-  coverage.push({subject:id,sectionPresent:!!body,linkCount:hrefs.length,expectedRouteCue:terms.some(t=>hrefs.some(h=>h.includes(t))),meaningfulCoverage:'EDITOR_REVIEW_REQUIRED'});
+// The current public subject registry is authoritative; do not treat a retired
+// community-stories route as the only coverage source. Check every registered guide.
+const registry=path.join(root,'v2/subjects.v1.json'),coverage=[];
+if(fs.existsSync(registry)){
+ const subjects=JSON.parse(fs.readFileSync(registry,'utf8')).subjects;
+ assert(Array.isArray(subjects)&&subjects.length,'Missing public subjects');
+ const seen=new Set();
+ for(const subject of subjects){
+  const id=subject.id;
+  assert(typeof id==='string'&&/^[a-z0-9-]+$/.test(id)&&!seen.has(id),'Invalid or duplicate subject ID');seen.add(id);
+  const route='v2/read/subject-'+id+'.html',target=path.join(root,route),present=fs.existsSync(target);
+  const body=present?fs.readFileSync(target,'utf8'):'';
+  const main=body.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0]||'';
+  const hrefs=[...main.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+  coverage.push({subject:id,route,sectionPresent:!!main,linkCount:hrefs.length,meaningfulCoverage:'EDITOR_REVIEW_REQUIRED'});
+  if(!present||!main)record(route,'missing-subject-reading-or-main','P1');
  }
-}else record('v2/community-stories.html','missing-community-guide','P1');
+}else record('v2/subjects.v1.json','missing-subject-registry','P1');
 const report={schema:'qp.january-readiness-triage.v1',sourceRevision:manifest.commit,checkedAt:new Date().toISOString(),scope:'Exact staged files; report-only. Automated cues are not personal-data clearance, readability certification, independent factual review or security penetration testing.',counts:{files:inventory.length,binaryFiles:inventory.filter(x=>x.binaryReview).length,readingFiles:rows.length,findings:findings.length,priority0:findings.filter(x=>x.priority==='P0').length,priority1:findings.filter(x=>x.priority==='P1').length,externalHostPagePairs:sourceReview.size},findings,reading:rows,coverage,externalReview:[...sourceReview.values()],inventory};
 fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log('QP_JANUARY_READINESS '+JSON.stringify(report.counts));
