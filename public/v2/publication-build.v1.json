@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 635,
+  "searchEntries": 637,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "c252bbe4e1a77b028e4629a2fd7ea0900a96ab5206fad1ee58b8765bd3285a2a"
+      "sha256": "549e83dfe05e68db89aa90336478554c4ef48be920e1d28957d07ca1c94519bb"
     },
     {
       "file": "v2/library.html",
-      "sha256": "6742a976dd512092a127ccbe85db8483375145fe15efc23f6de1956ff80daac9"
+      "sha256": "61c13258cc18ffe80d4136a2c709e9dd0b7e37bc4598306de6cc53756ce2cb4a"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -156,7 +156,7 @@
     },
     {
       "file": "v2/community-resources.html",
-      "sha256": "0e99cc7d2c16fa5a90d30bcbb1bac37e658089c5f247923939dc00df0e72f2c3"
+      "sha256": "91d927ae0634c3d7c59f005f8ab0bb75f931ed3445ff2a0e852841e11b433a45"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
@@ -221,6 +221,14 @@
     {
       "file": "v2/research/employment-economic-mobility-2026-12-27.html",
       "sha256": "4f4387db111d2bcc6757ec656011d56c4a8b84cb4b27733fd02e4d90ad3a3ee3"
+    },
+    {
+      "file": "v2/research/homelessness-housing-affordability-2026-12-27.html",
+      "sha256": "eafd70a9f2b184e7648b059409f8eeaca00940fc4a8cf690807d35df561eedf1"
+    },
+    {
+      "file": "v2/research/food-insecurity-nutrition-2026-12-27.html",
+      "sha256": "5a6591d120341608f3fbd4b3a794c070c232de62cea58e1350211a438b9c0942"
     }
   ]
 }
