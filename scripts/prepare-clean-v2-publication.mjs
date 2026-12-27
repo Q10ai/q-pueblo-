@@ -668,6 +668,15 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
  const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(x=>x.collections?.includes('pages')).length;
  write('v2/library-index.v1.json',JSON.stringify(library)+'\n');
 }
+// December 27 primary-source amendment: keep existing historical research editions intact.
+{
+ const link='/v2/research/council-dec28-2026.html';
+ const card='<section id="dec27-agenda-primary-source" aria-label="December 27 primary-source update"><h2>December 27 evidence update: read the official Council packet</h2><p>The complete 524-page December 28 agenda was obtained and selected item pages checked. S1 contains the nonbinding Falcon MOU; the $28.2344 million known-component scenario includes conditional debt support, while infrastructure estimates and unpriced land remain separate. RISE is an application-only proposal and the two camera measures are individual permits. No December 28 vote, execution or payment is established.</p><p><a href="'+link+'">Read the corrected pre-meeting paper and exact official source</a></p></section>';
+ for(const route of ['project-falcon.html','v2/research/project-falcon-2026-12-08.html','v2/research/follow-dollar-2026-12-22.html','v2/kos/money.html','v2/kos/governance.html','v2/library.html']){
+  const page=read(route);if(!page.includes('</main>')||page.includes('id="dec27-agenda-primary-source"'))throw Error('December agenda source crosswalk '+route);
+  write(route,page.replace('</main>',card+'</main>'));
+ }
+}
 projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=>x.path),sourceCommit:sha,queue:JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'))});
 projectTacoHome({read,write});
 projectYearEndEvidence({read,write});
