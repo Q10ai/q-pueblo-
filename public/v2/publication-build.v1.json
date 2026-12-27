@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 637,
+  "searchEntries": 639,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "549e83dfe05e68db89aa90336478554c4ef48be920e1d28957d07ca1c94519bb"
+      "sha256": "ccd7cb804455c38aea42d128546fa2cba7cc4512bf473a9ffd834e0b710b0bcf"
     },
     {
       "file": "v2/library.html",
-      "sha256": "61c13258cc18ffe80d4136a2c709e9dd0b7e37bc4598306de6cc53756ce2cb4a"
+      "sha256": "a2aba6f0516657ddb01b7c4c34e1a1bd78f6a33a22c709f1e75eb00d5a746cdd"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -156,7 +156,7 @@
     },
     {
       "file": "v2/community-resources.html",
-      "sha256": "91d927ae0634c3d7c59f005f8ab0bb75f931ed3445ff2a0e852841e11b433a45"
+      "sha256": "785fe026d8016b68653acccb7c340c4790207742332dcb887a91469cf35778db"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
@@ -229,6 +229,14 @@
     {
       "file": "v2/research/food-insecurity-nutrition-2026-12-27.html",
       "sha256": "5a6591d120341608f3fbd4b3a794c070c232de62cea58e1350211a438b9c0942"
+    },
+    {
+      "file": "v2/research/substance-use-treatment-accessibility-2026-12-27.html",
+      "sha256": "e25b8feefa92ab03efa0d37034cd169b3771aa473d385dfd858ad171afb930cf"
+    },
+    {
+      "file": "v2/research/mental-health-infrastructure-2026-12-27.html",
+      "sha256": "4539c4e91ea22e74de52fc08c24eb044d8b873ba3bde728e1390e0f5a9e640e4"
     }
   ]
 }
