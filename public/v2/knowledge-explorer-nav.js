@@ -108,3 +108,76 @@ reveal();
  dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;body.replaceChildren()});
  window.addEventListener('beforeprint',()=>{if(dialog.open)dialog.close()});
 })();
+
+// Existing homepage controls in context-preserving T.A.C.O. flyouts; the original forms and listeners are reused.
+(()=>{
+ const toolbar=document.querySelector('.qp-front-flyouts');
+ const quick=document.querySelector('.ke-search-form');
+ const template=document.getElementById('qp-front-search-template');
+ if(!toolbar||!quick||!template||!('HTMLDialogElement' in window)||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+ const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+ const dialog=make('dialog','ke-sheet qp-front-dialog');dialog.setAttribute('aria-labelledby','qp-front-dialog-title');
+ const head=make('div','ke-sheet-header'),title=make('h2',null,'Explore Q Pueblo');title.id='qp-front-dialog-title';
+ const close=make('button','ke-sheet-close','Close');close.type='button';head.append(title,close);
+ const body=make('div','ke-sheet-scroll');dialog.append(head,body);document.body.append(dialog);
+ const names={search:'Search research',ask:'Ask Q Pueblo',prompt:'Prompt Builder'};
+ const ids={ask:'rrr',prompt:'q10-prompt-builder'};
+ let opener=null,original=null,placeholder=null,searchBox=null,searchReady=null;
+ const stash=make('div');stash.hidden=true;document.body.append(stash);
+ const restore=()=>{if(original&&placeholder){placeholder.replaceWith(original);original=null;placeholder=null;}if(searchBox&&body.contains(searchBox))stash.append(searchBox);body.replaceChildren();};
+ function loadScript(path){return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=path;script.onload=resolve;script.onerror=reject;document.head.append(script);});}
+ function searchInitialize(q){
+  if(!searchBox)searchBox=template.content.firstElementChild.cloneNode(true);
+  body.append(searchBox);
+  const input=searchBox.querySelector('#library-query');
+  input.value=q.slice(0,180);
+  const submit=searchBox.querySelector('button[type=submit]');input.disabled=true;submit.disabled=true;
+  if(!searchReady){
+   searchReady=(async()=>{
+    if(!window.QPLibrarySearch)await loadScript('/v2/library-search-core.js');
+    if(!window.QPAnswerDelivery)await loadScript('/v2/answer-delivery-core.js');
+    await loadScript('/v2/library.js');
+   })().catch(()=>{
+    const status=searchBox.querySelector('#library-status');
+    status.textContent='The in-page search could not load. Use the full research library or submit this form.';
+   });
+  }
+  searchReady.then(()=>{
+   input.disabled=false;submit.disabled=false;
+   if(dialog.open&&body.contains(searchBox)){
+    input.value=q.slice(0,180);
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+   }
+  });
+ }
+ function open(kind,link,q=''){
+  if(!names[kind]||dialog.open)return false;
+  const target=ids[kind]?document.getElementById(ids[kind]):null;
+  if(ids[kind]&&!target)return false;
+  if(kind==='search'&&!template.content.firstElementChild)return false;
+  opener=link;title.textContent=names[kind];
+  try{dialog.showModal();}catch{opener=null;return false;}
+  if(kind==='search')searchInitialize(q);
+  else{original=target;placeholder=document.createComment('Original public control returns here on close.');original.before(placeholder);body.append(original);}
+  body.scrollTop=0;close.focus();return true;
+ }
+ toolbar.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-qp-front-flyout]');
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(open(link.dataset.qpFrontFlyout,link,quick.querySelector('input').value.trim()))event.preventDefault();
+ });
+ quick.addEventListener('submit',event=>{
+  const input=quick.querySelector('input');if(!input.value.trim())return;
+  if(open('search',document.getElementById('qp-front-search-open'),input.value.trim()))event.preventDefault();
+ });
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{restore();if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;});
+ dialog.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!link)return;
+  const id=link.getAttribute('href').slice(1);
+  const target=document.getElementById(id);
+  if(target&&!dialog.contains(target))dialog.close();
+ });
+ window.addEventListener('beforeprint',()=>{if(dialog.open)dialog.close();});
+})();
