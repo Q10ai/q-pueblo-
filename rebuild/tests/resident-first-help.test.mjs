@@ -33,3 +33,15 @@ test('No client networking or persistence in help search; CSS provides low-width
  assert(!/fetch\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/.test(read(root+'community-resource-search.js')));
  assert(read(root+'community-help.css').includes('@media print'));assert(read(root+'community-help.css').includes('min-height:44px'));
 });
+test('Community conditions are reached from urgent help and media without presenting live incident claims',()=>{
+ const media=read(root+'media-library.html'),start=html.indexOf('id="community-status"'),stop=html.indexOf('id="research-and-money"');
+ assert(start>0&&stop>start);const s=html.slice(start,stop);
+ assert(html.indexOf('href="#community-status"')<html.indexOf('id="needs"'));
+ assert(media.includes('/v2/community-resources.html#community-status'));
+ for(const url of ['https://www.weather.gov/pub/','https://www.pueblosheriff.org/441/Emergency-Alerts','https://www.codot.gov/programs/dmo/faq','https://www.airnow.gov/','https://www.blackhillsenergy.com/outages','https://www.ready.gov/sites/default/files/2024-08/ready.gov_power-outage_info-sheet.pdf','https://sos.state.co.us/biz/BusinessEntityCriteria.do'])assert(s.includes(url),url);
+ assert(s.includes('Q Pueblo does not issue alerts or show live incidents'));
+ assert(s.includes('not confirmation that conditions are safe'));
+ assert(s.includes('not a confirmed restoration'));
+ assert(s.includes('not proof that a business is operating'));
+ assert(!/<form\b|<script\b|<iframe\b/.test(s));
+});
