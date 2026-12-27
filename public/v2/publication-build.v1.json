@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 631,
+  "searchEntries": 633,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "86a6c72898ecdd4cb3f732d4549f085a24890aea732ab765acbfd09b42ca73cc"
+      "sha256": "e17641b835872e140d5e1c5c136283febd00041c7f1a463f4fa223b241129d36"
     },
     {
       "file": "v2/library.html",
-      "sha256": "a23998ecae57959564a66804451517f0b63d6821ccceb3da5c6c8955bf21516d"
+      "sha256": "e95d81985fb7718eba382092a6d0fdb3e16c76c2d463e5f8ebdd47b02538e55d"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -156,7 +156,7 @@
     },
     {
       "file": "v2/community-resources.html",
-      "sha256": "8d3ee95ae36cd89d1d7414d515d567f0ea4ba6a840cd03f897d1dfa4eaa659c7"
+      "sha256": "15185ec892e7d87df79a1a52af5774ea67fe053fc89995dd76293eac911bcc2a"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
@@ -205,6 +205,14 @@
     {
       "file": "v2/research/community-resource-interoperability-2026-12-27.html",
       "sha256": "659676963eb2575278f0dd2f8b7058574c827d79c2264a10794a327fabba906c"
+    },
+    {
+      "file": "v2/research/nonprofit-financial-accountability-2026-12-27.html",
+      "sha256": "5272604faf962e63222dda7dbdedd3363cdd37ef03ac77993af00b953042560b"
+    },
+    {
+      "file": "v2/research/governance-institutional-responsibility-2026-12-27.html",
+      "sha256": "f2908c03aa04a261c7516cbc50387d239187ed64f26d4fad050012a7d6ff1a3e"
     }
   ]
 }
