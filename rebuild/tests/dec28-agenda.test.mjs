@@ -14,6 +14,11 @@ test('December 28 agenda preserves all 36 decisions as pending and separates bud
  assert.match(get('M10').proposal,/Obvio/);
  let p=JSON.parse(fs.readFileSync('public/v2/research-papers.v1.json','utf8')).papers.find(p=>p.id==='paper:council-dec28-2026');
  assert(p);assert.equal(p.text,fs.readFileSync('public/v2/research/council-dec28-2026.txt','utf8'));
- assert.equal(p.sources.length,45);
+ assert.equal(p.sources.length,46);
+ assert.equal(p.sources.filter(s=>s.url.includes("fileId%3D7497")).length,1);
+ assert.equal(new Set(p.sources.map(s=>s.url)).size,46);
+ assert.equal(x.packet.pages,524);
+ assert.equal(x.packet.sha256,"13959212c5497a6a7539931c426450a453d52de1c9df9fa6bffc45011b833061");
+ assert.deepEqual(get("S1").reviewed_packet_pages,[361,362,363,364,365,366,367,368]);
  assert(p.abstract.includes('do not establish passage'));
 });
