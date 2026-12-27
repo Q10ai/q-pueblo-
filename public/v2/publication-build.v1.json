@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 633,
+  "searchEntries": 635,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "e17641b835872e140d5e1c5c136283febd00041c7f1a463f4fa223b241129d36"
+      "sha256": "c252bbe4e1a77b028e4629a2fd7ea0900a96ab5206fad1ee58b8765bd3285a2a"
     },
     {
       "file": "v2/library.html",
-      "sha256": "e95d81985fb7718eba382092a6d0fdb3e16c76c2d463e5f8ebdd47b02538e55d"
+      "sha256": "6742a976dd512092a127ccbe85db8483375145fe15efc23f6de1956ff80daac9"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -156,7 +156,7 @@
     },
     {
       "file": "v2/community-resources.html",
-      "sha256": "15185ec892e7d87df79a1a52af5774ea67fe053fc89995dd76293eac911bcc2a"
+      "sha256": "0e99cc7d2c16fa5a90d30bcbb1bac37e658089c5f247923939dc00df0e72f2c3"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
@@ -213,6 +213,14 @@
     {
       "file": "v2/research/governance-institutional-responsibility-2026-12-27.html",
       "sha256": "f2908c03aa04a261c7516cbc50387d239187ed64f26d4fad050012a7d6ff1a3e"
+    },
+    {
+      "file": "v2/research/poverty-household-economic-insecurity-2026-12-27.html",
+      "sha256": "cc320a1b8e3d01994a142bccf9073f33da0182e6c5a22cabfcc17a2acd0597db"
+    },
+    {
+      "file": "v2/research/employment-economic-mobility-2026-12-27.html",
+      "sha256": "4f4387db111d2bcc6757ec656011d56c4a8b84cb4b27733fd02e4d90ad3a3ee3"
     }
   ]
 }
