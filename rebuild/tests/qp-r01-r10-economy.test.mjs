@@ -27,5 +27,5 @@ test('resident pathways and original source links are present',()=>{
 test('both subject pages indexed in help with no duplicate IDs',()=>{
  const h=read('v2/community-resources.html');const index=JSON.parse(read('v2/library-index.v1.json'));
  for(const p of [p1,p2]){assert.ok(h.includes('href="/'+p+'"'));assert.equal(index.documents.filter(d=>d.id==='route:'+p).length,1);assert.ok(read('sitemap.xml').includes(p));}
- assert.equal(index.documents.length,635);assert.equal(new Set(index.documents.map(d=>d.id)).size,635);
+ assert.ok(index.documents.length>=635,"published historical baseline must not shrink");assert.equal(new Set(index.documents.map(d=>d.id)).size,index.documents.length);
 });

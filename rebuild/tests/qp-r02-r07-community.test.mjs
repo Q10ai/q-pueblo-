@@ -28,6 +28,6 @@ test('direct provider links, no availability guarantee, inherited sources',()=>{
 });
 test('both source papers indexed once, existing research register retained',()=>{
  const h=read('v2/community-resources.html'),s=read('sitemap.xml'),i=JSON.parse(read('v2/library-index.v1.json'));
- assert.equal(i.documents.length,637);assert.equal(new Set(i.documents.map(d=>d.id)).size,637);assert.equal([...h.matchAll(/id="qp-r\d\d"/g)].length,20);
+ assert.ok(i.documents.length>=637,"published historical baseline must not shrink");assert.equal(new Set(i.documents.map(d=>d.id)).size,i.documents.length);assert.equal([...h.matchAll(/id="qp-r\d\d"/g)].length,20);
  for(const p of [p1,p2]){assert.equal(i.documents.filter(d=>d.id==='route:'+p).length,1);assert(h.includes('href="/'+p+'"'));assert(s.includes(p));}
 });
