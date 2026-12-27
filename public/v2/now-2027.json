@@ -1596,11 +1596,11 @@
       "category": "Water, roads and local finance",
       "jurisdiction": "Pueblo West Metropolitan District",
       "state": "MULTIPLE_PROJECT_STATES",
-      "stateLabel": "Projects approved · budget/rates under review",
-      "asOf": "2026-11-21",
+      "stateLabel": "Adopted district budget · separate rate and road decisions to verify",
+      "asOf": "2026-12-27",
       "effectiveAt": "2027",
       "decisionAt": null,
-      "reviewDue": "2026-12-15",
+      "reviewDue": "2027-01-07",
       "subjects": [
         "water",
         "infrastructure",
@@ -1609,10 +1609,10 @@
         "housing",
         "energy"
       ],
-      "title": "Pueblo West's 2027 water, wastewater and road decisions",
-      "lead": "The District approved specific infrastructure steps while still considering its proposed 2027 budget, funding alternatives, wastewater rate scenarios and road financing.",
+      "title": "Pueblo West's adopted 2027 budget, water rates and roads",
+      "lead": "The District has published its adopted 2027 budget: $87,324,980 in all-fund expenditure authority and $16,095,053 for the General Fund. Its budget message anticipates 5% water and 8% wastewater rate increases; the separate rate page still labels the 2027 schedule proposed, so verify the effective rate resolution before estimating a bill.",
       "whoDecides": "The Pueblo West Metropolitan District Board makes district decisions; some road funding choices involve Pueblo County and other statutory or voter authorities.",
-      "timeline": "The District's October 2 recap summarizes September 2026 Board actions, then schedules additional budget and financing discussions. Verify later formal actions before describing them as adopted.",
+      "timeline": "The October 2 recap records September actions. The official budget directory now lists the adopted 2027 budget, with the District Manager's message dated December 14. The separately posted 2027 rates page remains labeled proposed when checked December 27; the final rate resolution and implementation milestones require verification.",
       "sources": [
         {
           "publisher": "Pueblo West Metropolitan District",
@@ -1623,12 +1623,39 @@
           "publisher": "Pueblo West Metropolitan District",
           "title": "District homepage and current meetings",
           "url": "https://www.pueblowestmetro.us/"
+        },
+        {
+          "publisher": "Pueblo West Metropolitan District",
+          "title": "Official adopted 2027 budget directory (checked December 27)",
+          "url": "https://www.pueblowestmetro.us/548/Budget-and-Annual-Financial-Reports"
+        },
+        {
+          "publisher": "Pueblo West Metropolitan District",
+          "title": "Adopted 2027 budget, message and all-fund comparison (PDF pp. 3, 6–7)",
+          "url": "https://www.pueblowestmetro.us/DocumentCenter/View/10030/2027-Adopted-Budget?bidId=#page=3"
+        },
+        {
+          "publisher": "Pueblo West Metropolitan District",
+          "title": "Adopted General Fund schedule (PDF p. 36)",
+          "url": "https://www.pueblowestmetro.us/DocumentCenter/View/10030/2027-Adopted-Budget?bidId=#page=36"
+        },
+        {
+          "publisher": "Pueblo West Metropolitan District",
+          "title": "Water and sewer rate page, 2027 proposed schedule (checked December 27)",
+          "url": "https://www.pueblowestmetro.us/1639/Water-Sewer-Rates"
+        },
+        {
+          "publisher": "Pueblo West Metropolitan District",
+          "title": "Road funding transparency: intergovernmental reconciliation",
+          "url": "https://pueblowestmetro.us/1838/Pueblo-West-Road-Funding-Transparency"
         }
       ],
       "story": [
         "Pueblo West faces several interconnected decisions about services residents rely on every day. In its September 2026 Board recap, the Metropolitan District reported action on a water storage expansion and wastewater facility design work. These are distinct from later construction completion and measured improvements in service.",
         "District staff also presented a long-range financial view of water and wastewater infrastructure needs, while the Board asked for more information about financing alternatives, debt and potential wastewater rate scenarios. The same update discussed a preliminary 2027 District budget and continuing road-funding questions. The Board stated that no wastewater rate change was approved in that discussion.",
-        "For residents, the practical question is how planned infrastructure, district finances and household bills may interact over time. KOS must trace each proposed project to its responsible authority, funding stage, construction and maintenance risks, reliable service outcomes, and any adopted rates or agreements—without combining separate District, County and voter decisions into a single claim."
+        "For residents, the practical question is how planned infrastructure, district finances and household bills may interact over time. KOS must trace each proposed project to its responsible authority, funding stage, construction and maintenance risks, reliable service outcomes, and any adopted rates or agreements—without combining separate District, County and voter decisions into a single claim.",
+        "The adopted all-funds budget includes $87,324,980 of expenditure, compared with the $91,700,335 2026 budget, a $4,375,355 reduction in budgeted authority. Interfund transfers and use of fund balance appear in the all-fund totals; those amounts are not all new revenue or available cash. The adopted General Fund schedule projects $15,481,068 revenue and $16,095,053 expense, a $613,985 planned decrease in fund balance. These are budgeted amounts, not actual expenditure.",
+        "In the adopted budget message, the District expects water rates to increase 5% and wastewater rates 8% in 2027. It also expects less income from new utility connections. The separate official rate schedule is still titled proposed. A signed final rate resolution, effective date and customer class are necessary before applying a change to a bill. Road agreements and actual construction/service outcomes are separate."
       ],
       "impact": [
         [
@@ -1663,7 +1690,7 @@
         ]
       ],
       "follow": [
-        "Check the final adopted 2027 District budget and later board votes.",
+        "Trace the adopted 2027 budget to final signed rate resolution, County road agreements and actual expenditures.",
         "Distinguish approved water-storage contracts from future projects and completed assets.",
         "Trace wastewater funding scenarios and road intergovernmental agreements before estimating household effects."
       ],
@@ -1672,7 +1699,7 @@
         "Approval of design work is not proof that a facility is completed.",
         "A proposed financing or road agreement may change before final authorization."
       ],
-      "provenance": "October 2 official Pueblo West District summary of September 2026 Board actions; future budget/rate status must be refreshed.",
+      "provenance": "December 27 verification of adopted 2027 District budget directory and complete official PDF (151 pages; December 14 message, pages 3, 6–7 and 36); official rate page still labels 2027 schedule proposed. September Board recap and original road questions retained.",
       "identityClass": "EDITORIAL_WATCH_KEY_NOT_CANONICAL_ISSUE_ID",
       "relatedWatchKeys": [
         "county-budget-2027",
@@ -1719,15 +1746,17 @@
       "publicationPosition": "RELATED_INFRASTRUCTURE_AND_PUEBLO_WEST",
       "explanation": "Retained with all source links and LEAP research; linked to regional business attraction, energy and budget features.",
       "publicAnswer": {
-        "answer": "Pueblo West approved certain water-storage and wastewater-design steps while continuing to consider its 2027 budget and future rate options. The cited board update said no wastewater-rate increase was approved at that meeting.",
+        "answer": "The District has published its adopted 2027 budget: $87,324,980 in all-fund expenditure authority and $16,095,053 for the General Fund. Its budget message anticipates 5% water and 8% wastewater rate increases; the separate rate page still labels the 2027 schedule proposed, so verify the effective rate resolution before estimating a bill.",
         "facts": [
-          "The District reported water-storage expansion and wastewater design actions in its September board summary.",
-          "Financing scenarios and proposed rates were under discussion, separate from completed construction."
+          "The adopted budget specifies $87,324,980 district-wide expenditures, compared with $91,700,335 budgeted in 2026; figures include transfers and are not actual spending.",
+          "General Fund revenue is budgeted at $15,481,068 and expenses at $16,095,053; projected fund-balance decrease $613,985 (PDF p. 36).",
+          "The adopted budget message anticipates 5% water and 8% wastewater increases; the district's separate rates page still labels the 2027 schedule proposed.",
+          "September infrastructure design approvals do not prove completed work; road responsibility and financing remain distinct."
         ],
-        "impact": "Future decisions could affect water reliability, wastewater service, roads, and household costs.",
-        "unknown": "Final 2027 budgets, future rates, and completed-project results were not established in the cited board summary.",
-        "edition": "2026-11-21",
-        "sourceBasis": "PREVIOUSLY_PUBLISHED_SOURCES_NOT_LIVE_RECHECKED"
+        "impact": "District appropriations, utility tariffs, County road responsibilities and actual project outcomes affect residents in different ways.",
+        "unknown": "Signed final 2027 utility-rate resolution and effective customer charges, actual 2027 receipts/expenditures, road-funding reconciliations and completed project/service results remain to be verified.",
+        "edition": "2026-12-27",
+        "sourceBasis": "DATED_SOURCE_SYNTHESIS_REVIEW_CANDIDATE"
       }
     },
     {
