@@ -131,3 +131,22 @@
  #home .qp-featured-decisions li:first-child{grid-column:auto}
  }
 }
+
+/* Three lightweight T.A.C.O. flyout entrances; original search form is the no-script/quick path. */
+#home .qp-front-flyouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:1rem auto .4rem}
+#home .qp-front-flyouts>a{display:flex;align-items:center;gap:.55rem;padding:.55rem .7rem;border:1px solid #e0ad59;border-radius:.65rem;background:#31224c;color:#ffe3a1;text-decoration:none;min-width:0;min-height:50px;box-sizing:border-box}
+#home .qp-front-flyouts>a span{display:grid;gap:.12rem;min-width:0}
+#home .qp-front-flyouts>a strong{font-size:1rem;overflow-wrap:anywhere}
+#home .qp-front-flyouts>a small{font-size:.8rem;line-height:1.25;color:#e8dfef;overflow-wrap:anywhere}
+#home .qp-front-flyouts>a:focus-visible,#home .qp-front-flyouts>a:hover{outline:2px solid #ffe19b;outline-offset:2px}
+#home .qp-front-flyouts .ke-nav-art{width:2.35rem;height:2.35rem}
+#home .ke-front-search{margin-top:.7rem}
+#home .qp-front-dialog{width:min(48rem,96vw);max-width:96vw}
+#home .qp-front-dialog .qp-prompt-workbench,#home .qp-front-dialog .qp-rrr{max-width:100%;width:100%;margin:0;padding:0;border:0;box-sizing:border-box;min-width:0}
+#home .qp-front-dialog .ke-sheet-scroll{overscroll-behavior:contain}
+#home .qp-flyout-search-content form{display:grid;gap:.55rem}
+#home .qp-flyout-search-content form input,#home .qp-flyout-search-content form select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:560px){#home .qp-front-flyouts{gap:.35rem;margin-top:.6rem}#home .qp-front-flyouts>a{padding:.4rem .25rem;gap:.25rem;flex-direction:column;justify-content:center;text-align:center;min-height:60px}#home .qp-front-flyouts>a strong{font-size:.84rem}#home .qp-front-flyouts>a small{display:none}#home .qp-front-flyouts .ke-nav-art{width:1.65rem;height:1.65rem}#home .qp-front-dialog{width:100%;max-width:100%}}
+@media print{#home .qp-front-flyouts,#home .qp-front-dialog{display:none!important}}
+
+#home .qp-featured-decisions h3{display:flex;align-items:center;gap:.6rem}#home .qp-featured-decisions h3 img{flex:none;width:2.7rem;height:2.7rem}
