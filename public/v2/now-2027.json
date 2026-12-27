@@ -1,6 +1,6 @@
 {
   "schema": "qp.v2.2027-now.v1",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-24",
   "status": "MANUALLY_CURATED_SOURCE_BOUND",
   "scope": "Regional Pueblo macro-to-micro impact watch. Not an autonomous incident feed or an official alert service.",
   "ordering": "Editorial Top 10 for current regional relevance, not measured popularity. Consider potential human/service impact, decision urgency, breadth of affected Pueblo communities and availability of dated source records. Placement is editorial and subject to human review; it is not a quantified score.",
