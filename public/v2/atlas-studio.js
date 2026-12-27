@@ -82,8 +82,8 @@
   $('studio-empty-map').hidden=mode!=='local'||local.length>0;
   for(const b of presetButtons)b.setAttribute('aria-pressed',String(mode==='synthetic'&&activePreset===b.dataset.studioPreset));
   synthetic.setAttribute('display',mode==='synthetic'?'inline':'none');actual.setAttribute('display',mode==='local'?'inline':'none');
-  $('studio-mode-label').textContent=mode==='synthetic'?'FICTIONAL SCHEMATIC — NOT PUEBLO GEOGRAPHY':'LOCAL USER DATA — UNVERIFIED GEOMETRY';
-  svg.setAttribute('aria-label',mode==='synthetic'?'Illustrative layered map; no real geography':'User-supplied geometry in a shared approximate local projection; no basemap');
+  $('studio-mode-label').textContent=mode==='synthetic'?'FICTIONAL SCHEMATIC — NOT PUEBLO GEOGRAPHY':(local.some(l=>l.sourceRiver)?'USGS CATALOG POINTS'+(local.some(l=>!l.sourceRiver)?' + USER MAP FILES (UNVERIFIED)':'')+' — NO BASEMAP':'LOCAL USER DATA — UNVERIFIED GEOMETRY');
+  svg.setAttribute('aria-label',mode==='synthetic'?'Illustrative layered map; no real geography':'Map locations in an approximate shared regional view; no basemap');
   for(const [i,c] of controls.entries()){
    const g=$('studio-layer-'+c.dataset.studioLayer);
    g.setAttribute('display',c.checked?'inline':'none');g.setAttribute('opacity',$('studio-opacity-'+c.dataset.studioLayer).value/100);
@@ -156,7 +156,7 @@
    action('Remove',false,()=>{local.splice(i,1);});
    function describe(){
     const position='layer '+(i+1)+' · '+layer.name;
-    text.textContent=' Show '+position+' ('+layer.features.length+' features, '+layer.colorName+')';
+    text.textContent=' Show '+position+' ('+layer.features.length+' features, '+layer.colorName+')'+(layer.sourceRiver?' · USGS catalog: '+layer.sourceRiver:'');
     opacity.setAttribute('aria-label','Opacity for '+position);
     for(const button of row.querySelectorAll('button'))button.setAttribute('aria-label',button.textContent+' · '+position);
    }
@@ -189,6 +189,26 @@
  function choosePreset(id){if(!Object.hasOwn(presets,id))return;mode='synthetic';activePreset=id;$('studio-mode').value=mode;controls.forEach(c=>{c.checked=presets[id].includes(c.dataset.studioLayer);$('studio-opacity-'+c.dataset.studioLayer).value='80';});$('studio-effect').value=id==='compare'?'compare':'immersive';$('studio-stage').value='50';$('studio-preset-help').textContent=(id==='compare'?'Use the before-and-after slider in individual layer settings. ':presets[id].length+' layers shown. ')+'This is a fictional drawing, not Pueblo geography.';if(id==='compare')$('studio-synthetic-controls').querySelector('details').open=true;render();}
  for(const b of presetButtons)b.addEventListener('click',()=>choosePreset(b.dataset.studioPreset));
  $('studio-mode').addEventListener('change',()=>{mode=$('studio-mode').value;if(mode==='local'){activePreset=null;$('studio-import').open=true;}render();});
+ const waterButton=$('studio-pueblo-water');
+ if(waterButton)waterButton.addEventListener('click',()=>{
+  if(loading)return;
+  try{
+   const rows=Array.from(document.querySelectorAll('#water-sources [data-site][data-river][data-lon][data-lat]'));
+   const rivers=['Arkansas River','Fountain Creek'];
+   const missing=rivers.filter(r=>!local.some(layer=>layer.sourceRiver===r));
+   if(!missing.length){mode='local';activePreset=null;$('studio-mode').value=mode;$('studio-import').open=true;render();$('studio-local-status').textContent='Both Pueblo water layers are already on your map.';return;}
+   if(local.length+missing.length>4)throw Error('Make room for the water layers by removing one or more maps first.');
+   const free=palette.filter(color=>!local.some(layer=>layer.color===color));
+   const incoming=missing.map((river,i)=>{
+    const features=rows.filter(row=>row.dataset.river===river).map(row=>({type:'Feature',geometry:{type:'Point',coordinates:[Number(row.dataset.lon),Number(row.dataset.lat)]}}));
+    const g=geo({type:'FeatureCollection',features}),color=free[i],initial=river+' · USGS sites';
+    return {...g,initial,name:initial,visible:true,opacity:.8,color,colorName:['aqua','gold','purple','rose'][palette.indexOf(color)],sourceRiver:river};
+   });
+   const merged=[...local,...incoming];project(merged);local.splice(0,local.length,...merged);
+   mode='local';activePreset=null;$('studio-mode').value=mode;$('studio-data-options').open=true;$('studio-import').open=true;refreshLocal();render();
+   $('studio-local-status').textContent='Pueblo water locations added from the USGS catalog. Dates and sources are in Water history; no live readings or basemap.';
+  }catch(e){$('studio-local-status').textContent='Could not add water layers: '+e.message.slice(0,160);$('studio-import').open=true;}
+ });
  $('studio-files').addEventListener('change',async()=>{
   if(loading)return;loading=true;$('studio-files').disabled=true;
   try{

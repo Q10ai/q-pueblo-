@@ -26,7 +26,7 @@ test('external map providers are link-only, city-scoped and credential-free',()=
 test('atlas groups are complete, accessible, and linked from a standalone tile',()=>{
  const page=read('public/v2/maps.html'),meta=JSON.parse(read('public/v2/maps.v1.json')),home=read('public/v2/index.html'),js=read('public/v2/atlas-search.js');
  assert.equal(meta.atlas.groups.length,12);
- assert.equal(meta.atlas.groups.flatMap(g=>g.sources).length,62);
+ assert.equal(meta.atlas.groups.flatMap(g=>g.sources).length,70);
  assert.equal(new Set(meta.atlas.groups.map(g=>g.id)).size,12);
  for(const g of meta.atlas.groups){assert.ok(page.includes('id="atlas-'+g.id+'"'));assert.ok(page.includes('href="#atlas-'+g.id+'"'));for(const s of g.sources){const u=new URL(s.url);assert.equal(u.protocol,'https:');assert.equal(u.searchParams.has('key'),false);assert.ok(page.includes(s.url.replaceAll('&','&amp;')));assert.equal(s.access,'external-link-only');}}
  assert.ok(home.includes('aria-label="Regional Atlas"'));
