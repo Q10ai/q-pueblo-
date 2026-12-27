@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 629,
+  "searchEntries": 630,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "db507f5ec93a7bd28acd6e815730c6a86dbe5f66ae053cdffad8f3a0660602dd"
+      "sha256": "f5bc6366033b0ca67a339f5b633e35ef5792d7152992820b4b6284d55f97c49e"
     },
     {
       "file": "v2/library.html",
-      "sha256": "316bf24f22a77fbc9e2af8de69ae27fbf9b87a170cee0fb7d7bb2b621058c66a"
+      "sha256": "da73e790bbad15d694ed18cf4c5d08f04318fb9d06017bb46621625b43cd7d5d"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -156,7 +156,7 @@
     },
     {
       "file": "v2/community-resources.html",
-      "sha256": "10ee1dc59a80d74f03cd64c9151ce6255a2a7bcb40d6fa55a69a609567964224"
+      "sha256": "09c72f859007b5b695e7456c54809c3a8aebb353806b3f946dbeb2259ec4158e"
     },
     {
       "file": "v2/regional-pulse-2026-11-27.html",
@@ -197,6 +197,10 @@
     {
       "file": "v2/research/opioid-settlement-accountability-2026-12-26.html",
       "sha256": "37d883719ddcbf654e1290fd637a7057537c324a9c2a467e9f4ffb376e874a23"
+    },
+    {
+      "file": "v2/research/public-resource-accessibility-2026-12-26.html",
+      "sha256": "c8f05c033ac8c66cf77d7b0f7491139f3388e78591e1589d6ba1010fbd807c11"
     }
   ]
 }
