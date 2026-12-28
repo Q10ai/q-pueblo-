@@ -71,7 +71,7 @@ try{
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
  const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
  assert.equal(help.records.length,79);
- assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','behavioral211','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-housing','crossroads','dv-hotline','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','medidrive','mental-county','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','socohr','soup-kitchen','sure','wic','workforce']);
+ assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','acova','behavioral211','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-health','county-housing','crossroads','dv-hotline','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','mariposa','medidrive','mental-county','nemt-state','pchc','plentiful','poison-control','posada','pueblo-shelter','residential','snap','socohr','soup-kitchen','sure','veterans-crisis','victim','wic','workforce']);
  for(const id of help.sourceReview.reviewedRecords){const item=help.records.find(r=>r.id===id);assert.equal(item.directConfirmation,false);assert.equal(item.sourceReviewed,'2026-12-28');assert(item.priorPublishedAccess);}
  assert.equal(help.records.find(r=>r.id==='wic').phone,'719-583-4392');
  assert.equal(help.records.find(r=>r.id==='county-dhs').phone,'719-583-6160');
@@ -121,6 +121,10 @@ try{
   for(const tel of ['988','911','7195452746','211'])assert(await page.locator('#mental a[href="tel:'+tel+'"]').count()>0,'Mental health contact '+tel);
   for(const tel of ['988','911','7195466666','7192897149','211'])assert(await page.locator('#addiction a[href="tel:'+tel+'"]').count()>0,'Treatment and recovery contact '+tel);
   assert(await page.locator('#addiction a[href="https://www.211colorado.org/behavioral-health-resources/"]').count()>0,'Behavioral health fallback directory');
+  for(const [id,p] of [['medical','7195438711'],['medical','7195834380'],['medical','8002221222'],['safety','7195458195'],['safety','7195836434'],['safety','7195532460'],['safety','7195836030'],['veterans','988']])assert(await page.locator('#'+id+' a[href="tel:'+p+'"]').count()>0,'Scoped access path '+id+' '+p);
+  assert(await page.locator('#veterans a[href="https://www.veteranscrisisline.net/"]').count()>0);
+  assert(await page.locator('#medical a[href="https://www.pueblochc.org/becoming-a-patient/"]').count()>0);
+
   assert(await page.locator('#food a[href="https://www.pueblocounty.gov/human-services-department/emergency-food-assistance-program-tefap"]').count()>0,'County food program direct route');
 
 
@@ -624,3 +628,4 @@ try{
  await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
+
