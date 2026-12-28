@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+export const documentaryPlacements={
+  "civic-courthouse": [
+    "v2/kos/governance.html",
+    "court"
+  ],
+  "economic-downtown": [
+    "v2/kos/economy.html",
+    "downtown"
+  ],
+  "water-reservoir": [
+    "v2/kos/water.html",
+    "lake"
+  ],
+  "history-depot": [
+    "v2/kos/history.html",
+    "depot"
+  ],
+  "community-riverwalk": [
+    "v2/regional-pulse-2026-11-27.html",
+    "riverwalk"
+  ],
+  "atlas-riverwalk": [
+    "v2/maps.html",
+    "riverwalk"
+  ],
+  "water-infrastructure": [
+    "v2/maps.html",
+    "lake"
+  ]
+};
+export const photoMetadata={
+  "court": {
+    "title": "Dennis Maes Judicial Building",
+    "source": "https://commons.wikimedia.org/wiki/File:Dennis_Maes_Pueblo_Judicial_Building.JPG",
+    "author": "Jeffrey Beall",
+    "date": "2019-02-14",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "size": [
+      960,
+      551
+    ],
+    "public_sha256": "1e425839b253d9e62328823b05dc6cc635e38fa44fc3f3bdc53d83636faadbb9"
+  },
+  "depot": {
+    "title": "Union Depot",
+    "source": "https://commons.wikimedia.org/wiki/File:Pueblo_Union_Depot_from_Union_Avenue%2C_Pueblo%2C_CO.jpg",
+    "author": "Myotus",
+    "date": "2023-11-09",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "size": [
+      960,
+      566
+    ],
+    "public_sha256": "397c6f9af01b8e6acf0d130e971f60680937a84d0e9965f3ea6e828db3249273"
+  },
+  "lake": {
+    "title": "Lake Pueblo from the dam",
+    "source": "https://commons.wikimedia.org/wiki/File:View_from_Lake_Pueblo_Dam.JPG",
+    "author": "Jeffrey Beall",
+    "date": "2023-12-06",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "size": [
+      960,
+      521
+    ],
+    "public_sha256": "6c5d3d3cd11a1e831044b61a7c01aceb114c813f4dca463c63d5db06412a49ae"
+  },
+  "riverwalk": {
+    "title": "Historic Arkansas Riverwalk",
+    "source": "https://commons.wikimedia.org/wiki/File:Pueblo_River_Walk_by_David_Shankbone.jpg",
+    "author": "David Shankbone",
+    "date": "2008-03-28",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "size": [
+      960,
+      720
+    ],
+    "public_sha256": "77cb50f4eb14bbc101a54cfc0138a3923753907d57d8571c94a98eb48d0e16c0"
+  },
+  "downtown": {
+    "title": "Downtown & Arkansas Riverwalk",
+    "source": "https://commons.wikimedia.org/wiki/File:Pueblo%2C_Colorado.jpg",
+    "author": "Quintin Soloviev",
+    "date": "2026-03-21",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "size": [
+      960,
+      640
+    ],
+    "public_sha256": "33118b11f9f81c81c297f5a960a53102f201a5a5f572a61975d62d12b7f3bd8c"
+  }
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+export function projectDocumentaryArt({read,write}){
+ const receipts=[];
+ for(const [old,[route,id]] of Object.entries(documentaryPlacements)){
+  let html=read(route);
+  const p=photoMetadata[id],oldPath='/assets/local-story-art/'+old+'.webp',newPath='/assets/pueblo-photographs/'+id+'.webp';
+  const title=esc(p.title+' — actual photograph, '+p.date+'. Local context, not evidence of current service or project status.');
+  const credit=esc(p.title+' ('+p.date+'), '+p.author)+' · <a href="'+esc(p.source)+'">Original photo</a> · <a href="'+esc(p.license_url)+'">'+esc(p.license)+'</a>. Resized and converted to WebP; display may crop.';
+  const pattern=new RegExp('<img\\b[^>]*src="'+oldPath.replaceAll('.','\\.')+'"[^>]*>','g');
+  assert.equal([...html.matchAll(pattern)].length,1,'One existing curated locality placement '+old);
+  html=html.replace(pattern,tag=>tag.replace(oldPath,newPath).replace(/width="\d+"/,'width="'+p.size[0]+'"').replace(/height="\d+"/,'height="'+p.size[1]+'"').replace(/title="[^"]*"/,'title="'+title+'"').replace('alt=""','alt="'+esc(p.title)+'"'));
+  if(old==='water-infrastructure'){
+    assert(html.includes('<span class="qp-local-art-note">Illustrative, not actual dam geometry</span>'));
+    html=html.replace('<span class="qp-local-art-note">Illustrative, not actual dam geometry</span>','<span class="qp-local-art-note">Lake Pueblo photograph; example is not a dam geometry or flood prediction.</span>');
+    // Keep the credit outside the interactive button.
+    const ending=/(<button type="button" data-studio-preset="water"[^>]*>[\s\S]*?<\/button>)/;
+    assert(ending.test(html)); // share a locally visible credit elsewhere, not inside a nested control
+    html=html.replace('</main>','<p class="qp-art-note">Water example photograph: '+credit+'</p></main>');
+  } else {
+    const note=/<span class="qp-art-note">AI-generated illustration inspired by [^<]+<\/span>/;
+    assert(note.test(html),'Prior illustration label missing '+old);
+    html=html.replace(note,'<span class="qp-art-note">Actual Pueblo photograph: '+credit+'</span>');
+  }
+  assert(!html.includes(oldPath),'Original retained in source archive, not in locality placement');
+  write(route,html);
+  receipts.push({original:oldPath,route,actual:newPath,...p,scope:'Local context only; no current condition, service or project status inferred.'});
+ }
+ write('v2/research/documentary-local-art-receipt.v1.json',JSON.stringify({schema:'qp.local-documentary-art.v1',placements:receipts,priorOriginalsPreserved:true,policy:'Actual Pueblo location photos, no invented resident ethnicity or landmark; conceptual diagrams remain labeled.'},null,2)+'\n');
+ return receipts;
+}

@@ -74,7 +74,7 @@ try{
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
  const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
  assert.equal(help.records.length,79);
- assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','acova','aging','behavioral211','care-share','cccap','childhood','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-family','county-food','county-health','county-housing','court','crossroads','ctsr','d60','dav','dv-hotline','find-treatment','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','hsppr','kinship','kinship-foster','library','mariposa','medidrive','mental-county','nemt-state','paws','pcc','pchc','pet-pantry','plentiful','poison-control','posada','pueblo-shelter','residential','samhsa-helpline','snap','soco-spay','socohr','soup-kitchen','srda','srda-rides','sure','transport','va','veterans-crisis','victim','volunteer','wic','workforce']);
+ assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','acova','aging','behavioral211','care-share','casa','catholic-charities','cccap','childhood','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-family','county-food','county-health','county-housing','court','crossroads','ctsr','d60','dav','dv-hotline','find-treatment','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','hsppr','kinship','kinship-foster','library','mariposa','medidrive','mental-county','nemt-state','paws','pcc','pchc','pet-pantry','plentiful','poison-control','posada','pueblo-shelter','residential','samhsa-helpline','snap','soco-spay','socohr','soup-kitchen','srda','srda-rides','sure','transport','tre-food','va','veterans-crisis','victim','volunteer','wic','workforce']);
  for(const [id,p] of Object.entries({'ctsr':'719-546-1271','library':'719-562-5600','pcc':'719-549-3315','volunteer':'719-545-8900'})){assert.equal(help.records.find(x=>x.id===id).phone,p);}
  for(const id of help.sourceReview.reviewedRecords){const item=help.records.find(r=>r.id===id);assert.equal(item.directConfirmation,false);assert.equal(item.sourceReviewed,'2026-12-28');assert(item.priorPublishedAccess);}
  assert.equal(help.records.find(r=>r.id==='wic').phone,'719-583-4392');
@@ -639,6 +639,21 @@ try{
  await hp.locator('#qp-home-help>summary').click();
  assert(await hp.locator('#qp-home-help .qp-family-guide').isVisible());
  assert.equal(await hp.locator('#qp-front-search-open').count(),1);
+ const realArt=await fetch(base+'/v2/research/documentary-local-art-receipt.v1.json').then(r=>{assert(r.ok);return r.json();});
+ assert.equal(realArt.placements.length,7);
+ for(const route of [...new Set(realArt.placements.map(x=>x.route))]){
+  await hp.goto(base+'/'+route,{waitUntil:'domcontentloaded'});
+  for(const item of realArt.placements.filter(x=>x.route===route)){
+   const actual=hp.locator('img.qp-local-art[src="'+item.actual+'"]');
+   assert.equal(await actual.count(),1,'One actual locality photo '+route);
+   const decoded=await actual.evaluate(decodeAuditImage);
+   assert(decoded.ok&&decoded.width===item.size[0]&&decoded.height===item.size[1]);
+   assert((await actual.getAttribute('title')).includes('actual photograph'));
+   assert(await hp.locator('a[href="'+item.source+'"]').count()>0);
+  }
+  assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Documentary route mobile overflow '+route);
+ }
+ reports.push({width:390,documentaryLocalityPlacements:realArt.placements.length});
  await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}

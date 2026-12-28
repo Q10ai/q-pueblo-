@@ -1,3 +1,4 @@
+import {projectDocumentaryArt} from './project-documentary-art.mjs';
 import {projectSubjectArt} from './project-subject-art.mjs';
 import {projectResidentSourceReview,residentReviews} from './project-resident-source-review.mjs';
 import {projectResidentTrust} from './project-resident-trust.mjs';
@@ -729,6 +730,8 @@ for(const [route,slug,title,description] of [
 projectSubjectArt({read,write});
 projectGuidedPathways({read,write,paths:fileHashes(out).map(x=>x.path)});
 projectJanuaryPlanning({read,write,paths:fileHashes(out).map(x=>x.path),edition:yearEndEdition});
+const documentaryReceipt=projectDocumentaryArt({read,write});
+if(documentaryReceipt.length!==7)throw Error('Seven local documentary replacements required');
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
