@@ -233,3 +233,6 @@
  #home .qp-family-door>summary{min-height:124px;min-width:0;align-content:start}
  #home .qp-family-door>summary .ke-card-copy{width:100%}
 }
+
+/* Four retained legacy shortcuts: full width Ask and Prompt around two topic links. */
+#home .ke-home-content .qp-first-discovery .qp-reading-shortcuts>a[href="#q10-prompt-builder"]{grid-column:1/-1}
