@@ -49,6 +49,8 @@ export function projectYearEndEvidence({read,write}){
   assert(!library.documents.some(d=>d.id===id||d.url===url),id);
   library.documents.push({id,title:r.title,url,collections:['pages','living'],edition:r.reviewed,editionMeaning:'Dated evidence review',status:r.status,recordIds:[],text:r.summary+' '+r.detail});
  }
+ library.asOf=edition.edition;
+ library.scope=(library.scope||'Published research index.')+' Index edition updated with dated year-end corrections; individual source dates remain separate. Not a complete live source verification.';
  for(const c of library.collections)if(['pages','living'].includes(c.id))c.count=library.documents.filter(d=>d.collections?.includes(c.id)).length;
  write(file,JSON.stringify(library)+'\n');
 }

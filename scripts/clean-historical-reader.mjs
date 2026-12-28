@@ -92,7 +92,16 @@ function readingNavigation(raw,legacyPath,context={}){
  const stored=[];
  const token=html=>{stored.push(html);return '\uE000'+(stored.length-1)+'\uE001';};
  // Only simple, single-link list items are converted into native, accessible popouts.
- raw=raw.replace(/<li\b[^>]*>\s*<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>\s*<\/li>/gi,(all,href,label)=>'<li>'+token(mini(text(label),decode(href)))+'</li>');
+ // A list item can contain a source citation ID or trailing source context.
+ // Do not let a single-link match consume adjacent items or erase source IDs.
+ raw=raw.replace(/<li\b([^>]*)>\s*<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>((?:(?!<\/?(?:a|li)\b)[\s\S])*?)<\/a>\s*<\/li>/gi,(all,attrs,href,label)=>{
+  const id=attrs.match(/\bid=["']([a-zA-Z0-9_-]{1,100})["']/)?.[1];
+  const external=safePublicLink(decode(href));
+  // Keep citation anchors and direct evidence links; avoid an unnecessary
+  // popout, redundant search and Qified prompt for each citation.
+  if(id||external)return all;
+  return '<li>'+token(mini(text(label),decode(href)))+'</li>';
+ });
  raw=raw.replace(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,(all,href,label)=>token(a(resolve(decode(href),text(label)).url,text(label))));
  const allowed=new Set(['p','h1','h2','h3','h4','h5','h6','li','ul','ol','section','article','div','table','thead','tbody','tr','td','th','blockquote','details','summary','figure','figcaption','br','hr','strong','em','b','i']);
  return raw.split(/(<[^>]*>)/g).map(part=>{

@@ -1,8 +1,8 @@
 import {projectSubjectArt} from './project-subject-art.mjs';
 import {projectResidentTrust} from './project-resident-trust.mjs';
-import {projectYearEndEvidence} from './project-year-end-evidence.mjs';
+import {projectYearEndEvidence,edition as yearEndEdition} from './project-year-end-evidence.mjs';
 import {projectTacoHome} from './project-taco-home.mjs';
-import {projectGuidedPathways} from './project-guided-pathways.mjs';
+import {projectGuidedPathways,projectJanuaryPlanning} from './project-guided-pathways.mjs';
 import {projectResearchContinuity} from './project-research-continuity.mjs';
 import {projectCivicGovernance} from './project-civic-governance.mjs';
 import {sweepPublicReading} from './sweep-public-reading.mjs';
@@ -715,11 +715,37 @@ for(const [route,slug,title,description] of [
 }
 projectSubjectArt({read,write});
 projectGuidedPathways({read,write,paths:fileHashes(out).map(x=>x.path)});
+projectJanuaryPlanning({read,write,paths:fileHashes(out).map(x=>x.path),edition:yearEndEdition});
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
+const releaseId='QP-V2-CLEAN-'+sha.slice(0,10);
+write('deployment-revision.json',JSON.stringify({
+ commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':approval?.schema==='qp.owner-directed-release.v1'?'OWNER_DIRECTED_RELEASE':approval?.schema==='qp.owner-provisional-publication.v1'?'OWNER_AUTHORIZED_PROVISIONAL':'HUMAN_APPROVAL_RECORDED'
+},null,2)+'\n');
 const available=new Set(fileHashes(out).map(x=>'/'+x.path));
 const issues=[];
+// Audit the actual generated anchors and same-origin absolute/canonical links;
+// a deployed file alone does not establish that an internal research jump works.
+const anchorSets=new Map(livePaths.map(file=>{
+ const html=read(file).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+ return [file,new Set([...html.matchAll(/<[a-z][^>]*\b(?:id|name)=["']([^"']+)["']/gi)].map(m=>m[1]))];
+}));
+const resolvePublicPath=p=>{
+ const q=p.replace(/^\//,'');
+ return (q?[q,q.endsWith('/')?q+'index.html':q+'.html',q+'/index.html']:['index.html']).find(k=>available.has('/'+k));
+};
+for(const file of livePaths){
+ const html=read(file).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+ for(const m of html.matchAll(/<(?:a|link)\b[^>]*\bhref=["']([^"'<>]+)["']/gi)){
+  const href=m[1].replace(/&(?:amp|quot|apos|#39|#34|#38|#x27|#x22|#x26);/gi,v=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&#39;':"'",'&#34;':'"','&#38;':'&','&#x27;':"'",'&#x22;':'"','&#x26;':'&'}[v.toLowerCase()]));let u;
+  try{u=new URL(href,'https://qpueblo.pages.dev/'+file);}catch{continue;}
+  if(u.origin!=='https://qpueblo.pages.dev')continue;
+  const target=resolvePublicPath(decodeURIComponent(u.pathname));
+  if(!target){issues.push({page:file,href,problem:'MISSING_SAME_ORIGIN_TARGET'});continue;}
+  if(u.hash&&anchorSets.has(target)&&!u.hash.startsWith('#:~:text=')&&!anchorSets.get(target).has(decodeURIComponent(u.hash.slice(1))))issues.push({page:file,href,problem:'MISSING_INTERNAL_ANCHOR'});
+ }
+}
 for(const file of livePaths){
  const html=read(file);
  for(const m of html.matchAll(/\b(?:href|src)=["']([^"'<>]+)["']/g)){
@@ -783,14 +809,10 @@ const migration={schema:'qp.clean-v2.migration-readiness.v1',sourceCommit:sha,
  archivalReceipts:'historical-archive-receipt.json',originalReleasePreservedSeparately:true};
 write('clean-migration-readiness.json',JSON.stringify(migration,null,2)+'\n');
 if(!candidate&&unique.length)throw Error('Clean site contains '+unique.length+' unresolved links; approval blocked');
-const releaseId='QP-V2-CLEAN-'+sha.slice(0,10);
 write('release-manifest.json',JSON.stringify({
  schema:'qp.clean-v2.static-release.v1',releaseId,commit:sha,approvalRecorded:!candidate,
  publicationTarget:'existing qpueblo Cloudflare Pages',homepageTiles:26,subjectTiles:25,subjectSubcategories:176,featuredIssues:10,
  secondaryIssues:0,standaloneIssueReports:0,oldFrontendIncluded:false,archivalTextOnlyPages:historical.length,migrationStatus:status
-},null,2)+'\n');
-write('deployment-revision.json',JSON.stringify({
- commit:sha,releaseId,target:'qpueblo',mode:candidate?'REVIEW_CANDIDATE_NOT_APPROVED':approval?.schema==='qp.owner-directed-release.v1'?'OWNER_DIRECTED_RELEASE':approval?.schema==='qp.owner-provisional-publication.v1'?'OWNER_AUTHORIZED_PROVISIONAL':'HUMAN_APPROVAL_RECORDED'
 },null,2)+'\n');
 const files=fileHashes(out).sort((a,b)=>a.path.localeCompare(b.path));
 const approvalRecordSha256=approval?hash(JSON.stringify(approval)):null;
