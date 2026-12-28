@@ -70,7 +70,7 @@ try{
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
  const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
  assert.equal(help.records.length,79);
- assert.deepEqual(help.sourceReview.reviewedRecords,['211','aa','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-housing','dv-hotline','food-map','friendly-harbor','housing-authority','kinship','kinship-foster','medidrive','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','soup-kitchen','wic','workforce']);
+ assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','behavioral211','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-housing','crossroads','dv-hotline','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','medidrive','mental-county','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','socohr','soup-kitchen','sure','wic','workforce']);
  for(const id of help.sourceReview.reviewedRecords){const item=help.records.find(r=>r.id===id);assert.equal(item.directConfirmation,false);assert.equal(item.sourceReviewed,'2026-12-28');assert(item.priorPublishedAccess);}
  assert.equal(help.records.find(r=>r.id==='wic').phone,'719-583-4392');
  assert.equal(help.records.find(r=>r.id==='county-dhs').phone,'719-583-6160');
@@ -117,6 +117,9 @@ try{
   assert(await page.locator('#housing a[href="https://www.211colorado.org/housing-and-shelter/"]').count()>0,'Housing backup subject-specific directory');
   for (const tel of ['7195456540','7195437484','7195836160','7196663849','211']) assert(await page.locator('#food a[href="tel:'+tel+'"]').count()>0,'Food direct or fallback '+tel);
   assert(await page.locator('#food a[href="https://careandshare.org/findfood/food-locator/"]').count()>0,'Direct partner food locator');
+  for(const tel of ['988','911','7195452746','211'])assert(await page.locator('#mental a[href="tel:'+tel+'"]').count()>0,'Mental health contact '+tel);
+  for(const tel of ['988','911','7195466666','7192897149','211'])assert(await page.locator('#addiction a[href="tel:'+tel+'"]').count()>0,'Treatment and recovery contact '+tel);
+  assert(await page.locator('#addiction a[href="https://www.211colorado.org/behavioral-health-resources/"]').count()>0,'Behavioral health fallback directory');
   assert(await page.locator('#food a[href="https://www.pueblocounty.gov/human-services-department/emergency-food-assistance-program-tefap"]').count()>0,'County food program direct route');
 
 
