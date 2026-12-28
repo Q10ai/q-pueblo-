@@ -70,7 +70,7 @@ try{
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
  const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
  assert.equal(help.records.length,79);
- assert.deepEqual(help.sourceReview.reviewedRecords,['211','aa','cccap','city-housing','cls','colorado-peak','county-dhs','county-housing','dv-hotline','friendly-harbor','housing-authority','kinship','kinship-foster','medidrive','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','wic','workforce']);
+ assert.deepEqual(help.sourceReview.reviewedRecords,['211','aa','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-housing','dv-hotline','food-map','friendly-harbor','housing-authority','kinship','kinship-foster','medidrive','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','soup-kitchen','wic','workforce']);
  for(const id of help.sourceReview.reviewedRecords){const item=help.records.find(r=>r.id===id);assert.equal(item.directConfirmation,false);assert.equal(item.sourceReviewed,'2026-12-28');assert(item.priorPublishedAccess);}
  assert.equal(help.records.find(r=>r.id==='wic').phone,'719-583-4392');
  assert.equal(help.records.find(r=>r.id==='county-dhs').phone,'719-583-6160');
@@ -115,6 +115,10 @@ try{
   assert(await page.locator('#children a[href="tel:7192537929"]').count()>0,'CCCAP direct intake call');
   for (const tel of ['7199248413','7195458776','7195426741','8449266632','7195456708','211']) assert(await page.locator('#housing a[href="tel:'+tel+'"]').count()>0,'Housing direct or fallback '+tel);
   assert(await page.locator('#housing a[href="https://www.211colorado.org/housing-and-shelter/"]').count()>0,'Housing backup subject-specific directory');
+  for (const tel of ['7195456540','7195437484','7195836160','7196663849','211']) assert(await page.locator('#food a[href="tel:'+tel+'"]').count()>0,'Food direct or fallback '+tel);
+  assert(await page.locator('#food a[href="https://careandshare.org/findfood/food-locator/"]').count()>0,'Direct partner food locator');
+  assert(await page.locator('#food a[href="https://www.pueblocounty.gov/human-services-department/emergency-food-assistance-program-tefap"]').count()>0,'County food program direct route');
+
 
   assert(await page.locator('#children a[href="tel:7195493411"]').count()>0,'Children First fallback call');
   assert(await page.locator('#children a[href="https://pueblocc.edu/ChildCare"]').count()>0,'Children First direct referral');
