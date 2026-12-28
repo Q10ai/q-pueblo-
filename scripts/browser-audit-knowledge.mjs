@@ -600,12 +600,16 @@ try{
   const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false}), hp=await ctx.newPage();
   await hp.goto(base+'/',{waitUntil:'domcontentloaded'});
   assert(await hp.locator('#help-first a[href="tel:911"]').isVisible(),'Emergency call on home');
+  assert.equal(await hp.locator('a[href*="#es-help"], a[href="/v2/es.html"], a[href="/v2/es"]').count(),0,'No incomplete Spanish entrance');
+  assert.equal(await hp.locator('link[hreflang="es"]').count(),0,'No incomplete translation equivalence');
   await hp.goto(base+'/v2/community-resources.html',{waitUntil:'domcontentloaded'});
   for(const phone of ['911','988','211'])assert(await hp.locator('#urgent-help a[href="tel:'+phone+'"]').isVisible(),'Help without script: '+phone);
   assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Help page overflow '+width);
   await hp.locator('#needs a[href="#housing"]').first().click();
   assert(await hp.locator('#housing').isVisible(),'Shelter path works offline');
-  assert(await hp.locator('#es-help').isVisible(),'Spanish quick guide is static');
+  assert.equal(await hp.locator('section#es-help').count(),0,'No incomplete Spanish quick guide');
+  assert.equal(await hp.locator('a[href="#es-help"]').count(),0,'No incomplete translation entrance');
+  assert.equal(await hp.locator('#es-help[hidden]').count(),1,'Legacy bookmark retained without a visible panel');
   await ctx.close();reports.push({width,helpFirst:true,offlineDirectory:true});
  }
  const hc=await browser.newContext({viewport:{width:390,height:850}}),hp=await hc.newPage();
