@@ -64,7 +64,8 @@ try{
  assert.deepEqual(integrity.records.map(p=>p.id).sort(),allIds,'Every published research record is crosswalk mapped');
  assert.deepEqual(integrity.records.find(p=>p.id===supplements[0].id).targets,['money:1','money:5']);
  const scoped=integrity.records.filter(r=>r.sourceReviewDate==='2026-12-28');
- assert.equal(scoped.length,5);
+ const expectedReviewed=['living-extra-creative-future','living-chapter-children-museum','living-chapter-nature-center','living-chapter-college-careers','living-chapter-ai-families','living-air-service','living-nonprofit','living-county-fiscal','living-energy-rates'].map(id=>'paper:'+id).sort();
+ assert.deepEqual(scoped.map(r=>r.id).sort(),expectedReviewed,'Exact dated source review identities, not a count-only gate');
  const verified=new Map(integrity.records.map(r=>[r.id,r]));
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
  const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
@@ -112,6 +113,29 @@ try{
   assert(await page.locator('#transport a[href="tel:8002213943"]').count()>0,'Escalation beyond broker');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Help mobile horizontal overflow');
   await ctx.close();
+ }
+ // The four newly dated living papers must expose their direct official source and optional historical text on small screens.
+ for(const width of [360,768]){
+  const reviewContext=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false});
+  const reviewPage=await reviewContext.newPage();
+  for(const [id,source] of [
+    ['paper:living-air-service','https://www.pueblo.us/m/newsflash/Home/Detail/5051'],
+    ['paper:living-nonprofit','https://www.pueblo.us/m/newsflash/Home/Detail/5027'],
+    ['paper:living-county-fiscal','https://pueblocounty.gov/budget-and-finance-department/2027-budget'],
+    ['paper:living-energy-rates','https://www.pueblo.us/m/newsflash/Home/Detail/5034']
+  ]){
+   const paper=recovered.papers.find(p=>p.id===id);assert(paper&&paper.originalAbstract&&paper.originalSources,'Original metadata preserved: '+id);
+   await reviewPage.goto(base+paper.url,{waitUntil:'domcontentloaded'});
+   const card=reviewPage.locator('#knowledge-'+id.replace(/^paper:/,''));
+   assert.equal(await card.count(),1,'Unique exact reader '+id);
+   const depth=card.locator(':scope > details.qp-reading-depth');assert.equal(await depth.count(),1);assert.equal(await depth.evaluate(d=>d.open),false);
+   await depth.locator(':scope > summary').click();
+   assert((await card.locator('.qp-authored-body').innerText()).includes('DATED SOURCE REVIEW'));
+   assert(await card.locator('.qp-reading-sources a[href="'+source+'"]').isVisible(),'Direct official source visible: '+id);
+   const download=await fetch(base+paper.download);assert(download.ok);assert.equal(await download.text(),paper.text);
+   assert(await reviewPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Dated research mobile overflow '+id);
+  }
+  await reviewContext.close();reports.push({width,datedReviewOfficialSources:4,exactDownloads:4});
  }
  // Creative Corner is an existing community-door deeper route, not another homepage search.
  for(const width of [320,390,768,1440]){
