@@ -26,3 +26,11 @@ test('January guide is one existing LEAP route and does not change original rese
  assert(kos.includes('Subject foundation: 2026-11-21')&&kos.includes('Existing guide')&&kos.includes('Original story.')&&kos.includes('/v2/leap.html#january-2027'));
  assert(kos.includes('Current findings for this subject')&&kos.includes('Finding and source'));
 });
+
+test('topic options do not duplicate existing direct help route',()=>{
+ const pages=new Map([['v2/leap.html','<main><h1>LEAP</h1><p class="story-intro">Original intro</p></main>'],['v2/kos/healthcare.html','<main><h1>Health</h1><aside class="qp-subject-guide" aria-label="How to use this subject" data-qp-guide="healthcare"><h2>Start here</h2><p><a href="/v2/community-resources.html#medical">Care and insurance help</a></p></aside></main>']]);
+ projectJanuaryPlanning({read:p=>pages.get(p),write:(p,h)=>pages.set(p,h),paths:[...pages.keys()],edition});
+ const html=pages.get('v2/kos/healthcare.html');
+ assert.equal([...html.matchAll(/href="\/v2\/community-resources.html#medical"/g)].length,1);
+ assert(html.includes('Options:')&&html.includes('Qified report'));
+});

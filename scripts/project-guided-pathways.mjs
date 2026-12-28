@@ -153,10 +153,11 @@ export function projectJanuaryPlanning({read,write,paths,edition}){
    let source=read(route);
    const first=ids.length?'<h3>Current findings for this subject</h3>'+ids.map(id=>{const r=find(id);return '<p><strong>'+esc(r.title)+'</strong> · '+esc(r.reviewed)+'. '+esc(r.summary)+' '+link('/v2/now.html#ye-'+id,'Finding and source')+' · '+link(product(r),'Qified report')+'.</p>'}).join(''):'<h3>What to plan for</h3><p>The existing subject research below retains its original dates. No new subject-specific finding is asserted by this January navigation update.</p>';
    const opt=nextRoute[slug];
-   const panel=first+'<p><strong>Options:</strong> '+esc(topicOption[slug])+' '+link(opt[0],opt[1])+'.</p><p>'+link('/v2/leap.html#january-2027','January planning and LEAP')+'</p>';
-   const guide=new RegExp('(<aside class="qp-subject-guide"[^>]*data-qp-guide="'+slug+'"[^>]*>[\\s\\S]*?)(</aside>)');
-   assert(guide.test(source),'Missing existing subject guide '+route);
-   source=source.replace(guide,(_,body,close)=>body+panel+close);
+   const alreadyLinked=guide[slug]?.includes(opt[0]) || opt[0]==='/v2/leap.html#january-2027';
+   const panel=first+'<p><strong>Options:</strong> '+esc(topicOption[slug])+(alreadyLinked?'':' '+link(opt[0],opt[1])+'.')+'</p><p>'+link('/v2/leap.html#january-2027','January planning and LEAP')+'</p>';
+   const guidePattern=new RegExp('(<aside class="qp-subject-guide"[^>]*data-qp-guide="'+slug+'"[^>]*>[\\s\\S]*?)(</aside>)');
+   assert(guidePattern.test(source),'Missing existing subject guide '+route);
+   source=source.replace(guidePattern,(_,body,close)=>body+panel+close);
    // The original date is the subject register's foundation, not a fresh check.
    source=source.replace('Research updated 2026-11-21','Subject foundation: 2026-11-21 · Newer dated findings below')
     .replace('Source edition: November 21, 2026. This subject guide is based on the published Pueblo subject register and linked public research.','Subject foundation: November 21, 2026. January planning guidance was added December 28; individual findings and original research retain their actual review dates. Not every linked source has been reverified.');
