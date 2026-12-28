@@ -22,7 +22,7 @@ const familyGuides={
 };
 const door=(id,art,title,description,links,extra='')=>{
  const guide=familyGuides[id];assert(guide,'Missing guidance for '+id);
- return '<li><details id="'+id+'" class="qp-family-door"><summary>'+thumb(art)+'<span class="ke-card-copy"><strong>'+title+'</strong><span>'+description+'</span></span></summary><div class="qp-family-guide"><p>'+guide[0]+'</p><p><strong>Start here:</strong> '+guide[1]+'</p><p><strong>If you need another route:</strong> '+guide[2]+'</p></div><ul class="qp-family-links '+extra+'">'+links.map(([href,label])=>'<li><a href="'+href+'">'+label+'</a></li>').join('')+'</ul></details></li>';
+ return '<li><details id="'+id+'" class="qp-family-door"><summary>'+(id==='qp-home-help'?'<img class="ke-nav-art" src="/assets/story-tiles/qp-dimensional-discovery-help.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">':thumb(art))+'<span class="ke-card-copy"><strong>'+title+'</strong><span>'+description+'</span></span></summary><div class="qp-family-guide"><p>'+guide[0]+'</p><p><strong>Start here:</strong> '+guide[1]+'</p><p><strong>If you need another route:</strong> '+guide[2]+'</p></div><ul class="qp-family-links '+extra+'">'+links.map(([href,label])=>'<li><a href="'+href+'">'+label+'</a></li>').join('')+'</ul></details></li>';
 };
 const front = `<section class="wrap ke-front qp-taco-front" aria-labelledby="ke-front-title"><h2 id="ke-front-title">Explore Q Pueblo</h2><p>Choose from Pueblo’s research families, practical needs and local interests. Open an entrance to see its topics, then explore the answers and evidence at your own pace.</p><ul class="ke-grid qp-explore-grid">${[
  ['qp-home-help','housing','Find help','Food, housing, recovery and everyday needs',[[helpLink('food'),'Food assistance'],[helpLink('housing'),'Housing &amp; shelter'],[helpLink('bills'),'Bills &amp; utilities'],[helpLink('addiction'),'Treatment &amp; recovery'],[helpLink('safety'),'Safety &amp; crisis support'],[helpLink('medical'),'Healthcare'],[helpLink('children'),'Family &amp; children'],[helpLink('jobs'),'Work &amp; income']],'qp-help-grid'],
@@ -113,7 +113,7 @@ export function projectTacoHome({read,write}){
   assert(html.indexOf('id="help-first"')<html.indexOf('Welcome to Q Pueblo')&&html.indexOf('Welcome to Q Pueblo')<html.indexOf('id="qp-front-ask"')&&html.indexOf('id="qp-door-research"')<html.indexOf('id="qp-front-search-open"'),'Help, welcome, tools, all topic entrances, search');
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const id of before)assert(ids.has(id),'Preserved homepage anchor '+id);
-  html=html.replace('</head>','<link rel="stylesheet" href="/v2/knowledge-explorer.css?v=20261227-2016"><script defer src="/v2/knowledge-explorer-nav.js?v=20261227-2016"></script></head>');
+  html=html.replace('</head>','<link rel="stylesheet" href="/v2/knowledge-explorer.css?v=20261228-0633"><script defer src="/v2/knowledge-explorer-nav.js?v=20261227-2016"></script></head>');
   html=html.replace(/<title>[^<]*<\/title>/,'<title>Q Pueblo | Local decisions, research and resident resources</title>').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Find Pueblo decisions, community services and independent research. Start with a plain-language answer and open the evidence when you need it.">');
   write(route,html);
  }
