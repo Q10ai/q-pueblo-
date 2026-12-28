@@ -114,6 +114,23 @@ export const photoMetadata={
       960,
       640
     ]
+  },
+  "cityhall": {
+    "title": "Pueblo City Hall",
+    "source": "https://commons.wikimedia.org/wiki/File:Pueblo_City_Hall_by_David_Shankbone.jpg",
+    "author": "David Shankbone",
+    "date": "2008-03",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "public_sha256": "211feba761f51addf136bde2cee8edf7253ea01b8f5eb936e970ea20ad470adc",
+    "sourceSize": [
+      960,
+      720
+    ],
+    "size": [
+      768,
+      576
+    ]
   }
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -143,6 +160,21 @@ export function projectDocumentaryArt({read,write}){
   write(route,html);
   receipts.push({original:oldPath,route,actual:newPath,...p,scope:'Local context only; no current condition, service or project status inferred.'});
  }
+ // The December 28 pre-meeting report had a 640px unbounded duplicate figure that caused mobile overflow.
+ // Replace its hero with a verified historical City Hall photo; preserve the report itself and original art in source.
+ const route='v2/research/council-dec28-2026.html',p=photoMetadata.cityhall;
+ let council=read(route);
+ const old='/assets/subject-icons/government.webp',picture='/assets/pueblo-photographs/cityhall.webp';
+ const hero=/<img class="qp-story-picture" src="\/assets\/subject-icons\/government\.webp"[^>]*>/;
+ assert(hero.test(council),'Existing Council hero missing');
+ council=council.replace(hero,'<img class="qp-story-picture qp-local-art" src="'+picture+'" width="768" height="576" loading="lazy" decoding="async" alt="Pueblo City Hall" title="Pueblo City Hall — actual photograph, March 2008. Not a photograph of the December 28 meeting.">');
+ const oldFigure='<figure><img src="/assets/story-tiles/qp-refresh-governance.webp" alt="Illustration of Pueblo civic buildings" width="640" loading="lazy"><figcaption>Illustration, not a photograph of the future meeting.</figcaption></figure>';
+ assert(council.includes(oldFigure),'Existing oversized Council image missing');
+ council=council.replace(oldFigure,'<p class="qp-art-note">The historical photograph above shows City Hall, not the December 28 meeting; use the official agenda and subsequent records for the decision.</p>');
+ assert(council.includes('<span class="qp-art-note">Concept illustration</span>'));
+ council=council.replace('<span class="qp-art-note">Concept illustration</span>','<span class="qp-art-note">Actual Pueblo photograph: '+esc(p.title+' ('+p.date+'), '+p.author)+' · <a href="'+esc(p.source)+'">Original photograph</a> · <a href="'+esc(p.license_url)+'">'+esc(p.license)+'</a>. Resized and converted to WebP; display may crop.</span>');
+ write(route,council);
+ receipts.push({original:old,removedDuplicate:'/assets/story-tiles/qp-refresh-governance.webp',route,actual:picture,...p,scope:'Historical City Hall photograph; not a photo or evidence of the meeting, vote or outcome.'});
  write('v2/research/documentary-local-art-receipt.v1.json',JSON.stringify({schema:'qp.local-documentary-art.v1',placements:receipts,priorOriginalsPreserved:true,policy:'Actual Pueblo location photos, no invented resident ethnicity or landmark; conceptual diagrams remain labeled.'},null,2)+'\n');
  return receipts;
 }

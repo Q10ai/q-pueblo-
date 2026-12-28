@@ -640,7 +640,7 @@ try{
  assert(await hp.locator('#qp-home-help .qp-family-guide').isVisible());
  assert.equal(await hp.locator('#qp-front-search-open').count(),1);
  const realArt=await fetch(base+'/v2/research/documentary-local-art-receipt.v1.json').then(r=>{assert(r.ok);return r.json();});
- assert.equal(realArt.placements.length,7);
+ assert.equal(realArt.placements.length,8);
  for(const route of [...new Set(realArt.placements.map(x=>x.route))]){
   await hp.goto(base+'/'+route,{waitUntil:'domcontentloaded'});
   for(const item of realArt.placements.filter(x=>x.route===route)){
@@ -654,6 +654,13 @@ try{
   assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Documentary route mobile overflow '+route);
  }
  reports.push({width:390,documentaryLocalityPlacements:realArt.placements.length});
+ const council320Context=await browser.newContext({viewport:{width:320,height:900}});const council320Page=await council320Context.newPage();
+ await council320Page.goto(base+'/v2/research/council-dec28-2026.html',{waitUntil:'domcontentloaded'});
+ assert(await council320Page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Council report 320px overflow');
+ assert.equal(await council320Page.locator('.qp-story-hero img[src="/assets/pueblo-photographs/cityhall.webp"]').count(),1);
+ assert.equal(await council320Page.locator('figure img[src="/assets/story-tiles/qp-refresh-governance.webp"]').count(),0);
+ await council320Context.close();reports.push({width:320,councilDocumentaryPhotoAndNoOverflow:true});
+
  await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
