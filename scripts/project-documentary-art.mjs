@@ -38,10 +38,14 @@ export const photoMetadata={
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "size": [
+      768,
+      441
+    ],
+    "public_sha256": "1e425839b253d9e62328823b05dc6cc635e38fa44fc3f3bdc53d83636faadbb9",
+    "sourceSize": [
       960,
       551
-    ],
-    "public_sha256": "1e425839b253d9e62328823b05dc6cc635e38fa44fc3f3bdc53d83636faadbb9"
+    ]
   },
   "depot": {
     "title": "Union Depot",
@@ -51,10 +55,14 @@ export const photoMetadata={
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "size": [
+      768,
+      453
+    ],
+    "public_sha256": "397c6f9af01b8e6acf0d130e971f60680937a84d0e9965f3ea6e828db3249273",
+    "sourceSize": [
       960,
       566
-    ],
-    "public_sha256": "397c6f9af01b8e6acf0d130e971f60680937a84d0e9965f3ea6e828db3249273"
+    ]
   },
   "lake": {
     "title": "Lake Pueblo from the dam",
@@ -64,10 +72,14 @@ export const photoMetadata={
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "size": [
+      768,
+      417
+    ],
+    "public_sha256": "6c5d3d3cd11a1e831044b61a7c01aceb114c813f4dca463c63d5db06412a49ae",
+    "sourceSize": [
       960,
       521
-    ],
-    "public_sha256": "6c5d3d3cd11a1e831044b61a7c01aceb114c813f4dca463c63d5db06412a49ae"
+    ]
   },
   "riverwalk": {
     "title": "Historic Arkansas Riverwalk",
@@ -77,10 +89,14 @@ export const photoMetadata={
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "size": [
+      768,
+      576
+    ],
+    "public_sha256": "77cb50f4eb14bbc101a54cfc0138a3923753907d57d8571c94a98eb48d0e16c0",
+    "sourceSize": [
       960,
       720
-    ],
-    "public_sha256": "77cb50f4eb14bbc101a54cfc0138a3923753907d57d8571c94a98eb48d0e16c0"
+    ]
   },
   "downtown": {
     "title": "Downtown & Arkansas Riverwalk",
@@ -90,10 +106,14 @@ export const photoMetadata={
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "size": [
+      768,
+      512
+    ],
+    "public_sha256": "33118b11f9f81c81c297f5a960a53102f201a5a5f572a61975d62d12b7f3bd8c",
+    "sourceSize": [
       960,
       640
-    ],
-    "public_sha256": "33118b11f9f81c81c297f5a960a53102f201a5a5f572a61975d62d12b7f3bd8c"
+    ]
   }
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

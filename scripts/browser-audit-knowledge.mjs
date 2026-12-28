@@ -647,7 +647,7 @@ try{
    const actual=hp.locator('img.qp-local-art[src="'+item.actual+'"]');
    assert.equal(await actual.count(),1,'One actual locality photo '+route);
    const decoded=await actual.evaluate(decodeAuditImage);
-   assert(decoded.ok&&decoded.width===item.size[0]&&decoded.height===item.size[1]);
+   assert(decoded.ok&&decoded.width===item.size[0]&&decoded.height===item.size[1],'Decoded public derivative dimensions: '+route+' '+JSON.stringify(decoded)+' expected '+item.size.join('x'));
    assert((await actual.getAttribute('title')).includes('actual photograph'));
    assert(await hp.locator('a[href="'+item.source+'"]').count()>0);
   }
