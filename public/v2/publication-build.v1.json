@@ -6,7 +6,7 @@
   "engineeringBuild": "STATIC_REVIEW_CANDIDATE",
   "generatedReadingPages": 25,
   "topTenSummaries": 10,
-  "searchEntries": 648,
+  "searchEntries": 650,
   "counts": {
     "htmlRoutes": 150,
     "canonicalReports": 18,
@@ -120,11 +120,11 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "fb73a1612dea743e79251c7b6ebabbeb26c9b9307d2410c3d4f365702fe2d7ee"
+      "sha256": "ac463a41bd59fc869143e4bd49d669e31cb5717e308c72a054f062596e7ca35f"
     },
     {
       "file": "v2/library.html",
-      "sha256": "c52554705bec394cf3e154cc6875e13ce4d994e1f90d68f2a6e1941f38e99637"
+      "sha256": "c7f8714e996ce27bb7a232d90182da194bc79dca840381524c843cef3f6c12e3"
     },
     {
       "file": "v2/reconciliation.v1.json",
@@ -180,7 +180,15 @@
     },
     {
       "file": "v2/community-life.html",
-      "sha256": "ae4c7cb37d717b554308617304a92afb4d875bace931d788d548183061424ac8"
+      "sha256": "26e1d9eab662bdd797173aa18fb0840a114bd06f68ba8c0c5add71f56d5fba20"
+    },
+    {
+      "file": "v2/creative-corner.html",
+      "sha256": "72f10e5778a2c6d50fc80843fb7ac6eab1f68d577f96f34a2d272e478221dff3"
+    },
+    {
+      "file": "v2/research/creative-pueblo-2026-12-28.html",
+      "sha256": "97eb5276cfbc0cfff6f40bbf779baebeb7abc47a8d248cab186aec3cdbe56af5"
     },
     {
       "file": "v2/public-trust.html",

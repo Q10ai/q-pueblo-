@@ -47,20 +47,26 @@ export function projectTacoHome({read,write}){
   const slot='<!--qp-taco-front-->';
   const [withoutJump,jump]=removeSection(html,'Find a Pueblo subject');
   html=withoutJump;
-  // The original welcome image and copy stay; collapsed background leaves the search in reach.
+  // The original welcome image and copy stay immediately after emergency help.
   const intro=/(<div class="wrap hero-intro qp-compact-welcome"><div>[\s\S]*?<\/h1>)([\s\S]*?)(<\/div>\s*<\/div>\s*<\/section>)/;
   assert.match(html,intro);
   assert.match(html,/<h1>Get to Know Pueblo<\/h1>/);
   html=html.replace(intro,(_,lead,copy,end)=>lead.replace('Get to Know Pueblo','Welcome to Q Pueblo')+'<p class="ke-welcome-lead">Understand local decisions, find practical help, and explore the public records behind Pueblo’s stories.</p><details class="ke-welcome-background"><summary>About Q Pueblo</summary>'+copy.replace('Welcome to Q Pueblo. ','')+'</details>'+end);
   const where=/<section\b[^>]*\bid="falcon-20261218"[^>]*>/;
   assert.match(html,where);html=html.replace(where,m=>slot+m);
-  // Keep the urgent calls first and the existing research search above the welcome illustration.
+  // The owner wants help, welcome, tools, topic entrances, then one search flyout.
   const help=html.match(/<nav\b[^>]*id="help-first"[^>]*>[\s\S]*?<\/nav>/);
   assert(help,'Emergency-first navigation is required');
-  const search="<div class=\"wrap ke-front ke-front-search\" aria-label=\"Search local research\"><form class=\"ke-search-form\" action=\"/v2/library.html\" method=\"get\" role=\"search\"><label for=\"ke-front-q\">Search published Q Pueblo research</label><div><input id=\"ke-front-q\" name=\"q\" type=\"search\" maxlength=\"180\" placeholder=\"Ask about a local issue, service or decision\"><button type=\"submit\">Find research</button></div></form></div>";
-  const flyouts='<nav class="wrap qp-front-flyouts" aria-label="Open Q Pueblo research and tools"><a id="qp-front-search-open" data-qp-front-flyout="search" href="/v2/library.html">'+thumb('research-tools')+'<span><strong>Search research</strong><small>Find a subject or public record</small></span></a><a id="qp-front-ask" data-qp-front-flyout="ask" href="#rrr">'+thumb('learning')+'<span><strong>Ask Q Pueblo</strong><small>Start with your own question</small></span></a><a id="qp-front-prompt" data-qp-front-flyout="prompt" href="#q10-prompt-builder">'+thumb('twin')+'<span><strong>Prompt Builder</strong><small>Build a useful AI prompt</small></span></a></nav>';
+  // No duplicate inline search form: the public library link provides a no-script fallback.
+  const toolFlyouts='<nav class="wrap qp-front-flyouts qp-top-tools" aria-label="Ask and build a prompt"><a id="qp-front-ask" data-qp-front-flyout="ask" href="#rrr">'+thumb('learning')+'<span><strong>Ask Q Pueblo</strong><small>Start with your own question</small></span></a><a id="qp-front-prompt" data-qp-front-flyout="prompt" href="#q10-prompt-builder">'+thumb('twin')+'<span><strong>Prompt Builder</strong><small>Build a useful AI prompt</small></span></a></nav>';
+  const searchFlyout='<nav class="wrap qp-front-flyouts qp-single-search" aria-label="Search local research"><a id="qp-front-search-open" data-qp-front-flyout="search" href="/v2/library.html">'+thumb('research-tools')+'<span><strong>Search research</strong><small>Find a subject or public record</small></span></a></nav>';
   const searchTemplate='<template id="qp-front-search-template"><div class="qp-flyout-search-content"><p>Search the published Q Pueblo library. No live AI response or personal account.</p><form id="library-form" action="/v2/library.html" method="get" role="search"><label for="library-query">Search research</label><input id="library-query" name="q" type="search" maxlength="180" autocomplete="off"><label for="library-collection">Type of information</label><select id="library-collection" name="collection"><option value="">All collections</option><option value="current">Current-watch stories</option><option value="subjects">Subject guides</option><option value="curated">Curated reports</option><option value="living">Living research</option><option value="historical">Historical issue records</option><option value="connected">Connected issue records</option><option value="entities">Institutional labels</option></select><button type="submit">Find research</button></form><p id="library-status" role="status"></p><div id="library-results"></div><p><a href="/v2/library.html">Open full public research library</a></p></div></template>';
-  html=html.replace(help[0],()=>immediate+flyouts+search+searchTemplate);
+  html=html.replace(help[0],()=>immediate);
+  // The user wants one homepage search, including inside the old collapsed reading paths.
+  // Keep the historic #ask-and-search fragment as a neutral subject-reading landmark.
+  const [,legacySearch]=removeSection(html,'ask-and-search');
+  assert.match(legacySearch,/id="subject-search"/);
+  html=html.replace(legacySearch,'<section class="qp-after-tiles" id="ask-and-search" aria-label="Subject reading paths"><p>Open a subject below to explore its evidence and related questions.</p></section>');
   const before=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   const output=[];
   for(const [label,art,keys] of groups){
@@ -71,10 +77,26 @@ export function projectTacoHome({read,write}){
    }
    output.push('<details class="wrap ke-home-group"><summary>'+thumb(art)+'<span>'+label+'</span></summary><div class="ke-home-content">'+panel+'</div></details>');
   }
-  html=html.replace(slot,front+urgent+'<section class="wrap ke-panel-stack" aria-labelledby="ke-panel-title"><h2 id="ke-panel-title">Browse Pueblo</h2>'+output.join('')+'</section>');
+  html=html.replace(slot,toolFlyouts+front+urgent+searchFlyout+searchTemplate+'<section class="wrap ke-panel-stack" aria-labelledby="ke-panel-title"><h2 id="ke-panel-title">Browse Pueblo</h2>'+output.join('')+'</section>');
+  // Keep legacy contextual research links, but do not present old shortcut searches as competing entrances.
+  html=html.replace('<p><a href="/v2/library.html">Find a specific topic or research report →</a></p>','')
+    .replace('<a href="/v2/library.html">Search research</a> ','')
+    .replace(' or <a href="/v2/library.html">search the library</a>','')
+    .replace('<a href="/v2/library.html">Search the research library</a> · ','')
+    .replace('<a href="/v2/library.html">Search published research</a> · ','')
+    .replace('<a href="/v2/library.html">research library</a>','research library')
+    .replace(/(<form id="rrr-form"[^>]*?)role="search"/,'$1aria-label="Ask Q Pueblo a question"')
+    .replace('<input type="search" id="rrr-query"','<input type="text" inputmode="search" id="rrr-query"');
+  // The single primary search link and its own dialog fallback are the only home library-search entrances.
+  assert.equal((html.match(/href="\/v2\/library\.html"/g)||[]).length,2,'One search entrance plus the in-dialog library fallback');
+  assert.equal((html.match(/type="search"/g)||[]).length,1,'Only the actual search dialog has a search field');
+  assert(!html.includes('id="subject-search"'),'No second legacy search field');
+  assert.equal((html.match(/id="qp-front-search-open"/g)||[]).length,1,'One primary search entrance');
+  assert(!html.includes('id="ke-front-q"'),'No duplicate inline search');
+  assert(html.indexOf('id="help-first"')<html.indexOf('Welcome to Q Pueblo')&&html.indexOf('Welcome to Q Pueblo')<html.indexOf('id="qp-front-ask"')&&html.indexOf('id="qp-door-research"')<html.indexOf('id="qp-front-search-open"'),'Help, welcome, tools, all topic entrances, search');
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const id of before)assert(ids.has(id),'Preserved homepage anchor '+id);
-  html=html.replace('</head>','<link rel="stylesheet" href="/v2/knowledge-explorer.css"><script defer src="/v2/knowledge-explorer-nav.js"></script></head>');
+  html=html.replace('</head>','<link rel="stylesheet" href="/v2/knowledge-explorer.css?v=20261227-2016"><script defer src="/v2/knowledge-explorer-nav.js?v=20261227-2016"></script></head>');
   html=html.replace(/<title>[^<]*<\/title>/,'<title>Q Pueblo | Local decisions, research and resident resources</title>').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Find Pueblo decisions, community services and independent research. Start with a plain-language answer and open the evidence when you need it.">');
   write(route,html);
  }

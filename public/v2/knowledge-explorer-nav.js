@@ -118,10 +118,9 @@ reveal();
 
 // Existing homepage controls in context-preserving T.A.C.O. flyouts; the original forms and listeners are reused.
 (()=>{
- const toolbar=document.querySelector('.qp-front-flyouts');
- const quick=document.querySelector('.ke-search-form');
+ const toolbars=document.querySelectorAll('.qp-front-flyouts');
  const template=document.getElementById('qp-front-search-template');
- if(!toolbar||!quick||!template||!('HTMLDialogElement' in window)||typeof HTMLDialogElement.prototype.showModal!=='function')return;
+ if(!toolbars.length||!template||!('HTMLDialogElement' in window)||typeof HTMLDialogElement.prototype.showModal!=='function')return;
  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const dialog=make('dialog','ke-sheet qp-front-dialog');dialog.setAttribute('aria-labelledby','qp-front-dialog-title');
  const head=make('div','ke-sheet-header'),title=make('h2',null,'Explore Q Pueblo');title.id='qp-front-dialog-title';
@@ -168,14 +167,10 @@ reveal();
   else{original=target;placeholder=document.createComment('Original public control returns here on close.');original.before(placeholder);body.append(original);}
   body.scrollTop=0;close.focus();return true;
  }
- toolbar.addEventListener('click',event=>{
+ for(const toolbar of toolbars)toolbar.addEventListener('click',event=>{
   const link=event.target.closest('a[data-qp-front-flyout]');
   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  if(open(link.dataset.qpFrontFlyout,link,quick.querySelector('input').value.trim()))event.preventDefault();
- });
- quick.addEventListener('submit',event=>{
-  const input=quick.querySelector('input');if(!input.value.trim())return;
-  if(open('search',document.getElementById('qp-front-search-open'),input.value.trim()))event.preventDefault();
+  if(open(link.dataset.qpFrontFlyout,link))event.preventDefault();
  });
  close.addEventListener('click',()=>dialog.close());
  dialog.addEventListener('close',()=>{restore();if(opener?.isConnected)opener.focus({preventScroll:true});opener=null;});

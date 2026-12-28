@@ -1,0 +1,48 @@
+# Creative access and public-art accountability
+
+Working research, Dec 28, 2026. This is a source-based research continuation, not a completed economic impact study, grant determination, investigation of misconduct or legal advice.
+
+## Abstract
+
+A single public resource directory can make it easier for artists and community members to discover opportunities without assuming every program is free, available or appropriate. Creative participation depends on information access, local facilities, the ability to cover project costs, accommodations, and cultural and intellectual continuity. This research compares provider information with public financial-record methodology and discusses how a region can preserve local creative work while also respecting the creator's right to decide whether and how it is shared. An illustrative financial reconciliation model separates projected awards from paid project income and measures access independently of publicity. The current directory responds to the identified information problem; no participation, revenue or equity improvement has yet been independently measured.
+
+## Creative economy and equitable access
+
+The original question is practical: how does someone learn where they can create, exhibit, learn, perform, seek support or obtain equipment? The Pueblo Arts Alliance lists Creative Corridor activities, studios, classes, an artist registry and art walks. The Sangre de Cristo Arts Center lists galleries, children's museum, education and performance-related programs. The Impossible Players offers an example of community theater. They are distinct organizations and their listings do not establish every Pueblo creative activity or prove participation by households unable to pay admission. The arts alliance reports an economic contribution, but the underlying methodology has not been recovered here; Q Pueblo does not adopt that figure as an independently verified local impact.
+
+Public resource access should distinguish free use, subsidized use, membership, individual activity fees, materials, accessibility, transportation and unknown information. An admission discount does not necessarily make participation free. Artist grants have different eligibility and funding stages; the NEA grant pages identify program-specific criteria, while CERF+ provides craft artist relief and readiness resources. A local artist may not qualify for an organizational grant. These official information pathways are useful without promising an award. A more extensive evaluation would compare the actual cost and access requirements across disciplines and communities, including people who are absent from online directories.
+
+## Public art governance and financial provenance
+
+The Pueblo Conservancy District maintains public-facing mural and sculpture guidelines, meeting records and financial information. Those are different sources: an application concerns permission to undertake work, a governing body's action concerns authority, a contract defines obligations, and payment records or deliverables establish later events. No single heading or meeting recap proves every stage occurred. Construction closures and current application conditions also affect whether a person can use a public location. Residents should verify the district's current guidance directly.
+
+Federal arts awards may be identified in USAspending's source documentation, but its files and reporting scope do not establish all municipal or private payments. Avoid double-counting a grant and a later subaward as two independent inflows without reconciliation. The basic project-income estimate is actual receipts less attributable costs, recorded separately from planned receipts. For illustration only, suppose an artist receives $1,000 and spends $250 on materials, $100 on transport, and $150 on hired help. The remaining $500 precedes tax, overhead, and the artist's own labor cost. If a reimbursement is paid only after work, the artist may need $500 upfront. This example exposes potential access barriers; it is not a measured local transaction or earnings estimate.
+
+A fair accountability record distinguishes source, decision date, authorized amount, contractual obligation, actual disbursement, deliverable, changes and missing evidence. A disputed account becomes a review task rather than an accusation. Public accessibility guidance is available through the US Department of Justice; the applicability of particular requirements must be assessed by authorized people with the specific facts. Q Pueblo does not decide disputes or collect private artist profiles.
+
+## Open cultural infrastructure, preservation and creative control
+
+The Pueblo City-County Library Digital Memory Lab offers free do-it-yourself digitization of eligible formats, with orientation, reservation, and personal storage arrangements. The library identifies IMLS grant support; this documents a funding relationship, not a measured effect on employment or heritage preservation. A person can preserve a family photograph or document privately without donating it to an archive. The choice to share or publish is separate and requires consideration of copyright, privacy, third-party material and community preferences. The Public Art Archive is useful for discovery, not automatic permission to reproduce images.
+
+Free/open-source creative tools provide alternative starting points: Krita digital art, Blender 3D creation, and Audacity audio editing. Different versions, plugins, hardware, optional services and imported content may have additional costs or rights requirements. Software code licensing and the rights to artwork or recordings are separate. Q Pueblo only links to the official tools; it does not distribute them or incorporate a new runtime. A small open static directory preserves source links and avoids mandatory accounts or tracking; whether this reduces measured maintenance cost requires lifecycle evidence.
+
+## Learning, testing and limitations
+
+The current source check examines the identity and described purpose of 13 existing resource candidates and adds one official local preservation resource. Some source paths were unavailable to the text checker, so current grant availability and event dates are not assumed. Existing community-life categories remain; the creative entrance provides deeper help and research, not a second site. Proposed measures include percentage of resources with an official source and recent review, coverage by discipline and geography, the number of providers that document accessibility and total participation cost, success finding a suitable provider without an account, and verified outcomes when permission and data exist. A prototype link test checks navigation, not resident access or financial impact.
+
+Future review should include independent artists, different artistic disciplines and communities, people with accessibility needs, rural creators and those missed by web-based search. The project must not infer creative participation from social media popularity, grant impact from award volume, or misconduct from an unresolved discrepancy. Preserve original evidence, record uncertainty and corrections; do not silently overwrite earlier findings. No independent outcomes, complete grant/contract ledger or legal decisions are claimed.
+
+## Original sources
+- Pueblo Arts Alliance: https://puebloarts.org/
+- Sangre de Cristo Arts Center: https://sdc-arts.org/
+- Impossible Players: https://www.impossibleplayers.com/
+- NEA grant pages: https://www.arts.gov/grants
+- CERF+: https://cerfplus.org/
+- Pueblo Conservancy District: https://pueblolevee.org/
+- USAspending's source documentation: https://www.usaspending.gov/data-sources?section=intro-section
+- US Department of Justice: https://www.ada.gov/
+- Pueblo City-County Library Digital Memory Lab: https://www.pueblolibrary.org/digitalmemorylab
+- Public Art Archive: https://publicartarchive.org/
+- Krita: https://krita.org/en/about/license/
+- Blender: https://www.blender.org/about/license/
+- Audacity: https://manual.audacityteam.org/man/license.html
