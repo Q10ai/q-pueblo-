@@ -257,7 +257,7 @@ try{
  assert(freeRect&&neighbor&&Math.abs(freeRect.width-neighbor.width)<2&&Math.abs(freeRect.height-neighbor.height)<2,'Free resources must match the other illustrated subject tiles');
  assert.equal(await page.locator('#resident-needs [data-topic="help"]').count(),1);
  const shortcuts=page.locator('.qp-first-discovery .qp-reading-shortcuts a');
- assert.deepEqual(await shortcuts.evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))),['#rrr','/v2/kos/index.html','/v2/who-what.html','/v2/library.html','#q10-prompt-builder']);
+ assert.deepEqual(await shortcuts.evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))),['#rrr','/v2/kos/index.html','/v2/who-what.html','#q10-prompt-builder'],'Legacy shortcuts retain non-search routes; the single search entrance is above this group');
  const positions=await shortcuts.evaluateAll(xs=>xs.map(a=>{const r=a.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width};}));
  assert(positions[0].w>positions[1].w*1.8&&Math.abs(positions[1].y-positions[2].y)<2&&Math.abs(positions[3].y-positions[4].y)<2,'Ask Q must be full width above two rows of two shortcuts');
  assert.equal(await page.locator('.qp-first-discovery a[href="#q10-prompt-builder"]').count(),1);
