@@ -90,7 +90,8 @@ try{
  for(const width of [320,390,768,1440]){
   const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false});
   const page=await ctx.newPage();
-  await page.goto(base+'/v2/community-life.html#arts',{waitUntil:'domcontentloaded'});
+  await page.goto(base+'/v2/community-life.html#arts',{waitUntil:'load'});
+  assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).scrollBehavior),'auto','Directory anchors land immediately without scripted scrolling');
   const door=page.locator('#arts a[href="/v2/creative-corner.html"]');
   assert.equal(await door.count(),1);await door.click();
   assert(page.url().includes('/v2/creative-corner'));
