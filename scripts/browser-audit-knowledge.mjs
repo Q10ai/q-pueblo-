@@ -8,12 +8,33 @@ const {chromium}=require('playwright');
 const base='http://127.0.0.1:8766';
 const browser=await chromium.launch({headless:true});
 const reports=[];
+async function assertAlignedTopicDoors(page) {
+ const metrics=await page.evaluate(()=>{
+  const cards=[...document.querySelectorAll('.qp-explore-grid > li > .qp-family-door')];
+  const rows=new Map();let clipped=[];
+  for(const card of cards){
+   const b=card.getBoundingClientRect(),summary=card.querySelector('summary');
+   const row=Math.round(b.top);if(!rows.has(row))rows.set(row,[]);
+   rows.get(row).push(b.height);
+   const copy=summary.querySelector('.ke-card-copy');
+   if(b.left< -1||b.right>innerWidth+1||summary.scrollWidth>summary.clientWidth+2||copy.scrollWidth>copy.clientWidth+2)clipped.push(copy.textContent);
+  }
+  return {count:cards.length,rows:[...rows.values()],clipped};
+ });
+ assert.equal(metrics.count,12);
+ assert(metrics.rows.every(row=>Math.max(...row)-Math.min(...row)<=2),'Closed cards align across each row: '+JSON.stringify(metrics));
+ assert.equal(metrics.clipped.length,0,'Topic titles and descriptions fit their cards: '+JSON.stringify(metrics));
+}
 async function openHomepageReadingPaths(page) {
  const panels=page.locator('.ke-home-group');
  assert.equal(await panels.count(),5,'Five resident reading paths');
  assert(await page.locator('#qp-front-search-open').isVisible(),'One search entrance is available without opening a topic');
  assert.equal(await page.locator('#qp-front-search-open').count(),1);
  assert.equal(await page.locator('#ke-front-q').count(),0);
+ assert.equal(await page.locator('#subject-search').count(),0,'No legacy duplicate search input');
+ assert.equal(await page.locator('main form[role="search"],main input[type="search"]').count(),0,'No search field outside its flyout');
+ assert.equal(await page.locator('main a[href="/v2/library.html"]').count(),1,'Only the single homepage search entrance links to the library search');
+ await assertAlignedTopicDoors(page);
  assert(await page.evaluate(()=>{const help=document.querySelector('#help-first'),welcome=document.querySelector('.qp-welcome-scene'),tools=document.querySelector('.qp-top-tools'),last=document.querySelector('#qp-door-research'),search=document.querySelector('#qp-front-search-open');return help.nextElementSibling===welcome&&!!(welcome.compareDocumentPosition(tools)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(last.compareDocumentPosition(search)&Node.DOCUMENT_POSITION_FOLLOWING)}),'Help, welcome, tools, all entrances then search');
  for(const panel of await panels.all()){
   assert.equal(await panel.evaluate(e=>e.open),false,'Reading path starts collapsed');
@@ -112,6 +133,11 @@ try{
  const ctx=await browser.newContext({viewport:{width:390,height:850}});
  const page=await ctx.newPage();
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+ // Larger user-selected type can move the topic cards to one column instead of squeezing words.
+ await page.evaluate(()=>{document.documentElement.style.fontSize='125%'});
+ await assertAlignedTopicDoors(page);
+ await page.evaluate(()=>{document.documentElement.style.removeProperty('font-size')});
+ await assertAlignedTopicDoors(page);
  // Three independent, keyboard-dismissable flyouts retain one canonical control each.
  assert.equal(await page.locator('.qp-front-flyouts [data-qp-front-flyout]').count(),3);
  assert.equal(await page.locator('.qp-help-grid>li').count(),8);
@@ -131,6 +157,7 @@ try{
  await page.locator('.ke-home-content #rrr').waitFor({state:'attached'});assert.equal(await page.locator('.ke-home-content #rrr').count(),1);
  await page.locator('#qp-front-search-open').click();
  assert(await page.locator('.qp-front-dialog[open] #library-query').isVisible());
+ assert.equal(await page.locator('input[type="search"]').count(),1,'Exactly one search input during the search flyout');
  await page.locator('#library-query').fill('county budget');
  await page.locator('#library-results .direct-answer').waitFor({state:'visible',timeout:15000});
  assert((await page.locator('#library-results').innerText()).includes('What Q Pueblo knows'));
@@ -230,9 +257,9 @@ try{
  assert(freeRect&&neighbor&&Math.abs(freeRect.width-neighbor.width)<2&&Math.abs(freeRect.height-neighbor.height)<2,'Free resources must match the other illustrated subject tiles');
  assert.equal(await page.locator('#resident-needs [data-topic="help"]').count(),1);
  const shortcuts=page.locator('.qp-first-discovery .qp-reading-shortcuts a');
- assert.deepEqual(await shortcuts.evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))),['#rrr','/v2/kos/index.html','/v2/who-what.html','/v2/library.html','#q10-prompt-builder']);
+ assert.deepEqual(await shortcuts.evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))),['#rrr','/v2/kos/index.html','/v2/who-what.html','#q10-prompt-builder'],'Legacy shortcuts retain non-search routes; the single search entrance is above this group');
  const positions=await shortcuts.evaluateAll(xs=>xs.map(a=>{const r=a.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width};}));
- assert(positions[0].w>positions[1].w*1.8&&Math.abs(positions[1].y-positions[2].y)<2&&Math.abs(positions[3].y-positions[4].y)<2,'Ask Q must be full width above two rows of two shortcuts');
+ assert(positions[0].w>positions[1].w*1.8&&Math.abs(positions[1].y-positions[2].y)<2&&positions[3].y>positions[2].y&&Math.abs(positions[0].w-positions[3].w)<2,'Full-width Ask and Prompt Builder surround the two retained topic shortcuts');
  assert.equal(await page.locator('.qp-first-discovery a[href="#q10-prompt-builder"]').count(),1);
  assert.equal(await page.locator('#contracts-public-assets h2 a').getAttribute('href'),'/v2/research/contracts-public-assets.html');
  await page.locator('#contracts-public-assets h2 a').click();
