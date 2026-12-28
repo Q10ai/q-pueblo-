@@ -221,3 +221,15 @@
  #home .qp-current-focus{padding:.4rem .7rem}
  #home .qp-secondary-links{font-size:.88rem;line-height:1.6}
 }
+
+/* Keep closed T.A.C.O. cards aligned, without stretching their neighbors when a door is open. */
+#home .qp-taco-front .qp-explore-grid:not(:has(.qp-family-door[open])){align-items:stretch}
+#home .qp-taco-front .qp-explore-grid:not(:has(.qp-family-door[open]))>li>.qp-family-door{height:100%;box-sizing:border-box}
+#home .qp-taco-front .qp-explore-grid:not(:has(.qp-family-door[open]))>li>.qp-family-door>summary{height:100%}
+#home .qp-family-door>summary .ke-card-copy{min-width:0;word-break:normal;overflow-wrap:break-word}
+#home .qp-family-door>summary strong{word-break:normal;overflow-wrap:break-word;text-wrap:balance}
+@media(max-width:560px){
+ #home .qp-taco-front .qp-explore-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.4rem),1fr))}
+ #home .qp-family-door>summary{min-height:124px;min-width:0;align-content:start}
+ #home .qp-family-door>summary .ke-card-copy{width:100%}
+}
