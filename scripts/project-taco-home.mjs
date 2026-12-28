@@ -27,7 +27,7 @@ const entranceArt={
  "qp-door-government": "qp-refresh-governance",
  "qp-door-money": "qp-refresh-public-finance",
  "qp-door-health": "qp-top10-medicaid-2027",
- "qp-door-heritage": "qp-dimensional-heritage-stories",
+ "qp-door-heritage": "qp-dimensional-subject-places",
  "qp-door-housing": "qp-top10-pueblo-west-infrastructure-2027",
  "qp-door-safety": "qp-top10-sheriff-staffing-2027",
  "qp-door-land": "qp-refresh-shared-resources",
