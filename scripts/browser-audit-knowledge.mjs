@@ -11,17 +11,18 @@ const reports=[];
 async function assertAlignedTopicDoors(page) {
  const metrics=await page.evaluate(()=>{
   const cards=[...document.querySelectorAll('.qp-explore-grid > li > .qp-family-door')];
-  const rows=new Map();let clipped=[];
+  const rows=new Map();let clipped=[],art=[];
   for(const card of cards){
    const b=card.getBoundingClientRect(),summary=card.querySelector('summary');
    const row=Math.round(b.top);if(!rows.has(row))rows.set(row,[]);
    rows.get(row).push(b.height);
-   const copy=summary.querySelector('.ke-card-copy');
+   const copy=summary.querySelector('.ke-card-copy'),img=summary.querySelector('img');const sb=summary.getBoundingClientRect(),ib=img.getBoundingClientRect();art.push({id:card.id,w:ib.width/sb.width,h:ib.height/sb.height,fit:getComputedStyle(img).objectFit});
    if(b.left< -1||b.right>innerWidth+1||summary.scrollWidth>summary.clientWidth+2||copy.scrollWidth>copy.clientWidth+2)clipped.push(copy.textContent);
   }
-  return {count:cards.length,rows:[...rows.values()],clipped};
+  return {count:cards.length,rows:[...rows.values()],clipped,art};
  });
  assert.equal(metrics.count,12);
+ assert(metrics.art.every(a=>a.w>=.98&&a.h>=.98&&a.fit==='cover'),'Illustration fills the whole clickable tile: '+JSON.stringify(metrics.art));
  assert(metrics.rows.every(row=>Math.max(...row)-Math.min(...row)<=2),'Closed cards align across each row: '+JSON.stringify(metrics));
  assert.equal(metrics.clipped.length,0,'Topic titles and descriptions fit their cards: '+JSON.stringify(metrics));
 }
@@ -612,8 +613,11 @@ try{
  assert(await hp.locator('.qp-subject-guide a[href="/v2/community-resources.html#medical"]').isVisible());
  assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await hp.goto(base+'/',{waitUntil:'domcontentloaded'});
- assert(await hp.locator('#help-first').evaluate(e=>getComputedStyle(e).backgroundColor==='rgb(108, 41, 56)'));
- assert(await hp.locator('#qp-home-help>summary img').evaluate(e=>e.getBoundingClientRect().width>=46));
+ assert(await hp.locator('#help-first').evaluate(e=>getComputedStyle(e).backgroundColor==='rgb(180, 37, 70)'));
+ await hp.locator('#qp-home-help>summary img').scrollIntoViewIfNeeded();
+ await hp.waitForFunction(()=>{const img=document.querySelector('#qp-home-help>summary img');return img?.complete&&img.naturalWidth>0});
+ assert(await hp.locator('#qp-home-help>summary img').evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>=e.parentElement.getBoundingClientRect().width-2));
+ assert(await hp.locator('#qp-home-help>summary img').getAttribute('src')==='/assets/story-tiles/qp-dimensional-discovery-help.webp');
  await hp.locator('#qp-home-help>summary').click();
  assert(await hp.locator('#qp-home-help .qp-family-guide').isVisible());
  assert.equal(await hp.locator('#qp-front-search-open').count(),1);
