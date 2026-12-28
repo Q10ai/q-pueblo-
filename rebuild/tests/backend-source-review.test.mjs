@@ -47,8 +47,8 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.equal(next.records.length,original.records.length);
  assert.deepEqual(next.categories,original.categories);
  assert.deepEqual(next.records.map(r=>r.id),original.records.map(r=>r.id));
- assert.equal(result.count,212);
- assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,212);
+ assert.equal(result.count,226);
+ assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,226);
  const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
  assert.deepEqual(ids(result.html),ids(html));
  for(const r of original.records){
@@ -58,7 +58,7 @@ test('resident access update preserves the existing 79 identities, categories an
  }
  assert.ok(result.html.includes('tel:7195834392'));
  assert.ok(result.html.includes('tel:8002213943'));
- assert.deepEqual(next.sourceReview.reviewedRecords,['211','988','aa','acova','aging','behavioral211','care-share','casa','catholic-charities','cccap','childhood','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-family','county-food','county-health','county-housing','court','crossroads','ctsr','d60','dav','dv-hotline','find-treatment','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','hsppr','kinship','kinship-foster','library','mariposa','medidrive','mental-county','nemt-state','paws','pcc','pchc','pet-pantry','plentiful','poison-control','posada','pueblo-shelter','residential','samhsa-helpline','snap','soco-spay','socohr','soup-kitchen','srda','srda-rides','sure','transport','tre-food','va','veterans-crisis','victim','volunteer','wic','workforce']);
+ assert.deepEqual(next.sourceReview.reviewedRecords,['211','988','aa','acova','aging','behavioral211','care-share','casa','catholic-charities','cccap','childhood','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-family','county-food','county-health','county-housing','court','crossroads','ctsr','d60','dav','disaster','dv-hotline','find-treatment','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','hsppr','kinship','kinship-foster','library','mariposa','medidrive','mental-county','nemt-state','older-health','paws','pcc','pchc','pet-pantry','plentiful','poison-control','posada','pueblo-shelter','residential','samhsa-helpline','snap','soco-spay','socohr','soup-kitchen','srda','srda-rides','sure','transport','tre','tre-food','va','van-plan','veterans-crisis','victim','volunteer','wic','workforce']);
  for(const [id,phone] of Object.entries({'hsppr':'719-404-5415','pet-pantry':'303-818-0618','paws':'719-543-6464','soco-spay':'719-564-3776'})){
   const item=next.records.find(x=>x.id===id);
   assert.equal(item.phone,phone);assert.equal(item.availability,'not_verified');assert.equal(item.directConfirmation,false);assert.ok(result.html.includes('tel:'+phone.replace(/\D/g,'')));
@@ -146,3 +146,10 @@ test('resident access update preserves the existing 79 identities, categories an
 });
 
 
+
+test('reviewed disaster, aging and transport routes retain caveats and direct fallbacks',()=>{
+ const before=JSON.parse(fs.readFileSync('public/v2/data/community-resources-2026-12-26.json','utf8'));const next=reviewResidentSourceData(before);
+ const result=reviewResidentSourcePage(fs.readFileSync('public/v2/community-resources.html','utf8'),before,next);
+ for(const id of ['disaster','older-health','tre','van-plan']){const r=next.records.find(x=>x.id===id);assert.equal(r.sourceReviewed,'2026-12-28');assert.equal(r.availability,'not_verified');assert.equal(r.directConfirmation,false);assert(r.accessLinks.length>=2);}
+ for(const phrase of ['pueblopermits.com/aspen-acres-fire-recovery-resources/','tel:7196019991','tel:7195836611','not proof of an available ride'])assert(result.html.includes(phrase));
+});
