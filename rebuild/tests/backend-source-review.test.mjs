@@ -47,8 +47,8 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.equal(next.records.length,original.records.length);
  assert.deepEqual(next.categories,original.categories);
  assert.deepEqual(next.records.map(r=>r.id),original.records.map(r=>r.id));
- assert.equal(result.count,99);
- assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,99);
+ assert.equal(result.count,123);
+ assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,123);
  const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
  assert.deepEqual(ids(result.html),ids(html));
  for(const r of original.records){
@@ -58,7 +58,7 @@ test('resident access update preserves the existing 79 identities, categories an
  }
  assert.ok(result.html.includes('tel:7195834392'));
  assert.ok(result.html.includes('tel:8002213943'));
- assert.deepEqual(next.sourceReview.reviewedRecords,['211','aa','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-housing','dv-hotline','food-map','friendly-harbor','housing-authority','kinship','kinship-foster','medidrive','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','soup-kitchen','wic','workforce']);
+ assert.deepEqual(next.sourceReview.reviewedRecords,['211','988','aa','behavioral211','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-housing','crossroads','dv-hotline','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','medidrive','mental-county','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','socohr','soup-kitchen','sure','wic','workforce']);
  for(const [id,phone] of Object.entries({'snap':'719-583-6160','cccap':'719-253-7929','workforce':'719-562-3731','kinship':'719-601-6008','kinship-foster':'719-583-6359','residential':'719-583-6987'})) {
   const r=next.records.find(x=>x.id===id);
   assert.equal(r.phone,phone);assert.ok(result.html.includes('tel:'+phone.replace(/\D/g,'')));assert.equal(r.directConfirmation,false);
@@ -86,5 +86,10 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.ok(next.records.find(x=>x.id==='cooperative-care').hours.includes('closed Fridays'));
  for(const p of ['7195456540','7195437484','7196663849','7195836160']) assert.ok(result.html.includes('tel:'+p));
  assert.ok(result.html.includes('href="https://careandshare.org/findfood/food-locator/"'));
+ for(const [id,tel] of Object.entries({'988':'988','health-solutions':'719-545-2746','crossroads':'719-546-6666','socohr':'719-289-7149','behavioral211':'211'})){const r=next.records.find(x=>x.id===id);assert.equal(r.phone,tel);assert.ok(result.html.includes('tel:'+tel.replace(/\D/g,'')));assert.equal(r.directConfirmation,false);}
+ assert.ok(next.records.find(x=>x.id==='mental-county').accessGuidance.includes('not mental health treatment'));
+ assert.ok(next.records.find(x=>x.id==='crossroads').accessGuidance.includes('not necessarily all admissions'));
+ assert.ok(next.records.find(x=>x.id==='sure').accessGuidance.includes('not a clinical intake service'));
+ assert.ok(next.records.find(x=>x.id==='988').accessGuidance.includes('July 1, 2025'));
 
 });
