@@ -1,0 +1,53 @@
+{
+  "schema": "qp.prepublication-review-receipt.v1",
+  "date": "2026-12-28",
+  "scope": "Resident-facing illustrated T.A.C.O. entrances and emergency color. Existing research and service pathways remain preserved.",
+  "reviewedPR": 388,
+  "reviewedHead": "bb16298b0a40b515296fae8d7305e4dfbc6b86e5",
+  "mergedSource": "87d54545d048d72acbdfde4e354a704ea23a744a",
+  "includedPriorBehavioralPR": 387,
+  "priorSource": "5b8459f845298b1e79f3aad53e7d8a145added23",
+  "reviewedChanges": [
+    "Twelve existing illustration entrances use full tile images, distinct help image, mobile readable labels and native disclosures.",
+    "Brighter chili red emergency strip; three original direct urgent contacts and short backup routes.",
+    "Single homepage search follows entrances; all existing research and resource paths preserved."
+  ],
+  "sourceIdentityUnchangedAcrossMerge": true,
+  "pullRequestChecks": [
+    {
+      "name": "Q-Pueblo Launch Candidate Integrity",
+      "run": 52306532385,
+      "conclusion": "success"
+    },
+    {
+      "name": "Q-Pueblo Public Beta Validation",
+      "run": 52306532257,
+      "conclusion": "success"
+    },
+    {
+      "name": "Civic signal prototype tests",
+      "run": 52306532261,
+      "conclusion": "success"
+    },
+    {
+      "name": "Q-Pueblo Cloudflare Pages deployment",
+      "run": 52306532537,
+      "conclusion": "success"
+    },
+    {
+      "name": "Public browser and accessibility audit",
+      "run": 52306532260,
+      "conclusion": "success"
+    },
+    {
+      "name": "Q Pueblo v2 context and site checks",
+      "run": 52306532452,
+      "conclusion": "success"
+    }
+  ],
+  "mainChecks": "PENDING: exact merge check lookup returned no runs; no production authorization. Validate final source revision using existing unmodified main gates before approval.",
+  "publicationAuthorized": false,
+  "publicRelease": false,
+  "rollbackSource": "34ed678eef4fa2296dd609ecdd5b7c2e16244be1",
+  "notes": "The owner-directed visual update has no production effect until the exact source passes the existing release workflow. No new assets, spending, personal or protected information."
+}
