@@ -1,0 +1,8 @@
+{
+  "schema": "qp.owner-directed-release.v1",
+  "commit": "9acb273105ae7206660f86cc9f9c755900e54f73",
+  "decision": "PUBLISH",
+  "publisher": "Cindy Russell (standing owner-approved routine release)",
+  "approvedAt": "2026-12-28T07:08:52.581Z",
+  "target": "qpueblo"
+}
