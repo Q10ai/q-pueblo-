@@ -1,4 +1,5 @@
 import {projectSubjectArt} from './project-subject-art.mjs';
+import {projectResidentSourceReview} from './project-resident-source-review.mjs';
 import {projectResidentTrust} from './project-resident-trust.mjs';
 import {projectYearEndEvidence,edition as yearEndEdition} from './project-year-end-evidence.mjs';
 import {projectTacoHome} from './project-taco-home.mjs';
@@ -70,6 +71,8 @@ if(!candidate){
 }
 fs.mkdirSync(out,{recursive:true});
 fs.cpSync('public/v2',path.join(out,'v2'),{recursive:true,dereference:false});
+const residentSourceReceipt=projectResidentSourceReview({read,write});
+if(residentSourceReceipt.records!==9||residentSourceReceipt.renderedCards<residentSourceReceipt.records)throw Error('Resident source projection incomplete');
 const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-riverwalk-hero-mobile.webp','q-pueblo-approved-logo.jpg','pueblo-entry-art.webp','pueblo-report-art.webp','qp-community-budget-perspectives.svg','ptdio-pueblo-infrastructure.svg'];
 for(const asset of art){
  const from=path.join(ROOT,'assets',asset);

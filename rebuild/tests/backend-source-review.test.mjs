@@ -38,3 +38,24 @@ test('budget supplement is returned to canonical mapping without rewriting exist
  assert.deepEqual(data.papers,[prior,paper]);
  assert.throws(()=>projectBudgetEvidence(adapter),/Repeated budget evidence edition/);
 });
+import fs from 'node:fs';
+import {reviewResidentSourceData,reviewResidentSourcePage,residentReviews} from '../../scripts/project-resident-source-review.mjs';
+test('resident access update preserves the existing 79 identities, categories and original anchors',()=>{
+ const original=JSON.parse(fs.readFileSync('public/v2/data/community-resources-2026-12-26.json','utf8'));
+ const html=fs.readFileSync('public/v2/community-resources.html','utf8');
+ const next=reviewResidentSourceData(original),result=reviewResidentSourcePage(html,original,next);
+ assert.equal(next.records.length,original.records.length);
+ assert.deepEqual(next.categories,original.categories);
+ assert.deepEqual(next.records.map(r=>r.id),original.records.map(r=>r.id));
+ assert.equal(result.count,32);
+ assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,32);
+ const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+ assert.deepEqual(ids(result.html),ids(html));
+ for(const r of original.records){
+  const item=next.records.find(x=>x.id===r.id);
+  if(!residentReviews[r.id])assert.deepEqual(item,r);
+  else {assert.equal(item.sourceReviewed,'2026-12-28');assert.equal(item.priorPublishedAccess.sourceReviewed,r.sourceReviewed);assert.equal(item.availability,'not_verified');assert.equal(item.directConfirmation,false);}
+ }
+ assert.ok(result.html.includes('tel:7195834392'));
+ assert.ok(result.html.includes('tel:8002213943'));
+});

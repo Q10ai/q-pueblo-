@@ -49,13 +49,30 @@ try{
  assert.equal(receipt.canonicalEditions,18);
  assert.equal(receipt.livingEditions,53);
  const authored=await fetch(base+'/v2/research-papers.v1.json').then(r=>{assert(r.ok);return r.json();});
- // The financial supplement is appended after the knowledge projection. Preserve both edition counts.
+ // The existing supplement now participates in the same full research crosswalk.
  const supplements=authored.papers.filter(p=>p.id==='paper:budget-evidence-2026-11-28');
- assert.equal(supplements.length,1,'Expected the separately staged financial supplement');
+ assert.equal(supplements.length,1,'Expected exactly one preserved financial supplement');
  assert.equal(new Set(authored.papers.map(p=>p.id)).size,authored.papers.length,'Duplicate authored edition');
- const sourceAuthored=authored.papers.filter(p=>p.id!=='paper:budget-evidence-2026-11-28');
- assert.equal(receipt.existingAuthoredPapers,sourceAuthored.length);
- assert.equal(receipt.distinctEditionIdentities,239+sourceAuthored.length);
+ const recovered=await fetch(base+'/v2/research/knowledge-editions.v1.json').then(r=>{assert(r.ok);return r.json();});
+ const aspen=await fetch(base+'/v2/research/aspen-acres-packets.v1.json').then(r=>{assert(r.ok);return r.json();});
+ const integrity=await fetch(base+'/v2/research/edition-integrity.v1.json').then(r=>{assert(r.ok);return r.json();});
+ const allIds=[...authored.papers,...recovered.papers,...aspen.papers].map(p=>p.id).sort();
+ assert.equal(new Set(allIds).size,allIds.length,'All research IDs unique across catalogs');
+ assert.equal(receipt.existingAuthoredPapers,authored.papers.length);
+ assert.equal(receipt.distinctEditionIdentities,allIds.length);
+ assert.equal(receipt.editionIntegrityRecords,allIds.length);
+ assert.deepEqual(integrity.records.map(p=>p.id).sort(),allIds,'Every published research record is crosswalk mapped');
+ assert.deepEqual(integrity.records.find(p=>p.id===supplements[0].id).targets,['money:1','money:5']);
+ const scoped=integrity.records.filter(r=>r.sourceReviewDate==='2026-12-28');
+ assert.equal(scoped.length,5);
+ const verified=new Map(integrity.records.map(r=>[r.id,r]));
+ for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
+ const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
+ assert.equal(help.records.length,79);
+ assert.equal(help.sourceReview.reviewedRecords.length,9);
+ for(const id of help.sourceReview.reviewedRecords){const item=help.records.find(r=>r.id===id);assert.equal(item.directConfirmation,false);assert.equal(item.sourceReviewed,'2026-12-28');assert(item.priorPublishedAccess);}
+ assert.equal(help.records.find(r=>r.id==='wic').phone,'719-583-4392');
+ assert.equal(help.records.find(r=>r.id==='county-dhs').phone,'719-583-6160');
  const supplement=await fetch(base+supplements[0].url);assert(supplement.ok,'Financial supplement route missing');
  const supplementDownload=await fetch(base+supplements[0].download);assert(supplementDownload.ok,'Financial supplement download missing');
  assert.equal(await supplementDownload.text(),supplements[0].text,'Financial supplement download drift');
@@ -85,6 +102,16 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile horizontal overflow');
   await ctx.close();
   reports.push({width,offlineReading:true,download:true});
+ }
+ for(const width of [360,768]){
+  const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false});
+  const page=await ctx.newPage();
+  await page.goto(base+'/v2/community-resources.html#food',{waitUntil:'domcontentloaded'});
+  assert(await page.locator('#food a[href="tel:7195834392"]').count()>0,'Direct Pueblo nutrition clinic phone');
+  assert(await page.locator('#food a[href="https://www.coloradowic.gov/find-wic-clinic/pueblo-wic-clinic"]').count()>0,'Direct official WIC pathway');
+  assert(await page.locator('#transport a[href="tel:8002213943"]').count()>0,'Escalation beyond broker');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Help mobile horizontal overflow');
+  await ctx.close();
  }
  // Creative Corner is an existing community-door deeper route, not another homepage search.
  for(const width of [320,390,768,1440]){
