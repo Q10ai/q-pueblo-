@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {applySourceReview,sourceReviews} from './project-source-review.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decode=s=>String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(raw,k)=>{
  const dict={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',ldquo:'“',rdquo:'”',lsquo:'‘',rsquo:'’',hellip:'…',bull:'•',times:'×',le:'≤',ge:'≥'};
@@ -96,6 +97,7 @@ const living={
  'compatible-packets':['ai:7','kos:2','media:3'], 'regional-leap':['solutions:2','ai:8','kos:5']
 };
 const authored={
+ 'paper:budget-evidence-2026-11-28':['money:1','money:5'],
  'paper:creative-pueblo-2026-12-28':['culture:3','culture:4','culture:6','recreation:6','money:3','money:4','money:6','economy:4'],
  'paper:council-dec28-2026':['governance:1','governance:3','governance:4','governance:5','governance:11','money:1','money:4','money:5','money:8','economy:9','housing:4','infrastructure:1','infrastructure:2','safety:6','social:3'],
  'paper:follow-dollar-2026-12-22':['economy:7','economy:9','economy:10','economy:11','economy:12','money:4','money:5','money:8'],
@@ -224,10 +226,12 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
   const download='/v2/research/knowledge-editions/'+safeID+'.txt';
   const text=title+'\n\nQ Pueblo — preserved public research edition\nOriginal edition: '+edition+'\n'+status+'\n\n'+body+'\n\nOriginal reading: https://qpueblo.pages.dev'+originalRoute+'\n\nOriginal public references (not rechecked):\n'+refs.map(x=>x.title+' — '+x.url).join('\n')+'\n';
   assert(!privatePattern.test(text),'Restricted material in edition; review privately');
-  const record={id,title,url,download,edition:date(edition),editionMeaning:'Original dated public research; migrated for reading, not freshly verified',status,collections:['living','curated','pages'],abstract:summary,keywords:title+' '+targets.map(t=>topicMap.get(t).title).join(' '),text,sources:refs,originalRoute,sourceKind:kind};
-  write(download.slice(1),text);
+  const originalRecord={id,title,url,download,edition:date(edition),editionMeaning:'Original dated public research; migrated for reading, not freshly verified',status,collections:['living','curated','pages'],abstract:summary,keywords:title+' '+targets.map(t=>topicMap.get(t).title).join(' '),text,sources:refs,originalRoute,sourceKind:kind};
+  const record=applySourceReview(originalRecord);
+  assert(!privatePattern.test(record.text)&&record.sources.every(x=>publicURL(x.url)),'Invalid reviewed public source '+id);
+  write(download.slice(1),record.text);
   editions.push(record);all.push({record,targets,primary:true});
-  receipts.push({id,kind,originalRoute,sourcePath,sourceSha256:sourceHash,publicTextSha256:sha(text),bodyCharacters:body.length,targets,edition});
+  receipts.push({id,kind,originalRoute,sourcePath,sourceSha256:sourceHash,publicTextSha256:sha(record.text),...(record.sourceReviewDate?{originalPublicTextSha256:sha(text),originalAbstractSha256:sha(summary),sourceReviewDate:record.sourceReviewDate}:{}),bodyCharacters:body.length,targets,edition});
  }
  for(const r of canonical.reports){
   const originalRoute='/report-'+r.slug+'.html';
@@ -311,6 +315,7 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
   const items=perTopic.get(t)||[];
   items.push(x);perTopic.set(t,items);
  }
+ const recordById=new Map(all.map(x=>[x.record.id,x.record]));
  let rendered=0,topicCount=0,compactReferences=0;
  for(const subject of subjects){
   const file=paths.get(subject.slug);let html=read(file);const visibleEditions=new Set();
@@ -332,6 +337,9 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
     const actions='<p class="qp-knowledge-actions">'+original+'<a href="'+esc(r.download)+'" download>Download research</a> · <a href="'+exact+'">Find this exact record</a></p>';
     const sources=[...new Map((r.sources||[]).filter(x=>publicURL(x.url)).map(x=>[x.url,x])).values()].slice(0,5);
     const links=sources.length?'<p class="qp-reading-sources"><strong>Sources:</strong> '+sources.map(x=>'<a href="'+esc(x.url)+'">'+esc(x.title&&x.title!==x.url?x.title:new URL(x.url).hostname)+'</a>').join(' · ')+'</p>':'';
+    const related=(r.relatedResearch||[]).map(x=>{const target=recordById.get(x.id);assert(target,'Unresolved research link '+x.id);return '<a href="'+esc(target.url)+'">'+esc(x.title)+'</a>';});
+    const review=r.sourceReviewDate?'<p><strong>What you can do:</strong> '+esc(r.readerOptions)+'</p><p class="micro">Source review: '+esc(r.sourceReviewDate)+' · original edition preserved. '+esc(r.sourceReviewLimits)+'</p>':'';
+    const relatedLinks=related.length?'<p class="qp-reading-direct"><strong>Related research:</strong> '+related.join(' · ')+'</p>':'';
     const meta='<p class="micro qp-reading-edition"><strong>Research date and status:</strong> '+esc(r.edition)+' · '+esc(r.status)+'</p>';
     if(duplicateBackground(x))return '<div class="qp-knowledge-reading qp-related-reading"'+ref+'><h4>'+esc(r.title)+'</h4><details class="qp-reading-depth"><summary>Read the broader research</summary><p class="qp-story-summary">'+esc(r.abstract)+'</p>'+(main?'<div class="qp-authored-body">'+esc(r.text)+'</div>':'<p><a href="'+esc(r.url)+'">Read the full research</a></p>')+links+meta+actions+'</details></div>';
     // Repeat only when needed for direct entry to this topic. A secondary occurrence
@@ -342,7 +350,7 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
     }
     visibleInTopic++;visibleEditions.add(r.id);
     const depth=main?'<details class="qp-reading-depth"><summary>Read the complete research</summary><div class="qp-authored-body">'+esc(r.text)+'</div>'+meta+actions+'</details>':'<p class="qp-reading-direct"><a href="'+esc(r.url)+'">Read the full story</a></p><details class="qp-reading-depth"><summary>Research dates and downloads</summary>'+meta+actions+'</details>';
-    return '<div class="qp-knowledge-reading qp-answer-first"'+ref+'><h4>'+esc(r.title)+'</h4><p class="qp-story-summary">'+esc(r.abstract)+'</p>'+links+depth+'</div>';
+    return '<div class="qp-knowledge-reading qp-answer-first"'+ref+'><h4>'+esc(r.title)+'</h4><p class="qp-story-summary">'+esc(r.abstract)+'</p>'+review+links+relatedLinks+depth+'</div>';
    }).join('');
    const marker='<article id="'+target.anchor+'" class="kos-topic-panel"><h3>'+esc(target.title)+'</h3>';
    // Entity spelling in existing HTML can differ; use exact anchor and heading span.
@@ -355,8 +363,16 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
  }
  assert.equal(topicCount,subjects.reduce((n,s)=>n+s.subtopics.length,0),'All subject entrances must have a substantive mapped reading');
  // Per-edition integrity receipts: byte identity and mapping are not independent factual review.
- const integrity=all.map(({record:r,targets})=>({id:r.id,contentSha256:sha(r.text),abstractSha256:sha(r.abstract),edition:r.edition,targets,sourceCount:(r.sources||[]).length,checks:{textPresent:typeof r.text==='string'&&r.text.length>100,answerPresent:typeof r.abstract==='string'&&r.abstract.length>40,mapped:targets.every(t=>topicMap.has(t)),sourceLinksPresent:Array.isArray(r.sources)&&r.sources.length>0},independentFactCheck:'not certified by projection',humanOutcomeValidation:'not established'}));
+ const relatedBy=new Map();
+ for(const {record:r} of all)for(const rel of r.relatedResearch||[]){
+  assert(recordById.has(rel.id),'Unresolved reviewed research crosswalk '+rel.id);
+  const inverse=relatedBy.get(rel.id)||[];inverse.push(r.id);relatedBy.set(rel.id,inverse);
+ }
+ const integrity=all.map(({record:r,targets})=>({id:r.id,contentSha256:sha(r.text),abstractSha256:sha(r.abstract),edition:r.edition,targets,sourceCount:(r.sources||[]).length,...(relatedBy.has(r.id)?{relatedBy:relatedBy.get(r.id)}:{}),...(r.sourceReviewDate?{originalTextSha256:r.originalTextSha256,originalAbstractSha256:sha(r.originalAbstract),sourceReviewDate:r.sourceReviewDate,relatedResearch:r.relatedResearch.map(x=>x.id)}:{}),checks:{textPresent:typeof r.text==='string'&&r.text.length>100,answerPresent:typeof r.abstract==='string'&&r.abstract.length>40,mapped:targets.every(t=>topicMap.has(t)),sourceLinksPresent:Array.isArray(r.sources)&&r.sources.length>0},independentFactCheck:'not certified by projection',humanOutcomeValidation:'not established'}));
  assert(integrity.every(x=>x.checks.textPresent&&x.checks.answerPresent&&x.checks.mapped),'Incomplete per-edition integrity record');
+ const reviewed=integrity.filter(x=>x.sourceReviewDate);
+ assert.deepEqual(reviewed.map(x=>x.id).sort(),Object.keys(sourceReviews).sort(),'Missing dated review of original research records');
+ assert(reviewed.every(x=>x.checks.sourceLinksPresent&&x.originalTextSha256&&x.originalAbstractSha256&&x.relatedResearch.every(id=>relatedBy.get(id)?.includes(x.id))),'Incomplete reviewed source or Crosswalk receipt');
  write('v2/research/edition-integrity.v1.json',JSON.stringify({schema:'qp.edition-integrity.v1',edition:gapEdition.edition,boundary:'TSLP projection checks for content, lineage and mapping only; source links do not establish truth, operational fitness or independent review.',records:integrity},null,2)+'\n');
  const registry={schema:'qp.public-knowledge-editions.v1',edition:'2026-11-25',boundary:'Preserved public research and additional bounded explanatory readings. Original dates, unresolved findings and review limits remain; no controlled archive or autonomous authority.',papers:editions};
  write('v2/research/knowledge-editions.v1.json',JSON.stringify(registry)+'\n');

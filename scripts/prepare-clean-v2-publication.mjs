@@ -1,4 +1,5 @@
 import {projectSubjectArt} from './project-subject-art.mjs';
+import {projectResidentSourceReview} from './project-resident-source-review.mjs';
 import {projectResidentTrust} from './project-resident-trust.mjs';
 import {projectYearEndEvidence,edition as yearEndEdition} from './project-year-end-evidence.mjs';
 import {projectTacoHome} from './project-taco-home.mjs';
@@ -70,6 +71,8 @@ if(!candidate){
 }
 fs.mkdirSync(out,{recursive:true});
 fs.cpSync('public/v2',path.join(out,'v2'),{recursive:true,dereference:false});
+const residentSourceReceipt=projectResidentSourceReview({read,write});
+if(residentSourceReceipt.records!==9||residentSourceReceipt.renderedCards<residentSourceReceipt.records)throw Error('Resident source projection incomplete');
 const art=['pueblo-mark.webp','pueblo-riverwalk-hero.webp','pueblo-riverwalk-hero-mobile.webp','q-pueblo-approved-logo.jpg','pueblo-entry-art.webp','pueblo-report-art.webp','qp-community-budget-perspectives.svg','ptdio-pueblo-infrastructure.svg'];
 for(const asset of art){
  const from=path.join(ROOT,'assets',asset);
@@ -300,14 +303,14 @@ if(fs.existsSync(path.join(out,'report-city-mill-levy-2026.html'))){
  write('report-city-mill-levy-2026.html',read('report-city-mill-levy-2026.html').replace('<section class="archive-text">',block+'<section class="archive-text">'));
 }
 // Bring the actual existing public research into the reader and KOS before release verification.
-const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write,additionalAuthoredPapers:[createPaper()]});
+const budgetSupplement=projectBudgetEvidence({read,write});
+const knowledgeReceipt=projectKnowledge({sourceRoot:ROOT,stageRoot:out,read,write,additionalAuthoredPapers:[createPaper(),budgetSupplement]});
 restorePublicTools({sourceRoot:ROOT,stageRoot:out,read,write});
 projectInformationHub({read,write});
 projectIntelligenceCompletion({read,write});
 projectAnswerDelivery({stageRoot:out,read,write});
 projectAnswerExtensions({stageRoot:out,read,write,graph:readingContext.graph,sourceRoot:ROOT});
 projectStoryPresentation({stageRoot:out,read,write});
-projectBudgetEvidence({read,write});
 projectIllustratedStories({stageRoot:out,read,write});
 write('v2/site.css',read('v2/site.css')+'\n'+read('v2/answer-delivery.css'));
 // Normalize actual Home controls without rewriting deep navigation or provenance.

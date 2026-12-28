@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {applySourceReview,sourceReviews,sourceReviewDate} from '../../scripts/project-source-review.mjs';
+import {projectBudgetEvidence,budgetEvidenceText} from '../../scripts/project-financial-story.mjs';
+const sha=s=>createHash('sha256').update(s).digest('hex');
+for(const [id,review] of Object.entries(sourceReviews))test(id+' preserves original and adds scoped findings',()=>{
+ const original={id,edition:'2026-11-21',title:'Historical reading',abstract:'Original abstract, preserved.',text:'Original narrative, preserved verbatim.\n',url:'/v2/old.html',download:'/v2/old.txt',sources:[]};
+ const initial=JSON.stringify(original);
+ const next=applySourceReview(original);
+ assert.equal(JSON.stringify(original),initial);
+ assert.equal(next.edition,original.edition);
+ assert.equal(next.id,id);
+ assert.equal(next.url,original.url);
+ assert.equal(next.download,original.download);
+ assert.equal(next.originalAbstract,original.abstract);
+ assert.equal(next.originalTextSha256,sha(original.text));
+ assert.ok(next.text.startsWith(original.text));
+ assert.equal(next.abstract,review.finding);
+ assert.equal(next.readerOptions,review.options);
+ assert.equal(next.sourceReviewDate,sourceReviewDate);
+ assert.ok(next.text.includes(review.limits));
+ assert.ok(next.sources.length>=2);
+ assert.equal(new Set(next.sources.map(s=>s.url)).size,next.sources.length);
+ for(const s of next.sources)assert.equal(new URL(s.url).protocol,'https:');
+ assert.ok(next.relatedResearch.every(x=>x.id.startsWith('paper:')));
+});
+test('unrelated historical record not changed',()=>{const original={id:'paper:another'};assert.equal(applySourceReview(original),original);});
+test('budget supplement is returned to canonical mapping without rewriting existing paper',()=>{
+ const prior={id:'paper:county-budget-recovery-2026',title:'County research',text:'Original',sources:[]};
+ const adapterMap=new Map([['v2/research-papers.v1.json',JSON.stringify({papers:[prior]})]]);
+ const adapter={read:p=>adapterMap.get(p),write:(p,data)=>adapterMap.set(p,data)};
+ const paper=projectBudgetEvidence(adapter);
+ assert.equal(paper.id,'paper:budget-evidence-2026-11-28');
+ assert.equal(paper.text,budgetEvidenceText());
+ assert.equal(paper.sources.length,5);
+ const data=JSON.parse(adapterMap.get('v2/research-papers.v1.json'));
+ assert.deepEqual(data.papers,[prior,paper]);
+ assert.throws(()=>projectBudgetEvidence(adapter),/Repeated budget evidence edition/);
+});
+import fs from 'node:fs';
+import {reviewResidentSourceData,reviewResidentSourcePage,residentReviews} from '../../scripts/project-resident-source-review.mjs';
+test('resident access update preserves the existing 79 identities, categories and original anchors',()=>{
+ const original=JSON.parse(fs.readFileSync('public/v2/data/community-resources-2026-12-26.json','utf8'));
+ const html=fs.readFileSync('public/v2/community-resources.html','utf8');
+ const next=reviewResidentSourceData(original),result=reviewResidentSourcePage(html,original,next);
+ assert.equal(next.records.length,original.records.length);
+ assert.deepEqual(next.categories,original.categories);
+ assert.deepEqual(next.records.map(r=>r.id),original.records.map(r=>r.id));
+ assert.equal(result.count,32);
+ assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,32);
+ const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+ assert.deepEqual(ids(result.html),ids(html));
+ for(const r of original.records){
+  const item=next.records.find(x=>x.id===r.id);
+  if(!residentReviews[r.id])assert.deepEqual(item,r);
+  else {assert.equal(item.sourceReviewed,'2026-12-28');assert.equal(item.priorPublishedAccess.sourceReviewed,r.sourceReviewed);assert.equal(item.availability,'not_verified');assert.equal(item.directConfirmation,false);}
+ }
+ assert.ok(result.html.includes('tel:7195834392'));
+ assert.ok(result.html.includes('tel:8002213943'));
+});
