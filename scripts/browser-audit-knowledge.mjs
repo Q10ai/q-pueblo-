@@ -71,7 +71,7 @@ try{
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
  const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
  assert.equal(help.records.length,79);
- assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','acova','aging','behavioral211','care-share','cccap','childhood','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-family','county-food','county-health','county-housing','court','crossroads','d60','dav','dv-hotline','find-treatment','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','mariposa','medidrive','mental-county','nemt-state','pchc','plentiful','poison-control','posada','pueblo-shelter','residential','samhsa-helpline','snap','socohr','soup-kitchen','srda','srda-rides','sure','transport','va','veterans-crisis','victim','wic','workforce']);
+ assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','acova','aging','behavioral211','care-share','cccap','childhood','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-family','county-food','county-health','county-housing','court','crossroads','d60','dav','dv-hotline','find-treatment','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','hsppr','kinship','kinship-foster','mariposa','medidrive','mental-county','nemt-state','paws','pchc','pet-pantry','plentiful','poison-control','posada','pueblo-shelter','residential','samhsa-helpline','snap','soco-spay','socohr','soup-kitchen','srda','srda-rides','sure','transport','va','veterans-crisis','victim','wic','workforce']);
  for(const id of help.sourceReview.reviewedRecords){const item=help.records.find(r=>r.id===id);assert.equal(item.directConfirmation,false);assert.equal(item.sourceReviewed,'2026-12-28');assert(item.priorPublishedAccess);}
  assert.equal(help.records.find(r=>r.id==='wic').phone,'719-583-4392');
  assert.equal(help.records.find(r=>r.id==='county-dhs').phone,'719-583-6160');
@@ -116,6 +116,8 @@ try{
   assert(await page.locator('#food a[href="tel:7195834392"]').count()>0,'Direct Pueblo nutrition clinic phone');
   assert(await page.locator('#food a[href="https://www.coloradowic.gov/find-wic-clinic/pueblo-wic-clinic"]').count()>0,'Direct official WIC pathway');
   assert(await page.locator('#transport a[href="tel:8002213943"]').count()>0,'Escalation beyond broker');
+  for(const tel of ['3038180618','7194045415','7195436464','7195643776']) assert(await page.locator('#animals .qp-help-guide a[href="tel:'+tel+'"]').count()>0,'Pet-specific start contact '+tel);
+  assert((await page.locator('#animals .qp-help-guide').innerText()).includes('not emergency care'));
   assert(await page.locator('#food a[href="tel:7195836160"]').count()>0,'SNAP and county application call');
   assert(await page.locator('#children a[href="tel:7192537929"]').count()>0,'CCCAP direct intake call');
   for (const tel of ['7199248413','7195458776','7195426741','8449266632','7195456708','211']) assert(await page.locator('#housing a[href="tel:'+tel+'"]').count()>0,'Housing direct or fallback '+tel);
