@@ -47,8 +47,8 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.equal(next.records.length,original.records.length);
  assert.deepEqual(next.categories,original.categories);
  assert.deepEqual(next.records.map(r=>r.id),original.records.map(r=>r.id));
- assert.equal(result.count,90);
- assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,90);
+ assert.equal(result.count,99);
+ assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,99);
  const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
  assert.deepEqual(ids(result.html),ids(html));
  for(const r of original.records){
@@ -58,7 +58,7 @@ test('resident access update preserves the existing 79 identities, categories an
  }
  assert.ok(result.html.includes('tel:7195834392'));
  assert.ok(result.html.includes('tel:8002213943'));
- assert.deepEqual(next.sourceReview.reviewedRecords,['211','aa','cccap','city-housing','cls','colorado-peak','county-dhs','county-housing','dv-hotline','friendly-harbor','housing-authority','kinship','kinship-foster','medidrive','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','wic','workforce']);
+ assert.deepEqual(next.sourceReview.reviewedRecords,['211','aa','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-housing','dv-hotline','food-map','friendly-harbor','housing-authority','kinship','kinship-foster','medidrive','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','soup-kitchen','wic','workforce']);
  for(const [id,phone] of Object.entries({'snap':'719-583-6160','cccap':'719-253-7929','workforce':'719-562-3731','kinship':'719-601-6008','kinship-foster':'719-583-6359','residential':'719-583-6987'})) {
   const r=next.records.find(x=>x.id===id);
   assert.equal(r.phone,phone);assert.ok(result.html.includes('tel:'+phone.replace(/\D/g,'')));assert.equal(r.directConfirmation,false);
@@ -76,5 +76,15 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.ok(next.records.find(x=>x.id==='cls').accessGuidance.includes('pending case on their court date'));
  assert.ok(result.html.includes('tel:8449266632'));
  assert.ok(result.html.includes('href="https://www.211colorado.org/housing-and-shelter/"'));
+
+ const countyFood=next.records.find(x=>x.id==='county-food');
+ assert.equal(countyFood.priorPublishedAccess.originalDirectoryUrl,'https://county.pueblo.org/public-health-department/food-assistance');
+ assert.equal(countyFood.url,countyFood.verificationSource);
+ assert.ok(result.html.includes('href="'+countyFood.url+'">Pueblo County food assistance'));
+ assert.ok(next.records.find(x=>x.id==='care-share').accessGuidance.includes('not a walk-in food pickup'));
+ assert.ok(next.records.find(x=>x.id==='soup-kitchen').accessGuidance.includes('Saturday'));
+ assert.ok(next.records.find(x=>x.id==='cooperative-care').hours.includes('closed Fridays'));
+ for(const p of ['7195456540','7195437484','7196663849','7195836160']) assert.ok(result.html.includes('tel:'+p));
+ assert.ok(result.html.includes('href="https://careandshare.org/findfood/food-locator/"'));
 
 });
