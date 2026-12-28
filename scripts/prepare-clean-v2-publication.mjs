@@ -722,8 +722,8 @@ for(const [route,slug,title,description] of [
  if(original.includes('<main')&&!original.includes('current-spanish-guide'))write(route,original.replace(/<main\b[^>]*>/,m=>m+'<p id="current-spanish-guide" lang="es"><a href="/v2/es.html">Información actual, fechas importantes y ayuda en español</a></p>'));
  for(const route of ['index.html','v2/index.html']){
   let html=read(route);
-  const tag='<link rel="alternate" hreflang="es" href="https://qpueblo.pages.dev/v2/es">';
-  if(/<link\b[^>]*hreflang=["']es["'][^>]*>/.test(html))html=html.replace(/<link\b[^>]*hreflang=["']es["'][^>]*>/,tag);else html=html.replace('</head>',tag+'</head>');
+  // A partial Spanish summary is not a translated equivalent of the homepage.
+  html=html.replace(/<link\b[^>]*hreflang=["']es["'][^>]*>/gi,'');
   write(route,html);
  }
 }
@@ -732,6 +732,25 @@ projectGuidedPathways({read,write,paths:fileHashes(out).map(x=>x.path)});
 projectJanuaryPlanning({read,write,paths:fileHashes(out).map(x=>x.path),edition:yearEndEdition});
 const documentaryReceipt=projectDocumentaryArt({read,write});
 if(documentaryReceipt.length!==8)throw Error('Eight local documentary replacements required');
+// Owner request: remove the incomplete Spanish-language entrance and brief
+// panel from the current reader-facing site. Preserve archived source files,
+// direct historical Spanish pages and provider language-access information.
+{
+ for(const route of ['index.html','v2/index.html','v2/community-resources.html']){
+  let html=read(route);
+  // Remove standalone partial-translation entrances, not external service links.
+  const languageLink=/<a\b(?=[^>]*\bhref=["'](?:\/v2\/community-resources\.html#es-help|#es-help|\/v2\/es\.html|\/v2\/es|\/es\.html|\/es)["'])[^>]*>\s*(?:Español|Ayuda en español)\s*<\/a>/gi;
+  html=html.replace(new RegExp(languageLink.source+'\\s*·\\s*','gi'),'').replace(new RegExp('\\s*·\\s*'+languageLink.source,'gi'),'').replace(languageLink,'');
+  if(route==='v2/community-resources.html'){
+   // Leave a nonvisible legacy bookmark target so existing incoming links work.
+   const brief=/<section\b[^>]*\bid="es-help"[^>]*>[\s\S]*?<\/section>/g;
+   if((html.match(brief)||[]).length!==1)throw Error('Expected one partial Spanish help section');
+   html=html.replace(brief,'<span id="es-help" hidden></span>');
+  }
+  write(route,html);
+ }
+}
+
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
