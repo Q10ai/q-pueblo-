@@ -80,7 +80,9 @@ Object.assign(sourceReviews,nextReviews);
 export function applySourceReview(record){
  const change=sourceReviews[record.id]; if(!change)return record;
  const originalText=record.text,originalAbstract=record.abstract;
- const seen=new Set();const refs=[...(record.sources||[]),...change.sources].filter(s=>!seen.has(s.url)&&seen.add(s.url));
+ const reviewedFirst=Object.hasOwn(nextReviews,record.id);
+ const originalSources=record.sources||[];
+ const seen=new Set();const refs=(reviewedFirst?[...change.sources,...originalSources]:[...originalSources,...change.sources]).filter(s=>!seen.has(s.url)&&seen.add(s.url));
  const amendment=['DATED SOURCE REVIEW — '+sourceReviewDate,'What we found\n'+change.finding,'Why it matters and how it works\n'+change.review,'What you can do and alternatives\n'+change.options,'Evidence limits\n'+change.limits,'Reviewed and original references\n'+change.sources.map(s=>s.title+' — '+s.url).join('\n'),'Related indexed research\n'+change.related.map(s=>s.title+' ('+s.id+')').join('\n')].join('\n\n');
- return {...record,abstract:change.finding,text:originalText+'\n\n'+amendment+'\n',sources:refs,originalAbstract,originalTextSha256:sha(originalText),sourceReviewDate,sourceReviewLimits:change.limits,readerOptions:change.options,relatedResearch:change.related};
+ return {...record,abstract:change.finding,text:originalText+'\n\n'+amendment+'\n',sources:refs,...(reviewedFirst?{originalSources}:{}),originalAbstract,originalTextSha256:sha(originalText),sourceReviewDate,sourceReviewLimits:change.limits,readerOptions:change.options,relatedResearch:change.related};
 }
