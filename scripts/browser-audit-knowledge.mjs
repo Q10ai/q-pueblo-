@@ -70,7 +70,7 @@ try{
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
  const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
  assert.equal(help.records.length,79);
- assert.equal(help.sourceReview.reviewedRecords.length,9);
+ assert.deepEqual(help.sourceReview.reviewedRecords,['211','aa','cccap','colorado-peak','county-dhs','dv-hotline','friendly-harbor','kinship','kinship-foster','medidrive','nemt-state','plentiful','residential','snap','wic','workforce']);
  for(const id of help.sourceReview.reviewedRecords){const item=help.records.find(r=>r.id===id);assert.equal(item.directConfirmation,false);assert.equal(item.sourceReviewed,'2026-12-28');assert(item.priorPublishedAccess);}
  assert.equal(help.records.find(r=>r.id==='wic').phone,'719-583-4392');
  assert.equal(help.records.find(r=>r.id==='county-dhs').phone,'719-583-6160');
@@ -111,6 +111,16 @@ try{
   assert(await page.locator('#food a[href="tel:7195834392"]').count()>0,'Direct Pueblo nutrition clinic phone');
   assert(await page.locator('#food a[href="https://www.coloradowic.gov/find-wic-clinic/pueblo-wic-clinic"]').count()>0,'Direct official WIC pathway');
   assert(await page.locator('#transport a[href="tel:8002213943"]').count()>0,'Escalation beyond broker');
+  assert(await page.locator('#food a[href="tel:7195836160"]').count()>0,'SNAP and county application call');
+  assert(await page.locator('#children a[href="tel:7192537929"]').count()>0,'CCCAP direct intake call');
+  assert(await page.locator('#children a[href="tel:7195493411"]').count()>0,'Children First fallback call');
+  assert(await page.locator('#children a[href="https://pueblocc.edu/ChildCare"]').count()>0,'Children First direct referral');
+  assert(await page.locator('#children a[href="https://www.211colorado.org/child-care-and-education/"]').count()>0,'Current 211 limitation source');
+  assert(await page.locator('#jobs a[href="tel:7195623731"]').count()>0,'Workforce center call');
+  assert(await page.locator('#children a[href="tel:7196016008"]').count()>0,'Kinship navigation call');
+  assert(await page.locator('#children a[href="tel:7195836359"]').count()>0,'County kinship path');
+  assert(await page.locator('#bills a[href="tel:7195836987"]').count()>0,'Heating assistance call');
+
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Help mobile horizontal overflow');
   await ctx.close();
  }
