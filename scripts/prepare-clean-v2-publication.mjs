@@ -99,6 +99,14 @@ for(const name of ['qp-news-media','qp-community-pulse','qp-free-resources','qp-
 }
 
 
+// Explicit, source-credited local photography allowlist. Preserve only reviewed image bytes.
+for(const [name,expected] of [["rawlings","16236a34e9d98cf3e50443dbd902ef52d3e038f3f8b353bd312bde8b129708d1"],["cityhall","211feba761f51addf136bde2cee8edf7253ea01b8f5eb936e970ea20ad470adc"],["fair","6baa12a1d414a76fc8d3c2ccdc9654ffccc9caaaf18cb35718867188afa85687"],["court","1e425839b253d9e62328823b05dc6cc635e38fa44fc3f3bdc53d83636faadbb9"],["steel","6a59af096d35751b0af028f01c1cfa66f29e8f90df9de3fb38b3db36b7ce4e46"],["hospital","dd1f70fff563d920ccf616aafcf80056e934a856a4ec5e081b55ea111681fdcc"],["depot","397c6f9af01b8e6acf0d130e971f60680937a84d0e9965f3ea6e828db3249273"],["bridge","f4b4cdc6d4ec80a20c4cb0583e9135f8052bc310fcda28c8a82722ff70002174"],["fire","649e13973c2338a4b4a2e077b94e6ff7a9310048b96a2ff58e5091f29054218e"],["lake","6c5d3d3cd11a1e831044b61a7c01aceb114c813f4dca463c63d5db06412a49ae"],["satellite","b90f8aa38ce08c7ac13bda3c5fa104bcc8804ed1115bb51eff3e79cfeb2535ee"],["csulibrary","4d60fa09bb211d91b88ac219138150e3225e18601f5e5a1f46205cb8c81c427e"],["riverwalk","77cb50f4eb14bbc101a54cfc0138a3923753907d57d8571c94a98eb48d0e16c0"],["university","2953466c7cc535e18d61618ab207fe6b58a3ca525c534cd15a592712331d9276"],["federal","430df901fa1f95899667263e3ed8fa88b595bf2570afecc9584ea7231d41b19e"],["downtown","33118b11f9f81c81c297f5a960a53102f201a5a5f572a61975d62d12b7f3bd8c"]]){
+ const relative='pueblo-photographs/'+name+'.webp';const from=path.join(ROOT,'assets',relative);
+ if(!fs.existsSync(from))throw Error('Reviewed Pueblo photograph absent: '+relative);
+ const bytes=fs.readFileSync(from);if(hash(bytes)!==expected)throw Error('Reviewed Pueblo photograph digest mismatch: '+relative);
+ write('assets/'+relative,bytes);
+}
+
 // Explicit public-only registry; no raw observations or private records.
 write('data/qp-public-technology-observatory-2026-12-05.json',fs.readFileSync('public/data/qp-public-technology-observatory-2026-12-05.json'));
 write('_headers',fs.readFileSync('public/_headers'));
