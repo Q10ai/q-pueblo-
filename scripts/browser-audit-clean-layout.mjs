@@ -11,9 +11,9 @@ try{for(const width of [360,390,768,1440,1920]){
  // Follow the new public reading path before checking the original inner content.
  const openPanels=async()=>{for(const summary of await page.locator('.ke-home-group > summary, .ke-welcome-background > summary').all()){assert.equal(await summary.locator('..').evaluate(e=>e.open),false);await summary.click();assert.equal(await summary.locator('..').evaluate(e=>e.open),true);}};
  assert.equal(await page.locator('.ke-home-group').count(),5);
- const search=page.locator('#ke-front-q');
- assert(await search.isVisible(),'Resident search must be available before expanding any panel');
- const firstView=await search.boundingBox();assert(firstView&&firstView.y+firstView.height<=900,'Search lies below the initial viewport');
+ const search=page.locator('#qp-front-search-open');
+ assert(await search.isVisible(),'The single search entrance must be available without expanding a topic');assert.equal(await search.count(),1);assert.equal(await page.locator('#ke-front-q').count(),0);
+ const searchBox=await search.boundingBox(),lastDoor=await page.locator('#qp-door-research').boundingBox();assert(searchBox&&lastDoor&&searchBox.y>=lastDoor.y+lastDoor.height&&searchBox.height>=44,'Single search follows the topic entrances with a usable tap target');assert(await page.evaluate(()=>document.querySelector('#help-first').nextElementSibling===document.querySelector('.qp-welcome-scene')),'Welcome immediately follows help');
  await openPanels();
  await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
  const frame=await page.evaluate(()=>{

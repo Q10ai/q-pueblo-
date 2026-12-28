@@ -11,7 +11,10 @@ const reports=[];
 async function openHomepageReadingPaths(page) {
  const panels=page.locator('.ke-home-group');
  assert.equal(await panels.count(),5,'Five resident reading paths');
- assert(await page.locator('#ke-front-q').isVisible(),'Search is visible before any panel opens');
+ assert(await page.locator('#qp-front-search-open').isVisible(),'One search entrance is available without opening a topic');
+ assert.equal(await page.locator('#qp-front-search-open').count(),1);
+ assert.equal(await page.locator('#ke-front-q').count(),0);
+ assert(await page.evaluate(()=>{const help=document.querySelector('#help-first'),welcome=document.querySelector('.qp-welcome-scene'),tools=document.querySelector('.qp-top-tools'),last=document.querySelector('#qp-door-research'),search=document.querySelector('#qp-front-search-open');return help.nextElementSibling===welcome&&!!(welcome.compareDocumentPosition(tools)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(last.compareDocumentPosition(search)&Node.DOCUMENT_POSITION_FOLLOWING)}),'Help, welcome, tools, all entrances then search');
  for(const panel of await panels.all()){
   assert.equal(await panel.evaluate(e=>e.open),false,'Reading path starts collapsed');
   await panel.locator(':scope > summary').click();
@@ -135,8 +138,8 @@ try{
  assert.equal(await page.locator('.qp-front-dialog[open]').count(),0);
  await openHomepageReadingPaths(page);
   await page.locator('#qp-research-archive > summary').click();await page.locator('#qp-current-stories > summary').click();
- assert(await page.locator('#help-first').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.ke-front-search')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Emergency contacts precede general research search');
- assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome remains the first content section after immediate help and research search');
+ assert(await page.locator('#help-first').evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('#qp-front-search-open')) & Node.DOCUMENT_POSITION_FOLLOWING)),'Emergency contacts precede general research search');
+ assert(await page.locator('main > section').first().evaluate(el=>el.classList.contains('hero')&&el.getAttribute('aria-label')==='Q Pueblo identity and introduction'),'Welcome remains immediately after emergency help');
  assert(await page.locator('#explore').evaluate(e=>Boolean(e.compareDocumentPosition(document.querySelector('#rrr'))&Node.DOCUMENT_POSITION_FOLLOWING)));assert.equal(await page.locator('#ask-q-inline').count(),0);
  assert.equal(await page.locator('#rrr-prompt-link').getAttribute('href'),'#q10-prompt-builder','Optional Prompt Builder stays reachable');
  assert.equal(await page.locator('#rrr').count(),1,'Exactly one primary Ask Q tile');
