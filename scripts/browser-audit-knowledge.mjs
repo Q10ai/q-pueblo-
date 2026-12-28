@@ -23,6 +23,9 @@ async function assertAlignedTopicDoors(page) {
  });
  assert.equal(metrics.count,12);
  assert(metrics.art.every(a=>a.w>=.98&&a.h>=.98&&a.fit==='cover'),'Illustration fills the whole clickable tile: '+JSON.stringify(metrics.art));
+ const larger=await page.evaluate(()=>[...document.querySelectorAll('.qp-top-tools>a,.qp-single-search>a')].map(a=>{const img=a.querySelector('img'),b=a.getBoundingClientRect(),i=img.getBoundingClientRect();return {id:a.id,w:i.width/b.width,h:i.height/b.height,fit:getComputedStyle(img).objectFit,src:img.getAttribute('src')}}));
+ assert.equal(larger.length,3);assert(larger.every(a=>a.w>=.98&&a.h>=.97&&a.fit==='cover'&&a.src.includes('/story-tiles/')),'Ask, Prompt and Search illustrations fill their tiles '+JSON.stringify(larger));
+ assert(await page.locator('.qp-welcome-art').evaluate(img=>{const b=img.getBoundingClientRect(),w=img.closest('.qp-compact-welcome').getBoundingClientRect();return b.width/w.width>=.40&&b.height>=100&&img.getAttribute('src').includes('/story-tiles/')}),'Welcome is substantive artwork rather than corner icon');
  assert(metrics.rows.every(row=>Math.max(...row)-Math.min(...row)<=2),'Closed cards align across each row: '+JSON.stringify(metrics));
  assert.equal(metrics.clipped.length,0,'Topic titles and descriptions fit their cards: '+JSON.stringify(metrics));
 }
@@ -623,7 +626,7 @@ try{
  assert(await hp.locator('.qp-subject-guide a[href="/v2/community-resources.html#medical"]').isVisible());
  assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await hp.goto(base+'/',{waitUntil:'domcontentloaded'});
- assert(await hp.locator('#help-first').evaluate(e=>getComputedStyle(e).backgroundColor==='rgb(180, 37, 70)'));
+ assert(await hp.locator('#help-first').evaluate(e=>getComputedStyle(e).backgroundColor==='rgb(197, 29, 59)'));
  await hp.locator('#qp-home-help>summary img').scrollIntoViewIfNeeded();
  await hp.waitForFunction(()=>{const img=document.querySelector('#qp-home-help>summary img');return img?.complete&&img.naturalWidth>0});
  assert(await hp.locator('#qp-home-help>summary img').evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>=e.parentElement.getBoundingClientRect().width-2));
