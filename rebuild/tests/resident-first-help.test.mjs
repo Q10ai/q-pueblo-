@@ -68,3 +68,21 @@ test('Pet care barriers are addressed from housing, safety and recovery; provide
  assert(pet.includes('current calendar is authoritative'));assert(!pet.includes('December 31'));
  assert(!/next (?:event|distribution)|upcoming event/.test(pet));
 });
+
+test('Every help category offers direct purpose and two fallback stages; all records retained',()=>{
+ const groups=[...html.matchAll(/<section id="([^"]+)" class="section resource-group"[^>]*>([\s\S]*?)<\/section>/g)];
+ assert.equal(groups.length,18);
+ for(const [,id,section] of groups){
+  assert.match(section,/^<h2>[^<]+<\/h2><div class="qp-help-guide">/,id);
+  assert(section.includes('<strong>Start here:</strong>'),id);
+  assert(section.includes('<strong>If the first route does not work:</strong>'),id);
+  assert(section.includes('1. Start with these options'),id);
+  assert(section.includes('2. More help and backup routes')||section.includes('3. Related support'),id);
+  assert(section.includes('Call before travel'),id);
+ }
+ assert.equal((html.match(/id="resource-search"/g)||[]).length,1);
+ assert(html.includes('id="resource-no-answer"'));
+ assert(html.includes('https://www.pueblocounty.gov/human-services/colorado-leap-program'));
+ assert(html.includes('https://pueblocounty.gov/human-services-department/energy-outreach-colorado-eoc-formerly-pueblo-county-human-services'));
+ assert(html.includes('https://pueblowater.org/customer-service/'));
+});

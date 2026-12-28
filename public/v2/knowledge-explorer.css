@@ -236,3 +236,20 @@
 
 /* Four retained legacy shortcuts: full width Ask and Prompt around two topic links. */
 #home .ke-home-content .qp-first-discovery .qp-reading-shortcuts>a[href="#q10-prompt-builder"]{grid-column:1/-1}
+
+/* Dec 28 owner correction: warm wine-red emergency strip, larger artwork, guided doors. */
+@media screen{
+ #home #help-first.qp-help-bar{background:#6c2938;color:#fff3ed;border-color:#c18185;border-left-color:#a94852}
+ #home #help-first .qp-emergency-calls a{background:#4a2635;border-color:#bb888d;color:#fff5ef}
+ #home #help-first .qp-emergency-calls a:first-child{background:#7f303d;border-color:#edb1a0}
+ #home #help-first .qp-help-label{color:#fff0e4}
+ #home .qp-family-door>summary{grid-template-columns:4rem minmax(0,1fr);min-height:112px}
+ #home .qp-family-door>summary .ke-nav-art{width:3.8rem;height:3.8rem;object-fit:contain}
+ #home .qp-front-flyouts .ke-nav-art{width:3rem;height:3rem;object-fit:contain}
+ #home .qp-family-guide{margin:.2rem .65rem .65rem;padding:.65rem .7rem;background:#261c3b;border-radius:.55rem;border:1px solid #997fa7;font-size:.9rem;line-height:1.45;color:#f0e9f8;overflow-wrap:anywhere}
+ #home .qp-family-guide p{margin:.25rem 0 .55rem}
+ #home .qp-family-guide strong{color:#ffe19b}
+ #home .qp-family-guide a{color:#ffe19b;text-decoration:underline}
+ @media(max-width:700px){#home .qp-family-door>summary{grid-template-columns:3rem minmax(0,1fr) 1rem;grid-template-rows:3rem auto;min-height:145px}#home .qp-family-door>summary .ke-nav-art{width:3rem;height:3rem;grid-row:1;grid-column:1}#home .qp-family-door>summary .ke-card-copy{grid-row:2;grid-column:1/-1}#home .qp-family-door>summary::after{grid-column:3;grid-row:1}}
+ @media(max-width:560px){#home .qp-front-flyouts .ke-nav-art,#home .qp-top-tools .ke-nav-art,#home .qp-single-search .ke-nav-art{width:2.7rem;height:2.7rem;flex:none}}
+}
