@@ -20,9 +20,24 @@ const familyGuides={
  'qp-door-ai':['Learn to use AI, understand its limitations and explore innovation.','Start with AI and learning, then use the prompt builder to prepare questions or tools. Verify claims against primary sources.','If an AI response is incomplete, use <a href="/v2/kos/sources.html">source verification</a> or ask the appropriate human professional; do not treat it as authority.'],
  'qp-door-research':['Find the research, sources, PDFs, maps and media behind the topics.','Start by choosing a topic or source type; read its date, methods, findings and limitations.','If no exact evidence exists, use the <a href="/v2/public-trust.html">correction process</a> or related records, and leave unresolved questions explicitly open.']
 };
+const entranceArt={
+ "qp-home-help": "qp-dimensional-discovery-help",
+ "qp-door-now": "qp-refresh-now",
+ "qp-door-community": "qp-community-pulse",
+ "qp-door-government": "qp-refresh-governance",
+ "qp-door-money": "qp-refresh-public-finance",
+ "qp-door-health": "qp-top10-medicaid-2027",
+ "qp-door-heritage": "qp-dimensional-subject-places",
+ "qp-door-housing": "qp-top10-pueblo-west-infrastructure-2027",
+ "qp-door-safety": "qp-top10-sheriff-staffing-2027",
+ "qp-door-land": "qp-refresh-shared-resources",
+ "qp-door-ai": "qp-top10-ai-records-transition-2027",
+ "qp-door-research": "qp-source-records"
+};
+const fullArt=name=>'<img class="ke-nav-art" src="/assets/story-tiles/'+name+'.webp" alt="" loading="lazy" decoding="async">';
 const door=(id,art,title,description,links,extra='')=>{
  const guide=familyGuides[id];assert(guide,'Missing guidance for '+id);
- return '<li><details id="'+id+'" class="qp-family-door"><summary>'+(id==='qp-home-help'?'<img class="ke-nav-art" src="/assets/story-tiles/qp-dimensional-discovery-help.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">':thumb(art))+'<span class="ke-card-copy"><strong>'+title+'</strong><span>'+description+'</span></span></summary><div class="qp-family-guide"><p>'+guide[0]+'</p><p><strong>Start here:</strong> '+guide[1]+'</p><p><strong>If you need another route:</strong> '+guide[2]+'</p></div><ul class="qp-family-links '+extra+'">'+links.map(([href,label])=>'<li><a href="'+href+'">'+label+'</a></li>').join('')+'</ul></details></li>';
+ return '<li><details id="'+id+'" class="qp-family-door"><summary>'+fullArt(entranceArt[id])+'<span class="ke-card-copy"><strong>'+title+'</strong><span>'+description+'</span></span></summary><div class="qp-family-guide"><p>'+guide[0]+'</p><p><strong>Start here:</strong> '+guide[1]+'</p><p><strong>If you need another route:</strong> '+guide[2]+'</p></div><ul class="qp-family-links '+extra+'">'+links.map(([href,label])=>'<li><a href="'+href+'">'+label+'</a></li>').join('')+'</ul></details></li>';
 };
 const front = `<section class="wrap ke-front qp-taco-front" aria-labelledby="ke-front-title"><h2 id="ke-front-title">Explore Q Pueblo</h2><p>Choose from Pueblo’s research families, practical needs and local interests. Open an entrance to see its topics, then explore the answers and evidence at your own pace.</p><ul class="ke-grid qp-explore-grid">${[
  ['qp-home-help','housing','Find help','Food, housing, recovery and everyday needs',[[helpLink('food'),'Food assistance'],[helpLink('housing'),'Housing &amp; shelter'],[helpLink('bills'),'Bills &amp; utilities'],[helpLink('addiction'),'Treatment &amp; recovery'],[helpLink('safety'),'Safety &amp; crisis support'],[helpLink('medical'),'Healthcare'],[helpLink('children'),'Family &amp; children'],[helpLink('jobs'),'Work &amp; income']],'qp-help-grid'],
@@ -68,15 +83,15 @@ export function projectTacoHome({read,write}){
   const intro=/(<div class="wrap hero-intro qp-compact-welcome"><div>[\s\S]*?<\/h1>)([\s\S]*?)(<\/div>\s*<\/div>\s*<\/section>)/;
   assert.match(html,intro);
   assert.match(html,/<h1>Get to Know Pueblo<\/h1>/);
-  html=html.replace(intro,(_,lead,copy,end)=>lead.replace('Get to Know Pueblo','Welcome to Q Pueblo')+'<p class="ke-welcome-lead">Understand local decisions, find practical help, and explore the public records behind Pueblo’s stories.</p><details class="ke-welcome-background"><summary>About Q Pueblo</summary>'+copy.replace('Welcome to Q Pueblo. ','')+'</details>'+end);
+  html=html.replace(intro,(_,lead,copy,end)=>lead.replace('Get to Know Pueblo','Welcome to Q Pueblo').replace('<div class="wrap hero-intro qp-compact-welcome"><div>','<div class="wrap hero-intro qp-compact-welcome"><img class="qp-welcome-art" src="/assets/story-tiles/qp-cultural-discovery.webp" alt="" loading="lazy" decoding="async"><div>')+'<p class="ke-welcome-lead">Understand local decisions, find practical help, and explore the public records behind Pueblo’s stories.</p><details class="ke-welcome-background"><summary>About Q Pueblo</summary>'+copy.replace('Welcome to Q Pueblo. ','')+'</details>'+end);
   const where=/<section\b[^>]*\bid="falcon-20261218"[^>]*>/;
   assert.match(html,where);html=html.replace(where,m=>slot+m);
   // The owner wants help, welcome, tools, topic entrances, then one search flyout.
   const help=html.match(/<nav\b[^>]*id="help-first"[^>]*>[\s\S]*?<\/nav>/);
   assert(help,'Emergency-first navigation is required');
   // No duplicate inline search form: the public library link provides a no-script fallback.
-  const toolFlyouts='<nav class="wrap qp-front-flyouts qp-top-tools" aria-label="Ask and build a prompt"><a id="qp-front-ask" data-qp-front-flyout="ask" href="#rrr">'+thumb('learning')+'<span><strong>Ask Q Pueblo</strong><small>Start with your own question</small></span></a><a id="qp-front-prompt" data-qp-front-flyout="prompt" href="#q10-prompt-builder">'+thumb('twin')+'<span><strong>Prompt Builder</strong><small>Build a useful AI prompt</small></span></a></nav>';
-  const searchFlyout='<nav class="wrap qp-front-flyouts qp-single-search" aria-label="Search local research"><a id="qp-front-search-open" data-qp-front-flyout="search" href="/v2/library.html">'+thumb('research-tools')+'<span><strong>Search research</strong><small>Find a subject or public record</small></span></a></nav>';
+  const toolFlyouts='<nav class="wrap qp-front-flyouts qp-top-tools" aria-label="Ask and build a prompt"><a id="qp-front-ask" data-qp-front-flyout="ask" href="#rrr">'+fullArt('qp-refresh-questions')+'<span><strong>Ask Q Pueblo</strong><small>Start with your own question</small></span></a><a id="qp-front-prompt" data-qp-front-flyout="prompt" href="#q10-prompt-builder">'+fullArt('qp-dimensional-semantic-learning')+'<span><strong>Prompt Builder</strong><small>Build a useful AI prompt</small></span></a></nav>';
+  const searchFlyout='<nav class="wrap qp-front-flyouts qp-single-search" aria-label="Search local research"><a id="qp-front-search-open" data-qp-front-flyout="search" href="/v2/library.html">'+fullArt('qp-learn-play')+'<span><strong>Search research</strong><small>Find a subject or public record</small></span></a></nav>';
   const searchTemplate='<template id="qp-front-search-template"><div class="qp-flyout-search-content"><p>Search the published Q Pueblo library. No live AI response or personal account.</p><form id="library-form" action="/v2/library.html" method="get" role="search"><label for="library-query">Search research</label><input id="library-query" name="q" type="search" maxlength="180" autocomplete="off"><label for="library-collection">Type of information</label><select id="library-collection" name="collection"><option value="">All collections</option><option value="current">Current-watch stories</option><option value="subjects">Subject guides</option><option value="curated">Curated reports</option><option value="living">Living research</option><option value="historical">Historical issue records</option><option value="connected">Connected issue records</option><option value="entities">Institutional labels</option></select><button type="submit">Find research</button></form><p id="library-status" role="status"></p><div id="library-results"></div><p><a href="/v2/library.html">Open full public research library</a></p></div></template>';
   html=html.replace(help[0],()=>immediate);
   // The user wants one homepage search, including inside the old collapsed reading paths.
@@ -113,7 +128,7 @@ export function projectTacoHome({read,write}){
   assert(html.indexOf('id="help-first"')<html.indexOf('Welcome to Q Pueblo')&&html.indexOf('Welcome to Q Pueblo')<html.indexOf('id="qp-front-ask"')&&html.indexOf('id="qp-door-research"')<html.indexOf('id="qp-front-search-open"'),'Help, welcome, tools, all topic entrances, search');
   const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
   for(const id of before)assert(ids.has(id),'Preserved homepage anchor '+id);
-  html=html.replace('</head>','<link rel="stylesheet" href="/v2/knowledge-explorer.css?v=20261228-0633"><script defer src="/v2/knowledge-explorer-nav.js?v=20261227-2016"></script></head>');
+  html=html.replace('</head>','<link rel="stylesheet" href="/v2/knowledge-explorer.css?v=20261228-1136"><script defer src="/v2/knowledge-explorer-nav.js?v=20261227-2016"></script></head>');
   html=html.replace(/<title>[^<]*<\/title>/,'<title>Q Pueblo | Local decisions, research and resident resources</title>').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Find Pueblo decisions, community services and independent research. Start with a plain-language answer and open the evidence when you need it.">');
   write(route,html);
  }
