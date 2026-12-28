@@ -108,6 +108,16 @@ for(const [name,expected] of [["rawlings","16236a34e9d98cf3e50443dbd902ef52d3e03
  write('assets/'+relative,bytes);
 }
 
+
+// Independently authored, source-attributed illustrations matching the original header.
+// Keep documentary photographs for evidence pages, never conflate them with tile artwork.
+for(const [name,expected] of [["bridge","64fa33a73489e012b7598abcd35ffe5168ccbae8ff5c07d2af2fe8f3a32e8c76"],["cityhall","2dea925dc98635388e282e4ca61b10907840849eb76c9f5166263416afb54526"],["court","5ff5a37131a5183adb4e13d8c1fb0c03e8dabe629626f89dea12f8c17f06f4eb"],["csulibrary","ea3a2a32ccbc9ca0e4a7afdab4dfb4966dee6cc839c4674d592503f238759cfe"],["depot","8ab3ce3ab7facdf0915ee18a32f35e57f88ebbee2b54e73974ceeb726763d3be"],["downtown","18bf5687344783c96da63c672b412fd7dd8dad4b99ed5a726c9b92366ae5c1f6"],["fair","e890b09ca729905449f8b124436af2675e9b3a32ef2540e8526d7db6cc96da4d"],["federal","83e76778fcb4ddf6463ff04ee848228f148e2779192aeb4673565c555ccd8ee7"],["fire","9e3eb19f69dc4c51e7b289071f5a69533ad9916bd6a18f8b035cc0edb40e6cb1"],["hospital","439f046bdec03adb1f1a1c4e6a23d1beddd1922a21f5ec0e102a629ccfd45b8a"],["lake","381cdd5cb2eb9db603cb479df64f59c56d086ed0a387b00c31d2257094b4ed9b"],["rawlings","78a6c4bad6c8288a75158bd061de41b8fdca960a17f377e81530cee8fec477a8"],["riverwalk","97f7faa47adf11189f965aaefb10a309015ee8e3bbf549b557febe2ce953c8d8"],["satellite","0f9334f17a111e28ab2b017939dc3d5f6dcd912985fa95dc47bf4612dc817353"],["steel","cd3ee32af5038cd4c4cff73b9745d7f18f446f2b8ca9a5aadac11d4774779683"],["university","1125ec4f5ab1edeb5f9506ee87bc08e21c1917f1a8ed1ed9fe1b5fd187105745"]]){
+ const relative='pueblo-illustrations/'+name+'.webp';const from=path.join(ROOT,'assets',relative);
+ if(!fs.existsSync(from))throw Error('Reviewed Pueblo illustration absent: '+relative);
+ const bytes=fs.readFileSync(from);if(hash(bytes)!==expected)throw Error('Reviewed Pueblo illustration digest mismatch: '+relative);
+ write('assets/'+relative,bytes);
+}
+
 // Explicit public-only registry; no raw observations or private records.
 write('data/qp-public-technology-observatory-2026-12-05.json',fs.readFileSync('public/data/qp-public-technology-observatory-2026-12-05.json'));
 write('_headers',fs.readFileSync('public/_headers'));
