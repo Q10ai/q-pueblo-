@@ -47,8 +47,8 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.equal(next.records.length,original.records.length);
  assert.deepEqual(next.categories,original.categories);
  assert.deepEqual(next.records.map(r=>r.id),original.records.map(r=>r.id));
- assert.equal(result.count,65);
- assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,65);
+ assert.equal(result.count,90);
+ assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,90);
  const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
  assert.deepEqual(ids(result.html),ids(html));
  for(const r of original.records){
@@ -58,7 +58,7 @@ test('resident access update preserves the existing 79 identities, categories an
  }
  assert.ok(result.html.includes('tel:7195834392'));
  assert.ok(result.html.includes('tel:8002213943'));
- assert.deepEqual(next.sourceReview.reviewedRecords,['211','aa','cccap','colorado-peak','county-dhs','dv-hotline','friendly-harbor','kinship','kinship-foster','medidrive','nemt-state','plentiful','residential','snap','wic','workforce']);
+ assert.deepEqual(next.sourceReview.reviewedRecords,['211','aa','cccap','city-housing','cls','colorado-peak','county-dhs','county-housing','dv-hotline','friendly-harbor','housing-authority','kinship','kinship-foster','medidrive','nemt-state','plentiful','posada','pueblo-shelter','residential','snap','wic','workforce']);
  for(const [id,phone] of Object.entries({'snap':'719-583-6160','cccap':'719-253-7929','workforce':'719-562-3731','kinship':'719-601-6008','kinship-foster':'719-583-6359','residential':'719-583-6987'})) {
   const r=next.records.find(x=>x.id===id);
   assert.equal(r.phone,phone);assert.ok(result.html.includes('tel:'+phone.replace(/\D/g,'')));assert.equal(r.directConfirmation,false);
@@ -67,5 +67,14 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.equal(c.fallbackPhone,'719-549-3411');assert.ok(c.accessGuidance.includes('dated count'));assert.ok(c.accessGuidance.includes('not a freeze'));
  assert.ok(next.records.find(x=>x.id==='211').accessGuidance.includes('no longer supplies direct child-care provider referrals'));
  assert.ok(result.html.includes('href="https://pueblocc.edu/ChildCare"'));assert.ok(result.html.includes('href="https://www.211colorado.org/child-care-and-education/"'));
+ for(const [id,p] of Object.entries({'posada':'719-545-8776','pueblo-shelter':'719-924-8413','county-housing':'719-583-6160','housing-authority':'719-542-6741','cls':'719-545-6708'})){
+  const record=next.records.find(x=>x.id===id);assert.equal(record.phone,p);assert.ok(result.html.includes('tel:'+p.replace(/\D/g,'')));assert.equal(record.directConfirmation,false);
+ }
+ assert.ok(next.records.find(x=>x.id==='city-housing').accessGuidance.includes('conflicting'));
+ assert.ok(next.records.find(x=>x.id==='housing-authority').hours.includes('appointment only'));
+ assert.ok(next.records.find(x=>x.id==='pueblo-shelter').accessGuidance.includes('separate residence'));
+ assert.ok(next.records.find(x=>x.id==='cls').accessGuidance.includes('pending case on their court date'));
+ assert.ok(result.html.includes('tel:8449266632'));
+ assert.ok(result.html.includes('href="https://www.211colorado.org/housing-and-shelter/"'));
 
 });
