@@ -496,11 +496,28 @@ try{
  }
  const hc=await browser.newContext({viewport:{width:390,height:850}}),hp=await hc.newPage();
  await hp.goto(base+'/v2/community-resources.html',{waitUntil:'domcontentloaded'});
+ assert.equal(await hp.locator('.resource-group .qp-help-guide').count(),18);
+ assert(await hp.locator('#housing .qp-help-guide').isVisible());
+ assert.match(await hp.locator('#housing .qp-help-guide .qp-help-purpose').innerText(),/place to stay tonight/);
+ assert(await hp.locator('#housing .qp-resource-lane').count()>=2);
+ await hp.locator('#resource-search').fill('zzzznoanswer999');
+ assert.match(await hp.locator('#resource-status').innerText(),/No matching resource/);
+ assert(await hp.locator('#resource-no-answer a[href="tel:211"]').isVisible());
  await hp.locator('#resource-search').fill('naloxone');
  assert(await hp.locator('#addiction').isVisible(),'Search returns recovery category');
  await hp.locator('#needs a[href="#food"]').first().click();
  assert.equal(await hp.locator('#resource-search').inputValue(),'','Category navigation clears incompatible filter');
  assert(await hp.locator('#food').isVisible());
+ await hp.goto(base+'/v2/kos/healthcare.html',{waitUntil:'domcontentloaded'});
+ assert(await hp.locator('.qp-subject-guide[data-qp-guide="healthcare"]').isVisible());
+ assert(await hp.locator('.qp-subject-guide a[href="/v2/community-resources.html#medical"]').isVisible());
+ assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await hp.goto(base+'/',{waitUntil:'domcontentloaded'});
+ assert(await hp.locator('#help-first').evaluate(e=>getComputedStyle(e).backgroundColor==='rgb(108, 41, 56)'));
+ assert(await hp.locator('#qp-home-help>summary img').evaluate(e=>e.getBoundingClientRect().width>=46));
+ await hp.locator('#qp-home-help>summary').click();
+ assert(await hp.locator('#qp-home-help .qp-family-guide').isVisible());
+ assert.equal(await hp.locator('#qp-front-search-open').count(),1);
  await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
