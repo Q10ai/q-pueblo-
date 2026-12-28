@@ -125,11 +125,13 @@ try{
     ['paper:living-energy-rates','https://www.pueblo.us/m/newsflash/Home/Detail/5034']
   ]){
    const paper=recovered.papers.find(p=>p.id===id);assert(paper&&paper.originalAbstract&&paper.originalSources,'Original metadata preserved: '+id);
-   await reviewPage.goto(base+paper.url,{waitUntil:'domcontentloaded'});
+   await reviewPage.goto(base+paper.url,{waitUntil:'load'});
+   assert.equal(await reviewPage.locator('html').evaluate(el=>getComputedStyle(el).scrollBehavior),'auto','Deep research links settle immediately');
    const card=reviewPage.locator('#knowledge-'+id.replace(/^paper:/,''));
    assert.equal(await card.count(),1,'Unique exact reader '+id);
    const depth=card.locator(':scope > details.qp-reading-depth');assert.equal(await depth.count(),1);assert.equal(await depth.evaluate(d=>d.open),false);
-   await depth.locator(':scope > summary').click();
+   const summary=depth.locator(':scope > summary');await summary.scrollIntoViewIfNeeded();await summary.click();
+   assert.equal(await depth.evaluate(d=>d.open),true,'Reader opens through native disclosure');
    assert((await card.locator('.qp-authored-body').innerText()).includes('DATED SOURCE REVIEW'));
    assert(await card.locator('.qp-reading-sources a[href="'+source+'"]').isVisible(),'Direct official source visible: '+id);
    const download=await fetch(base+paper.download);assert(download.ok);assert.equal(await download.text(),paper.text);
