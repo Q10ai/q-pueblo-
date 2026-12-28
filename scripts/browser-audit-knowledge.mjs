@@ -64,7 +64,7 @@ try{
  assert.deepEqual(integrity.records.map(p=>p.id).sort(),allIds,'Every published research record is crosswalk mapped');
  assert.deepEqual(integrity.records.find(p=>p.id===supplements[0].id).targets,['money:1','money:5']);
  const scoped=integrity.records.filter(r=>r.sourceReviewDate==='2026-12-28');
- const expectedReviewed=['living-extra-creative-future','living-chapter-children-museum','living-chapter-nature-center','living-chapter-college-careers','living-chapter-ai-families','living-air-service','living-nonprofit','living-county-fiscal','living-energy-rates','living-gap-help-3','living-gap-social-1','living-gap-healthcare-2','living-gap-healthcare-4'].map(id=>'paper:'+id).sort();
+ const expectedReviewed=['living-extra-creative-future','living-chapter-children-museum','living-chapter-nature-center','living-chapter-college-careers','living-chapter-ai-families','living-air-service','living-nonprofit','living-county-fiscal','living-energy-rates','living-gap-help-3','living-gap-social-1','living-gap-healthcare-2','living-gap-healthcare-4','living-chapter-four-towns','living-chapter-trading-post','living-chapter-historic-neighborhoods','living-chapter-rail-state-fair'].map(id=>'paper:'+id).sort();
  assert.deepEqual(scoped.map(r=>r.id).sort(),expectedReviewed,'Exact dated source review identities, not a count-only gate');
  const verified=new Map(integrity.records.map(r=>[r.id,r]));
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
