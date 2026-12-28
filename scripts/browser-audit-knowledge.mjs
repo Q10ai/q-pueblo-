@@ -71,10 +71,14 @@ try{
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
  const help=await fetch(base+'/v2/data/community-resources-2026-12-26.json').then(r=>{assert(r.ok);return r.json();});
  assert.equal(help.records.length,79);
- assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','acova','behavioral211','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-health','county-housing','crossroads','dv-hotline','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','mariposa','medidrive','mental-county','nemt-state','pchc','plentiful','poison-control','posada','pueblo-shelter','residential','snap','socohr','soup-kitchen','sure','veterans-crisis','victim','wic','workforce']);
+ assert.deepEqual(help.sourceReview.reviewedRecords,['211','988','aa','acova','aging','behavioral211','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-health','county-housing','crossroads','dav','dv-hotline','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','mariposa','medidrive','mental-county','nemt-state','pchc','plentiful','poison-control','posada','pueblo-shelter','residential','snap','socohr','soup-kitchen','srda','srda-rides','sure','transport','va','veterans-crisis','victim','wic','workforce']);
  for(const id of help.sourceReview.reviewedRecords){const item=help.records.find(r=>r.id===id);assert.equal(item.directConfirmation,false);assert.equal(item.sourceReviewed,'2026-12-28');assert(item.priorPublishedAccess);}
  assert.equal(help.records.find(r=>r.id==='wic').phone,'719-583-4392');
  assert.equal(help.records.find(r=>r.id==='county-dhs').phone,'719-583-6160');
+ assert.equal(help.records.find(r=>r.id==='aging').phone,'719-583-6120');
+ assert.equal(help.records.find(r=>r.id==='srda-rides').phone,'719-543-9983');
+ assert.equal(help.records.find(r=>r.id==='dav').fallbackPhone,'720-857-5419');
+ assert.equal(help.records.find(r=>r.id==='transport').fallbackPhone,'719-553-2727');
  const supplement=await fetch(base+supplements[0].url);assert(supplement.ok,'Financial supplement route missing');
  const supplementDownload=await fetch(base+supplements[0].download);assert(supplementDownload.ok,'Financial supplement download missing');
  assert.equal(await supplementDownload.text(),supplements[0].text,'Financial supplement download drift');

@@ -47,8 +47,8 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.equal(next.records.length,original.records.length);
  assert.deepEqual(next.categories,original.categories);
  assert.deepEqual(next.records.map(r=>r.id),original.records.map(r=>r.id));
- assert.equal(result.count,142);
- assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,142);
+ assert.equal(result.count,167);
+ assert.equal(result.html.split('Source last reviewed:</strong> 2026-12-28').length-1,167);
  const ids=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
  assert.deepEqual(ids(result.html),ids(html));
  for(const r of original.records){
@@ -58,7 +58,7 @@ test('resident access update preserves the existing 79 identities, categories an
  }
  assert.ok(result.html.includes('tel:7195834392'));
  assert.ok(result.html.includes('tel:8002213943'));
- assert.deepEqual(next.sourceReview.reviewedRecords,['211','988','aa','acova','behavioral211','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-health','county-housing','crossroads','dv-hotline','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','mariposa','medidrive','mental-county','nemt-state','pchc','plentiful','poison-control','posada','pueblo-shelter','residential','snap','socohr','soup-kitchen','sure','veterans-crisis','victim','wic','workforce']);
+ assert.deepEqual(next.sourceReview.reviewedRecords,['211','988','aa','acova','aging','behavioral211','care-share','cccap','city-housing','cls','colorado-peak','cooperative-care','county-dhs','county-food','county-health','county-housing','crossroads','dav','dv-hotline','food-map','friendly-harbor','health-solutions','health-solutions-referrals','housing-authority','kinship','kinship-foster','mariposa','medidrive','mental-county','nemt-state','pchc','plentiful','poison-control','posada','pueblo-shelter','residential','snap','socohr','soup-kitchen','srda','srda-rides','sure','transport','va','veterans-crisis','victim','wic','workforce']);
  for(const [id,phone] of Object.entries({'snap':'719-583-6160','cccap':'719-253-7929','workforce':'719-562-3731','kinship':'719-601-6008','kinship-foster':'719-583-6359','residential':'719-583-6987'})) {
   const r=next.records.find(x=>x.id===id);
   assert.equal(r.phone,phone);assert.ok(result.html.includes('tel:'+phone.replace(/\D/g,'')));assert.equal(r.directConfirmation,false);
@@ -105,6 +105,18 @@ test('resident access update preserves the existing 79 identities, categories an
  assert.ok(result.html.includes('href="https://www.pueblochc.org/becoming-a-patient/"'));
  assert.ok(result.html.includes('href="https://www.veteranscrisisline.net/"'));
  assert.ok(result.html.includes('tel:7195532460'));
+ for(const [id,phone] of Object.entries({'aging':'719-583-6120','srda':'719-583-6611','srda-rides':'719-543-9983','transport':'719-553-2725','va':'719-583-4544','dav':'719-295-7261'})){
+  const record=next.records.find(x=>x.id===id);assert.equal(record.phone,phone);assert.ok(result.html.includes('tel:'+phone.replace(/\D/g,'')));assert.equal(record.directConfirmation,false);assert.equal(record.availability,'not_verified');
+ }
+ assert.ok(next.records.find(x=>x.id==='aging').accessGuidance.includes('funds are limited'));
+ assert.ok(next.records.find(x=>x.id==='srda').accessGuidance.includes('18–59'));
+ assert.ok(next.records.find(x=>x.id==='srda-rides').accessGuidance.includes('three business days'));
+ assert.ok(next.records.find(x=>x.id==='srda-rides').cost.includes('optional'));
+ assert.ok(next.records.find(x=>x.id==='transport').accessGuidance.includes('not a ride provider')||next.records.find(x=>x.id==='transport').accessGuidance.includes('rather than a ride provider'));
+ assert.ok(next.records.find(x=>x.id==='dav').accessGuidance.includes('without driver assistance'));
+ assert.equal(next.records.find(x=>x.id==='dav').fallbackPhone,'720-857-5419');
+ assert.ok(result.html.includes('href="https://www.pueblo.us/3128/Citi-Lift-Program"'));
+ assert.ok(result.html.includes('tel:7208575419'));
 
 
 });
