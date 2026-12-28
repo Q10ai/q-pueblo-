@@ -259,7 +259,7 @@ try{
  const shortcuts=page.locator('.qp-first-discovery .qp-reading-shortcuts a');
  assert.deepEqual(await shortcuts.evaluateAll(xs=>xs.map(a=>a.getAttribute('href'))),['#rrr','/v2/kos/index.html','/v2/who-what.html','#q10-prompt-builder'],'Legacy shortcuts retain non-search routes; the single search entrance is above this group');
  const positions=await shortcuts.evaluateAll(xs=>xs.map(a=>{const r=a.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width};}));
- assert(positions[0].w>positions[1].w*1.8&&Math.abs(positions[1].y-positions[2].y)<2&&Math.abs(positions[3].y-positions[4].y)<2,'Ask Q must be full width above two rows of two shortcuts');
+ assert(positions[0].w>positions[1].w*1.8&&Math.abs(positions[1].y-positions[2].y)<2&&positions[3].y>positions[2].y&&Math.abs(positions[0].w-positions[3].w)<2,'Full-width Ask and Prompt Builder surround the two retained topic shortcuts');
  assert.equal(await page.locator('.qp-first-discovery a[href="#q10-prompt-builder"]').count(),1);
  assert.equal(await page.locator('#contracts-public-assets h2 a').getAttribute('href'),'/v2/research/contracts-public-assets.html');
  await page.locator('#contracts-public-assets h2 a').click();
