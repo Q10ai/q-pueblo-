@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-27",
+  "edition": "2026-12-28",
   "records": [
     {
       "id": "county-budget",
@@ -28,13 +28,24 @@
     },
     {
       "id": "sales-tax",
-      "title": "Two separate sales-tax changes take effect January 1",
-      "status": "Listed by Colorado Department of Revenue",
-      "reviewed": "2026-12-16",
-      "summary": "The City of Pueblo component is 3.867%. The separate Front Range Passenger Rail district tax is 0.333% in covered jurisdictions.",
-      "detail": "Neither is a combined sales-tax rate. The rail district does not cover all of Pueblo County. Check the applicable address and exemptions.",
+      "title": "Pueblo city sales tax changes January 1; rail district collection moves to July 1",
+      "status": "State tax guidance updated; separate effective dates",
+      "reviewed": "2026-12-28",
+      "summary": "The City of Pueblo sales-tax component is listed as 3.867% beginning January 1. Colorado Department of Revenue now says the separate 0.333% Front Range Passenger Rail District tax begins July 1, not January 1.",
+      "detail": "The December 16 edition reflected the earlier January rail date. The state’s current rate-change notice says retailers should not collect the rail tax before July 1, 2027; the printable rate list is marked updated December 22. Neither figure is a combined rate. The rail district does not cover all of Pueblo County. Check the applicable address and exemptions; current signed district resolution and actual receipts remain separate evidence.",
       "source": "https://tax.colorado.gov/sales-tax-rate-changes",
-      "sourceLabel": "Colorado sales-tax rate changes"
+      "sourceLabel": "Colorado sales-tax rate changes",
+      "related": "https://tax.colorado.gov/FRPR-tax-date-FAQs",
+      "priorEdition": {
+        "id": "sales-tax",
+        "title": "Two separate sales-tax changes take effect January 1",
+        "status": "Listed by Colorado Department of Revenue",
+        "reviewed": "2026-12-16",
+        "summary": "The City of Pueblo component is 3.867%. The separate Front Range Passenger Rail district tax is 0.333% in covered jurisdictions.",
+        "detail": "Neither is a combined sales-tax rate. The rail district does not cover all of Pueblo County. Check the applicable address and exemptions.",
+        "source": "https://tax.colorado.gov/sales-tax-rate-changes",
+        "sourceLabel": "Colorado sales-tax rate changes"
+      }
     },
     {
       "id": "falcon",
@@ -271,12 +282,33 @@
       "id": "medicaid-grace",
       "title": "Colorado Medicaid work reporting and coverage grace period",
       "status": "State guidance checked December 24; January 1 reporting, January–June grace period",
-      "reviewed": "2026-12-24",
+      "reviewed": "2026-12-28",
       "summary": "New work reporting starts January 1 for some adults ages 19–64. The state FAQ says coverage is not denied or terminated solely for unmet work requirements through June 2027.",
       "detail": "Other eligibility rules still apply; respond to all letters and renewals on time. Exemptions vary. The state may update its guidance, and individual eligibility is not determined here.",
       "source": "https://www.healthfirstcolorado.gov/frequently-asked-questions/work-requirements/work-requirements-frequently-asked-questions/",
       "sourceLabel": "Health First Colorado work requirements FAQ",
       "related": "https://www.healthfirstcolorado.gov/federal-changes-to-colorado-medicaid/"
+    },
+    {
+      "id": "marketplace-january",
+      "title": "Marketplace health insurance deadline is January 15",
+      "status": "State marketplace enrollment deadline; individual eligibility varies",
+      "reviewed": "2026-12-28",
+      "summary": "Connect for Health Colorado says enrollment between December 16 and January 15, 2027 generally begins coverage on February 1. The January 1 standard enrollment deadline already passed.",
+      "detail": "Compare your plan options and eligibility for financial help with the official marketplace or a certified enrollment expert. Medicaid and CHP+ have separate enrollment rules; special enrollment can apply after a qualifying life event. Do not assume your existing plan automatically renewed.",
+      "source": "https://connectforhealthco.com/new-customers/when-can-i-buy-insurance/",
+      "sourceLabel": "Official Colorado marketplace dates",
+      "related": "https://connectforhealthco.com/more-than-216000-coloradans-enroll-in-health-insurance-for-jan-1-coverage/"
+    },
+    {
+      "id": "puc-january-comment",
+      "title": "Black Hills rate proposal: January 19 public comment",
+      "status": "Scheduled virtual hearing; not a rate decision",
+      "reviewed": "2026-12-28",
+      "summary": "The state regulator’s November bulletin lists a virtual public-comment opportunity on January 19, 2027, 5–7 p.m. Mountain time, in case 26AL-0232E. Black Hills requested approximately $26.7 million additional annual revenue.",
+      "detail": "The hearing collects comments, not votes or final rates. The regulator expected a final decision in the second quarter of 2027. Dates can change: confirm the current calendar; use the docket number when commenting. Email dora_puc_comments@state.co.us or call 303-869-3490 to leave a comment in English or Spanish.",
+      "source": "https://content.govdelivery.com/accounts/CODORA/bulletins/4324ebf",
+      "sourceLabel": "Official Colorado PUC November bulletin"
     }
   ]
 }
