@@ -297,7 +297,7 @@
 #home #help-first .qp-emergency-calls a strong,#home #help-first .qp-help-quick a{color:#fff0b0}
 #home #help-first .qp-help-quick span{color:#fff}
 #home .hero .wrap.qp-compact-welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;padding:0;overflow:hidden;background:linear-gradient(135deg,#251359,#101d49);border:1px solid #f2bb5f;gap:0}
-#home .hero .wrap.qp-compact-welcome>img.qp-welcome-art{display:block;width:100%;height:100%;min-height:13rem;object-fit:cover;object-position:center;align-self:stretch;margin:0;border:0;border-radius:0;filter:none}
+#home .hero .wrap.qp-compact-welcome>img.qp-welcome-art{display:block;width:100%;height:clamp(13rem,20vw,17rem);min-height:0;object-fit:cover;object-position:center 20%;align-self:stretch;margin:0;border:0;border-radius:0;filter:none}
 #home .hero .wrap.qp-compact-welcome>div{padding:1rem min(3vw,1.8rem);min-width:0}
 #home .hero .wrap.qp-compact-welcome h1{color:#ffe2a0}
 #home .hero .wrap.qp-compact-welcome .ke-welcome-lead{display:block;min-height:0;color:#fff;max-width:58ch}
@@ -316,7 +316,7 @@
 #home .qp-family-door>summary::after{background:#452076;border-color:#ffcf7d}
 @media(max-width:700px){
  #home .hero .wrap.qp-compact-welcome{grid-template-columns:minmax(0,1fr)}
- #home .hero .wrap.qp-compact-welcome>img.qp-welcome-art{height:auto;min-height:0;aspect-ratio:2.3/1;object-position:center 42%}
+ #home .hero .wrap.qp-compact-welcome>img.qp-welcome-art{height:clamp(7.7rem,42vw,11rem);min-height:0;aspect-ratio:auto;object-position:center 18%}
  #home .hero .wrap.qp-compact-welcome>div{padding:.75rem}
  #home .qp-top-tools>a{aspect-ratio:1.2/1;min-height:0}
  #home .qp-top-tools>a>span,#home .qp-single-search>a>span{padding:.75rem .4rem .4rem}
@@ -324,3 +324,5 @@
  #home .qp-family-door>summary .ke-card-copy{padding:.7rem .44rem .45rem}
 }
 @media(max-width:360px){#home #help-first .qp-emergency-calls a{min-height:90px}#home .qp-top-tools>a strong{font-size:.93rem}}
+
+@media(min-width:701px){#home .hero .wrap.qp-compact-welcome{position:relative;min-height:clamp(13rem,20vw,17rem)}#home .hero .wrap.qp-compact-welcome>img.qp-welcome-art{position:absolute;inset:0 auto 0 0;width:45.4545%;height:100%;min-height:0;max-height:none}#home .hero .wrap.qp-compact-welcome>div{grid-column:2}}
