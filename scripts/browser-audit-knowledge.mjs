@@ -64,7 +64,7 @@ try{
  assert.deepEqual(integrity.records.map(p=>p.id).sort(),allIds,'Every published research record is crosswalk mapped');
  assert.deepEqual(integrity.records.find(p=>p.id===supplements[0].id).targets,['money:1','money:5']);
  const scoped=integrity.records.filter(r=>r.sourceReviewDate==='2026-12-28');
- const expectedReviewed=['living-extra-creative-future','living-chapter-children-museum','living-chapter-nature-center','living-chapter-college-careers','living-chapter-ai-families','living-air-service','living-nonprofit','living-county-fiscal','living-energy-rates'].map(id=>'paper:'+id).sort();
+ const expectedReviewed=['living-extra-creative-future','living-chapter-children-museum','living-chapter-nature-center','living-chapter-college-careers','living-chapter-ai-families','living-air-service','living-nonprofit','living-county-fiscal','living-energy-rates','living-gap-help-3','living-gap-social-1','living-gap-healthcare-2','living-gap-healthcare-4'].map(id=>'paper:'+id).sort();
  assert.deepEqual(scoped.map(r=>r.id).sort(),expectedReviewed,'Exact dated source review identities, not a count-only gate');
  const verified=new Map(integrity.records.map(r=>[r.id,r]));
  for(const row of scoped){assert(row.checks.sourceLinksPresent&&row.originalTextSha256&&row.originalAbstractSha256);for(const id of row.relatedResearch)assert(verified.get(id)?.relatedBy.includes(row.id));}
@@ -114,7 +114,7 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Help mobile horizontal overflow');
   await ctx.close();
  }
- // The four newly dated living papers must expose their direct official source and optional historical text on small screens.
+ // The eight directly prioritized dated living papers must expose their direct official source and optional historical text on small screens.
  for(const width of [360,768]){
   const reviewContext=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false});
   const reviewPage=await reviewContext.newPage();
@@ -122,7 +122,11 @@ try{
     ['paper:living-air-service','https://www.pueblo.us/m/newsflash/Home/Detail/5051'],
     ['paper:living-nonprofit','https://www.pueblo.us/m/newsflash/Home/Detail/5027'],
     ['paper:living-county-fiscal','https://pueblocounty.gov/budget-and-finance-department/2027-budget'],
-    ['paper:living-energy-rates','https://www.pueblo.us/m/newsflash/Home/Detail/5034']
+    ['paper:living-energy-rates','https://www.pueblo.us/m/newsflash/Home/Detail/5034'],
+    ['paper:living-gap-help-3','https://www.ccsoco.org/kinship'],
+    ['paper:living-gap-social-1','https://www.pueblocounty.gov/human-services-department/foster-care-and-adoption'],
+    ['paper:living-gap-healthcare-2','https://connectforhealthco.com/dec-15-is-the-final-day-to-enroll/'],
+    ['paper:living-gap-healthcare-4','https://www.988colorado.com/en/colorado-crisis-services']
   ]){
    const paper=recovered.papers.find(p=>p.id===id);assert(paper&&paper.originalAbstract&&paper.originalSources,'Original metadata preserved: '+id);
    await reviewPage.goto(base+paper.url,{waitUntil:'load'});
@@ -137,7 +141,7 @@ try{
    const download=await fetch(base+paper.download);assert(download.ok);assert.equal(await download.text(),paper.text);
    assert(await reviewPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Dated research mobile overflow '+id);
   }
-  await reviewContext.close();reports.push({width,datedReviewOfficialSources:4,exactDownloads:4});
+  await reviewContext.close();reports.push({width,datedReviewOfficialSources:8,exactDownloads:8});
  }
  // Creative Corner is an existing community-door deeper route, not another homepage search.
  for(const width of [320,390,768,1440]){
