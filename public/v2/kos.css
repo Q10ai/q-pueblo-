@@ -12,3 +12,7 @@
 .kos-topic-panel details{margin-top:.7rem}
 
 .kos-ask-entry{padding:.7rem 1rem;margin:.85rem 0 1rem;background:rgba(50,39,88,.6);border-left:3px solid var(--gold);border-radius:5px}.kos-ask-subtopic{margin:.4rem 0 .65rem;font-weight:600}
+
+/* Exact research deep links must settle immediately even with JavaScript disabled. */
+html{scroll-behavior:auto}
+.kos-page .qp-knowledge-reading[id]{scroll-margin-top:1.25rem}
