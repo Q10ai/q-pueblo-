@@ -86,6 +86,26 @@ try{
   await ctx.close();
   reports.push({width,offlineReading:true,download:true});
  }
+ // Creative Corner is an existing community-door deeper route, not another homepage search.
+ for(const width of [320,390,768,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false});
+  const page=await ctx.newPage();
+  await page.goto(base+'/v2/community-life.html#arts',{waitUntil:'load'});
+  assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).scrollBehavior),'auto','Directory anchors land immediately without scripted scrolling');
+  const door=page.locator('#arts a[href="/v2/creative-corner.html"]');
+  assert.equal(await door.count(),1);await door.click();
+  assert(page.url().includes('/v2/creative-corner'));
+  assert.equal(await page.locator('main article.support-card').count(),12);
+  assert.equal(await page.locator('main input[type="search"]').count(),1,'Only the inherited Ask Q story form, no extra directory search');
+  assert.equal(await page.locator('form.qp-followup-form input[type="search"]').count(),1);
+  assert(await page.getByRole('link',{name:'Digital Memory Lab — Pueblo library'}).isVisible());
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Creative directory horizontal overflow');
+  await page.getByRole('link',{name:'Creative access and public-art working research'}).click();
+  assert(page.url().includes('/v2/research/creative-pueblo-2026-12-28'));
+  assert(await page.locator('main').getByText('The remaining $500',{exact:false}).isVisible());
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Creative research horizontal overflow');
+  await ctx.close();reports.push({width,creativeDirectory:true,creativeResearch:true});
+ }
  // Verify the same visual maintenance across compact phones, tablets and wide desktops.
  for(const width of [320,390,768,1024,1440]){
   const vc=await browser.newContext({viewport:{width,height:900}});

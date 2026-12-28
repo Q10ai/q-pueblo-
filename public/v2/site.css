@@ -1854,3 +1854,6 @@ header.site .brand img{width:clamp(52px,4.6vw,64px);height:clamp(52px,4.6vw,64px
 #home #main .qp-top10-evidence{font:500 .75rem/1.45 system-ui,sans-serif;overflow-wrap:anywhere;padding:0 .2rem .3rem}
 #home #main .qp-top10-evidence a{text-decoration:underline;text-underline-offset:.15em}
 #home #main .qp-top10-evidence a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Directory deep links should land immediately, including without JavaScript. */
+html.qp-community-directory{scroll-behavior:auto}
