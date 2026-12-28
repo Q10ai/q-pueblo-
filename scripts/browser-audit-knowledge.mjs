@@ -143,6 +143,28 @@ try{
   }
   await reviewContext.close();reports.push({width,datedReviewOfficialSources:8,exactDownloads:8});
  }
+ // Dated reviewed findings must appear immediately in Ask Q with options, limits, direct links and report.
+ for(const width of [360,768]){
+  const c=await browser.newContext({viewport:{width,height:850}});
+  const page=await c.newPage();
+  for(const id of expectedReviewed){
+   const paper=recovered.papers.find(p=>p.id===id);assert(paper,'Exact reviewed source '+id);
+   await page.goto(base+'/v2/kos/ask.html?q='+encodeURIComponent(paper.title.slice(0,180))+'&record='+encodeURIComponent(id),{waitUntil:'domcontentloaded'});
+   const current=page.locator('#ask-kos-results .qp-reviewed-journey');await current.waitFor({timeout:20000});
+   const visible=await current.innerText();assert(visible.includes(paper.abstract));assert(visible.includes(paper.readerOptions));assert(visible.includes(paper.sourceReviewLimits));
+   assert(visible.includes(paper.sourceReviewDate));assert(visible.includes(paper.edition));
+   const direct=await current.locator('.qp-direct-source-links a').evaluateAll(xs=>xs.map(a=>a.href));
+   assert.deepEqual(direct,paper.sources.map(s=>new URL(s.url,base).href));
+   for(const r of paper.relatedResearch){const target=recovered.papers.find(x=>x.id===r.id)||authored.papers.find(x=>x.id===r.id)||aspen.papers.find(x=>x.id===r.id);if(target)assert.equal(await current.locator('.qp-direct-related a[href="'+target.url+'"]').count(),1);}
+   assert.equal(await page.locator('#ask-kos-results .qp-technical-answer').evaluate(d=>d.open),false);
+   const report=page.getByRole('link',{name:'Read or download the Qified report for this answer',exact:true});assert(await report.isVisible());await report.click();
+   assert.equal(await page.locator('#qp-optional-products').evaluate(d=>d.open),true);
+   const output=await page.locator('#qified-output').inputValue();assert(output.includes(paper.readerOptions));assert(output.includes(paper.sourceReviewLimits));
+   await page.locator('#qified-kind').selectOption('paper');assert.equal(await page.locator('#qified-output').inputValue(),paper.text);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Reviewed Ask mobile overflow '+id);
+  }
+  await c.close();reports.push({width,reviewedAskJourneys:expectedReviewed.length});
+ }
  // Creative Corner is an existing community-door deeper route, not another homepage search.
  for(const width of [320,390,768,1440]){
   const ctx=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false});

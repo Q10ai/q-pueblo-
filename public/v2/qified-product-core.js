@@ -89,6 +89,12 @@
   lines.push('Published reading: '+clean(doc.title,300),'Edition: '+clean(doc.edition||featured?.asOf||'Not recorded',80)+' | '+clean(doc.status||featured?.stateLabel||'Prior reading; review status not established',300));
   if(paper?.id===doc.id&&typeof paper.abstract==='string'){
    lines.push('Findings from the authored research: '+paper.abstract);
+   if(paper.sourceReviewDate&&paper.readerOptions&&paper.sourceReviewLimits){
+    lines.push('Dated source review: '+clean(paper.sourceReviewDate,40)+' — not a new live check.',
+     'What you can do and alternatives: '+paper.readerOptions,'What is still unknown: '+paper.sourceReviewLimits);
+    const reviewed=(paper.sources||[]).filter(s=>s&&link(s.url));
+    if(reviewed.length)lines.push('Reviewed and retained original sources (see evidence limits):\n'+reviewed.map(s=>'- '+clean(s.title,300)+' — '+link(s.url)).join('\n'));
+   }
    lines.push('Complete research paper: '+link(paper.url),'Download: '+link(paper.download));
    if(['mini','brief','learn','prepare','options'].includes(kind))lines.push('Complete available authored content:\n'+paper.text);
   }else if(featured?.id===doc.id&&featured.publicAnswer){

@@ -127,7 +127,35 @@
   if(paper){
    const excerpts=window.QPAnswerDelivery?.passages(paper,q)||[];
    const plain=publicExplanations[paper.id];
-   if(plain){
+   if(paper.sourceReviewDate&&paper.readerOptions&&paper.sourceReviewLimits){
+    // A dated, authored review takes precedence over an older general explanation.
+    // Preserve the original edition and all source records; never imply a new live check.
+    const current=el('div',undefined,'qp-plain-answer qp-reviewed-journey');
+    current.append(el('h3',paper.title),el('p','Source review: '+paper.sourceReviewDate+' · Original research: '+paper.edition,'micro'),
+      el('h4','What we found'),el('p',paper.abstract,'qp-story-summary'));
+    const reviewedText=paper.text.split('DATED SOURCE REVIEW — '+paper.sourceReviewDate).at(-1);
+    const context=reviewedText.match(/Why it matters and how it works\s*\n([\s\S]*?)\n\s*What you can do and alternatives/);
+    if(context?.[1])current.append(el('h4','Why it matters and how it works'),el('p',context[1].trim()));
+    current.append(el('h4','What you can do — and alternatives'),el('p',paper.readerOptions),
+      el('h4','What is still unknown'),el('p',paper.sourceReviewLimits));
+    const direct=el('ul',undefined,'qp-direct-source-links');
+    for(const src of paper.sources||[]){
+     if(!src?.title||!window.QPKOSResearch.safeUri(src.url))continue;
+     const li=el('li');li.append(link(src.url,src.title,true));
+     direct.append(li);
+    }
+    if(direct.children.length)current.append(el('h4','Sources for these findings'),el('p','Includes reviewed and retained historical references. See the evidence limits and full research for their status.','micro'),direct);
+    const related=el('ul',undefined,'qp-direct-related');
+    const directIds=new Set();
+    for(const ref of paper.relatedResearch||[]){
+     const target=papers.find(p=>p.id===ref.id);
+     if(!target||target.id===paper.id||directIds.has(target.id))continue;
+     directIds.add(target.id);
+     const li=el('li');li.append(link(target.url,ref.title||target.title));related.append(li);
+    }
+    if(related.children.length)current.append(el('h4','Continue with related research'),related);
+    answer.append(current);
+   }else if(plain){
     const query=q.toLowerCase(),specific=paper.id==='paper:municipal-jail-2026-11-24'?
       (/\b(costs?|price|rates?|pay|payment|expensive|money|annual|budget|beds?)\b/.test(query)?plain.cost:
        /\b(approved?|signed|vote|status|when|decision|postponed)\b/.test(query)?plain.status:
@@ -150,7 +178,7 @@
    technical.append(el('summary','Read the matching research passages and detailed summary'));
    if(excerpts.length){for(const x of excerpts){if(x.heading)technical.append(el('h4',x.heading));technical.append(el('p',x.text,'qp-question-passage'));}}
    else technical.append(el('p','No question-specific passage was located.'));
-   technical.append(el('h4','Original research summary'),el('p',paper.abstract,'qp-story-summary'),el('p','Dated research; not a new fact-check.','micro'));
+   technical.append(el('h4','Original research summary'),el('p',paper.originalAbstract||paper.abstract,'qp-story-summary'),el('p','Original dated research; see the newer reviewed findings separately where available.','micro'));
    answer.append(technical);
    const body=el('div',paper.text,'qp-authored-body'),full=el('details',undefined,'qp-full-research');full.open=false;full.append(el('summary','Read the complete research'),body,el('p','Research date and status: '+paper.edition+' · '+paper.status,'micro'));answer.append(full);
    const p=el('p');p.append(link(paper.url,'Read the full research paper'));p.append(document.createTextNode(' · '));p.append(link(paper.download,'Download the complete paper'));answer.append(p);
@@ -198,7 +226,12 @@
    for(const row of sourceLeads){const li=el('li');li.append(link(row.url,row.title+' — '+row.publisher,true));ul.append(li);}
    d.append(ul);sec.append(d);
   }
-  renderExtensions(first,seen);renderMoment(q,first);renderCrosswalk();refreshProduct();renderNextSteps();
+  // Keep the useful answer and report entrance together; deeper discovery is optional.
+  if(output){const report=link('#qified','Read or download the Qified report for this answer');report.addEventListener('click',()=>{const products=$('qp-optional-products');if(products)products.open=true;});answer.append(el('h3','Your Qified report'),el('p','Read the saved findings, supporting research and available options in one report. No new verification or private Q10 execution.'),report);}
+  renderExtensions(first,seen);renderMoment(q,first);renderCrosswalk();
+  const supplemental=[...local.children].filter(n=>['Related research','Other related information','Further source links','Sources, people and related research','Connected research across subjects'].includes(n.querySelector('h2')?.textContent));
+  if(supplemental.length){const more=el('details',undefined,'qp-more-search-matches');more.append(el('summary','Explore more search matches and connections (optional)'));for(const n of supplemental)more.append(n);local.append(more);}
+  refreshProduct();renderNextSteps();
  }
  function renderExtensions(first,seen=new Set()){
   const route=String(first?.url||'').split('#')[0],x=answerExtensions[route];if(!x)return;
