@@ -351,17 +351,20 @@
     },
     {
       "id": "city-budget",
-      "title": "City Council approved its 2027 budget 5–2",
-      "status": "Council motion passed November 23; final signed schedules still to verify",
-      "reviewed": "2026-12-24",
-      "summary": "The November 23 official council meeting lists Ordinance 11317, item R4, and an approved motion with five yes votes and two no votes.",
-      "detail": "The record establishes Council action, not the original proposal, current spending or delivery of services. The signed final schedules and reserve use were not fully retrieved in this review. Avoid applying the earlier proposed budget figures as adopted.",
-      "source": "https://puebloco.portal.civicclerk.com/event/1691/overview",
-      "sourceLabel": "Official November 23 R4 motions and votes",
-      "related": "https://puebloco.portal.civicclerk.com/event/1691/files/report/20336",
+      "title": "Pueblo City’s signed 2027 budget: $124.47 million General Fund",
+      "status": "Adopted November 23; Mayor approved November 30",
+      "reviewed": "2026-12-29",
+      "summary": "The signed 2027 City budget ordinance appropriates $124,467,729 for the General Fund, including $7,147,322 in planned reserve use. Council adopted it November 23; the Mayor approved November 30. Spending and delivered services require separate records.",
+      "detail": "Section 2 shows General Fund revenue including planned use of $7,147,322 in reserves and matching appropriation authority of $124,467,729. The background paper reports reserve use $66,000 lower than the proposal and removal of $465,500 of anticipated County CSAC revenue. Full incorporated line-item schedules, actual cash, payments and outcomes remain to be verified.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1691/files/report/20336",
+      "sourceLabel": "Signed Ordinance 11317 pp. 2–3, 5",
+      "related": "https://puebloco.portal.civicclerk.com/event/1691/overview",
       "amounts": {
         "yes": 5,
-        "no": 2
+        "no": 2,
+        "generalFundAppropriation": 124467729,
+        "plannedUseOfReserves": 7147322,
+        "removedCountyCsacRevenue": 465500
       }
     },
     {
@@ -395,6 +398,36 @@
       "detail": "The hearing collects comments, not votes or final rates. The regulator expected a final decision in the second quarter of 2027. Dates can change: confirm the current calendar; use the docket number when commenting. Email dora_puc_comments@state.co.us or call 303-869-3490 to leave a comment in English or Spanish.",
       "source": "https://content.govdelivery.com/accounts/CODORA/bulletins/4324ebf",
       "sourceLabel": "Official Colorado PUC November bulletin"
+    },
+    {
+      "id": "csac-budget-amendment",
+      "title": "City’s CSAC budget amended to $871,000; grants still to verify",
+      "status": "City budget amendment passed 5–2; individual awards unverified",
+      "reviewed": "2026-12-29",
+      "summary": "City Council’s November 23 minutes record a 5–2 amendment to allocate $871,000 to CSAC. The signed budget removes $465,500 of expected County CSAC revenue. Who actually receives a 2027 grant and what is paid remain unverified.",
+      "detail": "The City's November 3 announcement described the earlier $490,000 proposal and around $2.2 million in 46 requests. The November 23 minutes, page 7, record the $871,000 amended allocation; this is not $871,000 in additional funding or an award to any individual organization. Contact CSAC at 719-553-2850 for current process information.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1691/overview",
+      "sourceLabel": "Official November 23 Council minutes, R4 p. 7",
+      "related": "https://puebloco.portal.civicclerk.com/event/1691/files/report/20336",
+      "amounts": {
+        "amendedAllocation": 871000,
+        "removedCountyRevenue": 465500
+      }
+    },
+    {
+      "id": "little-leaf-appropriation",
+      "title": "Little Leaf Farms: City authorized $6,169,600 in dedicated tax funds",
+      "status": "Ordinance 11325 passed 7–0; Mayor approved November 25",
+      "reviewed": "2026-12-29",
+      "summary": "Ordinance 11325, section 2, approved $6,169,600 from the dedicated 1992–2031 sales and use tax capital improvement fund for ED2607.",
+      "detail": "Council minutes R13 record unanimous final passage November 23; the ordinance records Mayor approval November 25 and authorizes the agreement. Appropriation and encumbrance do not prove a payment, project completion or delivered jobs. This is a separate project from Falcon.",
+      "source": "https://puebloco.portal.civicclerk.com/event/1691/overview",
+      "sourceLabel": "Official November 23 minutes R13 and Ordinance 11325 (Meeting Files)",
+      "amounts": {
+        "appropriated": 6169600,
+        "yes": 7,
+        "no": 0
+      }
     }
   ]
 }
