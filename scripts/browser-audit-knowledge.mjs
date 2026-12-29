@@ -204,6 +204,10 @@ try{
     'https://q10asi.com/projects/q-pueblo/entities/ent-2bf079571fbe/',
     'https://q10asi.com/projects/q-pueblo/entities/ent-9ffdc1de3253/',
     'https://q10asi.com/projects/q-pueblo/entities/ent-c88e6d5dc564/'
+   ]):id==='paper:living-extra-ai-world'?new Set([
+    'https://github.com/datacommonsorg',
+    'https://github.com/udst/urbansim',
+    'https://github.com/PolicyEngine/policyengine-us'
    ]):new Set();
    for(const historical of withheld){assert(paper.originalSources.some(s=>s.url===historical),'Original source retained: '+historical);assert(paper.sources.some(s=>s.url===historical),'Ledger source retained: '+historical);assert(!direct.includes(historical),'Unapproved cross-project link remains withheld: '+historical);}
    const expectedSources=paper.sources.filter(s=>!withheld.has(s.url));
