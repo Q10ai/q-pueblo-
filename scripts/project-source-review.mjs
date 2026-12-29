@@ -291,7 +291,190 @@ const householdLearningReviews={
  }
 };
 
+const sourceAccessFollowupReviews={
+  "paper:canonical-wastewater-2026": {
+    "finding": "The City’s historical September 14 statement described the August wastewater discharge and diversion of flow. The direct historical announcement is now unavailable; repair, health testing, and current water-contact advice must be checked separately.",
+    "review": "The indexed September 14 City statement describes the August 27 discovery of a wastewater release, the City’s account of a faulty bypass and diversion of flow. Detection records, utility repairs, downstream sampling, public-health clearance and possible enforcement are separate evidence questions. The City department page describes its wastewater role and telephone contacts; Pueblo public health offers an official question and records route. Neither general department page confirms the incident outcome.",
+    "options": "For utility operation or repair records, contact City Wastewater at 719-553-2898; its page also lists 719-553-2502 after hours. For current water-contact advice or environmental health records, use Pueblo public health at 719-583-4300 or the relevant state health authority. Ask for the most recent official location-specific notice rather than using this dated historical incident summary as a safety decision.",
+    "limits": "December 28 direct article check returned an unavailable City page; the indexed author statement retains the original date and claims, but the live article was not recovered. State testing notice access was blocked. Current health advisory, water quality, complete repair, final enforcement and liability are not verified. This is not a current water-safety determination.",
+    "sources": [
+      {
+        "title": "City Wastewater — current department and contact; not a clearance notice",
+        "url": "https://www.pueblo.us/106/Wastewater"
+      },
+      {
+        "title": "Pueblo public health department — official contact and records route",
+        "url": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment"
+      },
+      {
+        "title": "Historical September 14 City statement — indexed historical text; direct article unavailable December 28",
+        "url": "https://www.pueblo.us/m/newsflash/home/detail/5002"
+      },
+      {
+        "title": "Historical state testing update — direct access not confirmed",
+        "url": "https://cdphe.colorado.gov/press-release/public-health-releases-e-coli-testing-data-following-pueblo-sewage-spill"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:living-spill-infrastructure",
+        "title": "Wastewater incident and infrastructure research"
+      }
+    ]
+  },
+  "paper:living-spill-infrastructure": {
+    "finding": "The historical August wastewater incident illustrates the difference between detection, repair, reporting, public-health clearance and long-term infrastructure decisions. The September 14 article is now unavailable as a direct link.",
+    "review": "The indexed September 14 City statement describes the August 27 discovery of a wastewater release, the City’s account of a faulty bypass and diversion of flow. Detection records, utility repairs, downstream sampling, public-health clearance and possible enforcement are separate evidence questions. The City department page describes its wastewater role and telephone contacts; Pueblo public health offers an official question and records route. Neither general department page confirms the incident outcome.",
+    "options": "For utility operation or repair records, contact City Wastewater at 719-553-2898; its page also lists 719-553-2502 after hours. For current water-contact advice or environmental health records, use Pueblo public health at 719-583-4300 or the relevant state health authority. Ask for the most recent official location-specific notice rather than using this dated historical incident summary as a safety decision.",
+    "limits": "December 28 direct article check returned an unavailable City page; the indexed author statement retains the original date and claims, but the live article was not recovered. State testing notice access was blocked. Current health advisory, water quality, complete repair, final enforcement and liability are not verified. This is not a current water-safety determination.",
+    "sources": [
+      {
+        "title": "City Wastewater — current department and contact; not a clearance notice",
+        "url": "https://www.pueblo.us/106/Wastewater"
+      },
+      {
+        "title": "Pueblo public health department — official contact and records route",
+        "url": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment"
+      },
+      {
+        "title": "Historical September 14 City statement — indexed historical text; direct article unavailable December 28",
+        "url": "https://www.pueblo.us/m/newsflash/home/detail/5002"
+      },
+      {
+        "title": "Historical state testing update — direct access not confirmed",
+        "url": "https://cdphe.colorado.gov/press-release/public-health-releases-e-coli-testing-data-following-pueblo-sewage-spill"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:canonical-wastewater-2026",
+        "title": "Wastewater incident and infrastructure research"
+      }
+    ]
+  },
+  "paper:living-case-wastewater": {
+    "finding": "The 2026 wastewater incident connected city operations with downstream health oversight. The City’s September follow-up is indexed but no longer opens directly; the dated record does not establish present conditions.",
+    "review": "The indexed September 14 City statement describes the August 27 discovery of a wastewater release, the City’s account of a faulty bypass and diversion of flow. Detection records, utility repairs, downstream sampling, public-health clearance and possible enforcement are separate evidence questions. The City department page describes its wastewater role and telephone contacts; Pueblo public health offers an official question and records route. Neither general department page confirms the incident outcome.",
+    "options": "For utility operation or repair records, contact City Wastewater at 719-553-2898; its page also lists 719-553-2502 after hours. For current water-contact advice or environmental health records, use Pueblo public health at 719-583-4300 or the relevant state health authority. Ask for the most recent official location-specific notice rather than using this dated historical incident summary as a safety decision.",
+    "limits": "December 28 direct article check returned an unavailable City page; the indexed author statement retains the original date and claims, but the live article was not recovered. State testing notice access was blocked. Current health advisory, water quality, complete repair, final enforcement and liability are not verified. This is not a current water-safety determination.",
+    "sources": [
+      {
+        "title": "City Wastewater — current department and contact; not a clearance notice",
+        "url": "https://www.pueblo.us/106/Wastewater"
+      },
+      {
+        "title": "Pueblo public health department — official contact and records route",
+        "url": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment"
+      },
+      {
+        "title": "Historical September 14 City statement — indexed historical text; direct article unavailable December 28",
+        "url": "https://www.pueblo.us/m/newsflash/home/detail/5002"
+      },
+      {
+        "title": "Historical state testing update — direct access not confirmed",
+        "url": "https://cdphe.colorado.gov/press-release/public-health-releases-e-coli-testing-data-following-pueblo-sewage-spill"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:canonical-wastewater-2026",
+        "title": "Wastewater incident and infrastructure research"
+      }
+    ]
+  },
+  "paper:living-extra-water-security": {
+    "finding": "Water security includes knowing your own utility, public-health responsibilities, infrastructure and water supply. The historical wastewater example has a now-unavailable original September link, not verified current conditions.",
+    "review": "The indexed September 14 City statement describes the August 27 discovery of a wastewater release, the City’s account of a faulty bypass and diversion of flow. Detection records, utility repairs, downstream sampling, public-health clearance and possible enforcement are separate evidence questions. The City department page describes its wastewater role and telephone contacts; Pueblo public health offers an official question and records route. Neither general department page confirms the incident outcome.",
+    "options": "For utility operation or repair records, contact City Wastewater at 719-553-2898; its page also lists 719-553-2502 after hours. For current water-contact advice or environmental health records, use Pueblo public health at 719-583-4300 or the relevant state health authority. Ask for the most recent official location-specific notice rather than using this dated historical incident summary as a safety decision.",
+    "limits": "December 28 direct article check returned an unavailable City page; the indexed author statement retains the original date and claims, but the live article was not recovered. State testing notice access was blocked. Current health advisory, water quality, complete repair, final enforcement and liability are not verified. This is not a current water-safety determination.",
+    "sources": [
+      {
+        "title": "City Wastewater — current department and contact; not a clearance notice",
+        "url": "https://www.pueblo.us/106/Wastewater"
+      },
+      {
+        "title": "Pueblo public health department — official contact and records route",
+        "url": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment"
+      },
+      {
+        "title": "Historical September 14 City statement — indexed historical text; direct article unavailable December 28",
+        "url": "https://www.pueblo.us/m/newsflash/home/detail/5002"
+      },
+      {
+        "title": "Historical state testing update — direct access not confirmed",
+        "url": "https://cdphe.colorado.gov/press-release/public-health-releases-e-coli-testing-data-following-pueblo-sewage-spill"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:canonical-wastewater-2026",
+        "title": "Wastewater incident and infrastructure research"
+      }
+    ]
+  },
+  "paper:living-extra-resilience": {
+    "finding": "Regional resilience includes wildfire recovery, utility security and community preparedness. The historic wastewater case is one example; the old September incident link does not establish current water safety.",
+    "review": "The indexed September 14 City statement describes the August 27 discovery of a wastewater release, the City’s account of a faulty bypass and diversion of flow. Detection records, utility repairs, downstream sampling, public-health clearance and possible enforcement are separate evidence questions. The City department page describes its wastewater role and telephone contacts; Pueblo public health offers an official question and records route. Neither general department page confirms the incident outcome.",
+    "options": "For utility operation or repair records, contact City Wastewater at 719-553-2898; its page also lists 719-553-2502 after hours. For current water-contact advice or environmental health records, use Pueblo public health at 719-583-4300 or the relevant state health authority. Ask for the most recent official location-specific notice rather than using this dated historical incident summary as a safety decision.",
+    "limits": "December 28 direct article check returned an unavailable City page; the indexed author statement retains the original date and claims, but the live article was not recovered. State testing notice access was blocked. Current health advisory, water quality, complete repair, final enforcement and liability are not verified. This is not a current water-safety determination.",
+    "sources": [
+      {
+        "title": "City Wastewater — current department and contact; not a clearance notice",
+        "url": "https://www.pueblo.us/106/Wastewater"
+      },
+      {
+        "title": "Pueblo public health department — official contact and records route",
+        "url": "https://county.pueblo.org/public-health/pueblo-department-public-health-and-environment"
+      },
+      {
+        "title": "Historical September 14 City statement — indexed historical text; direct article unavailable December 28",
+        "url": "https://www.pueblo.us/m/newsflash/home/detail/5002"
+      },
+      {
+        "title": "Historical state testing update — direct access not confirmed",
+        "url": "https://cdphe.colorado.gov/press-release/public-health-releases-e-coli-testing-data-following-pueblo-sewage-spill"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:canonical-wastewater-2026",
+        "title": "Wastewater incident and infrastructure research"
+      }
+    ]
+  },
+  "paper:canonical-food-assistance": {
+    "finding": "Pueblo food assistance has different entry routes: prepared meals, food pantries, appointment-based groceries, TEFAP, SNAP and senior or family programs. The county’s old food-resource link now lands on the general county homepage. Use the official TEFAP page, its scheduling FAQ or 211 to identify the right option and confirm availability.",
+    "review": "TEFAP provides qualifying households with food assistance. The official county program page lists income or qualifying-program pathways and instructs people to text FOOD to 1-877-644-3663. Its scheduling FAQ distinguishes an already-certified household from an intake or recertification request and provides a telephone alternative for people without mobile or internet access. Ask the program which step applies; a referral, application and available pickup appointment are different things.",
+    "options": "For TEFAP, use the county program and scheduling pages. If you cannot complete an online or text step, the county FAQ lists 719-583-6199 for assistance. For immediate alternatives, dial 211 or search 211 Colorado for food assistance by location. Confirm the provider’s opening hours, pickup, eligibility, transport and capacity before leaving home. The existing Pueblo food and resource directories remain available for other routes.",
+    "limits": "December 28 direct review of the county TEFAP page, scheduling FAQ and 211 route; the old food-assistance link showed the general county homepage, not an applicable program. Original dated references remain. No individual eligibility, food inventory, appointment, opening hours or current capacity were confirmed; the county FAQ and program instructions distinguish intake and existing certification.",
+    "sources": [
+      {
+        "title": "Pueblo County TEFAP — direct program and application route",
+        "url": "https://county.pueblo.org/human-services-department/emergency-food-assistance-program-tefap"
+      },
+      {
+        "title": "County food pickup scheduling FAQ — phone alternative and intake clarification",
+        "url": "https://county.pueblo.org/human-services/commodities-pickup-scheduling-faq"
+      },
+      {
+        "title": "211 Colorado — food assistance and backup referral",
+        "url": "https://www.211colorado.org/"
+      },
+      {
+        "title": "Historic public-health food resource link — redirects to general homepage; not an access route",
+        "url": "https://county.pueblo.org/public-health-department/food-assistance"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:living-gap-help-3",
+        "title": "Community help and backup routes"
+      }
+    ]
+  }
+};
 Object.assign(nextReviews,nextHistoryReviews,natureLaborReviews,culturalReviews,civicLearningReviews,householdLearningReviews);
+Object.assign(nextReviews,sourceAccessFollowupReviews);
 Object.assign(sourceReviews,nextReviews);
 export function applySourceReview(record){
  const change=sourceReviews[record.id]; if(!change)return record;
