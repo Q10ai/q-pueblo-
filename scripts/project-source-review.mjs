@@ -778,6 +778,15 @@ nextReviews["paper:living-year-end-leap"]={
     }
   ]
 };
+// Dec 29 reporting update: keep prior agenda and primary-source limits; no inferred final official action.
+const falconReporting20261229 = [{"title": "KOAA \u2014 December 28 Falcon veto override reporting", "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-city-council-overrides-mayors-project-falcon-veto-6-1"},{"title": "KKTV \u2014 December 28 Falcon veto override reporting", "url": "https://www.kktv.com/mayor-veto-of-project-falcon-overridden-by-pueblo-city-council-6-1"}];
+for(const id of ["paper:council-dec28-2026","paper:living-year-end-leap"]){
+ const review=nextReviews[id];
+ review.finding += " KOAA and KKTV reported that Council voted 6–1 on December 28 to override the mayor’s Falcon MOU veto. Signed City action and final minutes remain unverified; this is not a definitive contract, appropriation, expenditure or delivered jobs.";
+ review.review += " The two local reports agree on the 6–1 override. The official City archive now lists January 11 as upcoming but still does not display a December 28 archived recording or signed result. The earlier 36-item agenda does not establish passage of the remaining proposals.";
+ review.limits += " Later reporting is attributed, not primary vote certification. Do not equate the reported override with funded or executed obligations.";
+ review.sources.push(...falconReporting20261229);
+}
 Object.assign(sourceReviews,nextReviews);
 export function applySourceReview(record){
  const change=sourceReviews[record.id]; if(!change)return record;
