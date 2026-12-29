@@ -173,7 +173,7 @@ export function projectDocumentaryArt({read,write}){
  const original=/<img class="qp-story-picture" src="\/assets\/subject-icons\/government\.webp"[^>]*>/;
  const display='/assets/story-tiles/qp-refresh-governance.webp';
  assert(original.test(council),'Existing Council hero missing');
- council=council.replace(original,'<img class="qp-story-picture qp-local-art" src="'+display+'" width="600" height="600" loading="lazy" decoding="async" alt="" title="Pueblo civic illustration; not a photograph or depiction of the December 28 meeting.">');
+ council=council.replace(original,'<img class="qp-story-picture qp-local-art" src="'+display+'" width="768" height="768" loading="lazy" decoding="async" alt="" title="Pueblo civic illustration; not a photograph or depiction of the December 28 meeting.">');
  const oldFigure='<figure><img src="/assets/story-tiles/qp-refresh-governance.webp" alt="Illustration of Pueblo civic buildings" width="640" loading="lazy"><figcaption>Illustration, not a photograph of the meeting.</figcaption></figure>';
  assert(council.includes(oldFigure),'Existing oversized duplicate Council image missing');
  council=council.replace(oldFigure,'<p class="qp-art-note">Artwork above is a concept illustration, not evidence of the December 28 meeting. Use the original agenda and vote record for decisions.</p>');
@@ -181,7 +181,7 @@ export function projectDocumentaryArt({read,write}){
  council=council.replace('<span class="qp-art-note">Concept illustration</span>','<span class="qp-art-note">Pueblo-inspired civic illustration, not an actual meeting or City Hall portrait.</span><p class="qp-art-note">Actual City Hall, separate historical reference: '+credit(reference)+'</p>');
  assert(!council.includes('src="/assets/pueblo-photographs/cityhall.webp"'));
  write(route,council);
- receipts.push({name:'council-illustration',route,display,displayType:'illustration',displaySize:[600,600],gitBlob:'c8cc4c99878193f2ad2d1f530fab6ff79e94e202',previousPhoto:'/assets/pueblo-photographs/cityhall.webp',referenceSource:reference.source,referenceTitle:reference.title,referenceAuthor:reference.author,referenceDate:reference.date,referenceLicense:reference.license,referenceLicenseUrl:reference.license_url,scope:'Concept illustration, not a photo or record of the meeting. Linked City Hall reference is separate.'});
+ receipts.push({name:'council-illustration',route,display,displayType:'illustration',displaySize:[768,768],gitBlob:'c8cc4c99878193f2ad2d1f530fab6ff79e94e202',previousPhoto:'/assets/pueblo-photographs/cityhall.webp',referenceSource:reference.source,referenceTitle:reference.title,referenceAuthor:reference.author,referenceDate:reference.date,referenceLicense:reference.license,referenceLicenseUrl:reference.license_url,scope:'Concept illustration, not a photo or record of the meeting. Linked City Hall reference is separate.'});
  write('v2/research/documentary-local-art-receipt.v1.json',JSON.stringify({schema:'qp.local-documentary-art.v2',placements:receipts,priorOriginalsPreserved:true,policy:'Original artwork visible; original real-location photo credits and links retained for comparison. No place depicted as an exact record or evidence of current events.'},null,2)+'\n');
  return receipts;
 }
