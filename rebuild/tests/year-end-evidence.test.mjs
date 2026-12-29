@@ -31,3 +31,9 @@ test('date and scope of childcare, benefits, Medicaid and Clerk changes remain d
  assert.match(r('clerk-2027-fees').status,/January 1, 2027/);
  assert.match(r('clerk-2027-hours').summary,/January 20/);
 });
+
+test('December 29 agenda recheck keeps actual vote and spending unresolved',()=>{
+ const a=edition.records.find(x=>x.id==='dec28-council'),b=edition.records.find(x=>x.id==='falcon');
+ assert.equal(edition.edition,'2026-12-29');assert.equal(a.reviewed,'2026-12-29');assert.equal(a.priorEdition.reviewed,'2026-12-28');assert(a.priorEdition.source.endsWith('/7498'));assert(a.source.includes('pueblo_b91fb6935791c93c0589494cbe4d8f07.pdf'));assert.match(a.status,/final votes unverified/);assert.match(a.detail,/not expenditure/);
+ assert.equal(b.priorEdition.reviewed,'2026-12-28');assert.match(b.status,/disposition unverified/);
+});

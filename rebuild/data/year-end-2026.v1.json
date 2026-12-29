@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-28",
+  "edition": "2026-12-29",
   "records": [
     {
       "id": "county-budget",
@@ -50,13 +50,24 @@
     {
       "id": "falcon",
       "title": "Mayor signed the Project Falcon veto",
-      "status": "Signed veto; December 28 S1 disposition unverified",
-      "reviewed": "2026-12-28",
+      "status": "Signed veto; agenda date passed, S1 disposition unverified",
+      "reviewed": "2026-12-29",
       "summary": "City Ordinance 11335 records signed disapproval on December 16, 2026.",
-      "detail": "Revised official packet file 7498, pp. 369–381, includes signed disapproval dated December 16, with post-veto fields blank. The MOU is nonbinding pending separate definitive agreements. No override, executed agreement, appropriation or payment verified at 6:32 p.m. MST. Charter section 3-21 requires five council votes to override at the next regular meeting. Airport actions are separate.",
+      "detail": "Revised official packet file 7498, pp. 369–381, includes signed disapproval dated December 16, with post-veto fields blank. The MOU is nonbinding pending separate definitive agreements. No override, executed agreement, appropriation or payment verified at 6:32 p.m. MST. Charter section 3-21 requires five council votes to override at the next regular meeting. Airport actions are separate. The independent five-page agenda rechecked December 29 confirms S1 was listed; no final vote or override was verified. See the dated council paper for the official agenda.",
       "source": "https://puebloco.portal.civicclerk.com/event/1680/files/report/20474#page=5",
       "sourceLabel": "City Ordinance 11335, signed disapproval",
-      "related": "https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498"
+      "related": "https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498",
+      "priorEdition": {
+        "id": "falcon",
+        "title": "Mayor signed the Project Falcon veto",
+        "status": "Signed veto; December 28 S1 disposition unverified",
+        "reviewed": "2026-12-28",
+        "summary": "City Ordinance 11335 records signed disapproval on December 16, 2026.",
+        "detail": "Revised official packet file 7498, pp. 369–381, includes signed disapproval dated December 16, with post-veto fields blank. The MOU is nonbinding pending separate definitive agreements. No override, executed agreement, appropriation or payment verified at 6:32 p.m. MST. Charter section 3-21 requires five council votes to override at the next regular meeting. Airport actions are separate.",
+        "source": "https://puebloco.portal.civicclerk.com/event/1680/files/report/20474#page=5",
+        "sourceLabel": "City Ordinance 11335, signed disapproval",
+        "related": "https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498"
+      }
     },
     {
       "id": "airport",
@@ -98,14 +109,25 @@
     },
     {
       "id": "dec28-council",
-      "title": "December 28 Council: revised 537-page official packet reviewed",
-      "status": "36 decision items listed; final votes unverified",
-      "reviewed": "2026-12-28",
-      "summary": "Official December 28 meeting was scheduled for 5:30 p.m. MST at City Hall. Revised packet 7498 includes Falcon S1, RISE application up to $4,406,000, two Obvio camera permits, construction, youth and airport actions. The 6:32 p.m. MST official-files check showed no December 28 minutes.",
-      "detail": "The revised packet clarifies the RISE draft principal schedule, funding assumptions, grant lineage and a rezoning classification discrepancy. The earlier 524-page packet is preserved in the paper. A proposal, first reading or final presentation does not establish a signed contract, payment or outcome.",
-      "source": "https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498",
-      "sourceLabel": "Official revised 537-page December 28 packet",
-      "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html"
+      "title": "December 28 Council: agenda verified, outcomes still unverified",
+      "status": "36 proposed decision items; final votes unverified",
+      "reviewed": "2026-12-29",
+      "summary": "The official five-page agenda confirms the December 28 meeting was scheduled for 5:30 p.m. MST at City Hall, with Falcon S1, RISE application up to $4,406,000, two Obvio camera permits, road construction, youth services and airport actions. The prior revised 537-page packet remains preserved.",
+      "detail": "The meeting date has passed. The December 29 official agenda check did not establish final votes. Q1 proposes $4,671,007.30 plus $700,000 contingencies, not expenditure; N6 proposes $50,000 youth programming on first presentation. RISE is application authority, not an approved loan. First-presentation hearings planned for January 11 remain subject to actual action. See the revised packet analysis, signed actions when posted, and the original preserved evidence; no approval, contract, payment or outcome inferred.",
+      "source": "https://pueblo.granicus.com/DocumentViewer.php?file=pueblo_b91fb6935791c93c0589494cbe4d8f07.pdf&view=1",
+      "sourceLabel": "Official five-page Council agenda, directly reviewed December 29",
+      "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html",
+      "priorEdition": {
+        "id": "dec28-council",
+        "title": "December 28 Council: revised 537-page official packet reviewed",
+        "status": "36 decision items listed; final votes unverified",
+        "reviewed": "2026-12-28",
+        "summary": "Official December 28 meeting was scheduled for 5:30 p.m. MST at City Hall. Revised packet 7498 includes Falcon S1, RISE application up to $4,406,000, two Obvio camera permits, construction, youth and airport actions. The 6:32 p.m. MST official-files check showed no December 28 minutes.",
+        "detail": "The revised packet clarifies the RISE draft principal schedule, funding assumptions, grant lineage and a rezoning classification discrepancy. The earlier 524-page packet is preserved in the paper. A proposal, first reading or final presentation does not establish a signed contract, payment or outcome.",
+        "source": "https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498",
+        "sourceLabel": "Official revised 537-page December 28 packet",
+        "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html"
+      }
     },
     {
       "id": "county-revitalization",

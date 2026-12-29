@@ -303,7 +303,11 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
  assert(energy?.sourceReviewDate==='2026-12-29','Missing primary workbook review');
  const catalog=JSON.parse(read('v2/research-papers.v1.json'));
  assert.equal(catalog.papers.filter(r=>r.id===energyId).length,1,'Existing authored paper must remain unique');
- catalog.papers=catalog.papers.map(r=>r.id===energyId?energy:r);
+ const councilId='paper:council-dec28-2026';
+ const council=authoredRows.find(r=>r.id===councilId);
+ assert(council?.sourceReviewDate==='2026-12-29','Missing standalone agenda recheck');
+ assert.equal(catalog.papers.filter(r=>r.id===councilId).length,1,'Existing council paper must remain unique');
+ catalog.papers=catalog.papers.map(r=>r.id===energyId?energy:r.id===councilId?council:r);
  write('v2/research-papers.v1.json',JSON.stringify(catalog)+'\n');
  const energyDownload=energy.download.replace(/^\//,'');
  const oldText=read(energyDownload);
@@ -319,6 +323,16 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
  assert(packet.issue==='QP-ENERGY-2026-0232E'&&!packet.primaryWorkbookReview20261229,'Original evidence packet identity/duplicate guard');
  packet.primaryWorkbookReview20261229={...eia861Replay,reviewDate:energy.sourceReviewDate,conclusion:q.finding,limits:q.limits,originalGapsRetained:true,rawWorkbookReconciliation:'REPRODUCED'};
  write(packetPath,JSON.stringify(packet,null,2)+'\n');
+ const councilDownload=council.download.replace(/^\//,'');
+ const oldCouncil=read(councilDownload);
+ assert.equal(sha(oldCouncil),council.originalTextSha256,'Original council text drift');
+ write(councilDownload,council.text);
+ const councilPage=council.url.replace(/^\//,'');
+ const councilHTML=read(councilPage),councilMarker='<section id="dec28-council-packet-7498">';
+ assert(councilHTML.includes(councilMarker)&&!councilHTML.includes('id="dec29-agenda-recheck"'),'Council original packet review anchor missing or repeated');
+ const cq=sourceReviews[councilId];
+ const councilBlock='<section id="dec29-agenda-recheck" class="qp-knowledge-reading"><h2>December 29 source check: agenda verified, outcomes unverified</h2><p>'+esc(cq.finding)+'</p><p>'+esc(cq.review)+'</p><p><strong>What you can do:</strong> '+esc(cq.options)+'</p><p class="micro">'+esc(cq.limits)+'</p><p>'+cq.sources.map(s=>'<a href="'+esc(s.url)+'">'+esc(s.title)+'</a>').join(' · ')+'</p></section>';
+ write(councilPage,councilHTML.replace(councilMarker,councilBlock+councilMarker));
  for(const r of authoredRows){
   assert(authored[r.id]?.every(t=>topicMap.has(t)),'Unmapped authored research '+r.id);
   all.push({record:r,targets:authored[r.id],primary:false});

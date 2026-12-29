@@ -707,6 +707,77 @@ nextReviews['paper:black-hills-energy-2026-12-04']={
     }
   ]
 };
+// December 29 exact standalone agenda; prior full packets remain the original edition.
+nextReviews["paper:council-dec28-2026"]={
+  "date": "2026-12-29",
+  "finding": "The December 28 council meeting date has passed. The official five-page agenda independently confirms 36 proposed decision items, including Falcon S1 after the signed veto, an application for HUD financing up to $4,406,000, two Obvio camera permits and separate road, youth and airport actions. Final votes, signed outcomes, contract execution, appropriations and payments remain unverified.",
+  "review": "The original five-page Granicus agenda (event 640) was read and retained December 29. Page 2 lists M10 and M11 as single-camera right-of-way permit proposals on Constitution Road at MacAlester Road and Bonforte Boulevard at Liberty Lane, not the entire earlier program. M13 is authority to apply for the HUD Section 108 guarantee for RISE Phase One, not an approved loan. Page 3 lists the $50,000 Boys & Girls Clubs fifth-day program and Boathouse Place ordinance as first presentations; the proposed consent motion sets public hearings for January 11, 2027, not proof the motion passed. Q1 lists Sun Mountain Boulevard’s $4,671,007.30 proposed contract plus $700,000 contingencies ($5,371,007.30 combined); Q2 and Q3 propose $1,500 and $300 sponsorships. R1 names 24.812 acres and R-1 to R-6 in the ordinance title; the revised December 28 packet’s staff-text discrepancy remains open. Page 4 lists S1 Falcon and separate S5–S9 airport rules, rates, standards and access fees. The original 524- and revised 537-page source records and all prior fiscal distinctions remain intact. The official video listing did not provide final meeting outcomes in this check.",
+  "options": "Start with the City agenda and the official meeting overview. When signed minutes or action forms appear, compare each item’s recorded vote, amended legal text and resulting authority with the original proposal. Use the regional money and governance readings to distinguish award, allocation, contract, disbursement and measured results. If a result is absent, retain an open review flag and do not treat a projected outcome as delivered.",
+  "limits": "AGENDA ONLY — December 29 direct check. The five-page agenda is not the 537-page packet or signed minutes; earlier packet figures, reported claims and proposed milestones retain their prior evidence classification. No inference that a vote did or did not occur, no closure of the veto, loan, camera program, road, rezoning, airport or sponsorship items. Not legal or financial advice.",
+  "sources": [
+    {
+      "title": "Official December 28 five-page Council agenda (event 640; directly read December 29)",
+      "url": "https://pueblo.granicus.com/DocumentViewer.php?file=pueblo_b91fb6935791c93c0589494cbe4d8f07.pdf&view=1"
+    },
+    {
+      "title": "Official revised 537-page packet (previously reviewed)",
+      "url": "https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498"
+    },
+    {
+      "title": "Official meeting overview and posted actions",
+      "url": "https://puebloco.portal.civicclerk.com/event/1692/overview"
+    },
+    {
+      "title": "Official City Council video archive",
+      "url": "https://pueblo.granicus.com/ViewPublisher.php?view_id=4"
+    }
+  ],
+  "related": [
+    {
+      "id": "paper:project-falcon-2026-12-08",
+      "title": "Project Falcon financial questions and historical evidence"
+    },
+    {
+      "id": "paper:pueblo-airport-hangar-2026-11-26",
+      "title": "Airport leases, funding and governance"
+    },
+    {
+      "id": "paper:living-year-end-leap",
+      "title": "2027 planning and LEAP"
+    }
+  ]
+};
+nextReviews["paper:living-year-end-leap"]={
+  "date": "2026-12-29",
+  "finding": "January planning should begin with the verified December 28 council agenda and distinguish proposals, authorizations, obligations, spending and results. The meeting date has passed but final outcomes have not been verified.",
+  "review": "The official agenda separates Falcon S1 restoration to final presentation, M13 RISE application, two individual speed-camera permit resolutions, the Sun Mountain Boulevard contract and contingencies, and first-presentation ordinances. A first-presentation proposal may carry a January 11 public hearing if the applicable consent motion passed; the actual vote is not confirmed. For each subject, retain the official agenda as the proposed baseline, compare signed action and appropriations once available, then track actual contracts, payments, service performance and corrections. The earlier Council packet and financial research remain separate records rather than being counted twice.",
+  "options": "Use the existing Current findings, Qified report and research references; a resident can look for the relevant authority, meeting record, current status and practical next step. If the council action is not yet published, mark it unverified and use the official records locator. Do not confuse a plan with an operational service or assumption with a measured outcome.",
+  "limits": "December 29 agenda evidence only, not final votes or outcomes. The original LEAP framework and historical research are preserved. No automatic review resolution, expenditure or implementation inference.",
+  "sources": [
+    {
+      "title": "Official December 28 agenda, five pages",
+      "url": "https://pueblo.granicus.com/DocumentViewer.php?file=pueblo_b91fb6935791c93c0589494cbe4d8f07.pdf&view=1"
+    },
+    {
+      "title": "Official City meeting overview",
+      "url": "https://puebloco.portal.civicclerk.com/event/1692/overview"
+    },
+    {
+      "title": "Original revised agenda packet",
+      "url": "https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498"
+    }
+  ],
+  "related": [
+    {
+      "id": "paper:council-dec28-2026",
+      "title": "December 28 council agenda and original packet reconciliation"
+    },
+    {
+      "id": "paper:project-falcon-2026-12-08",
+      "title": "Project Falcon historical fiscal and employment research"
+    }
+  ]
+};
 Object.assign(sourceReviews,nextReviews);
 export function applySourceReview(record){
  const change=sourceReviews[record.id]; if(!change)return record;
