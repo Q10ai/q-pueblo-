@@ -24,7 +24,7 @@ export const entranceArt={
   "qp-home-help": "story-tiles/qp-top10-csac-2027",
   "qp-door-now": "story-tiles/qp-refresh-now",
   "qp-door-community": "story-tiles/qp-community-pulse",
-  "qp-door-government": "story-tiles/qp-dimensional-budget-city",
+  "qp-door-government": "story-tiles/qp-refresh-governance",
   "qp-door-money": "story-tiles/qp-refresh-public-finance",
   "qp-door-health": "subject-icons/education-health",
   "qp-door-heritage": "story-tiles/qp-refresh-economic-heritage",
