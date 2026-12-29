@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {applySourceReview,sourceReviews,sourceReviewDate} from '../../scripts/project-source-review.mjs';
+import {applySourceReview,sourceReviews,sourceReviewDate,eia861Replay} from '../../scripts/project-source-review.mjs';
 import {projectBudgetEvidence,budgetEvidenceText} from '../../scripts/project-financial-story.mjs';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 for(const [id,review] of Object.entries(sourceReviews))test(id+' preserves original and adds scoped findings',()=>{
@@ -18,7 +18,7 @@ for(const [id,review] of Object.entries(sourceReviews))test(id+' preserves origi
  assert.ok(next.text.startsWith(original.text));
  assert.equal(next.abstract,review.finding);
  assert.equal(next.readerOptions,review.options);
- assert.equal(next.sourceReviewDate,sourceReviewDate);
+ assert.equal(next.sourceReviewDate,review.date||sourceReviewDate);
  assert.ok(next.text.includes(review.limits));
  assert.ok(next.sources.length>=2);
  assert.equal(new Set(next.sources.map(s=>s.url)).size,next.sources.length);
@@ -170,3 +170,6 @@ test('food and wastewater source amendments retain historic citations while prov
 test('Colorado final-rule source review keeps statute, rule and enforcement dates distinct',()=>{
  for(const id of ["paper:living-ai","paper:living-year-end-ai","paper:living-transition-2027","paper:living-extra-ai-world"]){const original={id,abstract:'Historical abstract',text:'Historical records',sources:[{title:'Original Colorado AG',url:'https://coag.gov/ai/'}]};const paper=applySourceReview(original);assert.equal(paper.sourceReviewDate,'2026-12-28');assert.ok(paper.abstract.includes('January 1, 2027')&&paper.abstract.includes('January 14, 2027'));assert.ok(paper.abstract.includes('three-month ADMT enforcement pause'));assert.ok(paper.text.includes('does not')||paper.text.includes('Do not'));assert.equal(paper.originalSources[0].url,'https://coag.gov/ai/');assert.equal(paper.sources.length,6);assert.ok(paper.sources.some(s=>s.url==='https://www.coloradosos.gov/CCR/eDocketDetails.do?trackingNum=2026-00360'));assert.ok(paper.sources.some(s=>s.url==='https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf'));assert.ok(paper.text.startsWith(original.text));}
 });
+
+
+test('EIA 861 primary workbook rows reproduce historical Colorado aggregate and utility prices without tariff inference',()=>{let x=eia861Replay;assert.equal(x.year,2025);assert.equal(x.coNumericRows,52);assert.equal(x.coResidentialNonreportingRows,4);assert.equal(x.stateAdjustmentRows,4);assert.equal((100*x.stateRevenueThousands/x.stateSalesMWh).toFixed(2),'15.69');assert.deepEqual(x.rows.map(r=>(100*r.revenueThousands/r.salesMWh).toFixed(2)),['18.71','15.90','18.86','15.43']);const p=applySourceReview({id:'paper:black-hills-energy-2026-12-04',abstract:'Historical abstract',text:'Original paper',sources:[]});assert.equal(p.sourceReviewDate,'2026-12-29');assert(p.text.includes('19.24%')&&p.text.includes('$18.11')&&p.text.includes('not an actual bill'));assert(p.text.includes('Other earlier evidence gaps remain open'));});
