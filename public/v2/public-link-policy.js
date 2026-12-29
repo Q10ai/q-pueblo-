@@ -42,13 +42,27 @@
   if((h.endsWith('.google.com')&&['drive','docs'].includes(h.split('.')[0]))||h==='forms.gle'||h.endsWith('.sharepoint.com')||h==='bit.ly'||h==='tinyurl.com'||h==='t.co')return result('review','permission-or-redirect-review');
   return result('review','external-destination-not-reverified');
  }
+ // These exact historical links were individually checked on December 28, 2026.
+ // Keep original citations in evidence records; only the reader-facing destination changes.
+ function reviewedFallback(raw,label=''){
+  const date='2026-12-28';
+  if(raw==='https://www.pueblo.us/1622/Transparency-Portal'){
+   const media=/social|media/i.test(label);
+   return {url:media?'https://www.pueblo.us/1433/Media-Production':'https://www.pueblo.us/2229/Financial-Transparency',label:media?'City media and official social channels':'City financial transparency — current finance route',reason:'Former general City transparency directory returns not found; alternative is scoped, not the original directory.',date};
+  }
+  if(raw==='https://www.pueblocounty.gov/budget-and-finance-department/opengov'||raw==='https://county.pueblo.org/budget-and-finance-department/opengov')return {url:'https://www.pueblocounty.gov/budget-and-finance/budget-and-finance-home',label:'Pueblo County budget and financial records — current department route',reason:'Former OpenGov URL displays the County homepage, not its original financial reporting interface.',date};
+  if(raw==='https://content.leg.colorado.gov/sites/default/files/colorado-open-records-act-cora-colorado-law-summary-accessible.pdf')return {url:'https://content.leg.colorado.gov/agencies/office-legislative-legal-services/colorado-open-records-act-cora',label:'Colorado General Assembly — current CORA overview',reason:'Former dated summary PDF returns not found. Current legislative overview is not the historical PDF or legal advice.',date};
+  return null;
+ }
  function applyLink(a){
-  const href=a.getAttribute('href');if(href===null)return;
+  let href=a.getAttribute('href');if(href===null)return;
+  const oldLabel=a.textContent||a.getAttribute('alt')||'';const f=reviewedFallback(href,oldLabel);
+  if(f&&classify(f.url).status!=='block'){a.setAttribute('data-qp-original-source',href);a.setAttribute('data-qp-original-label',oldLabel);a.setAttribute('data-qp-link-state','reviewed-fallback');a.setAttribute('title',f.reason+' Checked '+f.date+'. Original citation retained.');a.setAttribute('href',f.url);if(a.tagName==='A')a.textContent=f.label+' (original link unavailable)';a.setAttribute('aria-label',f.label+'; original link unavailable');href=f.url;}
   const r=classify(href,{download:a.hasAttribute('download')});
   if(r.status==='block'){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('data-qp-link-state','withheld');a.setAttribute('title','Destination not approved for public navigation');}
   else if(/^https:\/\//i.test(href)&&r.reason!=='local-public-route'){a.setAttribute('rel','noopener noreferrer');a.setAttribute('referrerpolicy','no-referrer');}
  }
- const api=Object.freeze({classify});
+ const api=Object.freeze({classify,reviewedFallback});
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(!root||!root.document)return;
  root.QPLinkPolicy=api;
