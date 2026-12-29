@@ -22,3 +22,16 @@ test('historical citation retained, current alternate correctly labeled, no bloc
  assert.equal(projectLinks(html).totals.withheld,0);
  assert.equal(projectReviewedFallbacks({routes:['index.html'],read:r=>pages.get(r),write:(r,t)=>pages.set(r,t)}).links,0);
 });
+
+test('USDA historical county profiles use official same-edition routes and do not interchange counties',()=>{
+ const pueblo='https://www.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08101.pdf';
+ const elPaso='https://data.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Colorado/cp08041.pdf';
+ const a=policy.reviewedFallback(pueblo),b=policy.reviewedFallback(elPaso);
+ assert(a.url.endsWith('/cp08101.pdf'));assert(b.url.endsWith('/cp08041.pdf'));assert.notEqual(a.url,b.url);assert.match(a.label,/Pueblo County 2022/);assert.match(b.label,/El Paso County 2022/);
+ assert.equal(policy.reviewedFallback(pueblo+'?other'),null);
+ const page=new Map([['index.html','<html><main><a href="'+pueblo+'">Pueblo old</a><a href="'+elPaso+'">El Paso old</a></main></html>']]);
+ const r=projectReviewedFallbacks({routes:['index.html'],read:k=>page.get(k),write:(k,t)=>page.set(k,t)});
+ assert.equal(r.links,2);assert.equal(r.distinctOriginals,2);
+ assert(page.get('index.html').includes('data-qp-original-source="'+pueblo+'"'));assert(page.get('index.html').includes('data-qp-original-source="'+elPaso+'"'));
+ assert.equal(projectReviewedFallbacks({routes:['index.html'],read:k=>page.get(k),write:(k,t)=>page.set(k,t)}).links,0);
+});
