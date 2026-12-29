@@ -380,7 +380,7 @@ const staticNow=section('featured','Top 10 Pueblo developments',
  '<h3 class="answer-eyebrow">The answer</h3>'+p(i.publicAnswer?.answer||i.lead)+
  '<h3 class="answer-eyebrow">Why it matters</h3>'+p(i.publicAnswer?.impact||'The local impact is not yet established.')+
  (i.researchRoute?'<p>'+a('Read the full story and research',i.researchRoute)+'</p>':'')+
- '<p class="answer-date">Research updated: '+esc(i.asOf)+' · '+esc(i.stateLabel)+' · '+i.sources.length+' listed sources'+(i.reviewDue?' · Evidence review date: '+esc(i.reviewDue):'')+'</p>'+
+ '<p class="answer-date">Research updated: '+esc(i.asOf)+' · '+esc(i.stateLabel)+' · '+i.sources.length+' listed sources'+(i.reviewDue?' · Evidence review due: '+esc(i.reviewDue):'')+'</p>'+
  practicalExample(i)+
  '<details class="reading-detail"><summary>Show the evidence and sources</summary>'+
  '<h3>What the records establish</h3>'+ul(i.publicAnswer?.facts||[])+

@@ -305,11 +305,11 @@
       "category": "Jobs, employers and regional planning",
       "jurisdiction": "Pueblo city, county, Pueblo West and state agencies",
       "state": "DOCUMENTED_TRANSITION_AND_DISPUTE",
-      "stateLabel": "Development proposals · county standards motion passed",
-      "asOf": "2026-12-24",
+      "stateLabel": "Development proposals · county standards motion passed · Falcon override reported",
+      "asOf": "2026-12-29",
       "effectiveAt": "2027",
       "decisionAt": null,
-      "reviewDue": "2026-12-28",
+      "reviewDue": "2026-12-29",
       "subjects": [
         "economy",
         "governance",
@@ -325,7 +325,7 @@
         "ai"
       ],
       "title": "Pueblo at the Crossroads: budgets, land and the data-center opportunity",
-      "lead": "County officials voted 3–0 on TA-26-2 standards December 17. Project Falcon is listed for City Council December 28 following the mayor’s veto. Neither is proof a project has opened.",
+      "lead": "County officials voted 3–0 on TA-26-2 standards December 17. KOAA and KKTV reported a 6–1 Council vote on December 28 overriding the mayor’s Falcon MOU veto. Signed City disposition and final minutes remain unverified; neither action proves a project has opened.",
       "whoDecides": "Private employers ultimately decide whether and where to invest. City Council, County Commissioners and District boards decide matters within their legal authority; City, County and state economic-development offices and independent partner organizations recruit, advise or coordinate without automatically controlling public incentives.",
       "timeline": "The City ended its PEDCO services contract at the end of 2025; PEDCO filed a lawsuit in March 2026. County officials described a proposed investment campaign in October 2026, and a City economic-development partner procurement was advertised in November. Later contracts, lawsuit outcomes and 2027 job results must be checked. A new City Economic Development Partner procurement, RFP 26-054, was released November 18, 2026 with proposals due December 23, 2026; its award status must be checked separately.",
       "sources": [
@@ -393,10 +393,20 @@
           "publisher": "Public hearing notice reproduction",
           "title": "TA-26-2 proposed county data-center standards; confirm schedule with County",
           "url": "https://www.noticeregistry.com/colorado/notice/public-hearing-pueblo-237438"
+        },
+        {
+          "publisher": "KOAA",
+          "title": "December 28 Falcon veto override reported 6–1",
+          "url": "https://www.koaa.com/news/local-news/in-your-community/pueblo/pueblo-city-council-overrides-mayors-project-falcon-veto-6-1"
+        },
+        {
+          "publisher": "KKTV",
+          "title": "December 28 Falcon veto override reported 6–1",
+          "url": "https://www.kktv.com/mayor-veto-of-project-falcon-overridden-by-pueblo-city-council-6-1"
         }
       ],
       "story": [
-        "The County portal records a 3–0 approval motion on TA-26-2, distinct from a site-specific permit. Project Falcon returns to City Council December 28 after the December 16 veto; no override, executed agreement or payment is established.",
+        "The County portal records a 3–0 approval motion on TA-26-2, distinct from a site-specific permit. Local reports from KOAA and KKTV describe a 6–1 vote on December 28 overriding the December 16 Falcon MOU veto. Signed City action and final minutes remain unverified; the nonbinding MOU does not establish a definitive agreement, appropriation, payment or delivered jobs.",
         "Residents looking for better wages, reliable jobs and more employers need more than announcements about possible companies. A business must find a suitable site, confirm land-use permission, water and power capacity, transport, skilled workers, financing and workable costs. Different local institutions control different pieces. No single recruiter can promise an employer that every condition will be ready.",
         "Pueblo's coordination structure changed. The City ended its long-standing economic-development services contract with the Pueblo Economic Development Corporation, or PEDCO, effective at the end of 2025. PEDCO filed suit in March 2026, alleging a contract violation; City leaders stated concerns about reporting and use of funds, while PEDCO defended its compliance. The original legal documents, later motions and final outcome must be checked before deciding whether either side proved its claims. Meanwhile, the City promotes Advance Pueblo and PEDCO continues independent recruitment efforts.",
         "On November 18, 2026, the City publicly posted RFP 26-054 for an economic-development partner to assist with business attraction, workforce development, targeted marketing and business retention. The notice lists a December 23, 2026 proposal deadline. It is an advertised procurement opportunity, not an awarded contract or evidence that a new partner has started work. The RFP adds a concrete transition to follow: scope, bidding, evaluation, award if any, handoffs, contract cost and performance obligations.",
@@ -592,7 +602,7 @@
         "historyAndLearning": "Maintain previous project identities and original proposal versions, then compare observed project outcomes with assumptions without erasing unsuccessful efforts.",
         "publicationAuthority": "HUMAN_REVIEW_REQUIRED"
       },
-      "provenance": "Dated 2025–2026 City, County and PEDCO information and March 2026 dispute reporting. Site-specific performance, final lawsuit outcome and 2027 economic effect are not established. November 30 supplemental data-center research candidate; older records retain original dates.",
+      "provenance": "Dated 2025–2026 City, County and PEDCO information and March 2026 dispute reporting. Site-specific performance, final lawsuit outcome and 2027 economic effect are not established. November 30 supplemental data-center research candidate; older records retain original dates. December 29 Falcon status only follows the existing year-end record: two directly reviewed secondary reports; official final disposition remains unverified.",
       "priority": 2,
       "learning": {
         "historic": "Reconstruct the 2025–2027 economic-development partnership timeline from dated original contracts, budgets, RFPs, court records and appointment decisions; preserve superseded terms.",
@@ -612,18 +622,18 @@
         ]
       },
       "publicAnswer": {
-        "answer": "County officials voted 3–0 on TA-26-2 standards December 17. Project Falcon is listed for City Council December 28 following the mayor’s veto. Neither is proof a project has opened.",
+        "answer": "County officials voted 3–0 on TA-26-2 standards December 17. KOAA and KKTV reported a 6–1 Council vote on December 28 overriding the mayor’s Falcon MOU veto. Signed City disposition and final minutes remain unverified; neither action proves a project has opened.",
         "facts": [
           "The City's previous PEDCO agreement ended at the end of 2025; the parties dispute the legal consequences.",
           "City RFP 26-054 was advertised November 18, 2026, with proposals due December 23.",
           "New jobs depend on viable sites, utilities, financing, training, and actual hiring.",
           "Ecoasis is reported as a greenhouse and data-center proposal; its actual power, water, financing and jobs are not established.",
           "TA-26-2 motion passed 3–0; signed text remains to be verified.",
-          "Falcon ordinance 11335 and MOU are on the December 28 agenda; outcome pending."
+          "December 28 agenda item S1 concerned Ordinance 11335 and the Falcon MOU; KOAA and KKTV report a 6–1 veto override. Signed City action and final minutes remain unverified."
         ],
         "impact": "The opportunity is durable jobs and net public revenue; the risk is long-term water, power, land and infrastructure commitments that may not deliver the expected return. Compare development and no-build alternatives before committing public resources.",
-        "unknown": "The procurement award, legal outcome, and actual new job totals are not established here. Project-level utility commitments, public costs and binding benefits remain unverified.",
-        "edition": "2026-12-24",
+        "unknown": "The procurement award, legal outcome, and actual new job totals are not established here. Project-level utility commitments, public costs and binding benefits remain unverified. The reported Falcon vote does not establish signed disposition, definitive agreement, appropriated or paid money, or jobs delivered.",
+        "edition": "2026-12-29",
         "sourceBasis": "DATED_SOURCE_SYNTHESIS_REVIEW_CANDIDATE"
       },
       "researchRoute": "/v2/research/data-centers-2026-11-30.html"
