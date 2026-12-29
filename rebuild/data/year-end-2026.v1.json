@@ -53,7 +53,7 @@
       "status": "Official motion passed 6–1; signed re-adoption and agreement unverified",
       "reviewed": "2026-12-29",
       "summary": "City Council's official December 28 S1 motion records approval 6–1 following the December 16 mayoral veto. The nonbinding MOU does not appropriate funds or prove a definitive agreement, expenditure or delivered jobs.",
-      "detail": "The original Ordinance 11335 PDF (background p.2, signed veto p.5) shows $28,234,400 in land and cash, $40 million gross infrastructure, and up to $3 million offered by the developer: $65,234,400 estimated fund contribution. An earlier separate $8 million St Charles infrastructure encumbrance is not a new Falcon payment. The mayor's veto letter estimates total broader exposure over $177 million, not independently reconciled or additive. The official December 28 roll call is six yes and one no; the linked document's post-veto signature fields are blank and December 28 minutes are not yet posted. Definitive agreements, appropriations under separate authority, payments, and actual jobs still require verification. Charter section 3-21 requires five council votes for a veto override at the next regular meeting; the posted roll call is six yes. The separate signed document remains outstanding.",
+      "detail": "The original Ordinance 11335 PDF (background p.2, signed veto p.5) shows $28,234,400 in land and cash, $40 million gross infrastructure, and up to $3 million offered by the developer: $65,234,400 estimated fund contribution. An earlier separate $8 million St Charles infrastructure encumbrance is not a new Falcon payment. The mayor's veto letter estimates total broader exposure over $177 million, not independently reconciled or additive. The official December 28 roll call is six yes and one no (Brett Boston voted no); the linked document's post-veto signature fields are blank and December 28 minutes are not yet posted. Definitive agreements, appropriations under separate authority, payments, and actual jobs still require verification. Charter section 3-21 requires five council votes for a veto override at the next regular meeting; the posted roll call is six yes. The separate signed document remains outstanding.",
       "source": "https://puebloco.portal.civicclerk.com/event/1692/overview",
       "sourceLabel": "Official December 28 S1 vote and roll call",
       "related": "https://puebloco.portal.civicclerk.com/event/1692/files/report/20476",
@@ -151,11 +151,11 @@
     },
     {
       "id": "dec28-council",
-      "title": "December 28 Council: official selected motion outcomes now posted",
-      "status": "Selected official motions verified; full minutes and signed actions unverified",
+      "title": "December 28 Council: posted motion details reconciled",
+      "status": "23 posted motions across 22 controls reviewed; final signed actions and minutes unverified",
       "reviewed": "2026-12-29",
-      "summary": "The official December 28 portal records Falcon S1 approval 6–1; RISE Section 108 application up to $4,406,000 passed 7–0; deputy mayor appointment M3 failed 1–6. These are recorded motions, not executed agreements or payments.",
-      "detail": "The original 36-item proposed agenda remains the historical snapshot. Official motions now posted: Q1 Sun Mountain Boulevard $4,671,007.30 plus $700,000 contingencies, 7–0; Q3 East Side Child Care sponsorship $300, 7–0; R1 rezoning 24.812 acres at 3200 8th Avenue R-1 to R-6, 7–0. S2–S4 each passed 7–0; S5–S7 airport rules, disabled aircraft and rates each passed 4–3. S8 shows no result. Q2 amendment passed 7–0 but amended terms and final action remain unverified. The general consent motion passed 7–0; do not infer separate final Obvio permits or N6 youth funding terms. No December 28 minutes were listed at review. RISE application approval is not a HUD award, executed loan or disbursement. Signed actions, actual implementation, payments and outcomes require further records.",
+      "summary": "Council's public record shows Falcon S1 approval 6–1 after veto; RISE Section 108 application up to $4,406,000 passed 7–0; deputy mayor appointment M3 failed 1–6; airport S8 and S9 passed 5–2. Review the recorded motions and separate implementation gates.",
+      "detail": "The portal shows 23 motions across 22 controls. Q1 road contract and contingency, Q3 $300 sponsorship, R1 rezoning, S2–S4, S10 $10,000 transfer and N7 first presentation each passed 7–0. S5–S7 airport actions passed 4–3, S8–S9 passed 5–2, S12 passed 6–1. M6 contains two amendment motions, Q2 an amendment, and I an agenda amendment; no final amended terms are inferred. O consent motion passed 7–0; do not infer separate final Obvio permits M10/M11 or N6 youth funding terms from that group roll call alone. No December 28 minutes were listed at review. RISE vote authorizes application, not a HUD award, executed debt, project or disbursement. Signed actions, contract execution, actual payments, legal terms and outcomes remain unverified. The December 27/28 papers below retain their original dates and financial assumptions.",
       "source": "https://puebloco.portal.civicclerk.com/event/1692/overview",
       "sourceLabel": "Official December 28 council portal, motions and roll calls",
       "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html",
@@ -211,6 +211,557 @@
             "label": "KKTV"
           }
         ]
+      },
+      "priorMotionEdition": {
+        "title": "December 28 Council: official selected motion outcomes now posted",
+        "status": "Selected official motions verified; full minutes and signed actions unverified",
+        "summary": "The official December 28 portal records Falcon S1 approval 6–1; RISE Section 108 application up to $4,406,000 passed 7–0; deputy mayor appointment M3 failed 1–6. These are recorded motions, not executed agreements or payments.",
+        "detail": "The original 36-item proposed agenda remains the historical snapshot. Official motions now posted: Q1 Sun Mountain Boulevard $4,671,007.30 plus $700,000 contingencies, 7–0; Q3 East Side Child Care sponsorship $300, 7–0; R1 rezoning 24.812 acres at 3200 8th Avenue R-1 to R-6, 7–0. S2–S4 each passed 7–0; S5–S7 airport rules, disabled aircraft and rates each passed 4–3. S8 shows no result. Q2 amendment passed 7–0 but amended terms and final action remain unverified. The general consent motion passed 7–0; do not infer separate final Obvio permits or N6 youth funding terms. No December 28 minutes were listed at review. RISE application approval is not a HUD award, executed loan or disbursement. Signed actions, actual implementation, payments and outcomes require further records.",
+        "reviewed": "2026-12-29"
+      },
+      "motionReview": {
+        "source": "https://puebloco.portal.civicclerk.com/event/1692/overview",
+        "recording": "https://pueblo.granicus.com/player/clip/1018?view_id=4&redirect=true",
+        "recordingChapter": "S1 1:59:32 to next chapter S2 2:23:47 (navigation reference; vote tally from displayed motion record)",
+        "checkedAt": "2026-12-29T23:04:00Z",
+        "minutesListed": false,
+        "controls": 22,
+        "motions": [
+          {
+            "key": "I",
+            "item": "I",
+            "subject": "Amend agenda",
+            "motion": "Amend",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Selena Ruiz-Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "J1",
+            "item": "J1",
+            "subject": "Approve December 14 minutes",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Selena Ruiz-Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "M3",
+            "item": "M3",
+            "subject": "Confirm deputy mayor Andrew Hayes",
+            "motion": "Approve",
+            "result": "Failed",
+            "yes": 1,
+            "no": 6,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Dianne Danti",
+            "yesNames": [
+              "Brett Boston"
+            ],
+            "noNames": [
+              "Mark Aliff",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ]
+          },
+          {
+            "key": "M6-1",
+            "item": "M6",
+            "subject": "Human Relations Commission appointments — amendment 1",
+            "motion": "Amend",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Selena Ruiz-Gomez",
+            "secondedBy": "Ted Hernandez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "M6-2",
+            "item": "M6",
+            "subject": "Human Relations Commission appointments — amendment 2",
+            "motion": "Amend",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Selena Ruiz-Gomez",
+            "secondedBy": "Ted Hernandez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "M13",
+            "item": "M13",
+            "subject": "RISE Pueblo Section 108 application up to $4,406,000",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Dianne Danti",
+            "secondedBy": "Roger Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "N7",
+            "item": "N7",
+            "subject": "Pashco Roofing settlement — first presentation",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Selena Ruiz-Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "O",
+            "item": "O",
+            "subject": "Approval of consent agenda (group motion)",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Selena Ruiz-Gomez",
+            "secondedBy": "Dianne Danti",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "Q1",
+            "item": "Q1",
+            "subject": "Sun Mountain Boulevard contract $4,671,007.30 and contingency $700,000",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Dianne Danti",
+            "secondedBy": "Ted Hernandez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "Q2",
+            "item": "Q2",
+            "subject": "Mt Carmel sponsorship — amendment",
+            "motion": "Amend",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Ted Hernandez",
+            "secondedBy": "Brett Boston",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "Q3",
+            "item": "Q3",
+            "subject": "East Side Child Care Center sponsorship $300",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Mark Aliff",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "R1",
+            "item": "R1",
+            "subject": "3200 8th Avenue rezoning, 24.812 acres",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Selena Ruiz-Gomez",
+            "secondedBy": "Dianne Danti",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "S1",
+            "item": "S1",
+            "subject": "Project Falcon MOU after mayoral veto",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 6,
+            "no": 1,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Roger Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": [
+              "Brett Boston"
+            ]
+          },
+          {
+            "key": "S2",
+            "item": "S2",
+            "subject": "Pueblo Depot common-area maintenance sublease amendment",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Dianne Danti",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "S3",
+            "item": "S3",
+            "subject": "Airport hangar ground lease",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Dianne Danti",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "S4",
+            "item": "S4",
+            "subject": "Southgate Properties deed, Steel City Industrial Park",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Dianne Danti",
+            "secondedBy": "Selena Ruiz-Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "S5",
+            "item": "S5",
+            "subject": "Airport operating rules",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 4,
+            "no": 3,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Roger Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": [
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez"
+            ]
+          },
+          {
+            "key": "S6",
+            "item": "S6",
+            "subject": "Disabled-aircraft ordinance",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 4,
+            "no": 3,
+            "abstain": 0,
+            "movedBy": "Dianne Danti",
+            "secondedBy": "Joe Latino",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": [
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez"
+            ]
+          },
+          {
+            "key": "S7",
+            "item": "S7",
+            "subject": "Airport rates, charges and penalties",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 4,
+            "no": 3,
+            "abstain": 0,
+            "movedBy": "Brett Boston",
+            "secondedBy": "Roger Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": [
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez"
+            ]
+          },
+          {
+            "key": "S8",
+            "item": "S8",
+            "subject": "Airport commercial aeronautical minimum standards",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 5,
+            "no": 2,
+            "abstain": 0,
+            "movedBy": "Dianne Danti",
+            "secondedBy": "Joe Latino",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": [
+              "Roger Gomez",
+              "Joe Latino"
+            ]
+          },
+          {
+            "key": "S9",
+            "item": "S9",
+            "subject": "Airport access badge and key fees",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 5,
+            "no": 2,
+            "abstain": 0,
+            "movedBy": "Dianne Danti",
+            "secondedBy": "Ted Hernandez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": [
+              "Roger Gomez",
+              "Joe Latino"
+            ]
+          },
+          {
+            "key": "S10",
+            "item": "S10",
+            "subject": "HVAC van upfit $10,000 budget transfer",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 7,
+            "no": 0,
+            "abstain": 0,
+            "movedBy": "Dianne Danti",
+            "secondedBy": "Roger Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Joe Latino",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": []
+          },
+          {
+            "key": "S12",
+            "item": "S12",
+            "subject": "Big R lease amendment",
+            "motion": "Approve",
+            "result": "Passed",
+            "yes": 6,
+            "no": 1,
+            "abstain": 0,
+            "movedBy": "Dianne Danti",
+            "secondedBy": "Selena Ruiz-Gomez",
+            "yesNames": [
+              "Mark Aliff",
+              "Brett Boston",
+              "Roger Gomez",
+              "Ted Hernandez",
+              "Dianne Danti",
+              "Selena Ruiz-Gomez"
+            ],
+            "noNames": [
+              "Joe Latino"
+            ]
+          }
+        ],
+        "missingIndividual": [
+          "M1",
+          "M2",
+          "M4",
+          "M5",
+          "M7",
+          "M8",
+          "M9",
+          "M10",
+          "M11",
+          "M12",
+          "N1",
+          "N2",
+          "N3",
+          "N4",
+          "N5",
+          "N6",
+          "S11"
+        ],
+        "boundary": "Roll calls are displayed by City's portal, not final signed ordinances or proof of execution. S11 does not appear among individually recorded motion controls; group vote does not yield an item-level result without disposition/adjusted consent text. Amend is not final passage."
       }
     },
     {

@@ -11,6 +11,20 @@ export function validateEvidence({edition:asOf,records}){
   for(const k of ['title','summary','status','detail','sourceLabel'])assert.equal(typeof r[k]==='string'&&r[k].trim().length>0,true,k);
   for(const k of ['source','related'])if(r[k]!==undefined)assert.equal(new URL(r[k]).protocol,'https:');
  }
+ const review=records.find(r=>r.id==='dec28-council').motionReview;
+ assert.equal(review.motions.length,23);
+ assert.equal(new Set(review.motions.map(v=>v.item)).size,review.controls);
+ assert.equal(new Set(review.motions.map(v=>v.key)).size,review.motions.length);
+ for(const v of review.motions){
+  assert(['Approve','Amend'].includes(v.motion)); assert(['Passed','Failed'].includes(v.result));
+  for(const n of [v.yes,v.no,v.abstain])assert(Number.isInteger(n)&&n>=0&&n<=7);
+  assert.equal(v.yes+v.no+v.abstain,7);assert.equal(v.yesNames.length,v.yes);assert.equal(v.noNames.length,v.no);
+  assert.equal(new Set([...v.yesNames,...v.noNames]).size,v.yes+v.no);
+  assert(v.yesNames.includes(v.movedBy)||v.noNames.includes(v.movedBy));assert(v.yesNames.includes(v.secondedBy)||v.noNames.includes(v.secondedBy));
+ }
+ assert(review.motions.some(v=>v.item==='M3'&&v.result==='Failed'&&v.yes===1&&v.no===6));
+ assert(review.motions.some(v=>v.item==='S1'&&v.result==='Passed'&&v.yes===6&&v.no===1));
+ for(const id of ['S8','S9'])assert(review.motions.some(v=>v.item===id&&v.result==='Passed'&&v.yes===5&&v.no===2));
  const m=records.find(r=>r.id==='county-budget').amounts, p=records.find(r=>r.id==='pura').amounts;
  for(const n of [...Object.values(m),...Object.values(p)])assert(Number.isSafeInteger(n)&&n>=0);
  assert.equal(m.revenue-m.spending,m.projectedSurplus);
@@ -34,6 +48,14 @@ export function projectYearEndEvidence({read,write}){
  place('pueblo-boulevard-pura-repayment.html',block('PURA financial context',card(rec('pura'),true)+'<p><a href="/follow-money.html#year-end-evidence">Back to public money</a></p>'));
  place('v2/research/county-budget-recovery-2026.html',block('Read the adopted budget first',card(rec('county-budget'),true)));
  place('v2/kos/money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura')].map(r=>card(r)).join('')));
+ // Current motion record is a dated overlay; archived text/PDF and article body remain unchanged.
+ const mr=rec('dec28-council').motionReview;
+ const joined=mr.motions.map(v=>`<li><strong>${esc(v.item)} · ${esc(v.subject)}</strong> — ${esc(v.motion)} ${esc(v.result.toLowerCase())}, ${v.yes} yes, ${v.no} no, ${v.abstain} abstain.${v.noNames.length?' No: '+esc(v.noNames.join(', '))+'.':''} Motion by ${esc(v.movedBy)}; second ${esc(v.secondedBy)}.</li>`).join('');
+ const readMore='<p><a href="/v2/research/council-dec28-2026.html#council-motion-register">All 23 posted motions, vote source and limits</a></p>';
+ place('v2/research/council-dec28-2026.html',block('December 29 update: what Council actually voted on',card(rec('dec28-council'),true)+`<section id="council-motion-register"><h3>Recorded motions and vote counts</h3><p>${esc(mr.boundary)}</p><details open><summary>All 23 recorded motions across 22 controls</summary><ol>${joined}</ol></details><p><a href="${esc(mr.source)}">Official City portal: select Motions / Votes for each recorded item</a> · <a href="${esc(mr.recording)}">Official meeting video and agenda chapters</a>. ${esc(mr.recordingChapter)}.</p><p>The following agenda-stage paper and its December 27/28 text and PDF retain their original historical dates; use this update for the latest reconciliation. Do not infer subsequent signatures, funding, a new appointment, or payments from vote counts alone.</p></section>`));
+ place('project-falcon.html',block('Latest vote: December 28',card(rec('falcon'),true)+readMore+'<p>Earlier dated discussions below preserve the evidence available at their respective dates.</p>'));
+ place('v2/research/project-falcon-2026-12-08.html',block('December 29 motion update',card(rec('falcon'),true)+readMore+'<p>Original December 8 research and download remain dated historical sources.</p>'));
+ place('v2/research/pueblo-airport-hangar-2026-11-26.html',block('December 28 airport votes','<p>The official portal records S3 lease 7–0; S5–S7 airport operations, disabled-aircraft and rates each 4–3; S8 commercial standards and S9 access badge/key fees each 5–2. These are recorded motions, not proof of signed ordinances, new fee collection, enforcement or an airline award.</p>'+readMore));
  // Dated amendments do not replace the original paper or its archived downloads.
  const amendments=[
   ['v2/research/cccap-pueblo-2026-11-30.html',['cccap-waitlist-november','state-benefits-cohorts']],
