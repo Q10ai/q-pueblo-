@@ -134,47 +134,54 @@ export const photoMetadata={
   }
 };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Retain the real-place references as links. The owner requested illustrated
+// reader pages, not photographic tiles or invented documentary depictions.
+import {localArt} from './project-local-story-art.mjs';
+const courthouseReference={
+ title:'Historic Pueblo County Courthouse',source:'https://commons.wikimedia.org/wiki/File:Pueblo_County_Courthouse_by_David_Shankbone.jpg',
+ author:'David Shankbone',date:'March 2008',license:'CC BY-SA 3.0',license_url:'https://creativecommons.org/licenses/by-sa/3.0/',
+ description:'See the actual historic courthouse, distinct from the Dennis Maes Judicial Building.'
+};
+const credit=p=>esc(p.title+' ('+p.date+'), '+p.author)+' · <a href="'+esc(p.source)+'">Compare with the actual Pueblo location</a> · <a href="'+esc(p.license_url)+'">'+esc(p.license)+'</a>.';
+const illustrationNote='Illustration inspired by Pueblo; artistic interpretation, not a photograph, map, or evidence of current conditions.';
 export function projectDocumentaryArt({read,write}){
  const receipts=[];
- for(const [old,[route,id]] of Object.entries(documentaryPlacements)){
+ for(const [name,[route,id]] of Object.entries(documentaryPlacements)){
   let html=read(route);
-  const p=photoMetadata[id],oldPath='/assets/local-story-art/'+old+'.webp',newPath='/assets/pueblo-photographs/'+id+'.webp';
-  const title=esc(p.title+' — actual photograph, '+p.date+'. Local context, not evidence of current service or project status.');
-  const credit=esc(p.title+' ('+p.date+'), '+p.author)+' · <a href="'+esc(p.source)+'">Original photo</a> · <a href="'+esc(p.license_url)+'">'+esc(p.license)+'</a>. Resized and converted to WebP; display may crop.';
-  const pattern=new RegExp('<img\\b[^>]*src="'+oldPath.replaceAll('.','\\.')+'"[^>]*>','g');
-  assert.equal([...html.matchAll(pattern)].length,1,'One existing curated locality placement '+old);
-  html=html.replace(pattern,tag=>tag.replace(oldPath,newPath).replace(/width="\d+"/,'width="'+p.size[0]+'"').replace(/height="\d+"/,'height="'+p.size[1]+'"').replace(/title="[^"]*"/,'title="'+title+'"').replace('alt=""','alt="'+esc(p.title)+'"'));
-  if(old==='water-infrastructure'){
-    assert(html.includes('<span class="qp-local-art-note">Illustrative, not actual dam geometry</span>'));
-    html=html.replace('<span class="qp-local-art-note">Illustrative, not actual dam geometry</span>','<span class="qp-local-art-note">Lake Pueblo photograph; example is not a dam geometry or flood prediction.</span>');
-    // Keep the credit outside the interactive button.
-    const ending=/(<button type="button" data-studio-preset="water"[^>]*>[\s\S]*?<\/button>)/;
-    assert(ending.test(html)); // share a locally visible credit elsewhere, not inside a nested control
-    html=html.replace('</main>','<p class="qp-art-note">Water example photograph: '+credit+'</p></main>');
-  } else {
-    const note=/<span class="qp-art-note">AI-generated illustration inspired by [^<]+<\/span>/;
-    assert(note.test(html),'Prior illustration label missing '+old);
-    html=html.replace(note,'<span class="qp-art-note">Actual Pueblo photograph: '+credit+'</span>');
+  const entry=localArt.find(x=>x.name===name);assert(entry?.route===route,'Original illustration placement missing '+name);
+  const illustration='/assets/local-story-art/'+name+'.webp',previousPhoto='/assets/pueblo-photographs/'+id+'.webp';
+  const reference=id==='court'?courthouseReference:photoMetadata[id];
+  const pattern=new RegExp('<img\\b[^>]*src="'+illustration.replaceAll('.','\\.')+'"[^>]*>','g');
+  assert.equal([...html.matchAll(pattern)].length,1,'Exactly one preserved illustration '+name);
+  const label=entry.landmark+' — '+illustrationNote;
+  html=html.replace(pattern,tag=>tag.replace(/title="[^"]*"/,'title="'+esc(label)+'"'));
+  const note='<span class="qp-art-note">'+esc(label)+'</span>';
+  if(name==='water-infrastructure'){
+   assert(html.includes('<span class="qp-local-art-note">Illustrative, not actual dam geometry</span>'));
+   html=html.replace('</main>','<p class="qp-art-note">Actual Lake Pueblo reference: '+credit(reference)+' Illustration is not dam geometry or a flood prediction.</p></main>');
+  }else{
+   const existing=/<span class="qp-art-note">AI-generated illustration inspired by [^<]+<\/span>/;
+   assert(existing.test(html),'Original illustration note missing '+name);
+   html=html.replace(existing,note+'<p class="qp-art-note">'+credit(reference)+(id==='court'?' '+esc(courthouseReference.description)+' <a href="'+esc(photoMetadata.court.source)+'">Actual Dennis Maes Judicial Building (different location)</a>.':'')+'</p>');
   }
-  assert(!html.includes(oldPath),'Original retained in source archive, not in locality placement');
+  assert(!html.includes('src="'+previousPhoto+'"'),'Do not replace art with photos '+route);
   write(route,html);
-  receipts.push({original:oldPath,route,actual:newPath,...p,scope:'Local context only; no current condition, service or project status inferred.'});
+  receipts.push({name,route,display:illustration,displayType:'illustration',displaySize:[640,800],gitBlob:entry.gitBlob,previousPhoto,referenceSource:reference.source,referenceTitle:reference.title,referenceAuthor:reference.author,referenceDate:reference.date,referenceLicense:reference.license,referenceLicenseUrl:reference.license_url,scope:illustrationNote+' Linked photograph is a comparison reference; no claim of exact rendering or original image-generation provenance.'});
  }
- // The December 28 pre-meeting report had a 640px unbounded duplicate figure that caused mobile overflow.
- // Replace its hero with a verified historical City Hall photo; preserve the report itself and original art in source.
- const route='v2/research/council-dec28-2026.html',p=photoMetadata.cityhall;
+ const route='v2/research/council-dec28-2026.html',reference=photoMetadata.cityhall;
  let council=read(route);
- const old='/assets/subject-icons/government.webp',picture='/assets/pueblo-photographs/cityhall.webp';
- const hero=/<img class="qp-story-picture" src="\/assets\/subject-icons\/government\.webp"[^>]*>/;
- assert(hero.test(council),'Existing Council hero missing');
- council=council.replace(hero,'<img class="qp-story-picture qp-local-art" src="'+picture+'" width="768" height="576" loading="lazy" decoding="async" alt="Pueblo City Hall" title="Pueblo City Hall — actual photograph, March 2008. Not a photograph of the December 28 meeting.">');
+ const original=/<img class="qp-story-picture" src="\/assets\/subject-icons\/government\.webp"[^>]*>/;
+ const display='/assets/story-tiles/qp-refresh-governance.webp';
+ assert(original.test(council),'Existing Council hero missing');
+ council=council.replace(original,'<img class="qp-story-picture qp-local-art" src="'+display+'" width="768" height="768" loading="lazy" decoding="async" alt="" title="Pueblo civic illustration; not a photograph or depiction of the December 28 meeting.">');
  const oldFigure='<figure><img src="/assets/story-tiles/qp-refresh-governance.webp" alt="Illustration of Pueblo civic buildings" width="640" loading="lazy"><figcaption>Illustration, not a photograph of the meeting.</figcaption></figure>';
- assert(council.includes(oldFigure),'Existing oversized Council image missing');
- council=council.replace(oldFigure,'<p class="qp-art-note">The historical photograph above shows City Hall, not the December 28 meeting; use the official agenda and subsequent records for the decision.</p>');
+ assert(council.includes(oldFigure),'Existing oversized duplicate Council image missing');
+ council=council.replace(oldFigure,'<p class="qp-art-note">Artwork above is a concept illustration, not evidence of the December 28 meeting. Use the original agenda and vote record for decisions.</p>');
  assert(council.includes('<span class="qp-art-note">Concept illustration</span>'));
- council=council.replace('<span class="qp-art-note">Concept illustration</span>','<span class="qp-art-note">Actual Pueblo photograph: '+esc(p.title+' ('+p.date+'), '+p.author)+' · <a href="'+esc(p.source)+'">Original photograph</a> · <a href="'+esc(p.license_url)+'">'+esc(p.license)+'</a>. Resized and converted to WebP; display may crop.</span>');
+ council=council.replace('<span class="qp-art-note">Concept illustration</span>','<span class="qp-art-note">Pueblo-inspired civic illustration, not an actual meeting or City Hall portrait.</span><p class="qp-art-note">Actual City Hall, separate historical reference: '+credit(reference)+'</p>');
+ assert(!council.includes('src="/assets/pueblo-photographs/cityhall.webp"'));
  write(route,council);
- receipts.push({original:old,removedDuplicate:'/assets/story-tiles/qp-refresh-governance.webp',route,actual:picture,...p,scope:'Historical City Hall photograph; not a photo or evidence of the meeting, vote or outcome.'});
- write('v2/research/documentary-local-art-receipt.v1.json',JSON.stringify({schema:'qp.local-documentary-art.v1',placements:receipts,priorOriginalsPreserved:true,policy:'Actual Pueblo location photos, no invented resident ethnicity or landmark; conceptual diagrams remain labeled.'},null,2)+'\n');
+ receipts.push({name:'council-illustration',route,display,displayType:'illustration',displaySize:[768,768],gitBlob:'c8cc4c99878193f2ad2d1f530fab6ff79e94e202',previousPhoto:'/assets/pueblo-photographs/cityhall.webp',referenceSource:reference.source,referenceTitle:reference.title,referenceAuthor:reference.author,referenceDate:reference.date,referenceLicense:reference.license,referenceLicenseUrl:reference.license_url,scope:'Concept illustration, not a photo or record of the meeting. Linked City Hall reference is separate.'});
+ write('v2/research/documentary-local-art-receipt.v1.json',JSON.stringify({schema:'qp.local-documentary-art.v2',placements:receipts,priorOriginalsPreserved:true,policy:'Original artwork visible; original real-location photo credits and links retained for comparison. No place depicted as an exact record or evidence of current events.'},null,2)+'\n');
  return receipts;
 }

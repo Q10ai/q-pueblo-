@@ -670,7 +670,7 @@ try{
  await hp.locator('#qp-home-help>summary img').scrollIntoViewIfNeeded();
  await hp.waitForFunction(()=>{const img=document.querySelector('#qp-home-help>summary img');return img?.complete&&img.naturalWidth>0});
  assert(await hp.locator('#qp-home-help>summary img').evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>=e.parentElement.getBoundingClientRect().width-2));
- assert(await hp.locator('#qp-home-help>summary img').getAttribute('src')==='/assets/story-tiles/qp-top10-csac-2027.webp');
+ assert(await hp.locator('#qp-home-help>summary img').getAttribute('src')==='/assets/story-tiles/qp-find-help-rawlings.webp');
  const localIllustrations=await hp.locator('.qp-family-door>summary img, .qp-front-flyouts img, .qp-welcome-art').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));
  assert.equal(localIllustrations.length,16);assert.equal(new Set(localIllustrations).size,16);assert.deepEqual(new Set(localIllustrations),new Set([...Object.values(entranceArt),...Object.values(toolsArt)].map(x=>'/assets/'+x+'.webp')));
  const credits=hp.locator('#pueblo-photo-credits');assert.equal(await credits.locator('li').count(),16);assert.equal(await credits.locator('a').count(),32);assert((await credits.locator('p').first().textContent()).includes('artistic interpretations, not photographs'));
@@ -679,26 +679,29 @@ try{
  assert(await hp.locator('#qp-home-help .qp-family-guide').isVisible());
  assert.equal(await hp.locator('#qp-front-search-open').count(),1);
  const realArt=await fetch(base+'/v2/research/documentary-local-art-receipt.v1.json').then(r=>{assert(r.ok);return r.json();});
- assert.equal(realArt.placements.length,8);
+ assert.equal(realArt.schema,'qp.local-documentary-art.v2');assert.equal(realArt.placements.length,8);
  for(const route of [...new Set(realArt.placements.map(x=>x.route))]){
   await hp.goto(base+'/'+route,{waitUntil:'domcontentloaded'});
   for(const item of realArt.placements.filter(x=>x.route===route)){
-   const actual=hp.locator('img.qp-local-art[src="'+item.actual+'"]');
-   assert.equal(await actual.count(),1,'One actual locality photo '+route);
+   assert.equal(item.displayType,'illustration');
+   const actual=hp.locator('img.qp-local-art[src="'+item.display+'"]');
+   assert.equal(await actual.count(),1,'One original local illustration '+route);
    const decoded=await actual.evaluate(decodeAuditImage);
-   assert(decoded.ok&&decoded.width===item.size[0]&&decoded.height===item.size[1],'Decoded public derivative dimensions: '+route+' '+JSON.stringify(decoded)+' expected '+item.size.join('x'));
-   assert((await actual.getAttribute('title')).includes('actual photograph'));
-   assert(await hp.locator('a[href="'+item.source+'"]').count()>0);
+   assert(decoded.ok&&decoded.width===item.displaySize[0]&&decoded.height===item.displaySize[1],'Decoded original illustration dimensions: '+route+' '+JSON.stringify(decoded));
+   assert((await actual.getAttribute('title')).toLowerCase().includes('illustration'));
+   assert.equal(await hp.locator('img[src="'+item.previousPhoto+'"]').count(),0,'Prior photo remains a reference, not displayed artwork');
+   assert(await hp.locator('a[href="'+item.referenceSource+'"]').count()>0,'Real Pueblo reference retained');
   }
-  assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Documentary route mobile overflow '+route);
+  assert(await hp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Illustrated route mobile overflow '+route);
  }
- reports.push({width:390,documentaryLocalityPlacements:realArt.placements.length});
+ reports.push({width:390,originalLocalityArtPlacements:realArt.placements.length});
  const council320Context=await browser.newContext({viewport:{width:320,height:900}});const council320Page=await council320Context.newPage();
  await council320Page.goto(base+'/v2/research/council-dec28-2026.html',{waitUntil:'domcontentloaded'});
  assert(await council320Page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Council report 320px overflow');
- assert.equal(await council320Page.locator('.qp-story-hero img[src="/assets/pueblo-photographs/cityhall.webp"]').count(),1);
+ assert.equal(await council320Page.locator('.qp-story-hero img[src="/assets/story-tiles/qp-refresh-governance.webp"]').count(),1);
  assert.equal(await council320Page.locator('figure img[src="/assets/story-tiles/qp-refresh-governance.webp"]').count(),0);
- await council320Context.close();reports.push({width:320,councilDocumentaryPhotoAndNoOverflow:true});
+ assert.equal(await council320Page.locator('img[src="/assets/pueblo-photographs/cityhall.webp"]').count(),0);
+ await council320Context.close();reports.push({width:320,councilOriginalIllustrationAndNoOverflow:true});
 
  await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
