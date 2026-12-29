@@ -1,0 +1,8 @@
+# Find Help — Pueblo-specific concept artwork
+
+The previous Find Help tile was a more photographic composition than the original Q Pueblo banner. This replacement is a new illustration, not a photograph or depiction of current services. Its architecture references the actual Robert Hoag Rawlings Library (the 2015 exterior image is historical), while the community table and people are fictional. The bright orange, magenta, cobalt, turquoise and gold palette uses the existing Q Pueblo banner as its visual standard. Other front illustrations, the banner and logo remain unchanged. The original Find Help asset is preserved.
+
+- Reference: Carol M. Highsmith, dusk view of Rawlings Public Library, Pueblo, 2015. [Library of Congress Free to Use and Reuse libraries](https://www.loc.gov/free-to-use/libraries/). Existing historical photograph blob 34c9467e8f4aa38f9c07afd2fc2ee5789de55551.
+- Architectural context: [Library Facilities Master Vision, p. 11](https://www.pueblolibrary.org/sites/default/files/pdf/PCCLDLibraryFacilitiesMasterVisionPlans.pdf#page=11). Actual facility and modern angular projecting forms; exact current building details are not asserted.
+- Existing banner blob 8ad631ed9b5f1725ac881980171b28981996b9a5 retained as visual reference.
+- Original generated PNG SHA-256 9ffd589364fd9dea06657a9b61c5683acc23890292cb8a8f9aa7eb0d5f342526, 1254 square, preserved in Heritage. Public WebP 768 square SHA-256 c7d8c3e22ff62f59731fe2b5392b23ef8f37773e098f554c0e37c68d9e3dddd7, Git blob 01da1d2482f67cfae7e5ff73dd7d50c4a69276e7. No change to service links, eligibility, or claims. The artwork does not represent individual residents, any real occasion, endorsement, or service availability.
