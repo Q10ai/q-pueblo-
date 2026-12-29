@@ -331,7 +331,7 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
  const councilHTML=read(councilPage),councilMarker='<section id="dec28-council-packet-7498">';
  assert(councilHTML.includes(councilMarker)&&!councilHTML.includes('id="dec29-agenda-recheck"'),'Council original packet review anchor missing or repeated');
  const cq=sourceReviews[councilId];
- const councilBlock='<section id="dec29-agenda-recheck" class="qp-knowledge-reading"><h2>December 29 source check: agenda verified, outcomes unverified</h2><p>'+esc(cq.finding)+'</p><p>'+esc(cq.review)+'</p><p><strong>What you can do:</strong> '+esc(cq.options)+'</p><p class="micro">'+esc(cq.limits)+'</p><p>'+cq.sources.map(s=>'<a href="'+esc(s.url)+'">'+esc(s.title)+'</a>').join(' · ')+'</p></section>';
+ const councilBlock='<section id="dec29-agenda-recheck" class="qp-knowledge-reading"><h2>December 29 source check: Falcon override reported; official outcomes unverified</h2><p>'+esc(cq.finding)+'</p><p>'+esc(cq.review)+'</p><p><strong>What you can do:</strong> '+esc(cq.options)+'</p><p class="micro">'+esc(cq.limits)+'</p><p>'+cq.sources.map(s=>'<a href="'+esc(s.url)+'">'+esc(s.title)+'</a>').join(' · ')+'</p></section>';
  write(councilPage,councilHTML.replace(councilMarker,councilBlock+councilMarker));
  for(const r of authoredRows){
   assert(authored[r.id]?.every(t=>topicMap.has(t)),'Unmapped authored research '+r.id);
