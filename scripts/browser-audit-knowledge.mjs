@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 const require=createRequire(path.join(process.env.AUDIT_TOOLS,'package.json'));
+const linkPolicy=createRequire(import.meta.url)('../public/v2/public-link-policy.js');
 const {chromium}=require('playwright');
 const base='http://127.0.0.1:8766';
 const browser=await chromium.launch({headless:true});
@@ -191,7 +192,8 @@ try{
    const current=page.locator('#ask-kos-results .qp-reviewed-journey');await current.waitFor({timeout:20000});
    const visible=await current.innerText();assert(visible.includes(paper.abstract));assert(visible.includes(paper.readerOptions));assert(visible.includes(paper.sourceReviewLimits));
    assert(visible.includes(paper.sourceReviewDate));assert(visible.includes(paper.edition));
-   const direct=await current.locator('.qp-direct-source-links a').evaluateAll(xs=>xs.map(a=>a.href));
+   const directRows=await current.locator('.qp-direct-source-links a').evaluateAll(xs=>xs.map(a=>({href:a.href,original:a.getAttribute('data-qp-original-source'),label:a.textContent,title:a.getAttribute('title'),state:a.getAttribute('data-qp-link-state')})));
+   const direct=directRows.map(a=>a.href);
    // Preserve historical cross-project locators in the source ledger without activating
    // unapproved Big Q routes on the public Ask surface (existing QLink policy).
    const withheld=id==='paper:living-case-wastewater'?new Set([
@@ -202,7 +204,17 @@ try{
     'https://q10asi.com/projects/q-pueblo/entities/ent-c88e6d5dc564/'
    ]):new Set();
    for(const historical of withheld){assert(paper.originalSources.some(s=>s.url===historical),'Original source retained: '+historical);assert(paper.sources.some(s=>s.url===historical),'Ledger source retained: '+historical);assert(!direct.includes(historical),'Unapproved cross-project link remains withheld: '+historical);}
-   assert.deepEqual(direct,paper.sources.filter(s=>!withheld.has(s.url)).map(s=>new URL(s.url,base).href),'All allowed original and reviewed sources visible in exact order');
+   const expectedSources=paper.sources.filter(s=>!withheld.has(s.url));
+   assert.deepEqual(directRows.map(a=>a.original||a.href),expectedSources.map(s=>new URL(s.url,base).href),'All allowed original source identities retained in exact order');
+   for(const [i,source] of expectedSources.entries()){
+    const actual=directRows[i], fallback=linkPolicy.reviewedFallback(source.url,source.title||'');
+    if(fallback){
+     assert.equal(actual.href,fallback.url,'Exact checked alternate, not unavailable original: '+source.url);
+     assert.equal(actual.original,source.url,'Original historical citation retained');
+     assert.equal(actual.state,'reviewed-fallback');
+     assert(actual.label.includes(fallback.label)&&actual.label.includes('original link unavailable')&&actual.title.includes(fallback.date),'Explicit fallback label and date');
+    }else{assert.equal(actual.original,null);assert.equal(actual.href,new URL(source.url,base).href,'Unchanged allowed source');}
+   }
    for(const r of paper.relatedResearch){const target=recovered.papers.find(x=>x.id===r.id)||authored.papers.find(x=>x.id===r.id)||aspen.papers.find(x=>x.id===r.id);if(target)assert.equal(await current.locator('.qp-direct-related a[href="'+target.url+'"]').count(),1);}
    assert.equal(await page.locator('#ask-kos-results .qp-technical-answer').evaluate(d=>d.open),false);
    const report=page.getByRole('link',{name:'Read or download the Qified report for this answer',exact:true});assert(await report.isVisible());await report.click();
