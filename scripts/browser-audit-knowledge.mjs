@@ -27,7 +27,7 @@ async function assertAlignedTopicDoors(page) {
  assert(metrics.art.every(a=>a.w>=.98&&a.h>=.98&&a.fit==='cover'),'Illustration fills the whole clickable tile: '+JSON.stringify(metrics.art));
  const larger=await page.evaluate(()=>[...document.querySelectorAll('.qp-top-tools>a,.qp-single-search>a')].map(a=>{const img=a.querySelector('img'),b=a.getBoundingClientRect(),i=img.getBoundingClientRect();return {id:a.id,w:i.width/b.width,h:i.height/b.height,fit:getComputedStyle(img).objectFit,src:img.getAttribute('src')}}));
  assert.equal(larger.length,3);assert(larger.every(a=>a.w>=.98&&a.h>=.97&&a.fit==='cover'&&a.src.startsWith('/assets/story-tiles/')),'Ask, Prompt and Search Pueblo illustrations fill their tiles '+JSON.stringify(larger));
- assert(await page.locator('.qp-welcome-art').evaluate(img=>{const b=img.getBoundingClientRect(),w=img.closest('.qp-compact-welcome').getBoundingClientRect();return b.width/w.width>=.40&&b.height>=100&&img.getAttribute('src')==='/assets/story-tiles/qp-connected-region.webp'}),'Welcome shows Pueblo-based illustrated scenery rather than corner icon');
+ assert(await page.locator('.qp-welcome-art').evaluate(img=>{const b=img.getBoundingClientRect(),w=img.closest('.qp-compact-welcome').getBoundingClientRect();return b.width/w.width>=.40&&b.height>=100&&img.getAttribute('src')==='/assets/story-tiles/qp-refresh-ecoasis.webp'}),'Welcome shows Pueblo-based illustrated scenery rather than corner icon');
  assert(metrics.rows.every(row=>Math.max(...row)-Math.min(...row)<=2),'Closed cards align across each row: '+JSON.stringify(metrics));
  assert.equal(metrics.clipped.length,0,'Topic titles and descriptions fit their cards: '+JSON.stringify(metrics));
 }
