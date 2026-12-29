@@ -173,3 +173,13 @@ test('Colorado final-rule source review keeps statute, rule and enforcement date
 
 
 test('EIA 861 primary workbook rows reproduce historical Colorado aggregate and utility prices without tariff inference',()=>{let x=eia861Replay;assert.equal(x.year,2025);assert.equal(x.coNumericRows,52);assert.equal(x.coResidentialNonreportingRows,4);assert.equal(x.stateAdjustmentRows,4);assert.equal((100*x.stateRevenueThousands/x.stateSalesMWh).toFixed(2),'15.69');assert.deepEqual(x.rows.map(r=>(100*r.revenueThousands/r.salesMWh).toFixed(2)),['18.71','15.90','18.86','15.43']);const p=applySourceReview({id:'paper:black-hills-energy-2026-12-04',abstract:'Historical abstract',text:'Original paper',sources:[]});assert.equal(p.sourceReviewDate,'2026-12-29');assert(p.text.includes('19.24%')&&p.text.includes('$18.11')&&p.text.includes('not an actual bill'));assert(p.text.includes('Other earlier evidence gaps remain open'));});
+
+test('verified five-page standalone council agenda preserves prior packet and unverified votes',()=>{
+ for(const id of ['paper:council-dec28-2026','paper:living-year-end-leap']){
+  const orig={id,edition:'2026-12-28',abstract:'Revised historical packet',text:'537-page original packet',sources:[{title:'Earlier original',url:'https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498'}]};const v=applySourceReview(orig);
+  assert.equal(v.sourceReviewDate,'2026-12-29');assert(v.text.startsWith(orig.text)&&v.originalAbstract===orig.abstract);
+  assert(v.sources.some(s=>s.url.includes('pueblo_b91fb6935791c93c0589494cbe4d8f07.pdf')));assert(v.sources.some(s=>s.url.endsWith('/7498')));assert.match(v.sourceReviewLimits,/not|unverified/i);
+  assert(v.text.includes('January 11'));
+ }
+ const c=sourceReviews['paper:council-dec28-2026'];assert(c.review.includes('$4,671,007.30')&&c.review.includes('$700,000')&&c.review.includes('$5,371,007.30'));assert.match(c.limits,/AGENDA ONLY/);
+});
