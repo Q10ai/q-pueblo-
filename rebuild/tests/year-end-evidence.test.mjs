@@ -32,8 +32,8 @@ test('date and scope of childcare, benefits, Medicaid and Clerk changes remain d
  assert.match(r('clerk-2027-hours').summary,/January 20/);
 });
 
-test('December 29 agenda recheck keeps actual vote and spending unresolved',()=>{
+test('December 29 later official votes preserve agenda snapshot and unresolved spending',()=>{
  const a=edition.records.find(x=>x.id==='dec28-council'),b=edition.records.find(x=>x.id==='falcon');
- assert.equal(edition.edition,'2026-12-29');assert.equal(a.reviewed,'2026-12-29');assert.equal(a.priorEdition.reviewed,'2026-12-28');assert(a.priorEdition.source.endsWith('/7498'));assert(a.source.includes('pueblo_b91fb6935791c93c0589494cbe4d8f07.pdf'));assert.match(a.status,/final votes unverified/);assert.match(a.detail,/not expenditure/);
- assert.equal(b.priorEdition.reviewed,'2026-12-28');assert.match(b.status,/disposition unverified/);
+ assert.equal(edition.edition,'2026-12-29');assert.equal(a.reviewed,'2026-12-29');assert.equal(a.priorEdition.reviewed,'2026-12-28');assert(a.priorEdition.source.endsWith('/7498'));assert(a.priorReportedEdition.source.includes('pueblo_b91fb6935791c93c0589494cbe4d8f07.pdf'));assert.match(a.source,/event\/1692\/overview/);assert.match(a.priorReportedEdition.status,/final votes unverified/);assert.match(a.summary,/RISE Section 108 application up to \$4,406,000 passed 7–0/);assert.match(a.summary,/deputy mayor appointment M3 failed 1–6/);assert.match(a.detail,/not a HUD award/);assert.match(a.detail,/do not infer separate final Obvio permits/);assert.match(a.detail,/S8 shows no result/);
+ assert.equal(b.priorEdition.reviewed,'2026-12-28');assert.match(b.priorReportedEdition.status,/disposition unverified/);assert.match(b.status,/passed 6–1; signed re-adoption and agreement unverified/);assert.match(b.summary,/does not appropriate funds/);assert.match(b.detail,/not independently reconciled or additive/);assert.match(b.detail,/post-veto signature fields are blank/);
 });

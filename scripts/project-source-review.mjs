@@ -787,6 +787,14 @@ for(const id of ["paper:council-dec28-2026","paper:living-year-end-leap"]){
  review.limits += " Later reporting is attributed, not primary vote certification. Do not equate the reported override with funded or executed obligations.";
  review.sources.push(...falconReporting20261229);
 }
+// Later December 29: newly posted official roll calls; retain earlier agenda and reporting checkpoints as historical.
+for(const id of ["paper:council-dec28-2026","paper:living-year-end-leap"]){
+ const review=nextReviews[id],earlier=review.finding;
+ review.finding="The official December 28 Council portal now records Falcon S1 approval 6–1 after the veto, RISE Section 108 application approval 7–0 up to $4,406,000, and deputy appointment M3 failed 1–6. Signed City action and final minutes remain unverified; this is not a definitive contract, appropriation, expenditure or delivered jobs.";
+ review.review="Earlier December 29 agenda/reporting checkpoint: "+earlier+" "+review.review+" Later official motion check: Q1 Sun Mountain Boulevard $4,671,007.30 plus $700,000 contingencies passed 7–0; Q3 $300 youth sponsorship passed 7–0; R1 rezoning 24.812 acres R-1 to R-6 passed 7–0. S2–S4 7–0, S5–S7 airport actions 4–3; S8 no displayed outcome. Q2 amendment 7–0, final terms unverified. General consent O 7–0, individual Obvio permits and N6 terms unverified. Ordinance 11335 background estimates $28,234,400 land/cash plus $40 million infrastructure less up to $3 million offered by developer, estimated $65,234,400; no appropriation by this ordinance. Mayor broader $177 million exposure estimate is attributed and not additive or reconciled.";
+ review.limits="Historical agenda/reporting checkpoint: "+review.limits+" Later primary roll call confirms selected motions only. No December 28 minutes listed; original veto PDF contains blank re-adoption signature fields. An application is not a HUD award or executed loan, and an approved motion is not payment or delivery.";
+ review.sources.push({title:"City — Ordinance 11335, official background and signed veto",url:"https://puebloco.portal.civicclerk.com/event/1692/files/report/20476"});
+}
 Object.assign(sourceReviews,nextReviews);
 export function applySourceReview(record){
  const change=sourceReviews[record.id]; if(!change)return record;
