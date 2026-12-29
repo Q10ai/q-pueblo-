@@ -33,7 +33,14 @@ export function validateEvidence({edition:asOf,records}){
   for(const n of ns)assert(records.find(r=>r.id===id).summary.includes('$'+n.toLocaleString('en-US')),id+' amount drift');
  }
 }
-const card=(r,full=false)=>`<article id="ye-${r.id}"><h3>${esc(r.title)}</h3><p><strong>${esc(r.status)}</strong> · Reviewed <time datetime="${r.reviewed}">${r.reviewed}</time></p><p>${esc(r.summary)}</p><details ${full?'open':''}><summary>What this means and where to check</summary><p>${esc(r.detail)}</p><p><a href="${esc(r.source)}">${esc(r.sourceLabel)}</a>${r.related?` · <a href="${esc(r.related)}">Related official record</a>`:''}</p></details></article>`;
+const relatedLink=r=>{
+ if(!r.related)return '';
+ const u=new URL(r.related);
+ const isOwn=u.hostname==='qpueblo.pages.dev';
+ if(isOwn&&u.pathname==='/v2/research/council-dec28-2026.html')u.hash='council-motion-register';
+ return ` · <a href="${esc(u.href)}">${isOwn?'Related Q Pueblo research':'Related official record'}</a>`;
+};
+const card=(r,full=false)=>`<article id="ye-${r.id}"><h3>${esc(r.title)}</h3><p><strong>${esc(r.status)}</strong> · Reviewed <time datetime="${r.reviewed}">${r.reviewed}</time></p><p>${esc(r.summary)}</p><details ${full?'open':''}><summary>What this means and where to check</summary><p>${esc(r.detail)}</p><p><a href="${esc(r.source)}">${esc(r.sourceLabel)}</a>${relatedLink(r)}</p></details></article>`;
 export function projectYearEndEvidence({read,write}){
  validateEvidence(edition);
  const rec=id=>edition.records.find(r=>r.id===id);
@@ -53,6 +60,13 @@ export function projectYearEndEvidence({read,write}){
  const joined=mr.motions.map(v=>`<li><strong>${esc(v.item)} · ${esc(v.subject)}</strong> — ${esc(v.motion)} ${esc(v.result.toLowerCase())}, ${v.yes} yes, ${v.no} no, ${v.abstain} abstain.${v.noNames.length?' No: '+esc(v.noNames.join(', '))+'.':''} Motion by ${esc(v.movedBy)}; second ${esc(v.secondedBy)}.</li>`).join('');
  const readMore='<p><a href="/v2/research/council-dec28-2026.html#council-motion-register">All 23 posted motions, vote source and limits</a></p>';
  place('v2/research/council-dec28-2026.html',block('December 29 update: what Council actually voted on',card(rec('dec28-council'),true)+`<section id="council-motion-register"><h3>Recorded motions and vote counts</h3><p>${esc(mr.boundary)}</p><details open><summary>All 23 recorded motions across 22 controls</summary><ol>${joined}</ol></details><p><a href="${esc(mr.source)}">Official City portal: select Motions / Votes for each recorded item</a> · <a href="${esc(mr.recording)}">Official meeting video and agenda chapters</a>. ${esc(mr.recordingChapter)}.</p><p>The following agenda-stage paper and its December 27/28 text and PDF retain their original historical dates; use this update for the latest reconciliation. Do not infer subsequent signatures, funding, a new appointment, or payments from vote counts alone.</p></section>`));
+ // Preserve the old checkpoint verbatim; label the historical account at its own anchor.
+ const councilRoute='v2/research/council-dec28-2026.html', councilHtml=read(councilRoute);
+ const historical=/<section\b[^>]*\bid="dec29-agenda-recheck"[^>]*>\s*<h2>[^<]*<\/h2>/;
+ if(councilHtml.includes('id="dec29-agenda-recheck"')){
+  assert.match(councilHtml,historical,'Historic Council checkpoint missing expected heading');
+  write(councilRoute,councilHtml.replace(historical,'$&<p><strong>Historical checkpoint — superseded by the latest official motion record above.</strong> This earlier review is retained as it appeared at the time; S8 and S9 now have posted 5–2 votes and the official recording is available. <a href="#council-motion-register">Go to the current motion register and recording.</a> Signed final actions remain unverified.</p>'));
+ }
  place('project-falcon.html',block('Latest vote: December 28',card(rec('falcon'),true)+readMore+'<p>Earlier dated discussions below preserve the evidence available at their respective dates.</p>'));
  place('v2/research/project-falcon-2026-12-08.html',block('December 29 motion update',card(rec('falcon'),true)+readMore+'<p>Original December 8 research and download remain dated historical sources.</p>'));
  place('v2/research/pueblo-airport-hangar-2026-11-26.html',block('December 28 airport votes','<p>The official portal records S3 lease 7–0; S5–S7 airport operations, disabled-aircraft and rates each 4–3; S8 commercial standards and S9 access badge/key fees each 5–2. These are recorded motions, not proof of signed ordinances, new fee collection, enforcement or an airline award.</p>'+readMore));
