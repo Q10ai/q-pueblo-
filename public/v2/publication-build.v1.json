@@ -20,7 +20,7 @@
   "generatedFiles": [
     {
       "file": "v2/read/subject-governance.html",
-      "sha256": "363be3da82257edf89c33079e9563e3aaf2b7f6e10846793811710997b4df02f"
+      "sha256": "78b241e2106aa22387d5b9c17fb2b46f2e1aa75d5964724900911269a3bfd538"
     },
     {
       "file": "v2/read/subject-ai.html",
@@ -28,7 +28,7 @@
     },
     {
       "file": "v2/read/subject-money.html",
-      "sha256": "dfdaee0663bda9896766f8c2ada63cf2d74b97ab1f73d727dfdabce2473178d9"
+      "sha256": "27b5b627d2d21e34ef6068c0e46e6b7d93d664677e3b889f3f99aeacf30dd103"
     },
     {
       "file": "v2/read/subject-water.html",
@@ -48,7 +48,7 @@
     },
     {
       "file": "v2/read/subject-housing.html",
-      "sha256": "c63f69fe49274fab85b0016a9fc338c20855eb19a5abb89eeb77ea07586ee89d"
+      "sha256": "95f080bc20c1a434511b63fd0ac4bc07bf34e1e8dd7e9c3cc3737e689690d325"
     },
     {
       "file": "v2/read/subject-healthcare.html",
@@ -56,7 +56,7 @@
     },
     {
       "file": "v2/read/subject-social.html",
-      "sha256": "7a7ac40eae9668e4f81157024d2a036fcc4fe5db74b687f46e4fbae3a56aec34"
+      "sha256": "d9b5bbdad1676fc3de1bf3f6a6e4f557b541a17387ece68816b9ce53a6db73d6"
     },
     {
       "file": "v2/read/subject-education.html",
@@ -72,7 +72,7 @@
     },
     {
       "file": "v2/read/subject-infrastructure.html",
-      "sha256": "8ba8ea30462952831ac8d35c52b695ea2d52c8fb2c0f692ae6872127e4f7b214"
+      "sha256": "5b49097000995dd031b765f61eec80d460dab269ba0bd7d549fddd849dd558ff"
     },
     {
       "file": "v2/read/subject-agriculture.html",
@@ -120,7 +120,7 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "a0b5bdaefd68b6cc8fa46485171f998cbc4b4b47b0ebe3d35498dd6a3fd45002"
+      "sha256": "e1e54aeaaf8cc6ca61b2c0c8f8e47bede993a12c5b3d8205b8bcec5a6036c4b8"
     },
     {
       "file": "v2/library.html",
@@ -140,7 +140,7 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "bbec025da249c345c054131c016c82658d70a38bf9cee4ccca13f32aaf41806e"
+      "sha256": "22d35bcf5a448962a584509933dc4b920a42f74cd7ac9e18015eb5cb9b6c8378"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
