@@ -20,7 +20,7 @@
   "generatedFiles": [
     {
       "file": "v2/read/subject-governance.html",
-      "sha256": "5ab5635f79505af0f73d06af5753561fb8e16fa5eab0d7be461af9ee22d86640"
+      "sha256": "78b241e2106aa22387d5b9c17fb2b46f2e1aa75d5964724900911269a3bfd538"
     },
     {
       "file": "v2/read/subject-ai.html",
@@ -28,7 +28,7 @@
     },
     {
       "file": "v2/read/subject-money.html",
-      "sha256": "811b94835096c33e84e16cfd37912461759191c56562d3f12d059edd72876a64"
+      "sha256": "27b5b627d2d21e34ef6068c0e46e6b7d93d664677e3b889f3f99aeacf30dd103"
     },
     {
       "file": "v2/read/subject-water.html",
@@ -40,7 +40,7 @@
     },
     {
       "file": "v2/read/subject-help.html",
-      "sha256": "54d9908a59f39fe642212f53d951d1e6abc40acbf281ea51f2b192effb3f1899"
+      "sha256": "aa6ce4f1db6c5813c15d722b022af7e9424cacea12123178ee82d250a656a498"
     },
     {
       "file": "v2/read/subject-economy.html",
@@ -48,7 +48,7 @@
     },
     {
       "file": "v2/read/subject-housing.html",
-      "sha256": "0c3fdc46aac946ea1a8f12f69ec712ac7f53b1ace83a65f73a100dc58bc266b0"
+      "sha256": "95f080bc20c1a434511b63fd0ac4bc07bf34e1e8dd7e9c3cc3737e689690d325"
     },
     {
       "file": "v2/read/subject-healthcare.html",
@@ -56,7 +56,7 @@
     },
     {
       "file": "v2/read/subject-social.html",
-      "sha256": "9e696080c5ebc54fb61c564a2e80c217f1e93e113d2e76e4569ad69ba5019008"
+      "sha256": "d9b5bbdad1676fc3de1bf3f6a6e4f557b541a17387ece68816b9ce53a6db73d6"
     },
     {
       "file": "v2/read/subject-education.html",
@@ -72,7 +72,7 @@
     },
     {
       "file": "v2/read/subject-infrastructure.html",
-      "sha256": "5d2680786b2c7dcc817ab60fdc52c1d3e77a6c36ded21b160f4e2c62cfe70278"
+      "sha256": "5b49097000995dd031b765f61eec80d460dab269ba0bd7d549fddd849dd558ff"
     },
     {
       "file": "v2/read/subject-agriculture.html",
@@ -88,11 +88,11 @@
     },
     {
       "file": "v2/read/subject-recreation.html",
-      "sha256": "cc4bc81f62c859ca9dd4a17187fd93246743ed702cc2d11db09332409bda9689"
+      "sha256": "1a4b655eba40b61770a2ee3e6940d08472724df559e9ccedf91c5069348f3ba5"
     },
     {
       "file": "v2/read/subject-culture.html",
-      "sha256": "9d9cc7f39609da23904107dad0a515ea2944ae19d0347fcc28b5c14589113af6"
+      "sha256": "60f8601b129d239da687071f749d0a5b3cce33ddcbeb1cd8dc61b8030abe36f4"
     },
     {
       "file": "v2/read/subject-history.html",
@@ -120,7 +120,7 @@
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "cb3367d2e9d3d32a5a9262d3144783d79fb76696b39a9e38bd18066e644f9ee3"
+      "sha256": "e1e54aeaaf8cc6ca61b2c0c8f8e47bede993a12c5b3d8205b8bcec5a6036c4b8"
     },
     {
       "file": "v2/library.html",
@@ -140,7 +140,7 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "8e81521584573aab28dfcda4cbe8fb64c13c2886d189e2e2d0051910a5c7e275"
+      "sha256": "22d35bcf5a448962a584509933dc4b920a42f74cd7ac9e18015eb5cb9b6c8378"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",
