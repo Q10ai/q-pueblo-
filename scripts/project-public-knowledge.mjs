@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {applySourceReview,sourceReviews} from './project-source-review.mjs';
+import {applySourceReview,sourceReviews,eia861Replay} from './project-source-review.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decode=s=>String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(raw,k)=>{
  const dict={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',ldquo:'“',rdquo:'”',lsquo:'‘',rsquo:'’',hellip:'…',bull:'•',times:'×',le:'≤',ge:'≥'};
@@ -296,7 +296,29 @@ export function projectKnowledge({sourceRoot,stageRoot,read,write,additionalAuth
   register({id:'paper:living-gap-'+g.key.replace(':','-'),title:g.title,summary:g.answer,body,status:'Public research synthesis and educational reference, 2026-11-25. Dated findings, source boundaries and unresolved evidence retained. Not independent certification.',edition:gapEdition.edition,sourcePath:'v2/research/gap-closure.v1.json#'+g.key,sourceHash:sha(JSON.stringify(g)),refs,targets:[g.key],kind:'gap-closure-research',originalRoute:g.originalRoute});
  }
 
- const authoredRows=[...readJSON(sourceRoot,'v2/research-papers.v1.json').papers,...additionalAuthoredPapers];
+ const authoredRows=[...readJSON(sourceRoot,'v2/research-papers.v1.json').papers,...additionalAuthoredPapers].map(applySourceReview);
+ // Apply the same canonical source amendment to the existing authored paper, reader, downloadable text and packet.
+ const energyId='paper:black-hills-energy-2026-12-04';
+ const energy=authoredRows.find(r=>r.id===energyId);
+ assert(energy?.sourceReviewDate==='2026-12-29','Missing primary workbook review');
+ const catalog=JSON.parse(read('v2/research-papers.v1.json'));
+ assert.equal(catalog.papers.filter(r=>r.id===energyId).length,1,'Existing authored paper must remain unique');
+ catalog.papers=catalog.papers.map(r=>r.id===energyId?energy:r);
+ write('v2/research-papers.v1.json',JSON.stringify(catalog)+'\n');
+ const energyDownload=energy.download.replace(/^\//,'');
+ const oldText=read(energyDownload);
+ assert.equal(sha(oldText),energy.originalTextSha256,'Original full research download drift');
+ write(energyDownload,energy.text);
+ const energyPage=energy.url.replace(/^\//,'');
+ const html=read(energyPage),marker='<section><h2>Utility price comparison</h2>';
+ assert(html.includes(marker)&&!html.includes('id="eia861-2025-replay"'),'Authored paper review anchor missing or repeated');
+ const q=sourceReviews[energyId];
+ const block='<section id="eia861-2025-replay" class="qp-knowledge-reading"><h2>December 29 source review: primary 2025 electricity figures</h2><p>'+esc(q.finding)+'</p><p>'+esc(q.review)+'</p><p><strong>What you can do:</strong> '+esc(q.options)+'</p><p class="micro">'+esc(q.limits)+'</p><p>'+q.sources.map(s=>'<a href="'+esc(s.url)+'">'+esc(s.title)+'</a>').join(' · ')+'</p></section>';
+ write(energyPage,html.replace(marker,block+marker));
+ const packetPath='v2/data/qp-energy-packet-2026-12-04.json',packet=JSON.parse(read(packetPath));
+ assert(packet.issue==='QP-ENERGY-2026-0232E'&&!packet.primaryWorkbookReview20261229,'Original evidence packet identity/duplicate guard');
+ packet.primaryWorkbookReview20261229={...eia861Replay,reviewDate:energy.sourceReviewDate,conclusion:q.finding,limits:q.limits,originalGapsRetained:true,rawWorkbookReconciliation:'REPRODUCED'};
+ write(packetPath,JSON.stringify(packet,null,2)+'\n');
  for(const r of authoredRows){
   assert(authored[r.id]?.every(t=>topicMap.has(t)),'Unmapped authored research '+r.id);
   all.push({record:r,targets:authored[r.id],primary:false});
