@@ -76,3 +76,31 @@ For each item, preserve the agenda version, final motion, vote, ordinance/resolu
 - Prior Q Pueblo local circulation research: https://qpueblo.pages.dev/v2/research/follow-dollar-2026-12-22.html
 
 The previous December 24 edition relied on the official event overview and document links. On December 27 the 524-page official packet (file 7497; SHA-256 13959212c5497a6a7539931c426450a453d52de1c9df9fa6bffc45011b833061) was retrieved and selected pages inspected. Page references identify those inspected sections, not a completed audit of every supporting attachment. The original earlier edition is preserved in version history. All future agenda decisions remain pending. No verified December 28 vote, signed post-meeting agreement, appropriation, payment or actual jobs is claimed.
+
+
+## December 28 source amendment — revised official agenda packet (file 7498)
+
+What changed in the revised packet
+The official event files listed agenda 7496, notice 7485 and packet 7498; no December 28 minutes or final vote record was displayed at the 6:32 p.m. MST check. The current 537-page packet includes 38 identified agenda entries: 36 numbered decision items plus J1 (previous minutes) and L1 (communications). The 524-page file 7497 remains the December 27 historical record. Selected pages of the revised official packet, not every attachment, were reviewed. Final December 28 disposition remains unverified.
+
+Project Falcon (S1; pp. 369–381)
+The revised packet’s signed action form (p. 370) records December 14 final adoption and December 16 mayoral disapproval, with post-veto action fields blank. The MOU contains the same conditional employment, training, property and debt-support components described in the earlier paper; $28,234,400 is a known-component arithmetic scenario, not an authorized commitment or complete cost. The mayor’s attached $65 million, $12 million and $177 million figures have different scopes and are estimates, not additive amounts or audited expenditures. Read the actual signed vote and later definitive agreements before treating the veto, jobs or funding as resolved.
+
+RISE Pueblo (M13; pp. 71–75 and 121–128)
+The $4,406,000 proposal is authority to apply, not a loan award, appropriation or debt authorization. The December 11 draft proposes 20 years of principal, 14 payments of $220,000 and six of $221,000, totaling $4,406,000. Interest is additional; a draft 1.05% financing fee equals $46,263. Draft gross property dispositions of $3,911,200 plus $3,789,166 in CDBG resources total $7,700,366. The separate statement of $350,000 annual CDBG funding would total $7 million over 20 uniform full years; the horizon and net assumptions must be reconciled. These are proposed amounts, not collections or guaranteed debt coverage. The City would remain liable under the proposed financing, regardless of project performance; separate authorization would be needed.
+
+Roads, appointments and youth services
+Q1 (pp. 261–262) proposes a $4,671,007.30 contract plus $700,000 contingency, $5,371,007.30 total, from DT2401. The 2024 $16,834,725 appropriation, 2025 amendment and May 2026 $11,834,725 construction obligation describe related funding, not three additive awards. M3 (pp. 32–33) proposes confirmation of the public works director as deputy mayor; staff reports no extra compensation. N4 (pp. 176–177) is a first presentation for Boathouse Place, not a final address change. N6 (pp. 244–245) describes a proposed $50,000 agreement for 25 youth weekly on Fridays and eight summer weeks; staff says it is already budgeted, and quarterly reporting is required. Q3 (pp. 294–295) proposes $300 sponsorship for a December 17 event; the event preceded the request, which is not itself evidence of irregularity. No December 28 authorization or payment is verified.
+
+Rezoning (R1; pp. 347–348)
+The proposal covers 24.812 acres of Pueblo Country Club’s southern campus, existing golf-course and accessory uses, and a proposed cart-storage building. The staff narrative says most of the campus is already R-6. The agenda and ordinance title identify the prior classification as R-1, while one staff paragraph says R-2. Keep the discrepancy open until the final legal text and zoning map are available. Rezoning alone does not create housing units or establish an approved project.
+
+Speed cameras and airport
+M10 and M11 are separate Obvio right-of-way permit requests under September Ordinance 11282; no added fiscal implication is stated for these permits, not proof of whole-program cost or safety outcomes. Airport M12, S5, S7 and S8 concern distinct appeal roles, operations rules, rate schedules and commercial standards; no new fee is imposed by the operating-rules item itself, and S7 concerns proposed fees with unverified receipts. S3, S6 and S9 are distinct lease, damaged-aircraft and access-fee actions. No final outcome or enforcement is verified.
+
+What to look for next
+Check the official meeting overview for signed minutes, agenda amendments and updated ordinance forms. For grants and budgets, follow the documented award, appropriation, contract, disbursement and measured outcome separately. This source-qualified update is civic information, not legal or financial advice. It does not reproduce unrelated packet attachments.
+
+Source: https://puebloco.portal.civicclerk.com/event/1692/files/agenda/7498
+Meeting overview: https://puebloco.portal.civicclerk.com/event/1692/overview
+Exact packet SHA-256: a6480ec50dca2b48eae2e6e1813a8b11d4108f769151d92f0d497c29e4e59dda

@@ -168,7 +168,7 @@ export function projectDocumentaryArt({read,write}){
  const hero=/<img class="qp-story-picture" src="\/assets\/subject-icons\/government\.webp"[^>]*>/;
  assert(hero.test(council),'Existing Council hero missing');
  council=council.replace(hero,'<img class="qp-story-picture qp-local-art" src="'+picture+'" width="768" height="576" loading="lazy" decoding="async" alt="Pueblo City Hall" title="Pueblo City Hall — actual photograph, March 2008. Not a photograph of the December 28 meeting.">');
- const oldFigure='<figure><img src="/assets/story-tiles/qp-refresh-governance.webp" alt="Illustration of Pueblo civic buildings" width="640" loading="lazy"><figcaption>Illustration, not a photograph of the future meeting.</figcaption></figure>';
+ const oldFigure='<figure><img src="/assets/story-tiles/qp-refresh-governance.webp" alt="Illustration of Pueblo civic buildings" width="640" loading="lazy"><figcaption>Illustration, not a photograph of the meeting.</figcaption></figure>';
  assert(council.includes(oldFigure),'Existing oversized Council image missing');
  council=council.replace(oldFigure,'<p class="qp-art-note">The historical photograph above shows City Hall, not the December 28 meeting; use the official agenda and subsequent records for the decision.</p>');
  assert(council.includes('<span class="qp-art-note">Concept illustration</span>'));
