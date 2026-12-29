@@ -1,0 +1,973 @@
+{
+  "schema": "qp.multiscale.paper-candidate-crosswalk.v1",
+  "edition": "2026-12-08",
+  "inputReceiptBlob": "157cff36d31d9ca0ee1b9ab8a620db7bd98c9b27",
+  "boundary": "Title/topic review creates candidate links only; not proof of factual coverage, identity, authority, causal relationship or publication readiness. Every paper represented; no merges or transfers.",
+  "paperCount": 38,
+  "associationCount": 136,
+  "distinctIssueCount": 94,
+  "edges": [
+    {
+      "paperId": "paper:county-budget-recovery-2026",
+      "title": "Pueblo County 2027 budget: can financial recovery preserve essential services?",
+      "url": "/v2/research/county-budget-recovery-2026.html",
+      "edition": "2026-11-24",
+      "relation": "candidate-related-research",
+      "reason": "County fiscal baseline, staffing and pressure drivers",
+      "issues": [
+        {
+          "id": "historical:REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "connected:fisc-001",
+          "title": "County structural budget pressure"
+        },
+        {
+          "id": "historical:QRX-REG-069-01",
+          "title": "Pueblo County fiscal/organizational state: 2026 adopted budget to amendments, actuals and 2027 baseline"
+        },
+        {
+          "id": "historical:QRX-REG-069-02",
+          "title": "Pueblo County fiscal/organizational state: Hiring, vacancies, HR consolidation and service capacity"
+        },
+        {
+          "id": "historical:QRX-REG-069-04",
+          "title": "Pueblo County fiscal/organizational state: Jail, wildfire recovery, grants and other pressure drivers"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:project-falcon-2026-11-24",
+      "title": "Project Falcon — The Autopsy & Second Life",
+      "url": "/v2/research/project-falcon-2026-11-24.html",
+      "edition": "2026-11-24",
+      "relation": "candidate-related-research",
+      "reason": "Falcon project history and continuity",
+      "issues": [
+        {
+          "id": "historical:REG-007",
+          "title": "Project Falcon confidentiality, jobs, incentives, and public-value packet"
+        },
+        {
+          "id": "connected:reg-007",
+          "title": "Project Falcon: public value and authorized disclosure"
+        },
+        {
+          "id": "connected:econ-005",
+          "title": "Project Falcon continuity risk"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:municipal-jail-2026-11-24",
+      "title": "Municipal jail agreement — public safety, capacity and cost",
+      "url": "/v2/research/municipal-jail-2026-11-24.html",
+      "edition": "2026-12-04",
+      "relation": "candidate-related-research",
+      "reason": "Detention capacity, agreements and cost; distinguish city and county",
+      "issues": [
+        {
+          "id": "connected:safe-005",
+          "title": "Jail/detention capacity pressure"
+        },
+        {
+          "id": "connected:safe-006",
+          "title": "Jail lifecycle cost visibility"
+        },
+        {
+          "id": "connected:safe-008",
+          "title": "Court transport logistics burden"
+        },
+        {
+          "id": "historical:QRX-REG-069-04",
+          "title": "Pueblo County fiscal/organizational state: Jail, wildfire recovery, grants and other pressure drivers"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:pueblo-production-falcon-2026",
+      "title": "Pueblo production investment and Project Falcon: from recruitment to durable regional value",
+      "url": "/v2/research/pueblo-production-falcon-2026.html",
+      "edition": "2026-11-24",
+      "relation": "candidate-related-research",
+      "reason": "Production investment, workforce and incentive governance",
+      "issues": [
+        {
+          "id": "historical:REG-007",
+          "title": "Project Falcon confidentiality, jobs, incentives, and public-value packet"
+        },
+        {
+          "id": "historical:REG-043",
+          "title": "Pueblo workforce decline, economic capacity, and countywide job-growth funding architecture"
+        },
+        {
+          "id": "connected:work-012",
+          "title": "Project Falcon knowledge-transfer risk"
+        },
+        {
+          "id": "connected:econ-015",
+          "title": "Incentive governance and milestone-based payouts"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:atlas-visual-intelligence-2026-11-24",
+      "title": "From ants to the universe: an evidence-governed Atlas, digital twin and visual intelligence system",
+      "url": "/v2/research/atlas-visual-intelligence-2026-11-24.html",
+      "edition": "2026-11-24",
+      "relation": "candidate-related-research",
+      "reason": "Atlas and research-system implementation",
+      "issues": [
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        },
+        {
+          "id": "historical:REG-054",
+          "title": "Q-Pueblo real-world mechanism transfer, portable-assurance convergence, continuity repair and field validation"
+        },
+        {
+          "id": "connected:reg-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:civic-learning-empowerment-2026",
+      "title": "From information to agency: Q Pueblo's civic learning and empowerment architecture",
+      "url": "/v2/research/civic-learning-empowerment-2026.html",
+      "edition": "2026-11-24",
+      "relation": "candidate-related-research",
+      "reason": "Civic learning and evidence navigation",
+      "issues": [
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        },
+        {
+          "id": "historical:REG-029",
+          "title": "Q governance explainer, CTA infographic, and commercial assets"
+        },
+        {
+          "id": "connected:reg-029",
+          "title": "Q governance explainer, CTA infographic, and commercial assets"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:aspen-acres",
+      "title": "Aspen Acres: Beyond the Fire — Major Historical Event and Regional Resilience",
+      "url": "/v2/research/aspen-acres.html",
+      "edition": "2026-11-25",
+      "relation": "candidate-related-research",
+      "reason": "Recovery and household/regional consequences",
+      "issues": [
+        {
+          "id": "historical:REG-025",
+          "title": "Aspen Acres long-term recovery and regional shock absorption"
+        },
+        {
+          "id": "historical:REG-067",
+          "title": "Aspen Acres / Gold Mountain post-fire watershed protection, EWP cost share, flood risk and long-term recovery"
+        },
+        {
+          "id": "connected:reg-025",
+          "title": "Aspen Acres long-term recovery and regional shock absorption"
+        },
+        {
+          "id": "historical:QRX-REG-067-04",
+          "title": "Post-fire watershed/EWP: Household/agriculture/insurance/recovery burden"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:food-water-security-2026",
+      "title": "Food, water and economic security: can Pueblo sustain its productive capacity?",
+      "url": "/v2/research/food-water-security-2026.html",
+      "edition": "2026-11-25",
+      "relation": "candidate-related-research",
+      "reason": "Food security, water supply and agricultural resource links",
+      "issues": [
+        {
+          "id": "connected:heal-010",
+          "title": "Food insecurity monitoring"
+        },
+        {
+          "id": "connected:env-006",
+          "title": "Agricultural water rights pressure"
+        },
+        {
+          "id": "historical:REG-021",
+          "title": "Southern Colorado water-yield, storage, and drought resilience"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:pueblo-airport-hangar-2026-11-26",
+      "title": "Pueblo Memorial Airport: leases, litigation and the future of aviation",
+      "url": "/v2/research/pueblo-airport-hangar-2026-11-26.html",
+      "edition": "2026-12-07",
+      "relation": "candidate-related-research",
+      "reason": "Airport leases, financial and federal obligations",
+      "issues": [
+        {
+          "id": "historical:REG-058",
+          "title": "Pueblo Memorial Airport governance, lease authority, federal litigation residue, legal spend and Council appropriation controls"
+        },
+        {
+          "id": "historical:QRX-REG-058-01",
+          "title": "Airport: Lease/termination/supersession authority chain"
+        },
+        {
+          "id": "historical:QRX-REG-058-02",
+          "title": "Airport: Outside-counsel engagement, invoice and appropriation lineage"
+        },
+        {
+          "id": "historical:QRX-REG-058-04",
+          "title": "Airport: FAA grant/property/minimum-standards obligations"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:contracts-public-assets",
+      "title": "Contracts & Public Assets: who owns, who pays, what Pueblo receives",
+      "url": "/v2/research/contracts-public-assets.html",
+      "edition": "2026-11-26",
+      "relation": "candidate-related-research",
+      "reason": "Public asset and procurement accountability",
+      "issues": [
+        {
+          "id": "connected:infr-015",
+          "title": "Asset inventory completeness"
+        },
+        {
+          "id": "connected:reg-034",
+          "title": "Public facilities: asset identity and financial dependencies"
+        },
+        {
+          "id": "historical:REG-034",
+          "title": "City Annex / PBR / museum asset naming and interest-dependency theory"
+        },
+        {
+          "id": "historical:QRX-PROC-REG-001",
+          "title": "Cross-jurisdiction procurement/vendor/change-order network"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:regional-information-infrastructure",
+      "title": "Regional information infrastructure in the AI era: Pueblo as a case study",
+      "url": "/v2/research/regional-information-infrastructure.html",
+      "edition": "2026-11-26",
+      "relation": "candidate-related-research",
+      "reason": "Information infrastructure and continuity",
+      "issues": [
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        },
+        {
+          "id": "connected:case-fiber",
+          "title": "Fiber access: ownership, permits and service"
+        },
+        {
+          "id": "connected:gov-015",
+          "title": "Institutional memory repository gap"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:library-ai-governed-intelligence",
+      "title": "Governed intelligence as regional infrastructure: AI literacy, evidence, human authority and practical advancement",
+      "url": "/v2/research/library-ai-governed-intelligence.html",
+      "edition": "2026-11-26",
+      "relation": "candidate-related-research",
+      "reason": "Library technology governance and value; separate fiscal question",
+      "issues": [
+        {
+          "id": "historical:REG-048",
+          "title": "PCCLD AI procurement, privacy, literacy outcomes and value-for-money review"
+        },
+        {
+          "id": "connected:case-library-ai",
+          "title": "Library AI: contracts, privacy, costs and useful outcomes"
+        },
+        {
+          "id": "connected:case-library-finance",
+          "title": "Library finance: audited records, services and facility use"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:regional-information-sovereignty",
+      "title": "Regional information sovereignty and resilience: measuring Pueblo's information supply chain",
+      "url": "/v2/research/regional-information-sovereignty.html",
+      "edition": "2026-11-27",
+      "relation": "candidate-related-research",
+      "reason": "Information supply chain and institutional memory",
+      "issues": [
+        {
+          "id": "historical:REG-037",
+          "title": "Cross-system storage integrity and artifact recovery"
+        },
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        },
+        {
+          "id": "connected:gov-015",
+          "title": "Institutional memory repository gap"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:rrr-answer-first-2026-11-28",
+      "title": "Rapid Response, Research & Rendering: answer-first civic knowledge infrastructure",
+      "url": "/v2/research/rrr-answer-first-2026-11-28.html",
+      "edition": "2026-11-28",
+      "relation": "candidate-related-research",
+      "reason": "Evidence access and response architecture",
+      "issues": [
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        },
+        {
+          "id": "historical:REG-054",
+          "title": "Q-Pueblo real-world mechanism transfer, portable-assurance convergence, continuity repair and field validation"
+        },
+        {
+          "id": "historical:REG-036",
+          "title": "CORA/public-records source-fill queue and custodian verification"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:pueblo-public-asset-accountability-2026-11-30",
+      "title": "The cost of public governance: Pueblo County, Pueblo West and Desert Hawk",
+      "url": "/v2/research/pueblo-public-asset-accountability-2026-11-30.html",
+      "edition": "2026-12-04",
+      "relation": "candidate-related-research",
+      "reason": "Desert Hawk public asset and intergovernmental finance",
+      "issues": [
+        {
+          "id": "historical:QRX-PWEST-003",
+          "title": "Desert Hawk joint ownership/loan/debt/service reconciliation"
+        },
+        {
+          "id": "connected:infr-007",
+          "title": "Desert Hawk irrigation capital need"
+        },
+        {
+          "id": "connected:env-008",
+          "title": "Desert Hawk irrigation/water use tradeoff"
+        },
+        {
+          "id": "connected:fisc-001",
+          "title": "County structural budget pressure"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:pueblo-economic-heritage-2026-11-30",
+      "title": "Pueblo economic heritage & public investment",
+      "url": "/v2/economic-heritage.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Industrial history, workforce and economic legacy",
+      "issues": [
+        {
+          "id": "historical:REG-043",
+          "title": "Pueblo workforce decline, economic capacity, and countywide job-growth funding architecture"
+        },
+        {
+          "id": "historical:REG-072",
+          "title": "Rocky Mountain Steel Mills / Orion ownership, long-rail mill, railroad customers, USW contract and industrial-transition outcomes"
+        },
+        {
+          "id": "connected:econ-013",
+          "title": "Festival/tourism event economic capture"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:public-records-access-2026-11-30",
+      "title": "What we know, what is missing, and where to find it",
+      "url": "/v2/records-access.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Public records and decision evidence",
+      "issues": [
+        {
+          "id": "historical:REG-036",
+          "title": "CORA/public-records source-fill queue and custodian verification"
+        },
+        {
+          "id": "connected:reg-036",
+          "title": "CORA/public-records source-fill queue and custodian verification"
+        },
+        {
+          "id": "connected:gov-010",
+          "title": "Public decision ledger absence"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:ecoasis-2026-11-30",
+      "title": "Ecoasis AgTech Park: agriculture, data centers and Pueblo’s future",
+      "url": "/v2/research/ecoasis-2026-11-30.html",
+      "edition": "2026-12-01",
+      "relation": "candidate-related-research",
+      "reason": "Data center/agricultural and resource questions; no project identity merge",
+      "issues": [
+        {
+          "id": "historical:REG-023",
+          "title": "Nuclear/SMR and large-load/data-center public-value gates"
+        },
+        {
+          "id": "connected:reg-023",
+          "title": "Nuclear/SMR and large-load/data-center public-value gates"
+        },
+        {
+          "id": "connected:env-006",
+          "title": "Agricultural water rights pressure"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:regional-resource-economy-2026-11-30",
+      "title": "Pueblo’s shared resources: data centers, development and regional income",
+      "url": "/v2/research/regional-resource-economy-2026-11-30.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Resource capacity, development and income",
+      "issues": [
+        {
+          "id": "historical:REG-021",
+          "title": "Southern Colorado water-yield, storage, and drought resilience"
+        },
+        {
+          "id": "historical:REG-023",
+          "title": "Nuclear/SMR and large-load/data-center public-value gates"
+        },
+        {
+          "id": "connected:env-006",
+          "title": "Agricultural water rights pressure"
+        },
+        {
+          "id": "connected:reg-022",
+          "title": "Comanche / Ray Nixon / workforce and tax-base transition"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:cccap-pueblo-2026-11-30",
+      "title": "Colorado child care funding reduction: Pueblo family stability and workforce",
+      "url": "/v2/research/cccap-pueblo-2026-11-30.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Child care funding and household workforce pathways",
+      "issues": [
+        {
+          "id": "connected:edu-006",
+          "title": "Early childhood education access"
+        },
+        {
+          "id": "connected:econ-008",
+          "title": "Workforce pipeline alignment"
+        },
+        {
+          "id": "connected:fund-006",
+          "title": "State budget deficit spillover"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:mycolorado-cybersecurity-2026-11-30",
+      "title": "myColorado cybersecurity incident: what Pueblo residents need to know",
+      "url": "/v2/research/mycolorado-cybersecurity-2026-11-30.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Technology service continuity and data governance; related only",
+      "issues": [
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        },
+        {
+          "id": "connected:gov-011",
+          "title": "Public dashboard continuity"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:pura-finance-2026-11-30",
+      "title": "PURA: urban renewal, public debt and the December 1 meeting",
+      "url": "/v2/research/pura-finance-2026-11-30.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Urban renewal fiscal governance",
+      "issues": [
+        {
+          "id": "historical:QRX-RTA-001",
+          "title": "City/PURA RTA principal and intergovernmental balance reconciliation"
+        },
+        {
+          "id": "historical:QRX-RTA-002",
+          "title": "PURA interest-payment/accrual reconciliation"
+        },
+        {
+          "id": "historical:REG-011",
+          "title": "Dillon Drive URA / RRA / TIF public-value ledger"
+        },
+        {
+          "id": "connected:spec-003",
+          "title": "Urban renewal governance transparency"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:pueblo-west-finance-october-2026",
+      "title": "Is Pueblo West spending within its budget?",
+      "url": "/v2/research/pueblo-west-finance-october-2026.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Pueblo West budget and enterprise obligations",
+      "issues": [
+        {
+          "id": "connected:spec-002",
+          "title": "Pueblo West 14 strategic priorities execution"
+        },
+        {
+          "id": "historical:REG-060",
+          "title": "Pueblo West roads IGA, Reverse IGA, 6C road-sales-tax accounting and MS4 responsibility"
+        },
+        {
+          "id": "historical:REG-061",
+          "title": "Pueblo West water/wastewater enterprise reserves, rates, tap limits and $200M-plus infrastructure planning"
+        },
+        {
+          "id": "historical:QRX-PWEST-003",
+          "title": "Desert Hawk joint ownership/loan/debt/service reconciliation"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:regional-fiscal-2026-11-30",
+      "title": "Pueblo at a financial crossroads: what we own, what we owe, how we got here, and how we recover as a region",
+      "url": "/v2/research/regional-fiscal-2026-11-30.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Regional public finance and cost shifting",
+      "issues": [
+        {
+          "id": "connected:fisc-001",
+          "title": "County structural budget pressure"
+        },
+        {
+          "id": "connected:fisc-002",
+          "title": "City 2026 budget shortfall pressure"
+        },
+        {
+          "id": "connected:gov-009",
+          "title": "Cross-entity cost shifting"
+        },
+        {
+          "id": "historical:REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "historical:QRX-COUNTY-1A-001",
+          "title": "County 1A capital program + COP debt lifecycle"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:technology-independence-2026-11-30",
+      "title": "Who controls Pueblo’s technology?",
+      "url": "/v2/research/technology-independence-2026-11-30.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Technology ownership and continuity",
+      "issues": [
+        {
+          "id": "connected:case-fiber",
+          "title": "Fiber access: ownership, permits and service"
+        },
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        },
+        {
+          "id": "connected:gov-015",
+          "title": "Institutional memory repository gap"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:sap-pueblo-2026-11-30",
+      "title": "SAP in Pueblo and Colorado: who uses it, and what happens when it changes?",
+      "url": "/v2/research/sap-pueblo-2026-11-30.html",
+      "edition": "2026-11-30",
+      "relation": "candidate-related-research",
+      "reason": "Enterprise software transition and knowledge continuity; related only",
+      "issues": [
+        {
+          "id": "connected:gov-015",
+          "title": "Institutional memory repository gap"
+        },
+        {
+          "id": "connected:work-011",
+          "title": "Leadership turnover and institutional memory decay"
+        },
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:data-centers-2026-11-30",
+      "title": "Pueblo at the Crossroads: Data Centers, Industrial Transition and Public Value",
+      "url": "/v2/research/data-centers-2026-11-30.html",
+      "edition": "2026-12-01",
+      "relation": "candidate-related-research",
+      "reason": "Large loads and industrial transition",
+      "issues": [
+        {
+          "id": "historical:REG-023",
+          "title": "Nuclear/SMR and large-load/data-center public-value gates"
+        },
+        {
+          "id": "connected:reg-023",
+          "title": "Nuclear/SMR and large-load/data-center public-value gates"
+        },
+        {
+          "id": "historical:REG-022",
+          "title": "Comanche / Ray Nixon / workforce and tax-base transition"
+        },
+        {
+          "id": "connected:env-013",
+          "title": "Peak demand management"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:regional-drones-2026-12-01",
+      "title": "Drones across Pueblo County: public value, costs, careers and rights",
+      "url": "/v2/research/regional-drones-2026-12-01.html",
+      "edition": "2026-12-01",
+      "relation": "candidate-related-research",
+      "reason": "Public technology and governance; drones and ALPR are distinct technologies",
+      "issues": [
+        {
+          "id": "historical:REG-047",
+          "title": "Pueblo ALPR/RTCC inventory, vendor, privacy, sharing and outcome governance"
+        },
+        {
+          "id": "connected:safe-001",
+          "title": "Police response time variability"
+        },
+        {
+          "id": "connected:gov-008",
+          "title": "Intergovernmental agreement inventory"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:regional-service-continuity-2026-12-01",
+      "title": "Pueblo regional service continuity: from household needs to system resilience",
+      "url": "/v2/research/regional-service-continuity-2026-12-01.html",
+      "edition": "2026-12-01",
+      "relation": "candidate-related-research",
+      "reason": "Household-to-system service dependencies",
+      "issues": [
+        {
+          "id": "historical:REG-032",
+          "title": "Regional shock continuity and threat-mapping system"
+        },
+        {
+          "id": "connected:reg-032",
+          "title": "Regional shock continuity and threat-mapping system"
+        },
+        {
+          "id": "connected:gov-009",
+          "title": "Cross-entity cost shifting"
+        },
+        {
+          "id": "connected:heal-006",
+          "title": "Regional health system coordination"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:pediatric-medicaid-continuity-2026-12-01",
+      "title": "Children, disability services and Medicaid: what Pueblo families need to know",
+      "url": "/v2/research/pediatric-medicaid-continuity-2026-12-01.html",
+      "edition": "2026-12-01",
+      "relation": "candidate-related-research",
+      "reason": "Pediatric care and disability access funding",
+      "issues": [
+        {
+          "id": "connected:edu-011",
+          "title": "Medicaid claiming for school-based services"
+        },
+        {
+          "id": "connected:edu-012",
+          "title": "Special education funding gaps"
+        },
+        {
+          "id": "connected:heal-008",
+          "title": "Medicaid flexibility / enhanced claiming audit"
+        },
+        {
+          "id": "connected:heal-009",
+          "title": "Senior and disability services integration"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:regional-resilience-2026-12-01",
+      "title": "Regional resilience and regeneration: Pueblo's six connected programs",
+      "url": "/v2/research/regional-resilience-2026-12-01.html",
+      "edition": "2026-12-01",
+      "relation": "candidate-related-research",
+      "reason": "Regional shocks and recovery",
+      "issues": [
+        {
+          "id": "historical:REG-032",
+          "title": "Regional shock continuity and threat-mapping system"
+        },
+        {
+          "id": "historical:REG-067",
+          "title": "Aspen Acres / Gold Mountain post-fire watershed protection, EWP cost share, flood risk and long-term recovery"
+        },
+        {
+          "id": "connected:env-015",
+          "title": "Climate adaptation planning"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:universal-ai-safety-2026-12-03",
+      "title": "AI safety for every person: living with intelligence without surrendering human agency",
+      "url": "/v2/research/universal-ai-safety-2026-12-03.html",
+      "edition": "2026-12-03",
+      "relation": "candidate-related-research",
+      "reason": "AI safety and agency; related only",
+      "issues": [
+        {
+          "id": "historical:REG-031",
+          "title": "AI-laundered civic claims and summary contamination"
+        },
+        {
+          "id": "historical:REG-038",
+          "title": "Q10 Pueblo architecture, tests, production, and official-use gates"
+        },
+        {
+          "id": "connected:reg-031",
+          "title": "AI-laundered civic claims and summary contamination"
+        },
+        {
+          "id": "connected:case-library-ai",
+          "title": "Library AI: contracts, privacy, costs and useful outcomes"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:pueblo-living-heritage-2026-12-03",
+      "title": "Pueblo living heritage and historical atlas",
+      "url": "/v2/research/pueblo-living-heritage-2026-12-03.html",
+      "edition": "2026-12-03",
+      "relation": "candidate-related-research",
+      "reason": "Cultural heritage, museums and public value",
+      "issues": [
+        {
+          "id": "historical:REG-009",
+          "title": "Leonardo da Vinci Museum / ED2602 public-finance, governance, related-party, tourism, and post-denial project exposure"
+        },
+        {
+          "id": "historical:REG-053",
+          "title": "Pueblo D60 proclamation, heritage-recognition and ceremonial-governance record"
+        },
+        {
+          "id": "connected:econ-013",
+          "title": "Festival/tourism event economic capture"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:advance-pueblo-2026-12-03",
+      "title": "Advance Pueblo: who develops Pueblo, who pays, and what residents receive",
+      "url": "/v2/research/advance-pueblo-2026-12-03.html",
+      "edition": "2026-12-04",
+      "relation": "candidate-related-research",
+      "reason": "Advance Pueblo and development authority",
+      "issues": [
+        {
+          "id": "historical:REG-005",
+          "title": "Advance Pueblo authority, legal form, budget, and role"
+        },
+        {
+          "id": "connected:reg-005",
+          "title": "Advance Pueblo authority, legal form, budget, and role"
+        },
+        {
+          "id": "historical:REG-041",
+          "title": "Economic-development institutional fragmentation, authority, and attribution matrix"
+        },
+        {
+          "id": "connected:econ-003",
+          "title": "Half-cent economic development governance transition"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:county-fiscal-workforce-2026-12-04",
+      "title": "Pueblo County: debt, layoffs and public safety — how do we recover?",
+      "url": "/v2/research/county-fiscal-workforce-2026-12-04.html",
+      "edition": "2026-12-04",
+      "relation": "candidate-related-research",
+      "reason": "County workforce, debt and safety",
+      "issues": [
+        {
+          "id": "historical:REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "connected:fisc-001",
+          "title": "County structural budget pressure"
+        },
+        {
+          "id": "connected:work-002",
+          "title": "County hiring freeze pressure"
+        },
+        {
+          "id": "connected:fisc-005",
+          "title": "Overtime as hidden workforce system"
+        },
+        {
+          "id": "connected:safe-006",
+          "title": "Jail lifecycle cost visibility"
+        },
+        {
+          "id": "historical:QRX-REG-069-02",
+          "title": "Pueblo County fiscal/organizational state: Hiring, vacancies, HR consolidation and service capacity"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:black-hills-energy-2026-12-04",
+      "title": "Black Hills electricity rates and Pueblo’s energy future",
+      "url": "/v2/research/black-hills-energy-2026-12-04.html",
+      "edition": "2026-12-04",
+      "relation": "candidate-related-research",
+      "reason": "Energy rates and affordability",
+      "issues": [
+        {
+          "id": "historical:REG-064",
+          "title": "Black Hills electric/gas rates, Clean Energy Plan, battery/solar recovery, merger and Pueblo ratepayer exposure"
+        },
+        {
+          "id": "historical:QRX-REG-064-01",
+          "title": "Black Hills utility proceedings: 2026 electric base-rate case and proposed bill impacts"
+        },
+        {
+          "id": "connected:hous-001",
+          "title": "Utility rate pressure"
+        },
+        {
+          "id": "connected:env-013",
+          "title": "Peak demand management"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:dignity-after-death-2026-12-04",
+      "title": "Dignity After Death: Colorado death-care accountability",
+      "url": "/v2/research/dignity-after-death-2026-12-04.html",
+      "edition": "2026-12-04",
+      "relation": "candidate-related-research",
+      "reason": "Death-care accountability and coroner handoffs; separate legal scopes",
+      "issues": [
+        {
+          "id": "historical:REG-070",
+          "title": "Pueblo County Coroner independence, funding, office capacity, election transition and political-claim integrity"
+        },
+        {
+          "id": "historical:QRX-REG-070-04",
+          "title": "Pueblo County Coroner governance: Service quality, family/public-health/justice handoffs"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    },
+    {
+      "paperId": "paper:county-money-ledger-2026-12-05",
+      "title": "Where did Pueblo County's money go, and what are we still paying for?",
+      "url": "/v2/research/county-money-ledger-2026-12-05.html",
+      "edition": "2026-12-05",
+      "relation": "candidate-related-research",
+      "reason": "County money and asset obligations",
+      "issues": [
+        {
+          "id": "historical:REG-069",
+          "title": "Pueblo County fiscal strategy, 2026 amendments, staffing/HR consolidation, CAO governance and 2027 budget pressure"
+        },
+        {
+          "id": "historical:QRX-COUNTY-1A-001",
+          "title": "County 1A capital program + COP debt lifecycle"
+        },
+        {
+          "id": "connected:fisc-001",
+          "title": "County structural budget pressure"
+        },
+        {
+          "id": "connected:infr-015",
+          "title": "Asset inventory completeness"
+        },
+        {
+          "id": "connected:reg-034",
+          "title": "Public facilities: asset identity and financial dependencies"
+        }
+      ],
+      "state": "scope-and-source-review-needed"
+    }
+  ]
+}
