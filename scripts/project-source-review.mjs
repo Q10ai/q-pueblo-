@@ -475,6 +475,161 @@ const sourceAccessFollowupReviews={
 };
 Object.assign(nextReviews,nextHistoryReviews,natureLaborReviews,culturalReviews,civicLearningReviews,householdLearningReviews);
 Object.assign(nextReviews,sourceAccessFollowupReviews);
+const coloradoFinalRuleReviews={
+  "paper:living-ai": {
+    "finding": "Colorado’s two AI laws have January 1, 2027 statutory effective dates. The permanent implementing rules, 4 CCR 904-6, were adopted November 19 and filed December 9, published December 25, and become effective January 14, 2027, according to the official Secretary of State docket. The Attorney General announced a separate three-month ADMT enforcement pause; neither the pause nor the rule date changes the statutory effective dates.",
+    "review": "The enacted ADMT law concerns covered technology that materially influences consequential decisions and provides notice, data-correction and meaningful human-review rights in specified circumstances. The chatbot law sets separate duties for covered operators. The Attorney General’s December 11 letter identifies ambiguity in the laws’ scope for government entities and public schools and requests legislative clarification. Do not present that letter as a final adjudication, extend the ADMT enforcement pause to the chatbot law, or infer that a local agency or tool is covered. The eDocket distinguishes adoption, publication, and effectiveness.",
+    "options": "For businesses, schools, nonprofits and public-service organizations, identify whether a tool materially influences decisions, who has authority and which rules apply. Trace the official law and effective date, seek qualified legal advice, and preserve a real person’s correction and appeal route. A Q Pueblo research tool does not determine eligibility or rights.",
+    "limits": "December 28, 2026 MST: directly reviewed the Attorney General’s rulemaking page, December 11 letter (three pages), final rule title and applicability/effective-date sections, Secretary of State eDocket and Legislature’s enacted summaries. Underlying individual applicability, enforcement outcomes and amendments after these records are not established. This is dated public legal information, not legal advice or a Q Pueblo compliance determination.",
+    "sources": [
+      {
+        "title": "Colorado Attorney General — rulemaking, final rules filing and source timeline",
+        "url": "https://coag.gov/ai/"
+      },
+      {
+        "title": "Colorado Secretary of State — permanent rule 4 CCR 904-6, docket 2026-00360",
+        "url": "https://www.coloradosos.gov/CCR/eDocketDetails.do?trackingNum=2026-00360"
+      },
+      {
+        "title": "Attorney General — December 11 cover letter on implementation, government scope and enforcement",
+        "url": "https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf"
+      },
+      {
+        "title": "Colorado Department of Law — final rules as filed",
+        "url": "https://coag.gov/app/uploads/2026/12/AdoptedRules02026-00360.pdf"
+      },
+      {
+        "title": "Colorado General Assembly — SB26-189 enacted bill summary and signed act",
+        "url": "https://leg.colorado.gov/bills/SB26-189"
+      },
+      {
+        "title": "Colorado General Assembly — HB26-1263 enacted bill summary and signed act",
+        "url": "https://leg.colorado.gov/bills/HB26-1263"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:living-year-end-ai",
+        "title": "AI governance — year-end edition"
+      }
+    ]
+  },
+  "paper:living-year-end-ai": {
+    "finding": "Colorado’s two AI laws have January 1, 2027 statutory effective dates. The permanent implementing rules, 4 CCR 904-6, were adopted November 19 and filed December 9, published December 25, and become effective January 14, 2027, according to the official Secretary of State docket. The Attorney General announced a separate three-month ADMT enforcement pause; neither the pause nor the rule date changes the statutory effective dates.",
+    "review": "The enacted ADMT law concerns covered technology that materially influences consequential decisions and provides notice, data-correction and meaningful human-review rights in specified circumstances. The chatbot law sets separate duties for covered operators. The Attorney General’s December 11 letter identifies ambiguity in the laws’ scope for government entities and public schools and requests legislative clarification. Do not present that letter as a final adjudication, extend the ADMT enforcement pause to the chatbot law, or infer that a local agency or tool is covered. The eDocket distinguishes adoption, publication, and effectiveness.",
+    "options": "For January planning, record January 1 statutory date and January 14 rule effective date separately. Consult the Secretary of State docket and Attorney General letter; review provider roles and actual decisions rather than assuming Q Pueblo or every local AI use falls within the law. Use human review and authorized institutional channels for specific rights questions.",
+    "limits": "December 28, 2026 MST: directly reviewed the Attorney General’s rulemaking page, December 11 letter (three pages), final rule title and applicability/effective-date sections, Secretary of State eDocket and Legislature’s enacted summaries. Underlying individual applicability, enforcement outcomes and amendments after these records are not established. This is dated public legal information, not legal advice or a Q Pueblo compliance determination.",
+    "sources": [
+      {
+        "title": "Colorado Attorney General — rulemaking, final rules filing and source timeline",
+        "url": "https://coag.gov/ai/"
+      },
+      {
+        "title": "Colorado Secretary of State — permanent rule 4 CCR 904-6, docket 2026-00360",
+        "url": "https://www.coloradosos.gov/CCR/eDocketDetails.do?trackingNum=2026-00360"
+      },
+      {
+        "title": "Attorney General — December 11 cover letter on implementation, government scope and enforcement",
+        "url": "https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf"
+      },
+      {
+        "title": "Colorado Department of Law — final rules as filed",
+        "url": "https://coag.gov/app/uploads/2026/12/AdoptedRules02026-00360.pdf"
+      },
+      {
+        "title": "Colorado General Assembly — SB26-189 enacted bill summary and signed act",
+        "url": "https://leg.colorado.gov/bills/SB26-189"
+      },
+      {
+        "title": "Colorado General Assembly — HB26-1263 enacted bill summary and signed act",
+        "url": "https://leg.colorado.gov/bills/HB26-1263"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:living-transition-2027",
+        "title": "Pueblo 2027 transition and decision calendar"
+      }
+    ]
+  },
+  "paper:living-transition-2027": {
+    "finding": "Colorado’s two AI laws have January 1, 2027 statutory effective dates. The permanent implementing rules, 4 CCR 904-6, were adopted November 19 and filed December 9, published December 25, and become effective January 14, 2027, according to the official Secretary of State docket. The Attorney General announced a separate three-month ADMT enforcement pause; neither the pause nor the rule date changes the statutory effective dates.",
+    "review": "The enacted ADMT law concerns covered technology that materially influences consequential decisions and provides notice, data-correction and meaningful human-review rights in specified circumstances. The chatbot law sets separate duties for covered operators. The Attorney General’s December 11 letter identifies ambiguity in the laws’ scope for government entities and public schools and requests legislative clarification. Do not present that letter as a final adjudication, extend the ADMT enforcement pause to the chatbot law, or infer that a local agency or tool is covered. The eDocket distinguishes adoption, publication, and effectiveness.",
+    "options": "For your January calendar, mark January 1 for the laws and January 14 for the final rules. The Attorney General announced a three-month pause in ADMT enforcement after the rule date; do not treat this as a waiver of duties or a chatbot-law extension. Follow the official docket for amendments and use qualified advice for your situation.",
+    "limits": "December 28, 2026 MST: directly reviewed the Attorney General’s rulemaking page, December 11 letter (three pages), final rule title and applicability/effective-date sections, Secretary of State eDocket and Legislature’s enacted summaries. Underlying individual applicability, enforcement outcomes and amendments after these records are not established. This is dated public legal information, not legal advice or a Q Pueblo compliance determination.",
+    "sources": [
+      {
+        "title": "Colorado Attorney General — rulemaking, final rules filing and source timeline",
+        "url": "https://coag.gov/ai/"
+      },
+      {
+        "title": "Colorado Secretary of State — permanent rule 4 CCR 904-6, docket 2026-00360",
+        "url": "https://www.coloradosos.gov/CCR/eDocketDetails.do?trackingNum=2026-00360"
+      },
+      {
+        "title": "Attorney General — December 11 cover letter on implementation, government scope and enforcement",
+        "url": "https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf"
+      },
+      {
+        "title": "Colorado Department of Law — final rules as filed",
+        "url": "https://coag.gov/app/uploads/2026/12/AdoptedRules02026-00360.pdf"
+      },
+      {
+        "title": "Colorado General Assembly — SB26-189 enacted bill summary and signed act",
+        "url": "https://leg.colorado.gov/bills/SB26-189"
+      },
+      {
+        "title": "Colorado General Assembly — HB26-1263 enacted bill summary and signed act",
+        "url": "https://leg.colorado.gov/bills/HB26-1263"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:living-extra-ai-world",
+        "title": "AI and Our World"
+      }
+    ]
+  },
+  "paper:living-extra-ai-world": {
+    "finding": "Colorado’s two AI laws have January 1, 2027 statutory effective dates. The permanent implementing rules, 4 CCR 904-6, were adopted November 19 and filed December 9, published December 25, and become effective January 14, 2027, according to the official Secretary of State docket. The Attorney General announced a separate three-month ADMT enforcement pause; neither the pause nor the rule date changes the statutory effective dates.",
+    "review": "The enacted ADMT law concerns covered technology that materially influences consequential decisions and provides notice, data-correction and meaningful human-review rights in specified circumstances. The chatbot law sets separate duties for covered operators. The Attorney General’s December 11 letter identifies ambiguity in the laws’ scope for government entities and public schools and requests legislative clarification. Do not present that letter as a final adjudication, extend the ADMT enforcement pause to the chatbot law, or infer that a local agency or tool is covered. The eDocket distinguishes adoption, publication, and effectiveness.",
+    "options": "If a decision affects you, ask the organization which system and information were used and how to correct an error or request a person’s review when applicable. Check current law and the responsible authority; for legal advice contact a qualified professional. Do not submit private records to a public AI or assume every service is covered.",
+    "limits": "December 28, 2026 MST: directly reviewed the Attorney General’s rulemaking page, December 11 letter (three pages), final rule title and applicability/effective-date sections, Secretary of State eDocket and Legislature’s enacted summaries. Underlying individual applicability, enforcement outcomes and amendments after these records are not established. This is dated public legal information, not legal advice or a Q Pueblo compliance determination.",
+    "sources": [
+      {
+        "title": "Colorado Attorney General — rulemaking, final rules filing and source timeline",
+        "url": "https://coag.gov/ai/"
+      },
+      {
+        "title": "Colorado Secretary of State — permanent rule 4 CCR 904-6, docket 2026-00360",
+        "url": "https://www.coloradosos.gov/CCR/eDocketDetails.do?trackingNum=2026-00360"
+      },
+      {
+        "title": "Attorney General — December 11 cover letter on implementation, government scope and enforcement",
+        "url": "https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf"
+      },
+      {
+        "title": "Colorado Department of Law — final rules as filed",
+        "url": "https://coag.gov/app/uploads/2026/12/AdoptedRules02026-00360.pdf"
+      },
+      {
+        "title": "Colorado General Assembly — SB26-189 enacted bill summary and signed act",
+        "url": "https://leg.colorado.gov/bills/SB26-189"
+      },
+      {
+        "title": "Colorado General Assembly — HB26-1263 enacted bill summary and signed act",
+        "url": "https://leg.colorado.gov/bills/HB26-1263"
+      }
+    ],
+    "related": [
+      {
+        "id": "paper:living-ai",
+        "title": "Pueblo AI-era readiness"
+      }
+    ]
+  }
+};
+Object.assign(nextReviews,coloradoFinalRuleReviews);
 Object.assign(sourceReviews,nextReviews);
 export function applySourceReview(record){
  const change=sourceReviews[record.id]; if(!change)return record;
