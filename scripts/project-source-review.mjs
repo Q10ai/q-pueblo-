@@ -630,13 +630,91 @@ const coloradoFinalRuleReviews={
   }
 };
 Object.assign(nextReviews,coloradoFinalRuleReviews);
+export const eia861Replay={
+  "year": 2025,
+  "sourceDate": "2026-10-07",
+  "sourceUrl": "https://www.eia.gov/electricity/data/eia861/zip/f8612025.zip",
+  "zipSha256": "f59f6c732bf685fe0a1591b32227f5ce572dc0dfd26bb5caaeed128ac4e3a396",
+  "workbook": "Sales_Ult_Cust_2025.xlsx",
+  "workbookSha256": "5fe5008899ce4eca1a27f25033edf3b783aca172eecfd15311bea47b9c82b125",
+  "sheet": "States",
+  "units": "Revenue thousand USD; sales MWh; price cents/kWh = 100 × revenue / sales",
+  "coNumericRows": 52,
+  "coResidentialNonreportingRows": 4,
+  "stateAdjustmentRows": 4,
+  "stateRevenueThousands": 3224703.7,
+  "stateSalesMWh": 20548681,
+  "rows": [
+    {
+      "row": 1678,
+      "id": 56146,
+      "name": "Black Hills Colorado Electric, LLC",
+      "revenueThousands": 111320.4,
+      "salesMWh": 594925
+    },
+    {
+      "row": 1063,
+      "id": 15466,
+      "name": "Public Service Co of Colorado",
+      "revenueThousands": 1538483.8,
+      "salesMWh": 9674324
+    },
+    {
+      "row": 1130,
+      "id": 16616,
+      "name": "San Isabel Electric Assn, Inc",
+      "revenueThousands": 33267,
+      "salesMWh": 176435
+    },
+    {
+      "row": 240,
+      "id": 3989,
+      "name": "City of Colorado Springs - (CO)",
+      "revenueThousands": 245338,
+      "salesMWh": 1589679
+    }
+  ],
+  "scope": "CO bundled observed rows, statewide incl adjustments. Historical aggregate only, no individual tariff or final proceeding decision."
+};
+nextReviews['paper:black-hills-energy-2026-12-04']={
+  "date": "2026-12-29",
+  "finding": "The 2025 EIA-861 final utility workbook independently reproduces Black Hills Colorado Electric’s average residential revenue at 18.71 cents/kWh versus 15.69 cents statewide. These are historical aggregate prices across service areas, not the price on your bill or an approved rate increase.",
+  "review": "The original October 7, 2026 EIA-861 final file, Sales_Ult_Cust_2025.xlsx, States sheet, row 1678, identifies utility 56146 and Colorado bundled observed residential revenue of $111,320,400 and sales of 594,925 MWh. Because the workbook reports revenue in thousands of dollars and sales in MWh, cents/kWh equals 100 × revenue (thousand USD) ÷ sales (MWh). Black Hills is 18.71167; Colorado total across 52 numeric rows including four published adjustments is 15.69300 (four residential-nonreporting rows are retained separately). From unrounded values this is about 19.24% higher, and a 600-kWh comparison would be $18.11, not an actual bill. Rounded figure comparison in the original edition gives 19.25%/$18.12. Other Colorado utility-wide observed averages in the same source are Public Service Co of Colorado 15.90, San Isabel 18.86 and Colorado Springs Utilities 15.43 cents/kWh. Different service areas, rate structures and usage prevent treating these as interchangeable household quotes.",
+  "options": "Compare your own bill and filed tariff rather than switching providers on aggregate averages. For public comments, check PUC proceeding 26AL-0232E. The January 19 hearing was scheduled for 5–7 p.m.; check the regulator before joining. If billing is an immediate problem, ask your utility about payment options and use local utility assistance. A rate-case comment is not an assistance application.",
+  "limits": "December 29 source review: primary 2025 final EIA-861 workbook and Colorado state aggregate retrieved, utility rows and unit arithmetic reproduced. This resolves the prior raw workbook reconciliation only; not a finding of overcharging, prudence, tariff legality, current household bills, proposed rate approval, consumer switching entitlement or final docket result. Other earlier evidence gaps remain open.",
+  "sources": [
+    {
+      "title": "EIA — 2025 final annual utility survey and source workbook",
+      "url": "https://www.eia.gov/electricity/data/eia861/"
+    },
+    {
+      "title": "EIA — Colorado 2025 statewide average revenue per kWh",
+      "url": "https://www.eia.gov/electricity/Annual/secrev-map.php"
+    },
+    {
+      "title": "2025 final EIA-861 ZIP, Sales_Ult_Cust_2025.xlsx, States sheet",
+      "url": "https://www.eia.gov/electricity/data/eia861/zip/f8612025.zip"
+    },
+    {
+      "title": "Colorado PUC — electric rate cases",
+      "url": "https://puc.colorado.gov/electric-rate-cases"
+    }
+  ],
+  "related": [
+    {
+      "id": "paper:living-energy-rates",
+      "title": "Pueblo energy rates and household utility costs"
+    }
+  ]
+};
 Object.assign(sourceReviews,nextReviews);
 export function applySourceReview(record){
  const change=sourceReviews[record.id]; if(!change)return record;
  const originalText=record.text,originalAbstract=record.abstract;
+ const reviewDate=change.date||sourceReviewDate;
  const reviewedFirst=Object.hasOwn(nextReviews,record.id)||['paper:living-nonprofit','paper:canonical-csac-2027'].includes(record.id);
  const originalSources=record.sources||[];
  const seen=new Set();const refs=(reviewedFirst?[...change.sources,...originalSources]:[...originalSources,...change.sources]).filter(s=>!seen.has(s.url)&&seen.add(s.url));
- const amendment=['DATED SOURCE REVIEW — '+sourceReviewDate,'What we found\n'+change.finding,'Why it matters and how it works\n'+change.review,'What you can do and alternatives\n'+change.options,'Evidence limits\n'+change.limits,'Reviewed and original references\n'+change.sources.map(s=>s.title+' — '+s.url).join('\n'),'Related indexed research\n'+change.related.map(s=>s.title+' ('+s.id+')').join('\n')].join('\n\n');
- return {...record,abstract:change.finding,text:originalText+'\n\n'+amendment+'\n',sources:refs,...(reviewedFirst?{originalSources}:{}),originalAbstract,originalTextSha256:sha(originalText),sourceReviewDate,sourceReviewLimits:change.limits,readerOptions:change.options,relatedResearch:change.related};
+ const amendment=['DATED SOURCE REVIEW — '+reviewDate,'What we found\n'+change.finding,'Why it matters and how it works\n'+change.review,'What you can do and alternatives\n'+change.options,'Evidence limits\n'+change.limits,'Reviewed and original references\n'+change.sources.map(s=>s.title+' — '+s.url).join('\n'),'Related indexed research\n'+change.related.map(s=>s.title+' ('+s.id+')').join('\n')].join('\n\n');
+ return {...record,abstract:change.finding,text:originalText+'\n\n'+amendment+'\n',sources:refs,...(reviewedFirst?{originalSources}:{}),originalAbstract,originalTextSha256:sha(originalText),sourceReviewDate:reviewDate,sourceReviewLimits:change.limits,readerOptions:change.options,relatedResearch:change.related};
 }
