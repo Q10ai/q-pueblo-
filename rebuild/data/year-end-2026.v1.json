@@ -328,6 +328,17 @@
       "related": "https://pueblocounty.gov/clerk-and-recorder/clerk-and-recorder-home"
     },
     {
+      "id": "county-new-year-office-hours",
+      "title": "County offices close at noon December 31 and on New Year’s Day",
+      "status": "Official county holiday notice",
+      "reviewed": "2026-12-29",
+      "summary": "Pueblo County government offices close at noon on Thursday, December 31, 2026, and are closed Friday, January 1, 2027. Plan ordinary in-person county business before the closure.",
+      "detail": "The county notice does not establish city, court, hospital, emergency, or independent provider schedules. For benefits and housing or weatherization inquiries, the County DHS contact center lists 719-583-6160 during its regular weekday hours, closed on holidays. Confirm availability directly; for immediate danger call 911. The Clerk’s separate January 20 training closure remains listed under its own official notice.",
+      "source": "https://www.pueblocounty.gov/treasurers-department/contact-pueblo-county-treasurer",
+      "sourceLabel": "County New Year holiday closure notice",
+      "related": "https://www.pueblocounty.gov/human-services-department/dhs-office-locations-and-contact-information"
+    },
+    {
       "id": "city-budget",
       "title": "City Council approved its 2027 budget 5–2",
       "status": "Council motion passed November 23; final signed schedules still to verify",
