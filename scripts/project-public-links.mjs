@@ -42,3 +42,26 @@ export function projectPublicLinks({routes,read,write}){
  write('v2/public-link-audit.v1.json',JSON.stringify(receipt,null,2)+'\n');
  console.log('QLINK '+JSON.stringify(totals));return receipt;
 }
+
+
+// Correct exact reader-facing links rather than replacing original research records.
+// Run after all page generation and migrations. Stable originals remain in source data.
+const encode=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+export function projectReviewedFallbacks({routes,read,write}){
+ const records=[],seen=new Map();
+ for(const route of routes){
+  const original=read(route);
+  const html=original.replace(/<a\b[^>]*\bhref\s*=\s*(["'])([^"'<>]+)\1[^>]*>[\s\S]*?<\/a>/gi,(whole,quote,raw)=>{
+   const href=decode(raw),start=whole.slice(0,whole.indexOf('>')+1),label=decode(whole.slice(start.length,-4).replace(/<[^>]*>/g,'')).trim();
+   const f=policy.reviewedFallback(href,label);if(!f)return whole;
+   assert.notEqual(policy.classify(f.url).status,'block','Reviewed fallback disallowed');
+   const attrs=start.replace(/\bhref\s*=\s*(["'])([^"'<>]+)\1/i,'href="'+encode(f.url)+'"').replace(/\s+(?:title|aria-label|rel|referrerpolicy)=["'][^"']*["']/gi,'').replace(/>$/,' rel="noopener noreferrer" referrerpolicy="no-referrer" data-qp-link-state="reviewed-fallback" data-qp-original-source="'+encode(href)+'" data-qp-original-label="'+encode(label)+'" title="'+encode(f.reason+' Checked '+f.date+'. Original citation retained.')+'">');
+   records.push({route,original:href,alternative:f.url,date:f.date,reason:f.reason});seen.set(href,(seen.get(href)||0)+1);
+   return attrs+encode(f.label+' (original link unavailable)')+'</a>';
+  });
+  if(html!==original)write(route,html);
+ }
+ const receipt={schema:'qp.reviewed-external-source-fallbacks.v1',status:'REVIEWED_ALTERNATIVES_NOT_ORIGINAL_DOCUMENTS',links:records.length,distinctOriginals:seen.size,counts:Object.fromEntries(seen),records,limits:'Exact listed destinations reviewed December 28 only. Alternate current route does not substantiate historical claim. Original URLs and research data retained. No blanket source availability or current legal opinion.'};
+ write('v2/reviewed-external-source-fallbacks.v1.json',JSON.stringify(receipt,null,2)+'\n');
+ return receipt;
+}
