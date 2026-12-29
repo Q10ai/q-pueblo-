@@ -192,7 +192,17 @@ try{
    const visible=await current.innerText();assert(visible.includes(paper.abstract));assert(visible.includes(paper.readerOptions));assert(visible.includes(paper.sourceReviewLimits));
    assert(visible.includes(paper.sourceReviewDate));assert(visible.includes(paper.edition));
    const direct=await current.locator('.qp-direct-source-links a').evaluateAll(xs=>xs.map(a=>a.href));
-   assert.deepEqual(direct,paper.sources.map(s=>new URL(s.url,base).href));
+   // Preserve historical cross-project locators in the source ledger without activating
+   // unapproved Big Q routes on the public Ask surface (existing QLink policy).
+   const withheld=id==='paper:living-case-wastewater'?new Set([
+    'https://q10asi.com/projects/q-pueblo/issues/case-wastewater/#main',
+    'https://q10asi.com/projects/q-pueblo/entities/ent-1d07f2b59d68/',
+    'https://q10asi.com/projects/q-pueblo/entities/ent-2bf079571fbe/',
+    'https://q10asi.com/projects/q-pueblo/entities/ent-9ffdc1de3253/',
+    'https://q10asi.com/projects/q-pueblo/entities/ent-c88e6d5dc564/'
+   ]):new Set();
+   for(const historical of withheld){assert(paper.originalSources.some(s=>s.url===historical),'Original source retained: '+historical);assert(paper.sources.some(s=>s.url===historical),'Ledger source retained: '+historical);assert(!direct.includes(historical),'Unapproved cross-project link remains withheld: '+historical);}
+   assert.deepEqual(direct,paper.sources.filter(s=>!withheld.has(s.url)).map(s=>new URL(s.url,base).href),'All allowed original and reviewed sources visible in exact order');
    for(const r of paper.relatedResearch){const target=recovered.papers.find(x=>x.id===r.id)||authored.papers.find(x=>x.id===r.id)||aspen.papers.find(x=>x.id===r.id);if(target)assert.equal(await current.locator('.qp-direct-related a[href="'+target.url+'"]').count(),1);}
    assert.equal(await page.locator('#ask-kos-results .qp-technical-answer').evaluate(d=>d.open),false);
    const report=page.getByRole('link',{name:'Read or download the Qified report for this answer',exact:true});assert(await report.isVisible());await report.click();
