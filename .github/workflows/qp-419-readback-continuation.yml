@@ -1,0 +1,47 @@
+name: Q Pueblo PR419 exact production readback continuation
+on:
+  pull_request:
+    paths: ['.github/workflows/qp-419-readback-continuation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4f9a8af204980f4bc9a3452405f4abfd2320fa30
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Retrieve the same approved release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: qpueblo-approved-v2-static
+          run-id: 52625632127
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/qp-approved
+      - name: Verify exact current production artifact without deploying
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if node scripts/verify-publication.mjs --base https://qpueblo.pages.dev --root "$RUNNER_TEMP/qp-approved" --sha 4f9a8af204980f4bc9a3452405f4abfd2320fa30; then exit 0; fi
+            [[ "$attempt" -lt 3 ]] || exit 1
+            sleep 12
+          done
+      - name: Verify KOS cannot publish
+        shell: bash
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://qpueblo.pages.dev/api/kos/discover",{headers:{"Cache-Control":"no-cache"}}); assert.equal(r.status,200); const p=await r.json(); assert.equal(p.schema,"qp.kos.public-discovery-status.v1"); assert.equal(p.publicPublication,false);'
+          node --input-type=module -e 'import assert from "node:assert/strict"; const r=await fetch("https://qpueblo.pages.dev/api/kos/paper",{headers:{"Cache-Control":"no-cache"}}); assert.equal(r.status,200); const p=await r.json(); assert.equal(p.schema,"qp.kos.paper-service-status.v1"); assert.equal(p.publicationAuthorized,false);'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qpueblo-v2-production-readback-continuation
+          path: release-audit/publication-readback.json
+          if-no-files-found: warn
+          retention-days: 60
