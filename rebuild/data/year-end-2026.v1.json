@@ -339,6 +339,17 @@
       "related": "https://www.pueblocounty.gov/human-services-department/dhs-office-locations-and-contact-information"
     },
     {
+      "id": "city-new-year-transit-hours",
+      "title": "City offices and regular Pueblo Transit buses close January 1",
+      "status": "Official city holiday schedules; fixed-route transit only",
+      "reviewed": "2026-12-29",
+      "summary": "Pueblo City government observes New Year’s Day as a holiday. Pueblo Transit’s Rider’s Guide separately lists January 1 as a day without fixed-route bus service.",
+      "detail": "Plan rides and ordinary city business ahead of Friday, January 1, 2027. Call Pueblo Transit at 719-553-2727 before traveling to confirm the schedule. Other services, including Citi-Lift, private transport, hospitals and emergency services, may have different schedules; their holiday availability is not established here. For immediate danger call 911.",
+      "source": "https://www.pueblo.us/2933/Riders-Guide",
+      "sourceLabel": "Official Pueblo Transit holiday schedule and contact",
+      "related": "https://www.pueblo.us/1571/Holidays-Closures"
+    },
+    {
       "id": "city-budget",
       "title": "City Council approved its 2027 budget 5–2",
       "status": "Council motion passed November 23; final signed schedules still to verify",
