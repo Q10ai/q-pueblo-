@@ -20,15 +20,15 @@
   "generatedFiles": [
     {
       "file": "v2/read/subject-governance.html",
-      "sha256": "87d6387295104e6ef1638bf514f65bd059209391114decde30c1dc370ee5e274"
+      "sha256": "459c76985545bb0d6af6904b581996def8ec37f2491cba111d6a05f3f67fe74a"
     },
     {
       "file": "v2/read/subject-ai.html",
-      "sha256": "9e42d77e99ad3047003cfb8f0f23f5eb1b088dd4a988a460d94a4ac8e8ca0b8a"
+      "sha256": "caf3fe06b2bc283c104759ffb47e534f56aebb6a82c331025c9cd99a6558d833"
     },
     {
       "file": "v2/read/subject-money.html",
-      "sha256": "1a318c8959a686329431bfa6ad8658eeebd929b0a6cce02d43d59a5bf800639d"
+      "sha256": "587dc6d0c01c67285d9f7d9a9ccfedb73be8859efd3670a1e2ce90aa4811ba87"
     },
     {
       "file": "v2/read/subject-water.html",
@@ -40,15 +40,15 @@
     },
     {
       "file": "v2/read/subject-help.html",
-      "sha256": "aa6ce4f1db6c5813c15d722b022af7e9424cacea12123178ee82d250a656a498"
+      "sha256": "72ffbb2a01da6eff979b166514a10058d0aed78a06db77fcda03e34c50616260"
     },
     {
       "file": "v2/read/subject-economy.html",
-      "sha256": "3ffba33274973f993a1dcdfc1c97bc79a9109b4a7fb53d1c7018fe745ef60820"
+      "sha256": "17b3c04a2a340ecb624d857076b5e72a1f2b685822035fdebf2e2f51406f0b24"
     },
     {
       "file": "v2/read/subject-housing.html",
-      "sha256": "d153354d1f0df2807c149aaa81878d98d1d5ed9ecaec85ebae4025da832df4f4"
+      "sha256": "4ac1ade1f9cc2d3487343fdf7afdd6202e59aa5b37f3e9eb7eca1007985c34e4"
     },
     {
       "file": "v2/read/subject-healthcare.html",
@@ -60,19 +60,19 @@
     },
     {
       "file": "v2/read/subject-education.html",
-      "sha256": "4e31eb7e13a67e2c7be5286b03d833b211a3aa98d4533b797304891fbcb9d5a6"
+      "sha256": "15b8d348e1e31e3c57877c8d124c47874f2219e6519ed6dc5721b08e4951c8f9"
     },
     {
       "file": "v2/read/subject-safety.html",
-      "sha256": "5cd22e9e07fc35524decc9ade10ab0970d1cbd0b1a887f1013ac4d5b156255ac"
+      "sha256": "0b7b2550f562b2c6566ff4dff38ab0129322f3be20be1f245b8ed45e1fc25e5a"
     },
     {
       "file": "v2/read/subject-law.html",
-      "sha256": "8660bb039096cd96f8f341795277fb8d4c9696595802568813908a520499a445"
+      "sha256": "994d5fd546a807f44fee346a351e3c6544a8087d2fd975ee531256dab62d1997"
     },
     {
       "file": "v2/read/subject-infrastructure.html",
-      "sha256": "51633a941c45725f088d236b39f6c55da4403d83032964ab5f4e9387defb82ea"
+      "sha256": "ec3218d609806cbb533a253776351238c704fa18ef00a7502d798f3f44d07655"
     },
     {
       "file": "v2/read/subject-agriculture.html",
@@ -84,7 +84,7 @@
     },
     {
       "file": "v2/read/subject-state-federal.html",
-      "sha256": "9316e0733302f71ae04513511b955a82e31fe9de35b3540e9cfb6316e12690c7"
+      "sha256": "02ae3beb86d658e7cc38666247da98f4bbe23f9e2d52c64592614b73fb46736c"
     },
     {
       "file": "v2/read/subject-recreation.html",
@@ -104,23 +104,23 @@
     },
     {
       "file": "v2/read/subject-media.html",
-      "sha256": "ccb289649806200165e02ca816b9c548ae5406083f8b10fdd0ba95f95593689f"
+      "sha256": "ba106b4b51374f646f2357062f5802a79c76f8e418d128d48ce093e30828c8f6"
     },
     {
       "file": "v2/read/subject-solutions.html",
-      "sha256": "d377e25f5826fc056ba5113ddfb7cfdf42104ed10fe24b88c32b4f603d8537e5"
+      "sha256": "8df7c5ffb2383cd08b49a0cb97105ec3dee3a86fa61c9036c2467e594fc5999a"
     },
     {
       "file": "v2/read/subject-ai-rights.html",
-      "sha256": "ab745a6769837d8d7308a69d1409b7c5a52b60d2d98fc05599974a042e44376b"
+      "sha256": "50d38be0ef559bd3bc19ece35d79ffe4fa0e9db106630f9602594e00ef66a4c6"
     },
     {
       "file": "v2/read/subject-kos.html",
-      "sha256": "e63753c090ff5bc14fbacf7c07b36eac46a169289c2e9e3a7c75a0ca2661beec"
+      "sha256": "b349f3020bb9fb2b7d62746dfbe9a5d026ff56ffa7982f3a5dd0b8abe17d7765"
     },
     {
       "file": "v2/library-index.v1.json",
-      "sha256": "b857045511bc3fe6e1c3b967850a0375f630a4ee367fb59c9cd8f16bc30cfa3e"
+      "sha256": "1a79670788b1b38cb38b5ccd3d2f2ea21e63dd410061989eb264f3e2af07661b"
     },
     {
       "file": "v2/library.html",
@@ -140,7 +140,7 @@
     },
     {
       "file": "v2/now.html",
-      "sha256": "ec3b693a0e3d69511112221d8e2dc9c82fe53c24f6370dea50724e901103f62f"
+      "sha256": "880dfb975ad15f0fc2588b940d441588d7db4ad9772346d18e9f878800e95ddb"
     },
     {
       "file": "v2/council-watch-2026-11-23.html",

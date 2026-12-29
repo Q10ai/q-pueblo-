@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const read=p=>fs.readFileSync('public/'+p,'utf8');
+const w=JSON.parse(read('v2/now-2027.json'));
+const idx=JSON.parse(read('v2/library-index.v1.json'));
+const [trust,tech]=['public-trust-transition-2027','ai-records-transition-2027'].map(s=>w.items.find(i=>i.slug===s));
+const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+test('audit opinion and findings separated from remediation and missing cash',()=>{assert.match(trust.publicAnswer.answer,/seven material weaknesses and two significant deficiencies/);assert.match(trust.publicAnswer.facts.join(' '),/not proof of missing cash or theft/);assert.match(trust.publicAnswer.unknown,/Independent verification of remediation/);assert.match(trust.sources[0].url,/2025.pdf$/);});
+test('city 2026 departmental IT authorization not actual AI expenditure',()=>{assert.match(tech.publicAnswer.facts.join(' '),/\$5,965,093/);assert.match(tech.publicAnswer.facts.join(' '),/\$3,345,603/);assert.match(tech.publicAnswer.facts.join(' '),/not AI-specific costs or actual payments/);assert.match(tech.publicAnswer.unknown,/2027 City IT detail/);});
+test('two corrected watch entries and all their search source hashes',()=>{for(const i of [trust,tech]){assert.equal(i.asOf,'2026-12-29');let d=idx.documents.find(d=>d.id===i.id);assert.equal(d.edition,i.asOf);assert.equal(d.status,i.stateLabel);assert.ok(d.text.includes(i.publicAnswer.facts[0]));assert.ok(read('v2/now.html').includes(i.stateLabel));} for(const d of idx.documents.filter(d=>d.input==='v2/now-2027.json'))assert.equal(d.inputSHA256,hash(read(d.input)));});
