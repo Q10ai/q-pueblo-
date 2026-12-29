@@ -11,7 +11,7 @@ import {sweepPublicReading} from './sweep-public-reading.mjs';
 import {projectPlainReading} from './project-plain-reading.mjs';
 import {projectShareablePdfs} from './project-shareable-pdfs.mjs';
 import {organizePublicSubjects} from './project-topic-organization.mjs';
-import {projectPublicLinks} from './project-public-links.mjs';
+import {projectPublicLinks,projectReviewedFallbacks} from './project-public-links.mjs';
 import {projectQ10Visuals} from './project-q10-visual.mjs';
 import {projectSemanticTopicQuality} from './project-semantic-topic-quality.mjs';
 import {auditReadingEstate} from './audit-reading-estate.mjs';
@@ -762,6 +762,7 @@ if(documentaryReceipt.length!==8)throw Error('Eight local documentary replacemen
 }
 
 livePaths=fileHashes(out).filter(x=>x.path.endsWith('.html')).map(x=>x.path);
+projectReviewedFallbacks({routes:livePaths,read,write});
 const searchVisiblePaths=livePaths.filter(p=>(p.startsWith('v2/')&&p!=='v2/index.html')||p==='index.html');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+searchVisiblePaths.map(p=>'<url><loc>https://qpueblo.pages.dev/'+(p==='index.html'?'':p)+'</loc></url>').join('')+'</urlset>\n');
 const releaseId='QP-V2-CLEAN-'+sha.slice(0,10);
