@@ -1043,6 +1043,23 @@
         "sourceLabel": "Official FY2023 Single Audit (printed pp. 12–18, 21–24)",
         "related": "https://county.pueblo.org/budget-and-finance-department/single-audit-reports"
       }
+    },
+    {
+      "id": "pw-2026-canvass-6b-6c",
+      "title": "Pueblo West: 2026 ballot decisions are separate from the 2022 road tax",
+      "status": "Final County canvass · November 24, 2026",
+      "reviewed": "2026-12-29",
+      "summary": "The County’s official November 3 election canvass records Pueblo West 6B at 6,629 yes and 10,268 no, and 6C at 5,900 yes and 10,632 no. Neither passed. The 2026 6B fire-tax extension and 6C parks-revenue question are not the 2022 road-maintenance 6C.",
+      "detail": "The official 2026 ballot asked voters under 6B to permanently extend an existing 1% fire-protection sales tax scheduled to expire December 31, 2030; the failed extension does not itself terminate that tax now. The 2026 6C proposal would have allowed revenue above existing limits to be retained exclusively for parks and recreation; it did not authorize a new tax rate. The 2022 road sales-tax measure is separate and transferred road maintenance to Pueblo County in January 2023. The District’s September 2026 report describes rejection of a reverse IGA, a proposed negotiating term sheet and study of possible road-tax repeal; no repeal or later agreement is verified. Earlier November 13 unofficial election figures are historical, superseded by this November 24 final report. Distinguish votes, legal effective dates, service responsibility, revenues and spending. No road project cost or tax repeal inferred.",
+      "source": "https://county.pueblo.org/sites/default/files/2026-11/2026%20November%20Official%20Results%20-%20Canvass_0.pdf#page=17",
+      "sourceLabel": "Official November 24 canvass, p. 17",
+      "related": "https://county.pueblo.org/sites/default/files/2026-09/PO-PWM.pdf#page=1",
+      "amounts": {
+        "fireYes": 6629,
+        "fireNo": 10268,
+        "parksYes": 5900,
+        "parksNo": 10632
+      }
     }
   ]
 }
