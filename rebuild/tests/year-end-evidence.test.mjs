@@ -48,3 +48,9 @@ test('December 29 later official votes preserve agenda snapshot and unresolved s
  assert.equal(b.priorEdition.reviewed,'2026-12-28');assert.match(b.priorReportedEdition.status,/disposition unverified/);assert.match(b.status,/passed 6–1; signed re-adoption and agreement unverified/);assert.match(b.summary,/does not appropriate funds/);assert.match(b.detail,/not independently reconciled or additive/);assert.match(b.detail,/post-veto signature fields are blank/);
 });
 
+
+test('planning calendar and RISE application preserve decision and funding boundaries',()=>{
+ const a=edition.records.find(r=>r.id==='january-planning-commission'),b=edition.records.find(r=>r.id==='rise-application-boundary');
+ assert.match(a.summary,/January 13, 2027 at 3:30 p.m./); assert.match(a.summary,/January 11 application deadline is listed for the March 10 meeting/);assert.match(a.summary,/not confirmation/);assert.match(a.detail,/not verified holiday availability/);
+ assert.match(b.summary,/M13 motion passed 7–0/);assert.match(b.summary,/up to \$4,406,000/);assert.match(b.detail,/do not establish a signed HUD agreement/);assert.match(b.detail,/does not automatically establish acquisition or demolition/);
+});

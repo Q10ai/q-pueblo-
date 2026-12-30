@@ -1071,6 +1071,28 @@
         "parksYes": 5900,
         "parksNo": 10632
       }
+    },
+    {
+      "id": "january-planning-commission",
+      "title": "City Planning and Zoning Commission: January 13 meeting calendar",
+      "status": "Scheduled calendar · not a hearing result",
+      "reviewed": "2026-12-29",
+      "summary": "The official 2027 calendar lists January 13, 2027 at 3:30 p.m. in City Council Chambers. It lists December 29 as the notice date, not confirmation a notice has been published. The January 11 application deadline is listed for the March 10 meeting, not January 13.",
+      "detail": "Check the actual posted meeting agenda, hearing notice and individual application instructions before making plans. For land-use inquiries, the Planning and Community Development department lists 101 W Riverwalk, 719-553-2259 and planninglanduse@pueblo.us; its ordinary weekday hours are 8 a.m.–noon and 1–5 p.m., not verified holiday availability. A scheduled meeting is not project approval, a permit or a completed hearing.",
+      "source": "https://www.pueblo.us/DocumentCenter/View/46713/2027-PZ-Calendar",
+      "sourceLabel": "Official 2027 Planning and Zoning calendar",
+      "related": "https://www.pueblo.us/101/Planning-Community-Development-Zoning"
+    },
+    {
+      "id": "rise-application-boundary",
+      "title": "RISE Pueblo: application authorization and property questions",
+      "status": "Council application approval · final agreement and property outcomes unverified",
+      "reviewed": "2026-12-29",
+      "summary": "The December 28 recorded M13 motion passed 7–0 to apply for HUD Section 108 loan guarantee assistance up to $4,406,000. The City’s RISE FAQ describes federal community development or other eligible funding, not planned use of City General Fund or local tax revenue.",
+      "detail": "The City describes possible voluntary acquisition, lien foreclosure, condemnation and other lawful acquisition pathways depending on individual circumstances; being included in the program does not automatically establish acquisition or demolition. Contact RISE@pueblo.us for official program and property-specific information, not an eligibility or legal determination from Q Pueblo. The City’s funding description and application motion do not establish a signed HUD agreement, award, terms, repayment security, disbursement or a guarantee of no local exposure; those require separate documents. Check the original council record and signed agreements before treating a proposed financing amount as spending.",
+      "source": "https://www.pueblo.us/m/faq",
+      "sourceLabel": "City of Pueblo official RISE FAQs",
+      "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html"
     }
   ]
 }
