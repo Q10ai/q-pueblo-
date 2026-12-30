@@ -54,3 +54,10 @@ test('planning calendar and RISE application preserve decision and funding bound
  assert.match(a.summary,/January 13, 2027 at 3:30 p.m./); assert.match(a.summary,/January 11 application deadline is listed for the March 10 meeting/);assert.match(a.summary,/not confirmation/);assert.match(a.detail,/not verified holiday availability/);
  assert.match(b.summary,/M13 motion passed 7–0/);assert.match(b.summary,/up to \$4,406,000/);assert.match(b.detail,/do not establish a signed HUD agreement/);assert.match(b.detail,/does not automatically establish acquisition or demolition/);
 });
+
+
+test('winter access distinguishes holiday closures from CPW seasonal information',()=>{
+ const r=edition.records.find(x=>x.id==='lake-pueblo-winter-access');
+ assert.match(r.summary,/North Boat Ramp closed for the season/); assert.match(r.summary,/October 15, 2026 through April 1, 2027/); assert.match(r.detail,/not a live weather/);
+ assert.match(edition.records.find(x=>x.id==='city-new-year-transit-hours').detail,/holiday availability is not established/);
+});

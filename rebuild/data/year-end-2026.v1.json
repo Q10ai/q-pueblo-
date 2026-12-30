@@ -1093,6 +1093,17 @@
       "source": "https://www.pueblo.us/m/faq",
       "sourceLabel": "City of Pueblo official RISE FAQs",
       "related": "https://qpueblo.pages.dev/v2/research/council-dec28-2026.html"
+    },
+    {
+      "id": "lake-pueblo-winter-access",
+      "title": "Lake Pueblo winter access: check ramps and seasonal closures",
+      "status": "CPW posted seasonal visitor information; no same-day trail or holiday office guarantee",
+      "reviewed": "2026-12-29",
+      "summary": "Colorado Parks and Wildlife lists winter office hours of 9 a.m.–4 p.m., the North Boat Ramp closed for the season, and Northern Plains campgrounds closed for winter. The posted South Ramp inspection window is 5 a.m.–6 p.m. October 15, 2026 through April 1, 2027.",
+      "detail": "CPW lists daily park hours of 5 a.m.–10 p.m. and contact 719-561-9320. Check conditions, current park access, passes and closures before leaving. This is dated visitor information, not a live weather, ramp, safety, ticket, road or office availability confirmation. Holiday city bus and county office schedules are separate.",
+      "source": "https://cpw.state.co.us/state-parks/lake-pueblo-state-park/lake-pueblo-state-park-park-highlights",
+      "sourceLabel": "CPW Lake Pueblo seasonal ramp and park information",
+      "related": "https://cpw.state.co.us/state-parks/lake-pueblo-state-park"
     }
   ]
 }

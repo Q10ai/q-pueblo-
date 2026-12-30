@@ -70,14 +70,14 @@ export function projectGuidedPathways({read,write,paths}){
 // Established January planning is a reader projection of existing year-end
 // records, not a competing catalog, live feed or new decision authority.
 const topicEvidence={
- governance:['dec28-council','january-planning-commission'],money:['county-budget','sales-tax','rise-application-boundary'],
+ governance:['dec28-council','january-planning-commission','county-new-year-office-hours'],money:['county-budget','sales-tax','rise-application-boundary'],
  economy:['sales-tax','dec28-council'],infrastructure:['sales-tax','street-fee','january-planning-commission'],
- water:[],energy:['puc-january-comment','street-fee'],help:['medicaid-grace','marketplace-january'],
+ water:[],energy:['puc-january-comment','street-fee'],help:['medicaid-grace','marketplace-january','city-new-year-transit-hours','county-new-year-office-hours'],
  healthcare:['medicaid-grace','marketplace-january'],social:['medicaid-grace','cccap-waitlist-november'],
  education:['cccap-waitlist-november','library-account-security'],safety:['county-budget','dec28-council'],
  law:['clerk-2027-fees','clerk-2027-hours'],housing:['aspen-recovery','rise-application-boundary'],agriculture:[],
  environment:['aspen-recovery'], 'state-federal':['sales-tax','medicaid-grace'],
- recreation:[],culture:[],history:[],places:['sales-tax','january-planning-commission'],
+ recreation:['lake-pueblo-winter-access'],culture:[],history:[],places:['sales-tax','january-planning-commission','lake-pueblo-winter-access'],
  media:['dec28-council','library-account-security'],solutions:['county-budget','sales-tax'],
  ai:[],'ai-rights':['library-account-security'],kos:['sales-tax','marketplace-january']
 };
@@ -125,7 +125,7 @@ export function projectJanuaryPlanning({read,write,paths,edition}){
  const find=id=>{const r=rec.get(id);assert(r,id);return r};
  const product=r=>'/v2/kos/ask.html?q='+encodeURIComponent(r.title.slice(0,180))+'&record='+encodeURIComponent('route:year-end-2026:'+r.id)+'#qified';
  const finding=id=>{const r=find(id);return '<article class="qp-knowledge-reading"><h3>'+esc(r.title)+'</h3><p><strong>'+esc(r.status)+'</strong> · Source review '+esc(r.reviewed)+'</p><p>'+esc(r.summary)+'</p><p>'+esc(r.detail)+'</p><p>'+link('/v2/now.html#ye-'+r.id,'Read the dated Q Pueblo finding')+' · '+link(product(r),'Qified report')+' · '+link(r.source,r.sourceLabel)+'</p></article>'};
- const plan='<section class="qp-subject-guide" id="january-2027"><h2>Plan your first LEAP of 2027</h2><p>Start with the changes that can affect your household, work or community. The source dates below are not a live feed. Some outcomes are still pending.</p><h3>What changes first?</h3>'+['sales-tax','medicaid-grace','marketplace-january','street-fee','puc-january-comment'].map(finding).join('')+'<h3>For the community: turn plans into outcomes</h3>'+['county-budget','city-budget','dec28-council','january-planning-commission','rise-application-boundary'].map(finding).join('')+'<p>Use the existing LEAP method below: choose an attainable outcome, compare alternatives and costs, check who can act, try a small reversible step, then measure results. Proposed, authorized and delivered are not interchangeable.</p><p>'+link('/pueblo-2027-transition.html','Read the historical transition research')+' · '+link('/regional-transition-and-leap.html','Read the regional LEAP research')+' · '+link('/v2/community-resources.html#needs','Find practical help')+'</p></section>';
+ const plan='<section class="qp-subject-guide" id="january-2027"><h2>Plan your first LEAP of 2027</h2><p>Start with the changes that can affect your household, work or community. The source dates below are not a live feed. Some outcomes are still pending.</p><h3>What changes first?</h3>'+['city-new-year-transit-hours','county-new-year-office-hours','sales-tax','medicaid-grace','marketplace-january','street-fee','puc-january-comment','lake-pueblo-winter-access'].map(finding).join('')+'<h3>For the community: turn plans into outcomes</h3>'+['county-budget','city-budget','dec28-council','january-planning-commission','rise-application-boundary'].map(finding).join('')+'<p>Use the existing LEAP method below: choose an attainable outcome, compare alternatives and costs, check who can act, try a small reversible step, then measure results. Proposed, authorized and delivered are not interchangeable.</p><p>'+link('/pueblo-2027-transition.html','Read the historical transition research')+' · '+link('/regional-transition-and-leap.html','Read the regional LEAP research')+' · '+link('/v2/community-resources.html#needs','Find practical help')+'</p></section>';
  const add=(route,html)=>{assert(set.has(route),route);let src=read(route);const h=src.match(/<main\b[^>]*>[\s\S]*?<h1\b[^>]*>[\s\S]*?<\/h1>/i);assert(h,route);const at=insertion(src,h);write(route,src.slice(0,at)+html+src.slice(at))};
  // Do not nest new headings inside the illustrated title grid.
  let leap=read('v2/leap.html');assert(leap.includes('<p class="story-intro">'));leap=leap.replace(/(<p class="story-intro">[\s\S]*?<\/p>)/,'$1'+plan);

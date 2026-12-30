@@ -23,6 +23,7 @@ test('January guide is one existing LEAP route and does not change original rese
  projectJanuaryPlanning({read:p=>pages.get(p),write:(p,h)=>pages.set(p,h),paths:[...pages.keys()],edition});
  const leap=pages.get('v2/leap.html'),kos=pages.get('v2/kos/kos.html');
  assert(leap.includes('id="january-2027"')&&leap.includes('Original model')&&leap.includes('July 1, not January 1'));
+ assert(leap.includes('City offices and regular Pueblo Transit buses close January 1') && leap.includes('County offices close at noon December 31') && leap.includes('Lake Pueblo winter access'));
  assert(leap.includes('2027-PZ-Calendar') && leap.includes('RISE Pueblo: application authorization') && leap.includes('March 10 meeting'));
  assert(kos.includes('Subject foundation: 2026-11-21')&&kos.includes('Existing guide')&&kos.includes('Original story.')&&kos.includes('/v2/leap.html#january-2027'));
  assert(kos.includes('Current findings for this subject')&&kos.includes('Finding and source'));
