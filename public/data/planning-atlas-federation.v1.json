@@ -1,0 +1,612 @@
+{
+  "version": "0.1.0",
+  "edition": "2026-12-29",
+  "status": "research_candidate",
+  "sources": [
+    {
+      "name": "Pueblo city",
+      "url": "https://www.pueblo.us/",
+      "purpose": "Municipal zoning, permits, hearings",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "Pueblo County",
+      "url": "https://county.pueblo.org/",
+      "purpose": "County land use, parcels, UDC",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "PACOG",
+      "url": "https://www.pacog.net/",
+      "purpose": "Regional planning",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "Colorado DOLA",
+      "url": "https://cdola.colorado.gov/",
+      "purpose": "Special districts and planning",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "Colorado open data",
+      "url": "https://data.colorado.gov/",
+      "purpose": "GIS discovery",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "Colorado DWR",
+      "url": "https://dwr.colorado.gov/",
+      "purpose": "Water rights",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "Colorado PUC",
+      "url": "https://puc.colorado.gov/",
+      "purpose": "Utility proceedings",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "EPA ECHO",
+      "url": "https://echo.epa.gov/",
+      "purpose": "Permits and compliance",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "FEMA",
+      "url": "https://msc.fema.gov/",
+      "purpose": "Flood hazards",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "EIA",
+      "url": "https://www.eia.gov/",
+      "purpose": "Energy statistics",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "EMMA",
+      "url": "https://emma.msrb.org/",
+      "purpose": "Debt",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "USASpending",
+      "url": "https://www.usaspending.gov/",
+      "purpose": "Federal awards",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "England planning data",
+      "url": "https://www.planning.data.gov.uk/",
+      "purpose": "Standardized planning data",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "Singapore URA",
+      "url": "https://www.ura.gov.sg/",
+      "purpose": "Integrated planning",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "Seattle",
+      "url": "https://www.seattle.gov/sdci",
+      "purpose": "Permit history",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "APA Colorado",
+      "url": "https://colorado.planning.org/",
+      "purpose": "Professional learning",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "National Zoning Atlas",
+      "url": "https://www.zoningatlas.org/",
+      "purpose": "Zoning normalization",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "Lincoln Institute",
+      "url": "https://www.lincolninst.edu/",
+      "purpose": "Land economics",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "QGIS",
+      "url": "https://qgis.org/",
+      "purpose": "GIS",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "MapLibre",
+      "url": "https://maplibre.org/",
+      "purpose": "Map rendering",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "UrbanSim",
+      "url": "https://github.com/UDST/urbansim",
+      "purpose": "Growth modeling",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "WaterTAP",
+      "url": "https://github.com/watertap-org/watertap",
+      "purpose": "Water modeling",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "PyPSA",
+      "url": "https://github.com/PyPSA/PyPSA",
+      "purpose": "Energy modeling",
+      "verification": "pending individual review"
+    },
+    {
+      "name": "PeeringDB",
+      "url": "https://www.peeringdb.com/",
+      "purpose": "Data center discovery only",
+      "verification": "pending individual review"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Falcon",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "Tortuga",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "Little Leaf Farms",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "Rocky Mountain Steel rail mill",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "Voyager Technologies",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "Jackson Ranch",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "Jellystone",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "PuebloPlex",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "Airport Industrial Park",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    },
+    {
+      "name": "St. Charles Industrial Park",
+      "status": "research lead",
+      "geometry": null,
+      "water_mgd": null,
+      "wastewater_mgd": null,
+      "power_mw": null,
+      "source_documents": []
+    }
+  ],
+  "layers": [
+    {
+      "id": "ATL-001",
+      "name": "Existing industry",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-002",
+      "name": "Proposed developments",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-003",
+      "name": "Data centers",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-004",
+      "name": "Industrial parks",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-005",
+      "name": "Municipal boundaries",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-006",
+      "name": "County and special districts",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-007",
+      "name": "Water service",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-008",
+      "name": "Wastewater service",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-009",
+      "name": "Watersheds",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-010",
+      "name": "Water rights",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-011",
+      "name": "Groundwater",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-012",
+      "name": "Treatment facilities",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-013",
+      "name": "Electrical service",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-014",
+      "name": "Renewables",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-015",
+      "name": "Generation",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-016",
+      "name": "Gas service",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-017",
+      "name": "Industrial zoning",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-018",
+      "name": "Parcels",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-019",
+      "name": "Incentive districts",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-020",
+      "name": "Metro district debt",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-021",
+      "name": "Environmental permits",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-022",
+      "name": "Superfund",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-023",
+      "name": "Air quality",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-024",
+      "name": "Floodplains",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-025",
+      "name": "Drought",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-026",
+      "name": "Demographics",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-027",
+      "name": "Housing",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-028",
+      "name": "Freight",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-029",
+      "name": "Emergency jurisdictions",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-030",
+      "name": "Infrastructure expenditures",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-031",
+      "name": "Cumulative demand",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-032",
+      "name": "Historical scenarios",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-033",
+      "name": "Current zoning",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-034",
+      "name": "Historical zoning",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-035",
+      "name": "Rezoning",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-036",
+      "name": "Master plans",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-037",
+      "name": "Future land use",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-038",
+      "name": "Annexation",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-039",
+      "name": "Subdivisions",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-040",
+      "name": "Conditional uses",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-041",
+      "name": "PUDs",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-042",
+      "name": "Development agreements",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-043",
+      "name": "Building permits",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-044",
+      "name": "Occupancy",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-045",
+      "name": "1041 designations",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-046",
+      "name": "Conservation",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-047",
+      "name": "Agricultural conversion",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-048",
+      "name": "Public land",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-049",
+      "name": "Mineral permits",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-050",
+      "name": "Urban renewal",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-051",
+      "name": "TIF",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-052",
+      "name": "Enterprise zones",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-053",
+      "name": "District service plans",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-054",
+      "name": "Infrastructure agreements",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-055",
+      "name": "Hearings",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-056",
+      "name": "Decisions",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-057",
+      "name": "Environmental review",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-058",
+      "name": "Historic preservation",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-059",
+      "name": "Public cultural review",
+      "status": "dataset pending",
+      "geometry": null
+    },
+    {
+      "id": "ATL-060",
+      "name": "Land use change",
+      "status": "dataset pending",
+      "geometry": null
+    }
+  ],
+  "rules": [
+    "Unknown is not zero",
+    "Do not sum overlapping projects and industrial parks",
+    "Do not infer data center location from land purchase",
+    "No sensitive infrastructure detail or private person profiling",
+    "Preserve source versions and effective dates"
+  ]
+}
