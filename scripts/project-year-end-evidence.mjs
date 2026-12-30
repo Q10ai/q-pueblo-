@@ -15,6 +15,13 @@ export function validateEvidence({edition:asOf,records}){
  const properAmounts=[a.firstWeekly,a.firstWeeks,a.secondWeekly,a.secondWeeks,a.estimatedFee,a.yes,a.no,a.abstain];
  assert(properAmounts.every(n=>Number.isSafeInteger(n)&&n>=0));assert.equal(a.firstWeekly*a.firstWeeks+a.secondWeekly*a.secondWeeks,a.estimatedFee); assert.equal(a.yes+a.no+a.abstain,3);assert.equal(a.yes,3);assert.equal(a.firstWeeks+a.secondWeeks,26);
  assert(sow.summary.includes('$'+a.estimatedFee.toLocaleString('en-US'))&&sow.detail.includes('not a verified signed agreement'));
+ const pool=records.find(r=>r.id==='county-2027-pool-agreements');const b=pool.amounts;
+ assert(Object.values(b).every(n=>Number.isSafeInteger(n)&&n>=0));
+ assert.equal(b.cappContribution-b.cappDiscount+b.cappDeposit,b.cappDue);
+ assert.equal(b.cwcpDue,1294224);assert.equal(b.cwcpDue-(b.cwcpContribution-b.cwcpEquityDistribution),1);
+ assert.equal(b.yes+b.no+b.abstain,3);assert.equal(b.yes,3);
+ for(const n of [b.cappDue,b.cwcpDue])assert(pool.summary.includes('$'+n.toLocaleString('en-US')));
+ assert(pool.detail.includes('not actual payments')&&pool.status.includes('disbursements unverified'));
  const review=records.find(r=>r.id==='dec28-council').motionReview;
  assert.equal(review.motions.length,23);
  assert.equal(new Set(review.motions.map(v=>v.item)).size,review.controls);
@@ -55,16 +62,16 @@ export function projectYearEndEvidence({read,write}){
  };
  const block=(title,body)=>`<section id="year-end-evidence"><h2>${title}</h2>${body}</section>`;
  place('v2/now.html',block('Year-end updates',`<p>Start here for verified changes and open questions, reviewed through ${edition.edition}.</p>`+edition.records.filter(r=>!['pura','county-fy23-single-audit'].includes(r.id)).map(r=>card(r)).join('')+'<p><a href="/follow-money.html#year-end-evidence">See the financial records</a></p>'));
- place('follow-money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura'),rec('county-audited-debt'),rec('county-fy23-single-audit'),rec('county-finance-sow'),rec('rise-application-boundary')].map(r=>card(r)).join('')+'<p><a href="/pueblo-boulevard-pura-repayment.html#year-end-evidence">About PURA and the district balance</a></p>'));
+ place('follow-money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura'),rec('county-audited-debt'),rec('county-fy23-single-audit'),rec('county-finance-sow'),rec('county-2027-pool-agreements'),rec('rise-application-boundary')].map(r=>card(r)).join('')+'<p><a href="/pueblo-boulevard-pura-repayment.html#year-end-evidence">About PURA and the district balance</a></p>'));
  place('pueblo-boulevard-pura-repayment.html',block('PURA financial context',card(rec('pura'),true)+'<p><a href="/follow-money.html#year-end-evidence">Back to public money</a></p>'));
- place('v2/research/county-budget-recovery-2026.html',block('Read the adopted budget first',card(rec('county-budget'),true)+card(rec('county-audited-debt'),true)+card(rec('county-fy23-single-audit'),true)+card(rec('county-finance-sow'),true)));
- place('v2/kos/money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura'),rec('county-audited-debt'),rec('county-fy23-single-audit'),rec('county-finance-sow'),rec('rise-application-boundary')].map(r=>card(r)).join('')));
+ place('v2/research/county-budget-recovery-2026.html',block('Read the adopted budget first',card(rec('county-budget'),true)+card(rec('county-audited-debt'),true)+card(rec('county-fy23-single-audit'),true)+card(rec('county-finance-sow'),true)+card(rec('county-2027-pool-agreements'),true)));
+ place('v2/kos/money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura'),rec('county-audited-debt'),rec('county-fy23-single-audit'),rec('county-finance-sow'),rec('county-2027-pool-agreements'),rec('rise-application-boundary')].map(r=>card(r)).join('')));
  place('v2/research/county-money-ledger-2026-12-05.html',block('Federal award audit: historical evidence and limits',card(rec('county-fy23-single-audit'),true)+card(rec('county-finance-sow'),true)+'<p>The original ledger and downloads remain dated. <a href="/follow-money.html#ye-county-fy23-single-audit">Related financial research</a>.</p>'));
  place('county-audit-cost-and-delay.html',block('Primary source clarification: October 1 consulting approval',card(rec('county-finance-sow'),true)+'<p>Use the official County motion and the attachment above for this engagement. Older secondary-source references are retained as dated history, not proof of payments.</p>'));
  const pw=rec('pw-2026-canvass-6b-6c');
  const pwRoadSources='<p><strong>Need a Pueblo West road repair?</strong> <a href="https://county.pueblo.org/pueblo-west-roads">Pueblo County road maintenance and contact</a> · <a href="tel:+17195836060">719-583-6060</a>. <a href="https://www.pueblowestmetro.us/Blog.aspx?IID=14">District September IGA action summary</a>. No specific repair schedule, later agreement or service outcome verified.</p>';
  place('now.html',block('Final election canvass — historical checkpoint',card(pw,true)+'<p>The November 13 unofficial results below are an archived snapshot, superseded by the County’s November 24 official canvass. <a href="https://county.pueblo.org/clerk-and-recorder-department/2026-november-general-election-results-final">Official final results directory</a>. Election outcomes do not establish implementation or officeholder authority before applicable term dates.</p>'));
- place('v2/kos/governance.html',block('Final election and local responsibility',card(pw,true)+pwRoadSources+card(rec('january-planning-commission'))+card(rec('rise-application-boundary'))));
+ place('v2/kos/governance.html',block('Final election and local responsibility',card(pw,true)+pwRoadSources+card(rec('january-planning-commission'))+card(rec('rise-application-boundary'))+card(rec('county-2027-pool-agreements'))));
  place('v2/research/pueblo-west-finance-october-2026.html',block('Post-election source update: fire, parks and roads are separate',card(pw,true)+pwRoadSources+'<p>The original October research and downloads remain dated. Current budget, spending, and actual service outcomes require new primary records.</p>'));
  // Current motion record is a dated overlay; archived text/PDF and article body remain unchanged.
  const mr=rec('dec28-council').motionReview;

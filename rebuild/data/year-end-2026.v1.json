@@ -1126,6 +1126,29 @@
         "abstain": 0
       },
       "historicalDate": "2026-10-01"
+    },
+    {
+      "id": "county-2027-pool-agreements",
+      "title": "County authorizes 2027 risk-pool obligations and continues Aspen Acres disaster declaration",
+      "status": "Consent items 1(a–b) approved 3–0; signed agreements and disbursements unverified",
+      "reviewed": "2026-12-29",
+      "summary": "On December 29, Pueblo County approved continued Aspen Acres disaster authorization and the 2027 casualty/property and workers’ compensation pool agreements. Attached invoices list $2,206,343 due for casualty/property (including a $20,000 claim-payment deposit) and $1,294,224 due for workers’ compensation, both January 1, 2027.",
+      "detail": "The official special meeting motion for the consent group shows Lucero moved, McPheeters seconded, and all three commissioners voted yes. The December 9 CAPP invoice shows $2,261,440 contribution less $75,097 discount ($2,186,343), plus $20,000 deposit. The December 14 CWCP invoice lists $1,294,224 as amount due; its displayed contribution $1,421,673 and equity distribution ($127,450) differ by $1 from simple subtraction, so use the stated amount due, not a reconstructed amount. These are two distinct invoiced amounts, not actual payments. The posted agenda also lists an executive session for five PUC legal proceedings; no public policy decision or separate counted vote is established by that listing. The next Board meeting is listed as January 5, 2027. See meeting files for original invoices and the motion record. Earlier Aspen recovery figures remain dated and are not changed by continuing the declaration.",
+      "source": "https://pueblococo.portal.civicclerk.com/event/10743/overview",
+      "sourceLabel": "Official December 29 special meeting, consent vote and invoice attachments",
+      "amounts": {
+        "cappContribution": 2261440,
+        "cappDiscount": 75097,
+        "cappDeposit": 20000,
+        "cappDue": 2206343,
+        "cwcpContribution": 1421673,
+        "cwcpEquityDistribution": 127450,
+        "cwcpDue": 1294224,
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+      },
+      "historicalDate": "2026-12-29"
     }
   ]
 }

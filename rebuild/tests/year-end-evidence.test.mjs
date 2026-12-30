@@ -18,6 +18,9 @@ test('one evidence set generates corresponding pages and searchable entries',()=
  assert(files.get(p).includes('id="ye-'+id+'"')); assert.match(files.get(p),/original dated paper/);
  }
  for(const p of ['county-audit-cost-and-delay.html','v2/now.html','follow-money.html','v2/kos/money.html','v2/research/county-budget-recovery-2026.html','v2/research/county-money-ledger-2026-12-05.html']){assert(files.get(p).includes('id="ye-county-finance-sow"'));assert.match(files.get(p),/\$170,950/);}
+ for(const p of ['v2/now.html','follow-money.html','v2/kos/money.html','v2/research/county-budget-recovery-2026.html','v2/kos/governance.html']){
+ assert(files.get(p).includes('id="ye-county-2027-pool-agreements"'));assert.match(files.get(p),/\$2,206,343/);assert.match(files.get(p),/\$1,294,224/);
+ }
  const historical='county-fy23-single-audit';
  for(const p of ['follow-money.html','v2/kos/money.html','v2/research/county-money-ledger-2026-12-05.html','v2/research/county-budget-recovery-2026.html','v2/research/cccap-pueblo-2026-11-30.html','v2/research/regional-service-continuity-2026-12-01.html']){
   assert(files.get(p).includes('id="ye-'+historical+'"'));assert.match(files.get(p),/none reported questioned costs/i);assert.match(files.get(p),/not loss of those funds/);assert.match(files.get(p),/2024-12-GSAFAC-0000385718/);assert.match(files.get(p),/five findings and five corrective-action plans/);assert.match(files.get(p),/which findings repeat or were independently resolved remains unknown/);
@@ -70,3 +73,5 @@ test('County consulting approval and estimated fee stay distinct from payment',(
  assert.equal(sow.amounts.yes,3);assert.match(sow.source,/event\/9197\/overview/);assert.match(sow.detail,/not PACOG/);assert.match(sow.status,/signed agreement and actual payments unverified/);assert.match(sow.detail,/separately approved additional work/);assert.match(sow.detail,/acceptance lines are blank/);
  const copy=structuredClone(edition);copy.records.find(x=>x.id==='county-finance-sow').amounts.estimatedFee++;assert.throws(()=>validateEvidence(copy));
 });
+
+ test('pool invoices, consent vote and actual payment boundaries stay separate',()=>{const a=edition.records.find(x=>x.id==='county-2027-pool-agreements');assert.match(a.source,/event\/10743\/overview/);assert.match(a.detail,/differ by \$1/);assert.match(a.detail,/not actual payments/);assert.match(a.detail,/no public policy decision/);const c=structuredClone(edition);c.records.find(x=>x.id===a.id).amounts.cappDue++;assert.throws(()=>validateEvidence(c));});
