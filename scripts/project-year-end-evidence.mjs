@@ -50,11 +50,12 @@ export function projectYearEndEvidence({read,write}){
   write(route,source.replace(/<\/h1>/i,'$&'+html));
  };
  const block=(title,body)=>`<section id="year-end-evidence"><h2>${title}</h2>${body}</section>`;
- place('v2/now.html',block('Year-end updates',`<p>Start here for verified changes and open questions, reviewed through ${edition.edition}.</p>`+edition.records.filter(r=>r.id!=='pura').map(r=>card(r)).join('')+'<p><a href="/follow-money.html#year-end-evidence">See the financial records</a></p>'));
- place('follow-money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura')].map(r=>card(r)).join('')+'<p><a href="/pueblo-boulevard-pura-repayment.html#year-end-evidence">About PURA and the district balance</a></p>'));
+ place('v2/now.html',block('Year-end updates',`<p>Start here for verified changes and open questions, reviewed through ${edition.edition}.</p>`+edition.records.filter(r=>!['pura','county-fy23-single-audit'].includes(r.id)).map(r=>card(r)).join('')+'<p><a href="/follow-money.html#year-end-evidence">See the financial records</a></p>'));
+ place('follow-money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura'),rec('county-fy23-single-audit')].map(r=>card(r)).join('')+'<p><a href="/pueblo-boulevard-pura-repayment.html#year-end-evidence">About PURA and the district balance</a></p>'));
  place('pueblo-boulevard-pura-repayment.html',block('PURA financial context',card(rec('pura'),true)+'<p><a href="/follow-money.html#year-end-evidence">Back to public money</a></p>'));
- place('v2/research/county-budget-recovery-2026.html',block('Read the adopted budget first',card(rec('county-budget'),true)));
- place('v2/kos/money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura')].map(r=>card(r)).join('')));
+ place('v2/research/county-budget-recovery-2026.html',block('Read the adopted budget first',card(rec('county-budget'),true)+card(rec('county-fy23-single-audit'),true)));
+ place('v2/kos/money.html',block('Current budget and audit figures',[rec('county-budget'),rec('city-budget'),rec('pura'),rec('county-fy23-single-audit')].map(r=>card(r)).join('')));
+ place('v2/research/county-money-ledger-2026-12-05.html',block('Federal award audit: historical evidence and limits',card(rec('county-fy23-single-audit'),true)+'<p>The original ledger and downloads remain dated. <a href="/follow-money.html#ye-county-fy23-single-audit">Related financial research</a>.</p>'));
  // Current motion record is a dated overlay; archived text/PDF and article body remain unchanged.
  const mr=rec('dec28-council').motionReview;
  const joined=mr.motions.map(v=>`<li><strong>${esc(v.item)} · ${esc(v.subject)}</strong> — ${esc(v.motion)} ${esc(v.result.toLowerCase())}, ${v.yes} yes, ${v.no} no, ${v.abstain} abstain.${v.noNames.length?' No: '+esc(v.noNames.join(', '))+'.':''} Motion by ${esc(v.movedBy)}; second ${esc(v.secondedBy)}.</li>`).join('');
@@ -72,15 +73,15 @@ export function projectYearEndEvidence({read,write}){
  place('v2/research/pueblo-airport-hangar-2026-11-26.html',block('December 28 airport votes','<p>The official portal records S3 lease 7–0; S5–S7 airport operations, disabled-aircraft and rates each 4–3; S8 commercial standards and S9 access badge/key fees each 5–2. These are recorded motions, not proof of signed ordinances, new fee collection, enforcement or an airline award.</p>'+readMore));
  // Dated amendments do not replace the original paper or its archived downloads.
  const amendments=[
-  ['v2/research/cccap-pueblo-2026-11-30.html',['cccap-waitlist-november','state-benefits-cohorts']],
-  ['v2/research/regional-service-continuity-2026-12-01.html',['cccap-waitlist-november','state-benefits-cohorts','medicaid-appeals-staffing','medicaid-grace']],
+  ['v2/research/cccap-pueblo-2026-11-30.html',['cccap-waitlist-november','state-benefits-cohorts','county-fy23-single-audit']],
+  ['v2/research/regional-service-continuity-2026-12-01.html',['cccap-waitlist-november','state-benefits-cohorts','medicaid-appeals-staffing','medicaid-grace','county-fy23-single-audit']],
   ['v2/research/pediatric-medicaid-continuity-2026-12-01.html',['state-benefits-cohorts','medicaid-appeals-staffing','medicaid-grace']],
   ['v2/records-access.html',['clerk-2027-fees','clerk-2027-hours']]
  ];
- for(const [route,ids] of amendments) place(route,block('December 24 research update','<p>New source evidence follows. The original dated paper and downloads are preserved below.</p>'+ids.map(id=>card(rec(id),true)).join('')+'<p><a href="/v2/now.html#year-end-evidence">All year-end updates</a></p>'));
+ for(const [route,ids] of amendments) place(route,block(ids.includes('county-fy23-single-audit')?'Dated research updates':'December 24 research update','<p>New source evidence follows. The original dated paper and downloads are preserved below.</p>'+ids.map(id=>card(rec(id),true)).join('')+'<p><a href="/v2/now.html#year-end-evidence">All year-end updates</a></p>'));
  const file='v2/library-index.v1.json', library=JSON.parse(read(file));
  for(const r of edition.records){
-  const url=(r.id==='pura'?'/follow-money.html':'/v2/now.html')+'#ye-'+r.id;
+  const url=(['pura','county-fy23-single-audit'].includes(r.id)?'/follow-money.html':'/v2/now.html')+'#ye-'+r.id;
   const id='route:year-end-2026:'+r.id;
   assert(!library.documents.some(d=>d.id===id||d.url===url),id);
   library.documents.push({id,title:r.title,url,collections:['pages','living'],edition:r.reviewed,editionMeaning:'Dated evidence review',status:r.status,recordIds:[],text:r.summary+' '+r.detail});
@@ -90,3 +91,4 @@ export function projectYearEndEvidence({read,write}){
  for(const c of library.collections)if(['pages','living'].includes(c.id))c.count=library.documents.filter(d=>d.collections?.includes(c.id)).length;
  write(file,JSON.stringify(library)+'\n');
 }
+
