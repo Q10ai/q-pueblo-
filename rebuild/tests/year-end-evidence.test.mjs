@@ -19,7 +19,7 @@ test('one evidence set generates corresponding pages and searchable entries',()=
  }
  const historical='county-fy23-single-audit';
  for(const p of ['follow-money.html','v2/kos/money.html','v2/research/county-money-ledger-2026-12-05.html','v2/research/county-budget-recovery-2026.html','v2/research/cccap-pueblo-2026-11-30.html','v2/research/regional-service-continuity-2026-12-01.html']){
-  assert(files.get(p).includes('id="ye-'+historical+'"'));assert.match(files.get(p),/none reported questioned costs/i);assert.match(files.get(p),/not loss of those funds/);
+  assert(files.get(p).includes('id="ye-'+historical+'"'));assert.match(files.get(p),/none reported questioned costs/i);assert.match(files.get(p),/not loss of those funds/);assert.match(files.get(p),/2024-12-GSAFAC-0000385718/);assert.match(files.get(p),/five findings and five corrective-action plans/);assert.match(files.get(p),/which findings repeat or were independently resolved remains unknown/);
  }
  assert(!files.get('v2/now.html').includes('id="ye-'+historical+'"'));
  assert(l.documents.some(d=>d.url==='/follow-money.html#ye-'+historical));
@@ -43,3 +43,4 @@ test('December 29 later official votes preserve agenda snapshot and unresolved s
  assert.equal(edition.edition,'2026-12-29');assert.equal(a.reviewed,'2026-12-29');assert.equal(a.priorEdition.reviewed,'2026-12-28');assert(a.priorEdition.source.endsWith('/7498'));assert(a.priorReportedEdition.source.includes('pueblo_b91fb6935791c93c0589494cbe4d8f07.pdf'));assert.match(a.source,/event\/1692\/overview/);assert.match(a.priorReportedEdition.status,/final votes unverified/);assert.match(a.summary,/RISE Section 108 application up to \$4,406,000 passed 7–0/);assert.match(a.summary,/deputy mayor appointment M3 failed 1–6/);assert.match(a.detail,/not a HUD award/);assert.match(a.detail,/do not infer separate final Obvio permits/);assert.match(a.priorMotionEdition.detail,/S8 shows no result/);assert.match(a.detail,/S8–S9 passed 5–2/);
  assert.equal(b.priorEdition.reviewed,'2026-12-28');assert.match(b.priorReportedEdition.status,/disposition unverified/);assert.match(b.status,/passed 6–1; signed re-adoption and agreement unverified/);assert.match(b.summary,/does not appropriate funds/);assert.match(b.detail,/not independently reconciled or additive/);assert.match(b.detail,/post-veto signature fields are blank/);
 });
+

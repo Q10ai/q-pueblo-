@@ -1024,14 +1024,25 @@
     },
     {
       "id": "county-fy23-single-audit",
-      "title": "FY2023 County federal-program audit: what the six historical findings mean",
+      "title": "FY2023 County federal-program audit and FY2024 filing follow-up",
       "status": "Historical audit · follow-up not independently verified",
       "reviewed": "2026-12-29",
       "summary": "The FY2023 Single Audit, dated November 6, 2024, gave a qualified compliance opinion for the federal State and Local Fiscal Recovery Funds (SLFRF) program and unmodified opinions on other major federal programs. Six reported findings identified control and compliance gaps; none reported questioned costs. This is not evidence of missing money or a current compliance finding.",
-      "detail": "Printed pp. 12–18: 2023-001 involved one of ten reviewed childcare records, corrected in 2024 with no resulting incorrect payment; 2023-002 involved one of forty energy-assistance case files unavailable. Three repeated findings (003–005) concerned documentation for seven sampled procurements, monitoring of five subawards, and vendor exclusion-check evidence for six sampled transactions. Finding 006 concerned compiling support for $10 million in revenue-replacement expenditure detail after an auditor request, not loss of those funds. Management’s 2024–25 corrective-action plans (printed pp. 21–24) do not independently establish remediation. Later Single Audit reports have not been located in this review. The separate FY2025 financial-statement opinion does not close the federal compliance findings. Audits use sampling; these findings do not establish theft, present compliance or lack of other problems.",
+      "detail": "Printed pp. 12–18: 2023-001 involved one of ten reviewed childcare records, corrected in 2024 with no resulting incorrect payment; 2023-002 involved one of forty energy-assistance case files unavailable. Three repeated findings (003–005) concerned documentation for seven sampled procurements, monitoring of five subawards, and vendor exclusion-check evidence for six sampled transactions. Finding 006 concerned compiling support for $10 million in revenue-replacement expenditure detail after an auditor request, not loss of those funds. Management’s 2024–25 corrective-action plans (printed pp. 21–24) do not independently establish remediation. A subsequent December 29 search of the official Federal Audit Clearinghouse located the FY2024 filing (accepted October 29, 2025; report ID 2024-12-GSAFAC-0000385718). Its summary lists 51 federal awards, $47,996,614 in federal expenditure, five findings and five corrective-action plans. The report PDF could not be opened in this review; which findings repeat or were independently resolved remains unknown. The FY2025 Single Audit has not been located. The separate FY2025 financial-statement opinion does not close the federal compliance findings. Audits use sampling; these findings do not establish theft, present compliance or lack of other problems.",
       "source": "https://county.pueblo.org/sites/default/files/2024-12/Pueblo%20County%20FY23%20Single%20Audit%20Report.pdf",
       "sourceLabel": "Official FY2023 Single Audit (printed pp. 12–18, 21–24)",
-      "related": "https://county.pueblo.org/budget-and-finance-department/single-audit-reports"
+      "related": "https://app.fac.gov/dissemination/summary/2024-12-GSAFAC-0000385718",
+      "priorEdition": {
+        "id": "county-fy23-single-audit",
+        "title": "FY2023 County federal-program audit: what the six historical findings mean",
+        "status": "Historical audit · follow-up not independently verified",
+        "reviewed": "2026-12-29",
+        "summary": "The FY2023 Single Audit, dated November 6, 2024, gave a qualified compliance opinion for the federal State and Local Fiscal Recovery Funds (SLFRF) program and unmodified opinions on other major federal programs. Six reported findings identified control and compliance gaps; none reported questioned costs. This is not evidence of missing money or a current compliance finding.",
+        "detail": "Printed pp. 12–18: 2023-001 involved one of ten reviewed childcare records, corrected in 2024 with no resulting incorrect payment; 2023-002 involved one of forty energy-assistance case files unavailable. Three repeated findings (003–005) concerned documentation for seven sampled procurements, monitoring of five subawards, and vendor exclusion-check evidence for six sampled transactions. Finding 006 concerned compiling support for $10 million in revenue-replacement expenditure detail after an auditor request, not loss of those funds. Management’s 2024–25 corrective-action plans (printed pp. 21–24) do not independently establish remediation. Later Single Audit reports have not been located in this review. The separate FY2025 financial-statement opinion does not close the federal compliance findings. Audits use sampling; these findings do not establish theft, present compliance or lack of other problems.",
+        "source": "https://county.pueblo.org/sites/default/files/2024-12/Pueblo%20County%20FY23%20Single%20Audit%20Report.pdf",
+        "sourceLabel": "Official FY2023 Single Audit (printed pp. 12–18, 21–24)",
+        "related": "https://county.pueblo.org/budget-and-finance-department/single-audit-reports"
+      }
     }
   ]
 }
