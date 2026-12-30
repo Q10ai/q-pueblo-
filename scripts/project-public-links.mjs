@@ -61,7 +61,7 @@ export function projectReviewedFallbacks({routes,read,write}){
   });
   if(html!==original)write(route,html);
  }
- const receipt={schema:'qp.reviewed-external-source-fallbacks.v1',status:'REVIEWED_ALTERNATIVES_NOT_ORIGINAL_DOCUMENTS',links:records.length,distinctOriginals:seen.size,counts:Object.fromEntries(seen),records,limits:'Exact listed destinations reviewed December 28 only. Alternate current route does not substantiate historical claim. Original URLs and research data retained. No blanket source availability or current legal opinion.'};
+ const receipt={schema:'qp.reviewed-external-source-fallbacks.v1',status:'REVIEWED_ALTERNATIVES_NOT_ORIGINAL_DOCUMENTS',links:records.length,distinctOriginals:seen.size,counts:Object.fromEntries(seen),records,limits:'Exact listed destinations reviewed on their individually stated dates. Alternate current route does not substantiate historical claim. Original URLs and research data retained. No blanket source availability or current legal opinion.'};
  write('v2/reviewed-external-source-fallbacks.v1.json',JSON.stringify(receipt,null,2)+'\n');
  return receipt;
 }

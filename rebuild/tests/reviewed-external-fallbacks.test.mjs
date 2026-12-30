@@ -35,3 +35,12 @@ test('USDA historical county profiles use official same-edition routes and do no
  assert(page.get('index.html').includes('data-qp-original-source="'+pueblo+'"'));assert(page.get('index.html').includes('data-qp-original-source="'+elPaso+'"'));
  assert.equal(projectReviewedFallbacks({routes:['index.html'],read:k=>page.get(k),write:(k,t)=>page.set(k,t)}).links,0);
 });
+
+ test('October 1 county consulting uses official vote, preserving original extraction',()=>{
+ const old='https://civiciq.com/public-contract/pueblo-area-cog-mpo-and-tpr-co-eide-bailly-advisory-llc-consulting-2026-10-01', target='https://pueblococo.portal.civicclerk.com/event/9197/overview';
+ const r=policy.reviewedFallback(old);assert.equal(r.url,target);assert.equal(r.date,'2026-12-29');assert.match(r.reason,/not a signed agreement or an actual payment/);assert.equal(policy.reviewedFallback(old+'?other'),null);
+ const pages=new Map([['index.html','<html><main><a href="'+old+'">Historical extraction</a></main></html>']]);
+ assert.equal(projectReviewedFallbacks({routes:['index.html'],read:k=>pages.get(k),write:(k,t)=>pages.set(k,t)}).links,1);
+ assert(pages.get('index.html').includes('data-qp-original-source="'+old+'"'));assert(pages.get('index.html').includes('href="'+target+'"'));assert(!pages.get('index.html').includes('href="'+old+'"'));
+ assert.equal(projectReviewedFallbacks({routes:['index.html'],read:k=>pages.get(k),write:(k,t)=>pages.set(k,t)}).links,0);
+});
