@@ -25,8 +25,9 @@ async function assertAlignedTopicDoors(page) {
  });
  assert.equal(metrics.count,12);
  assert(metrics.art.every(a=>a.w>=.98&&a.h>=.98&&a.fit==='cover'),'Illustration fills the whole clickable tile: '+JSON.stringify(metrics.art));
- const larger=await page.evaluate(()=>[...document.querySelectorAll('.qp-top-tools>a,.qp-single-search>a')].map(a=>{const img=a.querySelector('img'),b=a.getBoundingClientRect(),i=img.getBoundingClientRect();return {id:a.id,w:i.width/b.width,h:i.height/b.height,fit:getComputedStyle(img).objectFit,src:img.getAttribute('src')}}));
- assert.equal(larger.length,3);assert(larger.every(a=>a.w>=.98&&a.h>=.97&&a.fit==='cover'&&a.src.startsWith('/assets/story-tiles/')),'Ask, Prompt and Search Pueblo illustrations fill their tiles '+JSON.stringify(larger));
+ const larger=await page.evaluate(()=>[...document.querySelectorAll('.qp-top-tools>a')].map(a=>{const img=a.querySelector('img'),b=a.getBoundingClientRect(),i=img.getBoundingClientRect();return {id:a.id,w:i.width/b.width,h:i.height/b.height,fit:getComputedStyle(img).objectFit,src:img.getAttribute('src')}}));
+ assert.equal(larger.length,2);assert(larger.every(a=>a.w>=.98&&a.h>=.97&&a.fit==='cover'&&a.src.startsWith('/assets/pueblo-illustrations/')),'Ask and Prompt Pueblo illustrations fill their tiles '+JSON.stringify(larger));
+ assert(await page.locator('#qp-front-search-open').evaluate(el=>{const b=el.getBoundingClientRect();return b.height>=44&&b.height<130&&el.querySelectorAll('img').length===0&&el.querySelectorAll('svg').length===1}),'Single compact Search utility, not a cropped image banner');
  assert.equal(await page.locator('.qp-welcome-art').count(),0,'Unrelated welcome montage removed');
  assert(await page.locator('.qp-compact-welcome').evaluate(w=>{const b=w.getBoundingClientRect(),d=w.querySelector(':scope>div').getBoundingClientRect();return getComputedStyle(w).display==='block'&&d.width/b.width>=.95&&b.height<330&&d.height>60}),'Welcome is compact, readable and uses the original navy-gold brand under the unchanged header');
  assert(metrics.rows.every(row=>Math.max(...row)-Math.min(...row)<=2),'Closed cards align across each row: '+JSON.stringify(metrics));
@@ -42,6 +43,9 @@ async function openHomepageReadingPaths(page) {
  assert.equal(await page.locator('main form[role="search"],main input[type="search"]').count(),0,'No search field outside its flyout');
  assert.equal(await page.locator('main a[href="/v2/library.html"]').count(),1,'Only the single homepage search entrance links to the library search');
  await assertAlignedTopicDoors(page);
+ if(await page.evaluate(()=>innerWidth<=700)){
+  const helpDoor=page.locator('#qp-home-help');await helpDoor.locator(':scope > summary').press('Enter');assert(await helpDoor.evaluate(e=>{const b=e.getBoundingClientRect(),g=e.closest('.qp-explore-grid').getBoundingClientRect();return e.open&&b.width/g.width>=.95&&e.querySelector('.qp-family-guide').getBoundingClientRect().width>=b.width*.8}),'Expanded help spans the mobile grid, with readable guidance');await helpDoor.locator(':scope > summary').press('Enter');assert.equal(await helpDoor.evaluate(e=>e.open),false);
+ }
  assert(await page.evaluate(()=>{const help=document.querySelector('#help-first'),welcome=document.querySelector('.qp-welcome-scene'),tools=document.querySelector('.qp-top-tools'),last=document.querySelector('#qp-door-research'),search=document.querySelector('#qp-front-search-open');return help.nextElementSibling===welcome&&!!(welcome.compareDocumentPosition(tools)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(last.compareDocumentPosition(search)&Node.DOCUMENT_POSITION_FOLLOWING)}),'Help, welcome, tools, all entrances then search');
  for(const panel of await panels.all()){
   assert.equal(await panel.evaluate(e=>e.open),false,'Reading path starts collapsed');
@@ -671,9 +675,9 @@ try{
  await hp.locator('#qp-home-help>summary img').scrollIntoViewIfNeeded();
  await hp.waitForFunction(()=>{const img=document.querySelector('#qp-home-help>summary img');return img?.complete&&img.naturalWidth>0});
  assert(await hp.locator('#qp-home-help>summary img').evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>=e.parentElement.getBoundingClientRect().width-2));
- assert(await hp.locator('#qp-home-help>summary img').getAttribute('src')==='/assets/story-tiles/qp-find-help-rawlings.webp');
+ assert(await hp.locator('#qp-home-help>summary img').getAttribute('src')==='/assets/pueblo-illustrations/rawlings.webp');
  const localIllustrations=await hp.locator('.qp-family-door>summary img, .qp-front-flyouts img').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));
- assert.equal(localIllustrations.length,15);assert.equal(new Set(localIllustrations).size,15);assert.deepEqual(new Set(localIllustrations),new Set([...Object.values(entranceArt),...Object.values(toolsArt)].map(x=>'/assets/'+x+'.webp')));
+ assert.equal(localIllustrations.length,14);assert.equal(new Set(localIllustrations).size,14);assert(localIllustrations.every(src=>src.startsWith('/assets/pueblo-illustrations/')),'Use exact earlier place-referenced artwork, never the source photographs');assert.deepEqual(new Set(localIllustrations),new Set([...Object.values(entranceArt),...Object.values(toolsArt)].map(x=>'/assets/'+x+'.webp')));
  const credits=hp.locator('#pueblo-photo-credits');assert.equal(await credits.locator('li').count(),16);assert.equal(await credits.locator('a').count(),32);assert((await credits.locator('p').first().textContent()).includes('artistic interpretations, not photographs'));
 
  await hp.locator('#qp-home-help>summary').click();

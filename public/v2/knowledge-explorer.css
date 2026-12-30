@@ -333,3 +333,18 @@
 #home .hero .wrap.qp-compact-welcome .ke-welcome-lead{display:block;min-height:0;max-width:70ch}
 #home .hero .wrap.qp-compact-welcome .ke-welcome-lead::after{display:none;content:none}
 @media(max-width:700px){#home .hero .wrap.qp-compact-welcome>div{padding:.75rem .8rem}}
+
+/* Restore photo-referenced artwork, not the photographs. Each entrance is a distinct full-tile mural. Search remains the single compact utility after the entrances. */
+#home .qp-art-note{display:block;margin-top:.25rem;color:#e7d8bc;font-size:.88rem}
+#home .qp-top-tools>a{aspect-ratio:2.8/1}
+#home .qp-top-tools>a#qp-front-ask>.ke-nav-art{object-position:center 54%}
+#home .qp-top-tools>a#qp-front-prompt>.ke-nav-art{object-position:center 66%}
+#home .qp-single-search>a{isolation:auto;display:flex;align-items:center;justify-content:flex-start;gap:.85rem;aspect-ratio:auto;min-height:3.6rem;max-height:none;padding:.7rem 1rem;background:linear-gradient(125deg,#251344,#172546);border:1px solid #eec06c;border-radius:.65rem}
+#home .qp-single-search>a>.qp-search-icon{flex:none;width:1.8rem;height:1.8rem;color:#ffdc94}
+#home .qp-single-search>a>span{align-self:auto;display:block;padding:0;background:none}
+#home .qp-single-search>a small{display:block;margin-top:.16rem}
+#home .qp-single-search>a:hover,#home .qp-single-search>a:focus-visible{background:linear-gradient(125deg,#3e225a,#243960)}
+@media(max-width:700px){#home .qp-top-tools>a{aspect-ratio:1.2/1}#home .qp-art-note{font-size:.8rem}#home .qp-single-search>a{padding:.65rem .75rem}}
+
+/* Readable mobile expansion: collapsed artwork remains a square tile; the selected topic spans the full grid width. */
+@media(max-width:700px){#home .qp-taco-front .qp-explore-grid>li:has(>.qp-family-door[open]){grid-column:1/-1}#home .qp-family-door[open]>summary{aspect-ratio:2.75/1;min-height:7rem}#home .qp-family-door[open]>summary .ke-card-copy{padding:.8rem .65rem .55rem}#home .qp-family-door[open] .qp-family-guide{margin:.65rem}.qp-family-door[open] .qp-family-links{padding-inline:.65rem}}
