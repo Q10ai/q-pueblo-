@@ -1021,6 +1021,17 @@
         "yes": 7,
         "no": 0
       }
+    },
+    {
+      "id": "county-fy23-single-audit",
+      "title": "FY2023 County federal-program audit: what the six historical findings mean",
+      "status": "Historical audit · follow-up not independently verified",
+      "reviewed": "2026-12-29",
+      "summary": "The FY2023 Single Audit, dated November 6, 2024, gave a qualified compliance opinion for the federal State and Local Fiscal Recovery Funds (SLFRF) program and unmodified opinions on other major federal programs. Six reported findings identified control and compliance gaps; none reported questioned costs. This is not evidence of missing money or a current compliance finding.",
+      "detail": "Printed pp. 12–18: 2023-001 involved one of ten reviewed childcare records, corrected in 2024 with no resulting incorrect payment; 2023-002 involved one of forty energy-assistance case files unavailable. Three repeated findings (003–005) concerned documentation for seven sampled procurements, monitoring of five subawards, and vendor exclusion-check evidence for six sampled transactions. Finding 006 concerned compiling support for $10 million in revenue-replacement expenditure detail after an auditor request, not loss of those funds. Management’s 2024–25 corrective-action plans (printed pp. 21–24) do not independently establish remediation. Later Single Audit reports have not been located in this review. The separate FY2025 financial-statement opinion does not close the federal compliance findings. Audits use sampling; these findings do not establish theft, present compliance or lack of other problems.",
+      "source": "https://county.pueblo.org/sites/default/files/2024-12/Pueblo%20County%20FY23%20Single%20Audit%20Report.pdf",
+      "sourceLabel": "Official FY2023 Single Audit (printed pp. 12–18, 21–24)",
+      "related": "https://county.pueblo.org/budget-and-finance-department/single-audit-reports"
     }
   ]
 }
