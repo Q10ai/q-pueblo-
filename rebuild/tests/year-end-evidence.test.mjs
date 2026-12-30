@@ -8,7 +8,7 @@ test('year-end provenance rejects duplicates, future dates, unsafe links and fin
  }
 });
 test('one evidence set generates corresponding pages and searchable entries',()=>{
- const files=new Map(['v2/now.html','follow-money.html','pueblo-boulevard-pura-repayment.html','v2/research/county-budget-recovery-2026.html','v2/kos/money.html','v2/research/county-money-ledger-2026-12-05.html','v2/research/cccap-pueblo-2026-11-30.html','v2/research/regional-service-continuity-2026-12-01.html','v2/research/pediatric-medicaid-continuity-2026-12-01.html','v2/records-access.html','v2/research/council-dec28-2026.html','project-falcon.html','v2/research/project-falcon-2026-12-08.html','v2/research/pueblo-airport-hangar-2026-11-26.html'].map(p=>[p,'<h1>Existing</h1><p>Historical original</p>']));
+ const files=new Map(['v2/now.html','now.html','v2/kos/governance.html','v2/research/pueblo-west-finance-october-2026.html','follow-money.html','pueblo-boulevard-pura-repayment.html','v2/research/county-budget-recovery-2026.html','v2/kos/money.html','v2/research/county-money-ledger-2026-12-05.html','v2/research/cccap-pueblo-2026-11-30.html','v2/research/regional-service-continuity-2026-12-01.html','v2/research/pediatric-medicaid-continuity-2026-12-01.html','v2/records-access.html','v2/research/council-dec28-2026.html','project-falcon.html','v2/research/project-falcon-2026-12-08.html','v2/research/pueblo-airport-hangar-2026-11-26.html'].map(p=>[p,'<h1>Existing</h1><p>Historical original</p>']));
  const index='v2/library-index.v1.json';files.set(index,JSON.stringify({documents:[],collections:[{id:'pages'},{id:'living'}]}));
  projectYearEndEvidence({read:p=>files.get(p),write:(p,v)=>files.set(p,v)});
  for(const [p,html] of files)if(p!==index)assert.match(html,/Historical original/);
@@ -23,6 +23,10 @@ test('one evidence set generates corresponding pages and searchable entries',()=
  }
  assert(!files.get('v2/now.html').includes('id="ye-'+historical+'"'));
  assert(l.documents.some(d=>d.url==='/follow-money.html#ye-'+historical));
+ for(const p of ['v2/now.html','now.html','v2/kos/governance.html','v2/research/pueblo-west-finance-october-2026.html']){
+  assert(files.get(p).includes('id="ye-pw-2026-canvass-6b-6c"'));assert.match(files.get(p),/6,629 yes and 10,268 no/);assert.match(files.get(p),/5,900 yes and 10,632 no/);assert.match(files.get(p),/not the 2022 road-maintenance 6C/);
+ }
+ assert.match(files.get('now.html'),/superseded by the County/);assert.match(files.get('v2/research/pueblo-west-finance-october-2026.html'),/719-583-6060/);
  assert.throws(()=>projectYearEndEvidence({read:p=>files.get(p),write:(p,v)=>files.set(p,v)}));
 });
 
