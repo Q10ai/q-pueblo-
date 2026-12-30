@@ -42,10 +42,12 @@
   if((h.endsWith('.google.com')&&['drive','docs'].includes(h.split('.')[0]))||h==='forms.gle'||h.endsWith('.sharepoint.com')||h==='bit.ly'||h==='tinyurl.com'||h==='t.co')return result('review','permission-or-redirect-review');
   return result('review','external-destination-not-reverified');
  }
- // These exact historical links were individually checked on December 28, 2026.
+ // These exact historical links were individually reviewed on the stated dates.
  // Keep original citations in evidence records; only the reader-facing destination changes.
  function reviewedFallback(raw,label=''){
   const date='2026-12-28';
+  if(raw==='https://civiciq.com/public-contract/pueblo-area-cog-mpo-and-tpr-co-eide-bailly-advisory-llc-consulting-2026-10-01')return {url:'https://pueblococo.portal.civicclerk.com/event/9197/overview',label:'Pueblo County official October 1, 2026 agenda and consulting vote',reason:'Earlier secondary extraction was not accessible and mislabeled the contracting entity. The County portal records a 3–0 approval of an estimated $170,950 consulting engagement, not a signed agreement or an actual payment.',date:'2026-12-29'};
+
   if(raw==='https://www.pueblo.us/1622/Transparency-Portal'){
    const media=/social|media/i.test(label);
    return {url:media?'https://www.pueblo.us/1433/Media-Production':'https://www.pueblo.us/2229/Financial-Transparency',label:media?'City media and official social channels':'City financial transparency — current finance route',reason:'Former general City transparency directory returns not found; alternative is scoped, not the original directory.',date};
