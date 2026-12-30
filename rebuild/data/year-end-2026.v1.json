@@ -1104,6 +1104,28 @@
       "source": "https://cpw.state.co.us/state-parks/lake-pueblo-state-park/lake-pueblo-state-park-park-highlights",
       "sourceLabel": "CPW Lake Pueblo seasonal ramp and park information",
       "related": "https://cpw.state.co.us/state-parks/lake-pueblo-state-park"
+    },
+    {
+      "id": "county-finance-sow",
+      "title": "October 1 County finance consulting: approval and estimated fee ceiling",
+      "status": "Approved 3–0; signed agreement and actual payments unverified",
+      "reviewed": "2026-12-29",
+      "summary": "Pueblo County commissioners approved item 3c on October 1, 2026. The September 29 statement of work estimates fees not to exceed $170,950: $7,900 weekly for 13 weeks, then $5,250 weekly for 13 weeks.",
+      "detail": "The official Board portal records three yes votes from Miles Lucero, Zach Swearingen and Paula McPheeters; no opposing votes or abstentions. The attached draft identifies Pueblo County, not PACOG, as the client. It follows the August 18 Master Services Agreement (Resolution 26-246). The two weekly fee tiers total $170,950; the SOW allows mutually agreed service adjustments and separately approved additional work. The posted resolution has blank signature fields, and the agreement acceptance lines are blank. This is an approved proposed engagement and estimated fee ceiling, not a verified signed agreement, actual invoice, payment, service delivery or total audit cost. Check the Board's item 3c attachments and vote record; a separate work session on the same date was not the statutory meeting.",
+      "source": "https://pueblococo.portal.civicclerk.com/event/9197/overview",
+      "sourceLabel": "Official October 1 statutory meeting, item 3c and recorded vote",
+      "related": "https://pueblococo.portal.civicclerk.com/event/9197/files/attachment/8702",
+      "amounts": {
+        "firstWeekly": 7900,
+        "firstWeeks": 13,
+        "secondWeekly": 5250,
+        "secondWeeks": 13,
+        "estimatedFee": 170950,
+        "yes": 3,
+        "no": 0,
+        "abstain": 0
+      },
+      "historicalDate": "2026-10-01"
     }
   ]
 }
