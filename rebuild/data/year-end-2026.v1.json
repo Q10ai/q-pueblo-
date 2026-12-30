@@ -812,11 +812,22 @@
       "id": "county-audited-debt",
       "title": "County financial report distinguishes capital reimbursement and operations",
       "status": "2025 financial report with subsequent-event disclosure",
-      "reviewed": "2026-12-24",
+      "reviewed": "2026-12-29",
       "summary": "The County’s 2025 Annual Comprehensive Financial Report describes December 2026 certificates-of-participation financing as reimbursing eligible past capital costs to restore liquidity, rather than financing recurring operations.",
-      "detail": "That is the County’s management description of the financing purpose, not proof of every December transaction or a claim the debt is costless. Follow the actual subsequent-event notes, closing documents, repayment schedules and fund transfers. The report also distinguishes reserve targets from actual balances.",
+      "detail": "That is the County’s management description of the financing purpose, not proof of every December transaction or a claim the debt is costless. Follow the actual subsequent-event notes, closing documents, repayment schedules and fund transfers. The report also distinguishes reserve targets from actual balances. The Office of the State Auditor's official filing portal identifies County of Pueblo control 563.00 and records processed annual financial-audit submissions for 2024 and 2025. Both linked ACFRs are financial-statement reports. The FY2025 report's transmittal letter explicitly says the federal Single Audit is separate; state processing does not establish federal compliance or corrective-action closure. Comparing the financial-statement audit control reports is instructive: FY2024 printed pp. 172–173 (report dated October 2, 2025) identifies no material weaknesses or reportable noncompliance within its limited tests; the FY2025 report printed pp. 174–175 (December 7, 2026) identifies seven material weaknesses, two significant deficiencies and two findings also described as material noncompliance. Neither report opines on overall control effectiveness, and the difference does not by itself prove a specific cause, loss or present remediation.",
       "source": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=35",
-      "sourceLabel": "County FY2025 ACFR, printed p. 12"
+      "sourceLabel": "County FY2025 ACFR, printed p. 12",
+      "priorEdition": {
+        "id": "county-audited-debt",
+        "title": "County financial report distinguishes capital reimbursement and operations",
+        "status": "2025 financial report with subsequent-event disclosure",
+        "reviewed": "2026-12-24",
+        "summary": "The County’s 2025 Annual Comprehensive Financial Report describes December 2026 certificates-of-participation financing as reimbursing eligible past capital costs to restore liquidity, rather than financing recurring operations.",
+        "detail": "That is the County’s management description of the financing purpose, not proof of every December transaction or a claim the debt is costless. Follow the actual subsequent-event notes, closing documents, repayment schedules and fund transfers. The report also distinguishes reserve targets from actual balances.",
+        "source": "https://county.pueblo.org/sites/default/files/2026-12/Pueblo%20County%20Annual%20Comprehensive%20Financial%20Report%202025.pdf#page=35",
+        "sourceLabel": "County FY2025 ACFR, printed p. 12"
+      },
+      "related": "https://apps.leg.co.gov/osa/lg/local_govs/50"
     },
     {
       "id": "us50-resurfacing",
