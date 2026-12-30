@@ -27,7 +27,8 @@ async function assertAlignedTopicDoors(page) {
  assert(metrics.art.every(a=>a.w>=.98&&a.h>=.98&&a.fit==='cover'),'Illustration fills the whole clickable tile: '+JSON.stringify(metrics.art));
  const larger=await page.evaluate(()=>[...document.querySelectorAll('.qp-top-tools>a,.qp-single-search>a')].map(a=>{const img=a.querySelector('img'),b=a.getBoundingClientRect(),i=img.getBoundingClientRect();return {id:a.id,w:i.width/b.width,h:i.height/b.height,fit:getComputedStyle(img).objectFit,src:img.getAttribute('src')}}));
  assert.equal(larger.length,3);assert(larger.every(a=>a.w>=.98&&a.h>=.97&&a.fit==='cover'&&a.src.startsWith('/assets/story-tiles/')),'Ask, Prompt and Search Pueblo illustrations fill their tiles '+JSON.stringify(larger));
- assert(await page.locator('.qp-welcome-art').evaluate(img=>{const b=img.getBoundingClientRect(),w=img.closest('.qp-compact-welcome').getBoundingClientRect();return b.width/w.width>=.40&&b.height>=100&&img.getAttribute('src')==='/assets/story-tiles/qp-refresh-ecoasis.webp'}),'Welcome shows Pueblo-based illustrated scenery rather than corner icon');
+ assert.equal(await page.locator('.qp-welcome-art').count(),0,'Unrelated welcome montage removed');
+ assert(await page.locator('.qp-compact-welcome').evaluate(w=>{const b=w.getBoundingClientRect(),d=w.querySelector(':scope>div').getBoundingClientRect();return getComputedStyle(w).display==='block'&&d.width/b.width>=.95&&b.height<330&&d.height>60}),'Welcome is compact, readable and uses the original navy-gold brand under the unchanged header');
  assert(metrics.rows.every(row=>Math.max(...row)-Math.min(...row)<=2),'Closed cards align across each row: '+JSON.stringify(metrics));
  assert.equal(metrics.clipped.length,0,'Topic titles and descriptions fit their cards: '+JSON.stringify(metrics));
 }
@@ -671,8 +672,8 @@ try{
  await hp.waitForFunction(()=>{const img=document.querySelector('#qp-home-help>summary img');return img?.complete&&img.naturalWidth>0});
  assert(await hp.locator('#qp-home-help>summary img').evaluate(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>=e.parentElement.getBoundingClientRect().width-2));
  assert(await hp.locator('#qp-home-help>summary img').getAttribute('src')==='/assets/story-tiles/qp-find-help-rawlings.webp');
- const localIllustrations=await hp.locator('.qp-family-door>summary img, .qp-front-flyouts img, .qp-welcome-art').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));
- assert.equal(localIllustrations.length,16);assert.equal(new Set(localIllustrations).size,16);assert.deepEqual(new Set(localIllustrations),new Set([...Object.values(entranceArt),...Object.values(toolsArt)].map(x=>'/assets/'+x+'.webp')));
+ const localIllustrations=await hp.locator('.qp-family-door>summary img, .qp-front-flyouts img').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));
+ assert.equal(localIllustrations.length,15);assert.equal(new Set(localIllustrations).size,15);assert.deepEqual(new Set(localIllustrations),new Set([...Object.values(entranceArt),...Object.values(toolsArt)].map(x=>'/assets/'+x+'.webp')));
  const credits=hp.locator('#pueblo-photo-credits');assert.equal(await credits.locator('li').count(),16);assert.equal(await credits.locator('a').count(),32);assert((await credits.locator('p').first().textContent()).includes('artistic interpretations, not photographs'));
 
  await hp.locator('#qp-home-help>summary').click();
