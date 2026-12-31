@@ -71,9 +71,9 @@ try{
  await subjectArtPage.goto(base+'/v2/knowledge-explorer.html#all-subjects',{waitUntil:'domcontentloaded'});
  const subjectTiles=subjectArtPage.locator('#all-subjects .ke-illustrated-subject');
  assert.equal(await subjectTiles.count(),25);
- const subjectGeometry=await subjectTiles.first().locator('summary').evaluate(e=>{const img=e.querySelector('img'),a=e.getBoundingClientRect(),b=img.getBoundingClientRect();return {w:b.width/a.width,h:b.height/a.height,fit:getComputedStyle(img).objectFit}});
+ const subjectGeometry=await subjectTiles.first().locator(':scope > summary').evaluate(e=>{const img=e.querySelector('img'),a=e.getBoundingClientRect(),b=img.getBoundingClientRect();return {w:b.width/a.width,h:b.height/a.height,fit:getComputedStyle(img).objectFit}});
  assert(subjectGeometry.w>=.98&&subjectGeometry.h>=.98&&subjectGeometry.fit==='cover');
- await subjectTiles.first().locator('summary').press('Enter');assert(await subjectTiles.first().evaluate(e=>e.open));
+ await subjectTiles.first().locator(':scope > summary').press('Enter');assert(await subjectTiles.first().evaluate(e=>e.open));
  await subjectArtPage.close();
  const res=await fetch(base+'/v2/research/knowledge-projection-receipt.v1.json');
  assert(res.ok,'Projected research receipt must be available');
