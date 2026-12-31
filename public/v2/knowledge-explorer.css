@@ -397,3 +397,22 @@
   #home header.site .nav-links{grid-template-columns:repeat(3,minmax(0,1fr))}
  }
 }
+
+/* AI is part of the welcome, not a buried technical subject. Use the existing Q Pueblo palette. */
+#home .qp-ai-intro{border:1px solid #d8ae69;border-radius:.65rem;background:#201c41;padding:.8rem;margin-top:.65rem;margin-bottom:.7rem}
+#home .qp-ai-intro h2{font-size:clamp(1.28rem,3vw,1.85rem);margin:0 0 .4rem;color:#ffe3a4}
+#home .qp-ai-intro p{margin:.3rem 0 .6rem;max-width:90ch;color:#fff4ed;font-size:.96rem;line-height:1.5}
+#home .qp-ai-intro .qp-ai-boundary{color:#e8dff3;font-size:.87rem}
+#home .qp-ai-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.55rem 0}
+#home .qp-ai-quick a{display:flex;justify-content:center;align-items:center;text-align:center;min-height:44px;border:1px solid #d8ae69;border-radius:.4rem;background:#35265a;padding:.45rem;color:#fff4ce;font-weight:750;text-decoration:none;line-height:1.2}
+#home .qp-ai-quick a:hover,#home .qp-ai-quick a:focus-visible{background:#514075}
+#home .qp-ai-reading{border-top:1px solid #8b759a;padding-top:.3rem}
+#home .qp-ai-reading>summary{min-height:44px;display:list-item;cursor:pointer;padding:.6rem .2rem;color:#ffe3a4;font-weight:750}
+#home .qp-ai-pathways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.45rem 0}
+#home .qp-ai-pathways section{background:#2b214b;border:1px solid #a58ab7;padding:.7rem;border-radius:.45rem;min-width:0}
+#home .qp-ai-pathways h3{font-size:1.05rem;margin:0 0 .35rem}
+#home .qp-ai-pathways ul{list-style:none;margin:0;padding:0}
+#home .qp-ai-pathways li{margin:0}
+#home .qp-ai-pathways a{display:flex;align-items:center;min-height:44px;padding:.4rem .1rem;line-height:1.35;overflow-wrap:anywhere}
+#home .qp-ai-reading #ai-future{width:100%;padding-top:1rem;margin-inline:0}
+@media(max-width:700px){#home .qp-ai-pathways{grid-template-columns:1fr}#home .qp-ai-quick a{font-size:.82rem;padding:.4rem .2rem}}
