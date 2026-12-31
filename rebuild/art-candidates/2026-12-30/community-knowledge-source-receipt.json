@@ -1,0 +1,106 @@
+{
+  "scope": "Draft source-referenced editorial set, not live or individually accepted. Original header exact Git blob 8ad631ed9b5f1725ac881980171b28981996b9a5 used as style reference only. Four true local places/objects; historic former Chieftain, not current newsroom. No shelter image, no defunct racecourse or stereotype.",
+  "sheet": "community-knowledge-2x2.png",
+  "sheet_sha256": "6c7296661263173022b3065667ab7be2708f91c9c26fc8aba0e1a7e54761e36b",
+  "sheet_blob": "c34d87489281cb91232b1a85d75b8fab72b120e6",
+  "license": "Each component attribution and applicable original photo license retained; compilation CC BY-SA 4.0 where applicable with components individually identified, no endorsement; verify rights before any publication.",
+  "entries": [
+    {
+      "topic": "social",
+      "name": "bus",
+      "region": "UL",
+      "file": "Pueblo Transit bus in 2025.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Pueblo_Transit_bus_in_2025.JPG",
+      "author": "Jeffrey Beall",
+      "date": "2025-10-02",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Pueblo_Transit_bus_in_2025.JPG/960px-Pueblo_Transit_bus_in_2025.JPG",
+      "context": "https://www.pueblo.us/2933/Riders-Guide",
+      "limits": "Actual 2025 Pueblo Transit bus and center as visual metaphor for community access. Removed advertisement and route display; illustrated people are fictional, no real passenger identities, no current schedule guarantee.",
+      "artifact": "editorial-bus.webp",
+      "sha256": "aa03881b5191b8fb48153a869d624683f75d0a32706f4f551016c1acf1cd3da0",
+      "gitBlob": "0acd7e173dda654b89dda6f8cb0a57dd26a6eab3",
+      "dimensions": [
+        627,
+        627
+      ],
+      "reference_file": "bus-reference.jpg",
+      "reference_sha256": "7af79d92c8feb0b59b78b2a91ce7d325c793c9b87ac8e880bc510c1fb4e7fec8",
+      "adaptation": "AI-assisted painterly editorial illustration with fictional lighting/context; changes indicated; original reference retained"
+    },
+    {
+      "topic": "media",
+      "name": "chieftain",
+      "region": "UR",
+      "file": "The Pueblo Chieftain.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Pueblo_Chieftain.JPG",
+      "author": "Jeffrey Beall",
+      "date": "2017-07-07",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/The_Pueblo_Chieftain.JPG/960px-The_Pueblo_Chieftain.JPG",
+      "context": "https://pueblocounty.news/article/the-chieftains-new-chapter-on-main-street-003f55",
+      "limits": "Historical former Sixth Street newspaper offices from dated photo; reporting indicates newsroom moved. No depiction of current Chieftain offices or service. Newspaper sheet is editorial illustrative motif, no article reproduction.",
+      "artifact": "editorial-chieftain.webp",
+      "sha256": "f911d8ac775613cbcd91d62e7e072ce9a7170fa76f2883f9da78cff2f96ca138",
+      "gitBlob": "dcd1756d7472143b60a1bcf9a75ee16c9002d9cd",
+      "dimensions": [
+        627,
+        627
+      ],
+      "reference_file": "chieftain-reference.jpg",
+      "reference_sha256": "6a49bc6a6bf1154279b29cdc8dc623bcad038ede18fac1622ec4cfb9e6a586aa",
+      "adaptation": "AI-assisted painterly editorial illustration with fictional lighting/context; changes indicated; original reference retained"
+    },
+    {
+      "topic": "solutions",
+      "name": "pcc",
+      "region": "LL",
+      "file": "Pueblo Community College administration building.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pueblo_Community_College_administration_building.jpg",
+      "author": "Jeffrey Beall",
+      "date": "2017-07-07",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Pueblo_Community_College_administration_building.jpg/960px-Pueblo_Community_College_administration_building.jpg",
+      "context": "https://pueblocc.edu/pueblo",
+      "limits": "Actual administration building as community education and skills metaphor; dated exterior reference, not a current program, exact landscape or availability guarantee.",
+      "artifact": "editorial-pcc.webp",
+      "sha256": "34ab119b0e561f94c1689f9e0b5d62c90538da3c8bbf59fdc0755b31670a5cf7",
+      "gitBlob": "aeee00703bd1bff987213324b0f41f2c8f5b2a42",
+      "dimensions": [
+        627,
+        627
+      ],
+      "reference_file": "pcc-reference.jpg",
+      "reference_sha256": "dfa14855c68479360c690dcfcc5161db71bdc24de956e26268c00c04fccb5880",
+      "adaptation": "AI-assisted painterly editorial illustration with fictional lighting/context; changes indicated; original reference retained"
+    },
+    {
+      "topic": "ai-rights",
+      "name": "larc",
+      "region": "LR",
+      "file": "Library and Academic Resource Center, CSU Pueblo 2024-03-15.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Library_and_Academic_Resource_Center,_CSU_Pueblo_2024-03-15.jpg",
+      "author": "Xnatedawgx",
+      "date": "2024-03-15",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Library_and_Academic_Resource_Center,_CSU_Pueblo_2024-03-15.jpg/960px-Library_and_Academic_Resource_Center,_CSU_Pueblo_2024-03-15.jpg",
+      "context": "https://www.csupueblo.edu/library/",
+      "limits": "Actual CSU Pueblo library exterior plus symbolic open book representing access to information and intellectual autonomy; not an AI rights office, AI policy, legal advice or current weather claim.",
+      "artifact": "editorial-larc.webp",
+      "sha256": "b088b4141347c3fc21676cbcd2a59d3f858e3b531ba10ba10dd9578ce676528e",
+      "gitBlob": "c1c7dd1cccc2e9169082fe5050f01e414024837c",
+      "dimensions": [
+        627,
+        627
+      ],
+      "reference_file": "larc-reference.jpg",
+      "reference_sha256": "fd86addb3d022bbfe87af3a24ef7f6ac2c0cba50bce4f21713c04d250dafde30",
+      "adaptation": "AI-assisted painterly editorial illustration with fictional lighting/context; changes indicated; original reference retained"
+    }
+  ],
+  "publication": false
+}

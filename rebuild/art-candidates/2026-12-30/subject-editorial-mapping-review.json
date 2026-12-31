@@ -1,5 +1,5 @@
 {
-  "status": "draft, independent visual and owner review pending; no release",
+  "status": "25 proposed mapped, not applied to site; visual, semantic, accessibility, owner review and release tests pending",
   "source_readme": "README.md",
   "baseline": "Existing projectSubjectArt requires 25 distinct topic images. This semantic placement plan is not a replacement for existing route IDs; verify exact catalogue before applying.",
   "mapped": [
@@ -128,26 +128,33 @@
       "source": "editorial-river.webp",
       "region": "full",
       "limits": "Waterworks Park Arkansas River south-bank view. Artistic lighting, no measured flow, flood, access or water-quality claim."
-    }
-  ],
-  "pending": [
+    },
     {
       "topic": "social",
-      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+      "source": "editorial-bus.webp",
+      "region": "full",
+      "limits": "Actual 2025 Pueblo Transit bus and center as visual metaphor for community access. Removed advertisement and route display; illustrated people are fictional, no real passenger identities, no current schedule guarantee."
     },
     {
       "topic": "media",
-      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+      "source": "editorial-chieftain.webp",
+      "region": "full",
+      "limits": "Historical former Sixth Street newspaper offices from dated photo; reporting indicates newsroom moved. No depiction of current Chieftain offices or service. Newspaper sheet is editorial illustrative motif, no article reproduction."
     },
     {
       "topic": "solutions",
-      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+      "source": "editorial-pcc.webp",
+      "region": "full",
+      "limits": "Actual administration building as community education and skills metaphor; dated exterior reference, not a current program, exact landscape or availability guarantee."
     },
     {
       "topic": "ai-rights",
-      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+      "source": "editorial-larc.webp",
+      "region": "full",
+      "limits": "Actual CSU Pueblo library exterior plus symbolic open book representing access to information and intellectual autonomy; not an AI rights office, AI policy, legal advice or current weather claim."
     }
   ],
+  "pending": [],
   "gates": [
     "verify existing catalogue and aliases",
     "source permissions and credit including CC BY-SA derivatives",
