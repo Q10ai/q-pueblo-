@@ -118,6 +118,13 @@ for(const [name,expected] of [["bridge","64fa33a73489e012b7598abcd35ffe5168ccbae
  write('assets/'+relative,bytes);
 }
 
+// Four new source-credited header-style editorial proofs; old art retained for rollback.
+for(const [name,expected] of [["header-style-cityhall-20261231","c64339bd2628c9bd22078fb604ecb5894797c54075bb353ecd2210dabe78823d"],["header-style-lake-20261231","32ea5568ec02da0f0724125420d2d3043816648653980d3d03edec0f4833d6e9"],["header-style-riverwalk-20261231","3bb0e15121ccb497f06f72c72ea226d3aad5d6db96f889e5b29da5596e6aebbf"],["header-style-steel-20261231","07945ce2102f6925de34d27c79c5f294a5f765f5ea16d20f2ff618dfcffc1c7e"]]){
+ const relative="pueblo-illustrations/"+name+".webp",bytes=fs.readFileSync(path.join(ROOT,"assets",relative));
+ if(hash(bytes)!==expected)throw Error("Header-style illustration digest mismatch: "+relative);
+ write("assets/"+relative,bytes);
+}
+
 // Explicit public-only registry; no raw observations or private records.
 write('data/qp-public-technology-observatory-2026-12-05.json',fs.readFileSync('public/data/qp-public-technology-observatory-2026-12-05.json'));
 write('_headers',fs.readFileSync('public/_headers'));

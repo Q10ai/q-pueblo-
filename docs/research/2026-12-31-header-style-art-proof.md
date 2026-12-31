@@ -1,0 +1,9 @@
+# Q Pueblo art-direction proof — December 31, 2026
+Status: four-image visual candidate, not complete estate replacement. Existing masthead and original images retained. 
+Visual standard: original Q Pueblo masthead (deep cobalt/violet, luminous gold, turquoise, chile red and coral-magenta), crisp carefully composed dimensional illustration, no decorative ethnic stereotypes, beige icon diagrams or generic landscape conceits. Full-bleed subject art, readable labels overlay only the lower edge. Utilities belong in the compact toolbar, not oversized decorative tiles. User's examples are reference guidance, not independent evidence of depicted buildings.
+New image interpretations of the four already-documented photo references:
+- City Hall: David Shankbone, 2008-03, https://commons.wikimedia.org/wiki/File:Pueblo_City_Hall_by_David_Shankbone.jpg — CC BY-SA 3.0 (adaptation same license).
+- Historic Arkansas Riverwalk: David Shankbone, 2008-03-28, https://commons.wikimedia.org/wiki/File:Pueblo_River_Walk_by_David_Shankbone.jpg — CC BY-SA 3.0 (adaptation same license).
+- Rocky Mountain steelworks: Quintin Soloviev, 2026-03-21, https://commons.wikimedia.org/wiki/File:EVRAZ_Rocky_Mountain_Steel_Mill.jpg — CC BY 4.0.
+- Lake Pueblo from dam: Jeffrey Beall, 2023-12-06, https://commons.wikimedia.org/wiki/File:View_from_Lake_Pueblo_Dam.JPG — CC BY 4.0.
+Generative reinterpretation of reference geometry, hue, mood, lighting and incidental objects; cropped separate panels to WEBP previews. No photos or new factual claims. No assertion that industrial facilities are illuminated or operational today. User visual review and artwork-wide audit outstanding. Remaining eight family entrance images, 25 subject guides and story illustrations are not declared updated by this proof. Original art remains available for rollback.
