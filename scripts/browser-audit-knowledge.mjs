@@ -64,6 +64,17 @@ try{
  assert.equal(await conceptPage.locator('svg.dc-art').count(),0);
  assert(await concept.evaluate(e=>{const img=e.querySelector('img'),b=img.getBoundingClientRect();return b.x>=0&&b.right<=innerWidth+1&&b.width>=e.clientWidth-2}));
  await conceptPage.close();
+ const artwork=await fetch(base+'/v2/research/header-style-art-receipt.v1.json').then(r=>{assert(r.ok);return r.json()});
+ assert.equal(Object.keys(artwork.subjectMap).length,25);assert.equal(new Set(Object.values(artwork.subjectMap)).size,25);
+ assert(artwork.replaced>0&&artwork.originalAssetsPreserved);
+ const subjectArtPage=await browser.newPage({viewport:{width:390,height:850}});
+ await subjectArtPage.goto(base+'/v2/knowledge-explorer.html#all-subjects',{waitUntil:'domcontentloaded'});
+ const subjectTiles=subjectArtPage.locator('#all-subjects .ke-illustrated-subject');
+ assert.equal(await subjectTiles.count(),25);
+ const subjectGeometry=await subjectTiles.first().locator('summary').evaluate(e=>{const img=e.querySelector('img'),a=e.getBoundingClientRect(),b=img.getBoundingClientRect();return {w:b.width/a.width,h:b.height/a.height,fit:getComputedStyle(img).objectFit}});
+ assert(subjectGeometry.w>=.98&&subjectGeometry.h>=.98&&subjectGeometry.fit==='cover');
+ await subjectTiles.first().locator('summary').press('Enter');assert(await subjectTiles.first().evaluate(e=>e.open));
+ await subjectArtPage.close();
  const res=await fetch(base+'/v2/research/knowledge-projection-receipt.v1.json');
  assert(res.ok,'Projected research receipt must be available');
  const receipt=await res.json();
@@ -688,7 +699,7 @@ try{
  assert(await hp.locator('#qp-home-help>summary img').getAttribute('src')==='/assets/pueblo-illustrations/header-style-help-20261231.webp');
  const localIllustrations=await hp.locator('.qp-family-door>summary img, .qp-front-flyouts img').evaluateAll(xs=>xs.map(x=>x.getAttribute('src')));
  assert.equal(localIllustrations.length,12);assert.equal(new Set(localIllustrations).size,12);assert(localIllustrations.every(src=>src.startsWith('/assets/pueblo-illustrations/')),'Use exact source-attributed artwork, never the source photographs');assert.deepEqual(new Set(localIllustrations),new Set(Object.values(entranceArt).map(x=>'/assets/'+x+'.webp')));
- const credits=hp.locator('#pueblo-photo-credits');assert.equal(await credits.locator('li').count(),16);assert.equal(await credits.locator('a').count(),32);assert((await credits.locator('p').first().textContent()).includes('artistic interpretations, not photographs'));
+ const credits=hp.locator('#pueblo-photo-credits');assert.equal(await credits.locator('li').count(),22);assert.equal(await credits.locator('a').count(),44);assert((await credits.locator('p').first().textContent()).includes('artistic interpretations, not photographs'));
 
  await hp.locator('#qp-home-help>summary').click();
  assert(await hp.locator('#qp-home-help .qp-family-guide').isVisible());
