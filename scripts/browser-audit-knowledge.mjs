@@ -709,6 +709,43 @@ try{
  await council320Context.close();reports.push({width:320,councilOriginalIllustrationAndNoOverflow:true});
 
  await hc.close();reports.push({width:390,helpLocalSearch:true,helpCategoryReset:true});
+
+ // Qualify the new discovery and learning paths against the actual clean release, not fixtures.
+ for(const width of [320,390,1024]){
+  const ctx=await browser.newContext({viewport:{width,height:850}}),dp=await ctx.newPage();
+  const open=async()=>{await dp.goto(base+'/v2/knowledge-explorer.html#discovery-pathways',{waitUntil:'domcontentloaded'});await dp.waitForFunction(()=>document.querySelector('#qp-discovery-collection')?.options.length===26);await dp.locator('#qp-discovery-topic').fill('Great Pueblo Flood');};
+  await open();
+  await dp.getByRole('button',{name:'Discover',exact:true}).click();
+  const flood=dp.locator('#qp-discovery-pathways a[href="/v2/time-machine.html?story=heritage-flood"]');
+  await flood.waitFor({state:'visible'});
+  assert.match(await dp.locator('#qp-discovery-pathways [role=status]').innerText(),/catalog (title or alias )?match/i);
+  assert(!/Not all indexes loaded/.test(await dp.locator('#qp-discovery-pathways [role=status]').innerText()),'All production discovery indexes load');
+  assert(await dp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Discovery mobile width '+width);
+  await dp.locator('#qp-discovery-topic').fill('zzzznoanswer999');
+  await dp.getByRole('button',{name:'Discover',exact:true}).click();
+  await dp.waitForFunction(()=>/research lead/.test(document.querySelector('#qp-discovery-pathways [role=status]')?.innerText||''));
+  await dp.locator('#qp-discovery-topic').fill('Great Pueblo Flood');
+  await dp.getByRole('button',{name:'Read',exact:true}).click();
+  await dp.waitForURL('**/v2/library.html?q=Great%20Pueblo%20Flood');
+  assert.equal(await dp.locator('#library-query').inputValue(),'Great Pueblo Flood');
+  for(const [label,goal,format] of [['Investigate','research','deep'],['Create','write','summary']]){
+   await open();await dp.getByRole('button',{name:label,exact:true}).click();
+   await dp.waitForFunction(()=>document.querySelector('#qp-prompt-question')?.value.includes('Great Pueblo Flood'));
+   assert.equal(await dp.locator('#qp-prompt-goal').inputValue(),goal);
+   assert.equal(await dp.locator('#qp-prompt-format').inputValue(),format);
+   assert.match(await dp.locator('#qp-prompt-question').inputValue(),/existing evidence; label gaps and uncertainty; cite original sources/);
+  }
+  await dp.goto(base+'/v2/time-machine.html?story=heritage-flood',{waitUntil:'domcontentloaded'});
+  await dp.locator('#tm-results .qp-tm-card').waitFor({state:'visible'});assert.equal(await dp.locator('#tm-results .qp-tm-card').count(),1);
+  await dp.locator('#tm-age').selectOption('4-7');assert.match(await dp.locator('#tm-results article').innerText(),/very big flood/);
+  await dp.locator('#tm-age').selectOption('15-17');assert.match(await dp.locator('#tm-results article').innerText(),/flood-protection records/);
+  await dp.getByText('Quiz — Which two waterways overflowed?',{exact:true}).click();assert.match(await dp.locator('#tm-results article').innerText(),/The Arkansas River and Fountain Creek/);
+  await dp.getByText('Explore original sources with an adult',{exact:true}).click();assert(await dp.locator('#tm-results article a[href^="https://"]').first().isVisible());
+  assert(await dp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Time Machine mobile width '+width);
+  await dp.locator('#tm-era').selectOption('ancient');assert.match(await dp.locator('#tm-status').innerText(),/research lead/);
+  await dp.locator('#tm-surprise').click();assert.equal(await dp.locator('#tm-results .qp-tm-card').count(),1);
+  await ctx.close();reports.push({width,discoveryFourPaths:true,unknownResearchLead:true,timeMachineAgeQuizSources:true});
+ }
  console.log('Q_PUEBLO_KNOWLEDGE_BROWSER_AUDIT '+JSON.stringify({reports,failures:0}));
 }finally{await browser.close();}
 
