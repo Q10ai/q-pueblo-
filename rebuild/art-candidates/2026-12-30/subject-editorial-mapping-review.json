@@ -104,27 +104,35 @@
       "source": "rawlings-discovery.png",
       "region": "full",
       "limits": "Rawlings library exterior; source-linked portrayal"
+    },
+    {
+      "topic": "recreation",
+      "source": "editorial-carousel.webp",
+      "region": "full",
+      "limits": "Source-referenced actual pavilion, 2026 city schedule names carousel; seasonal, no current opening guarantee. No horse racing."
+    },
+    {
+      "topic": "state-federal",
+      "source": "editorial-federal.webp",
+      "region": "full",
+      "limits": "Historic federal building facade, 421 N Main Street. Does not establish current federal courthouse, postal or government counter service."
+    },
+    {
+      "topic": "culture",
+      "source": "editorial-rosemount.webp",
+      "region": "full",
+      "limits": "Actual museum architecture, 419 W 14th St. Operator states closed during January; art is not a current opening claim."
+    },
+    {
+      "topic": "environment",
+      "source": "editorial-river.webp",
+      "region": "full",
+      "limits": "Waterworks Park Arkansas River south-bank view. Artistic lighting, no measured flow, flood, access or water-quality claim."
     }
   ],
   "pending": [
     {
       "topic": "social",
-      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
-    },
-    {
-      "topic": "environment",
-      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
-    },
-    {
-      "topic": "state-federal",
-      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
-    },
-    {
-      "topic": "recreation",
-      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
-    },
-    {
-      "topic": "culture",
       "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
     },
     {
