@@ -9,7 +9,7 @@ try{for(const width of [360,390,768,1440,1920]){
  await page.goto('http://127.0.0.1:8766/',{waitUntil:'networkidle'});
  assert.equal(await page.locator('#qp-research-archive').evaluate(e=>e.open),false);assert.equal(await page.locator('#qp-current-stories').evaluate(e=>e.open),false);
  // Follow the new public reading path before checking the original inner content.
- const openPanels=async()=>{for(const summary of await page.locator('.ke-home-group > summary, .ke-welcome-background > summary').all()){assert.equal(await summary.locator('..').evaluate(e=>e.open),false);await summary.click();assert.equal(await summary.locator('..').evaluate(e=>e.open),true);}};
+ const openPanels=async()=>{for(const summary of await page.locator('.ke-home-group > summary, .ke-welcome-background > summary, #qp-ai-reading > summary').all()){assert.equal(await summary.locator('..').evaluate(e=>e.open),false);await summary.click();assert.equal(await summary.locator('..').evaluate(e=>e.open),true);}};
  assert.equal(await page.locator('.ke-home-group').count(),5);
  const search=page.locator('#qp-front-search-open');
  assert(await search.isVisible(),'The single search entrance must be available without expanding a topic');assert.equal(await search.count(),1);assert.equal(await page.locator('#ke-front-q').count(),0);

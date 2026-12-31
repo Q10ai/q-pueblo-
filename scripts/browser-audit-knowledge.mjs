@@ -48,6 +48,16 @@ async function openHomepageReadingPaths(page) {
   const helpDoor=page.locator('#qp-home-help');await helpDoor.locator(':scope > summary').press('Enter');assert(await helpDoor.evaluate(e=>{const b=e.getBoundingClientRect(),g=e.closest('.qp-explore-grid').getBoundingClientRect();return e.open&&b.width/g.width>=.95&&e.querySelector('.qp-family-guide').getBoundingClientRect().width>=b.width*.8}),'Expanded help spans the mobile grid, with readable guidance');await helpDoor.locator(':scope > summary').press('Enter');assert.equal(await helpDoor.evaluate(e=>e.open),false);
  }
  assert(await page.evaluate(()=>{const help=document.querySelector('#help-first'),welcome=document.querySelector('.qp-welcome-scene'),tools=document.querySelector('.qp-top-tools'),last=document.querySelector('#qp-door-research'),search=document.querySelector('#qp-front-search-open');return help.nextElementSibling===tools&&tools.nextElementSibling===welcome&&tools.contains(search)&&!!(welcome.compareDocumentPosition(last)&Node.DOCUMENT_POSITION_FOLLOWING)}),'Help, compact top tools, welcome, topic entrances');
+ const ai=page.locator('#qp-ai-intro');
+ assert(await ai.isVisible(),'AI introduction is immediately accessible');
+ assert(await page.evaluate(()=>document.querySelector('.qp-welcome-scene').nextElementSibling===document.querySelector('#qp-ai-intro')),'AI section follows welcome directly');
+ assert.equal(await page.locator('#qp-ai-reading').evaluate(e=>e.open),false);
+ assert.equal(await ai.locator('.qp-ai-quick a').count(),3);
+ await ai.locator('#qp-ai-reading>summary').click();
+ assert(await ai.locator('#ai-future').isVisible(),'Original AI research tiles open from the welcome');
+ assert.equal(await ai.locator('.qp-ai-pathways section').count(),4);
+ for(const href of await ai.locator('.qp-ai-pathways a[href^="/"]').evaluateAll(es=>es.map(e=>e.getAttribute('href'))))assert((await fetch(base+href)).ok,'AI resource is reachable: '+href);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Expanded AI section fits viewport');
  for(const panel of await panels.all()){
   assert.equal(await panel.evaluate(e=>e.open),false,'Reading path starts collapsed');
   await panel.locator(':scope > summary').click();
