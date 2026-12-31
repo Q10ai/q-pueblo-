@@ -414,5 +414,5 @@
 #home .qp-ai-pathways ul{list-style:none;margin:0;padding:0}
 #home .qp-ai-pathways li{margin:0}
 #home .qp-ai-pathways a{display:flex;align-items:center;min-height:44px;padding:.4rem .1rem;line-height:1.35;overflow-wrap:anywhere}
-#home .qp-ai-reading #ai-future{width:100%;padding-top:1rem;margin-inline:0}
+#home .qp-ai-reading #ai-future{padding-top:1rem}
 @media(max-width:700px){#home .qp-ai-pathways{grid-template-columns:1fr}#home .qp-ai-quick a{font-size:.82rem;padding:.4rem .2rem}}
