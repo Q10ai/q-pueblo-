@@ -336,7 +336,7 @@
 
 /* Restore photo-referenced artwork, not the photographs. Each entrance is a distinct full-tile mural. Search remains the single compact utility after the entrances. */
 #home .qp-art-note{display:block;margin-top:.25rem;color:#e7d8bc;font-size:.88rem}
-#home .qp-top-tools>a{aspect-ratio:2.8/1}
+#home .qp-top-tools>a{aspect-ratio:4.5/1;min-height:5.2rem;max-height:10rem}
 #home .qp-top-tools>a#qp-front-ask>.ke-nav-art{object-position:center 54%}
 #home .qp-top-tools>a#qp-front-prompt>.ke-nav-art{object-position:center 66%}
 #home .qp-single-search>a{isolation:auto;display:flex;align-items:center;justify-content:flex-start;gap:.85rem;aspect-ratio:auto;min-height:3.6rem;max-height:none;padding:.7rem 1rem;background:linear-gradient(125deg,#251344,#172546);border:1px solid #eec06c;border-radius:.65rem}
@@ -344,7 +344,12 @@
 #home .qp-single-search>a>span{align-self:auto;display:block;padding:0;background:none}
 #home .qp-single-search>a small{display:block;margin-top:.16rem}
 #home .qp-single-search>a:hover,#home .qp-single-search>a:focus-visible{background:linear-gradient(125deg,#3e225a,#243960)}
-@media(max-width:700px){#home .qp-top-tools>a{aspect-ratio:1.2/1}#home .qp-art-note{font-size:.8rem}#home .qp-single-search>a{padding:.65rem .75rem}}
+@media(max-width:700px){#home .qp-top-tools>a{aspect-ratio:2.1/1;min-height:5.5rem;max-height:none}#home .qp-art-note{font-size:.8rem}#home .qp-single-search>a{padding:.65rem .75rem}}
 
 /* Readable mobile expansion: collapsed artwork remains a square tile; the selected topic spans the full grid width. */
 @media(max-width:700px){#home .qp-taco-front .qp-explore-grid>li:has(>.qp-family-door[open]){grid-column:1/-1}#home .qp-family-door[open]>summary{aspect-ratio:2.75/1;min-height:7rem}#home .qp-family-door[open]>summary .ke-card-copy{padding:.8rem .65rem .55rem}#home .qp-family-door[open] .qp-family-guide{margin:.65rem}.qp-family-door[open] .qp-family-links{padding-inline:.65rem}}
+
+/* Shared discovery-first reading controls — use the existing masthead palette, not another theme. */
+.qp-discovery-pathways{border:1px solid #bd9864;border-radius:.7rem;padding:1rem;margin:1rem 0;background:linear-gradient(145deg,#111d3c,#292344);color:#fff4e1}.qp-discovery-pathways summary{font-weight:700;color:#ffe3a5;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem}.qp-discovery-pathways label{display:block;margin:.65rem 0 .35rem;color:#ffe3a5;font-weight:650}.qp-discovery-pathways select,.qp-discovery-pathways input{font:inherit;width:100%;max-width:100%;min-height:44px;padding:.6rem .75rem;border:1px solid #bd9864;border-radius:.4rem;background:#171f3c;color:#fff5df}.qp-discovery-pathways a{color:#b8f0e8;text-decoration:underline;text-underline-offset:.18em}.qp-discovery-pathways li{margin:.5rem 0;overflow-wrap:anywhere}.qp-discovery-pathways a:focus-visible,.qp-discovery-pathways input:focus-visible,.qp-discovery-pathways select:focus-visible,.qp-discovery-pathways summary:focus-visible{outline:3px solid #ffd68c;outline-offset:3px}.qp-discovery-pathways .qp-discovery-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem;list-style:none;padding:0}.qp-discovery-pathways .qp-discovery-actions a{display:flex;min-height:44px;padding:.6rem;border:1px solid #9484b0;border-radius:.45rem;align-items:center}.qp-discovery-pathways [hidden]{display:none!important}
+
+.qp-discovery-pathways button{font:inherit;min-height:44px;padding:.55rem .8rem;max-width:100%;color:#fff4dc;background:#283b60;border:1px solid #b89a71;border-radius:.43rem;cursor:pointer;text-align:left;overflow-wrap:anywhere}.qp-discovery-pathways button:hover{background:#344e72}.qp-discovery-pathways button:focus-visible{outline:3px solid #ffd68c;outline-offset:3px}.qp-discovery-pathways .qp-discovery-actions button{width:100%;font-weight:700}#discovery-pathways{scroll-margin-top:1rem}

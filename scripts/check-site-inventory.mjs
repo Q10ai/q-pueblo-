@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {runInNewContext} from 'node:vm';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 const read=p=>readFileSync('public/'+p,'utf8'), json=p=>JSON.parse(read(p));
@@ -31,7 +32,7 @@ const paperRoutes=papers.papers.map(p=>{
 });
 assert.equal(new Set(paperRoutes).size,paperRoutes.length);
 const kRoutes=['kos/index.html','kos/sources.html','kos/ask.html',...k.entries.map(e=>'kos/'+e.slug+'.html')];
-assert.deepEqual(v2Routes,[...new Set(['index.html','knowledge-explorer.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','maps.html','media-library.html','governance-lab.html','governance-research.html','fiscal-recovery-2026-11-28.html','ll-infrastructure-financing.html','rye-mountain-park.html','made-in-pueblo.html','community-resources.html','cultural-atlas.html','everyday-resources.html','regional-commerce.html','research/south-pueblo-traffic-2026.html','research/primary-jobs-calculator.html','research/news-media-information-infrastructure.html','research/public-asset-intelligence-2026-12-04.html','research/authorization-integrity-2026-12-04.html','research/pueblo-prohibition-history-2026-12-04.html','research/bessemer-creativity-hub.html','research/master-compendium-2026-12-08.html','research/regional-connections-2026-12-12.html','research/county-fiscal-accountability-2026-12-15.html','semantic-learning/index.html','leap.html',...paperRoutes,...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
+assert.deepEqual(v2Routes,[...new Set(['index.html','knowledge-explorer.html','issue.html','legal.html','now.html','subject.html','record.html','rumor-mill.html','visuals.html','maps.html','media-library.html','governance-lab.html','governance-research.html','fiscal-recovery-2026-11-28.html','ll-infrastructure-financing.html','rye-mountain-park.html','made-in-pueblo.html','community-resources.html','cultural-atlas.html','everyday-resources.html','regional-commerce.html','research/south-pueblo-traffic-2026.html','research/primary-jobs-calculator.html','research/news-media-information-infrastructure.html','research/public-asset-intelligence-2026-12-04.html','research/authorization-integrity-2026-12-04.html','research/pueblo-prohibition-history-2026-12-04.html','research/bessemer-creativity-hub.html','research/master-compendium-2026-12-08.html','research/regional-connections-2026-12-12.html','research/county-fiscal-accountability-2026-12-15.html','semantic-learning/index.html','leap.html','time-machine.html',...paperRoutes,...publication.generatedFiles.filter(x=>x.file.endsWith('.html')).map(x=>x.file.slice(3)),...kRoutes])].sort(),'v2 public routes use separate publication and KOS allowlists');
 assert.deepEqual(inv.rows.map(r=>r.route).sort(),actual,'Inventory must cover every HTML route exactly once');
 assert.equal(inv.counts.htmlRoutes,actual.length);
 const canonical=json(inv.registers.canonical).reports,living=json(inv.registers.living).rows,graph=json(inv.registers.connected),historical=json(inv.registers.historical),cross=json(inv.registers.identityCrosswalk),nav=json(inv.registers.priorities);
@@ -66,3 +67,31 @@ assert.match(mediaLibrary,/do not grant permission to copy or republish recordin
 assert.match(mediaLibrary,/No live collection, transcript search or personal-profile tracking is enabled/i);
 assert.doesNotMatch(mediaLibrary,/<(?:script|iframe|video|audio)\b/i);
 console.log('PASS media discovery destinations and scoped source, consent and no-copy boundaries');
+
+// Time Travelers is a public projection of the original approved history edition.
+// The original record is retained and the projection cannot silently add claims.
+const readTimeData=p=>{const raw=readFileSync(p,'utf8');const value=raw.slice(raw.indexOf(' = ')+3).trim().replace(/;$/,'');return JSON.parse(value);};
+const originalStorySource=readFileSync('public/data/qp-story-editions.js','utf8');
+const originalStart=originalStorySource.indexOf('const edition=')+'const edition='.length;
+const originalEnd=originalStorySource.indexOf(';\n',originalStart);
+const originalStories=JSON.parse(originalStorySource.slice(originalStart,originalEnd)).stories.filter(x=>x.collection==='history');
+const projected=readTimeData('public/v2/time-machine-data.js').edition.stories;
+assert.equal(originalStories.length,7);assert.deepEqual(projected,originalStories,'Exact history records, sources, uncertainty and IDs must match original');
+assert.match(read('v2/time-machine.html'),/No account, location collection, score storage or personal information is needed/);
+assert.doesNotMatch(read('v2/time-machine.js'),/\b(?:fetch|localStorage|sessionStorage|sendBeacon|innerHTML)\b/);
+console.log('PASS Time Machine source projection, age-appropriate privacy boundary and canonical route');
+
+const timeModule={exports:{}};runInNewContext(read('v2/time-machine.js'),{module:timeModule});const timeModel=timeModule.exports, source={edition:{stories:projected}};
+assert.equal(timeModel.eras.length,16);assert.equal(timeModel.levels.length,5);
+for(const level of timeModel.levels){const models=timeModel.model('all',level,source);assert.equal(models.length,7);for(const row of models){assert.equal(JSON.stringify(row.sources),JSON.stringify(projected.find(x=>x.id===row.id).sources));}}
+assert.equal(timeModel.model('1920','4-7',source)[0].id,'heritage-flood');assert.equal(timeModel.model('1886','15-17',source).length,2);
+assert.equal(timeModel.eras.filter(([v])=>v!=='all'&&!timeModel.model(v,'adult',source).length).length,9);
+assert.equal(timeModel.model('all','adult',{}).length,0);
+const discModule={exports:{}};runInNewContext(read('v2/discovery-pathways.js'),{module:discModule});const disc=discModule.exports;
+const discRows=disc.rowsFrom([json('v2/library-index.v1.json').documents,json('v2/research-papers.v1.json').papers,json('v2/research/aspen-acres-packets.v1.json').papers,disc.stories]);
+assert.equal(disc.stories.length,7);assert.ok(discRows.length>=780);
+const floodMatch=disc.classify('1921 Pueblo flood',discRows);assert.equal(floodMatch.kind,'partial');assert.ok(floodMatch.hits.some(r=>r.url==='/v2/time-machine.html?story=heritage-flood'));assert.ok(floodMatch.hits.length>=2);
+assert.equal(disc.classify('zzzzqzx wholly missing keyword',discRows).kind,'new');
+assert.equal(disc.classify('!!!!',discRows).kind,'empty');
+assert.ok(disc.libraryUrl('Flood of 1921').includes('q=Flood%20of%201921'));
+console.log('PASS shared discovery lookup, exact legacy subject IDs, no invented completion, 35 reading models and nine honest gaps');

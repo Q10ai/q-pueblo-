@@ -704,6 +704,16 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
 }
 projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=>x.path),sourceCommit:sha,queue:JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'))});
 projectTacoHome({read,write});
+ // Register only the existing history projection's new reader pathway; not a new research record.
+ {
+  const path='v2/library-index.v1.json', library=JSON.parse(read(path));
+  const entry={id:'route:time-machine',title:'Pueblo Time Travelers — Children’s Time Machine',url:'/v2/time-machine.html',collections:['pages'],edition:'2026-12-30',editionMeaning:'Learning projection of seven original source-attributed history stories dated November 14, 2026',status:'Educational adaptations; source recheck and additional historical periods pending',recordIds:[],text:'Explore Pueblo history by era and reading level. Seven existing source-attributed history stories include Indigenous borderlands, El Pueblo trading post, four communities, railroad and State Fair, steel industry, 1921 Pueblo Flood and Riverwalk; quizzes and activities. Other periods are clearly labeled research leads. No account.'};
+  if(library.documents.some(d=>d.id===entry.id||d.url===entry.url))throw Error('Duplicate Time Machine route');
+  library.documents.push(entry);
+  const pages=library.collections.find(x=>x.id==='pages');if(pages)pages.count=library.documents.filter(d=>d.collections?.includes('pages')).length;
+  write(path,JSON.stringify(library)+'\n');
+ }
+
 projectYearEndEvidence({read,write});
 projectResidentTrust({read,write});
 // Canonical metadata for the three reader-facing destinations confirmed live.
