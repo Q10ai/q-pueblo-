@@ -1,0 +1,153 @@
+{
+  "status": "draft, independent visual and owner review pending; no release",
+  "source_readme": "README.md",
+  "baseline": "Existing projectSubjectArt requires 25 distinct topic images. This semantic placement plan is not a replacement for existing route IDs; verify exact catalogue before applying.",
+  "mapped": [
+    {
+      "topic": "governance",
+      "source": "actual-landmarks-2x2.png",
+      "region": "UL",
+      "limits": "City Hall; government building, not a current event"
+    },
+    {
+      "topic": "law",
+      "source": "actual-landmarks-2x2.png",
+      "region": "UR",
+      "limits": "Dennis Maes Judicial Building; not the historic courthouse"
+    },
+    {
+      "topic": "money",
+      "source": "civic-infrastructure-history-2x2.png",
+      "region": "UL",
+      "limits": "Conceptual ledger; not a genuine financial record"
+    },
+    {
+      "topic": "water",
+      "source": "local-economy-natural-heritage-2x2.png",
+      "region": "UR",
+      "limits": "Lake Pueblo landscape, artistic interpretation"
+    },
+    {
+      "topic": "energy",
+      "source": "editorial-utilities.webp",
+      "region": "full",
+      "limits": "Regional high plains utility illustration; not a named line/facility"
+    },
+    {
+      "topic": "help",
+      "source": "resident-guides-2x2.png",
+      "region": "UL",
+      "limits": "Representative groceries; not a named service provider"
+    },
+    {
+      "topic": "economy",
+      "source": "local-economy-natural-heritage-2x2.png",
+      "region": "LR",
+      "limits": "Steel heritage workshop concept; not an identified workplace"
+    },
+    {
+      "topic": "housing",
+      "source": "resident-guides-2x2.png",
+      "region": "LR",
+      "limits": "Representative Pueblo bungalow; not a specific address"
+    },
+    {
+      "topic": "healthcare",
+      "source": "resident-guides-2x2.png",
+      "region": "LL",
+      "limits": "Illustrative clinical consultation; not a named doctor or hospital"
+    },
+    {
+      "topic": "education",
+      "source": "resident-guides-2x2.png",
+      "region": "UR",
+      "limits": "Illustrative learning space; not an actual room"
+    },
+    {
+      "topic": "safety",
+      "source": "editorial-fire11.webp",
+      "region": "full",
+      "limits": "Station 11 source-referenced portrayal; no current scene implied"
+    },
+    {
+      "topic": "infrastructure",
+      "source": "editorial-rail.webp",
+      "region": "full",
+      "limits": "Historic rail subject only, no active passenger service or actual locomotive identity implied"
+    },
+    {
+      "topic": "agriculture",
+      "source": "editorial-chile.webp",
+      "region": "full",
+      "limits": "Pueblo chile harvest illustration"
+    },
+    {
+      "topic": "history",
+      "source": "actual-landmarks-2x2.png",
+      "region": "LR",
+      "limits": "Union Depot architecture; historical context"
+    },
+    {
+      "topic": "places",
+      "source": "actual-landmarks-2x2.png",
+      "region": "LL",
+      "limits": "Pueblo Riverwalk reference; not live conditions"
+    },
+    {
+      "topic": "ai",
+      "source": "civic-infrastructure-history-2x2.png",
+      "region": "LL",
+      "limits": "Digital-learning concept"
+    },
+    {
+      "topic": "kos",
+      "source": "rawlings-discovery.png",
+      "region": "full",
+      "limits": "Rawlings library exterior; source-linked portrayal"
+    }
+  ],
+  "pending": [
+    {
+      "topic": "social",
+      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+    },
+    {
+      "topic": "environment",
+      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+    },
+    {
+      "topic": "state-federal",
+      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+    },
+    {
+      "topic": "recreation",
+      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+    },
+    {
+      "topic": "culture",
+      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+    },
+    {
+      "topic": "media",
+      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+    },
+    {
+      "topic": "solutions",
+      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+    },
+    {
+      "topic": "ai-rights",
+      "reason": "Distinct relevant illustration and source reference still needed; retain prior art until qualified."
+    }
+  ],
+  "gates": [
+    "verify existing catalogue and aliases",
+    "source permissions and credit including CC BY-SA derivatives",
+    "region and subject identity",
+    "non-repetitive crop and visible composition at mobile width",
+    "preserve header and original image",
+    "no depiction of nonexisting attractions as current",
+    "human review",
+    "complete existing release tests"
+  ]
+}
