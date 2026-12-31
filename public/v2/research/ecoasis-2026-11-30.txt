@@ -1,6 +1,22 @@
-# Ecoasis AgTech Park — Updated December 27, 2026
-QP-ECON-2026-ECOASIS-001 v0.6.0 · Open living research; proposal stage.
+# Ecoasis AgTech Park — Updated December 30, 2026
+QP-ECON-2026-ECOASIS-001 v0.7.0 · Open living research; proposal stage.
 
+
+## December 30, 2026 — Developer-reported PUD filing and heat-reuse scope (v0.7.0)
+
+Ecoasis now reports on its own website that it submitted a planned unit development (PUD) application to Pueblo County on December 3, 2026, for its proposed Greenhorn Drive campus. Q Pueblo has confirmed the developer's public statement, not the County's receipt, case number, application completeness, approval, permit or construction. The December 17 Countywide TA-26-2 vote below is separate.
+
+The developer describes a maximum 60 MW of computing load, phased alongside greenhouse construction. It also describes recirculating coolant rather than evaporative cooling, a tenant-funded substation and connection, and greater heat rejection to outdoor air during summer when greenhouse demand declines. These remain proposed developer commitments. The 60 MW is not total campus demand, metered energy use, delivered heat or a verified environmental outcome.
+
+To test the claimed heat-reuse benefit, compare heat that the greenhouses can actually use with the heat available from computing equipment, by hour, season and required temperature. Record useful heat delivered and excess heat rejected, as well as electricity for pumps, fans, heat pumps, backup heat and cooling, and total water use. Compare against the same greenhouse output without reuse. Heat available at the wrong time or temperature is not necessarily a useful resource. The federal energy-efficiency design guide identifies compatible temperatures, a nearby heat user and backup cooling when demand is unavailable as factors in viable heat reuse. It does not validate Ecoasis.
+
+Still needed: the County's matching land-use case and full application, signed decisions and conditions, utility and water agreements, system-boundary energy and water budgets, and measured results after any authorized operation. The developer's claimed savings and local temperature effects are not established here.
+
+Sources:
+- Developer homepage — filing claim: https://www.ecoasis-agtech.com/
+- Developer data-center description: https://www.ecoasis-agtech.com/data-center/
+- County land-use administration — PUD process: https://www.pueblocounty.gov/planning-and-development-department/land-use-administration
+- DOE/NREL Best Practices Guide, section 7, printed p. 28: https://datacenters.lbl.gov/sites/default/files/2025-07/best-practice-guide-data-center-design.pdf#page=37
 
 ## December 27, 2026 — official motion record amendment (December 17 meeting)
 
