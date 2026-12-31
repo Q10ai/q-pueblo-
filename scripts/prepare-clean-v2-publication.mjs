@@ -118,12 +118,17 @@ for(const [name,expected] of [["bridge","64fa33a73489e012b7598abcd35ffe5168ccbae
  write('assets/'+relative,bytes);
 }
 
-// Four new source-credited header-style editorial proofs; old art retained for rollback.
-for(const [name,expected] of [["header-style-cityhall-20261231","c64339bd2628c9bd22078fb604ecb5894797c54075bb353ecd2210dabe78823d"],["header-style-lake-20261231","32ea5568ec02da0f0724125420d2d3043816648653980d3d03edec0f4833d6e9"],["header-style-riverwalk-20261231","3bb0e15121ccb497f06f72c72ea226d3aad5d6db96f889e5b29da5596e6aebbf"],["header-style-steel-20261231","07945ce2102f6925de34d27c79c5f294a5f765f5ea16d20f2ff618dfcffc1c7e"]]){
+// Twelve new source-credited header-style editorial entrances; old art retained for rollback.
+for(const [name,expected] of [["header-style-ai-20261231","891df83668f590baebf33000f7f38fd193c7c3aaea1c9cc94288ec0bb452cdbc"],["header-style-cityhall-20261231","c64339bd2628c9bd22078fb604ecb5894797c54075bb353ecd2210dabe78823d"],["header-style-court-20261231","ef6c2210a32697abc9f54175cb1e151a54cac4fab84c08a8868609dfc1647350"],["header-style-depot-20261231","bd5d74c4f404cdb7b840ac0ca5ec9df2f1f874e1cdd8bee8699e8807c425efc9"],["header-style-fire-20261231","ebb7f26672c02076278d5f6f3f31843a896fe4272468c426c029349d73e35ed7"],["header-style-health-20261231","bcf7d31c7787b950a248f685f383fae9afcf8816c1b254c13dea17a43a634447"],["header-style-help-20261231","dd0abfbaf593c51eb2fcc7bfabca5f75b42f41c11d6eef02a5a611d0ab0a7310"],["header-style-housing-20261231","95ee783fea824ef94f5884688130a05808a2ed2bcdb943d1458e142ef9f33171"],["header-style-lake-20261231","32ea5568ec02da0f0724125420d2d3043816648653980d3d03edec0f4833d6e9"],["header-style-rawlings-20261231","95aea800ec204f5e43cb5765e3cc6f1f19c9f5c82413924597626a6980a655ab"],["header-style-riverwalk-20261231","3bb0e15121ccb497f06f72c72ea226d3aad5d6db96f889e5b29da5596e6aebbf"],["header-style-steel-20261231","07945ce2102f6925de34d27c79c5f294a5f765f5ea16d20f2ff618dfcffc1c7e"]]){
  const relative="pueblo-illustrations/"+name+".webp",bytes=fs.readFileSync(path.join(ROOT,"assets",relative));
  if(hash(bytes)!==expected)throw Error("Header-style illustration digest mismatch: "+relative);
  write("assets/"+relative,bytes);
 }
+
+const heatIllustration="assets/pueblo-illustrations/header-style-recovered-heat-20261231.webp";
+const heatBytes=fs.readFileSync(path.join(ROOT,heatIllustration));
+if(hash(heatBytes)!=="aa30c59de175b7028696fad98de48fcb1a567158553bdba65cb727d53be8f929")throw Error("Heat reuse art digest mismatch");
+write(heatIllustration,heatBytes);
 
 // Explicit public-only registry; no raw observations or private records.
 write('data/qp-public-technology-observatory-2026-12-05.json',fs.readFileSync('public/data/qp-public-technology-observatory-2026-12-05.json'));
@@ -710,6 +715,13 @@ console.log(JSON.stringify({shareablePdfLibrary:pdfReceipt}));
  }
 }
 projectResearchContinuity({stageRoot:out,read,write,paths:fileHashes(out).map(x=>x.path),sourceCommit:sha,queue:JSON.parse(fs.readFileSync('rebuild/research/2026-12-08-full-estate-completion-queue.json','utf8'))});
+// Replace the flat conceptual drawing only in the public report projection; leave the original research page intact.
+{
+ const route='v2/research/data-centers-2026-11-30.html',html=read(route);
+ const old=/<svg class="dc-art"[\s\S]*?<\/svg><p><small>Conceptual illustration, not a site rendering\.<\/small><\/p>/g;
+ if([...html.matchAll(old)].length!==1)throw Error('Expected one original heat reuse concept drawing');
+ write(route,html.replace(old,'<figure class="dc-concept-art"><img class="dc-art" src="/'+heatIllustration+'" width="1400" height="788" loading="lazy" decoding="async" alt="Illustrative cutaway of server racks linked by a heat exchanger and closed pipe loop to a greenhouse with plants."><figcaption><strong>One possible use of recovered heat:</strong> Server heat could be transferred through a heat exchanger to a nearby greenhouse where feasible. Hypothetical concept illustration, not an actual Pueblo site, engineering design, approved project or guaranteed outcome.</figcaption></figure>'));
+}
 projectTacoHome({read,write});
  // Register only the existing history projection's new reader pathway; not a new research record.
  {

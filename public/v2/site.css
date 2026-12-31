@@ -1865,3 +1865,6 @@ html.qp-community-directory{scroll-behavior:auto}
 .qp-subject-guide strong{color:#ffe2a7}.qp-subject-guide a{color:#ffe2a7;text-decoration:underline;text-underline-offset:.15em}
 .qp-subject-guide a:focus-visible{outline:3px solid #fff3b5;outline-offset:2px}
 @media print{.qp-subject-guide{background:white;color:black;border-color:#555}.qp-subject-guide h2,.qp-subject-guide strong,.qp-subject-guide a{color:black}}
+
+/* Professional diagram presentation; caption remains explicit at every screen size. */
+.dc-concept-art{width:100%;margin:1rem 0 1.25rem;max-width:none}.dc-concept-art .dc-art{display:block;width:100%;height:auto;max-width:100%;border-radius:.55rem}.dc-concept-art figcaption{font-size:.88rem;line-height:1.45;color:#e8d9c0;margin-top:.5rem}
